@@ -35,6 +35,24 @@
         inputs: { Y1: 1.0, M1: 0.020, M2: 5.0, b: 0.75 },
         target: 'Y2',
         note: 'Y2/Y1 = (5.0/0.020)^0.75 = 250^0.75 ≈ 62.9, so Y2 ≈ 62.9 mL/s, about 63 times the mouse output.'
+      },
+      {
+        title: 'Human metabolic rate from prefactor and mass (b = 0.75)',
+        inputs: { Y0: 3.4, M: 70, b: 0.75 },
+        target: 'Y',
+        note: 'Y = 3.4 × 70^0.75 ≈ 85 W, a reasonable resting metabolic rate for a 70 kg human.'
+      },
+      {
+        title: 'Prefactor from a measured metabolic rate (b = 0.75)',
+        inputs: { Y: 85, M: 70, b: 0.75 },
+        target: 'Y0',
+        note: 'Y0 = 85 / 70^0.75 ≈ 3.4 W/kg^0.75, the allometric prefactor.'
+      },
+      {
+        title: 'Body mass from metabolic rate and prefactor (b = 0.75)',
+        inputs: { Y: 85, Y0: 3.4, b: 0.75 },
+        target: 'M',
+        note: 'M = (85/3.4)^(1/0.75) ≈ 70 kg, recovering the original body mass.'
       }
     ],
     notes:
