@@ -9,7 +9,7 @@
     topic: 'Transformers and attention',
     topicIds: ['transformers-and-attention', 'neural-networks-for-biology'],
     description:
-      'Scaled dot-product attention for one query against two keys: the head width d_k = d_model/h, the scaled logits, the softmax weights and the head output vector. Use it to see which sequence position a query attends to, and how the head geometry sets how sharp that attention is.',
+      'Scaled dot-product attention for one query against two keys: the head width d_k = d_model/h, the scaled logits, the softmax weights and the head output vector. Use it to see which sequence position a query attends to, and how the head geometry sets how sharp that attention is. Exam mapping: E15 (role of attention in Transformers) — this is a conceptual recall item, not a calculation; the calculator demonstrates the mechanism the exam asks you to explain.',
     variables: {
       qk1: { label: 'Query–key product, position 1', unit: '', display: '', symbol: 'q·k₁', desc: 'q·k₁ — multiply matching components of q and k₁ pairwise and add.' },
       qk2: { label: 'Query–key product, position 2', unit: '', display: '', symbol: 'q·k₂', desc: 'q·k₂, computed the same way from q and k₂.' },

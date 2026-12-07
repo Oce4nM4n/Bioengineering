@@ -1,5 +1,6 @@
 {
   "exam": {
+    "examShape": "<strong>No arithmetic on the exam.</strong> Of the 16 listed exam items, 9 test recall, 7 test explanation and 2 test comparison of taxonomies — not one asks for a calculation, a derivation or any arithmetic. Your drilling target is reading the CASP/GDT bars and the loss curves, not computing from them.",
     "lede": "BIO6's exam is mostly multiple choice plus short 'why/how' justification: of the 16 listed exam items, 9 are MC, 6 conceptual and 1 discussion, and not one asks for arithmetic or a derivation. This page is ordered by how often each concept is actually hit, using the counts in the exam-analysis concept table (30 items read: 16 exam-list items E1-E16 plus 14 live polls P01-P14), then by the recurring question shapes, then by the traps that cost marks.",
     "focus": [
       {

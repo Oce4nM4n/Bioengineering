@@ -1,0 +1,40 @@
+name: Release built site
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build the site
+        run: npm run build
+
+      - name: Zip the built site
+        run: zip -r site.zip site/
+
+      - name: Create GitHub release with site zip
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tag="site-$(date +%Y%m%d-%H%M%S)"
+          gh release create "$tag" site.zip \
+            --title "BIO6 site build $(date +%Y-%m-%d %H:%M UTC)" \
+            --notes "Built from \`master\` at $(date -u +%Y-%m-%dT%H:%M:%SZ). Download site.zip for the static site." \
+            --repo "$GITHUB_REPOSITORY"

@@ -9,7 +9,7 @@
     topic: 'Diffusion and generative models',
     topicIds: ['diffusion-and-generative-models'],
     description:
-      'Computes the noised sample x_t = √ᾱ_t·x_0 + √(1−ᾱ_t)·ε at noise level t from the clean sample x_0, cumulative signal factor ᾱ_t, and standard normal noise ε. Solves for noised sample, clean sample, noise, or signal factor.',
+      'Computes the noised sample x_t = √ᾱ_t·x_0 + √(1−ᾱ_t)·ε at noise level t from the clean sample x_0, cumulative signal factor ᾱ_t, and standard normal noise ε. Solves for noised sample, clean sample, noise, or signal factor. Exam mapping: context only — E16 asks how a denoising diffusion model operates (conceptual recall); the calculator demonstrates the forward noising step, but the exam never asks for the numeric result.',
     variables: {
       x_t: { label: 'Noised sample', unit: '', display: '', symbol: 'x_t', desc: 'Sample at noise level t.', positive: false },
       x_0: { label: 'Clean sample', unit: '', display: '', symbol: 'x_0', desc: 'Clean (original) sample being corrupted.', positive: false },

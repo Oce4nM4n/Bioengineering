@@ -9,7 +9,7 @@
     topic: 'Quantum computing',
     topicIds: ['quantum-computing-ethics-and-outlook'],
     description:
-      'Computes the probability P_circuit ≈ e^(−ε·D) that a depth-D circuit runs without a two-qubit error (error rate ε = 1 − f₂), and the number of gates N_gates = T_coherence/T_gate fitting in one coherence window. Solves for success probability, error rate, depth, fidelity, gates per window, coherence time, or gate time.',
+      'Computes the probability P_circuit ≈ e^(−ε·D) that a depth-D circuit runs without a two-qubit error (error rate ε = 1 − f₂), and the number of gates N_gates = T_coherence/T_gate fitting in one coherence window. Solves for success probability, error rate, depth, fidelity, gates per window, coherence time, or gate time. Exam mapping: context only — quantum computing has zero exam-list items; the calculator supports the outlook material, not any exam question.',
     variables: {
       P: { label: 'Circuit success probability', unit: '', display: '', symbol: 'P_circuit', desc: 'Probability all D two-qubit gates succeed: ≈ e^(−ε·D).', positive: true, min: 0, max: 1 },
       epsilon: { label: 'Two-qubit gate error rate', unit: '', display: '', symbol: 'ε', desc: 'Probability that a two-qubit gate is wrong: ε = 1 − f₂.', positive: true, min: 0, max: 1 },

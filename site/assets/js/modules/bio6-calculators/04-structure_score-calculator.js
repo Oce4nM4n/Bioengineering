@@ -9,7 +9,7 @@
     topic: 'Protein structure prediction',
     topicIds: ['protein-structure-prediction', 'ai-in-biology-framing'],
     description:
-      'Scores a predicted model with the Global Distance Test: the mean of the percentages of residues lying within 1, 2, 4 and 8 Å of their true positions. Panel B counts the sequences and conformations a chain of n residues can have, and how long an exhaustive folding search would take.',
+      'Scores a predicted model with the Global Distance Test: the mean of the percentages of residues lying within 1, 2, 4 and 8 Å of their true positions. Panel B counts the sequences and conformations a chain of n residues can have, and how long an exhaustive folding search would take. Exam mapping: E1 (AlphaFold breakthrough), E5 (structure databases PDB/AFDB), E6 (protein folding challenge) — GDT and the 3^n / 20^n search space are pure recall on the exam, never arithmetic.',
     variables: {
       N: { label: 'Residues scored', unit: '', symbol: 'N', desc: 'Number of residues in the superposition (denominator of every P_d).', positive: true, integer: true, min: 1 },
       n_1: { label: 'Residues within 1 Å', unit: '', symbol: 'n₁', desc: 'Residues within 1 Å of their true position.', nonNegative: true, integer: true, min: 0 },
