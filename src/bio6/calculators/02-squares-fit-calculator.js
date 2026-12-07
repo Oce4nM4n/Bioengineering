@@ -9,7 +9,7 @@
     topic: 'ML Foundations and Methods',
     topicIds: ['ml-foundations-and-methods', 'model-training-and-validation'],
     description:
-      'Fits the least-squares line to labelled screening data and reports its prediction error. Give the summary statistics of the labelled (x, y) pairs — the two means, the spread of the features, the covariance sum, the spread of the target and the sample count — and the calculator chains the fit: slope, intercept, prediction, SSE, RMSE.',
+      'Fits the least-squares line to labelled screening data and reports its prediction error. Give the summary statistics of the labelled (x, y) pairs — the two means, the spread of the features, the covariance sum, the spread of the target and the sample count — and the calculator chains the fit: slope, intercept, prediction, SSE, RMSE. Exam mapping: E8 (AI contains ML contains DL) and E11 (supervised vs unsupervised vs reinforcement learning) — least squares is classical supervised learning under the ML umbrella; the exam asks about taxonomy and paradigms, not about fitting a line.',
     variables: {
       x_bar: { label: 'Mean feature score', unit: '', display: '', symbol: 'x̄', desc: 'Mean of the feature x over the labelled samples (a dimensionless 0–1 normalised score).' },
       y_bar: { label: 'Mean target score', unit: '', display: '', symbol: 'ȳ', desc: 'Mean of the measured target y over the same samples.' },

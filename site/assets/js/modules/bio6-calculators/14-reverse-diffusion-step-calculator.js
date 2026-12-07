@@ -9,7 +9,7 @@
     topic: 'Diffusion and generative models',
     topicIds: ['diffusion-and-generative-models'],
     description:
-      'Computes one denoising step x_{t−1} = (1/√α_t)(x_t − β_t/√(1−ᾱ_t)·ε_θ) + σ_t·z from the current sample x_t and the network\'s predicted noise ε_θ. Solves for the denoised sample, current sample, predicted noise, noise scale, or signal factor.',
+      'Computes one denoising step x_{t−1} = (1/√α_t)(x_t − β_t/√(1−ᾱ_t)·ε_θ) + σ_t·z from the current sample x_t and the network\'s predicted noise ε_θ. Solves for the denoised sample, current sample, predicted noise, noise scale, or signal factor. Exam mapping: context only — E16 asks how a denoising diffusion model operates (conceptual recall); the calculator demonstrates one reverse step, but the exam never asks for the numeric result.',
     variables: {
       x_prev: { label: 'Denoised sample', unit: '', display: '', symbol: 'x_{t−1}', desc: 'Less-noisy sample after one reverse step.', positive: false },
       x_t: { label: 'Current sample', unit: '', display: '', symbol: 'x_t', desc: 'Sample at the current noise level t.', positive: false },

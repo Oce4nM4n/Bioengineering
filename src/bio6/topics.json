@@ -78,9 +78,10 @@
     "calculatorIds": [],
     "simIds": [],
     "polls": [
-      { "id": "P03", "rendered": false },
-      { "id": "P04", "rendered": false }
+      { "id": "P03", "rendered": false, "status": "not available" },
+      { "id": "P04", "rendered": false, "status": "not available" }
     ],
+    "examRisk": true,
     "examIds": [
       "bio6-q-omics-and-big-data-1",
       "bio6-q-omics-and-big-data-2",
@@ -474,8 +475,9 @@
       "quantum-circuit-sim"
     ],
     "polls": [
-      { "id": "P14", "rendered": false }
+      { "id": "P14", "rendered": false, "status": "not available" }
     ],
+    "examRisk": true,
     "examIds": [
       "bio6-q-quantum-computing-ethics-and-outlook-1",
       "bio6-q-quantum-computing-ethics-and-outlook-2",

@@ -232,8 +232,10 @@
           "html": "(1) Treating AI, ML and DL as synonyms, or placing DL outside ML — the nesting is strict. (2) Calling unsupervised clustering a classification: clustering invents groups, it does not apply labels you chose. (3) Expecting regression to output classes or classification to output numbers — the split follows the target type on the flowchart. (4) Quoting the p-025 poll's bars: every percentage renders as “###%”, so no vote share exists — the intended answer to “why is biology harder to model than engineered systems” is A, stochastic interactions across many coupled spatial and temporal scales."
         },
         {
-          "type": "p",
-          "html": "<strong>Transfer learning: reuse a pre-trained model instead of training from scratch.</strong> It is the standard answer to a shortage of labelled data. A model is trained once on a large, general dataset; what it has learned is then reused — and usually fine-tuned — on a smaller, specific dataset. The BIO6 exam list defines it in exactly these terms: <em>“Transfer learning, a method where pre-trained models are fine-tuned for a new task, has been adapted in protein prediction tasks”</em> (E9). The lecture slides never introduce the method, so this section works from the list’s own definition and from what the protein-prediction material makes visible."
+          "type": "note",
+          "title": "E9 — transfer learning: exam-list only, not on the slides",
+          "variant": "exam",
+          "html": "<strong>Transfer learning: reuse a pre-trained model instead of training from scratch.</strong> It is the standard answer to a shortage of labelled data. A model is trained once on a large, general dataset; what it has learned is then reused — and usually fine-tuned — on a smaller, specific dataset. The BIO6 exam list defines it in exactly these terms: <em>“Transfer learning, a method where pre-trained models are fine-tuned for a new task, has been adapted in protein prediction tasks”</em> (E9). <strong>The lecture slides never introduce transfer learning, fine-tuning, pre-trained models or self-distillation.</strong> This section works from the list’s own definition and from what the protein-prediction material makes visible — E9 is answerable only from the exam list, not from any slide."
         },
         {
           "type": "p",
