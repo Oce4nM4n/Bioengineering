@@ -22,8 +22,6 @@
     },
     equations: [
       { expr: 'D = k_B*T/(6*pi*eta*r)', label: 'Stokes–Einstein diffusion coefficient', note: 'D = k_B T / (6πηr): thermal energy over Stokes drag.' },
-      { expr: 'D = k_B*T/f', label: 'Einstein form with friction f', note: 'D = k_B T / f with the Stokes friction f = 6πηr.' },
-      { expr: 'f = 6*pi*eta*r', label: 'Stokes friction coefficient', note: 'f = 6πηr, the drag on a sphere moving slowly through a viscous fluid.' },
       { expr: 'r = k_B*T/(6*pi*eta*D)', label: 'Particle radius from a measured D', note: 'Invert Stokes–Einstein to get r from D.' }
     ],
     defaultTarget: 'D',
