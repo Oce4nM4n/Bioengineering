@@ -2,6 +2,7 @@
   "formulas": [
     {
       "id": "bio4-f-agriculture-and-planetary-cycles-methane-one-box-budget",
+      "referenceOnly": true,
       "name": "Methane one-box model and budget balance",
       "priority": "high",
       "latex": "\\frac{dC}{dt} = E - S = E - \\frac{C}{\\tau}, \\quad C_{ss} = E\\tau, \\quad C(t) = C_{ss} + (C_0 - C_{ss})e^{-t/\\tau}",
@@ -43,6 +44,7 @@
     },
     {
       "id": "bio4-f-agriculture-and-planetary-cycles-n-flux-unit-conversion",
+      "referenceOnly": true,
       "name": "Nitrogen flux conversion and comparison (Tg N vs mol/yr)",
       "priority": "medium",
       "latex": "n_N = \\frac{m_N}{M_N}, \\quad m_N = m_{\\mathrm{TgN}} \\times 10^{12}\\ \\mathrm{g/TgN}, \\quad M_N = 14.0\\ \\mathrm{g/mol}",

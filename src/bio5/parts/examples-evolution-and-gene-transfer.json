@@ -50,6 +50,8 @@
         "Take the generations from the growth rate instead of the generation time: mu_g = 0.693/g = 2.08 h^-1, n = mu_g t/ln 2 = 24, then N = N0 e^{mu_g t} = 1.7 x 10^13 cells."
       ],
       "topicIds": ["evolution-and-gene-transfer"],
+      "examIds": ["ex-i12", "ex-i13"],
+      "quizIds": [],
       "formulaIds": ["bio5-f-evolution-and-gene-transfer-mutation-supply"]
     },
     {
@@ -103,6 +105,8 @@
         "Work with the rearranged form p_t = p0 e^{E}/(1-p0+p0 e^{E}) and solve numerically, or use the odds directly: p_t/(1-p_t) = 10^-7 e^{0.07 t}, which for p_t = 0.01 gives e^{0.07 t} = 1.01 x 10^5."
       ],
       "topicIds": ["evolution-and-gene-transfer"],
+      "examIds": ["ex-i12", "ex-i13"],
+      "quizIds": [],
       "formulaIds": ["bio5-f-evolution-and-gene-transfer-selection-on-resistance"]
     },
     {
@@ -156,6 +160,8 @@
         "Convert to counts first: N0 = 10^7.5 = 3.2 x 10^7 and Nt = 10^4.9 = 7.9 x 10^4 CFU, then L = log10(3.2 x 10^7 / 7.9 x 10^4) = 2.6 log10 units and the surviving fraction 7.9 x 10^4 / 3.2 x 10^7 = 0.25%."
       ],
       "topicIds": ["evolution-and-gene-transfer"],
+      "examIds": ["ex-i12", "ex-i13"],
+      "quizIds": [],
       "formulaIds": ["bio5-f-evolution-and-gene-transfer-kill-curve-and-persisters"]
     }
   ]

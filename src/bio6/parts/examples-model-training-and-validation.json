@@ -64,8 +64,40 @@
         "Check the MSE with the variance identity instead of the residuals: sum (y_i - y_bar)^2 + sum (f_i - f_bar)^2 - 2 sum (y_i - y_bar)(f_i - f_bar) + N(y_bar - f_bar)^2 = 0.1289 + 0.041675 - 2(0.07155) + 4(0.0325)^2 = 0.0317.",
         "Read the gradient backwards from the step: grad L = -(theta_t - theta_{t+1})/eta = (0.0240, -0.0150), the same vector."
       ],
-      "topicIds": ["model-training-and-validation"],
-      "formulaIds": ["bio6-f-model-training-and-validation-training-loss"]
+      "topicIds": [
+        "model-training-and-validation"
+      ],
+      "formulaIds": [
+        "bio6-f-model-training-and-validation-training-loss"
+      ],
+      "polls": [
+        {
+          "id": "P05",
+          "rendered": true
+        },
+        {
+          "id": "P06",
+          "rendered": true
+        },
+        {
+          "id": "P09",
+          "rendered": true
+        }
+      ],
+      "slide": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ]
     },
     {
       "id": "bio6-e-model-training-and-validation-2",
@@ -131,8 +163,40 @@
         "Paired per-fold comparison as above: the difference of means equals the mean of the differences, and it is negative in all five folds.",
         "Pooled error instead of per-fold means: because all folds hold 80 molecules, the pooled MSE equals the mean of the fold MSEs, 0.530."
       ],
-      "topicIds": ["model-training-and-validation"],
-      "formulaIds": ["bio6-f-model-training-and-validation-cross-validation-error"]
+      "topicIds": [
+        "model-training-and-validation"
+      ],
+      "formulaIds": [
+        "bio6-f-model-training-and-validation-cross-validation-error"
+      ],
+      "polls": [
+        {
+          "id": "P05",
+          "rendered": true
+        },
+        {
+          "id": "P06",
+          "rendered": true
+        },
+        {
+          "id": "P09",
+          "rendered": true
+        }
+      ],
+      "slide": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ]
     },
     {
       "id": "bio6-e-model-training-and-validation-3",
@@ -193,8 +257,40 @@
         "Locate the minimum with RMSE instead of MSE - the square root is monotone so the argmin is unchanged: 0.849 kcal/mol at epoch 15, 0.742 at epoch 20, 0.787 at epoch 25.",
         "Use the patience rule to decide when to end training (epoch 25) and keep the epoch-20 checkpoint; the moment training stops and the weights that are shipped are different things."
       ],
-      "topicIds": ["model-training-and-validation"],
-      "formulaIds": ["bio6-f-model-training-and-validation-early-stopping-gap"]
+      "topicIds": [
+        "model-training-and-validation"
+      ],
+      "formulaIds": [
+        "bio6-f-model-training-and-validation-early-stopping-gap"
+      ],
+      "polls": [
+        {
+          "id": "P05",
+          "rendered": true
+        },
+        {
+          "id": "P06",
+          "rendered": true
+        },
+        {
+          "id": "P09",
+          "rendered": true
+        }
+      ],
+      "slide": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ]
     }
   ]
 }

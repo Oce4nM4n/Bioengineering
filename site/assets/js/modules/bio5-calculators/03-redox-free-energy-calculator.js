@@ -7,7 +7,7 @@
     id: 'redox-free-energy-calculator',
     name: 'Redox free energy',
     topic: 'Microbial metabolism',
-    topicIds: ['metabolism'],
+    topicIds: ['microbial-metabolism'],
     description:
       'Computes the standard free-energy change of a redox reaction, ΔG°′ = −n·F·ΔE°′, where n is the number of electrons transferred, F is the Faraday constant (≈96485 J/(V·mol)), and ΔE°′ is the standard potential difference. Solves for free energy, electron count, or potential difference.',
     variables: {

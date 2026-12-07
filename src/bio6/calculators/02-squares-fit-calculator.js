@@ -11,18 +11,18 @@
     description:
       'Fits the least-squares line to labelled screening data and reports its prediction error. Give the summary statistics of the labelled (x, y) pairs — the two means, the spread of the features, the covariance sum, the spread of the target and the sample count — and the calculator chains the fit: slope, intercept, prediction, SSE, RMSE.',
     variables: {
-      x_bar: { label: 'Mean feature score', unit: '', symbol: 'x̄', desc: 'Mean of the feature x over the labelled samples (a dimensionless 0–1 normalised score).' },
-      y_bar: { label: 'Mean target score', unit: '', symbol: 'ȳ', desc: 'Mean of the measured target y over the same samples.' },
-      x_q: { label: 'Feature score to predict at', unit: '', symbol: 'x_q', desc: 'The feature value at which the prediction y_hat is wanted.' },
-      Sxx: { label: 'Spread of the features', unit: '', symbol: 'Sxx', desc: 'Sum of (x_i − x̄)² over the samples. If this is 0 the features have no spread and the slope is undefined.' },
-      Sxy: { label: 'Feature–target covariance sum', unit: '', symbol: 'Sxy', desc: 'Sum of (x_i − x̄)(y_i − ȳ). Negative means the target falls as the feature rises.' },
-      Syy: { label: 'Spread of the target', unit: '', symbol: 'Syy', desc: 'Sum of (y_i − ȳ)²: the total variance of the target, i.e. the SSE of a model that just predicts the mean.' },
-      n: { label: 'Number of labelled samples', unit: '', symbol: 'n', desc: 'How many labelled (x, y) pairs went into the fit. At least 2 are needed.', integer: true, min: 2, positive: true },
-      beta_1: { label: 'Slope', unit: '', symbol: 'β₁', desc: 'Change in the predicted target per unit of the feature.' },
-      beta_0: { label: 'Intercept', unit: '', symbol: 'β₀', desc: 'Predicted target when the feature is zero.' },
-      y_hat: { label: 'Prediction', unit: '', symbol: 'ŷ', desc: 'The fitted value of the target at x_q.' },
-      SSE: { label: 'Residual sum of squares', unit: '', symbol: 'SSE', desc: 'Total squared error of the fit over the training samples.', min: 0 },
-      RMSE: { label: 'Root mean squared error', unit: '', symbol: 'RMSE', desc: 'SSE per sample, square-rooted: the typical size of one residual, in target-score units.', min: 0 }
+      x_bar: { label: 'Mean feature score', unit: '', display: '', symbol: 'x̄', desc: 'Mean of the feature x over the labelled samples (a dimensionless 0–1 normalised score).' },
+      y_bar: { label: 'Mean target score', unit: '', display: '', symbol: 'ȳ', desc: 'Mean of the measured target y over the same samples.' },
+      x_q: { label: 'Feature score to predict at', unit: '', display: '', symbol: 'x_q', desc: 'The feature value at which the prediction y_hat is wanted.' },
+      Sxx: { label: 'Spread of the features', unit: '', display: '', symbol: 'Sxx', desc: 'Sum of (x_i − x̄)² over the samples. If this is 0 the features have no spread and the slope is undefined.' },
+      Sxy: { label: 'Feature–target covariance sum', unit: '', display: '', symbol: 'Sxy', desc: 'Sum of (x_i − x̄)(y_i − ȳ). Negative means the target falls as the feature rises.' },
+      Syy: { label: 'Spread of the target', unit: '', display: '', symbol: 'Syy', desc: 'Sum of (y_i − ȳ)²: the total variance of the target, i.e. the SSE of a model that just predicts the mean.' },
+      n: { label: 'Number of labelled samples', unit: '', display: '', symbol: 'n', desc: 'How many labelled (x, y) pairs went into the fit. At least 2 are needed.', integer: true, min: 2, positive: true },
+      beta_1: { label: 'Slope', unit: '', display: '', symbol: 'β₁', desc: 'Change in the predicted target per unit of the feature.' },
+      beta_0: { label: 'Intercept', unit: '', display: '', symbol: 'β₀', desc: 'Predicted target when the feature is zero.' },
+      y_hat: { label: 'Prediction', unit: '', display: '', symbol: 'ŷ', desc: 'The fitted value of the target at x_q.' },
+      SSE: { label: 'Residual sum of squares', unit: '', display: '', symbol: 'SSE', desc: 'Total squared error of the fit over the training samples.', min: 0 },
+      RMSE: { label: 'Root mean squared error', unit: '', display: '', symbol: 'RMSE', desc: 'SSE per sample, square-rooted: the typical size of one residual, in target-score units.', min: 0 }
     },
     constants: {},
     equations: [

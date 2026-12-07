@@ -50,6 +50,8 @@
         "Scale length and gene count by 1/0.60 directly; the mean gene length is invariant."
       ],
       "topicIds": ["omics-and-microbiomes"],
+      "examIds": ["ex-i10", "ex-i11"],
+      "quizIds": [],
       "formulaIds": ["bio5-f-omics-and-microbiomes-average-gene-length"]
     },
     {
@@ -102,6 +104,8 @@
         "Count in decades: each doubling adds log10(2) = 0.301 to log10(N), so 5 / 0.301 = 16.6 doublings."
       ],
       "topicIds": ["omics-and-microbiomes"],
+      "examIds": ["ex-i10", "ex-i11"],
+      "quizIds": [],
       "formulaIds": ["bio5-f-omics-and-microbiomes-number-of-doublings"]
     },
     {
@@ -154,6 +158,8 @@
         "Soil-mass route: colonies per gram = 143 / 0.10 mL x 10 mL/g x 10^3 (dilution) = 1.4 x 10^7 CFU/g, then convert back to CFU/ml."
       ],
       "topicIds": ["omics-and-microbiomes"],
+      "examIds": ["ex-i10", "ex-i11"],
+      "quizIds": [],
       "formulaIds": ["bio5-f-omics-and-microbiomes-plate-count-anomaly"]
     }
   ]

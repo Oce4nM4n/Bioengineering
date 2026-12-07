@@ -44,87 +44,87 @@
         "title": "Other concepts you need to know about qualitatively and which are treated in the lecture",
         "items": [
           {
-            "id": "ex-i01",
+            "id": "ex-i-qual-01",
             "label": "1.",
             "text": "What are genotype and phenotype of an organism?"
           },
           {
-            "id": "ex-i02",
+            "id": "ex-i-qual-02",
             "label": "2.",
             "text": "What is the principal direction of information flow in the central dogma of molecular biology and how do the individual steps work?"
           },
           {
-            "id": "ex-i03",
+            "id": "ex-i-qual-03",
             "label": "3.",
             "text": "What is the role/significance of the DNA double strand structure?"
           },
           {
-            "id": "ex-i04",
+            "id": "ex-i-qual-04",
             "label": "4.",
             "text": "By what mechanism is the DNA compacted such that it fits into the nucleus?"
           },
           {
-            "id": "ex-i05",
+            "id": "ex-i-qual-05",
             "label": "5.",
             "text": "What is the principle of the PCR reaction and what is it used for? Be able to perform some simple calculation on exponential amplification of a piece of DNA by PCR."
           },
           {
-            "id": "ex-i06",
+            "id": "ex-i-qual-06",
             "label": "6.",
             "text": "What are the overall ideas behind DNA sequencing by synthesis and nanopore DNA sequencing?"
           },
           {
-            "id": "ex-i07",
+            "id": "ex-i-qual-07",
             "label": "7.",
             "text": "What is the chemical difference between DNA and RNA? Be able to recognize the difference from a molecular structure."
           },
           {
-            "id": "ex-i08",
+            "id": "ex-i-qual-08",
             "label": "8.",
             "text": "What are the different roles and chemical properties of DNA and RNA in an organism?"
           },
           {
-            "id": "ex-i09",
+            "id": "ex-i-qual-09",
             "label": "9.",
             "text": "What happens in translation? What is the ribosome?"
           },
           {
-            "id": "ex-i10",
+            "id": "ex-i-qual-10",
             "label": "10.",
             "text": "How many different amino acids are used to make proteins? How are they encoded by nucleotides in RNA?"
           },
           {
-            "id": "ex-i11",
+            "id": "ex-i-qual-11",
             "label": "11.",
             "text": "What is kinetic proof reading and why does it exist?"
           },
           {
-            "id": "ex-i12",
+            "id": "ex-i-qual-12",
             "label": "12.",
             "text": "Why does gene expression need to be regulated?"
           },
           {
-            "id": "ex-i13",
+            "id": "ex-i-qual-13",
             "label": "13.",
             "text": "What are transcription factors?"
           },
           {
-            "id": "ex-i14",
+            "id": "ex-i-qual-14",
             "label": "14.",
             "text": "What is an operon? How does the lac operon work (schematically)?"
           },
           {
-            "id": "ex-i15",
+            "id": "ex-i-qual-15",
             "label": "15.",
             "text": "What are epigenetic modifications?"
           },
           {
-            "id": "ex-i16",
+            "id": "ex-i-qual-16",
             "label": "16.",
             "text": "What are advantages and disadvantages of DNA as a data storage medium?"
           },
           {
-            "id": "ex-i17",
+            "id": "ex-i-qual-17",
             "label": "17.",
             "text": "What is CRISPR-Cas and what is it used for?"
           }

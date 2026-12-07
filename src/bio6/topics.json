@@ -14,7 +14,7 @@
       "Module framing: AI turns biology into an engineering discipline",
       "AI in Biosciences: applications map and the PROTEIN embedding pipeline"
     ],
-    "evidence": "2 of the 14 live polls (P01, P02 on AI in biology and its relevance) touch it; no exam-list item, so medium.",
+    "evidence": "P01 and P02 touch it; it carries no ex-q exam-list item of its own (the framing thesis underpins all 16 exam items), so medium. Four practice questions (bio6-q-ai-in-biology-framing-1..4) drill genome information and sequence space.",
     "formulaIds": [
       "bio6-f-ai-in-biology-framing-genome-information",
       "bio6-f-ai-in-biology-framing-sequence-space"
@@ -25,16 +25,22 @@
       "bio6-e-ai-in-biology-framing-3"
     ],
     "calculatorIds": [
-      "genome-information-calculator",
-      "structure-score-calculator"
+      "genome-information-calculator"
     ],
     "simIds": [],
+    "polls": [
+      { "id": "P01", "rendered": true },
+      { "id": "P02", "rendered": true }
+    ],
     "examIds": [
       "bio6-q-ai-in-biology-framing-1",
       "bio6-q-ai-in-biology-framing-2",
       "bio6-q-ai-in-biology-framing-3",
       "bio6-q-ai-in-biology-framing-4"
-    ]
+    ],
+    "examListIds": [],
+    "neverQuantified": true,
+    "neverPractised": false
   },
   {
     "id": "omics-and-big-data",
@@ -69,16 +75,24 @@
       "bio6-e-omics-and-big-data-2",
       "bio6-e-omics-and-big-data-3"
     ],
-    "calculatorIds": [
-      "genome-information-calculator"
-    ],
+    "calculatorIds": [],
     "simIds": [],
+    "polls": [
+      { "id": "P03", "rendered": false },
+      { "id": "P04", "rendered": false }
+    ],
     "examIds": [
       "bio6-q-omics-and-big-data-1",
       "bio6-q-omics-and-big-data-2",
       "bio6-q-omics-and-big-data-3",
       "bio6-q-omics-and-big-data-4"
-    ]
+    ],
+    "examListIds": [
+      "ex-q02",
+      "ex-q04"
+    ],
+    "neverQuantified": true,
+    "neverPractised": true
   },
   {
     "id": "ml-foundations-and-methods",
@@ -112,12 +126,23 @@
     "simIds": [
       "overfitting-lab-sim"
     ],
+    "polls": [
+      { "id": "P08", "rendered": true }
+    ],
     "examIds": [
       "bio6-q-ml-foundations-and-methods-1",
       "bio6-q-ml-foundations-and-methods-2",
       "bio6-q-ml-foundations-and-methods-3",
       "bio6-q-ml-foundations-and-methods-4"
-    ]
+    ],
+    "examListIds": [
+      "ex-q08",
+      "ex-q09",
+      "ex-q11",
+      "ex-q12"
+    ],
+    "neverQuantified": true,
+    "neverPractised": false
   },
   {
     "id": "model-training-and-validation",
@@ -153,12 +178,23 @@
     "simIds": [
       "overfitting-lab-sim"
     ],
+    "polls": [
+      { "id": "P05", "rendered": true },
+      { "id": "P06", "rendered": true },
+      { "id": "P09", "rendered": true }
+    ],
     "examIds": [
       "bio6-q-model-training-and-validation-1",
       "bio6-q-model-training-and-validation-2",
       "bio6-q-model-training-and-validation-3",
       "bio6-q-model-training-and-validation-4"
-    ]
+    ],
+    "examListIds": [
+      "ex-q13",
+      "ex-q14"
+    ],
+    "neverQuantified": true,
+    "neverPractised": false
   },
   {
     "id": "neural-networks-for-biology",
@@ -192,11 +228,21 @@
     "simIds": [
       "overfitting-lab-sim"
     ],
+    "polls": [
+      { "id": "P07", "rendered": true }
+    ],
     "examIds": [
       "bio6-q-neural-networks-for-biology-1",
       "bio6-q-neural-networks-for-biology-2",
       "bio6-q-neural-networks-for-biology-3"
-    ]
+    ],
+    "examListIds": [
+      "ex-q03",
+      "ex-q07",
+      "ex-q12"
+    ],
+    "neverQuantified": true,
+    "neverPractised": false
   },
   {
     "id": "protein-structure-prediction",
@@ -233,12 +279,25 @@
       "structure-score-calculator"
     ],
     "simIds": [],
+    "polls": [
+      { "id": "P10", "rendered": true },
+      { "id": "P11", "rendered": true },
+      { "id": "P12", "rendered": true }
+    ],
     "examIds": [
       "bio6-q-protein-structure-prediction-1",
       "bio6-q-protein-structure-prediction-2",
       "bio6-q-protein-structure-prediction-3",
       "bio6-q-protein-structure-prediction-4"
-    ]
+    ],
+    "examListIds": [
+      "ex-q01",
+      "ex-q03",
+      "ex-q05",
+      "ex-q06"
+    ],
+    "neverQuantified": true,
+    "neverPractised": false
   },
   {
     "id": "transformers-and-attention",
@@ -269,12 +328,20 @@
       "attention-calculator"
     ],
     "simIds": [],
+    "polls": [
+      { "id": "P13", "rendered": true }
+    ],
     "examIds": [
       "bio6-q-transformers-and-attention-1",
       "bio6-q-transformers-and-attention-2",
       "bio6-q-transformers-and-attention-3",
       "bio6-q-transformers-and-attention-4"
-    ]
+    ],
+    "examListIds": [
+      "ex-q15"
+    ],
+    "neverQuantified": true,
+    "neverPractised": false
   },
   {
     "id": "diffusion-and-generative-models",
@@ -293,7 +360,7 @@
       "Generative image AI and the denoising-diffusion idea",
       "RFdiffusion: coupling structure prediction to generative diffusion"
     ],
-    "evidence": "Named once in the exam list (E16, how a denoising diffusion model operates) and by no poll; exam-analysis lists RFdiffusion and de novo design as zero coverage, so medium.",
+    "evidence": "Named once in the exam list (E16, how a denoising diffusion model operates) and by no poll; ex-q16 maps here, so medium.",
     "formulaIds": [
       "bio6-f-diffusion-and-generative-models-forward-diffusion",
       "bio6-f-diffusion-and-generative-models-reverse-step"
@@ -303,14 +370,22 @@
       "bio6-e-diffusion-and-generative-models-2",
       "bio6-e-diffusion-and-generative-models-3"
     ],
-    "calculatorIds": [],
+    "calculatorIds": [
+      "forward-diffusion-calculator",
+      "reverse-diffusion-step-calculator"
+    ],
     "simIds": [],
     "examIds": [
       "bio6-q-diffusion-and-generative-models-1",
       "bio6-q-diffusion-and-generative-models-2",
       "bio6-q-diffusion-and-generative-models-3",
       "bio6-q-diffusion-and-generative-models-4"
-    ]
+    ],
+    "examListIds": [
+      "ex-q16"
+    ],
+    "neverQuantified": true,
+    "neverPractised": false
   },
   {
     "id": "de-novo-design-and-therapeutics",
@@ -359,7 +434,10 @@
       "bio6-q-de-novo-design-and-therapeutics-2",
       "bio6-q-de-novo-design-and-therapeutics-3",
       "bio6-q-de-novo-design-and-therapeutics-4"
-    ]
+    ],
+    "examListIds": [],
+    "neverQuantified": true,
+    "neverPractised": true
   },
   {
     "id": "quantum-computing-ethics-and-outlook",
@@ -389,15 +467,25 @@
       "bio6-e-quantum-computing-ethics-and-outlook-2",
       "bio6-e-quantum-computing-ethics-and-outlook-3"
     ],
-    "calculatorIds": [],
+    "calculatorIds": [
+      "circuit-success-probability-calculator"
+    ],
     "simIds": [
       "quantum-circuit-sim"
+    ],
+    "polls": [
+      { "id": "P14", "rendered": false }
     ],
     "examIds": [
       "bio6-q-quantum-computing-ethics-and-outlook-1",
       "bio6-q-quantum-computing-ethics-and-outlook-2",
       "bio6-q-quantum-computing-ethics-and-outlook-3",
       "bio6-q-quantum-computing-ethics-and-outlook-4"
-    ]
+    ],
+    "examListIds": [
+      "ex-q10"
+    ],
+    "neverQuantified": true,
+    "neverPractised": true
   }
 ]

@@ -28,9 +28,15 @@
       "bio4-e-mutation-and-genetic-code-3"
     ],
     "calculatorIds": [
-      "mutation-effect-calculator"
+      "mutation-effect-calculator",
+      "morphogen-gradient-calculator"
     ],
     "simIds": [],
+    "examListIds": [
+      "ex-i01",
+      "ex-i07",
+      "ex-i08"
+    ],
     "examIds": [
       "bio4-q-mutation-and-genetic-code-1",
       "bio4-q-mutation-and-genetic-code-2",
@@ -73,6 +79,12 @@
       "gene-pool-and-selection-calculator"
     ],
     "simIds": [],
+    "examListIds": [
+      "ex-i04",
+      "ex-i05",
+      "ex-i08",
+      "ex-i13"
+    ],
     "examIds": [
       "bio4-q-darwinian-framework-1",
       "bio4-q-darwinian-framework-2",
@@ -113,6 +125,12 @@
       "gwas-and-heritability-calculator"
     ],
     "simIds": [],
+    "examListIds": [
+      "ex-i06",
+      "ex-i09",
+      "ex-i10",
+      "ex-i11"
+    ],
     "examIds": [
       "bio4-q-sources-of-genetic-variability-1",
       "bio4-q-sources-of-genetic-variability-2",
@@ -150,6 +168,10 @@
       "needleman-wunsch-calculator"
     ],
     "simIds": [],
+    "examListIds": [
+      "ex-i02",
+      "ex-i03"
+    ],
     "examIds": [
       "bio4-q-molecular-phylogenetics-1",
       "bio4-q-molecular-phylogenetics-2",
@@ -188,9 +210,16 @@
       "bio4-e-viruses-2",
       "bio4-e-viruses-3"
     ],
-    "calculatorIds": [],
+    "calculatorIds": [
+      "ec50-fold-shift-calculator"
+    ],
     "simIds": [
       "immune-escape-simulator"
+    ],
+    "examListIds": [
+      "ex-i14",
+      "ex-i15",
+      "ex-i16"
     ],
     "examIds": [
       "bio4-q-viruses-1",
@@ -230,9 +259,15 @@
       "bio4-e-laboratory-evolution-2",
       "bio4-e-laboratory-evolution-3"
     ],
-    "calculatorIds": [],
+    "calculatorIds": [
+      "generations-per-transfer-calculator",
+      "folding-free-energy-shift-calculator"
+    ],
     "simIds": [
       "selection-search-simulator"
+    ],
+    "examListIds": [
+      "ex-i12"
     ],
     "examIds": [
       "bio4-q-laboratory-evolution-1",
@@ -272,9 +307,16 @@
       "bio4-e-biodiversity-and-mass-extinction-2",
       "bio4-e-biodiversity-and-mass-extinction-3"
     ],
-    "calculatorIds": [],
+    "calculatorIds": [
+      "standing-biomass-calculator",
+      "background-extinction-rate-calculator"
+    ],
     "simIds": [
       "planetary-pressure-simulator"
+    ],
+    "examListIds": [
+      "ex-i17",
+      "ex-i19"
     ],
     "examIds": [
       "bio4-q-biodiversity-and-mass-extinction-1",
@@ -312,9 +354,17 @@
       "bio4-e-ecosystem-engineering-2",
       "bio4-e-ecosystem-engineering-3"
     ],
-    "calculatorIds": [],
+    "calculatorIds": [
+      "gene-drive-transmission-calculator"
+    ],
     "simIds": [
       "gene-drive-sweep-simulator"
+    ],
+    "examListIds": [
+      "ex-i18",
+      "ex-i20",
+      "ex-i21",
+      "ex-i24"
     ],
     "examIds": [
       "bio4-q-ecosystem-engineering-1",
@@ -348,9 +398,15 @@
       "bio4-e-agriculture-and-planetary-cycles-2",
       "bio4-e-agriculture-and-planetary-cycles-3"
     ],
-    "calculatorIds": [],
+    "calculatorIds": [
+      "methane-one-box-budget-calculator"
+    ],
     "simIds": [
       "planetary-pressure-simulator"
+    ],
+    "examListIds": [
+      "ex-i22",
+      "ex-i23"
     ],
     "examIds": [
       "bio4-q-agriculture-and-planetary-cycles-1",
@@ -397,11 +453,15 @@
       "bio4-e-designing-biology-and-governance-2",
       "bio4-e-designing-biology-and-governance-3"
     ],
-    "calculatorIds": [],
+    "calculatorIds": [
+      "ga-selection-mutation-calculator"
+    ],
     "simIds": [
       "gene-drive-sweep-simulator",
       "selection-search-simulator"
     ],
+    "examListIds": [],
+    "examinable": false,
     "examIds": [
       "bio4-q-designing-biology-and-governance-1",
       "bio4-q-designing-biology-and-governance-2",

@@ -7,7 +7,7 @@
     id: 'methanisation-stoichiometry-calculator',
     name: 'Methanisation stoichiometry',
     topic: 'Microbial metabolism',
-    topicIds: ['metabolism'],
+    topicIds: ['microbial-metabolism'],
     description:
       'Computes stoichiometric amounts for CO₂ + 4H₂ → CH₄ + 2H₂O: n_H₂ = 4·n_CO₂, n_CH₄ = n_CO₂, n_H₂O = 2·n_CO₂. Solves for any species amount from any other.',
     variables: {

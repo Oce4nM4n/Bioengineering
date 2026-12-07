@@ -120,7 +120,7 @@
         "Get (c) as a rate directly: 2,400 nt per minute divided by 4,954 nt per transcript = 0.484 transcripts per minute, instead of taking the reciprocal of the time."
       ],
       "topicIds": ["gene-regulation"],
-      "formulaIds": []
+      "formulaIds": ["bio2-f-gene-regulation-lac-operon-and-gate"]
     },
     {
       "id": "bio2-e-gene-regulation-3",

@@ -2,6 +2,7 @@
   "formulas": [
     {
       "id": "bio4-f-molecular-phylogenetics-needleman-wunsch",
+      "referenceOnly": true,
       "name": "Needleman-Wunsch global alignment score",
       "priority": "high",
       "latex": "S_{ij}=\\max\\bigl\\{S_{i-1,j-1}+s(a_i,b_j),\\;S_{i-1,j}+g,\\;S_{i,j-1}+g\\bigr\\}",
@@ -46,6 +47,7 @@
     },
     {
       "id": "bio4-f-molecular-phylogenetics-molecular-clock",
+      "referenceOnly": true,
       "name": "Molecular clock: % amino-acid change versus divergence time",
       "priority": "high",
       "latex": "c = k\\,t \\qquad\\Longleftrightarrow\\qquad t = \\frac{c}{k} = \\frac{d}{2\\,\\mu}",

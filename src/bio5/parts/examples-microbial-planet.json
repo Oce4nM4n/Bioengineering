@@ -43,6 +43,8 @@
         "Report an effective richness H' = e^H: 3.60 taxa for core A and 3.90 for core B."
       ],
       "topicIds": ["microbial-planet"],
+      "examIds": ["ex-i01"],
+      "quizIds": ["BIO5-10", "BIO5-11", "BIO5-12"],
       "formulaIds": ["bio5-f-microbial-planet-shannon-diversity"]
     },
     {
@@ -91,6 +93,8 @@
         "Check (c) with logs: n = log2(10^13 / 2.98 x 10^5) = log2(3.356 x 10^7) = 25.0, confirming the inoculum."
       ],
       "topicIds": ["microbial-planet"],
+      "examIds": ["ex-i01"],
+      "quizIds": ["BIO5-10", "BIO5-11", "BIO5-12"],
       "formulaIds": ["bio5-f-microbial-planet-binary-fission-doublings"]
     },
     {
@@ -140,6 +144,8 @@
         "Work from the culturable fraction: 1.2 x 10^4 / 6.0 x 10^5 = 2% culturable, so the total is 1/0.02 = 50 times the colony count."
       ],
       "topicIds": ["microbial-planet"],
+      "examIds": ["ex-i01"],
+      "quizIds": ["BIO5-10", "BIO5-11", "BIO5-12"],
       "formulaIds": ["bio5-f-microbial-planet-chao1-richness"]
     }
   ]

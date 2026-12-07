@@ -1,0 +1,52 @@
+{
+  "glossary": [
+    {
+      "term": "turgor pressure",
+      "definition": "The pressure a walled cell (plant, fungus, bacterium) builds against its cell wall when water enters by osmosis in a hypotonic bath. It is the difference between the cell's internal osmotic pressure and the bath's osmotic pressure once the wall stops further swelling.",
+      "topicIds": ["osmosis"],
+      "formulaIds": ["bio1-f-osmosis-ideal", "bio1-f-osmosis-u-tube"],
+      "exampleIds": ["bio1-e-osmosis-1"],
+      "simIds": ["bio1-cell-tonicity"]
+    },
+    {
+      "term": "dissipative structures",
+      "definition": "Ordered, steady-state structures that exist only because a system continuously dissipates energy; named by Prigogine for systems like living cells that stay far from thermodynamic equilibrium by exporting entropy as heat.",
+      "topicIds": ["energy-and-dissipation"],
+      "formulaIds": ["bio1-f-energy-and-dissipation-entropy-production"],
+      "exampleIds": ["bio1-e-energy-and-dissipation-2"],
+      "simIds": []
+    },
+    {
+      "term": "Turing pattern",
+      "definition": "A self-organised spatial pattern (stripes or spots) that emerges when an autocatalytic reaction is coupled to differential diffusion — an activator that self-amplifies slowly and an inhibitor that spreads faster. Diffusion alone smooths; with the right feedback it creates structure.",
+      "topicIds": ["diffusion"],
+      "formulaIds": ["bio1-f-diffusion-fick-law"],
+      "exampleIds": ["bio1-e-diffusion-3"],
+      "simIds": ["bio1-turing-pattern"]
+    },
+    {
+      "term": "van 't Hoff factor",
+      "definition": "The number of particles a dissolved formula unit produces in solution (i = 2 for NaCl → Na⁺ + Cl⁻, i = 1 for glucose). It multiplies the particle concentration in the osmotic pressure formula Π = i c R T.",
+      "topicIds": ["osmosis"],
+      "formulaIds": ["bio1-f-osmosis-ideal"],
+      "exampleIds": ["bio1-e-osmosis-1"],
+      "simIds": []
+    },
+    {
+      "term": "allometric scaling",
+      "definition": "A power-law relation Y = Y₀Mᵇ linking a biological property Y to body mass M, with exponent b ≈ 0.75 for flow and metabolic rates and b ≈ 1 for volumes. It explains why larger animals are not just scaled-up smaller ones.",
+      "topicIds": ["physical-constraints-and-biomimicry"],
+      "formulaIds": ["bio1-f-physical-constraints-and-biomimicry-allometric-law"],
+      "exampleIds": ["bio1-e-physical-constraints-and-biomimicry-2"],
+      "simIds": []
+    },
+    {
+      "term": "RNA world",
+      "definition": "The hypothesis that early life used RNA both as its genome (storing information) and as its catalyst (performing chemistry), solving the chicken-and-egg problem of which came first, DNA or protein. Supported by the all-RNA active centre of the ribosome.",
+      "topicIds": ["origin-of-life"],
+      "formulaIds": ["bio1-f-origin-of-life-autocatalytic-growth"],
+      "exampleIds": ["bio1-e-origin-of-life-1"],
+      "simIds": []
+    }
+  ]
+}

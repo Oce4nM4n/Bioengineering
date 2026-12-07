@@ -65,6 +65,8 @@
         "For (b) set L = 250 µm and ask what time gives that depth; it is the same expression t ~ L²/D with L and t swapped."
       ],
       "topicIds": ["biofilms"],
+      "examIds": ["ex-i15"],
+      "quizIds": ["BIO5-14", "BIO5-15", "BIO5-16", "BIO5-17"],
       "formulaIds": ["bio5-f-biofilms-diffusion-time"]
     },
     {
@@ -139,6 +141,8 @@
         "Work forward from the minimum with N = N_min × 10^Δ instead of backward from N_0."
       ],
       "topicIds": ["biofilms"],
+      "examIds": ["ex-i15"],
+      "quizIds": ["BIO5-14", "BIO5-15", "BIO5-16", "BIO5-17"],
       "formulaIds": ["bio5-f-biofilms-log-reduction"]
     },
     {
@@ -218,6 +222,8 @@
         "Use the overall corrosion-cell reaction 4Fe + 8H⁺ → 4Fe²⁺ + 4H₂ for the anode/cathode part and add the SRB and precipitation steps separately."
       ],
       "topicIds": ["biofilms"],
+      "examIds": ["ex-i15"],
+      "quizIds": ["BIO5-14", "BIO5-15", "BIO5-16", "BIO5-17"],
       "formulaIds": ["bio5-f-biofilms-mic-corrosion-cell"]
     }
   ]

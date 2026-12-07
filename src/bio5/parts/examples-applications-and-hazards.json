@@ -59,6 +59,8 @@
         "Compute the titre per mL first (yield per cell x cells per mL) and multiply by the 5000 mL volume."
       ],
       "topicIds": ["applications-and-hazards"],
+      "examIds": ["ex-i07", "ex-i08", "ex-i09"],
+      "quizIds": [],
       "formulaIds": ["bio5-f-applications-and-hazards-batch-growth-kinetics"]
     },
     {
@@ -115,6 +117,8 @@
         "Solve t = ln(N/N_0)/mu directly with mu = 0.866 h^-1."
       ],
       "topicIds": ["applications-and-hazards"],
+      "examIds": ["ex-i07", "ex-i08", "ex-i09"],
+      "quizIds": [],
       "formulaIds": ["bio5-f-applications-and-hazards-generations-and-target-time", "bio5-f-applications-and-hazards-batch-growth-kinetics"]
     },
     {
@@ -175,6 +179,8 @@
         "Size the extra harvest from the shortfall: each extra kg of harvest yields 0.75 kg delivered, so 2.0 x 10^4/0.75 = 2.67 x 10^4 kg extra."
       ],
       "topicIds": ["applications-and-hazards"],
+      "examIds": ["ex-i07", "ex-i08", "ex-i09"],
+      "quizIds": [],
       "formulaIds": ["bio5-f-applications-and-hazards-post-harvest-food-loss"]
     }
   ]

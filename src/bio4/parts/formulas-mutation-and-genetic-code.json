@@ -2,6 +2,7 @@
   "formulas": [
     {
       "id": "bio4-f-mutation-and-genetic-code-morphogen-threshold",
+      "referenceOnly": true,
       "name": "Morphogen gradient and threshold positions (French flag)",
       "priority": "high",
       "latex": "C(x) = C_0 \\exp\\left(-\\frac{x}{\\lambda}\\right), \\qquad x_{th} = \\lambda \\ln\\left(\\frac{C_0}{C_{th}}\\right)",
@@ -94,6 +95,7 @@
     },
     {
       "id": "bio4-f-mutation-and-genetic-code-carbon14-decay",
+      "referenceOnly": true,
       "name": "Radioactive decay of 14C in DNA",
       "priority": "medium",
       "latex": "N_{dec} = N_0 \\left(1 - 2^{-t/t_{1/2}}\\right), \\qquad N(t) = N_0\\, 2^{-t/t_{1/2}}",

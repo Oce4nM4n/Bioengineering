@@ -1,0 +1,172 @@
+{
+  "glossary": [
+    {
+      "term": "allele",
+      "definition": "One of the alternative forms of a gene at a given locus; a diploid individual carries two copies (one per homologous chromosome), which may be identical (homozygous) or different (heterozygous).",
+      "topicIds": ["darwinian-framework"],
+      "formulaIds": [],
+      "exampleIds": ["bio4-e-darwinian-framework-2"],
+      "simIds": []
+    },
+    {
+      "term": "gene pool",
+      "definition": "The complete set of distinct alleles at all loci present in a population; evolution is measured as a change in allele frequencies across the gene pool over generations.",
+      "topicIds": ["darwinian-framework"],
+      "formulaIds": [],
+      "exampleIds": ["bio4-e-darwinian-framework-2"],
+      "simIds": []
+    },
+    {
+      "term": "Hardy-Weinberg equilibrium",
+      "definition": "The null model in which allele and genotype frequencies stay constant across generations when no selection, mutation, drift, migration or non-random mating acts (p² + 2pq + q² = 1). Departures signal evolution.",
+      "topicIds": ["darwinian-framework"],
+      "formulaIds": ["bio4-f-darwinian-framework-hardy-weinberg"],
+      "exampleIds": ["bio4-e-darwinian-framework-2"],
+      "simIds": []
+    },
+    {
+      "term": "genetic code",
+      "definition": "The set of rules mapping each three-base codon on mRNA to an amino acid (or stop). It is nearly universal, degenerate (most amino acids have multiple codons) and read from a fixed start codon in triplets.",
+      "topicIds": ["mutation-and-genetic-code"],
+      "formulaIds": ["bio4-f-mutation-and-genetic-code-reading-frame"],
+      "exampleIds": ["bio4-e-mutation-and-genetic-code-1"],
+      "simIds": []
+    },
+    {
+      "term": "frameshift mutation",
+      "definition": "An insertion or deletion of a number of bases not divisible by three, which rewrites every downstream codon and usually truncates the protein at an early stop codon.",
+      "topicIds": ["mutation-and-genetic-code"],
+      "formulaIds": ["bio4-f-mutation-and-genetic-code-reading-frame"],
+      "exampleIds": ["bio4-e-mutation-and-genetic-code-1"],
+      "simIds": []
+    },
+    {
+      "term": "LUCA",
+      "definition": "Last Universal Common Ancestor: the hypothetical population from which all extant life descends, supported by shared genetic code, conserved genes and rRNA sequence homology.",
+      "topicIds": ["molecular-phylogenetics"],
+      "formulaIds": [],
+      "exampleIds": ["bio4-e-molecular-phylogenetics-3"],
+      "simIds": []
+    },
+    {
+      "term": "Baltimore groups",
+      "definition": "David Baltimore's classification of viruses into seven groups (I dsDNA, II ssDNA, III dsRNA, IV (+)ssRNA, V (-)ssRNA, VI ssRNA-RT, VII dsDNA-RT) by genome type and mRNA-production route.",
+      "topicIds": ["viruses"],
+      "formulaIds": [],
+      "exampleIds": ["bio4-e-viruses-3"],
+      "simIds": []
+    },
+    {
+      "term": "Needleman-Wunsch alignment",
+      "definition": "A global dynamic-programming sequence alignment (match +1, mismatch -1, gap -1) whose final matrix cell gives the alignment score and whose traceback yields the alignment used to build distance trees.",
+      "topicIds": ["molecular-phylogenetics"],
+      "formulaIds": ["bio4-f-molecular-phylogenetics-needleman-wunsch"],
+      "exampleIds": ["bio4-e-molecular-phylogenetics-1"],
+      "simIds": []
+    },
+    {
+      "term": "molecular clock",
+      "definition": "The observation that some proteins accumulate substitutions at a roughly constant rate (e.g. fibrinopeptides 1.8 MY, haemoglobin 3.4 MY, cytochrome c 20.0 MY), used to date divergence times.",
+      "topicIds": ["molecular-phylogenetics"],
+      "formulaIds": ["bio4-f-molecular-phylogenetics-molecular-clock"],
+      "exampleIds": ["bio4-e-molecular-phylogenetics-2"],
+      "simIds": []
+    },
+    {
+      "term": "horizontal gene transfer (HGT)",
+      "definition": "The movement of genetic material between organisms other than parent-to-offspring, via transposons, viruses or direct uptake; a major source of within-population genetic diversity.",
+      "topicIds": ["sources-of-genetic-variability"],
+      "formulaIds": [],
+      "exampleIds": ["bio4-e-sources-of-genetic-variability-1"],
+      "simIds": []
+    },
+    {
+      "term": "genome-wide association study (GWAS)",
+      "definition": "A study that compares allele frequencies at many SNPs across cases and controls (Manhattan plot, Bonferroni correction) to find loci associated with a trait.",
+      "topicIds": ["sources-of-genetic-variability"],
+      "formulaIds": ["bio4-f-sources-of-genetic-variability-gwas-z-test", "bio4-f-sources-of-genetic-variability-manhattan-bonferroni"],
+      "exampleIds": ["bio4-e-sources-of-genetic-variability-2"],
+      "simIds": []
+    },
+    {
+      "term": "heritability",
+      "definition": "The fraction of phenotypic variance in a population attributable to genetic variance (narrow-sense h² = additive genetic variance / total phenotypic variance); high heritability does not imply a trait is fixed.",
+      "topicIds": ["sources-of-genetic-variability"],
+      "formulaIds": ["bio4-f-sources-of-genetic-variability-heritability"],
+      "exampleIds": ["bio4-e-sources-of-genetic-variability-3"],
+      "simIds": []
+    },
+    {
+      "term": "gene drive",
+      "definition": "A genetic element that biases its own inheritance above the Mendelian 50 % baseline using site-specific cleavage and homology-directed repair, allowing rapid spread through a population.",
+      "topicIds": ["ecosystem-engineering"],
+      "formulaIds": ["bio4-f-ecosystem-engineering-gene-drive-transmission"],
+      "exampleIds": ["bio4-e-ecosystem-engineering-1"],
+      "simIds": ["gene-drive-sweep-simulator"]
+    },
+    {
+      "term": "de-extinction",
+      "definition": "Proposed ecological restoration of an extinct species (e.g. tasmanian tiger, mammoth); justified as ecosystem engineering but limited by ancient-DNA degradation and the need for surrogate carriers.",
+      "topicIds": ["ecosystem-engineering"],
+      "formulaIds": [],
+      "exampleIds": ["bio4-e-ecosystem-engineering-2"],
+      "simIds": []
+    },
+    {
+      "term": "genetic engineering",
+      "definition": "Direct modification of an organism's genome using recombinant DNA, gene editing or synthetic constructs, as distinct from selective breeding which acts on existing variation over generations.",
+      "topicIds": ["ecosystem-engineering"],
+      "formulaIds": [],
+      "exampleIds": ["bio4-e-ecosystem-engineering-3"],
+      "simIds": []
+    },
+    {
+      "term": "eutrophication",
+      "definition": "Excess nitrogen (chiefly from Haber-Bosch fertilizer) entering water bodies, driving algal blooms, oxygen depletion and dead zones.",
+      "topicIds": ["agriculture-and-planetary-cycles"],
+      "formulaIds": [],
+      "exampleIds": ["bio4-e-agriculture-and-planetary-cycles-1"],
+      "simIds": ["planetary-pressure-simulator"]
+    },
+    {
+      "term": "standing biomass",
+      "definition": "The total mass of living material in an area at a given time; Earth's biomass partitions roughly 450/70/12/7/4/2/0.2 Gt C across plants, bacteria, fungi, animals, protists, archaea and viruses.",
+      "topicIds": ["biodiversity-and-mass-extinction"],
+      "formulaIds": ["bio4-f-biodiversity-and-mass-extinction-standing-biomass"],
+      "exampleIds": ["bio4-e-biodiversity-and-mass-extinction-1"],
+      "simIds": ["planetary-pressure-simulator"]
+    },
+    {
+      "term": "background extinction rate",
+      "definition": "The normal rate of species loss absent human pressure, about 2 species per million species per year; current losses vastly exceed it, signalling the sixth mass extinction.",
+      "topicIds": ["biodiversity-and-mass-extinction"],
+      "formulaIds": ["bio4-f-biodiversity-and-mass-extinction-background-extinction-rate"],
+      "exampleIds": ["bio4-e-biodiversity-and-mass-extinction-2"],
+      "simIds": []
+    },
+    {
+      "term": "adaptive laboratory evolution (ALE)",
+      "definition": "Experimental evolution in which populations are propagated under a defined selective regime (e.g. the Lenski LTEE: ~12 populations, 1 % daily transfers, ~2,500 generations/yr) to improve a trait.",
+      "topicIds": ["laboratory-evolution"],
+      "formulaIds": [],
+      "exampleIds": ["bio4-e-laboratory-evolution-1"],
+      "simIds": ["selection-search-simulator"]
+    },
+    {
+      "term": "synthetic minimal genome",
+      "definition": "A bacterium built with the smallest gene set needed for autonomous life; JCVI's synthetic cell reduced a genome from about 1,079 kb / 901 genes to 531 kb / 473 genes.",
+      "topicIds": ["designing-biology-and-governance"],
+      "formulaIds": [],
+      "exampleIds": ["bio4-e-designing-biology-and-governance-1"],
+      "simIds": []
+    },
+    {
+      "term": "gene editing",
+      "definition": "Precise modification of a genomic locus (e.g. CRISPR-based cut and repair) used to correct mutations, knock out genes or insert new sequences.",
+      "topicIds": ["ecosystem-engineering"],
+      "formulaIds": [],
+      "exampleIds": ["bio4-e-ecosystem-engineering-3"],
+      "simIds": []
+    }
+  ]
+}

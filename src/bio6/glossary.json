@@ -1,0 +1,102 @@
+{
+  "glossary": [
+    {
+      "id": "glossary-bio6-hinge-loss",
+      "term": "Hinge loss",
+      "module": "bio6",
+      "topicIds": ["ml-foundations-and-methods"],
+      "definition": "The hinge loss of one sample in a soft-margin SVM is L = max(0, 1 − y·f), where y ∈ {+1,−1} is the class label and f = wᵀx + b is the functional margin. Points correctly classified outside the margin (y·f ≥ 1) incur zero loss; points inside the margin or misclassified incur a penalty that grows linearly with how far they fall short of the margin. Clipped at zero so that safely classified samples contribute nothing to the objective.",
+      "summary": "Hinge loss L = max(0, 1 − y·f): zero for samples correctly classified outside the margin, positive otherwise.",
+      "priority": "high",
+      "formulaIds": ["bio6-f-ml-foundations-and-methods-soft-margin-svm"],
+      "exampleIds": ["bio6-e-ml-foundations-and-methods-3"],
+      "simIds": [],
+      "related": ["Soft margin", "Support vector machine", "Functional margin"],
+      "seeAlso": ["Soft-margin SVM calculator", "Margin width"]
+    },
+    {
+      "id": "glossary-bio6-gdt",
+      "term": "GDT (Global Distance Test)",
+      "module": "bio6",
+      "topicIds": ["protein-structure-prediction"],
+      "definition": "GDT is the standard CASP benchmark metric for protein structure prediction quality. It measures the percentage of residues whose modelled position falls within a distance threshold (commonly 1, 2, 4 or 8 Å) of the experimental structure after superposition, averaged across thresholds. Higher is better. Pre-2018 methods plateaued in a flat 30–41 GDT band from CASP7 (2006) to CASP12 (2016); AlphaFold reached about 57 at CASP13 (2018); AlphaFold2 reached about 87 at CASP14 (2020).",
+      "summary": "GDT scores predicted structure accuracy vs experiment (0–100, higher is better); CASP plateaued at 30–41 before deep learning, AlphaFold ~57 at CASP13, AlphaFold2 ~87 at CASP14.",
+      "priority": "high",
+      "formulaIds": ["bio6-f-protein-structure-prediction-gdt-score"],
+      "exampleIds": ["bio6-e-protein-structure-prediction-1"],
+      "simIds": [],
+      "related": ["pLDDT", "PAE", "AlphaFold", "CASP"],
+      "seeAlso": ["Protein structure prediction", "AlphaFold database"]
+    },
+    {
+      "id": "glossary-bio6-plddt",
+      "term": "pLDDT (predicted Local Distance Difference Test)",
+      "module": "bio6",
+      "topicIds": ["protein-structure-prediction"],
+      "definition": "pLDDT is AlphaFold's per-residue confidence score (0–100). Above 90: high confidence (comparable to experimental structures). 70–90: confident. 50–70: low confidence. Below 50: very low confidence, typically disordered regions. It estimates the local distance difference between the model and the true structure, residue by residue.",
+      "summary": "pLDDT is AlphaFold's per-residue confidence score (0–100): >90 high confidence, 70–90 confident, 50–70 low, <50 very low/disordered.",
+      "priority": "high",
+      "formulaIds": [],
+      "exampleIds": ["bio6-e-protein-structure-prediction-3"],
+      "simIds": [],
+      "related": ["PAE", "GDT", "AlphaFold"],
+      "seeAlso": ["AlphaFold database", "Protein structure prediction"]
+    },
+    {
+      "id": "glossary-bio6-pae",
+      "term": "PAE (predicted Aligned Error)",
+      "module": "bio6",
+      "topicIds": ["protein-structure-prediction"],
+      "definition": "PAE is AlphaFold's residue-pair confidence matrix. Entry (i,j) is the expected distance error between residues i and j if they were aligned, in Angstroms. Dark green on the heatmap means low expected error (high confidence in relative orientation); pale means high expected error. The diagonal is always dark (a residue aligned with itself has zero error). Off-diagonal blocks between domains being pale means the relative orientation of those domains is uncertain.",
+      "summary": "PAE is a residue-pair error matrix: dark green = confident relative orientation, pale = uncertain; diagonal is always dark.",
+      "priority": "high",
+      "formulaIds": [],
+      "exampleIds": ["bio6-e-protein-structure-prediction-3"],
+      "simIds": [],
+      "related": ["pLDDT", "GDT", "AlphaFold"],
+      "seeAlso": ["AlphaFold database", "Protein structure prediction"]
+    },
+    {
+      "id": "glossary-bio6-soft-margin",
+      "term": "Soft margin",
+      "module": "bio6",
+      "topicIds": ["ml-foundations-and-methods"],
+      "definition": "A soft-margin SVM allows some training samples to violate the margin (be misclassified or fall inside it) in exchange for a simpler, better-generalising boundary. Each violation is penalised by the hinge loss L = max(0, 1 − y·f). The soft-margin formulation trades off margin width against training error via a regularisation parameter, making the classifier robust to noise and non-separable data.",
+      "summary": "Soft margin lets some samples violate the margin, penalised by hinge loss, to get a simpler, more generalisable boundary.",
+      "priority": "high",
+      "formulaIds": ["bio6-f-ml-foundations-and-methods-soft-margin-svm"],
+      "exampleIds": [],
+      "simIds": [],
+      "related": ["Hinge loss", "Support vector machine", "Margin width"],
+      "seeAlso": ["Soft-margin SVM calculator", "Margin width"]
+    },
+    {
+      "id": "glossary-bio6-k-fold",
+      "term": "k-fold cross-validation",
+      "module": "bio6",
+      "topicIds": ["model-training-and-validation"],
+      "definition": "k-fold cross-validation splits the training data into k folds. The model is trained k times, each time leaving out a different fold as validation and training on the other k−1. The validation scores are averaged to estimate generalisation performance. Used to choose hyperparameters (architecture, learning rate, regularisation strength, stopping epoch) without touching the held-out test set.",
+      "summary": "k-fold CV trains k times, each on k−1 folds with one held out, then averages validation scores to estimate generalisation.",
+      "priority": "medium",
+      "formulaIds": ["bio6-f-model-training-and-validation-cross-validation-error"],
+      "exampleIds": ["bio6-e-model-training-and-validation-2"],
+      "simIds": [],
+      "related": ["Train/validation/test split", "Overfitting", "Generalisation"],
+      "seeAlso": ["Model training and validation", "Cross-validation"]
+    },
+    {
+      "id": "glossary-bio6-one-hot-encoding",
+      "term": "One-hot encoding",
+      "module": "bio6",
+      "topicIds": ["ml-foundations-and-methods"],
+      "definition": "One-hot encoding represents each category as a binary vector with a single 1 at the category's index and 0s elsewhere. For DNA bases (A, C, G, T) each base becomes a 4-dimensional vector; for amino acids each residue becomes a 20-dimensional vector. It avoids imposing an ordinal relationship between categories but produces sparse, high-dimensional inputs. Contrast with continuous (learned) embeddings, which pack categories into dense vectors.",
+      "summary": "One-hot encoding maps each category to a sparse binary vector with one 1 and the rest 0s (e.g. 4 dims for DNA, 20 for amino acids).",
+      "priority": "medium",
+      "formulaIds": [],
+      "exampleIds": [],
+      "simIds": [],
+      "related": ["Embedding", "Categorical encoding", "Neural network"],
+      "seeAlso": ["ML foundations and methods", "Sequence encoding"]
+    }
+  ]
+}

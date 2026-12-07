@@ -19,7 +19,7 @@
     },
     constants: {},
     equations: [
-      { expr: 'L = 1-y*f', label: 'Hinge loss', note: 'L = 1 − y·f (clipped at 0 by max(0,·)).' },
+      { expr: 'L = max(0, 1-y*f)', label: 'Hinge loss', note: 'L = max(0, 1 − y·f), clipped at zero.' },
       { expr: 'M = 2/w_norm', label: 'Margin width', note: 'M = 2/||w||.' }
     ],
     defaultTarget: 'L',

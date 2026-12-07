@@ -63,8 +63,26 @@
         "Shift both scores by the larger one before exponentiating: p_tox = 1/(1 + e^{-(z_tox - z_safe)}) = 1/(1 + e^{-1}) = 0.731, which avoids overflow for large scores.",
         "Count parameters edge by edge: 3 x 3 + 3 x 2 = 15 edges plus 3 + 2 = 5 biases, i.e. 20."
       ],
-      "topicIds": ["neural-networks-for-biology"],
-      "formulaIds": ["bio6-f-neural-networks-for-biology-mlp-forward-pass-softmax"]
+      "topicIds": [
+        "neural-networks-for-biology"
+      ],
+      "formulaIds": [
+        "bio6-f-neural-networks-for-biology-mlp-forward-pass-softmax"
+      ],
+      "polls": [
+        {
+          "id": "P07",
+          "rendered": true
+        }
+      ],
+      "slide": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ]
     },
     {
       "id": "bio6-e-neural-networks-for-biology-2",
@@ -124,8 +142,26 @@
         "Per output position: one CNN filter carries 10 parameters over 3844 outputs, i.e. 0.0026 parameters per output, while the fully connected layer carries 4097 for one output, which is what buys the 25.6 fold gap.",
         "Recount as 16 filters x (9 weights + 1 bias) = 160 against 4096 pixel weights + 1 bias = 4097; the ratio 25.6 is the same whichever order you multiply."
       ],
-      "topicIds": ["neural-networks-for-biology"],
-      "formulaIds": ["bio6-f-neural-networks-for-biology-cnn-convolution-weight-sharing"]
+      "topicIds": [
+        "neural-networks-for-biology"
+      ],
+      "formulaIds": [
+        "bio6-f-neural-networks-for-biology-cnn-convolution-weight-sharing"
+      ],
+      "polls": [
+        {
+          "id": "P07",
+          "rendered": true
+        }
+      ],
+      "slide": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ]
     },
     {
       "id": "bio6-e-neural-networks-for-biology-3",
@@ -186,8 +222,26 @@
         "Use the per-residue route: each wrong residue contributes 2/20 = 0.1 per input entry of that residue and there are 3 of 20 residues, so MSE = (3/20)(0.1) = 0.015.",
         "Compute the compression factor directly as input numbers per latent number, 400/50 = 8, and note that the ratio and the factor are inverses, so rho = 1/8."
       ],
-      "topicIds": ["neural-networks-for-biology"],
-      "formulaIds": ["bio6-f-neural-networks-for-biology-autoencoder-reconstruction-error"]
+      "topicIds": [
+        "neural-networks-for-biology"
+      ],
+      "formulaIds": [
+        "bio6-f-neural-networks-for-biology-autoencoder-reconstruction-error"
+      ],
+      "polls": [
+        {
+          "id": "P07",
+          "rendered": true
+        }
+      ],
+      "slide": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ]
     }
   ]
 }

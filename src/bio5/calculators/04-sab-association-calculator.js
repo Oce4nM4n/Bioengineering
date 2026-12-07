@@ -7,7 +7,7 @@
     id: 'sab-association-calculator',
     name: 'Sørensen association index',
     topic: 'Microbial ecology',
-    topicIds: ['ecology'],
+    topicIds: ['microbial-planet'],
     description:
       'Computes the Sørensen-style association index S_AB = ΣN_ij·N′_ij, the sum of pairwise products of abundances of shared species between two samples. Modeled here as a pairwise product S_AB = N_ij·N′_ij. Solves for the index or either abundance.',
     variables: {

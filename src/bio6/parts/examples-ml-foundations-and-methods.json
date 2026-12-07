@@ -22,13 +22,34 @@
         "Order matters: the test set is reserved before model selection so it stays blind"
       ],
       "steps": [
-        {"text": "Place the task in the AI/ML/DL nesting: the group supplies data and an objective and lets the machine fit the parameters, so it is machine learning; the 12 gene-expression features are hand-designed, so it is not deep learning.", "math": "AI \\supset ML \\supset DL,\\qquad \\text{here: classical ML, not DL}"},
-        {"text": "Decide the paradigm from the signal: every sample arrives with its label, so the problem is supervised, and the target is a class, so it is classification rather than regression.", "math": "\\text{labelled } (x_i, y_i),\\ y_i \\in \\{+1,-1\\} \\Rightarrow \\text{supervised},\\quad \\text{class target} \\Rightarrow \\text{classification}"},
-        {"text": "Walk the p-030 flowchart: enough data, small fixed number of features, target is a class, labels available, so the branch points to SVM / random forest / gradient boosting; with 240 samples and 12 features an SVM is the canonical pick.", "math": "\\text{class} + \\text{labels} + 12\\ \\text{features} \\Rightarrow \\text{SVM / random forest / gradient boosting}"},
-        {"text": "Size the blocks: the k-fold row of p-031 panel a has six equal-width blocks, so each is one sixth of the data.", "math": "\\frac{240\\ \\text{samples}}{6\\ \\text{blocks}} = 40\\ \\text{samples per block}"},
-        {"text": "Five blocks train and validate; the sixth is held out for testing and is never used to fit anything.", "math": "5 \\times 40 = 200\\ \\text{samples for training/validation},\\qquad 40\\ \\text{samples in the test block}"},
-        {"text": "Inside one fold the model is fitted on the other four folds (4/5 of 200) and scored on the fifth.", "math": "\\frac{4}{5} \\times 200 = 160\\ \\text{samples fit the model per fold},\\qquad 160 + 40 = 200"},
-        {"text": "Justify the ordering: if features or the method are chosen after looking at the test block, the reported score is contaminated by that choice and is no longer an estimate of performance on new data.", "math": "\\text{test block fixed first} \\Rightarrow \\text{blind to feature and model choice}"}
+        {
+          "text": "Place the task in the AI/ML/DL nesting: the group supplies data and an objective and lets the machine fit the parameters, so it is machine learning; the 12 gene-expression features are hand-designed, so it is not deep learning.",
+          "math": "AI \\supset ML \\supset DL,\\qquad \\text{here: classical ML, not DL}"
+        },
+        {
+          "text": "Decide the paradigm from the signal: every sample arrives with its label, so the problem is supervised, and the target is a class, so it is classification rather than regression.",
+          "math": "\\text{labelled } (x_i, y_i),\\ y_i \\in \\{+1,-1\\} \\Rightarrow \\text{supervised},\\quad \\text{class target} \\Rightarrow \\text{classification}"
+        },
+        {
+          "text": "Walk the p-030 flowchart: enough data, small fixed number of features, target is a class, labels available, so the branch points to SVM / random forest / gradient boosting; with 240 samples and 12 features an SVM is the canonical pick.",
+          "math": "\\text{class} + \\text{labels} + 12\\ \\text{features} \\Rightarrow \\text{SVM / random forest / gradient boosting}"
+        },
+        {
+          "text": "Size the blocks: the k-fold row of p-031 panel a has six equal-width blocks, so each is one sixth of the data.",
+          "math": "\\frac{240\\ \\text{samples}}{6\\ \\text{blocks}} = 40\\ \\text{samples per block}"
+        },
+        {
+          "text": "Five blocks train and validate; the sixth is held out for testing and is never used to fit anything.",
+          "math": "5 \\times 40 = 200\\ \\text{samples for training/validation},\\qquad 40\\ \\text{samples in the test block}"
+        },
+        {
+          "text": "Inside one fold the model is fitted on the other four folds (4/5 of 200) and scored on the fifth.",
+          "math": "\\frac{4}{5} \\times 200 = 160\\ \\text{samples fit the model per fold},\\qquad 160 + 40 = 200"
+        },
+        {
+          "text": "Justify the ordering: if features or the method are chosen after looking at the test block, the reported score is contaminated by that choice and is no longer an estimate of performance on new data.",
+          "math": "\\text{test block fixed first} \\Rightarrow \\text{blind to feature and model choice}"
+        }
       ],
       "answer": "Supervised learning, classification; the flowchart selects an SVM (random forest or gradient boosting sit in the same box). Each of the six blocks holds 40 samples; 200 samples are used for training and validation, 40 are held out as the test set, and 160 samples fit the model inside one fold.",
       "units": "samples (counts); no physical unit",
@@ -48,7 +69,29 @@
         "If the labels were missing, the same flowchart ends at clustering: k-means with k = 3 cell types plus PCA onto two dimensions for a p-033 panel-d style plot.",
         "Tune the SVM penalty C inside the 200 training/validation samples by internal cross-validation and keep the 40-sample block for the single final test; the block counts do not change."
       ],
-      "topicIds": ["ml-foundations-and-methods"]
+      "topicIds": [
+        "ml-foundations-and-methods"
+      ],
+      "polls": [
+        {
+          "id": "P08",
+          "rendered": true
+        }
+      ],
+      "slide": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ]
     },
     {
       "id": "bio6-e-ml-foundations-and-methods-2",
@@ -70,12 +113,30 @@
         "The slope carries the unit h^-1 (dimensionless activity fraction per hour); the predicted value is a dimensionless fraction"
       ],
       "steps": [
-        {"text": "Centre the data: the least-squares line always passes through the point of means, so work with deviations.", "math": "\\bar{t} = \\frac{0 + 24 + 48 + 72 + 96}{5} = 48\\ \\text{h},\\qquad \\bar{y} = \\frac{1.00 + 0.90 + 0.85 + 0.76 + 0.66}{5} = 0.834"},
-        {"text": "Form the sum of squared time deviations: the deviations are -48, -24, 0, 24 and 48 h.", "math": "S_{tt} = (-48)^2 + (-24)^2 + 0^2 + 24^2 + 48^2 = 5760\\ \\text{h}^2"},
-        {"text": "Form the cross-deviation sum, multiplying the deviation columns: the activity deviations are 0.166, 0.066, 0.016, -0.074 and -0.174.", "math": "S_{ty} = (-48)(0.166) + (-24)(0.066) + 0(0.016) + (24)(-0.074) + (48)(-0.174) = -19.68\\ \\text{h}"},
-        {"text": "Divide to get the slope, then the intercept from the point of means. The slope is the fraction of activity lost per hour of storage.", "math": "\\beta_1 = \\frac{S_{ty}}{S_{tt}} = \\frac{-19.68\\ \\text{h}}{5760\\ \\text{h}^2} = -3.4167 \\times 10^{-3}\\ \\text{h}^{-1},\\qquad \\beta_0 = \\bar{y} - \\beta_1 \\bar{t} = 0.834 - (-3.4167 \\times 10^{-3})(48) = 0.998"},
-        {"text": "Predict at 60 h by inserting the time into the fitted line.", "math": "\\hat{y}(60\\ \\text{h}) = 0.998 + (-3.4167 \\times 10^{-3}\\ \\text{h}^{-1})(60\\ \\text{h}) = 0.998 - 0.205 = 0.793"},
-        {"text": "Quantify the fit: predict at each of the five times, subtract, and square the residuals.", "math": "\\hat{y} = 0.998,\\ 0.916,\\ 0.834,\\ 0.752,\\ 0.670;\\quad y - \\hat{y} = 0.002,\\ -0.016,\\ 0.016,\\ 0.008,\\ -0.010;\\quad \\text{SSE} = 0.002^2 + 0.016^2 + 0.016^2 + 0.008^2 + 0.010^2 = 6.8 \\times 10^{-4}"}
+        {
+          "text": "Centre the data: the least-squares line always passes through the point of means, so work with deviations.",
+          "math": "\\bar{t} = \\frac{0 + 24 + 48 + 72 + 96}{5} = 48\\ \\text{h},\\qquad \\bar{y} = \\frac{1.00 + 0.90 + 0.85 + 0.76 + 0.66}{5} = 0.834"
+        },
+        {
+          "text": "Form the sum of squared time deviations: the deviations are -48, -24, 0, 24 and 48 h.",
+          "math": "S_{tt} = (-48)^2 + (-24)^2 + 0^2 + 24^2 + 48^2 = 5760\\ \\text{h}^2"
+        },
+        {
+          "text": "Form the cross-deviation sum, multiplying the deviation columns: the activity deviations are 0.166, 0.066, 0.016, -0.074 and -0.174.",
+          "math": "S_{ty} = (-48)(0.166) + (-24)(0.066) + 0(0.016) + (24)(-0.074) + (48)(-0.174) = -19.68\\ \\text{h}"
+        },
+        {
+          "text": "Divide to get the slope, then the intercept from the point of means. The slope is the fraction of activity lost per hour of storage.",
+          "math": "\\beta_1 = \\frac{S_{ty}}{S_{tt}} = \\frac{-19.68\\ \\text{h}}{5760\\ \\text{h}^2} = -3.4167 \\times 10^{-3}\\ \\text{h}^{-1},\\qquad \\beta_0 = \\bar{y} - \\beta_1 \\bar{t} = 0.834 - (-3.4167 \\times 10^{-3})(48) = 0.998"
+        },
+        {
+          "text": "Predict at 60 h by inserting the time into the fitted line.",
+          "math": "\\hat{y}(60\\ \\text{h}) = 0.998 + (-3.4167 \\times 10^{-3}\\ \\text{h}^{-1})(60\\ \\text{h}) = 0.998 - 0.205 = 0.793"
+        },
+        {
+          "text": "Quantify the fit: predict at each of the five times, subtract, and square the residuals.",
+          "math": "\\hat{y} = 0.998,\\ 0.916,\\ 0.834,\\ 0.752,\\ 0.670;\\quad y - \\hat{y} = 0.002,\\ -0.016,\\ 0.016,\\ 0.008,\\ -0.010;\\quad \\text{SSE} = 0.002^2 + 0.016^2 + 0.016^2 + 0.008^2 + 0.010^2 = 6.8 \\times 10^{-4}"
+        }
       ],
       "answer": "beta_0 = 0.998 (fraction of initial activity), beta_1 = -3.4167 x 10^-3 h^-1, SSE = 6.8 x 10^-4 (dimensionless, squared activity fraction); the predicted retained activity at t = 60 h is 0.793, i.e. 79.3 percent of the initial activity.",
       "units": "dimensionless (fraction of initial activity); the slope is in h^-1",
@@ -95,8 +156,32 @@
         "Solve the two normal equations sum (y - y-hat) = 0 and sum t (y - y-hat) = 0 for beta_0 and beta_1 directly instead of using the closed-form centred sums; it returns the same 0.998 and -3.4167 x 10^-3 h^-1.",
         "Use the raw-sum route S_ty = sum t y - n t-bar y-bar = -19.68 h and S_tt = sum t^2 - n t-bar^2 = 5760 h^2, which never needs the deviation table but needs the four raw sums."
       ],
-      "topicIds": ["ml-foundations-and-methods"],
-      "formulaIds": ["bio6-f-ml-foundations-and-methods-ols-least-squares"]
+      "topicIds": [
+        "ml-foundations-and-methods"
+      ],
+      "formulaIds": [
+        "bio6-f-ml-foundations-and-methods-ols-least-squares"
+      ],
+      "polls": [
+        {
+          "id": "P08",
+          "rendered": true
+        }
+      ],
+      "slide": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ]
     },
     {
       "id": "bio6-e-ml-foundations-and-methods-3",
@@ -123,13 +208,34 @@
         "C sets the trade-off: large C forbids violations, small C tolerates them for a wider margin"
       ],
       "steps": [
-        {"text": "Evaluate the decision function f_i = w-top x_i + b for each sample; the sign of f_i must agree with the label for the sample to be classified correctly.", "math": "f_1 = 3(0.80) - 4(0.20) = 1.6,\\quad f_2 = 3(0.20) - 4(0.80) = -2.6,\\quad f_3 = 3(0.40) - 4(0.60) = -1.2,\\quad f_4 = 3(0.50) - 4(0.30) = 0.3,\\quad f_5 = 3(0.10) - 4(0.20) = -0.5"},
-        {"text": "Form the functional margins y_i f_i: a positive value means the sample is on the correct side, and the value 1 is the margin line itself.", "math": "y_i f_i = 1.6,\\ 2.6,\\ -1.2,\\ 0.3,\\ 0.5"},
-        {"text": "Apply the hinge: the loss is zero once the point is correctly classified outside the band, and equals the shortfall of the functional margin below 1 otherwise.", "math": "\\mathcal{L}_i = \\max\\left(0, 1 - y_i f_i\\right) = 0,\\ 0,\\ 2.2,\\ 0.7,\\ 0.5"},
-        {"text": "Sum the losses to get the total slack that the objective penalises.", "math": "\\sum_i \\xi_i = 0 + 0 + 2.2 + 0.7 + 0.5 = 3.4"},
-        {"text": "Evaluate the objective: the first term is the squared norm of the weight vector (the price of the margin) and the second is C times the total slack (the price of the violations).", "math": "\\|w\\|^2 = 3^2 + 4^2 = 25,\\qquad \\tfrac{1}{2}\\|w\\|^2 + C\\sum_i \\xi_i = \\tfrac{1}{2}(25) + 0.25(3.4) = 12.5 + 0.85 = 13.35"},
-        {"text": "Compute the margin band width from the length of the normal vector: the two dashed margin lines in panel b are w-top x + b = +1 and -1, whose separation is 2/||w||.", "math": "\\|w\\| = \\sqrt{25} = 5,\\qquad M = \\frac{2}{\\|w\\|} = \\frac{2}{5} = 0.4,\\qquad \\frac{1}{\\|w\\|} = 0.2"},
-        {"text": "Classify the samples: sample 3 has y_3 f_3 < 0, so it is on the wrong side and misclassified; samples 3, 4 and 5 have y_i f_i <= 1, so they sit on or inside the band and are the support vectors that pin the hyperplane down.", "math": "\\text{misclassified: sample 3};\\qquad \\text{on or inside the band: samples 3, 4, 5}"}
+        {
+          "text": "Evaluate the decision function f_i = w-top x_i + b for each sample; the sign of f_i must agree with the label for the sample to be classified correctly.",
+          "math": "f_1 = 3(0.80) - 4(0.20) = 1.6,\\quad f_2 = 3(0.20) - 4(0.80) = -2.6,\\quad f_3 = 3(0.40) - 4(0.60) = -1.2,\\quad f_4 = 3(0.50) - 4(0.30) = 0.3,\\quad f_5 = 3(0.10) - 4(0.20) = -0.5"
+        },
+        {
+          "text": "Form the functional margins y_i f_i: a positive value means the sample is on the correct side, and the value 1 is the margin line itself.",
+          "math": "y_i f_i = 1.6,\\ 2.6,\\ -1.2,\\ 0.3,\\ 0.5"
+        },
+        {
+          "text": "Apply the hinge: the loss is zero once the point is correctly classified outside the band, and equals the shortfall of the functional margin below 1 otherwise.",
+          "math": "\\mathcal{L}_i = \\max\\left(0, 1 - y_i f_i\\right) = 0,\\ 0,\\ 2.2,\\ 0.7,\\ 0.5"
+        },
+        {
+          "text": "Sum the losses to get the total slack that the objective penalises.",
+          "math": "\\sum_i \\xi_i = 0 + 0 + 2.2 + 0.7 + 0.5 = 3.4"
+        },
+        {
+          "text": "Evaluate the objective: the first term is the squared norm of the weight vector (the price of the margin) and the second is C times the total slack (the price of the violations).",
+          "math": "\\|w\\|^2 = 3^2 + 4^2 = 25,\\qquad \\tfrac{1}{2}\\|w\\|^2 + C\\sum_i \\xi_i = \\tfrac{1}{2}(25) + 0.25(3.4) = 12.5 + 0.85 = 13.35"
+        },
+        {
+          "text": "Compute the margin band width from the length of the normal vector: the two dashed margin lines in panel b are w-top x + b = +1 and -1, whose separation is 2/||w||.",
+          "math": "\\|w\\| = \\sqrt{25} = 5,\\qquad M = \\frac{2}{\\|w\\|} = \\frac{2}{5} = 0.4,\\qquad \\frac{1}{\\|w\\|} = 0.2"
+        },
+        {
+          "text": "Classify the samples: sample 3 has y_3 f_3 < 0, so it is on the wrong side and misclassified; samples 3, 4 and 5 have y_i f_i <= 1, so they sit on or inside the band and are the support vectors that pin the hyperplane down.",
+          "math": "\\text{misclassified: sample 3};\\qquad \\text{on or inside the band: samples 3, 4, 5}"
+        }
       ],
       "answer": "Hinge losses 0, 0, 2.2, 0.7 and 0.5 (dimensionless); total hinge loss (total slack) 3.4; soft-margin objective at C = 0.25 equal to 13.35 (dimensionless); margin band width M = 0.4 (dimensionless), with a half-margin of 0.2; sample 3 is misclassified and samples 3, 4 and 5 are support vectors.",
       "units": "dimensionless (scaled features, labels and penalty weight)",
@@ -150,8 +256,32 @@
         "Get the slack from the primal constraint xi_i = max(0, 1 - y_i(w-top x_i + b)) and then check feasibility y_i f_i + xi_i >= 1 sample by sample; the same numbers come out, and it shows why xi_3 = 2.2 rather than 1.2.",
         "Compute the total hinge loss by classifying first: the two points with y_i f_i > 1 contribute 0, the two correctly classified points inside the band contribute 1 - y_i f_i = 0.7 and 0.5, and the misclassified point contributes 1 - (-1.2) = 2.2, summing to 3.4."
       ],
-      "topicIds": ["ml-foundations-and-methods"],
-      "formulaIds": ["bio6-f-ml-foundations-and-methods-soft-margin-svm"]
+      "topicIds": [
+        "ml-foundations-and-methods"
+      ],
+      "formulaIds": [
+        "bio6-f-ml-foundations-and-methods-soft-margin-svm"
+      ],
+      "polls": [
+        {
+          "id": "P08",
+          "rendered": true
+        }
+      ],
+      "slide": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ]
     }
   ]
 }

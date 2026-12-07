@@ -2,6 +2,7 @@
   "formulas": [
     {
       "id": "bio4-f-ecosystem-engineering-gene-drive-transmission",
+      "referenceOnly": true,
       "name": "Gene-drive transmission rate and one-generation frequency gain",
       "priority": "high",
       "latex": "t = \\frac{1}{2}(1+c) > \\frac{1}{2}, \\qquad \\Delta p = c\\,p(1-p)",
@@ -53,6 +54,7 @@
     },
     {
       "id": "bio4-f-ecosystem-engineering-gene-drive-sweep-time",
+      "referenceOnly": true,
       "name": "Gene-drive frequency curve and generations to a target frequency",
       "priority": "medium",
       "latex": "\\frac{dp}{dn} = c\\,p(1-p), \\qquad p(n) = \\frac{1}{1 + \\left(\\frac{1-p_0}{p_0}\\right)e^{-cn}}",

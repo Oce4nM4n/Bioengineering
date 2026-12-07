@@ -1,0 +1,163 @@
+{
+  "glossary": [
+    {
+      "id": "glossary-bio5-mu",
+      "term": "μ (specific growth rate)",
+      "module": "bio5",
+      "topicIds": [
+        "growth-kinetics"
+      ],
+      "definition": "The specific growth rate μ in the exponential growth law N = N₀·e^(μt), expressed in inverse time (h⁻¹). It is the fractional increase in biomass per unit time and is related to the generation time by μ = ln 2 / g = 0.693 / g.",
+      "summary": "Specific growth rate μ sets how fast a culture doubles: N = N₀·e^(μt). μ = 0.693 / g.",
+      "priority": "high",
+      "related": [
+        "glossary-bio5-generation-time"
+      ],
+      "seeAlso": [
+        "Generation time",
+        "Exponential growth",
+        "Doubling time"
+      ]
+    },
+    {
+      "id": "glossary-bio5-g",
+      "term": "g (generation time)",
+      "module": "bio5",
+      "topicIds": [
+        "growth-kinetics"
+      ],
+      "definition": "The generation time g is the time required for a population to double during exponential growth. Related to the specific growth rate by g = ln 2 / μ. Expressed in minutes or hours; convert minutes to hours before using μ = 0.693 / g.",
+      "summary": "Generation time g is the doubling time of an exponentially growing culture: g = ln 2 / μ.",
+      "priority": "high",
+      "related": [
+        "glossary-bio5-mu"
+      ],
+      "seeAlso": [
+        "Specific growth rate",
+        "Exponential growth",
+        "Doubling time"
+      ]
+    },
+    {
+      "id": "glossary-bio5-dms",
+      "term": "DMS (dimethylsulfide)",
+      "module": "bio5",
+      "topicIds": [
+        "carbon-and-climate"
+      ],
+      "definition": "Dimethylsulfide (DMS) is a volatile sulfur gas released when algae cleave DMSP via DMSP lyase (co-product acrylic acid, pKa ≈ 4.4). DMS oxidises in the atmosphere to sulfate aerosol, which acts as cloud-condensation nuclei (CCN), brightening clouds and cooling the surface — the CLAW climate feedback loop.",
+      "summary": "DMS is a volatile sulfur gas from algal DMSP that forms cloud-condensation nuclei and cools the climate.",
+      "priority": "medium",
+      "related": [],
+      "seeAlso": [
+        "DMSP",
+        "Cloud-condensation nuclei",
+        "Climate feedback"
+      ]
+    },
+    {
+      "id": "glossary-bio5-mic",
+      "term": "MIC (minimum inhibitory concentration)",
+      "module": "bio5",
+      "topicIds": [
+        "antibiotics-and-resistance"
+      ],
+      "definition": "The minimum inhibitory concentration (MIC) is the lowest antibiotic concentration that prevents visible growth of a bacterium after overnight incubation. Time-kill assays are commonly run at multiples of the MIC (e.g. 4 × MIC). Resistant isolates have a raised MIC; persisters do not.",
+      "summary": "MIC is the lowest antibiotic concentration that stops visible bacterial growth; resistant isolates have a raised MIC.",
+      "priority": "high",
+      "related": [],
+      "seeAlso": [
+        "Antibiotic resistance",
+        "Time-kill assay",
+        "Persister"
+      ]
+    },
+    {
+      "id": "glossary-bio5-bet-hedging",
+      "term": "Bet-hedging",
+      "module": "bio5",
+      "topicIds": [
+        "evolution-and-gene-transfer"
+      ],
+      "definition": "Bet-hedging is the advantage of heterogeneity: a genetically identical population keeps a minority persister sub-population that survives a stress (e.g. antibiotic) while the bulk dies. When the stress is removed the persisters regrow, so the population persists. The bulk average hides this tail because most cells die. Heterogeneity is an insurance policy, not a defect.",
+      "summary": "Bet-hedging: a minority persister sub-population survives stress and regrows afterwards, so heterogeneity insures the population against sudden change.",
+      "priority": "high",
+      "related": [],
+      "seeAlso": [
+        "Persister",
+        "Heterogeneity",
+        "Antibiotic tolerance"
+      ]
+    },
+    {
+      "id": "glossary-bio5-plate-count-anomaly",
+      "term": "Plate-count anomaly",
+      "module": "bio5",
+      "topicIds": [
+        "microbial-planet",
+        "omics-and-microbiomes"
+      ],
+      "definition": "The plate-count anomaly is the discrepancy between direct cell counts (microscopy, DAPI, DNA) and viable plate counts (CFU). Plate counts typically run 10–100× lower than direct counts because one plate supplies one medium, temperature, pH, oxygen level and waiting time, so most environmental microbes (the \"great plate-count anomaly\") never form a colony. The culturable fraction is 1 / anomaly factor.",
+      "summary": "Plate counts underestimate live cell numbers by roughly 10–100× because most microbes will not grow on a standard agar plate.",
+      "priority": "medium",
+      "related": [],
+      "seeAlso": [
+        "CFU",
+        "Direct count",
+        "Culturable fraction"
+      ]
+    },
+    {
+      "id": "glossary-bio5-rrna-marker",
+      "term": "rRNA marker",
+      "module": "bio5",
+      "topicIds": [
+        "microbial-taxonomy"
+      ],
+      "definition": "The rRNA gene (16S in prokaryotes, 18S in eukaryotes) is used as a phylogenetic marker of all life because it is present in every cell, homologous across all life, functionally constrained enough to change slowly yet variable enough to separate close relatives. Woese's 1977 rRNA phylogeny split life into three aboriginal lines of descent: bacteria, archaea and eukaryotes.",
+      "summary": "16S/18S rRNA is a universal, slowly evolving gene used to classify all life into bacteria, archaea and eukaryotes.",
+      "priority": "high",
+      "related": [],
+      "seeAlso": [
+        "Molecular clock",
+        "Tree of Life",
+        "Woese"
+      ]
+    },
+    {
+      "id": "glossary-bio5-mag",
+      "term": "MAG (metagenome-assembled genome)",
+      "module": "bio5",
+      "topicIds": [
+        "omics-and-microbiomes"
+      ],
+      "definition": "A metagenome-assembled genome (MAG) is a genome reconstructed from mixed community DNA without culturing: all DNA in a sample is extracted and sequenced, reads are assembled into contigs, and contigs are binned by coverage, tetranucleotide composition and marker genes. MAGs count the ~99% of cells that standard agar plates miss (the plate-count anomaly).",
+      "summary": "A MAG is a genome reconstructed from a mixed community by sequencing and binning, without ever isolating or culturing a cell.",
+      "priority": "medium",
+      "related": [],
+      "seeAlso": [
+        "Metagenomics",
+        "Binning",
+        "Plate-count anomaly",
+        "Metataxonomics"
+      ]
+    },
+    {
+      "id": "glossary-bio5-gnps",
+      "term": "GNPS (Global Natural Products Social molecular networking)",
+      "module": "bio5",
+      "topicIds": [
+        "antibiotics-and-resistance"
+      ],
+      "definition": "GNPS is a community platform for molecular networking of mass-spectrometry (MS/MS) data. It clusters related natural-product spectra across samples, enabling genome-driven biosynthetic-gene-cluster (BGC) mining and the discovery of novel antibiotics from complex sources such as marine sediments.",
+      "summary": "GNPS clusters mass-spectra of natural products to relate them to biosynthetic gene clusters and guide novel-antibiotic discovery.",
+      "priority": "medium",
+      "related": [],
+      "seeAlso": [
+        "Biosynthetic gene cluster",
+        "Mass spectrometry",
+        "Natural product"
+      ]
+    }
+  ]
+}

@@ -68,8 +68,52 @@
         "Average the four percentages first and round at the end: (25 + 43.75 + 68.75 + 87.5)/4 = 56.25, identical because averaging and summing a fixed number of terms commute.",
         "Score per residue: each residue contributes 25 GDT points per shell it falls into, so 4 residues in all four shells give 100, 3 in three shells give 75, 4 in two shells give 50, 3 in one shell give 25 and 2 give 0: (4x100 + 3x75 + 4x50 + 3x25)/16 = 900/16 = 56.25."
       ],
-      "topicIds": ["protein-structure-prediction"],
-      "formulaIds": ["bio6-f-protein-structure-prediction-gdt-score"]
+      "topicIds": [
+        "protein-structure-prediction"
+      ],
+      "formulaIds": [
+        "bio6-f-protein-structure-prediction-gdt-score"
+      ],
+      "polls": [
+        {
+          "id": "P10",
+          "rendered": true
+        },
+        {
+          "id": "P11",
+          "rendered": true
+        },
+        {
+          "id": "P12",
+          "rendered": true
+        }
+      ],
+      "slide": [
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72
+      ]
     },
     {
       "id": "bio6-e-protein-structure-prediction-2",
@@ -138,8 +182,52 @@
         "Take logarithms of the whole time expression instead of evaluating the power: log10 t = n log10 3 + log10 t_step = 150 x 0.4771 - 11 = 60.57 s, so t = 10^60.57 = 3.7e60 s, the same result.",
         "Find the threshold by stepping forward from 60 residues, multiplying the time by 3 each time, since each extra residue multiplies the search time by exactly 3."
       ],
-      "topicIds": ["protein-structure-prediction"],
-      "formulaIds": ["bio6-f-protein-structure-prediction-sequence-and-conformation-space"]
+      "topicIds": [
+        "protein-structure-prediction"
+      ],
+      "formulaIds": [
+        "bio6-f-protein-structure-prediction-sequence-and-conformation-space"
+      ],
+      "polls": [
+        {
+          "id": "P10",
+          "rendered": true
+        },
+        {
+          "id": "P11",
+          "rendered": true
+        },
+        {
+          "id": "P12",
+          "rendered": true
+        }
+      ],
+      "slide": [
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72
+      ]
     },
     {
       "id": "bio6-e-protein-structure-prediction-3",
@@ -203,8 +291,52 @@
         "Rank the groups by how many targets they beat instead of sorting scores: with five targets the median is the score on the middle target, which gives the same ordering.",
         "Get the confident fraction by subtraction: the unconfident part is 10 + 20 = 30 residues, so the confident fraction is 1 - 30/220 = 1 - 13.6% = 86.4%."
       ],
-      "topicIds": ["protein-structure-prediction"],
-      "formulaIds": ["bio6-f-protein-structure-prediction-gdt-score"]
+      "topicIds": [
+        "protein-structure-prediction"
+      ],
+      "formulaIds": [
+        "bio6-f-protein-structure-prediction-gdt-score"
+      ],
+      "polls": [
+        {
+          "id": "P10",
+          "rendered": true
+        },
+        {
+          "id": "P11",
+          "rendered": true
+        },
+        {
+          "id": "P12",
+          "rendered": true
+        }
+      ],
+      "slide": [
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72
+      ]
     }
   ]
 }
