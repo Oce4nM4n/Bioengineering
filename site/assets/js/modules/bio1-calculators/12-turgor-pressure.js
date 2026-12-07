@@ -11,8 +11,8 @@
     description:
       'Computes the turgor pressure of a walled cell: the wall pushes back with a pressure equal to the osmotic pressure difference across the membrane, Π_turgor = i·(c_in − c_out)·R·T. Use it for exam C9 / ex-i09: calculate the turgor pressure of a plant cell in a hypotonic medium.',
     variables: {
-      c_in: { label: 'Internal particle concentration', unit: 'mol/m³', display: 'mmol/L', symbol: 'c_in', desc: 'Concentration of non-permeant dissolved particles inside the cell (1 mmol/L = 1 mol/m³).', positive: true },
-      c_out: { label: 'External particle concentration', unit: 'mol/m³', display: 'mmol/L', symbol: 'c_out', desc: 'Concentration of dissolved particles in the surrounding medium (1 mmol/L = 1 mol/m³).', positive: true },
+      c_in: { label: 'Internal particle concentration', unit: 'mol/m³', display: 'mM', symbol: 'c_in', desc: 'Concentration of non-permeant dissolved particles inside the cell (1 mM = 1 mol/m³ = 1 mmol/L).', positive: true },
+      c_out: { label: 'External particle concentration', unit: 'mol/m³', display: 'mM', symbol: 'c_out', desc: 'Concentration of dissolved particles in the surrounding medium (1 mM = 1 mol/m³ = 1 mmol/L).', positive: true },
       T: { label: 'Absolute temperature', unit: 'K', display: 'K', symbol: 'T', desc: 'Temperature in kelvin; 25 °C enters as 298 K.', positive: true },
       i: { label: 'Van ’t Hoff factor', unit: '', symbol: 'i', desc: 'Number of particles each dissolved formula unit produces; 1 for non-dissociating solutes, 2 for NaCl.', positive: true, min: 1 },
       Pi_turgor: { label: 'Turgor pressure', unit: 'Pa', display: 'MPa', symbol: '\\Pi_{turgor}', desc: 'Pressure the cell wall exerts on the cell contents; equals the osmotic pressure difference at equilibrium.', positive: true }
