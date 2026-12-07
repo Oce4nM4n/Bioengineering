@@ -82,6 +82,59 @@
 "Treating the rule of thumb as exact for a real, biased genome."
 ],
 "topicIds": ["dna-editing-tools"]
-}
-]
+    },
+    {
+      "id": "bio2-f-dna-editing-tools-cloning-outcome",
+      "name": "Cloning outcome: colonies, recombinants and dilution",
+      "priority": "medium",
+      "latex": "N_{\\mathrm{colonies}} = N_{\\mathrm{cells}} \\times p_{\\mathrm{uptake}}, \\qquad N_{\\mathrm{recombinant}} = N_{\\mathrm{colonies}} \\times p_{\\mathrm{recombinant}}, \\qquad p_{\\mathrm{white/cell}} = p_{\\mathrm{uptake}} \\times p_{\\mathrm{recombinant}}",
+      "summary": "Computes how many colonies grow on a selective plate, how many are recombinant (white by blue-white screening), what fraction of resistant colonies is recombinant, and what cell loading gives a target number of white colonies.",
+      "variables": [
+        {"symbol": "N_{\\mathrm{cells}}", "name": "Cells transformed", "unit": "1", "description": "Number of competent cells put into the transformation mixture."},
+        {"symbol": "p_{\\mathrm{uptake}}", "name": "Uptake fraction", "unit": "1", "description": "Fraction of cells that take up any plasmid DNA; ampicillin resistance selects exactly these cells."},
+        {"symbol": "N_{\\mathrm{colonies}}", "name": "Ampicillin-resistant colonies", "unit": "1", "description": "Colonies that grow because they carry any plasmid (empty or recombinant)."},
+        {"symbol": "p_{\\mathrm{recombinant}}", "name": "Recombinant fraction", "unit": "1", "description": "Fraction of plasmid-containing cells that carry a recombinant (insert-containing) plasmid."},
+        {"symbol": "N_{\\mathrm{recombinant}}", "name": "White recombinant colonies", "unit": "1", "description": "Colonies with an insert disrupting lacZ; they appear white on X-gal plates."},
+        {"symbol": "p_{\\mathrm{white/cell}}", "name": "Per-cell white probability", "unit": "1", "description": "Probability that one plated cell yields a white colony: p_uptake × p_recombinant."},
+        {"symbol": "V", "name": "Plated volume", "unit": "µL", "description": "Volume of a dilution to plate so that the target number of white colonies results."}
+      ],
+      "whenToUse": "Given cells transformed plus uptake and recombinant fractions, to find colony counts, the white fraction among resistant colonies, or the dilution/volume for a target plate.",
+      "recognise": [
+        "'How many colonies grow' with a fraction taking up DNA",
+        "White colonies from blue-white screening (lacZ disrupted by an insert)",
+        "A target plate count and a dilution/volume to reach it",
+        "Ampicillin selects for any plasmid; X-gal separates empty from recombinant"
+      ],
+      "rearrangements": [
+        {"for": "N_{\\mathrm{colonies}}", "latex": "N_{\\mathrm{colonies}} = N_{\\mathrm{cells}} \\times p_{\\mathrm{uptake}}", "note": "Resistant colonies from cells and uptake fraction."},
+        {"for": "N_{\\mathrm{recombinant}}", "latex": "N_{\\mathrm{recombinant}} = N_{\\mathrm{cells}} \\times p_{\\mathrm{uptake}} \\times p_{\\mathrm{recombinant}}", "note": "White colonies from all three factors."},
+        {"for": "fraction white", "latex": "f_{\\mathrm{white}} = p_{\\mathrm{recombinant}}", "note": "White fraction of resistant colonies equals the recombinant fraction."},
+        {"for": "cells to plate", "latex": "N_{\\mathrm{plate}} = \\frac{N_{\\mathrm{target}}}{p_{\\mathrm{white/cell}}}", "note": "How many cells must be plated for a target number of white colonies."}
+      ],
+      "assumptions": [
+        "Uptake and recombinant fractions are independent; the per-cell white probability is their product.",
+        "Every cell that takes up a plasmid forms one ampicillin-resistant colony.",
+        "Recombinant plasmids disrupt lacZ and give white colonies; empty vectors give blue colonies.",
+        "Ampicillin resistance only proves a plasmid is present, not that the insert is correct."
+      ],
+      "workedExample": {
+        "question": "You transform 10^8 competent cells with a ligation mixture. 5% take up any plasmid and 10% of those carry a recombinant plasmid. Plate on ampicillin/X-gal. (a) How many colonies grow? (b) How many are white? (c) What fraction of resistant colonies is white? (d) To get about 50 white colonies on one plate at a culture density of 5 × 10^8 cells/mL, what dilution and volume do you plate?",
+        "steps": [
+          "N_colonies = 10^8 × 0.05 = 5 × 10^6 resistant colonies.",
+          "N_recombinant = 5 × 10^6 × 0.10 = 5 × 10^5 white colonies.",
+          "f_white = 0.10 = 10% of resistant colonies are white.",
+          "p_white/cell = 0.05 × 0.10 = 0.005; N_plate = 50 / 0.005 = 1.0 × 10^4 cells to plate.",
+          "A 1:1000 dilution of 5 × 10^8 cells/mL gives 5 × 10^5 cells/mL; V = 10^4 / (5 × 10^5) = 0.020 mL = 20 µL."
+        ],
+        "answer": "5 × 10^6 colonies; 5 × 10^5 white; 10% white; plate 20 µL of a 1:1000 dilution."
+      },
+      "commonMistakes": [
+        "Adding the fractions (0.15) instead of multiplying: the per-cell white probability is 0.05 × 0.10 = 0.005.",
+        "Reporting 5 × 10^6 as the number of recombinant clones; that is total resistant colonies.",
+        "Choosing a plate loading for 50 cells rather than 50 white colonies: only 0.5% of plated cells become white.",
+        "Treating ampicillin resistance as proof of a correct insert; it only proves a plasmid is present."
+      ],
+      "topicIds": ["dna-editing-tools"]
+    }
+  ]
 }

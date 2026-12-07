@@ -90,6 +90,56 @@
         "Ignoring efficiency: at E = 1 the same target needs log2(10^5) = 16.6, i.e. 17 cycles, so a lower efficiency adds cycles here and much more in long runs."
       ],
       "topicIds": ["pcr-sequencing"]
+    },
+    {
+      "id": "bio2-f-pcr-sequencing-coverage",
+      "name": "Sequencing depth of coverage, read count and data volume",
+      "priority": "high",
+      "latex": "C = \\frac{B}{G}, \\qquad R = \\frac{B}{L}, \\qquad V = \\frac{B \\times b}{8\\ \\text{bits/byte}} \\times 10^{-9}\\ \\text{GB/byte}",
+      "summary": "Computes how many base pairs of sequence must be read for a target depth of coverage C over a genome of size G, how many reads R that gives at read length L, and how many gigabytes V of raw data it produces at b bits per base.",
+      "variables": [
+        {"symbol": "C", "name": "Depth of coverage", "unit": "x", "description": "Average number of times each base of the genome is sequenced; coverage = bases read divided by genome size."},
+        {"symbol": "B", "name": "Bases read", "unit": "bp", "description": "Total sequence data the run must produce: B = C × G."},
+        {"symbol": "G", "name": "Genome size", "unit": "bp", "description": "Length of the genome being sequenced (e.g. 3.0 × 10^9 bp for a human haploid genome)."},
+        {"symbol": "R", "name": "Number of reads", "unit": "1", "description": "How many reads of the chosen length cover the genome: R = B / L."},
+        {"symbol": "L", "name": "Read length", "unit": "bp", "description": "Length of one sequencing read (e.g. 150 bp single-end)."},
+        {"symbol": "b", "name": "Storage per base", "unit": "bits/base", "description": "Bits used to store one nucleotide (e.g. 2 bits per base for four bases)."},
+        {"symbol": "V", "name": "Data volume", "unit": "GB", "description": "Raw file size: bases read times bits per base, converted to bytes and then to gigabytes."}
+      ],
+      "whenToUse": "When asked how much sequencing a genome needs — bases to read, reads to generate, or data volume — given coverage, genome size, read length and storage per base.",
+      "recognise": [
+        "'How much sequencing' or 'what depth of coverage' for a genome",
+        "Read count from coverage and read length",
+        "Data volume from bases read and bits per base",
+        "Illumina-style short-read parallelism: coverage comes from read count"
+      ],
+      "rearrangements": [
+        {"for": "C", "latex": "C = \\frac{B}{G}", "note": "Coverage from bases read and genome size."},
+        {"for": "B", "latex": "B = C \\times G", "note": "Bases to read for a target coverage."},
+        {"for": "R", "latex": "R = \\frac{C \\times G}{L}", "note": "Read count: coverage times genome size divided by read length."},
+        {"for": "V", "latex": "V = \\frac{C \\times G \\times b}{8 \\times 10^9}", "note": "Gigabytes of raw data for a coverage run."}
+      ],
+      "assumptions": [
+        "Coverage is an average; real sequencing has local variation, so the minimum number of reads is a lower bound.",
+        "Reads are uniformly distributed over the genome; biased libraries need more reads.",
+        "Every base in one read contributes L bases to the total, and overlapping reads are counted separately.",
+        "Storage is per nucleotide in the four-base alphabet; quality scores and metadata are not included."
+      ],
+      "workedExample": {
+        "question": "Sequence a 3.0 × 10^9 bp human genome to 30x coverage with 150 bp reads, storing 2 bits per base. (a) How many bases must be read? (b) How many reads? (c) How many gigabytes of raw data?",
+        "steps": [
+          "B = C × G = 30 × 3.0 × 10^9 = 9.0 × 10^10 bp of sequence.",
+          "R = B / L = 9.0 × 10^10 / 150 = 6.0 × 10^8 reads.",
+          "V = B × b / (8 × 10^9) = 9.0 × 10^10 × 2 / (8 × 10^9) = 22.5 GB."
+        ],
+        "answer": "9.0 × 10^10 bp of sequence; 6.0 × 10^8 reads of 150 bp; 22.5 GB of raw data."
+      },
+      "commonMistakes": [
+        "Dividing genome size by coverage instead of multiplying: 3.0 × 10^9 / 30 gives 1/30 coverage, not 30x.",
+        "Forgetting bits-to-bytes: 1.8 × 10^11 bits must be divided by 8 before converting to GB.",
+        "Using the diploid genome size for a haploid sequencing target: use 3.0 × 10^9 bp, not 6.0 × 10^9 bp."
+      ],
+      "topicIds": ["pcr-sequencing"]
     }
   ]
 }

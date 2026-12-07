@@ -143,7 +143,7 @@
         "Express the DNA fidelity as a reciprocal: 1/0.0092 = 109 replications per error; for RNA the error count is already above one per transcript, so there is no meaningful reciprocal and the ratio 10^9/10^4 = 10^5 is the cleaner comparison."
       ],
       "topicIds": ["central-dogma"],
-      "formulaIds": ["bio2-f-central-dogma-codon-count"]
+      "formulaIds": ["bio2-f-central-dogma-replication-speed"]
     }
   ]
 }

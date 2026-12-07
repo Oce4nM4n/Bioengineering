@@ -1978,6 +1978,7 @@ function buildSearchPage() {
         </select>
       </label>
       <button class="btn btn-small" type="button" data-search-reset>Reset filters</button>
+      <button class="btn btn-small" type="button" data-search-deselect>Deselect all</button>
       <span class="muted xsmall">Press <b>/</b> to jump to the box, <b>Esc</b> to clear it.</span>
     </div>
     <div class="search-kinds">${kindBoxes}</div>

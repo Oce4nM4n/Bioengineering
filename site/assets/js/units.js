@@ -255,6 +255,7 @@
     'atoms':     { dim: 'count', factor: 1 },
     'generations': { dim: 'count', factor: 1 },
     'ATP':       { dim: 'count', factor: 1 },
+    'sites':     { dim: 'count', factor: 1 },
 
     /* temperature — base K (affine) */
     K:  { dim: 'temperature', factor: 1, offset: 0 },

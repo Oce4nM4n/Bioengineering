@@ -132,7 +132,7 @@
         "Work per genome copy: one copy is 0.75 GB at 2 bits per base, so 30 copies give 22.5 GB; each read stores 150 × 2 = 300 bits = 37.5 bytes, and 6.0 × 10^8 × 37.5 bytes = 2.25 × 10^10 bytes."
       ],
       "topicIds": ["pcr-sequencing"],
-      "formulaIds": []
+      "formulaIds": ["bio2-f-pcr-sequencing-coverage"]
     }
   ]
 }

@@ -7,7 +7,7 @@
     id: 'standing-biomass-calculator',
     name: 'Standing biomass',
     topic: 'Ecosystems and productivity',
-    topicIds: ['ecosystems'],
+    topicIds: ['ecosystem-engineering'],
     description:
       'Computes standing biomass B from production rate P and turnover rate λ via B = P/λ. Also solves for production rate or turnover rate.',
     variables: {

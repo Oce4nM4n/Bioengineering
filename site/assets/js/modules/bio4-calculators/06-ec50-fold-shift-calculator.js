@@ -7,7 +7,7 @@
     id: 'ec50-fold-shift-calculator',
     name: 'EC50 fold shift',
     topic: 'Dose response and resistance',
-    topicIds: ['dose-response'],
+    topicIds: ['laboratory-evolution'],
     description:
       'Computes the fold shift F in EC50 between a variant and wild type, EC50_variant = F·EC50_WT, where F = d_WT/d_variant is the ratio of effective doses. Solves for either EC50, the fold shift, or the dose ratio.',
     variables: {

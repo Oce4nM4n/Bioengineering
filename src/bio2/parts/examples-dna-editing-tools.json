@@ -94,7 +94,7 @@
         "Use the dilution factor directly: 20 uL is 2 x 10^-5 mL of undiluted-equivalent culture, and 5 x 10^8 cells/mL x 2 x 10^-5 mL = 1 x 10^4 cells."
       ],
       "topicIds": ["dna-editing-tools"],
-      "formulaIds": []
+      "formulaIds": ["bio2-f-dna-editing-tools-cloning-outcome"]
     },
     {
       "id": "bio2-e-dna-editing-tools-3",

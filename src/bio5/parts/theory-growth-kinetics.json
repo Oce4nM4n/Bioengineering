@@ -93,7 +93,7 @@
         {
           "type": "details",
           "title": "Deeper: reading μ off a plot, and where the model breaks",
-          "html": "Fitting: on a log₁₀ plot the exponential phase is straight with slope μ/2.303 (μ = 2.303 × slope); on a ln plot the slope is μ. Breaking: the model assumes one homogeneous population with one constant μ, but the next slides show a culture started from one cell splitting into motile, extracellular-matrix (biofilm), spore-forming and competency sub-populations, and 250 trajectories sampled every 15 min whose mean peaks at ≈4.2 at t ≈ 13 h while individuals spread from about −3 to above +8. The curve describes the bulk, not any cell."
+          "html": "Fitting: on a log₁₀ plot the exponential phase is straight with slope μ/2.303 (μ = 2.303 × slope); on a ln plot the slope is μ. Breaking: the model assumes one homogeneous population with one constant μ, but the next slides show a culture started from one cell splitting into motile, extracellular-matrix (biofilm), spore-forming and competency sub-populations, and 40-plus trajectories sampled every 15 min whose mean peaks at ≈4.2 at t ≈ 13 h while individuals spread from about −3 to above +8. The curve describes the bulk, not any cell."
         },
         {
           "type": "p",

@@ -1,4 +1,4 @@
-/* BIO5 — Sørensen association index: S_AB = ΣN_ij·N'_ij. */
+/* BIO5 — Sørensen association index (pairwise form): S_AB = N_ij·N′_ij. */
 (function (root) {
   'use strict';
   var BIO = root.BIO;
@@ -9,7 +9,7 @@
     topic: 'Microbial ecology',
     topicIds: ['microbial-planet'],
     description:
-      'Computes the Sørensen-style association index S_AB = ΣN_ij·N′_ij, the sum of pairwise products of abundances of shared species between two samples. Modeled here as a pairwise product S_AB = N_ij·N′_ij. Solves for the index or either abundance.',
+      'Computes the Sørensen-style association index for one shared species: S_AB = N_ij·N′_ij, the product of abundances of a shared species in two samples. Samples sharing many abundant species score higher when summed across all shared species (S_AB = ΣN_ij·N′_ij); this calculator computes the contribution of a single shared species. Solves for the index or either abundance.',
     variables: {
       S_AB: { label: 'Association index', unit: '', display: '', symbol: 'S_AB', desc: 'Association index between samples A and B from shared-species abundances.', positive: true },
       N_ij: { label: 'Abundance in sample A', unit: '', display: '', symbol: 'N_ij', desc: 'Abundance (count or biomass) of a shared species in sample A.', positive: true },

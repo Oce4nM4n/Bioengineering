@@ -99,6 +99,113 @@
         "Reading the count as a number of genes: chance ORFs are just start-to-stop reading frames, most without a promoter or expression."
       ],
       "topicIds": ["applied-biotech"]
+    },
+    {
+      "id": "bio2-f-applied-biotech-biofortification-serving",
+      "name": "Biofortification serving: nutrient content per portion vs daily requirement",
+      "priority": "medium",
+      "latex": "m = c \\times g, \\qquad \\mathrm{RAE} = \\frac{m}{12}, \\qquad f = \\frac{\\mathrm{RAE}}{R}, \\qquad c_{\\mathrm{full}} = \\frac{12 \\times R}{g}",
+      "summary": "Computes how much precursor a person eats per day (content × grams), converts it to vitamin A activity (RAE via a 12:1 ratio), gives the fraction of the daily requirement covered, and the concentration needed for full coverage at a fixed intake.",
+      "variables": [
+        {"symbol": "c", "name": "Nutrient content", "unit": "µg/g", "description": "Beta-carotene (or other precursor) per gram of the fortified food."},
+        {"symbol": "g", "name": "Grams eaten per day", "unit": "g/day", "description": "Daily intake of the food."},
+        {"symbol": "m", "name": "Precursor mass per day", "unit": "µg/day", "description": "Content times intake: c × g gives micrograms of precursor per person per day."},
+        {"symbol": "12", "name": "Conversion factor", "unit": "µg precursor per µg RAE", "description": "12 µg of beta-carotene = 1 µg of retinol activity equivalent (RAE)."},
+        {"symbol": "RAE", "name": "Vitamin A activity", "unit": "µg RAE", "description": "Vitamin A delivered per day: m / 12."},
+        {"symbol": "R", "name": "Daily requirement", "unit": "µg RAE", "description": "Recommended daily intake (e.g. 700 µg RAE)."},
+        {"symbol": "f", "name": "Fraction of requirement", "unit": "1", "description": "RAE divided by R; express as a percentage by multiplying by 100."},
+        {"symbol": "c_full", "name": "Concentration for full coverage", "unit": "µg/g", "description": "Content needed so that g grams cover 100% of R: c_full = 12 × R / g."}
+      ],
+      "whenToUse": "Given a nutrient concentration in a staple food, a daily intake in grams, a bioactivity conversion factor and a daily requirement, to find how much of the requirement one serving covers or what concentration would cover it fully.",
+      "recognise": [
+        "'How much of the daily requirement' from a portion of food",
+        "Concentration (µg per g) times intake (g per day)",
+        "A conversion factor from precursor to active vitamin",
+        "What concentration would cover the whole requirement at the current intake"
+      ],
+      "rearrangements": [
+        {"for": "m", "latex": "m = c \\times g", "note": "Precursor ingested per day."},
+        {"for": "RAE", "latex": "\\mathrm{RAE} = \\frac{m}{12}", "note": "Vitamin A activity from precursor mass."},
+        {"for": "f", "latex": "f = \\frac{\\mathrm{RAE}}{R}", "note": "Fraction of the daily requirement covered."},
+        {"for": "c_full", "latex": "c_{\\mathrm{full}} = \\frac{12 \\times R}{g}", "note": "Content needed for full coverage at the current grams eaten."}
+      ],
+      "assumptions": [
+        "The conversion factor is fixed at 12 µg precursor per 1 µg RAE.",
+        "Intake and content are uniform; real portions vary.",
+        "All precursor consumed is bioavailable and converted.",
+        "Requirement is a fixed daily value (700 µg RAE in the exercise)."
+      ],
+      "workedExample": {
+        "question": "Golden rice 2 holds 14 µg of beta-carotene per gram. A person eats 300 g per day. Conversion is 12 µg beta-carotene = 1 µg RAE; requirement is 700 µg RAE. (a) How much beta-carotene per day? (b) How much of the requirement? (c) How many grams for full coverage? (d) What concentration for full coverage at 300 g?",
+        "steps": [
+          "m = 14 × 300 = 4200 µg beta-carotene per day.",
+          "RAE = 4200 / 12 = 350 µg RAE per day.",
+          "f = 350 / 700 = 0.50 = 50% of the requirement.",
+          "m_req = 12 × 700 = 8400 µg; c_full = 8400 / 300 = 28 µg/g.",
+          "Equivalently, g_full = 8400 / 14 = 600 g, twice the 300 g eaten."
+        ],
+        "answer": "4200 µg beta-carotene/day; 350 µg RAE/day (50% of requirement); 600 g for full coverage; 28 µg/g for full coverage at 300 g."
+      },
+      "commonMistakes": [
+        "Reporting 4200 µg as vitamin A: it is precursor, so vitamin A is 12× smaller (350 µg RAE).",
+        "Treating 600 g as extra on top of 300 g: it replaces the 300 g, i.e. double the intake.",
+        "Using an unrelated percentage annotation as a yield figure."
+      ],
+      "topicIds": ["applied-biotech"]
+    },
+    {
+      "id": "bio2-f-applied-biotech-cell-factory-sizing",
+      "name": "Cell factory sizing: coding sequence length and gene copies per plasmid",
+      "priority": "medium",
+      "latex": "L_{\\mathrm{cds}} = 3 \\times (n_{\\mathrm{res}} + 1), \\qquad N_{\\mathrm{copies}} = \\left\\lfloor \\frac{L_{\\mathrm{plasmid}} - L_{\\mathrm{backbone}}}{L_{\\mathrm{cds}} + L_{\\mathrm{cassette}} + L_{\\mathrm{tag}}} \\right\\rfloor",
+      "summary": "Computes coding-sequence length from protein residues (3 bases per residue plus a stop codon), then how many gene copies fit in a plasmid after subtracting the backbone, dividing by the per-copy cost (CDS + cassette + tag), and flooring because partial copies cannot be built.",
+      "variables": [
+        {"symbol": "n_{\\mathrm{res}}", "name": "Protein length", "unit": "residues", "description": "Amino acids in the protein product."},
+        {"symbol": "1", "name": "Stop codon", "unit": "codon", "description": "One stop codon per gene adds 3 bases."},
+        {"symbol": "L_{\\mathrm{cds}}", "name": "Coding-sequence length", "unit": "bp", "description": "3 × (residues + 1), including the stop codon."},
+        {"symbol": "L_{\\mathrm{plasmid}}", "name": "Plasmid length", "unit": "bp", "description": "Total size of the expression plasmid."},
+        {"symbol": "L_{\\mathrm{backbone}}", "name": "Vector backbone", "unit": "bp", "description": "Origin, selectable marker and other fixed plasmid parts."},
+        {"symbol": "L_{\\mathrm{cassette}}", "name": "Expression cassette", "unit": "bp", "description": "Promoter, RBS and terminator needed once per gene copy."},
+        {"symbol": "L_{\\mathrm{tag}}", "name": "Tag length", "unit": "bp", "description": "Purification tag plus spacer added to each gene."},
+        {"symbol": "N_{\\mathrm{copies}}", "name": "Gene copies per plasmid", "unit": "1", "description": "Floor of free space divided by per-copy cost."}
+      ],
+      "whenToUse": "Given protein lengths and a plasmid layout (backbone, cassette, tag sizes), to find how many copies of each gene fit and whether a tag changes the count.",
+      "recognise": [
+        "'How many copies of the gene fit in the plasmid'",
+        "3 bases per residue plus a stop codon",
+        "Backbone, cassette and tag sizes given in base pairs",
+        "Floor division because half a copy cannot be built"
+      ],
+      "rearrangements": [
+        {"for": "L_cds", "latex": "L_{\\mathrm{cds}} = 3 \\times (n_{\\mathrm{res}} + 1)", "note": "Coding sequence from protein length."},
+        {"for": "free space", "latex": "L_{\\mathrm{free}} = L_{\\mathrm{plasmid}} - L_{\\mathrm{backbone}}", "note": "Space available for gene copies after the fixed backbone."},
+        {"for": "per-copy cost", "latex": "L_{\\mathrm{copy}} = L_{\\mathrm{cds}} + L_{\\mathrm{cassette}} + L_{\\mathrm{tag}}", "note": "Cost of one gene copy including its cassette and tag."},
+        {"for": "N_copies", "latex": "N_{\\mathrm{copies}} = \\left\\lfloor \\frac{L_{\\mathrm{free}}}{L_{\\mathrm{copy}}} \\right\\rfloor", "note": "Maximum whole copies: floor of free space over per-copy cost."}
+      ],
+      "assumptions": [
+        "Three bases per residue plus one stop codon (3 bases) per gene.",
+        "The expression cassette (promoter, RBS, terminator) is needed once per gene copy.",
+        "The backbone is fixed and present once per plasmid.",
+        "Only whole copies count: use the floor function."
+      ],
+      "workedExample": {
+        "question": "Protein A: 51 residues, no glycosylation. Protein B: 2350 residues, 12 N-glycosylation sites. Plasmid: 10,000 bp total, 1800 bp backbone, 700 bp cassette per copy, 60 bp tag per gene. (a) How many bp of coding sequence per gene? (b) How many copies fit? (c) Does the tag change the count? (d) Which host for each protein?",
+        "steps": [
+          "L_cds,A = 3 × (51 + 1) = 156 bp; L_cds,B = 3 × (2350 + 1) = 7053 bp.",
+          "Free space = 10 000 − 1800 = 8200 bp.",
+          "Per-copy cost A = 156 + 700 = 856 bp; copies A = floor(8200 / 856) = 9.",
+          "Per-copy cost B = 7053 + 700 = 7753 bp; copies B = floor(8200 / 7753) = 1.",
+          "With tag: cost A = 916 bp → floor(8200 / 916) = 8; cost B = 7813 bp → floor(8200 / 7813) = 1.",
+          "Host: A → E. coli (no glycosylation needed); B → CHO (human-like glycosylation required)."
+        ],
+        "answer": "A: 156 bp, 9 copies (8 with tag), E. coli. B: 7053 bp, 1 copy (1 with tag), CHO cells."
+      },
+      "commonMistakes": [
+        "Forgetting the expression cassette per copy: protein A copy count then comes out as 52 instead of 9.",
+        "Dropping the stop codon: protein B coding length is 7053 bp, not 7050 bp.",
+        "Choosing CHO for the small hormone because it is the 'better' host: host follows from glycosylation needs, not convenience."
+      ],
+      "topicIds": ["applied-biotech"]
     }
   ]
 }

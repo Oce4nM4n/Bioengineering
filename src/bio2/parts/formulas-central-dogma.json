@@ -94,6 +94,59 @@
         "Dividing by the base-pair count - A + T + G + C is twice the bp count (1000, not 500)."
       ],
       "topicIds": ["central-dogma"]
+    },
+    {
+      "id": "bio2-f-central-dogma-replication-speed",
+      "name": "Replication fork speed, copying time and the DNA-vs-RNA error budget",
+      "priority": "high",
+      "latex": "v_{\\mathrm{bp}} = \\frac{v_{\\mathrm{nm}}}{0.34\\ \\mathrm{nm/bp}}, \\qquad t_1 = \\frac{L}{v_{\\mathrm{bp}}}, \\qquad t_2 = \\frac{t_1}{2}, \\qquad E = n_{\\mathrm{nt}} \\times f_{\\mathrm{err}}",
+      "summary": "Converts a replication fork speed from nm/s to base pairs per second, computes the time to copy a genome with one or two forks, and gives the expected mutation count from an error frequency.",
+      "variables": [
+        {"symbol": "v_{\\mathrm{nm}}", "name": "Fork speed", "unit": "nm/s", "description": "Physical speed of the replication fork along the DNA helix."},
+        {"symbol": "v_{\\mathrm{bp}}", "name": "Fork speed in base pairs", "unit": "bp/s", "description": "Fork speed converted to bp/s using the 0.34 nm rise per base pair of B-DNA."},
+        {"symbol": "L", "name": "Genome length", "unit": "bp", "description": "Length of the chromosome or DNA segment to be copied."},
+        {"symbol": "t_1", "name": "Time with one fork", "unit": "s", "description": "Time for a single fork to traverse the whole genome."},
+        {"symbol": "t_2", "name": "Time with two forks", "unit": "s", "description": "Time for two forks from one origin to copy the genome (each covers half)."},
+        {"symbol": "n_{\\mathrm{nt}}", "name": "Nucleotides incorporated", "unit": "nt", "description": "Total nucleotides polymerised: 2 x genome length for a duplex."},
+        {"symbol": "f_{\\mathrm{err}}", "name": "Error frequency", "unit": "1/nt", "description": "Errors per nucleotide incorporated (e.g. 10^{-9} for DNA replication, 10^{-4} for transcription)."},
+        {"symbol": "E", "name": "Expected errors", "unit": "1", "description": "Expected number of errors: n_{\\mathrm{nt}} x f_{\\mathrm{err}}."}
+      ],
+      "whenToUse": "When asked how fast a replication fork moves in bp/s, how long it takes to copy a genome with one or two forks, or how many copying errors to expect from a per-nucleotide error frequency.",
+      "recognise": [
+        "'nm/s' fork speed and 'nm per base pair' helix rise",
+        "'how long to copy the chromosome' with one or two forks",
+        "errors per 10^9 or 10^4 nucleotides, expected error count",
+        "DNA versus transcription fidelity comparison"
+      ],
+      "rearrangements": [
+        {"for": "v_{\\mathrm{bp}}", "latex": "v_{\\mathrm{bp}} = \\frac{v_{\\mathrm{nm}}}{0.34}", "note": "bp/s from nm/s using 0.34 nm rise per bp."},
+        {"for": "t_1", "latex": "t_1 = \\frac{L}{v_{\\mathrm{bp}}}", "note": "Seconds for one fork to cover L base pairs."},
+        {"for": "t_2", "latex": "t_2 = \\frac{L}{2\\,v_{\\mathrm{bp}}}", "note": "Seconds with two forks from one origin (each covers half)."},
+        {"for": "E", "latex": "E = (2L) \\times f_{\\mathrm{err}}", "note": "Expected errors: nucleotides incorporated (2L) times error frequency."}
+      ],
+      "assumptions": [
+        "B-DNA rises 0.34 nm per base pair along the helix axis.",
+        "Two forks from one origin each copy half the genome, so the total time is halved.",
+        "One replication synthesises a new strand opposite each template strand, so 2 x L nucleotides are incorporated.",
+        "Error events are independent and rare, so the expectation is linear: E = n x f."
+      ],
+      "workedExample": {
+        "question": "The E. coli chromosome is 4.6 x 10^6 bp. A fork travels at 400 nm/s. (a) How many bp/s does one fork copy? (b) How long with one fork, and with two forks? (c) With an error rate of 10^-9 per nucleotide, how many errors per replication?",
+        "steps": [
+          "v_bp = 400 / 0.34 = 1176 bp/s.",
+          "t_1 = 4.6e6 / 1176 = 3910 s ≈ 65 min.",
+          "t_2 = 3910 / 2 = 1955 s ≈ 33 min.",
+          "n_nt = 2 x 4.6e6 = 9.2e6 nt; E = 9.2e6 x 10^-9 = 0.0092 errors."
+        ],
+        "answer": "1176 bp/s; 3910 s (65 min) with one fork, 1955 s (33 min) with two forks; 0.0092 expected errors per replication."
+      },
+      "commonMistakes": [
+        "Multiplying instead of dividing: 400 nm/s must be divided by 0.34 nm/bp to get bp/s.",
+        "Forgetting the second fork: one fork takes 65 min, two forks take 33 min.",
+        "Using L instead of 2L for nucleotides incorporated - both strands are copied.",
+        "Reading 1:10^9 as a per-base probability without scaling by the number of nucleotides incorporated."
+      ],
+      "topicIds": ["central-dogma"]
     }
   ]
 }

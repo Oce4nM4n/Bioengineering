@@ -346,6 +346,17 @@
       });
     }
 
+    /* "Deselect all" clears every kind box so the reader can then check
+     * only the ones that matter — a quick way to unselect the irrelevant
+     * boxes while searching. The module filter is left alone. */
+    var deselect = document.querySelector('[data-search-deselect]');
+    if (deselect) {
+      deselect.addEventListener('click', function () {
+        kindBoxes.forEach(function (b) { b.checked = false; });
+        run();
+      });
+    }
+
     /* Escape clears the box and the results. */
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {

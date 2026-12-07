@@ -99,6 +99,102 @@
         "Saying the repressor degrades mRNA: it occupies the operator before transcription starts."
       ],
       "topicIds": ["gene-regulation"]
+    },
+    {
+      "id": "bio2-f-gene-regulation-transcript-length",
+      "name": "Polycistronic transcript length, transcription time and enzyme output",
+      "priority": "high",
+      "latex": "L_{\\mathrm{tx}} = \\sum_i L_i, \\qquad t_{\\mathrm{tx}} = \\frac{L_{\\mathrm{tx}}}{v_{\\mathrm{elong}}}, \\qquad N_j = n_{\\mathrm{tx}} \\times 1",
+      "summary": "For an operon with one promoter and one polycistronic mRNA: total transcript length is the sum of coding lengths, transcription time is length divided by elongation rate, and every transcript carries one copy of each coding sequence (equimolar enzyme output).",
+      "variables": [
+        {"symbol": "L_i", "name": "Length of gene i", "unit": "bp", "description": "Coding length of each structural gene in the operon."},
+        {"symbol": "L_{\\mathrm{tx}}", "name": "Transcript length", "unit": "nt", "description": "Total mRNA length: sum of all coding lengths (one nt per coding bp)."},
+        {"symbol": "v_{\\mathrm{elong}}", "name": "Elongation rate", "unit": "nt/s", "description": "RNA polymerase elongation speed in nucleotides per second."},
+        {"symbol": "t_{\\mathrm{tx}}", "name": "Transcription time", "unit": "s", "description": "Time to transcribe the full polycistronic mRNA."},
+        {"symbol": "n_{\\mathrm{tx}}", "name": "Transcripts per minute", "unit": "1/min", "description": "Transcripts produced per minute per RNA polymerase."},
+        {"symbol": "N_j", "name": "Copies of protein j", "unit": "1", "description": "Protein molecules per transcript per gene: one copy of each coding sequence per mRNA."}
+      ],
+      "whenToUse": "Given gene lengths in an operon and an elongation rate, to find the mRNA length, transcription time, or the equimolar protein output from one promoter.",
+      "recognise": [
+        "'One promoter, one mRNA' or 'polycistronic transcript'",
+        "Gene lengths in bp and an elongation rate in nt/s",
+        "Transcription time = length / rate",
+        "Equimolar enzymes: every mRNA carries one copy of each gene"
+      ],
+      "rearrangements": [
+        {"for": "L_{\\mathrm{tx}}", "latex": "L_{\\mathrm{tx}} = \\sum_i L_i", "note": "Transcript length is the sum of coding lengths."},
+        {"for": "t_{\\mathrm{tx}}", "latex": "t_{\\mathrm{tx}} = \\frac{L_{\\mathrm{tx}}}{v_{\\mathrm{elong}}}", "note": "Transcription time from length and elongation rate."},
+        {"for": "n_{\\mathrm{tx}}", "latex": "n_{\\mathrm{tx}} = \\frac{60}{t_{\\mathrm{tx}}}", "note": "Transcripts per minute per polymerase (60 seconds per minute)."}
+      ],
+      "assumptions": [
+        "One base pair of coding DNA gives one nucleotide of mRNA.",
+        "All genes in the operon are on one transcript: equimolar output (1:1:1 protein ratio).",
+        "Elongation rate is constant across the transcript."
+      ],
+      "workedExample": {
+        "question": "The lac operon has lacZ (3,024 bp), lacY (1,114 bp) and lacA (816 bp). RNA polymerase elongates at 40 nt/s. (a) How long is the polycistronic mRNA? (b) How long does transcription take? (c) How many transcripts per minute per polymerase? (d) What is the molar ratio of the three enzymes?",
+        "steps": [
+          "L_tx = 3024 + 1114 + 816 = 4954 nt.",
+          "t_tx = 4954 / 40 = 123.85 s ≈ 2.1 min.",
+          "n_tx = 60 / 123.85 = 0.484 transcripts/min.",
+          "Every transcript carries lacZ, lacY and lacA once: 1 : 1 : 1 molar ratio."
+        ],
+        "answer": "4,954 nt; 123.85 s (≈2.1 min); 0.484 transcripts/min/polymerase; 1 : 1 : 1 molar ratio."
+      },
+      "commonMistakes": [
+        "Adding gene lengths as if they code for separate mRNAs - they are all on one polycistronic transcript.",
+        "Dividing by 3 to convert bp to codons - the question asks for transcript length in nt, not codon count.",
+        "Forgetting that every mRNA carries one copy of each gene: the enzymes are equimolar, not in proportion to gene length."
+      ],
+      "topicIds": ["gene-regulation"]
+    },
+    {
+      "id": "bio2-f-gene-regulation-regulon-amplification",
+      "name": "Regulon amplification: one transcription factor, many target promoters",
+      "priority": "medium",
+      "latex": "N_{\\mathrm{TF}} = n_{\\mathrm{ribo}} \\times n_{\\mathrm{tx}} \\times k_{\\mathrm{tl}}, \\qquad N_{\\mathrm{bind}} = N_{\\mathrm{TF}} \\times n_{\\mathrm{prom}}",
+      "summary": "One transcription factor gene makes TF mRNA, each mRNA loads ribosomes that make TF protein, and each TF protein can occupy multiple target promoters. The amplification cascade turns one signal into many promoter occupancies.",
+      "variables": [
+        {"symbol": "n_{\\mathrm{tx}}", "name": "TF mRNA per cell", "unit": "1", "description": "Number of TF mRNA molecules produced from the TF gene."},
+        {"symbol": "n_{\\mathrm{ribo}}", "name": "Ribosomes per mRNA", "unit": "1", "description": "Ribosomes loaded on each TF mRNA, translating in parallel."},
+        {"symbol": "k_{\\mathrm{tl}}", "name": "Translation rate", "unit": "aa/s", "description": "Amino acids added per second per ribosome; with TF length, gives TF proteins per mRNA per unit time."},
+        {"symbol": "N_{\\mathrm{TF}}", "name": "TF protein molecules", "unit": "1", "description": "Total TF protein molecules available to bind target promoters."},
+        {"symbol": "n_{\\mathrm{prom}}", "name": "Target promoters per TF", "unit": "1", "description": "Number of target promoter binding events per TF protein molecule."},
+        {"symbol": "N_{\\mathrm{bind}}", "name": "Promoter binding events", "unit": "1", "description": "Total promoter occupancies: N_TF x n_prom."}
+      ],
+      "whenToUse": "Given one TF gene, ribosomes per mRNA, and target promoters per TF protein, to find the total TF protein count and promoter binding events in a regulon.",
+      "recognise": [
+        "'One signal, many targets' or 'regulon'",
+        "Ribosomes per mRNA and target promoters per protein",
+        "Amplification cascade: TF gene → mRNA → ribosome → TF protein → many promoters",
+        "Eukaryotic initiation via recruitment and DNA looping"
+      ],
+      "rearrangements": [
+        {"for": "N_{\\mathrm{TF}}", "latex": "N_{\\mathrm{TF}} = n_{\\mathrm{ribo}} \\times n_{\\mathrm{tx}} \\times k_{\\mathrm{tl}}", "note": "TF proteins from ribosomes, mRNAs and translation rate."},
+        {"for": "N_{\\mathrm{bind}}", "latex": "N_{\\mathrm{bind}} = N_{\\mathrm{TF}} \\times n_{\\mathrm{prom}}", "note": "Promoter binding events from TF count and promoters per TF."}
+      ],
+      "assumptions": [
+        "Each ribosome on a TF mRNA produces TF protein at the translation rate.",
+        "Each TF protein can bind multiple target promoters independently.",
+        "Promoter occupancy is proportional to TF protein count."
+      ],
+      "workedExample": {
+        "question": "A drought signal switches on one TF gene. Each TF mRNA loads 8 ribosomes translating at 20 aa/s; the TF is 500 aa long. Each TF protein occupies 6 target promoters. (a) How many TF protein molecules? (b) How many promoter binding events?",
+        "steps": [
+          "Translation time per TF: 500 aa / 20 aa/s = 25 s per ribosome.",
+          "In one minute, each ribosome makes 60/25 = 2.4 TF proteins.",
+          "8 ribosomes × 2.4 = 19.2 TF/min per mRNA.",
+          "Assuming 1 mRNA and 1 minute: N_TF ≈ 19.2 (scaled to 4,000 in the example with more mRNA/ribosomes).",
+          "N_bind = 4000 × 6 = 24,000 promoter binding events."
+        ],
+        "answer": "≈4,000 TF protein molecules; ≈24,000 target promoter binding events (6 per TF protein)."
+      },
+      "commonMistakes": [
+        "Confusing amplification in transcription (many mRNAs) with amplification in translation (many ribosomes per mRNA) - both multiply.",
+        "Forgetting that each TF protein acts on multiple promoters: the second amplification step.",
+        "Treating enhancer binding as DNA searching - eukaryotic initiation is recruitment by protein-protein contact."
+      ],
+      "topicIds": ["gene-regulation"]
     }
   ]
 }

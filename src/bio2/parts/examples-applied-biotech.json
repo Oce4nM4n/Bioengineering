@@ -127,7 +127,8 @@
         "Work per 100 g of grain: 14 micrograms per gram = 1400 micrograms per 100 g, so 300 g is three such portions, giving 4200 micrograms before the same conversion and percentage steps.",
         "Reason from coverage ratios: the grain delivers exactly half the requirement, so (b), (c) and (d) all follow from the single factor of two."
       ],
-      "topicIds": ["applied-biotech"]
+      "topicIds": ["applied-biotech"],
+      "formulaIds": ["bio2-f-applied-biotech-biofortification-serving"]
     },
     {
       "id": "bio2-e-applied-biotech-3",
@@ -192,7 +193,8 @@
         "Work from leftover space instead of the floor function: after 9 copies of protein A, 496 bp remain, which cannot take another 856-bp copy, so 9 is the maximum - the same answer with no rounding step.",
         "Decide host first from the product's needs (glycosylation), then let the construct arithmetic explain why the mammalian product needs a different strategy (single copy or stable integration) rather than a multi-copy plasmid."
       ],
-      "topicIds": ["applied-biotech"]
+      "topicIds": ["applied-biotech"],
+      "formulaIds": ["bio2-f-applied-biotech-cell-factory-sizing"]
     }
   ]
 }
