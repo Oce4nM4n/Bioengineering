@@ -1,0 +1,135 @@
+{
+  "built": true,
+  "course": "27020 Interdisciplinary Bioengineering",
+  "expectedModules": [
+    "bio1",
+    "bio2",
+    "bio3",
+    "bio4",
+    "bio5",
+    "bio6"
+  ],
+  "missingModules": [],
+  "modules": [
+    {
+      "id": "bio1",
+      "code": "BIO1",
+      "title": "The characteristics and physical requirements of life",
+      "topics": 10,
+      "formulas": 29,
+      "examples": 31,
+      "calculators": 7,
+      "simulations": 5,
+      "practice": 41,
+      "pages": [
+        "index.html",
+        "theory.html",
+        "formulas.html",
+        "examples.html",
+        "calculators.html",
+        "simulations.html",
+        "exam.html"
+      ]
+    },
+    {
+      "id": "bio2",
+      "code": "BIO2",
+      "title": "The central dogma — information flow in biology",
+      "topics": 10,
+      "formulas": 22,
+      "examples": 30,
+      "calculators": 4,
+      "simulations": 4,
+      "practice": 39,
+      "pages": [
+        "index.html",
+        "theory.html",
+        "formulas.html",
+        "examples.html",
+        "calculators.html",
+        "simulations.html",
+        "exam.html"
+      ]
+    },
+    {
+      "id": "bio3",
+      "code": "BIO3",
+      "title": "Proteins",
+      "topics": 10,
+      "formulas": 27,
+      "examples": 30,
+      "calculators": 4,
+      "simulations": 4,
+      "practice": 40,
+      "pages": [
+        "index.html",
+        "theory.html",
+        "formulas.html",
+        "examples.html",
+        "calculators.html",
+        "simulations.html",
+        "exam.html"
+      ]
+    },
+    {
+      "id": "bio4",
+      "code": "BIO4",
+      "title": "An engineering perspective on evolution and ecology",
+      "topics": 10,
+      "formulas": 26,
+      "examples": 30,
+      "calculators": 5,
+      "simulations": 4,
+      "practice": 39,
+      "pages": [
+        "index.html",
+        "theory.html",
+        "formulas.html",
+        "examples.html",
+        "calculators.html",
+        "simulations.html",
+        "exam.html"
+      ]
+    },
+    {
+      "id": "bio5",
+      "code": "BIO5",
+      "title": "The role of microorganisms",
+      "topics": 10,
+      "formulas": 30,
+      "examples": 30,
+      "calculators": 2,
+      "simulations": 4,
+      "practice": 39,
+      "pages": [
+        "index.html",
+        "theory.html",
+        "formulas.html",
+        "examples.html",
+        "calculators.html",
+        "simulations.html",
+        "exam.html"
+      ]
+    },
+    {
+      "id": "bio6",
+      "code": "BIO6",
+      "title": "AI and big data in biology",
+      "topics": 10,
+      "formulas": 25,
+      "examples": 30,
+      "calculators": 4,
+      "simulations": 4,
+      "practice": 39,
+      "pages": [
+        "index.html",
+        "theory.html",
+        "formulas.html",
+        "examples.html",
+        "calculators.html",
+        "simulations.html",
+        "exam.html"
+      ]
+    }
+  ]
+}

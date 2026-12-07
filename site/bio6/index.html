@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview — BIO6 AI and big data in biology</title>
+<meta name="description" content="This module treats biology as an extreme-scale information problem and follows how big biological data and machine learning are combined to move from description to prediction to design. It builds from the AI/ML/DL taxonomy and classical methods through training, validation and neural architectures to AlphaFold, Transformers, diffusion models and de novo protein design, closing with therapeutic case studies, quantum-assisted peptide design, and the ethics of AI in the biosciences. It matters because the exam-tested core of the module is precisely this bridge: matching a data type, a model family and a biological task.">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/search.css">
+</head>
+<body data-search-page="../search.html" style="--accent:#0891b2;--accent-strong:#0e7490;--accent-soft:#e2f6fb;--accent-border:#9fd9e8">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="scrim" aria-hidden="true"></div>
+<div class="app">
+  
+<aside class="sidebar" id="sidebar">
+  <a class="sidebar-brand" href="../index.html">
+    <span class="brand-mark">27020</span>
+    <span class="brand-text">
+      <strong>Bioengineering</strong>
+      <span>BIO6 · AI and big data in biology</span>
+    </span>
+  </a>
+  <nav class="nav-group" aria-label="Module sections">
+    <div class="nav-group-title">BIO6</div>
+    <a class="nav-link" href="index.html" aria-current="page"><span class="nav-dot"></span>Overview</a><a class="nav-link" href="theory.html"><span class="nav-dot"></span>Theory</a><a class="nav-link" href="formulas.html"><span class="nav-dot"></span>Formulas</a><a class="nav-link" href="examples.html"><span class="nav-dot"></span>Worked examples</a><a class="nav-link" href="calculators.html"><span class="nav-dot"></span>Calculators</a><a class="nav-link" href="simulations.html"><span class="nav-dot"></span>Simulations</a><a class="nav-link" href="exam.html"><span class="nav-dot"></span>Exam prep</a>
+  </nav>
+  <nav class="nav-group" aria-label="Search">
+    <a class="nav-link" href="../search.html"><span class="nav-dot"></span>Search everything</a>
+  </nav>
+  
+  <div class="nav-group">
+    <div class="nav-group-title">On this page</div>
+    <div class="nav-sub">
+      <a class="nav-link toc-link" href="#topics">Topics</a><a class="nav-link toc-link" href="#related">Related modules</a><a class="nav-link toc-link" href="#priority-notes">Priority evidence</a><a class="nav-link toc-link" href="#sources">Source material</a>
+    </div>
+  </div>
+  <nav class="nav-group" aria-label="Other modules">
+    <div class="nav-group-title">Other modules</div>
+    <a class="nav-link is-cross" href="../bio1/index.html"><span class="nav-dot"></span>BIO1 — Physical principles of life</a><a class="nav-link is-cross" href="../bio2/index.html"><span class="nav-dot"></span>BIO2 — The central dogma</a><a class="nav-link is-cross" href="../bio3/index.html"><span class="nav-dot"></span>BIO3 — Proteins</a><a class="nav-link is-cross" href="../bio4/index.html"><span class="nav-dot"></span>BIO4 — Evolution and ecology</a><a class="nav-link is-cross" href="../bio5/index.html"><span class="nav-dot"></span>BIO5 — Microbiology</a>
+  </nav>
+</aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="sidebar">☰</button>
+      <div class="crumbs">
+        <a href="../index.html">Course</a>
+        <span class="sep">/</span>
+        <a href="index.html">BIO6</a>
+        <span class="sep">/</span>
+        <span class="current">Overview</span>
+      </div>
+      
+      <div class="topbar-search">
+        <form action="../search.html" method="get" role="search">
+          <input type="search" name="q" data-search-jump placeholder="Search everything…" aria-label="Search all modules" autocomplete="off">
+          <button class="search-go" type="submit" aria-label="Search"><svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg></button>
+          <span class="search-kbd">/</span>
+        </form>
+      </div>
+      <div class="topbar-spacer"></div>
+      <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme">☾</button>
+    </header>
+    <main class="content" id="main">
+      
+      
+<div class="page-head">
+  <div class="eyebrow">BIO6 · Module overview</div>
+  <h1>AI and big data in biology</h1>
+  <p class="lede">How omics data, machine learning and generative models are turning biology from a descriptive science into a predictive and design engineering discipline.</p>
+</div>
+
+<div class="stat-row">
+  <div class="stat"><b>10</b><span>topics</span></div>
+  <div class="stat"><b>25</b><span>formula cards</span></div>
+  <div class="stat"><b>30</b><span>worked examples</span></div>
+  <div class="stat"><b>4</b><span>calculators</span></div>
+  <div class="stat"><b>4</b><span>simulations</span></div>
+  <div class="stat"><b>39</b><span>practice questions</span></div>
+</div>
+
+<div class="card"><p>The module opens with a framing claim — that AI is turning biology from a discovery into an engineering discipline — and surveys the omics families (genomics, proteomics, transcriptomics, epigenomics, metabolomics, metagenomics, pharmaco-genomics, multiomics) through cases such as personal genomics and the SARS-CoV-2 phylogeny and spike-protein variant map.</p><p>It then moves into method. Biology is presented as an integrated, heterogeneous, stochastic data problem, and data integration becomes machine learning: multi-task property prediction from molecular graphs, a variational autoencoder generating small molecules in a continuous latent space, the MoleculeNet benchmark table, and typed knowledge graphs redrawn as network embeddings.</p><p>The machine-learning core follows: the AI contains ML contains DL taxonomy, unsupervised, supervised and reinforcement learning, a method-selection flowchart, train/validation/test splitting and k-fold cross-validation, one-hot versus continuous encoding, underfitting and overfitting, learning rate and early stopping, the classical methods (linear regression, SVM, gradient boosting, PCA, clustering) and the neural architectures used in biology (MLP, CNN, RNN, graph convolutional network, autoencoder). That part closes with why biology is hard for AI — noisy data, few labels, expensive experiments, high dimensionality, physics constraints — and ten rules for deep learning in biology.</p><ul><li><strong>Proteins and structures</strong> — a protein biology primer; the CASP/GDT benchmark from 2006 to 2020 (about 34 to 41, then 57 at CASP13 and 87 at CASP14); AlphaFold and AlphaFold2; pLDDT and PAE; the roughly 200-million-structure AlphaFold database.</li><li><strong>Transformers and generative models</strong> — the Attention Is All You Need encoder–decoder stack, diffusion and denoising, RFdiffusion coupled to RoseTTAFold, and the 2024 Nobel Prize in Chemistry.</li><li><strong>Design and applications</strong> — the codon table as a lookup; DNA as code; de novo binders against snake venom toxins; pMHC minibinders and CAR-T cells; the closed-loop RFdiffusion, ProteinMPNN and AF2 pipeline; DTU industry collaborations; AlphaGenome; quantum-computing platforms and a hybrid quantum-classical MHC-peptide pipeline.</li><li><strong>Outlook and ethics</strong> — AI-designed drugs, personalised medicine, digital cell twins, autonomous labs, and four societal risks.</li></ul><p>Every stretch of the lecture is punctuated by live Vevox polls (session 118-309-615, 14 in all), which the site reuses as its interactive check layer.</p></div>
+
+
+<h2 id="related">Where this module connects</h2>
+<p class="section-intro">BIO6 is not self-contained. These are the modules that pick up where it leaves off.</p>
+<div class="related-grid">
+<a class="related-card" href="../bio1/index.html" style="--module-accent:#0e7490">
+    <span class="module-code">BIO1</span>
+    <b>Physical principles of life</b>
+    <span class="related-note">The physics behind the learning rules and diffusion models of BIO6 is the same diffusion and random-walk mathematics BIO1 derives.</span>
+  </a>
+<a class="related-card" href="../bio2/index.html" style="--module-accent:#7c3aed">
+    <span class="module-code">BIO2</span>
+    <b>The central dogma</b>
+    <span class="related-note">Genomics and transcriptomics generate the data BIO6 works on, and the central dogma is what those data mean.</span>
+  </a>
+<a class="related-card" href="../bio3/index.html" style="--module-accent:#be185d">
+    <span class="module-code">BIO3</span>
+    <b>Proteins</b>
+    <span class="related-note">Protein structure prediction and protein language models are the strongest link between BIO3 and machine learning.</span>
+  </a>
+<a class="related-card" href="../bio4/index.html" style="--module-accent:#15803d">
+    <span class="module-code">BIO4</span>
+    <b>Evolution and ecology</b>
+    <span class="related-note">Evolutionary computation and phylogenetic trees built from sequence data are the computational shadows of BIO4.</span>
+  </a>
+<a class="related-card" href="../bio5/index.html" style="--module-accent:#b45309">
+    <span class="module-code">BIO5</span>
+    <b>Microbiology</b>
+    <span class="related-note">Metagenomics and machine-learning-assisted culture are two of the biggest practical uses of AI in microbiology.</span>
+  </a>
+</div>
+
+<h2 id="topics">Topics</h2>
+<p class="section-intro">Priority is based on evidence from the exam-question list and the exercise sheet for this module — see the <a href="exam.html">exam-prep page</a> for the reasoning.</p>
+<div class="topic-grid">
+<article class="topic-card pri-medium">
+  <div class="topic-card-meta"><span class="pill pill-medium">Medium priority</span></div>
+  <h3><a href="theory.html#topic-ai-in-biology-framing" style="color:inherit;text-decoration:none">Why AI in biology: from discovery to engineering</a></h3>
+  <p class="topic-summary">Biology as an extreme-scale information problem (DNA as a 3-billion-character codebase), the thesis that AI turns biology into an engineering discipline, and the AI-in-Biosciences map of 3 capabilities, 4 application domains and 7 PROTEIN embedding tasks.</p>
+  
+  <div class="topic-card-links"><a href="formulas.html#bio6-f-ai-in-biology-framing-genome-information">Information content and storage size of a genome</a> <a href="formulas.html#bio6-f-ai-in-biology-framing-sequence-space">Combinatorial sequence space of a protein</a> <a href="examples.html#bio6-e-ai-in-biology-framing-1">Example</a> <a href="examples.html#bio6-e-ai-in-biology-framing-2">Example</a> <a href="examples.html#bio6-e-ai-in-biology-framing-3">Example</a> <a href="calculators.html#genome-information-calculator">Calculator</a> <a href="calculators.html#structure-score-calculator">Calculator</a> <a href="exam.html#bio6-q-ai-in-biology-framing-1">Practice</a> <a href="exam.html#bio6-q-ai-in-biology-framing-2">Practice</a> <a href="exam.html#bio6-q-ai-in-biology-framing-3">Practice</a> <a href="exam.html#bio6-q-ai-in-biology-framing-4">Practice</a></div>
+</article>
+
+<article class="topic-card pri-high">
+  <div class="topic-card-meta"><span class="pill pill-high">High priority</span></div>
+  <h3><a href="theory.html#topic-omics-and-big-data" style="color:inherit;text-decoration:none">Omics, multiomics and why biology is big data</a></h3>
+  <p class="topic-summary">The omics families (genomics, proteomics, transcriptomics, epigenomics, metabolomics, metagenomics, pharmaco-genomics, multiomics), genomics success stories (human genome, SARS-CoV-2), integration of compound-gene-function-cell-disease data into predictive biology, and why heterogeneity and multimodality matter more than dataset size.</p>
+  <div class="prereq">Prerequisites: <a href="#topic-ai-in-biology-framing">Why AI in biology: from discovery to engineering</a></div>
+  <div class="topic-card-links"><a href="formulas.html#bio6-f-omics-and-big-data-shannon-entropy">Shannon entropy per base and genome information content</a> <a href="formulas.html#bio6-f-omics-and-big-data-standard-error-scaling">Standard error of a mean: scaling with sample size and with noise</a> <a href="formulas.html#bio6-f-omics-and-big-data-multiomics-factorisation">Chain-rule factorisation of the multiomics joint distribution</a> <a href="examples.html#bio6-e-omics-and-big-data-1">Example</a> <a href="examples.html#bio6-e-omics-and-big-data-2">Example</a> <a href="examples.html#bio6-e-omics-and-big-data-3">Example</a> <a href="calculators.html#genome-information-calculator">Calculator</a> <a href="exam.html#bio6-q-omics-and-big-data-1">Practice</a> <a href="exam.html#bio6-q-omics-and-big-data-2">Practice</a> <a href="exam.html#bio6-q-omics-and-big-data-3">Practice</a> <a href="exam.html#bio6-q-omics-and-big-data-4">Practice</a></div>
+</article>
+
+<article class="topic-card pri-high">
+  <div class="topic-card-meta"><span class="pill pill-high">High priority</span></div>
+  <h3><a href="theory.html#topic-ml-foundations-and-methods" style="color:inherit;text-decoration:none">AI, ML and DL: taxonomy and classical methods</a></h3>
+  <p class="topic-summary">AI, ML and DL as nested sets, the supervised/unsupervised/RL taxonomy, a decision tree for choosing a method, and classical biomedical methods (regression, SVM, gradient boosting, PCA, clustering) plus an 11-algorithm table over 2 paradigms.</p>
+  <div class="prereq">Prerequisites: <a href="#topic-ai-in-biology-framing">Why AI in biology: from discovery to engineering</a></div>
+  <div class="topic-card-links"><a href="formulas.html#bio6-f-ml-foundations-and-methods-ols-least-squares">Ordinary least-squares linear regression</a> <a href="formulas.html#bio6-f-ml-foundations-and-methods-soft-margin-svm">Soft-margin support vector machine (hinge loss and margin)</a> <a href="examples.html#bio6-e-ml-foundations-and-methods-1">Example</a> <a href="examples.html#bio6-e-ml-foundations-and-methods-2">Example</a> <a href="examples.html#bio6-e-ml-foundations-and-methods-3">Example</a> <a href="calculators.html#least-squares-fit-calculator">Calculator</a> <a href="simulations.html#overfitting-lab-sim">Simulation</a> <a href="exam.html#bio6-q-ml-foundations-and-methods-1">Practice</a> <a href="exam.html#bio6-q-ml-foundations-and-methods-2">Practice</a> <a href="exam.html#bio6-q-ml-foundations-and-methods-3">Practice</a> <a href="exam.html#bio6-q-ml-foundations-and-methods-4">Practice</a></div>
+</article>
+
+<article class="topic-card pri-high">
+  <div class="topic-card-meta"><span class="pill pill-high">High priority</span></div>
+  <h3><a href="theory.html#topic-model-training-and-validation" style="color:inherit;text-decoration:none">Training, validation and why biology is hard for AI</a></h3>
+  <p class="topic-summary">Train/validation/test splitting, k-fold cross-validation (5 folds plus 1 held-out test block), one-hot vs continuous encoding, underfit/good-fit/overfit, learning rate, early stopping, plus 5 reasons biology is hard for AI and 10 deep-learning rules.</p>
+  <div class="prereq">Prerequisites: <a href="#topic-ml-foundations-and-methods">AI, ML and DL: taxonomy and classical methods</a></div>
+  <div class="topic-card-links"><a href="formulas.html#bio6-f-model-training-and-validation-training-loss">Training loss (MSE) and the gradient-descent weight update</a> <a href="formulas.html#bio6-f-model-training-and-validation-cross-validation-error">k-fold cross-validation error</a> <a href="formulas.html#bio6-f-model-training-and-validation-early-stopping-gap">Early-stopping epoch and generalisation gap</a> <a href="examples.html#bio6-e-model-training-and-validation-1">Example</a> <a href="examples.html#bio6-e-model-training-and-validation-2">Example</a> <a href="examples.html#bio6-e-model-training-and-validation-3">Example</a> <a href="calculators.html#least-squares-fit-calculator">Calculator</a> <a href="simulations.html#overfitting-lab-sim">Simulation</a> <a href="exam.html#bio6-q-model-training-and-validation-1">Practice</a> <a href="exam.html#bio6-q-model-training-and-validation-2">Practice</a> <a href="exam.html#bio6-q-model-training-and-validation-3">Practice</a> <a href="exam.html#bio6-q-model-training-and-validation-4">Practice</a></div>
+</article>
+
+<article class="topic-card pri-high">
+  <div class="topic-card-meta"><span class="pill pill-high">High priority</span></div>
+  <h3><a href="theory.html#topic-neural-networks-for-biology" style="color:inherit;text-decoration:none">Neural network architectures for biological data</a></h3>
+  <p class="topic-summary">MLP, CNN, RNN, graph convolutional network and autoencoder, each with input, hidden and output layers and a biological task: toxicity from molecular properties, microscopy, DNA-sequence binding, protein and PPI graphs, sequence compression.</p>
+  <div class="prereq">Prerequisites: <a href="#topic-ml-foundations-and-methods">AI, ML and DL: taxonomy and classical methods</a> → <a href="#topic-model-training-and-validation">Training, validation and why biology is hard for AI</a></div>
+  <div class="topic-card-links"><a href="formulas.html#bio6-f-neural-networks-for-biology-mlp-forward-pass-softmax">Fully connected layer forward pass and softmax</a> <a href="formulas.html#bio6-f-neural-networks-for-biology-cnn-convolution-weight-sharing">2-D convolution and the weight-sharing parameter count</a> <a href="formulas.html#bio6-f-neural-networks-for-biology-autoencoder-reconstruction-error">Autoencoder reconstruction error and compression ratio</a> <a href="examples.html#bio6-e-neural-networks-for-biology-1">Example</a> <a href="examples.html#bio6-e-neural-networks-for-biology-2">Example</a> <a href="examples.html#bio6-e-neural-networks-for-biology-3">Example</a> <a href="calculators.html#attention-calculator">Calculator</a> <a href="simulations.html#overfitting-lab-sim">Simulation</a> <a href="exam.html#bio6-q-neural-networks-for-biology-1">Practice</a> <a href="exam.html#bio6-q-neural-networks-for-biology-2">Practice</a> <a href="exam.html#bio6-q-neural-networks-for-biology-3">Practice</a></div>
+</article>
+
+<article class="topic-card pri-high">
+  <div class="topic-card-meta"><span class="pill pill-high">High priority</span></div>
+  <h3><a href="theory.html#topic-protein-structure-prediction" style="color:inherit;text-decoration:none">From sequence to structure: AlphaFold and the CASP benchmark</a></h3>
+  <p class="topic-summary">Protein primer (4 levels of organisation, structure determines function), codon table (64 codons, 3 STOP, AUG start), CASP7-CASP14 median free-modelling accuracy on the GDT 0-100 scale, the AlphaFold and AlphaFold2 step changes, and reading AlphaFold DB output via pLDDT and PAE.</p>
+  <div class="prereq">Prerequisites: <a href="#topic-neural-networks-for-biology">Neural network architectures for biological data</a></div>
+  <div class="topic-card-links"><a href="formulas.html#bio6-f-protein-structure-prediction-gdt-score">GDT (Global Distance Test) score</a> <a href="formulas.html#bio6-f-protein-structure-prediction-sequence-and-conformation-space">Sequence space versus conformational space (Levinthal&#39;s paradox)</a> <a href="examples.html#bio6-e-protein-structure-prediction-1">Example</a> <a href="examples.html#bio6-e-protein-structure-prediction-2">Example</a> <a href="examples.html#bio6-e-protein-structure-prediction-3">Example</a> <a href="calculators.html#structure-score-calculator">Calculator</a> <a href="exam.html#bio6-q-protein-structure-prediction-1">Practice</a> <a href="exam.html#bio6-q-protein-structure-prediction-2">Practice</a> <a href="exam.html#bio6-q-protein-structure-prediction-3">Practice</a> <a href="exam.html#bio6-q-protein-structure-prediction-4">Practice</a></div>
+</article>
+
+<article class="topic-card pri-medium">
+  <div class="topic-card-meta"><span class="pill pill-medium">Medium priority</span></div>
+  <h3><a href="theory.html#topic-transformers-and-attention" style="color:inherit;text-decoration:none">Transformers and the role of attention</a></h3>
+  <p class="topic-summary">The 'Attention Is All You Need' encoder-decoder stack: embedding plus positional encoding, repeated multi-head attention / Add & Norm / feed-forward blocks, decoder cross-attention over encoder keys and values, a linear-softmax head, and why self-attention suits protein sequences.</p>
+  <div class="prereq">Prerequisites: <a href="#topic-neural-networks-for-biology">Neural network architectures for biological data</a></div>
+  <div class="topic-card-links"><a href="formulas.html#bio6-f-transformers-and-attention-scaled-dot-product">Scaled dot-product attention</a> <a href="formulas.html#bio6-f-transformers-and-attention-multi-head">Multi-head attention</a> <a href="formulas.html#bio6-f-transformers-and-attention-positional-encoding">Sinusoidal positional encoding</a> <a href="examples.html#bio6-e-transformers-and-attention-1">Example</a> <a href="examples.html#bio6-e-transformers-and-attention-2">Example</a> <a href="examples.html#bio6-e-transformers-and-attention-3">Example</a> <a href="calculators.html#attention-calculator">Calculator</a> <a href="exam.html#bio6-q-transformers-and-attention-1">Practice</a> <a href="exam.html#bio6-q-transformers-and-attention-2">Practice</a> <a href="exam.html#bio6-q-transformers-and-attention-3">Practice</a> <a href="exam.html#bio6-q-transformers-and-attention-4">Practice</a></div>
+</article>
+
+<article class="topic-card pri-medium">
+  <div class="topic-card-meta"><span class="pill pill-medium">Medium priority</span></div>
+  <h3><a href="theory.html#topic-diffusion-and-generative-models" style="color:inherit;text-decoration:none">Denoising diffusion and generative design</a></h3>
+  <p class="topic-summary">Generative image AI as a denoising chain from RGB static, then RFdiffusion: forward noising from N(0,1) through X1-X5, reverse generative steps back to X0, RoseTTAFold self-conditioning, and four conditioning regimes (unconditional, oligomers, binders, motif scaffolding).</p>
+  <div class="prereq">Prerequisites: <a href="#topic-neural-networks-for-biology">Neural network architectures for biological data</a> → <a href="#topic-protein-structure-prediction">From sequence to structure: AlphaFold and the CASP benchmark</a></div>
+  <div class="topic-card-links"><a href="formulas.html#bio6-f-diffusion-and-generative-models-forward-diffusion">Forward diffusion and the noise-prediction training loss</a> <a href="formulas.html#bio6-f-diffusion-and-generative-models-reverse-step">Reverse (denoising) step and the RFdiffusion self-conditioning loop</a> <a href="examples.html#bio6-e-diffusion-and-generative-models-1">Example</a> <a href="examples.html#bio6-e-diffusion-and-generative-models-2">Example</a> <a href="examples.html#bio6-e-diffusion-and-generative-models-3">Example</a> <a href="exam.html#bio6-q-diffusion-and-generative-models-1">Practice</a> <a href="exam.html#bio6-q-diffusion-and-generative-models-2">Practice</a> <a href="exam.html#bio6-q-diffusion-and-generative-models-3">Practice</a> <a href="exam.html#bio6-q-diffusion-and-generative-models-4">Practice</a></div>
+</article>
+
+<article class="topic-card pri-low">
+  <div class="topic-card-meta"><span class="pill pill-low">Low priority</span></div>
+  <h3><a href="theory.html#topic-de-novo-design-and-therapeutics" style="color:inherit;text-decoration:none">De novo protein design and its translation to therapeutics</a></h3>
+  <p class="topic-summary">The 2024 Chemistry Nobel and the RFdiffusion Nature paper, hybridoma vs Mimibinder (6 months vs 1 month), the global snakebite burden (1.8-2.7 million envenomings per year), venom binders (SHRT 100 %, LNG 100/100/60/80 %), pMHC design and CAR-T against melanoma, the closed-loop pipeline and DTU's industry projects.</p>
+  <div class="prereq">Prerequisites: <a href="#topic-protein-structure-prediction">From sequence to structure: AlphaFold and the CASP benchmark</a> → <a href="#topic-diffusion-and-generative-models">Denoising diffusion and generative design</a></div>
+  <div class="topic-card-links"><a href="formulas.html#bio6-f-de-novo-design-and-therapeutics-discovery-speedup">Discovery speed-up of mimibinder over hybridoma</a> <a href="formulas.html#bio6-f-de-novo-design-and-therapeutics-binder-excess-ratio">Binder-to-toxin molar excess R</a> <a href="formulas.html#bio6-f-de-novo-design-and-therapeutics-a375-confluence-growth">Exponential growth of A375 confluence: e-folding and doubling time</a> <a href="examples.html#bio6-e-de-novo-design-and-therapeutics-1">Example</a> <a href="examples.html#bio6-e-de-novo-design-and-therapeutics-2">Example</a> <a href="examples.html#bio6-e-de-novo-design-and-therapeutics-3">Example</a> <a href="simulations.html#a375-kinetics-sim">Simulation</a> <a href="exam.html#bio6-q-de-novo-design-and-therapeutics-1">Practice</a> <a href="exam.html#bio6-q-de-novo-design-and-therapeutics-2">Practice</a> <a href="exam.html#bio6-q-de-novo-design-and-therapeutics-3">Practice</a> <a href="exam.html#bio6-q-de-novo-design-and-therapeutics-4">Practice</a></div>
+</article>
+
+<article class="topic-card pri-medium">
+  <div class="topic-card-meta"><span class="pill pill-medium">Medium priority</span></div>
+  <h3><a href="theory.html#topic-quantum-computing-ethics-and-outlook" style="color:inherit;text-decoration:none">Quantum computing, ethics and the future of bioengineering</a></h3>
+  <p class="topic-summary">Quantum platforms for biology (superconducting, photonic, cold-atom, trapped-ion, silicon quantum-dot, NV-centre, topological) and the hybrid quantum-classical TENT-VAE for MHC peptides, then the outlook: AI-designed drugs, personalised medicine, digital cell twins, autonomous labs, 4 ethical risks, 2 learning objectives.</p>
+  <div class="prereq">Prerequisites: <a href="#topic-ai-in-biology-framing">Why AI in biology: from discovery to engineering</a></div>
+  <div class="topic-card-links"><a href="formulas.html#bio6-f-quantum-computing-ethics-and-outlook-circuit-success-probability">Quantum circuit success probability and coherence-window budget</a> <a href="formulas.html#bio6-f-quantum-computing-ethics-and-outlook-qubit-state-and-measurement">Qubit state, normalisation and measurement probability</a> <a href="examples.html#bio6-e-quantum-computing-ethics-and-outlook-1">Example</a> <a href="examples.html#bio6-e-quantum-computing-ethics-and-outlook-2">Example</a> <a href="examples.html#bio6-e-quantum-computing-ethics-and-outlook-3">Example</a> <a href="simulations.html#quantum-circuit-sim">Simulation</a> <a href="exam.html#bio6-q-quantum-computing-ethics-and-outlook-1">Practice</a> <a href="exam.html#bio6-q-quantum-computing-ethics-and-outlook-2">Practice</a> <a href="exam.html#bio6-q-quantum-computing-ethics-and-outlook-3">Practice</a> <a href="exam.html#bio6-q-quantum-computing-ethics-and-outlook-4">Practice</a></div>
+</article></div>
+
+
+<h2 id="priority-notes">How the priorities were set</h2>
+<div class="card"><p>Priorities come from the concept counts in the exam analysis, which reads 30 items: the 16 exam questions (9 multiple-choice, 6 conceptual, 1 discussion) and the 14 live Vevox polls that stand in for exercises, because no BIO6 exercise sheet exists. The list file is named BIO5 but its content is the AI module. <strong>A topic's tier follows how many of those 30 items touch it — 3 or more means high, 1 or 2 means medium, none means low.</strong> These are topic tiers: a topic bundles several concepts and collects the items of every concept inside it, so the topic tier is the broader number and the finer concept counts sit in the exam analysis. The 32 touches over 30 items come from two questions that reach two topics each — E3 (neural networks for structure prediction) and E12 (neural networks within ML) — and every topic page names the exam items it answers, so the tiering can be checked rather than taken on trust.</p><p><strong>Five topics reach high.</strong> <strong>Protein structure prediction</strong> takes 7 items (E1, E3, E5, E6, P10, P11, P12) — the largest cluster on the list, covering AlphaFold's breakthrough, the CASP benchmark, the structure databases and the search-space problem. <strong>Model training and validation</strong> takes 5 items (E13, E14, P05, P06, P09) — overfitting, the train/validation/test split, cross-validation, and why biology is hard for AI. <strong>ML foundations and methods</strong> takes 5 items (E8, E9, E11, E12, P08) — the AI/ML/DL taxonomy, transfer learning, the three learning paradigms, and supervised learning as optimisation. <strong>Omics and big data</strong> takes 4 (E2, E4, P03, P04) and <strong>neural networks for biology</strong> takes 4 (E3, E7, E12, P07).</p><p><strong>Four topics reach medium</strong>, on one or two items each. <strong>AI in biology</strong> — P01, P02. <strong>Transformers and attention</strong> — E15, P13. <strong>Quantum computing, ethics and outlook</strong> — E10, P14, the ethics half carrying the two items and the quantum half carrying none. <strong>Diffusion and generative models</strong> — E16 alone.</p><p><strong>One topic has no exam-list item and no poll:</strong> de novo design and therapeutics. Its material is real course content — the 2024 Nobel Prize in Chemistry, the global snakebite burden, pMHC minibinders and CAR-T cells, the closed-loop RFdiffusion/ProteinMPNN/AlphaFold2 pipeline, and DTU's industry projects — so it is kept, at lower prominence than the rest. Low priority here means zero exam priority, not that the material does not matter.</p><p>Several substantial lecture areas have <strong>zero exam-list coverage</strong>: MoleculeNet benchmarks, AlphaGenome, quantum computing and the hybrid peptide pipeline, the CAR-T and snakebite-antitoxin experiments, the codon table, pLDDT and PAE, and the industry projects. They are kept as context, not as exam preparation. The list also never asks for arithmetic — 9 of the 16 exam items test recall, 7 test explanation and 2 test comparison of taxonomies — so the drilling target is reading the CASP/GDT bars and the loss curves, not computing from them.</p><p><strong>One item needs a note.</strong> E9 asks for the main advantage of transfer learning — pre-trained models fine-tuned for a new task — as it has been adapted for protein prediction. The BIO6 slide text never mentions transfer learning, fine-tuning, pre-trained models, self-distillation or an initial model, so the exam list is the only source for it. The topic pages therefore teach it from the list's own definition instead of leaving the question unanswerable, and the exam-prep section lists it with a pointer to both the method and its application in protein prediction.</p></div>
+
+
+<h2 id="sources">Source material</h2>
+<div class="card">
+  <p class="small muted">Every part of this module was derived from the following files in the course workspace.</p>
+  <ul class="small"><li>BIO6 - AI and big data in biology_2026_Fall.pdf — BIO6 lecture slides (117 pages)</li><li>List_exam_questions_BIO5.pdf — BIO6 exam-question list (16 questions; the filename is wrong, the content is AI)</li></ul>
+</div>
+
+    </main>
+    <footer class="footer">
+      <span>27020 Bioengineering · BIO6 AI and big data in biology</span>
+      <span>Built from the official lecture slides, exercise sheets and exam-question lists.</span>
+    </footer>
+  </div>
+</div>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/js/algebra.js"></script>
+<script src="../assets/js/units.js"></script>
+<script src="../assets/js/calculator.js"></script>
+<script src="../assets/js/plot.js"></script>
+<script src="../assets/js/sims.js"></script>
+<script src="../assets/js/katex.js"></script>
+<script src="../assets/js/nav.js"></script>
+<script src="../assets/js/quiz.js"></script>
+<script src="../assets/js/search.js"></script>
+<script src="../assets/js/modules/bio6-calculators/01-genome-information-calculator.js"></script>
+<script src="../assets/js/modules/bio6-calculators/02-squares-fit-calculator.js"></script>
+<script src="../assets/js/modules/bio6-calculators/03-attention-calculator.js"></script>
+<script src="../assets/js/modules/bio6-calculators/04-structure_score-calculator.js"></script>
+<script src="../assets/js/modules/bio6-sims/01-lab-sim.js"></script>
+<script src="../assets/js/modules/bio6-sims/02-diffusion-denoising-sim.js"></script>
+<script src="../assets/js/modules/bio6-sims/03-circuit-sim.js"></script>
+<script src="../assets/js/modules/bio6-sims/04-kinetics-sim.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
