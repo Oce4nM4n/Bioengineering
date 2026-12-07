@@ -1,0 +1,208 @@
+{
+  "examples": [
+    {
+      "id": "bio5-e-microbial-metabolism-1",
+      "category": "Redox free energy and ranking terminal electron acceptors",
+      "title": "Ranking terminal electron acceptors for hydrogen oxidation",
+      "difficulty": "medium",
+      "prompt": "An anaerobic bacterium in anoxic mud oxidises hydrogen as its only electron donor and can use three terminal electron acceptors. Using the potentials below, write for each acceptor the balanced overall reaction with H2 as the donor, count the moles of electrons n per mole of reaction, calculate the standard biochemical free-energy change, and rank the three acceptors by the energy released per mole of H2 consumed. State which acceptor the bacterium prefers and which is least profitable.",
+      "given": [
+        "Electron donor H2, E°′(2H+/H2) = -0.41 V at pH 7",
+        "Acceptor O2, E°′(O2/H2O) = +0.82 V",
+        "Acceptor NO3-, E°′(NO3-/NO2-) = +0.01 V",
+        "Acceptor SO4^2-, E°′(SO4^2-/H2S) = -0.21 V",
+        "Faraday constant F = 96 485 C/mol = 96.485 kJ per volt per mole of electrons",
+        "All potentials are standard biochemical potentials E°′ at pH 7 and 25 degrees C"
+      ],
+      "recognise": "The wording gives two reduction potentials (a donor/acceptor pair) and asks for the free energy released or which acceptor is best: that is ΔG°′ = -nFΔE°′. Take n from the balanced half-reactions, not from the name of the reaction.",
+      "concepts": [
+        "Standard biochemical free energy of a redox reaction",
+        "Electron count n from balanced half-reactions",
+        "Reduction-potential ladder of terminal acceptors",
+        "Normalising the yield per mole of electron donor"
+      ],
+      "steps": [
+        {
+          "text": "Write the donor half-reaction. H2 is oxidised, so the electrons go right, and the donor potential is the one subtracted.",
+          "math": "\\mathrm{H_2 \\rightarrow 2\\,H^+ + 2\\,e^-}\\;\\;(E^{\\circ\\prime}_{\\text{donor}} = -0.41\\,\\mathrm{V})"
+        },
+        {
+          "text": "Write the three acceptor half-reactions and read n off each: one O2 takes 4 electrons, one nitrate to nitrite 2, one sulphate to hydrogen sulfide 8.",
+          "math": "\\mathrm{O_2 + 4H^+ + 4e^- \\rightarrow 2H_2O}\\;(n=4);\\quad \\mathrm{NO_3^- + 2H^+ + 2e^- \\rightarrow NO_2^- + H_2O}\\;(n=2);\\quad \\mathrm{SO_4^{2-} + 10H^+ + 8e^- \\rightarrow H_2S + 4H_2O}\\;(n=8)"
+        },
+        {
+          "text": "Add the half-reactions, cancel electrons and protons, and note how many moles of H2 each equation consumes: that is the common yardstick for the ranking.",
+          "math": "\\mathrm{2H_2 + O_2 \\rightarrow 2H_2O}\\;(2\\,\\mathrm{H_2});\\quad \\mathrm{H_2 + NO_3^- \\rightarrow NO_2^- + H_2O}\\;(1\\,\\mathrm{H_2});\\quad \\mathrm{4H_2 + SO_4^{2-} + 2H^+ \\rightarrow H_2S + 4H_2O}\\;(4\\,\\mathrm{H_2})"
+        },
+        {
+          "text": "Take the gap as acceptor minus donor, so a spontaneous reaction gives a positive gap and a negative free energy.",
+          "math": "\\Delta E^{\\circ\\prime} = E^{\\circ\\prime}_{\\text{acc}} - E^{\\circ\\prime}_{\\text{don}}:\\;\\; O_2:\\; +0.82-(-0.41) = +1.23\\,\\mathrm{V};\\;\\; NO_3^-:\\; +0.01-(-0.41) = +0.42\\,\\mathrm{V};\\;\\; SO_4^{2-}:\\; -0.21-(-0.41) = +0.20\\,\\mathrm{V}"
+        },
+        {
+          "text": "Apply ΔG°′ = -nFΔE°′ with F = 96.485 kJ per volt per mole of electrons, for each reaction as written.",
+          "math": "\\Delta G^{\\circ\\prime}:\\; O_2:\\; -(4)(96.485)(1.23) = -474.7\\,\\mathrm{kJ\\,mol^{-1}};\\; NO_3^-:\\; -(2)(96.485)(0.42) = -81.0\\,\\mathrm{kJ\\,mol^{-1}};\\; SO_4^{2-}:\\; -(8)(96.485)(0.20) = -154.4\\,\\mathrm{kJ\\,mol^{-1}}"
+        },
+        {
+          "text": "The equations consume different amounts of H2, so compare per mole of donor: divide each free energy by the moles of H2 in its equation.",
+          "math": "\\text{per mol }H_2:\\; O_2:\\; -474.7/2 = -237.4;\\; NO_3^-:\\; -81.0/1 = -81.0;\\; SO_4^{2-}:\\; -154.4/4 = -38.6\\;\\mathrm{kJ\\,mol^{-1}\\,H_2}"
+        },
+        {
+          "text": "Confirm the ranking is robust by normalising per mole of electron, which removes the H2 coefficients.",
+          "math": "\\Delta G^{\\circ\\prime}/n:\\; -118.7,\\; -40.5,\\; -19.3\\,\\mathrm{kJ\\,mol^{-1}\\,e^-}\\;\\;(O_2,\\; NO_3^-,\\; SO_4^{2-})"
+        }
+      ],
+      "answer": "Per mole of H2 the energy released is 237.4 kJ with O2, 81.0 kJ with NO3- and 38.6 kJ with SO4^2-, so the ranking is O2 > NO3- > SO4^2-, the same order per mole of electron (118.7 > 40.5 > 19.3 kJ per mol e-). O2 wins (aerobic respiration); sulphate reduction is the least profitable anaerobic route.",
+      "units": "kJ per mol H2 (equivalently kJ per mol of electrons)",
+      "verification": [
+        "Units: F·ΔE°′ = (C/mol)(V) = J/mol, so 96 485 C/mol is 96.485 kJ per volt per mole of electrons and every ΔG comes out in kJ/mol.",
+        "Sign: all three gaps are positive, so all three free energies are negative, as a spontaneous run requires; a positive ΔG would mean the potentials were subtracted in the wrong order.",
+        "Independent route: multiply n·ΔE°′ first (4.92, 0.84, 1.60 V·mol e- per mol reaction) then by 96.485 kJ V-1 mol-1, reproducing 474.7, 81.0 and 154.4 kJ/mol.",
+        "Benchmark and balance: -237 kJ per mol H2 is close to the -286 kJ/mol heat of combustion of hydrogen, and the three overall equations each balance H, O and charge."
+      ],
+      "commonMistakes": [
+        "Subtracting the acceptor from the donor, which flips the sign of ΔG and makes a favourable reaction look impossible.",
+        "Taking n = 2 for every acceptor: one sulphate takes 8 electrons, so its ΔG is four times larger than a wrong n = 2 gives.",
+        "Comparing ΔG°′ per reaction instead of per mole of donor: the sulphate reaction has the biggest ΔG per reaction but the smallest per mole of H2, because it consumes 4 mol H2.",
+        "Reporting J/mol instead of kJ/mol; F·ΔE is in joules, so divide by 1000."
+      ],
+      "alternatives": [
+        "Rank per mole of electrons (ΔG/n): 118.7, 40.5 and 19.3 kJ per mol e-, the same order without touching the H2 coefficients.",
+        "Rank the acceptors without the donor: the gap between two acceptors is fixed by their own potentials (-0.21 - 0.01 = -0.22 V between sulphate and nitrate) whatever the donor, so read the order off the acceptor ladder first and use the donor only for the absolute ΔG."
+      ],
+      "topicIds": ["microbial-metabolism"],
+      "formulaIds": ["bio5-f-microbial-metabolism-redox-free-energy"]
+    },
+    {
+      "id": "bio5-e-microbial-metabolism-2",
+      "category": "ATP yield of a metabolic route",
+      "title": "Splitting glucose between respiration and fermentation from a measured ATP yield",
+      "difficulty": "hard",
+      "prompt": "A bacterium growing on glucose makes exactly 22 ATP per glucose molecule consumed. Part of the glucose-derived pyruvate is fully oxidised to CO2 with O2 as the terminal acceptor; the rest is reduced to lactate by fermentation. Using the modern ATP accounting, find (a) the fraction of pyruvate respired and the fraction fermented, (b) the moles of NADH and of FADH2 oxidised per mole of glucose, and (c) the moles of CO2 and of lactate produced per mole of glucose.",
+      "given": [
+        "Measured yield: 22 ATP per molecule of glucose consumed",
+        "Modern accounting: a = 2.5 ATP per NADH, b = 1.5 ATP per FADH2",
+        "Per fully oxidised glucose: 10 NADH, 2 FADH2 and 4 substrate-level ATP (2 in glycolysis, 2 in the TCA cycle)",
+        "Per mole of glucose: 2 mol of pyruvate; each fully oxidised pyruvate gives 3 CO2",
+        "Fermentation: pyruvate → lactate, no ATP, and the NADH from glycolysis is used up in that reduction",
+        "O2 is the terminal acceptor, so a = 2.5 and b = 1.5 apply"
+      ],
+      "recognise": "A total ATP yield is given and the question asks how the substrate was split between routes, or asks for the number of carrier molecules. That is the ATP-yield formula rearranged: the substrate-level term and the carrier terms are separated, and the unknown fraction enters every term at once.",
+      "concepts": [
+        "ATP yield N_ATP = N_SLP + a·N_NADH + b·N_FADH2",
+        "Splitting one carbon flow between two routes",
+        "Glycolysis makes 2 ATP and 2 NADH for every glucose, respired or not",
+        "Carbon balance as a check on the split"
+      ],
+      "steps": [
+        {
+          "text": "Introduce the fraction f of pyruvate that is respired. Every glucose gives 2 mol of pyruvate and always pays the 2 ATP of glycolysis; only the respired fraction also runs the TCA cycle and loads the carriers.",
+          "math": "f = \\text{fraction of pyruvate respired};\\;\\; \\mathrm{pyruvate} = 2f\\;(\\text{respired}) + 2(1-f)\\;(\\text{lactate})\\;\\text{per mol glucose}"
+        },
+        {
+          "text": "Write the ATP balance: the TCA cycle of the respired fraction adds 2 more substrate-level ATP, and the carriers it reduces add the rest.",
+          "math": "N_{\\mathrm{ATP}} = \\underbrace{(2+2f)}_{\\text{substrate level}} + \\underbrace{2.5\\,(10f)}_{\\mathrm{NADH}} + \\underbrace{1.5\\,(2f)}_{\\mathrm{FADH_2}} = 2 + 30f"
+        },
+        {
+          "text": "Insert the measured yield and solve for the fraction.",
+          "math": "22 = 2 + 30f\\;\\Rightarrow\\; f = \\frac{22-2}{30} = \\frac{2}{3}"
+        },
+        {
+          "text": "Read off the carrier amounts: the respired fraction carries 10f NADH and 2f FADH2 per glucose, the rest being disposed of without ATP.",
+          "math": "N_{\\mathrm{NADH}} = 10f = \\frac{20}{3} \\approx 6.7;\\quad N_{\\mathrm{FADH_2}} = 2f = \\frac{4}{3} \\approx 1.3\\;\\text{per mol glucose}"
+        },
+        {
+          "text": "Products: every fully oxidised pyruvate releases 3 CO2, every fermented pyruvate becomes 1 lactate.",
+          "math": "\\mathrm{CO_2} = 3(2f) = 4\\,\\mathrm{mol};\\quad \\mathrm{lactate} = 2(1-f) = \\tfrac{2}{3}\\,\\mathrm{mol}\\;\\text{per mol glucose}"
+        }
+      ],
+      "answer": "Two thirds of the pyruvate is respired and one third fermented to lactate (f = 2/3). Per mole of glucose 20/3 ≈ 6.7 mol NADH and 4/3 ≈ 1.3 mol FADH2 are oxidised, 4 mol CO2 and 2/3 mol lactate are produced, and the yield is 22 ATP, between 2 for pure fermentation and 32 for full aerobic oxidation.",
+      "units": "ATP molecules per glucose; mol CO2 and mol lactate per mol glucose",
+      "verification": [
+        "Back-substitution: (2 + 4/3) + 2.5(20/3) + 1.5(4/3) = 3.33 + 16.67 + 2.00 = 22.0 ATP, exactly the measured yield.",
+        "Carbon balance: 4 mol CO2 (4 C) plus (2/3 mol lactate × 3 C) = 6 C = one glucose (6 C).",
+        "Bounds: 2 ATP if all glucose were fermented and 32 ATP if all were respired; 22 lies inside and f = 2/3 lies between 0 and 1.",
+        "Second route: the excess over the 2-ATP fermentation baseline is 30 ATP per fully oxidised glucose, so (22 - 2)/30 = 2/3 of the carbon is oxidised, and each oxidised glucose adds 6 CO2, giving 4 mol CO2."
+      ],
+      "commonMistakes": [
+        "Counting all 4 substrate-level ATP as if every glucose were respired; the TCA ATP belongs only to the respired fraction, so the term is 2 + 2f, not 4.",
+        "Forgetting that glycolysis makes 2 ATP (and 2 NADH) even for the fraction that ends up as lactate.",
+        "Using all 10 NADH and 2 FADH2 for the whole glucose instead of scaling by f, which forces the fully aerobic value of 32 ATP.",
+        "Mixing the classical (3 and 2) and modern (2.5 and 1.5) accountings, which changes 30f to 36f and hence f to 0.56."
+      ],
+      "alternatives": [
+        "Use the 2-ATP fermentation yield as the baseline and ask how much extra ATP the respired part must add: every glucose oxidised instead adds 28 ATP from carriers plus 2 GTP = 30 ATP, so f = (22 - 2)/30 = 2/3 directly.",
+        "Work in moles of pyruvate: let x be the moles respired out of 2 mol. Each respired pyruvate gives 5 NADH, 1 FADH2 and 1 GTP, so ATP = 2 + x + 12.5x + 1.5x = 2 + 15x = 22, giving x = 4/3 mol, i.e. two thirds of the 2 mol."
+      ],
+      "topicIds": ["microbial-metabolism"],
+      "formulaIds": ["bio5-f-microbial-metabolism-atp-yield"]
+    },
+    {
+      "id": "bio5-e-microbial-metabolism-3",
+      "category": "Carbon cycle accounting: mineralisation, methanogenesis and methanotrophy",
+      "title": "Carbon and oxygen accounting for detritus in a wetland: CH4 route against aerobic route",
+      "difficulty": "medium",
+      "prompt": "A waterlogged wetland soil receives 500 mol of plant detritus per year, modelled as CH2O (1 mol CH2O = 1 mol C). In the anoxic lower layer fermenters and methanogens break it down; in the drained, oxygenated surface layer aerobic heterotrophs would do the same job. (a) Write the balanced overall reaction for each route and for the oxidation of the methane that escapes. (b) How much CO2 and how much CH4 does the anaerobic route give per year, and how much CO2 would the aerobic route give? (c) How much O2 does the aerobic route consume, and how much O2 does it take to oxidise all the CH4 reaching the overlying water? (d) How does the carbon returned to the atmosphere compare between the two routes?",
+      "given": [
+        "Plant detritus input: 500 mol per year as CH2O (1 mol CH2O = 1 mol C)",
+        "Molar masses: CH2O 30.0 g/mol, CH4 16.0 g/mol, CO2 44.0 g/mol, C 12.0 g/mol",
+        "Anaerobic route: fermenters plus methanogens, no O2; methanogenesis CO2 + 4 H2 → CH4 + 2 H2O",
+        "Aerobic route: complete mineralisation, CH2O + O2 → CO2 + H2O",
+        "Methanotrophy in the overlying water: CH4 + 2 O2 → CO2 + 2 H2O",
+        "All CH4 produced in the soil is assumed to reach the oxic water layer"
+      ],
+      "recognise": "The question asks how much of each gas and how much O2 moves and names a route (methanogenesis, methanotrophy, mineralisation). The recipe: write the balanced overall reaction, read off the stoichiometric coefficients, then multiply by the amount of substrate.",
+      "concepts": [
+        "Balanced overall reactions of the metabolic routes",
+        "Carbon conservation in the cycle",
+        "Mineralisation against methanogenesis",
+        "Methanotrophy as the methane sink"
+      ],
+      "steps": [
+        {
+          "text": "Balance the anaerobic route. Carbon not released as CO2 must be reduced to CH4, and in anoxic mud the carbon itself is the only electron sink, so write the overall reaction in whole-number coefficients.",
+          "math": "\\mathrm{2\\,CH_2O \\rightarrow CO_2 + CH_4}"
+        },
+        {
+          "text": "Write the other two reactions: complete aerobic mineralisation, and the oxidation of methane by methanotrophs.",
+          "math": "\\mathrm{CH_2O + O_2 \\rightarrow CO_2 + H_2O};\\qquad \\mathrm{CH_4 + 2\\,O_2 \\rightarrow CO_2 + 2\\,H_2O}"
+        },
+        {
+          "text": "Apply the stoichiometry to the 500 mol detritus: the anaerobic route splits the carbon in half between CO2 and CH4.",
+          "math": "\\mathrm{CO_2} = \\tfrac{1}{2}(500) = 250\\,\\mathrm{mol};\\quad \\mathrm{CH_4} = 250\\,\\mathrm{mol} = 250 \\times 16.0\\,\\mathrm{g} = 4.0\\,\\mathrm{kg\\ CH_4\\ per\\ year}"
+        },
+        {
+          "text": "The aerobic route releases all of the carbon as CO2 and needs one O2 per CH2O oxidised.",
+          "math": "\\mathrm{CO_2} = 500\\,\\mathrm{mol} = 22.0\\,\\mathrm{kg};\\quad \\mathrm{O_2} = 500\\,\\mathrm{mol}"
+        },
+        {
+          "text": "Oxidise the methane: each CH4 needs 2 O2 and gives 1 CO2, so the methanotrophs draw exactly as much oxygen as the aerobic route would have used for the same detritus.",
+          "math": "\\mathrm{O_2} = 2 \\times 250 = 500\\,\\mathrm{mol};\\quad \\mathrm{CO_2} = 250\\,\\mathrm{mol}\\;(11.0\\,\\mathrm{kg})"
+        },
+        {
+          "text": "Total carbon returned to the atmosphere if all methane is oxidised: 250 + 250 = 500 mol CO2, the same as the aerobic route.",
+          "math": "\\mathrm{CO_2\\ returned} = 250 + 250 = 500\\,\\mathrm{mol}\\;(22.0\\,\\mathrm{kg})\\;\\text{in both routes}"
+        }
+      ],
+      "answer": "The anaerobic route gives 250 mol CH4 (4.0 kg) plus 250 mol CO2 per year from the 500 mol detritus; the aerobic route gives 500 mol CO2 (22.0 kg) and consumes 500 mol O2. Oxidising the 250 mol CH4 by methanotrophs costs another 500 mol O2 and returns 250 mol CO2 (11.0 kg), so with complete methanotrophy the same 500 mol (22.0 kg) of carbon returns to the atmosphere by either route. If the methane escapes unoxidised only 250 mol CO2 (11.0 kg) returns and 4.0 kg of CH4 is vented instead.",
+      "units": "mol of gas per year (kg per year for the masses)",
+      "verification": [
+        "Atom balance: 2 CH2O → CO2 + CH4 (C 2 = 1+1, H 4 = 4, O 2 = 2); CH2O + O2 → CO2 + H2O (O 1+2 = 2+1); CH4 + 2 O2 → CO2 + 2 H2O (H 4 = 4, O 4 = 2+2).",
+        "Carbon mass balance: 500 mol C in = 6.00 kg C, and out as 250 mol CH4 (3.00 kg C) plus 250 mol CO2 (3.00 kg C).",
+        "Mass check: 500 mol CH2O = 15.0 kg of detritus, giving 4.0 kg CH4 plus 11.0 kg CO2 = 15.0 kg; the 50:50 carbon split is exactly the acetate route CH3COOH → CH4 + CO2.",
+        "Oxygen logic: methanotrophy needs 2 O2 per CH4, so 250 mol CH4 needs 500 mol O2, exactly the O2 the aerobic route would have used on the same detritus."
+      ],
+      "commonMistakes": [
+        "Writing CH2O → CO2 + CH4 unbalanced: carbon and oxygen no longer match and every number that follows is out by a factor of two.",
+        "Assuming methanogenesis releases all the carbon as CH4; with no external H2 the carbon splits 50:50 between CO2 and CH4, so only half of it is methane.",
+        "Forgetting the oxygen that methanotrophs need, CH4 + 2 O2, so 250 mol CH4 costs 500 mol O2 and not 250.",
+        "Concluding that the methane route returns less carbon overall; with complete methanotrophy the same carbon returns as CO2, but the wetland soil stays anoxic because its oxygen is taken from the water above instead."
+      ],
+      "alternatives": [
+        "Get the 50:50 split from electron balance instead of balancing equations: oxidising one CH2O carbon to CO2 releases 4 electrons (CH2O + H2O → CO2 + 4H+ + 4e-), while making one CH4 needs 8 electrons (CO2 + 8H+ + 8e- → CH4 + 2H2O), so two carbons must be oxidised to reduce one.",
+        "Go via the acetate route: the fermenters hand their carbon to the methanogens as acetate, and methanogens split acetate as CH3COOH → CH4 + CO2, one carbon into each product, so half of the detritus carbon ends up as methane."
+      ],
+      "topicIds": ["microbial-metabolism"],
+      "formulaIds": ["bio5-f-microbial-metabolism-overall-reactions"]
+    }
+  ]
+}

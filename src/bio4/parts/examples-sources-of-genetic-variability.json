@@ -1,0 +1,204 @@
+{
+  "examples": [
+    {
+      "id": "bio4-e-sources-of-genetic-variability-1",
+      "category": "mutation-classification-and-protein-effect",
+      "title": "Five mutants of one coding sequence",
+      "difficulty": "medium",
+      "prompt": "The coding (sense) strand of a mouse enzyme gene is given below, base 1 being the first base of the start codon, followed by the 3' untranslated region: 5'-ATG AAG GCT TTT CCC GGA AAA CGT ACT TAA TGG CTT GAT AGC TAA-3' (45 bases; the TAA at codon 10 is the normal stop codon, so the wild-type polypeptide has 10 amino acids). Five separate single-event mutants are made. (a) Base 9: T changed to C. (b) Base 11: T changed to A. (c) Base 16: G changed to T. (d) Base 28: T changed to C. (e) One extra G inserted between base 27 and base 28. For each mutant state: whether the base change is a transition or a transversion; the mutation class by its effect on the protein (silent, missense, nonsense, loss-of-stop, frame-shift); the changed codon(s) and the amino acid(s) affected; and the number of amino acids in the resulting polypeptide.",
+      "given": [
+        "Coding strand, 45 bases, numbered from base 1: 5'-ATG AAG GCT TTT CCC GGA AAA CGT ACT TAA TGG CTT GAT AGC TAA-3'",
+        "Wild-type protein: Met-Lys-Ala-Phe-Pro-Gly-Lys-Arg-Thr, then Stop at codon 10; codons 11-15 lie in the 3' untranslated region",
+        "Mutant (a): base 9, T to C",
+        "Mutant (b): base 11, T to A",
+        "Mutant (c): base 16, G to T",
+        "Mutant (d): base 28, T to C",
+        "Mutant (e): one base G inserted between base 27 and base 28"
+      ],
+      "recognise": "You are handed a coding-strand sequence with numbered bases plus a list of single-base changes or an insertion, and asked to name the mutation type and predict the protein. The only reliable method is to write out the triplets from base 1 and translate them.",
+      "concepts": [
+        "Transition vs transversion is decided by base class (purine A/G vs pyrimidine T/C), not by how similar the bases look",
+        "Silent, missense, nonsense and loss-of-stop are read off the changed codon in the given reading frame",
+        "A single-base insertion shifts the reading frame, so every triplet after it is read differently"
+      ],
+      "steps": [
+        {
+          "text": "Translate the wild-type strand first, in triplets from base 1, so every later comparison is against a known frame.",
+          "math": "5^{\\prime}-ATG\\,AAG\\,GCT\\,TTT\\,CCC\\,GGA\\,AAA\\,CGT\\,ACT\\,TAA\\,TGG\\,CTT\\,GAT\\,AGC\\,TAA-3^{\\prime}\\ \\rightarrow\\ \\text{Met-Lys-Ala-Phe-Pro-Gly-Lys-Arg-Thr-Stop}"
+        },
+        {
+          "text": "(a) Base 9 is the third base of codon 3. T to C keeps the pyrimidine class (transition), and GCT becomes GCC, still Ala.",
+          "math": "\\text{GCT}\\rightarrow\\text{GCC},\\quad T\\rightarrow C\\;(\\text{transition}),\\quad \\text{Ala}\\rightarrow\\text{Ala}\\;(\\text{silent})"
+        },
+        {
+          "text": "(b) Base 11 is the middle base of codon 4. T to A crosses from pyrimidine to purine (transversion), and TTT becomes TAT, Phe to Tyr.",
+          "math": "\\text{TTT}\\rightarrow\\text{TAT},\\quad T\\rightarrow A\\;(\\text{transversion}),\\quad \\text{Phe}\\rightarrow\\text{Tyr}\\;(\\text{missense})"
+        },
+        {
+          "text": "(c) Base 16 is the first base of codon 6. G to T crosses base class and turns GGA into the stop codon TGA, so translation stops at codon 6 and only five residues are made.",
+          "math": "\\text{GGA}\\rightarrow\\text{TGA},\\quad G\\rightarrow T\\;(\\text{transversion}),\\quad \\text{Gly}\\rightarrow\\text{Stop}\\;(\\text{nonsense})"
+        },
+        {
+          "text": "(d) Base 28 is the first base of the stop codon. T to C is a transition and gives CAA, so the stop is lost; the ribosome reads on through the untranslated region until the next stop and adds four residues.",
+          "math": "\\text{TAA}\\rightarrow\\text{CAA},\\quad T\\rightarrow C\\;(\\text{transition}),\\quad \\text{Stop}\\rightarrow\\text{Gln},\\quad 10 + 4 = 14\\ \\text{residues}"
+        },
+        {
+          "text": "(e) The inserted G shifts every triplet after it. The old stop codon is now read as GTA (Val), followed by ATG (Met) and GCT (Ala), and a new stop TGA appears three codons later. The nine upstream residues are untouched.",
+          "math": "\\text{CGT ACT}\\,|\\,\\text{TAA TGG}\\ \\rightarrow\\ \\text{CGT ACT GTA ATG GCT TGA}"
+        },
+        {
+          "text": "Collect the polypeptide lengths so each answer is a number you can check against the chain itself.",
+          "math": "(a)\\ 10,\\quad (b)\\ 10,\\quad (c)\\ 5,\\quad (d)\\ 14,\\quad (e)\\ 12\\ \\text{amino acid residues}"
+        }
+      ],
+      "answer": "(a) Base 9, T to C, transition, GCT to GCC, silent, chain unchanged at 10 residues. (b) Base 11, T to A, transversion, TTT to TAT, Phe to Tyr, missense, chain unchanged at 10 residues. (c) Base 16, G to T, transversion, GGA to TGA, nonsense, chain truncated to 5 residues (Met-Lys-Ala-Phe-Pro). (d) Base 28, T to C, transition, TAA to CAA, Stop to Gln, loss-of-stop, chain extended to 14 residues. (e) G inserted after base 27, frame-shift, TAA TGG read as GTA ATG GCT TGA, chain of 12 residues with all downstream amino acids changed.",
+      "units": "amino acid residues; the mutation classes are dimensionless labels",
+      "verification": [
+        "Back-substitution: rebuilding each mutant codon from the stated base change reproduces the translated peptide (GCT with T9 to C is GCC, still Ala; TTT with T11 to A is TAT, Tyr), so the class labels and the peptide agree.",
+        "Structural check: a nonsense mutation must put a stop codon inside the open reading frame (codon 6 of 10) and the chain must end there, giving 5 residues; a loss-of-stop must give more residues than wild type (14 > 10); a frame-shift must leave the residues before the insertion unchanged and rewrite everything after it."
+      ],
+      "commonMistakes": [
+        "Calling a silent mutation 'no effect': the codon still changes (GCT to GCC) even though the amino acid does not.",
+        "Calling T to A or G to T transitions: the rule is purine to purine or pyrimidine to pyrimidine, and both of those cross classes and are transversions.",
+        "Keeping the old tail of the sequence in the frame-shift mutant: after the insertion the old stop codon no longer reads as a stop."
+      ],
+      "alternatives": [
+        "Read the mutant sequence directly (5'-ATG AAG GCT...-3') and translate it codon by codon instead of reasoning about each single-base change separately; the two routes give the same peptide."
+      ],
+      "topicIds": ["sources-of-genetic-variability"]
+    },
+    {
+      "id": "bio4-e-sources-of-genetic-variability-2",
+      "category": "gwas-significance-and-manhattan-plot",
+      "title": "From effect estimates to a genome-wide significant peak",
+      "difficulty": "hard",
+      "prompt": "A GWAS of adult height in 12,000 unrelated adults genotyped 2,400,000 independent SNPs and uses a genome-wide family-wise error rate of 0.05. Two results are reported. rs7412 (near HMGA2): effect estimate 1.12 cm per extra allele, standard error 0.32 cm. rs18003 (near NOS3): effect estimate 1.26 cm per extra allele, standard error 0.18 cm. (a) What Bonferroni p-value threshold applies, and at what height on a Manhattan plot does that line sit? (b) For each SNP compute the Z statistic, the two-sided p-value and the Manhattan height, and decide which (if any) is genome-wide significant. (c) The group wants to use a per-SNP cut-off of P < 1.0 x 10^-4 instead. How many false positives do you expect genome-wide at that cut-off, and how many times looser is it than the Bonferroni threshold? (d) For a cut-off of 1.0 x 10^-4 to be the Bonferroni line, how many independent SNPs could be tested?",
+      "given": [
+        "Trait: adult height in cm; cohort of 12,000 unrelated adults",
+        "Number of independent SNPs tested: m = 2,400,000",
+        "Genome-wide family-wise error rate: alpha = 0.05",
+        "rs7412: effect estimate 1.12 cm per allele, standard error 0.32 cm",
+        "rs18003: effect estimate 1.26 cm per allele, standard error 0.18 cm",
+        "Proposed per-SNP cut-off: P below 1.0 x 10^-4"
+      ],
+      "recognise": "The wording (effect estimate, standard error, Manhattan plot, significance threshold, number of SNPs tested) asks for the Z test, the -log10 P height of a peak, and the Bonferroni correction across the genome.",
+      "concepts": [
+        "Z is the effect estimate divided by its standard error, and the two-sided p-value is 2 times the normal tail beyond |Z|",
+        "A Manhattan plot height is -log10 P, so a bigger height means a smaller p-value",
+        "Bonferroni divides alpha by the number of tests, and a per-test cut-off of 10^-4 over millions of SNPs produces hundreds of false positives"
+      ],
+      "steps": [
+        {
+          "text": "(a) The genome-wide threshold is the family-wise error rate spread over all independent tests.",
+          "math": "P_{\\mathrm{thr}} = \\frac{\\alpha}{m} = \\frac{0.05}{2.4\\times 10^{6}} = 2.08\\times 10^{-8}"
+        },
+        {
+          "text": "Convert that threshold to the height where the red line will be drawn on the Manhattan plot.",
+          "math": "H_{\\mathrm{thr}} = -\\log_{10}\\!\\left(2.08\\times 10^{-8}\\right) = 8 - 0.318 = 7.68"
+        },
+        {
+          "text": "(b) For rs7412, divide the effect by its standard error, look the tail up in the normal table, then convert the p-value to a plot height.",
+          "math": "Z = \\frac{1.12}{0.32} = 3.50,\\quad P = 2\\Phi(-3.50) = 2\\left(2.33\\times 10^{-4}\\right) = 4.66\\times 10^{-4},\\quad H = -\\log_{10}\\!\\left(4.66\\times 10^{-4}\\right) = 4 - 0.668 = 3.33"
+        },
+        {
+          "text": "Repeat for rs18003, whose smaller standard error makes the same kind of effect far more significant.",
+          "math": "Z = \\frac{1.26}{0.18} = 7.00,\\quad P = 2\\Phi(-7.00) = 2\\left(1.28\\times 10^{-12}\\right) = 2.56\\times 10^{-12},\\quad H = -\\log_{10}\\!\\left(2.56\\times 10^{-12}\\right) = 12 - 0.408 = 11.59"
+        },
+        {
+          "text": "Compare each peak with the line at height 7.68; only a peak above the line is genome-wide significant.",
+          "math": "H_{\\mathrm{thr}} = 7.68:\\quad 3.33 < 7.68 \\Rightarrow \\text{not significant},\\quad 11.59 > 7.68 \\Rightarrow \\text{genome-wide significant}"
+        },
+        {
+          "text": "(c) At a per-SNP cut-off of 10^-4 the expected number of chance hits is the cut-off times the number of tests, and the ratio of cut-offs says how much looser it is.",
+          "math": "N_{\\mathrm{FP}} = 10^{-4}\\times 2.4\\times 10^{6} = 240,\\quad \\frac{10^{-4}}{2.08\\times 10^{-8}} = 4.8\\times 10^{3}"
+        },
+        {
+          "text": "(d) Invert the Bonferroni rule to ask how many tests a given cut-off can absorb.",
+          "math": "m = \\frac{\\alpha}{P_{\\mathrm{thr}}} = \\frac{0.05}{10^{-4}} = 500"
+        }
+      ],
+      "answer": "(a) Bonferroni threshold 2.08 x 10^-8, drawn at height 7.68. (b) rs7412: Z = 3.50, P = 4.66 x 10^-4, height 3.33, not genome-wide significant; rs18003: Z = 7.00, P = 2.56 x 10^-12, height 11.59, genome-wide significant. (c) 240 expected false positives genome-wide, and the 10^-4 cut-off is 4800 times looser than the Bonferroni threshold. (d) 500 independent SNPs.",
+      "units": "dimensionless for Z, p-values and plot heights; the effects are in cm per allele",
+      "verification": [
+        "Back-substitution: Z times the standard error recovers the given effect (3.50 x 0.32 cm = 1.12 cm; 7.00 x 0.18 cm = 1.26 cm).",
+        "Height round-trip: 10^(-3.33) = 4.68 x 10^-4 and 10^(-11.59) = 2.57 x 10^-12, matching the two p-values, so the log conversion is consistent.",
+        "Order-of-magnitude sanity: only one peak can clear height 7.68, and indeed only rs18003 does; its p-value (2.56 x 10^-12) is far below the 2.08 x 10^-8 threshold."
+      ],
+      "commonMistakes": [
+        "Using Phi(|Z|) instead of 2Phi(-|Z|): that is the one-sided probability, which halves the p-value and raises the plotted height by log10 2 = 0.30.",
+        "Treating a 10^-4 cut-off as genome-wide significance: over 2.4 x 10^6 SNPs it yields about 240 chance hits.",
+        "Reading height 3.33 as a p-value of 3.33: the axis is -log10 P, so height 3.33 means P is about 4.7 x 10^-4."
+      ],
+      "alternatives": [
+        "Get each height from the threshold instead of a second logarithm: H = H_thr + log10(P_thr / P) = 7.68 + log10(2.08x10^-8 / 4.66x10^-4) = 3.33, and 7.68 + log10(2.08x10^-8 / 2.56x10^-12) = 11.59 for the other SNP.",
+        "Part (d) is the rearrangement m = alpha / P_thr of the same formula used in part (a)."
+      ],
+      "topicIds": ["sources-of-genetic-variability"],
+      "formulaIds": [
+        "bio4-f-sources-of-genetic-variability-gwas-z-test",
+        "bio4-f-sources-of-genetic-variability-manhattan-bonferroni"
+      ]
+    },
+    {
+      "id": "bio4-e-sources-of-genetic-variability-3",
+      "category": "heritability-and-missing-heritability",
+      "title": "Body mass in mice: heritability and the gap a GWAS leaves",
+      "difficulty": "easy",
+      "prompt": "In a large population of laboratory mice, adult body mass (g) has phenotypic variance V_P = 25.0 g^2, genetic variance V_G = 16.0 g^2 and environmental variance V_E = 9.0 g^2; the mean adult body mass is 30 g. (a) What is the broad-sense heritability, and what does that number describe? (b) A GWAS of 1,200 mice identifies SNPs that together explain 20 % of V_G. What variance do those SNPs account for, what fraction of V_P is that, and how much heritability is left missing? (c) If the same population is raised in a controlled environment in which V_E falls to 3.0 g^2 while V_G is unchanged, what are the new V_P and the new heritability? (d) What is the standard deviation of body mass in the original population, and what is its coefficient of variation?",
+      "given": [
+        "Phenotypic variance of adult body mass: V_P = 25.0 g^2",
+        "Genetic variance: V_G = 16.0 g^2",
+        "Environmental variance: V_E = 9.0 g^2",
+        "Mean adult body mass: 30 g",
+        "GWAS SNPs together explain 20 % of V_G",
+        "Controlled environment: V_E falls to 3.0 g^2, V_G unchanged at 16.0 g^2"
+      ],
+      "recognise": "The wording (heritability, h^2, variance in g^2, fraction of V_P explained, missing heritability) asks for V_G / V_P and then for how much of that the GWAS captured.",
+      "concepts": [
+        "Broad-sense heritability is the genetic share of the population variance, V_G / V_P, with V_P = V_G + V_E",
+        "Missing heritability is the part of the genetic variance that a common-SNP GWAS does not detect",
+        "Heritability depends on the environment of the population, so it is not a fixed property of a trait"
+      ],
+      "steps": [
+        {
+          "text": "Start by checking that the variance components add up to the total, so the partition V_P = V_G + V_E holds for these data.",
+          "math": "V_G + V_E = 16.0 + 9.0 = 25.0\\ \\mathrm{g}^{2} = V_P"
+        },
+        {
+          "text": "(a) Divide the genetic variance by the total variance; the g^2 cancel.",
+          "math": "h^{2} = \\frac{V_G}{V_P} = \\frac{16.0\\ \\mathrm{g}^{2}}{25.0\\ \\mathrm{g}^{2}} = 0.64"
+        },
+        {
+          "text": "(b) The 20 % applies to V_G, so scale V_G first, then convert that to a share of V_P and subtract from the heritability to get the gap.",
+          "math": "V_{\\mathrm{GWAS}} = 0.20 \\times 16.0\\ \\mathrm{g}^{2} = 3.2\\ \\mathrm{g}^{2},\\quad \\frac{V_{\\mathrm{GWAS}}}{V_P} = \\frac{3.2}{25.0} = 0.128,\\quad h^{2} - 0.128 = 0.512"
+        },
+        {
+          "text": "(c) With less environmental noise the same genetic variance sits inside a smaller total, so recompute V_P and then h^2.",
+          "math": "V_P' = 16.0 + 3.0 = 19.0\\ \\mathrm{g}^{2},\\quad h^{2'} = \\frac{16.0}{19.0} = 0.842"
+        },
+        {
+          "text": "(d) The standard deviation is the square root of the variance, and the coefficient of variation is that spread relative to the mean.",
+          "math": "\\sigma = \\sqrt{V_P} = \\sqrt{25.0\\ \\mathrm{g}^{2}} = 5.0\\ \\mathrm{g},\\quad \\mathrm{CV} = \\frac{5.0\\ \\mathrm{g}}{30\\ \\mathrm{g}} = 0.167"
+        }
+      ],
+      "answer": "(a) h^2 = 0.64, so 64 % of the population variance in body mass is genetic. (b) The SNPs account for 3.2 g^2, that is 12.8 % of V_P, leaving 0.512 (51.2 % of V_P, or 80 % of V_G) as missing heritability. (c) V_P' = 19.0 g^2 and h^2' = 0.842. (d) sigma = 5.0 g and CV = 16.7 %.",
+      "units": "dimensionless for heritability and fractions; variance in g^2; standard deviation in g",
+      "verification": [
+        "Units multiply out: the square root of 25.0 g^2 is 5.0 g, so the spread carries grams, and the g in the CV cancel to leave a pure fraction.",
+        "Back-substitution: 0.64 x 25.0 g^2 = 16.0 g^2 recovers V_G, and 12.8 % + 51.2 % = 64 % returns h^2 exactly.",
+        "Plausibility: h^2 rises from 0.64 to 0.84 when the environment is made more uniform, as it must, because the same genetic variance now sits inside a smaller total variance."
+      ],
+      "commonMistakes": [
+        "Dividing the GWAS hits by V_P directly to get 20 %: the 20 % applies to V_G, so the share of V_P is 0.20 x 0.64 = 0.128.",
+        "Reading h^2 = 0.64 as '64 % of an individual mouse's body mass is genetic': it describes variance across the population in this environment, not an individual's mass.",
+        "Treating missing heritability as an experimental error: it reflects rare variants, structural variants and many tiny effects that a common-SNP GWAS cannot detect."
+      ],
+      "alternatives": [
+        "Get the missing share in one step from the unexplained genetic variance over the total: (16.0 - 3.2) / 25.0 = 0.512, which skips subtracting heritabilities.",
+        "Part (d) can be read as a coefficient of variation from the standard deviation, or directly as sqrt(V_P) / mean with the units cancelling in one step."
+      ],
+      "topicIds": ["sources-of-genetic-variability"],
+      "formulaIds": ["bio4-f-sources-of-genetic-variability-heritability"]
+    }
+  ]
+}

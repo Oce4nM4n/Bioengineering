@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercises for Module BIO2 — Central dogma and information content in a cell — 27020 Bioengineering</title>
+<meta name="description" content="Studoku — Exercises BIO2 Spring 2025 solutions">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/search.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app" style="grid-template-columns:1fr">
+  <div class="main">
+    <header class="topbar">
+      <div class="crumbs"><a href="../index.html">Course</a><span class="sep">/</span><span class="current">Exercises for Module BIO2 — Central dogma and information content in a cell</span></div>
+      <div class="topbar-spacer"></div>
+      <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme">☾</button>
+    </header>
+    <main class="content" id="main">
+      
+<div class="page-head">
+  <div class="eyebrow">Studoku — BIO2 · The central dogma</div>
+  <h1>Exercises for Module BIO2 — Central dogma and information content in a cell</h1>
+  <p class="lede">Studoku — Exercises BIO2 Spring 2025 solutions — summarized and reworked for this study platform. All formulas, key terms and worked solutions are indexed in the site-wide search.</p>
+</div>
+
+<h2 id="sections">Sections</h2>
+<p class="section-intro">Key concepts from the Studoku source, rewritten for quick revision. Each section lists its formulas and key terms — click any term to jump to its glossary entry.</p>
+<p class="muted">No sections yet.</p>
+
+
+<h2 id="questions">Worked questions</h2>
+<p class="section-intro">Worked exercises with full step-by-step solutions. Try each one before reading the solution.</p>
+<div class="studoku-question-list">
+
+  <article class="studoku-question" id="bio2-studoku-q1">
+    <div class="studoku-question-head">
+      <span class="studoku-q-number">Question 1</span>
+      <span class="pill pill-medium">medium</span>
+    </div>
+    <p class="studoku-question-text">Engineer an E. coli strain to produce the peptide MVRVAINGFG* (the asterisk is the stop codon). Using the RNA codon table, (a) provide one example DNA sequence that encodes this peptide, and (b) calculate how many different DNA sequences could encode the same peptide, taking codon degeneracy into account.</p>
+    <div class="studoku-solution">
+      <strong>Solution:</strong> Step 1 — pick one codon per amino acid from the codon table: M = ATG (1 choice: ATG only), V = GTN (4 choices), R = CGN or AGR (6 choices), V = GTN (4), A = GCN (4), I = ATH (3: ATA, ATC, ATT), N = AAY (2: AAC, AAT), G = GGN (4), F = TTY (2: TTC, TTT), G = GGN (4), stop = TAA/TAG/TGA (3). One valid coding strand is therefore ATG GTC CGA GTT GCT ATT AAC GGC TTT GGT TAG. Step 2 — multiply the degeneracies: 1 × 4 × 6 × 4 × 4 × 3 × 2 × 4 × 2 × 4 × 3 = 221,184. So 221,184 distinct DNA sequences encode exactly this peptide, illustrating that the genetic code is degenerate: most amino acids have several codons, so many nucleotide sequences map to the same protein.
+    </div>
+    <div class="studoku-answer small muted"><strong>Answer:</strong> One encoding DNA: ATG GTC CGA GTT GCT ATT AAC GGC TTT GGT TAG; number of possible DNA sequences = 221,184.</div>
+    <div class="studoku-topic small muted">Topic: central dogma | genetic code | codon degeneracy</div>
+  </article>
+  
+  <article class="studoku-question" id="bio2-studoku-q2">
+    <div class="studoku-question-head">
+      <span class="studoku-q-number">Question 2</span>
+      <span class="pill pill-medium">medium</span>
+    </div>
+    <p class="studoku-question-text">Open reading frames (ORFs) can appear in long DNA sequences by chance. (a) What is the probability of an ORF of 90 nucleotides (30 amino acids) in one reading frame of random DNA? (b) What is the probability for a typical 300-amino-acid protein? (c) Approximately how many such ORFs are expected by chance in a random 4 Mbp genome, counting both strands? (d) The sequence TTGTATGAGTGTGTCTACCGCCAAGAGGTCGCTGGATCGTGTTTCTCCGGGTTCATTAGCGGAGTTTGAGGGT TCAAAATCTCGTCACGATGAAAAGAAGTAGGCTACTTTA contains one or more ORFs; how long is the protein translated from the longest ORF?</p>
+    <div class="studoku-solution">
+      <strong>Solution:</strong> Part (a): model each codon as an independent trial with stop probability p = 3/64 and start probability p_START = 1/64, counting the stop codon as not part of the ORF. An ORF of 30 amino acids needs one start codon, 29 non-stop codons, and then a stop codon: P = p_START (1 − p)^29 p = (1/64) (61/64)^29 (3/64) ≈ 2 × 10^-4. Part (b): for 300 amino acids, P = (1/64) (61/64)^299 (3/64) ≈ 4 × 10^-10. Part (c): a 4 × 10^6 bp genome offers roughly one third that many codon start positions, and both strands count, so the expected numbers are 2 × (4 × 10^6) × (2 × 10^-4) ≈ 1600 short (30 aa) ORFs and 2 × (4 × 10^6) × (4 × 10^-10) ≈ 0.003 long (300 aa) ORFs. A real E. coli genome has over 4000 ORFs averaging 300 amino acids, far more than chance predicts, so real genes are not random sequences. Part (d): translating the sequence in the frame that avoids early stops gives the longest ORF of 32 amino acids, terminated by a TAG stop codon.
+    </div>
+    <div class="studoku-answer small muted"><strong>Answer:</strong> (a) ≈ 2 × 10^-4; (b) ≈ 4 × 10^-10; (c) ≈ 1600 short ORFs and ≈ 0.003 long ORFs expected by chance; (d) 32 amino acids.</div>
+    <div class="studoku-topic small muted">Topic: open reading frames | probability | central dogma | random sequence</div>
+  </article>
+  
+  <article class="studoku-question" id="bio2-studoku-q3">
+    <div class="studoku-question-head">
+      <span class="studoku-q-number">Question 3</span>
+      <span class="pill pill-easy">easy</span>
+    </div>
+    <p class="studoku-question-text">(a) In an alternative genetic code with only 2 distinct bases, how long must a codon be to encode 20 amino acids? (b) Order these quantities from smallest to largest: amino acid sequences of length 2; DNA sequences of length 3; amino acid sequences of length 4; DNA sequences of length 5.</p>
+    <div class="studoku-solution">
+      <strong>Solution:</strong> Part (a): n codons over 2 bases give 2^n distinct codes. We need 2^n ≥ 20. Since 2^4 = 16 is too small and 2^5 = 32 suffices, the codon must be 5 nucleotides long. Part (b): compute each count — DNA length 3: 4^3 = 64; amino acid length 2: 20^2 = 400; DNA length 5: 4^5 = 1,024; amino acid length 4: 20^4 = 160,000. Ordered from smallest to largest: DNA sequences of length 3 (64), amino acid sequences of length 2 (400), DNA sequences of length 5 (1,024), amino acid sequences of length 4 (160,000). This shows how quickly amino-acid sequence space outgrows DNA sequence space as length increases.
+    </div>
+    <div class="studoku-answer small muted"><strong>Answer:</strong> (a) 5 nucleotides (2^5 = 32 ≥ 20, while 2^4 = 16 &lt; 20); (b) DNA(3) = 64 &lt; amino acid(2) = 400 &lt; DNA(5) = 1,024 &lt; amino acid(4) = 160,000.</div>
+    <div class="studoku-topic small muted">Topic: genetic code | sequence space | combinatorics</div>
+  </article>
+  
+  <article class="studoku-question" id="bio2-studoku-q4">
+    <div class="studoku-question-head">
+      <span class="studoku-q-number">Question 4</span>
+      <span class="pill pill-hard">hard</span>
+    </div>
+    <p class="studoku-question-text">Estimate how much information an E. coli cell contains beyond its DNA: (a) maximum bits per nucleotide and bytes in the 4.6 Mbp E. coli genome, and DNA storage density versus an SSD assuming DNA fills the 1 µm^3 cell; (b) the same for a human cell (6.3 Gbp), whole cell (50 µm diameter sphere) versus DNA in a 10 µm-diameter nucleus; (c) bytes needed to describe the transcriptome (~1800 mRNAs, max copy ~3, average length 1000 nt); (d) bytes needed to describe the proteome (~2300 proteins expressed, average length 300 aa, max copy ~300,000, total 3 million proteins), plus ribosome count from a 24-minute generation time and 15 aa/s translation rate, compared with mRNA count; (e) molarity range and bytes for the top-100 metabolome species (100 to 10^8 molecules per cell in 10^-15 L); (f) conclusion: DNA versus the rest of the cell, and missing factors; (g) how the estimate differs for a human cell.</p>
+    <div class="studoku-solution">
+      <strong>Solution:</strong> Part (a): four states per nucleotide encode 2 bits, so the genome holds 2 × 4.6 × 10^6 bits = 1.15 × 10^6 bytes ≈ 1.15 MB (~10^-3 GB). In a 10^-18 m^3 cell that is ≈ 1.15 × 10^15 GB/m^3. A 16 TB pocket SSD in 10^-4 m^3 gives ≈ 1.6 × 10^8 GB/m^3, so DNA is roughly 10^7 times denser — although DNA is only about 0.5% of the cell&#39;s weight. Part (b): 2 × 6.3 × 10^9 / 8 ≈ 1.575 × 10^9 bytes ≈ 1.6 GB. Whole cell volume ≈ 6 × 10^-14 m^3 gives ≈ 2.6 × 10^13 GB/m^3; compressing the DNA into a 5 µm-radius nucleus raises density 125-fold to ≈ 3.2 × 10^15 GB/m^3, comparable to E. coli. Part (c): 2 bits for copy number (max ~3) plus 2 bits per nucleotide for sequence: (2 + 2 × 1000) × 1800 / 8 ≈ 4.5 × 10^5 bytes (~450 KB). Part (d): copy numbers up to 300,000 need 19 bits and 5 bits per amino acid cover the 20 amino acids: (19 + 5 × 300) × 2300 / 8 ≈ 4.4 × 10^5 bytes (~440 KB). Translation load: 3 million proteins × 300 aa = 9 × 10^8 amino acids per division cycle; one ribosome makes 24 × 60 × 15 = 21,600 aa per cycle, so ≈ 9 × 10^8 / 21,600 ≈ 42,000 ribosomes are needed — far more than the ~1800 mRNAs, explained by polysomes, where many ribosomes translate one mRNA simultaneously. Part (e): 100 molecules in 10^-15 L is 100 / (6.022 × 10^23 × 10^-15) ≈ 166 nM, and 10^8 molecules is ≈ 166 mM. Encoding needs 7 bits for identity (top-100 lookup table) and 27 bits for the count: 100 × (27 + 7) / 8 ≈ 425 bytes. Part (f): conservatively, ≈ 0.9 MB is stored outside the genome versus just above 1 MB in the genome — comparable, so DNA alone is not enough to recreate an organism; the DNA must be placed in a cell already containing the crucial molecular components. Missing factors include post-translational modifications, protein assembly states, membrane lipid composition, protein localization, and polysaccharides. Part (g): the human genome is 1000× larger, but the human cell is also far bigger and more complex (organelles, PTMs, epigenetics, redundant/duplicate sequences), so it likely holds more information than its 6.3 billion base pairs formally store — and a new cell always arises from an existing cell, which transmits all necessary information.
+    </div>
+    <div class="studoku-answer small muted"><strong>Answer:</strong> (a) 2 bits/nt, ≈ 1.15 MB, ≈ 10^7× denser than SSD; (b) ≈ 1.6 GB, 2.6 × 10^13 GB/m^3 whole cell, ≈ 3.2 × 10^15 GB/m^3 in nucleus; (c) ≈ 4.5 × 10^5 bytes; (d) ≈ 4.4 × 10^5 bytes, ≈ 42,000 ribosomes vs ~1800 mRNAs (polysomes); (e) 166 nM to 166 mM, ≈ 425 bytes; (f) non-genome content ≈ 0.9 MB vs ≈ 1.15 MB genome — DNA alone cannot recreate a cell; (g) human cell likely exceeds its genome&#39;s formal information content due to organelles, PTMs, epigenetics, and redundancy.</div>
+    <div class="studoku-topic small muted">Topic: information content | transcriptome | proteome | metabolome | DNA storage</div>
+  </article>
+  
+</div>
+
+<div class="card" style="margin-top:2rem">
+  <h3 id="source">Source</h3>
+  <p class="small muted">Studoku — Exercises BIO2 Spring 2025 solutions</p>
+</div>
+
+    </main>
+    <footer class="footer">
+      <span>27020 Bioengineering · interactive study platform</span>
+      <span>Content from Studoku, reworked for this study platform.</span>
+    </footer>
+  </div>
+</div>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/js/nav.js"></script>
+<script src="../assets/js/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary — BIO6 AI and big data in biology</title>
+<meta name="description" content="Glossary of key terms for BIO6">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/search.css">
+</head>
+<body data-search-page="../search.html" style="--accent:#0891b2;--accent-strong:#0e7490;--accent-soft:#e2f6fb;--accent-border:#9fd9e8">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="scrim" aria-hidden="true"></div>
+<div class="app">
+  
+<aside class="sidebar" id="sidebar">
+  <a class="sidebar-brand" href="../index.html">
+    <span class="brand-mark">27020</span>
+    <span class="brand-text">
+      <strong>Bioengineering</strong>
+      <span>BIO6 · AI and big data in biology</span>
+    </span>
+  </a>
+  <nav class="nav-group" aria-label="Module sections">
+    <div class="nav-group-title">BIO6</div>
+    <a class="nav-link" href="index.html"><span class="nav-dot"></span>Overview</a><a class="nav-link" href="theory.html"><span class="nav-dot"></span>Theory</a><a class="nav-link" href="formulas.html"><span class="nav-dot"></span>Formulas</a><a class="nav-link" href="examples.html"><span class="nav-dot"></span>Worked examples</a><a class="nav-link" href="calculators.html"><span class="nav-dot"></span>Calculators</a><a class="nav-link" href="simulations.html"><span class="nav-dot"></span>Simulations</a><a class="nav-link" href="glossary.html" aria-current="page"><span class="nav-dot"></span>Glossary</a><a class="nav-link" href="tables.html"><span class="nav-dot"></span>Quick facts &amp; tables</a><a class="nav-link" href="exam.html"><span class="nav-dot"></span>Exam prep</a>
+  </nav>
+  <nav class="nav-group" aria-label="Search">
+    <a class="nav-link" href="../search.html"><span class="nav-dot"></span>Search everything</a>
+  </nav>
+  
+  <div class="nav-group">
+    <div class="nav-group-title">On this page</div>
+    <div class="nav-sub">
+      <a class="nav-link toc-link" href="#glossary-neural-network">Neural network</a><a class="nav-link toc-link" href="#glossary-backpropagation">Backpropagation</a><a class="nav-link toc-link" href="#glossary-gradient-descent">Gradient descent</a><a class="nav-link toc-link" href="#glossary-sequence-alignment">Sequence alignment</a><a class="nav-link toc-link" href="#glossary-blast">BLAST</a><a class="nav-link toc-link" href="#glossary-diffusion-model">Diffusion model</a><a class="nav-link toc-link" href="#glossary-alphaFold">AlphaFold</a><a class="nav-link toc-link" href="#glossary-rfdiffusion">RFdiffusion</a><a class="nav-link toc-link" href="#glossary-alphagenome">AlphaGenome</a><a class="nav-link toc-link" href="#glossary-machine-learning">Machine learning</a><a class="nav-link toc-link" href="#glossary-dimensionality-reduction">Dimensionality reduction</a><a class="nav-link toc-link" href="#glossary-overfitting">Overfitting</a><a class="nav-link toc-link" href="#glossary-transfer-learning">Transfer learning</a>
+    </div>
+  </div>
+  <nav class="nav-group" aria-label="Other modules">
+    <div class="nav-group-title">Other modules</div>
+    <a class="nav-link is-cross" href="../bio1/index.html"><span class="nav-dot"></span>BIO1 — Physical principles of life</a><a class="nav-link is-cross" href="../bio2/index.html"><span class="nav-dot"></span>BIO2 — The central dogma</a><a class="nav-link is-cross" href="../bio3/index.html"><span class="nav-dot"></span>BIO3 — Proteins</a><a class="nav-link is-cross" href="../bio4/index.html"><span class="nav-dot"></span>BIO4 — Evolution and ecology</a><a class="nav-link is-cross" href="../bio5/index.html"><span class="nav-dot"></span>BIO5 — Microbiology</a>
+  </nav>
+</aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="sidebar">☰</button>
+      <div class="crumbs">
+        <a href="../index.html">Course</a>
+        <span class="sep">/</span>
+        <a href="index.html">BIO6</a>
+        <span class="sep">/</span>
+        <span class="current">Glossary</span>
+      </div>
+      
+      <div class="topbar-search">
+        <form action="../search.html" method="get" role="search">
+          <input type="search" name="q" data-search-jump placeholder="Search everything…" aria-label="Search all modules" autocomplete="off">
+          <button class="search-go" type="submit" aria-label="Search"><svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg></button>
+          <span class="search-kbd">/</span>
+        </form>
+      </div>
+      <div class="topbar-spacer"></div>
+      <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme">☾</button>
+    </header>
+    <main class="content" id="main">
+      
+      
+<div class="page-head">
+  <div class="eyebrow">BIO6 · Glossary</div>
+  <h1>Glossary — AI and big data in biology</h1>
+  <p class="lede">Key terms and definitions for BIO6, with links to related concepts across the platform. Terms marked <span class="pill pill-high">High priority</span> appear repeatedly in the exam-question list and exercise sheet.</p>
+</div>
+<div class="glossary-grid">
+<article class="glossary-term" id="glossary-neural-network">
+  <div class="glossary-head">
+    <h3>Neural network</h3>
+    <span class="pill pill-high">High priority</span>
+  </div>
+  <p class="glossary-def">A computational model inspired by biological neurons: interconnected units (artificial neurons) that process information by weighting and combining inputs, typically trained by gradient descent.</p>
+  <p class="glossary-summary small muted">A neural network is a layered graph of artificial neurons that transforms inputs into outputs by weighted connections.</p>
+  <div class="glossary-see-also"><span class="pill pill-accent">Artificial neuron</span> <span class="pill pill-accent">Deep learning</span> <span class="pill pill-accent">Backpropagation</span></div>
+  
+</article>
+
+<article class="glossary-term" id="glossary-backpropagation">
+  <div class="glossary-head">
+    <h3>Backpropagation</h3>
+    <span class="pill pill-high">High priority</span>
+  </div>
+  <p class="glossary-def">The algorithm for training neural networks: the error is propagated backwards through the network to compute gradients, which update the weights by gradient descent.</p>
+  <p class="glossary-summary small muted">Backpropagation sends the error backward through a neural network to adjust its weights and reduce the error.</p>
+  <div class="glossary-see-also"><span class="pill pill-accent">Gradient descent</span> <span class="pill pill-accent">Neural network</span> <span class="pill pill-accent">Loss function</span></div>
+  
+</article>
+
+<article class="glossary-term" id="glossary-gradient-descent">
+  <div class="glossary-head">
+    <h3>Gradient descent</h3>
+    <span class="pill pill-high">High priority</span>
+  </div>
+  <p class="glossary-def">An optimisation algorithm that iteratively moves parameters in the direction of steepest decrease of a loss function, by an amount proportional to the learning rate.</p>
+  <p class="glossary-summary small muted">Gradient descent minimises a loss function by stepping in the direction of steepest descent, controlled by the learning rate.</p>
+  <div class="glossary-see-also"><span class="pill pill-accent">Loss function</span> <span class="pill pill-accent">Learning rate</span> <span class="pill pill-accent">Optimisation</span></div>
+  
+</article>
+
+<article class="glossary-term" id="glossary-sequence-alignment">
+  <div class="glossary-head">
+    <h3>Sequence alignment</h3>
+    <span class="pill pill-medium">Medium priority</span>
+  </div>
+  <p class="glossary-def">Arranging two or more sequences (DNA, RNA or protein) to identify regions of similarity, using gaps to account for insertions and deletions.</p>
+  <p class="glossary-summary small muted">Sequence alignment lines up sequences to find similar regions, inserting gaps where needed.</p>
+  <div class="glossary-see-also"><span class="pill pill-accent">Homology</span> <span class="pill pill-accent">Gap penalty</span> <span class="pill pill-accent">BLAST</span></div>
+  
+</article>
+
+<article class="glossary-term" id="glossary-blast">
+  <div class="glossary-head">
+    <h3>BLAST</h3>
+    <span class="pill pill-medium">Medium priority</span>
+  </div>
+  <p class="glossary-def">Basic Local Alignment Search Tool: a heuristic algorithm for finding regions of local similarity between a query sequence and a database of sequences.</p>
+  <p class="glossary-summary small muted">BLAST finds similar sequences in a database quickly using a heuristic local-alignment search.</p>
+  <div class="glossary-see-also"><span class="pill pill-accent">Sequence alignment</span> <span class="pill pill-accent">Homology</span> <span class="pill pill-accent">Database search</span></div>
+  
+</article>
+
+<article class="glossary-term" id="glossary-diffusion-model">
+  <div class="glossary-head">
+    <h3>Diffusion model</h3>
+    <span class="pill pill-medium">Medium priority</span>
+  </div>
+  <p class="glossary-def">A generative AI model that learns to convert random noise into structured data (e.g. images, protein structures) by reversing a gradual noising process.</p>
+  <p class="glossary-summary small muted">A diffusion model generates data by learning to reverse a process that gradually adds noise.</p>
+  <div class="glossary-see-also"><span class="pill pill-accent">Generative AI</span> <span class="pill pill-accent">Noise</span> <span class="pill pill-accent">Protein structure prediction</span></div>
+  
+</article>
+
+<article class="glossary-term" id="glossary-alphaFold">
+  <div class="glossary-head">
+    <h3>AlphaFold</h3>
+    <span class="pill pill-high">High priority</span>
+  </div>
+  <p class="glossary-def">A deep-learning system by DeepMind that predicts protein 3D structure from amino acid sequence with high accuracy, using attention mechanisms and structural constraints.</p>
+  <p class="glossary-summary small muted">AlphaFold predicts a protein's 3D structure from its amino acid sequence using deep learning.</p>
+  <div class="glossary-see-also"><span class="pill pill-accent">Protein structure prediction</span> <span class="pill pill-accent">Deep learning</span> <span class="pill pill-accent">Amino acid sequence</span></div>
+  
+</article>
+
+<article class="glossary-term" id="glossary-rfdiffusion">
+  <div class="glossary-head">
+    <h3>RFdiffusion</h3>
+    <span class="pill pill-high">High priority</span>
+  </div>
+  <p class="glossary-def">A diffusion-based generative model for de novo protein design that iteratively denoises random 3D coordinates, conditioned on design objectives, to generate novel protein backbones not found in nature.</p>
+  <p class="glossary-summary small muted">RFdiffusion generates new protein backbones by denoising random 3D coordinates according to design goals.</p>
+  <div class="glossary-see-also"><span class="pill pill-accent">Diffusion model</span> <span class="pill pill-accent">De novo protein design</span> <span class="pill pill-accent">Protein backbone</span> <span class="pill pill-accent">Generative AI</span></div>
+  <div class="glossary-related small muted">Related: <a href="#glossary-diffusion-model">Diffusion model</a></div>
+</article>
+
+<article class="glossary-term" id="glossary-alphagenome">
+  <div class="glossary-head">
+    <h3>AlphaGenome</h3>
+    <span class="pill pill-medium">Medium priority</span>
+  </div>
+  <p class="glossary-def">An AI model that predicts how DNA sequence variants affect gene regulation and expression, helping interpret variants in non-coding regions where experimental annotation is sparse.</p>
+  <p class="glossary-summary small muted">AlphaGenome predicts how DNA variants influence gene regulation and expression, especially in poorly annotated non-coding regions.</p>
+  <div class="glossary-see-also"><span class="pill pill-accent">AlphaFold</span> <span class="pill pill-accent">Gene regulation</span> <span class="pill pill-accent">Non-coding DNA</span> <span class="pill pill-accent">Genetic variant</span></div>
+  <div class="glossary-related small muted">Related: <a href="#glossary-alphaFold">AlphaFold</a></div>
+</article>
+
+<article class="glossary-term" id="glossary-machine-learning">
+  <div class="glossary-head">
+    <h3>Machine learning</h3>
+    <span class="pill pill-high">High priority</span>
+  </div>
+  <p class="glossary-def">A family of methods that learn patterns from data without explicit rules, including supervised, unsupervised and reinforcement learning. Models generalize to unseen data but can overfit or underfit.</p>
+  <p class="glossary-summary small muted">Machine learning learns patterns from data without explicit rules and generalizes to unseen data.</p>
+  <div class="glossary-see-also"><span class="pill pill-accent">Neural network</span> <span class="pill pill-accent">Supervised learning</span> <span class="pill pill-accent">Generalization</span> <span class="pill pill-accent">Overfitting</span></div>
+  <div class="glossary-related small muted">Related: <a href="#glossary-neural-network">Neural network</a></div>
+</article>
+
+<article class="glossary-term" id="glossary-dimensionality-reduction">
+  <div class="glossary-head">
+    <h3>Dimensionality reduction</h3>
+    <span class="pill pill-medium">Medium priority</span>
+  </div>
+  <p class="glossary-def">Methods that reduce the number of variables in a dataset while preserving structure, such as PCA and tSNE. They are used to visualize and explore high-dimensional biological data.</p>
+  <p class="glossary-summary small muted">Dimensionality reduction (e.g. PCA, tSNE) simplifies high-dimensional data while keeping its structure.</p>
+  <div class="glossary-see-also"><span class="pill pill-accent">PCA</span> <span class="pill pill-accent">tSNE</span> <span class="pill pill-accent">Data visualization</span> <span class="pill pill-accent">Feature extraction</span></div>
+  
+</article>
+
+<article class="glossary-term" id="glossary-overfitting">
+  <div class="glossary-head">
+    <h3>Overfitting</h3>
+    <span class="pill pill-high">High priority</span>
+  </div>
+  <p class="glossary-def">When a model memorizes noise in the training data, giving high training accuracy but low test accuracy. It is countered with more data, regularization, simpler models, and training/validation/test splits.</p>
+  <p class="glossary-summary small muted">Overfitting is memorizing training noise, giving high training but low test accuracy.</p>
+  <div class="glossary-see-also"><span class="pill pill-accent">Underfitting</span> <span class="pill pill-accent">Training set</span> <span class="pill pill-accent">Test set</span> <span class="pill pill-accent">Regularization</span></div>
+  
+</article>
+
+<article class="glossary-term" id="glossary-transfer-learning">
+  <div class="glossary-head">
+    <h3>Transfer learning</h3>
+    <span class="pill pill-medium">Medium priority</span>
+  </div>
+  <p class="glossary-def">A technique where a model pretrained on a large unlabeled dataset is fine-tuned on a smaller labeled dataset for a specific task, transferring general features (contacts, motifs) between tasks.</p>
+  <p class="glossary-summary small muted">Transfer learning pretrains on large unlabeled data then fine-tunes on a smaller labeled task-specific set.</p>
+  <div class="glossary-see-also"><span class="pill pill-accent">Pretraining</span> <span class="pill pill-accent">Fine-tuning</span> <span class="pill pill-accent">General features</span> <span class="pill pill-accent">Labeled data</span></div>
+  
+</article></div>;
+
+    </main>
+    <footer class="footer">
+      <span>27020 Bioengineering · BIO6 AI and big data in biology</span>
+      <span>Built from the official lecture slides, exercise sheets and exam-question lists.</span>
+    </footer>
+  </div>
+</div>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/js/algebra.js"></script>
+<script src="../assets/js/units.js"></script>
+<script src="../assets/js/calculator.js"></script>
+<script src="../assets/js/plot.js"></script>
+<script src="../assets/js/sims.js"></script>
+<script src="../assets/js/katex.js"></script>
+<script src="../assets/js/nav.js"></script>
+<script src="../assets/js/quiz.js"></script>
+<script src="../assets/js/search.js"></script>
+<script src="../assets/js/modules/bio6-calculators/01-genome-information-calculator.js"></script>
+<script src="../assets/js/modules/bio6-calculators/02-squares-fit-calculator.js"></script>
+<script src="../assets/js/modules/bio6-calculators/03-attention-calculator.js"></script>
+<script src="../assets/js/modules/bio6-calculators/04-structure_score-calculator.js"></script>
+<script src="../assets/js/modules/bio6-calculators/05-soft-margin-svm-calculator.js"></script>
+<script src="../assets/js/modules/bio6-calculators/06-training-loss-calculator.js"></script>
+<script src="../assets/js/modules/bio6-calculators/07-early-stopping-gap-calculator.js"></script>
+<script src="../assets/js/modules/bio6-calculators/08-mlp-forward-pass-calculator.js"></script>
+<script src="../assets/js/modules/bio6-calculators/09-cnn-convolution-calculator.js"></script>
+<script src="../assets/js/modules/bio6-calculators/10-standard-error-scaling-calculator.js"></script>
+<script src="../assets/js/modules/bio6-calculators/11-multi-head-attention-calculator.js"></script>
+<script src="../assets/js/modules/bio6-calculators/12-circuit-success-probability-calculator.js"></script>
+<script src="../assets/js/modules/bio6-calculators/13-forward-diffusion-calculator.js"></script>
+<script src="../assets/js/modules/bio6-calculators/14-reverse-diffusion-step-calculator.js"></script>
+<script src="../assets/js/modules/bio6-sims/01-lab-sim.js"></script>
+<script src="../assets/js/modules/bio6-sims/02-diffusion-denoising-sim.js"></script>
+<script src="../assets/js/modules/bio6-sims/03-circuit-sim.js"></script>
+<script src="../assets/js/modules/bio6-sims/04-kinetics-sim.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

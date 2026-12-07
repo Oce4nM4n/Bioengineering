@@ -1,0 +1,131 @@
+{
+  "examples": [
+    {
+      "id": "bio1-e-diffusion-1",
+      "category": "Fick's law: flux, direction and membrane transport",
+      "title": "How fast does a drug cross a cell membrane?",
+      "difficulty": "medium",
+      "prompt": "A drug molecule diffuses through a cell membrane: inside the cell its concentration is 0.50 mM, in the surrounding medium 5.0 mM. The membrane is 4.0 nm thick and the drug's diffusion coefficient in the bilayer is D = 1.0 x 10^-11 m^2/s. Assume a linear, steady concentration profile across the membrane and take +x from inside the cell to outside. (a) Find the concentration gradient across the membrane and the flux j, with sign and physical direction. (b) The cell is a sphere of radius 5.0 um; how many drug molecules cross the whole membrane per second? (c) If the membrane were twice as thick with the same inside and outside concentrations, what happens to the flux and to the number of molecules crossing per second, and why?",
+      "given": [
+        "c_in = 0.50 mM (0.50 mol/m^3)",
+        "c_out = 5.0 mM (5.0 mol/m^3)",
+        "d = 4.0 nm (4.0 x 10^-9 m)",
+        "D = 1.0 x 10^-11 m^2/s",
+        "r = 5.0 um (5.0 x 10^-6 m)",
+        "N_A = 6.02 x 10^23 mol^-1"
+      ],
+      "recognise": "Amount per unit area per unit time from a concentration difference across a known distance, or the rate molecules cross a membrane: Fick's first law.",
+      "concepts": [
+        "Fick's first law: flux proportional to the gradient; the minus sign gives the direction (down the gradient)",
+        "Linear steady profile: gradient = change / thickness; 1 mM = 1 mol/m^3",
+        "Flux is inversely proportional to membrane thickness"
+      ],
+      "steps": [
+        {"text": "Convert to mol/m^3; with +x outward, c rises outward, so the gradient is positive.", "math": "c_{in}=0.50\\,\\mathrm{mol/m^3},\\quad c_{out}=5.0\\,\\mathrm{mol/m^3},\\quad d=4.0\\times10^{-9}\\,\\mathrm{m}"},
+        {"text": "Gradient = change / thickness; Fick's law gives j, negative because flux runs down the gradient, i.e. inward.", "math": "\\frac{\\partial c}{\\partial x}=\\frac{c_{out}-c_{in}}{d}=\\frac{4.5}{4.0\\times10^{-9}}=+1.125\\times10^{9}\\,\\mathrm{mol/m^4},\\qquad j=-D\\frac{\\partial c}{\\partial x}=-(1.0\\times10^{-11})(+1.125\\times10^{9})=-1.125\\times10^{-2}\\,\\mathrm{mol/(m^2\\,s)}"},
+        {"text": "Sphere area scales as r^2; flux x area = molar rate, then x N_A counts molecules.", "math": "A=4\\pi r^2=4\\pi(5.0\\times10^{-6})^2=3.14\\times10^{-10}\\,\\mathrm{m^2},\\quad \\dot n=|j|A=3.53\\times10^{-12}\\,\\mathrm{mol/s},\\quad N=\\dot n N_A=2.13\\times10^{12}\\,\\mathrm{molecules/s}"},
+        {"text": "Twice the thickness halves the gradient the drug climbs, so flux and rate halve.", "math": "j'=-D\\frac{c_{out}-c_{in}}{2d}=-\\frac{|j|}{2}=-5.6\\times10^{-3}\\,\\mathrm{mol/(m^2\\,s)},\\quad N'=\\frac{N}{2}=1.06\\times10^{12}\\,\\mathrm{molecules/s}"}
+      ],
+      "answer": "(a) Gradient +1.1 x 10^9 mol/m^4 (rising outward); j = -1.1 x 10^-2 mol/(m^2 s), i.e. 1.1 x 10^-2 mol/(m^2 s) from the medium into the cell. (b) About 2.1 x 10^12 molecules cross the whole membrane per second. (c) Doubling the thickness halves the flux to -5.6 x 10^-3 mol/(m^2 s) and the rate to about 1.1 x 10^12 molecules/s.",
+      "units": "mol/(m^2 s) for the flux; molecules/s for the escape rates",
+      "verification": [
+        "Units: (mol/m^3)/m x m^2/s = mol/(m^2 s); times m^2 and N_A gives molecules/s.",
+        "Second route: c_out A d = 3.8 x 10^6 molecules, each crossing in x^2/(2D) = 8 x 10^-7 s, so ~5 x 10^12/s leave: the same order as the flux answer."
+      ],
+      "commonMistakes": [
+        "Using c instead of the gradient: Fick's law needs (c_out - c_in)/d, ten times larger here.",
+        "Mixing mol/L with mol/m^3: 1 mM = 1 mol/m^3 but 1 mM = 1e-3 mol/L, so a slip costs 10^3."
+      ],
+      "alternatives": [
+        "Write j = D(c_out - c_in)/d directly, taking the difference as positive and stating the direction separately."
+      ],
+      "topicIds": ["diffusion"],
+      "formulaIds": ["bio1-f-diffusion-fick-law"]
+    },
+    {
+      "id": "bio1-e-diffusion-2",
+      "category": "Stokes-Einstein: diffusion coefficient and diffusion time",
+      "title": "Diffusing a protein through the cytoplasm of a muscle fibre",
+      "difficulty": "medium",
+      "prompt": "A spherical protein of radius 3.0 nm moves through the cytoplasm of a muscle fibre at 37 degrees C. The cytoplasm is about twice as viscous as water, with viscosity eta = 2.0 x 10^-3 Pa s, and k_B = 1.38 x 10^-23 J/K. (a) Find the protein's diffusion coefficient D. (b) How long does it take to diffuse across the 40 um width of the fibre, using t = x^2/(2D)? (c) The protein forms a dimer of twice the radius. How do D and the crossing time change?",
+      "given": [
+        "r = 3.0 nm (3.0 x 10^-9 m), rigid sphere",
+        "T = 310 K (37 degrees C)",
+        "eta = 2.0 x 10^-3 Pa s",
+        "k_B = 1.38 x 10^-23 J/K",
+        "x = 40 um (4.0 x 10^-5 m)"
+      ],
+      "recognise": "Particle size plus fluid temperature and viscosity, asked for a diffusion coefficient or a diffusion time: Stokes-Einstein with the random-walk time.",
+      "concepts": [
+        "Stokes-Einstein: D = k_B T/(6 pi eta r); Einstein: D = k_B T/f",
+        "D scales as 1/r, as 1/eta and as T; diffusion time grows as x^2 and falls as 1/D",
+        "The formula wants a radius, not a diameter, and T in kelvin"
+      ],
+      "steps": [
+        {"text": "Kelvin, not Celsius, and the radius in metres: thermal energy.", "math": "k_BT=(1.38\\times10^{-23})(310)=4.28\\times10^{-21}\\,\\mathrm{J}"},
+        {"text": "Sphere drag f = 6 pi eta r is the friction Einstein divides by; thermal energy over drag gives D.", "math": "f=6\\pi\\eta r=6(3.1416)(2.0\\times10^{-3})(3.0\\times10^{-9})=1.13\\times10^{-10}\\,\\mathrm{N\\,s/m},\\qquad D=\\frac{k_BT}{f}=\\frac{4.28\\times10^{-21}}{1.13\\times10^{-10}}=3.8\\times10^{-11}\\,\\mathrm{m^2/s}"},
+        {"text": "Random-walk time law; keep the factor 2.", "math": "t=\\frac{x^2}{2D}=\\frac{(4.0\\times10^{-5})^2}{2(3.8\\times10^{-11})}=\\frac{1.6\\times10^{-9}}{7.6\\times10^{-11}}\\approx21\\,\\mathrm{s}"},
+        {"text": "D is inversely proportional to r, so double r halves D and doubles t.", "math": "D_{dimer}=\\frac{k_BT}{6\\pi\\eta(2r)}=\\frac{D}{2}=1.9\\times10^{-11}\\,\\mathrm{m^2/s},\\quad t_{dimer}=\\frac{x^2}{2D_{dimer}}=2t\\approx42\\,\\mathrm{s}"}
+      ],
+      "answer": "(a) D = 3.8 x 10^-11 m^2/s. (b) t = 21 s to cross the 40 um fibre. (c) The dimer has D = 1.9 x 10^-11 m^2/s and needs 42 s.",
+      "units": "m^2/s for D; s for the crossing times",
+      "verification": [
+        "Units: k_B T/f = (J)/((Pa s)(m)) = (kg m^2 s^-2)/(kg s^-1) = m^2/s, as a diffusion coefficient must be.",
+        "Order of magnitude: in water (eta = 1.0 x 10^-3 Pa s) the same protein would have D = 7.6 x 10^-11 m^2/s; cytoplasmic proteins sit at 10^-11 to 10^-10 m^2/s.",
+        "Scaling check: diffusing 1 um takes 1.3 x 10^-2 s, and 40 um is 40 times further, so the time must be 40^2 = 1600 times longer: 0.013 x 1600 = 21 s."
+      ],
+      "commonMistakes": [
+        "Using degrees Celsius instead of kelvin (310 K), making D about 11 times too small.",
+        "Using the diameter 6.0 nm as r, making D twice too large and the time twice too short."
+      ],
+      "alternatives": [
+        "Use Einstein's form D = k_B T/f with f = 6 pi eta r: the same two numbers, the same D."
+      ],
+      "topicIds": ["diffusion"],
+      "formulaIds": ["bio1-f-diffusion-stokes-einstein"]
+    },
+    {
+      "id": "bio1-e-diffusion-3",
+      "category": "Swimming versus waiting: crossover distance and the cost of swimming",
+      "title": "Should the bacterium swim to the food patch?",
+      "difficulty": "hard",
+      "prompt": "A bacterium senses a food patch 150 um away in a uniform medium. It can either swim there in a straight line at constant speed v = 40 um/s, or stay put and wait for food molecules to diffuse to it; the food molecules have D = 300 um^2/s. (a) Find the crossover distance and time at which swimming and waiting are equally good. (b) For the patch 150 um away, how long does each option take and which wins? (c) What does the swim cost? The bacterium is a sphere of radius R = 0.8 um in water of viscosity eta = 1.0 x 10^-3 Pa s; the drag force is F = 6 pi eta R v and the power spent is P = F v. Give the power in k_B T per second and in ATP per second, and the total cost of the 150 um trip, using k_B T = 4.1 x 10^-21 J and 1 ATP = 20 k_B T.",
+      "given": [
+        "x = 150 um to the food patch",
+        "v = 40 um/s",
+        "D = 300 um^2/s (food molecules)",
+        "R = 0.8 um; eta = 1.0 x 10^-3 Pa s",
+        "k_B T = 4.1 x 10^-21 J",
+        "1 ATP = 20 k_B T"
+      ],
+      "recognise": "Directed motion against passive spreading - 'swim or wait', 'active versus passive transport', 'where do the straight line and the square root cross' - wants the crossover of x = vt and x = sqrt(2 D t).",
+      "concepts": [
+        "Swimming gives x proportional to t; diffusion gives x proportional to sqrt(t)",
+        "Crossover: t* = 2D/v^2 and x* = 2D/v; swimming wins beyond x*, waiting below it",
+        "Cost of swimming: drag 6 pi eta R v, power Fv, energy F x over a trip of length x"
+      ],
+      "steps": [
+        {"text": "Set the distances equal: swimmer vt, food sqrt(2Dt). Keep D in um^2/s with v in um/s, so x* is in um and t* in s.", "math": "vt=\\sqrt{2Dt}\\Rightarrow v^2t^2=2Dt\\Rightarrow t^*=\\frac{2D}{v^2}=\\frac{2(300)}{(40)^2}=0.375\\,\\mathrm{s},\\qquad x^*=\\frac{2D}{v}=\\frac{2(300)}{40}=15\\,\\mathrm{\\mu m}"},
+        {"text": "Swimming: distance over speed. Waiting: the food spread must reach the patch.", "math": "t_{swim}=\\frac{150}{40}=3.75\\,\\mathrm{s},\\qquad t_{wait}=\\frac{x^2}{2D}=\\frac{150^2}{2(300)}=37.5\\,\\mathrm{s}"},
+        {"text": "Drag at swimming speed, then power = Fv.", "math": "F=6\\pi\\eta R v=6(3.1416)(1.0\\times10^{-3})(0.8\\times10^{-6})(40\\times10^{-6})=6.0\\times10^{-13}\\,\\mathrm{N},\\quad P=Fv=6.0\\times10^{-13}\\times40\\times10^{-6}=2.4\\times10^{-17}\\,\\mathrm{W}"},
+        {"text": "Convert power to k_BT/s and ATP/s, then multiply by the 3.75 s trip.", "math": "\\frac{P}{k_BT}=\\frac{2.4\\times10^{-17}}{4.1\\times10^{-21}}=5.9\\times10^{3}\\,k_BT/\\mathrm{s}\\Rightarrow\\frac{5.9\\times10^{3}}{20}=2.9\\times10^{2}\\,\\mathrm{ATP/s},\\quad E=P\\,t=2.4\\times10^{-17}\\times3.75=9.0\\times10^{-17}\\,\\mathrm{J}\\approx2.2\\times10^{4}\\,k_BT\\approx1.1\\times10^{3}\\,\\mathrm{ATP}"}
+      ],
+      "answer": "(a) Crossover at x* = 15 um and t* = 0.375 s; closer than that the bacterium should wait. (b) For the 150 um patch, swimming takes 3.75 s while waiting would take 37.5 s, so swimming wins by a factor 10. (c) The swim costs P = 2.4 x 10^-17 W = 5.9 x 10^3 k_B T/s = 2.9 x 10^2 ATP/s, and about 1.1 x 10^3 ATP (9.0 x 10^-17 J) for the 150 um trip.",
+      "units": "um and s for the crossover; s for the option times; W, k_B T/s and ATP/s for the power; J and ATP for the trip energy",
+      "verification": [
+        "Back-substitute: swimming covers 40 x 0.375 = 15 um and the food spreads sqrt(2 x 300 x 0.375) = sqrt(225) = 15 um, so the routes meet exactly at x*.",
+        "Unit check: 2D/v = (um^2/s)/(um/s) = um and 2D/v^2 = (um^2/s)/(um^2/s^2) = s.",
+        "Energy by a second route: E = P t = F v (x/v) = F x = 6.0 x 10^-13 N x 150 x 10^-6 m = 9.0 x 10^-17 J, the same as P times the trip time."
+      ],
+      "commonMistakes": [
+        "Using sqrt(D t) instead of sqrt(2 D t): x* comes out smaller by sqrt(2) and t* smaller by a factor 2.",
+        "Mixing units: D in um^2/s with v in um/s gives x* in um; converting D to m^2/s while keeping v in um/s makes the crossover 10^6 too small."
+      ],
+      "alternatives": [
+        "Find only x* = 2D/v and compare the patch distance with it - the decision needs no t*."
+      ],
+      "topicIds": ["diffusion"],
+      "formulaIds": ["bio1-f-diffusion-swim-vs-wait"]
+    }
+  ]
+}

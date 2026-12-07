@@ -1,0 +1,191 @@
+{
+  "theory": [
+    {
+      "topicId": "diffusion",
+      "title": "Diffusion: Fick's law, Stokes-Einstein and swimming vs waiting",
+      "blocks": [
+        {
+          "type": "p",
+          "html": "Diffusion is the net spreading of particles caused by nothing but their own thermal agitation. Every molecule is knocked around by thermal collisions in a random direction; no individual path is directed, but the ensemble drifts from high concentration to low, because there are more particles on the high side to make random crossings. It needs no pump, no pressure difference and no metabolic energy, which is why it dominates transport at the smallest scales and inside every cell. The module's transport slide lists the three things a living system must move — matter, energy and information — and diffusion is the mechanism for the first; the same slide also links diffusion through a semi-permeable membrane to osmotic pressure. Diffusion is also one of the physical constraints on life: the physical-constraints slide states that diffusion of substances or heat obeys \\(t \\propto x^2\\), and that quadratic limits cell size and body size."
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox='0 0 400 200' width='100%' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Two compartments joined by a channel. The left one is densely packed with red and green particles and labelled high concentration; the right one is sparse and labelled low concentration; a downward arrow labelled diffusion sits in the channel, and the concentration bar below falls from left to right.'><defs><marker id='dfx' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0 10 5 0 10z' fill='#c0392b'/></marker><linearGradient id='dfxgrad' x1='0' x2='1'><stop offset='0' stop-color='#c0392b'/><stop offset='1' stop-color='#f5f5f5'/></linearGradient></defs><rect x='8' y='38' width='170' height='96' rx='6' fill='#eef4fa' stroke='#2f5d8a'/><rect x='222' y='38' width='170' height='96' rx='6' fill='#f7f7f7' stroke='#666'/><rect x='176' y='64' width='48' height='44' rx='4' fill='#ffffff' stroke='#9aa5b1'/><g fill='#c0392b'><circle cx='24' cy='56' r='5'/><circle cx='68' cy='56' r='5'/><circle cx='112' cy='56' r='5'/><circle cx='156' cy='56' r='5'/><circle cx='24' cy='78' r='5'/><circle cx='68' cy='78' r='5'/><circle cx='112' cy='78' r='5'/><circle cx='156' cy='78' r='5'/><circle cx='24' cy='100' r='5'/><circle cx='68' cy='100' r='5'/><circle cx='112' cy='100' r='5'/><circle cx='156' cy='100' r='5'/></g><g fill='#2e8b57'><circle cx='46' cy='56' r='5'/><circle cx='90' cy='56' r='5'/><circle cx='134' cy='56' r='5'/><circle cx='46' cy='78' r='5'/><circle cx='90' cy='78' r='5'/><circle cx='134' cy='78' r='5'/><circle cx='46' cy='100' r='5'/><circle cx='90' cy='100' r='5'/><circle cx='134' cy='100' r='5'/></g><g fill='#c0392b'><circle cx='240' cy='56' r='5'/><circle cx='296' cy='60' r='5'/><circle cx='356' cy='74' r='5'/></g><g fill='#2e8b57'><circle cx='266' cy='82' r='5'/><circle cx='332' cy='104' r='5'/></g><path d='M200 68 V100' stroke='#c0392b' stroke-width='2.5' marker-end='url(#dfx)'/><text x='200' y='124' text-anchor='middle' font-size='11' fill='#333'>diffusion</text><g font-family='system-ui,sans-serif' font-size='12'><text x='93' y='154' text-anchor='middle' font-weight='700' fill='#12304f'>High concentration</text><text x='307' y='154' text-anchor='middle' font-weight='700' fill='#333'>Low concentration</text><text x='200' y='194' text-anchor='middle' font-size='11' fill='#333'>concentration falls to the right, so the gradient is negative and the flux is positive</text></g><rect x='8' y='166' width='384' height='10' fill='url(#dfxgrad)' stroke='#999'/></svg>",
+          "caption": "Slide 64's 'In 1D: particles + flux' schematic: two compartments joined by a channel, the left densely packed with red and green particles ('High concentration'), the right sparse ('Low concentration'), with the diffusion arrow between them. The slide's second picture is a cube of scattered dots with a bold arrow leaving the bottom, captioned 'No net … at equilibrium'."
+        },
+        {
+          "type": "equation",
+          "latex": "j = -D\\,\\frac{\\partial c}{\\partial x}",
+          "caption": "Fick's law (slide 64): the diffusive flux j down the concentration gradient, with D the diffusion coefficient and c the concentration."
+        },
+        {
+          "type": "p",
+          "html": "Fick's law is the continuum version of a random walk. In a short time step a molecule takes a step of length \\(a\\) in a random direction; after \\(N\\) steps in one dimension the mean displacement \\(\\langle x \\rangle\\) is zero, because the step distribution is symmetric, while the mean square \\(\\langle x^2 \\rangle\\) grows like \\(Na^2\\). The slide's note says it exactly: \\(\\langle x^2 \\rangle\\) is the mean of \\(x^2\\) over a large number of particles, and \\(\\langle x \\rangle = 0\\) by symmetry — so a diffusing molecule goes nowhere on average; it is the spread that grows, not the average position. With a step every time \\(\\tau\\), \\(N \\approx t/\\tau\\) and \\(\\langle x^2 \\rangle \\approx (a^2/\\tau)t = 2Dt\\). The square root is not a modelling choice: a random walk spreads like the square root of the number of steps, so the distance grows like \\(\\sqrt{t}\\), not like \\(t\\). The minus sign says flux runs down the gradient; where the concentration is uniform, \\(\\partial c/\\partial x = 0\\) and the net flux is zero."
+        },
+        {
+          "type": "equation",
+          "latex": "\\sqrt{\\langle x^2 \\rangle} = \\sqrt{2Dt},\\qquad t \\approx \\frac{x^2}{2D}",
+          "caption": "Mean-square displacement of a diffusing particle (slide 64), and the time needed to cover a distance x (exercise sheet Question 2)."
+        },
+        {
+          "type": "p",
+          "html": "The square law is a hard physical constraint. Because the distance enters quadratically, doubling how far a molecule must travel costs four times as long; the physical-constraints slide puts it as 'diffusion of substances or heat (t scales with x²)', and it is why a cell cannot grow indefinitely and why a whole 100 µm nerve cell cannot be crossed by diffusion in a useful time. The exercise sheet's numbers make the point. A neurotransmitter with \\(D = 10^{-9}\\,\\mathrm{m^2/s}\\) crosses the 20 nm synaptic cleft in about \\(2 \\times 10^{-7}\\,\\mathrm{s}\\) — fast enough for signalling — but needs about 5 s to cross a 100 µm nerve cell, and from brain to leg, about 1 m, it would need \\(5 \\times 10^{8}\\,\\mathrm{s}\\), roughly 16 years. So the brain does not talk to the leg by diffusion: the signal travels along axons as an electrical impulse, with the chemical step confined to the 20 nm cleft, where diffusion is fast enough."
+        },
+        {
+          "type": "equation",
+          "latex": "D = \\frac{k_B T}{6\\pi\\eta r}",
+          "caption": "Stokes–Einstein relation (slide 64): the diffusion coefficient of a spherical particle of radius r in a fluid of viscosity η at temperature T."
+        },
+        {
+          "type": "p",
+          "html": "Stokes–Einstein is two established results joined together. Einstein showed that a particle's diffusion coefficient is its thermal energy divided by the friction it experiences, \\(D = k_BT/f\\), where \\(f\\) is the friction coefficient; Stokes supplied the friction for a rigid sphere moving through a fluid, \\(f = 6\\pi\\eta r\\). The \\(k_BT\\) is the thermal agitation that keeps knocking the particle about; the \\(6\\pi\\eta r\\) is the viscous drag that stops it going anywhere. Three scalings follow, and they are the whole point: \\(D\\) grows with temperature \\(T\\), falls with viscosity \\(\\eta\\), and falls with particle radius \\(r\\). So the typical protein in exercise 2b, with a diameter about ten times that of a dopamine molecule, has ten times the radius and therefore a diffusion coefficient ten times smaller, \\(D \\approx 10^{-10}\\,\\mathrm{m^2/s}\\); since the time goes as \\(x^2/D\\), it takes ten times longer to cover the same distance."
+        },
+        {
+          "type": "list",
+          "title": "What the ideal diffusion model assumes",
+          "items": [
+            "**Dilute and non-interacting.** Particles do not feel each other, so one particle's random walk is unaffected by its neighbours.",
+            "**An unbounded, uniform medium.** No walls, no membranes, no obstacles, and no convection to help the transport along.",
+            "**No external force.** Gravity, electric and magnetic fields are neglected, so the drift comes only from the concentration gradient.",
+            "**A continuum description.** The particle is much smaller than the length scale over which c varies, so c is a smooth field.",
+            "**The Stokes regime.** A rigid sphere in a continuum fluid with no slip; a solute in water is far larger than the solvent molecules, which is what makes 6πηr legitimate.",
+            "**Eventually uniform.** As c becomes constant, ∂c/∂x → 0, the net flux dies away and the system relaxes to equilibrium — diffusion cannot hold up a gradient on its own."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "The one-line version",
+          "variant": "key",
+          "html": "Diffusion is the default way matter moves when nothing pumps it: Fick's law says the flux is the gradient times the diffusion coefficient, Stokes–Einstein says that coefficient is thermal energy divided by drag, and the reachable distance is √(2Dt) — so the time to cross a distance grows as x². That quadratic is why cells and organisms need directed transport, and why a bacterium has to decide whether to swim or wait."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Case (exercise sheet)",
+            "Distance x",
+            "D",
+            "Time t ≈ x²/(2D)"
+          ],
+          "rows": [
+            [
+              "Neurotransmitter across a synaptic cleft",
+              "20 nm",
+              "10⁻⁹ m²/s",
+              "2 × 10⁻⁷ s (0.2 µs)"
+            ],
+            [
+              "Neurotransmitter across a whole nerve cell",
+              "100 µm",
+              "10⁻⁹ m²/s",
+              "5 s"
+            ],
+            [
+              "Protein (10× bigger) across a synaptic cleft",
+              "20 nm",
+              "10⁻¹⁰ m²/s",
+              "2 × 10⁻⁶ s (2 µs)"
+            ],
+            [
+              "Protein (10× bigger) across a whole nerve cell",
+              "100 µm",
+              "10⁻¹⁰ m²/s",
+              "50 s"
+            ],
+            [
+              "Neurotransmitter from brain to leg",
+              "1 m",
+              "10⁻⁹ m²/s",
+              "5 × 10⁸ s ≈ 16 years"
+            ]
+          ],
+          "caption": "Exercise sheet Question 2a–2c, computed from t ≈ x²/(2D) with the values given on the sheet."
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox='0 0 380 250' width='100%' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Distance travelled against time for a swimming bacterium and for diffusing food. A straight blue line for swimming and a flattening pink square-root curve for diffusion cross at about 33 micrometres and 1.1 seconds, after which the swimming line stays above the diffusion curve.'><g font-family='system-ui,sans-serif' font-size='10' fill='#333'><line x1='50' y1='210' x2='350' y2='210' stroke='#333'/><line x1='50' y1='210' x2='50' y2='30' stroke='#333'/><g stroke='#333'><line x1='50' y1='210' x2='50' y2='215'/><line x1='100' y1='210' x2='100' y2='215'/><line x1='150' y1='210' x2='150' y2='215'/><line x1='200' y1='210' x2='200' y2='215'/><line x1='250' y1='210' x2='250' y2='215'/><line x1='300' y1='210' x2='300' y2='215'/><line x1='350' y1='210' x2='350' y2='215'/><line x1='50' y1='170' x2='45' y2='170'/><line x1='50' y1='130' x2='45' y2='130'/><line x1='50' y1='90' x2='45' y2='90'/><line x1='50' y1='50' x2='45' y2='50'/></g><g text-anchor='middle'><text x='50' y='226'>0</text><text x='100' y='226'>0.5</text><text x='150' y='226'>1</text><text x='200' y='226'>1.5</text><text x='250' y='226'>2</text><text x='300' y='226'>2.5</text><text x='350' y='226'>3</text><text x='200' y='243'>time (s)</text></g><g text-anchor='end'><text x='44' y='213'>0</text><text x='44' y='173'>20</text><text x='44' y='133'>40</text><text x='44' y='93'>60</text><text x='44' y='53'>80</text></g><text x='16' y='120' transform='rotate(-90 16 120)' text-anchor='middle'>distance (µm)</text><line x1='50' y1='210' x2='350' y2='30' stroke='#2f5d8a' stroke-width='2.5'/><polyline fill='none' stroke='#c2185b' stroke-width='2.5' points='50,210 75,178 100,165 125,155 150,147 175,139 200,133 225,126 250,121 275,115 300,110 325,105 350,100'/><g stroke='#888' stroke-dasharray='3 3'><line x1='161' y1='143' x2='161' y2='210'/><line x1='50' y1='143' x2='161' y2='143'/></g><circle cx='161' cy='143' r='4' fill='#ffffff' stroke='#333'/><text x='166' y='204'>≈1.1 s</text><text x='46' y='139' text-anchor='end'>≈33 µm</text><line x1='240' y1='196' x2='260' y2='196' stroke='#2f5d8a' stroke-width='2.5'/><text x='264' y='199' fill='#2f5d8a'>x = vt, swimming</text><line x1='240' y1='180' x2='260' y2='180' stroke='#c2185b' stroke-width='2.5'/><text x='264' y='183' fill='#c2185b'>x ≈ √(2Dt), diffusion</text></g></svg>",
+          "caption": "The exercise sheet's swim-versus-diffusion graph, redrawn from its own numbers (v = 30 µm/s, D = 500 µm²/s): the swimming line is straight in time, the diffusion curve is a square root, and they cross at about 33 µm."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Time t (s)",
+            "Swimming x = vt (µm)",
+            "Diffusion x ≈ √(2Dt) (µm)",
+            "Who is ahead"
+          ],
+          "rows": [
+            [
+              "0.5",
+              "15",
+              "22",
+              "diffusion"
+            ],
+            [
+              "1.0",
+              "30",
+              "32",
+              "diffusion, just"
+            ],
+            [
+              "1.1",
+              "33",
+              "33",
+              "crossover"
+            ],
+            [
+              "1.5",
+              "45",
+              "39",
+              "swimming"
+            ],
+            [
+              "2.0",
+              "60",
+              "45",
+              "swimming"
+            ],
+            [
+              "2.5",
+              "75",
+              "50",
+              "swimming"
+            ],
+            [
+              "3.0",
+              "90",
+              "55",
+              "swimming"
+            ]
+          ],
+          "caption": "Computed from the exercise sheet's v = 30 µm/s and D = 500 µm²/s. The printed graph carries no numbers; its crossing is read at roughly 25–30 µm and 0.8–0.9 s."
+        },
+        {
+          "type": "p",
+          "html": "Swimming wins in the long run, and the reason is in the shapes, not the numbers. A bacterium swimming at constant speed covers distance proportional to \\(t\\), so its curve is a straight line through the origin; the food molecules diffuse, so their spread grows as \\(\\sqrt{t}\\) and the curve is a square root — steep at first, then flattening. Set the two equal and you get the crossover: \\(vt = \\sqrt{2Dt}\\) gives \\(t^* = 2D/v^2\\) and \\(x^* = 2D/v\\), which with \\(D = 500\\,\\mathrm{\\mu m^2/s}\\) and \\(v = 30\\,\\mathrm{\\mu m/s}\\) is \\(t^* \\approx 1.1\\,\\mathrm{s}\\) and \\(x^* \\approx 33\\,\\mathrm{\\mu m}\\) — the graph on the sheet, read off at roughly 25–30 µm and 0.8–0.9 s. So: above a distance of roughly 30 µm it pays to swim, because beyond that the straight line overtakes the flattening curve and stays above it. Below that distance, waiting is the cheaper option — the food arrives on its own before the swimmer gets there."
+        },
+        {
+          "type": "details",
+          "title": "Bonus: is the trip worth the energy?",
+          "html": "<p>The bonus asks how many glucose molecules must be waiting at the destination for the swim to pay for itself. Drag on a sphere moving at V is F = 6πηRV, so the power spent is P = Fv, and over a trip of length x the energy is E = P·(x/v) = Fx. With the sheet's numbers — η = 10⁻³ Pa·s, R = 1 µm, v = 30 µm/s — the drag is F ≈ 5.7 × 10⁻¹³ N, a power of about 1.7 × 10⁻¹⁷ W. One glucose yields 38 ATP and one ATP is worth about 20 k_BT, so a glucose is worth 760 k_BT ≈ 3.1 × 10⁻¹⁸ J. At the crossover distance of about 33 µm the trip costs E ≈ 5.7 × 10⁻¹³ N × 33 × 10⁻⁶ m ≈ 1.9 × 10⁻¹⁷ J — about six glucose molecules. Put the other way round, one glucose buys about 5 µm of swimming.</p><p>So the bacterium trades a large, certain, local loss of chemical energy for a small, uncertain gain, and the trade only makes sense when the food patch is far enough away that diffusion has already washed the gradient out before the swimmer arrives.</p>"
+        },
+        {
+          "type": "details",
+          "title": "Excursion: when diffusion creates patterns instead of erasing them",
+          "html": "<p>Diffusion smooths, so it is normally the enemy of pattern. Alan Turing's Turing instability, and the excursion slide 'Pattern formation through reaction diffusion dynamics' (Rubin and De Buer: PNAS 1999), show the exception: couple a reaction that amplifies a local perturbation (negative feedback plus self-amplification) to species with <em>unequal</em> diffusion coefficients, and the instability diffusion normally suppresses becomes the mechanism that generates structure.</p><p>The slide's flow chart runs left to right: initial condition (homogeneous) → chemical reactions with negative feedback → self-amplification of a local perturbation → Turing instability (catalyst, Turing pattern) → cell division → oscillatory contraction → pattern formation, with cascades of reactions branching off at the top right, under the heading 'Two stable states'. The pictures are three black-and-white fields of labyrinthine Turing patterns with different stripe spacing, a Petri dish of red-and-blue spirals on a purple-pink background, and micrographs of striped and spindle-shaped cell-like blobs — the biological read-out of the chemistry, which is how a chemical pattern can guide cell division and large-scale pattern formation.</p><p>The one-line exam point is the contrast with Fick's law: diffusion on its own drives c towards uniform, but with unequal diffusion coefficients for the reacting species the coupling makes the homogeneous state unstable and a spatial pattern the stable outcome.</p>"
+        },
+        {
+          "type": "note",
+          "title": "What the examiner asks",
+          "variant": "exam",
+          "html": "<ul><li><strong>BI01-06 and BI01-07 — Question 2a.</strong> How long does a dopamine-sized molecule (D = 10⁻⁹ m²/s) need to cross a 20 nm synaptic cleft, and a whole nerve cell of about 100 µm? Use t ≈ x²/(2D).</li><li><strong>BI01-08 — Question 2b.</strong> A protein with about ten times the diameter: find its D from Stokes–Einstein and repeat the same two times.</li><li><strong>BI01-09 — Question 2c.</strong> Brain to leg, about 1 m: how long, and how does the brain actually talk to the leg?</li><li><strong>BI01-10 — Question 2d.</strong> Swim or wait? Plot x = vt against x ≈ √(2Dt) for v = 30 µm/s and D = 500 µm²/s, read off where the curves cross, and say above which distance swimming pays off.</li><li><strong>The bonus.</strong> How many glucose molecules must be waiting at the destination for the trip to be worth the effort? (Drag F = 6πηRV, power P = Fv, 38 ATP per glucose, 20 k_BT per ATP.)</li><li><strong>Conceptual.</strong> What is diffusion, why is it spontaneous and statistical, what does Fick's law say about the direction and size of the flux, and why can a cell not be too large?</li></ul>"
+        },
+        {
+          "type": "note",
+          "title": "Classic mistakes",
+          "variant": "mistake",
+          "html": "<ul><li><strong>Dropping the 2.</strong> Writing t = x/D or t = x²/D. The relation is t ≈ x²/(2D), and the factor 2 is the difference between a 5 s and a 10 s answer.</li><li><strong>Confusing ⟨x⟩ with the spread.</strong> ⟨x⟩ = 0 by symmetry is a statement about the average displacement of many particles, not a claim that diffusion does nothing; the growing quantity is √⟨x²⟩.</li><li><strong>Slipping on units.</strong> The distance is squared, so a factor of 10 in x is a factor of 100 in t. 100 µm is 10⁻⁴ m, and a slip there is the classic way to lose a factor of a hundred.</li><li><strong>Getting the size dependence of D wrong.</strong> D ∝ 1/r, not 1/r², so a protein ten times bigger diffuses ten times slower, and its times are ten times longer.</li><li><strong>Using √(Dt) instead of √(2Dt).</strong> The missing √2 shifts the swim/diffusion crossover by the same factor.</li><li><strong>Treating diffusion as directed.</strong> Individual molecules do not walk down the gradient; the net flux is an ensemble average. A diffusing molecule's net displacement is zero even though the cloud spreads.</li></ul>"
+        }
+      ]
+    }
+  ]
+}

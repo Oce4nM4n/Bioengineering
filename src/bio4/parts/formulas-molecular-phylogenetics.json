@@ -1,0 +1,90 @@
+{
+  "formulas": [
+    {
+      "id": "bio4-f-molecular-phylogenetics-needleman-wunsch",
+      "name": "Needleman-Wunsch global alignment score",
+      "priority": "high",
+      "latex": "S_{ij}=\\max\\bigl\\{S_{i-1,j-1}+s(a_i,b_j),\\;S_{i-1,j}+g,\\;S_{i,j-1}+g\\bigr\\}",
+      "summary": "Best global (end-to-end) alignment score of two sequences.",
+      "variables": [
+        {"symbol": "S_{ij}", "name": "best score", "unit": "1", "description": "Best score for prefixes of length i and j."},
+        {"symbol": "S_{00}", "name": "origin cell", "unit": "1", "description": "Seed value 0."},
+        {"symbol": "s(a_i,b_j)", "name": "substitution score", "unit": "1", "description": "+1 identical, -1 mismatched."},
+        {"symbol": "g", "name": "gap penalty", "unit": "1", "description": "-1 per gap; an indel also scores -1."},
+        {"symbol": "a_i", "name": "residue i of a", "unit": "1", "description": "ith residue of the top sequence."},
+        {"symbol": "b_j", "name": "residue j of b", "unit": "1", "description": "jth residue of the left sequence."},
+        {"symbol": "i", "name": "row index", "unit": "1", "description": "Prefix length along b."},
+        {"symbol": "j", "name": "column index", "unit": "1", "description": "Prefix length along a."}
+      ],
+      "whenToUse": "Scoring a global alignment; filling or tracing back an alignment matrix.",
+      "recognise": ["align two sequences", "Needleman-Wunsch", "global alignment", "alignment matrix", "gap penalty", "traceback"],
+      "rearrangements": [
+        {"for": "the matrix edges", "latex": "S_{00}=0,\\quad S_{i0}=i\\,g,\\quad S_{0j}=j\\,g", "note": "Origin 0; first row and column fall by one gap penalty per residue."},
+        {"for": "s(a_i,b_j)", "latex": "s(a_i,b_j)=+1\\;\\text{if }a_i=b_j,\\qquad s(a_i,b_j)=-1\\;\\text{if }a_i\\neq b_j", "note": "Slide key: match +1, mismatch or indel -1."},
+        {"for": "the traceback step", "latex": "S_{ij}-s(a_i,b_j)=S_{i-1,j-1},\\quad S_{ij}-g=S_{i-1,j},\\quad S_{ij}-g=S_{i,j-1}", "note": "Largest of the three gives the predecessor cell (diagonal, up or left)."}
+      ],
+      "assumptions": [
+        "Scores are additive over columns: the best alignment of two prefixes is the best of three predecessor cells plus the last step's cost.",
+        "Every alignment of the prefixes ends with exactly one diagonal, up or left step, so the three cases are exhaustive.",
+        "Fixed scheme with constant gap penalty (match +1, mismatch or indel -1, gap -1) and a global alignment: both sequences run end to end, so the whole matrix is filled."
+      ],
+      "workedExample": {
+        "question": "Align the top sequence ACGT with the left sequence AGT using match +1, mismatch -1 and gap -1. What is the score of the best global alignment?",
+        "steps": [
+          "Edges: S_{0j} = -j, S_{i0} = -i, so the top row is 0, -1, -2, -3, -4 and the left column 0, -1, -2, -3.",
+          "Interior: S_{1,1} = max{0 + 1, -1 - 1, -1 - 1} = 1; S_{1,2} = max{-1 - 1, -2 - 1, 1 - 1} = 0; S_{3,4} = max{S_{2,3} + 1, S_{2,4} - 1, S_{3,3} - 1} = max{1 + 1, 0 - 1, 0 - 1} = 2.",
+          "Traceback from (3,4): diagonal to (2,3) = 1 (G matched to G), diagonal to (1,2) = 0 (C against a gap), then to (1,1) = 1 (A matched to A), then to the origin."
+        ],
+        "answer": "Best global alignment score = 2 score units; aligned strings ACGT / A-GT, i.e. 3 matches (+3) and 1 gap (-1) = 2."
+      },
+      "commonMistakes": [
+        "Taking the largest cell (3 on the slide's matrix) as the global score: for Needleman-Wunsch the answer is the bottom-right cell; the largest cell is the local score.",
+        "Filling without the edge penalties: the first row and column start at 0 and fall by 1 per residue.",
+        "Reading the aligned strings off the forward pass: they come from traceback out of the final cell; the optimum is also not unique."
+      ],
+      "topicIds": ["molecular-phylogenetics"]
+    },
+    {
+      "id": "bio4-f-molecular-phylogenetics-molecular-clock",
+      "name": "Molecular clock: % amino-acid change versus divergence time",
+      "priority": "high",
+      "latex": "c = k\\,t \\qquad\\Longleftrightarrow\\qquad t = \\frac{c}{k} = \\frac{d}{2\\,\\mu}",
+      "summary": "Turns % amino-acid change, or distance in substitutions per site, into time since divergence.",
+      "variables": [
+        {"symbol": "c", "name": "amino-acid change", "unit": "%", "description": "Observed difference in percent of residues; can exceed 100 % (a position can be substituted more than once)."},
+        {"symbol": "k", "name": "clock rate of the protein", "unit": "%/Myr", "description": "Change per Myr for that protein, the slope of its calibration line."},
+        {"symbol": "t", "name": "time since divergence", "unit": "Myr", "description": "Myr since the two sequences last shared a common ancestor."},
+        {"symbol": "d", "name": "sequence distance", "unit": "1", "description": "Substitutions per site between the two sequences (cladogram distance axis); d = 2 mu t."},
+        {"symbol": "\\mu", "name": "substitution rate per lineage", "unit": "1/Myr", "description": "Substitutions per site per Myr for one lineage, half the pairwise rate, so k = 100 x 2 mu."}
+      ],
+      "whenToUse": "Why the clock is linear; comparing the rates of the three proteins; turning % change or a branch length into a date.",
+      "recognise": ["why is the clock linear", "why three proteins give three slopes", "proteins change at different rates", "when did they diverge", "date the divergence", "fibrinopeptides, haemoglobin, cytochrome c"],
+      "rearrangements": [
+        {"for": "t", "latex": "t = \\frac{c}{k}", "note": "Dates a split: observed % change divided by the rate calibrated for that protein."},
+        {"for": "k", "latex": "k = \\frac{c}{t}", "note": "The protein's rate from a dated calibration point (fossil or biogeographic event), or the slope of the %-change-versus-time line."}
+      ],
+      "assumptions": [
+        "Substitutions accumulate at a roughly constant rate per neutral site, so change grows linearly with time and the calibration line is straight through the origin.",
+        "The rate belongs to the protein actually compared: fibrinopeptides, haemoglobin and cytochrome c differ by roughly an order of magnitude in slope.",
+        "The calibration is a real dated event on the same protein, and change is measured from the divergence itself, so 0 % change is 0 time.",
+        "Saturation is ignored: over long times the observed % change under-estimates the true number of substitutions."
+      ],
+      "workedExample": {
+        "question": "Cytochrome c shows about 70 % amino-acid change between two species that diverged 1400 Myr ago. (a) What is the clock rate for cytochrome c? (b) Two other species differ by 30 % in cytochrome c; when did they diverge?",
+        "steps": [
+          "(a) Rate from the calibration point: k = c/t = 70 % / 1400 Myr = 0.05 % per Myr.",
+          "(b) Date of the split: t = c/k = 30 % / (0.05 % per Myr) = 600 Myr.",
+          "Check: 0.05 % per Myr x 600 Myr = 30 %, as required."
+        ],
+        "answer": "k = 0.05 % amino-acid change per Myr for cytochrome c; the second pair of species diverged about 600 Myr (600 million years) ago."
+      },
+      "commonMistakes": [
+        "Using one universal rate: fibrinopeptides and cytochrome c differ by roughly an order of magnitude in slope, so a date computed with the wrong protein is wrong by that factor.",
+        "Assuming % change cannot exceed 100 %: it can (fibrinopeptides exceed 200 %) because a position can be substituted more than once, and saturation then makes observed change under-estimate true substitutions.",
+        "Reading a distance as a date: a clock needs a calibration point - fossil, biogeographic event or known rate - before a branch length becomes a time.",
+        "Forgetting that change is measured from the divergence, so t is the time since the common ancestor, not the age of the calibration fossils."
+      ],
+      "topicIds": ["molecular-phylogenetics"]
+    }
+  ]
+}

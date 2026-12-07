@@ -1,0 +1,156 @@
+{
+  "formulas": [
+    {
+      "id": "bio5-f-applications-and-hazards-batch-growth-kinetics",
+      "name": "Batch growth kinetics: cell number, growth rate and product titre",
+      "priority": "medium",
+      "latex": "N = N_0 e^{\\mu(t-t_0)}, \\qquad \\mu = \\frac{\\ln 2}{g} = \\frac{0.693}{g}, \\qquad P = Y_{P/X}\\,N_0 e^{\\mu(t-t_0)}",
+      "summary": "Gives the cell number of a growing batch culture at any time t from the inoculum and the doubling time, and the mass of product (titre) present at harvest.",
+      "variables": [
+        {"symbol": "N", "name": "Cell number at time t", "unit": "cells", "description": "Total number of cells (used as the biomass measure) in the culture at time t."},
+        {"symbol": "N_0", "name": "Inoculum cell number", "unit": "cells", "description": "Cell number present at the reference time t_0, at the start of exponential growth."},
+        {"symbol": "t", "name": "Elapsed culture time", "unit": "h", "description": "Time measured from the reference time t_0."},
+        {"symbol": "t_0", "name": "Reference time", "unit": "h", "description": "Time at which N_0 was measured, normally the start of the exponential (log) phase."},
+        {"symbol": "e", "name": "Euler's number", "unit": "1", "description": "Base of the natural logarithm, e = 2.718, the constant that makes exponential growth fit."},
+        {"symbol": "\\mu", "name": "Specific growth rate", "unit": "1/h", "description": "Fractional increase in cell number per hour; equals ln 2 divided by the doubling time."},
+        {"symbol": "g", "name": "Doubling time (generation time)", "unit": "h", "description": "Time the culture needs to double its cell number."},
+        {"symbol": "\\ln 2", "name": "Natural log of 2", "unit": "1", "description": "Dimensionless constant 0.693, the number of doublings per unit of ln(N/N_0)."},
+        {"symbol": "0.693", "name": "Rounded value of ln 2", "unit": "1", "description": "Three-decimal value of ln 2 used for quick hand calculations of mu."},
+        {"symbol": "P", "name": "Product titre at time t", "unit": "g", "description": "Mass of the desired product present in the culture at time t."},
+        {"symbol": "Y_{P/X}", "name": "Product-to-biomass yield coefficient", "unit": "g/cells", "description": "Mass of product formed per unit of biomass X consumed; with N counted in cells this reads as g of product per cell."}
+      ],
+      "whenToUse": "Any question about how the cell factory grows: cell number or biomass at a given time, how fast the culture grows from its doubling time, or how much product (titre) is present at harvest.",
+      "recognise": [
+        "'how many cells / how much biomass after X hours'",
+        "'doubling time' or 'generation time' given",
+        "'titre' or 'yield of product' from a fermentation",
+        "harvesting near the knick point of a batch"
+      ],
+      "rearrangements": [
+        {"for": "t", "latex": "t = t_0 + \\frac{1}{\\mu}\\ln\\left(\\frac{N}{N_0}\\right) = t_0 + \\frac{g\\,\\ln(N/N_0)}{\\ln 2}", "note": "How long the fermenter must run to reach a target cell number or titre."},
+        {"for": "N", "latex": "N = N_0\\,e^{\\mu(t-t_0)} = N_0\\,2^{(t-t_0)/g}", "note": "The doubling form: every g hours the population doubles."},
+        {"for": "Y_{P/X}", "latex": "Y_{P/X} = \\frac{P}{N_0\\,e^{\\mu(t-t_0)}}", "note": "Back-calculate the yield coefficient from a measured titre."}
+      ],
+      "assumptions": [
+        "Exponential (balanced) growth over the whole interval: constant mu, constant yield, no lag phase and no death or substrate limitation",
+        "Well-mixed batch or fed-batch reactor held at constant temperature, pH and dissolved oxygen",
+        "The yield coefficient does not change over the time interval used",
+        "N_0 was counted under the same conditions (same medium, same inoculum quality) as the later counts"
+      ],
+      "workedExample": {
+        "question": "A yeast reactor is inoculated with N_0 = 1.0 x 10^8 cells at t_0 = 0 h and grows with a doubling time g = 0.5 h. How many cells are there at t = 6 h, and what mass of product is present if Y_{P/X} = 2.0 x 10^-11 g per cell?",
+        "steps": [
+          "Doublings in the interval: n = (t - t_0)/g = (6 - 0)/0.5 = 12.",
+          "N = N_0 x 2^n = 1.0 x 10^8 x 4096 = 4.096 x 10^11 cells.",
+          "Check with the exponential form: mu = 0.693/0.5 = 1.386 h^-1, so N = 1.0 x 10^8 x e^{1.386 x 6} = 1.0 x 10^8 x 4092 = 4.09 x 10^11 cells, the same result to three figures (exactly 4096 with mu = ln 2/g = 1.3863 h^-1).",
+          "P = Y_{P/X} x N = 2.0 x 10^-11 g/cell x 4.096 x 10^11 cells = 8.19 g of product."
+        ],
+        "answer": "N(6 h) = 4.10 x 10^11 cells and P(6 h) = 8.19 g of product."
+      },
+      "commonMistakes": [
+        "Using mu = 1/g instead of mu = ln 2/g = 0.693/g, which over-predicts growth by about 44 % per doubling.",
+        "Dropping the offset t_0 in N = N_0 e^{mu(t - t_0)}, which shifts the whole growth curve in time.",
+        "Assuming the titre stops rising when growth stops: in the two-stage fermentation P(t) keeps rising, so growth kinetics alone does not fix the harvest time."
+      ],
+      "topicIds": ["applications-and-hazards"]
+    },
+    {
+      "id": "bio5-f-applications-and-hazards-generations-and-target-time",
+      "name": "Generation number and time to reach a target cell number",
+      "priority": "medium",
+      "latex": "n = \\frac{t - t_0}{g}, \\qquad n = \\frac{\\ln(N/N_0)}{\\ln 2}, \\qquad t = t_0 + g\\,n",
+      "summary": "Converts between elapsed time, doubling time and population size: it counts how many doublings happened in a given time and gives the time needed to reach a target cell number.",
+      "variables": [
+        {"symbol": "n", "name": "Number of generations (doublings)", "unit": "1", "description": "How many times the culture has doubled between t_0 and t; equals log2(N/N_0)."},
+        {"symbol": "t", "name": "Elapsed culture time", "unit": "h", "description": "Time measured from the reference time t_0."},
+        {"symbol": "t_0", "name": "Reference time", "unit": "h", "description": "Time at which N_0 was measured, normally the start of the exponential phase."},
+        {"symbol": "g", "name": "Doubling time", "unit": "h", "description": "Time the culture needs to double its cell number."},
+        {"symbol": "N", "name": "Cell number at the end of the interval", "unit": "cells", "description": "Target or measured cell number, e.g. the working density wanted before induction."},
+        {"symbol": "N_0", "name": "Cell number at t_0", "unit": "cells", "description": "Inoculum density the growth starts from."},
+        {"symbol": "\\mu", "name": "Specific growth rate", "unit": "1/h", "description": "ln 2 divided by the doubling time; the two ways of writing time-to-target must agree."},
+        {"symbol": "\\ln 2", "name": "Natural log of 2", "unit": "1", "description": "Dimensionless constant 0.693; doublings = ln(N/N_0) divided by ln 2."}
+      ],
+      "whenToUse": "When you are asked how many generations a batch has gone through, how long a fermenter must run to reach a target density or titre, or how many doublings separate two inoculum levels.",
+      "recognise": [
+        "'how many generations / doublings'",
+        "'how long to reach X cells/mL'",
+        "'log (exponential) phase for how many hours'",
+        "'grow the inoculum up to a working density'"
+      ],
+      "rearrangements": [
+        {"for": "n", "latex": "n = \\frac{t - t_0}{g} = \\frac{\\ln(N/N_0)}{\\ln 2}", "note": "Count doublings from a time interval or from two cell densities."},
+        {"for": "g", "latex": "g = \\frac{t - t_0}{n}", "note": "Doubling time from the elapsed time and the number of doublings."},
+        {"for": "t", "latex": "t = t_0 + g\\,n = t_0 + \\frac{g\\,\\ln(N/N_0)}{\\ln 2} = t_0 + \\frac{\\ln(N/N_0)}{\\mu}", "note": "Run time needed to reach the target cell number."}
+      ],
+      "assumptions": [
+        "The cells grow exponentially between the two times, so the doubling time is constant",
+        "No lag phase, no death phase and no nutrient limitation in between",
+        "Cell number rather than mass is what is being compared (1 cell about 1 CFU)",
+        "The target N is reached inside the exponential phase, not after growth has stopped"
+      ],
+      "workedExample": {
+        "question": "A starter culture of 1.0 x 10^6 yeast cells must be grown up to 1.0 x 10^12 cells with a doubling time of 0.75 h. How many doublings are needed and how many hours does that take?",
+        "steps": [
+          "n = ln(N/N_0)/ln 2 = ln(10^12/10^6)/0.693 = ln(10^6)/0.693 = 13.816/0.693 = 19.9 doublings.",
+          "t = t_0 + g x n = 0 + 0.75 h x 19.9 = 14.9 h.",
+          "Cross-check with mu: mu = 0.693/0.75 = 0.924 h^-1, so t = ln(10^6)/0.924 = 13.816/0.924 = 14.9 h."
+        ],
+        "answer": "About 20 doublings (19.9) are needed, which takes about 15 h of exponential growth."
+      },
+      "commonMistakes": [
+        "Using log10 instead of log2: log10(10^6) = 6 undercounts the doublings, the correct value is 19.9.",
+        "Confusing the doubling time g in hours with the specific growth rate mu in 1/h; swapping them changes the answer by a factor of about 1.44.",
+        "Ignoring the lag phase: the real run time is the lag time plus the exponential time computed here."
+      ],
+      "topicIds": ["applications-and-hazards"]
+    },
+    {
+      "id": "bio5-f-applications-and-hazards-post-harvest-food-loss",
+      "name": "Post-harvest food loss from microbial growth",
+      "priority": "low",
+      "latex": "f_{loss} = \\frac{m_{lost}}{m_0}, \\qquad m_{kept} = m_0\\left(1 - f_{loss}\\right), \\qquad L = 100\\,f_{loss}",
+      "summary": "Turns the FAO statement that more than 25 % of food production is lost post-harvest into the mass lost and the mass that reaches the consumer.",
+      "variables": [
+        {"symbol": "f_{loss}", "name": "Fraction of the harvest lost to microbial spoilage", "unit": "1", "description": "Share of the harvested food lost after harvest because microbes grow on it; the FAO figure is more than 0.25."},
+        {"symbol": "m_{lost}", "name": "Mass of food lost post-harvest", "unit": "kg", "description": "Mass of the harvest that spoils in store, in transport or in the field."},
+        {"symbol": "m_0", "name": "Mass of food harvested", "unit": "kg", "description": "Total mass of food taken from the plant or the field."},
+        {"symbol": "m_{kept}", "name": "Mass of food that reaches the consumer", "unit": "kg", "description": "Harvested mass minus the microbial loss."},
+        {"symbol": "L", "name": "Loss expressed as a percentage", "unit": "%", "description": "The same loss as a percentage, e.g. 25 % for the FAO estimate."}
+      ],
+      "whenToUse": "When you must quantify post-harvest food loss: turn the FAO 'more than 25 % of food production is lost post-harvest' into mass lost and mass delivered for a given harvest, and size the countermeasure (biological or non-biological).",
+      "recognise": [
+        "'more than 25 % of food production is lost post harvest' (UN FAO)",
+        "'quantify post-harvest food loss'",
+        "'how much food is lost to microbial growth'",
+        "food to microbe to spoilage cause chains"
+      ],
+      "rearrangements": [
+        {"for": "m_{lost}", "latex": "m_{lost} = f_{loss}\\,m_0", "note": "Direct: the mass the microbes take."},
+        {"for": "m_0", "latex": "m_0 = \\frac{m_{kept}}{1 - f_{loss}}", "note": "Back-calculate the harvest when only the delivered mass is given."},
+        {"for": "f_{loss}", "latex": "f_{loss} = \\frac{L}{100}", "note": "Convert a quoted percentage, e.g. 25 %, into a fraction."}
+      ],
+      "assumptions": [
+        "The FAO figure is a share of total food production, so it scales linearly with tonnage",
+        "The loss is attributed to microbial growth and other causes of loss are not double-counted",
+        "The mass is counted as lost even though the microbes convert it into biomass rather than destroy it chemically",
+        "Storage conditions (temperature, humidity, hygiene) are the same for the whole batch"
+      ],
+      "workedExample": {
+        "question": "A harvest brings in 1,000,000 kg of fruit. Post-harvest microbial spoilage destroys more than 25 % of it. How much is lost and how much reaches the consumer?",
+        "steps": [
+          "f_loss = 0.25 (FAO: more than 0.25).",
+          "m_lost = f_loss x m_0 = 0.25 x 1,000,000 kg = 250,000 kg, i.e. 250 t.",
+          "m_kept = m_0 x (1 - f_loss) = 1,000,000 kg x 0.75 = 750,000 kg, i.e. 750 t.",
+          "L = 100 x 0.25 = 25 %."
+        ],
+        "answer": "At least 250,000 kg (250 t) is lost to microbial spoilage and 750,000 kg (750 t) reaches the consumer, a loss of more than 25 %."
+      },
+      "commonMistakes": [
+        "Reporting 0.25 % instead of 25 %, i.e. forgetting the factor 100 when converting a fraction to a percentage.",
+        "Adding the lost mass to the kept mass instead of subtracting it, which double counts the harvest.",
+        "Applying the 25 % figure to one commodity or one country instead of to global food production."
+      ],
+      "topicIds": ["applications-and-hazards"]
+    }
+  ]
+}

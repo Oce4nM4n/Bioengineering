@@ -1,0 +1,144 @@
+{
+  "practice": [
+    {
+      "id": "bio3-q-protein-structure-and-folding-1",
+      "question": "A 9-residue peptide has the N-to-C sequence Gly–Val–Leu–Trp–Ser–Lys–Glu–Pro–Asn. (a) Place every residue in one of the four side-chain classes (nonpolar, polar uncharged, negatively charged, positively charged) and give its HP letter (H = hydrophobic, P = polar or charged). (b) Write the HP sequence in N-to-C order. (c) What fraction of the 9 residues is hydrophobic, and how many backbone-adjacent H–H contacts does the HP string contain? (d) Give the net charge of the peptide at pH 7.0, and say whether this peptide would fold into a stable tertiary structure on its own in water.",
+      "type": "Interpretation",
+      "difficulty": "easy",
+      "answer": "(a) Nonpolar (H): Gly, Val, Leu, Trp, Pro. Polar uncharged (P): Ser, Asn. Negatively charged (P): Glu. Positively charged (P): Lys. (b) H H H H P P P H P. (c) f_H = 5/9 = 0.56; the run Gly–Val–Leu–Trp gives 3 backbone-adjacent H–H contacts, the isolated Pro gives none. (d) Net charge 0 at pH 7.0 (Lys +1, Glu −1). A free 9-mer cannot fold: it is too short to bury a hydrophobic core, so its five H residues drive it to aggregate or stick to surfaces; f_H = 0.56 is typical of a soluble protein, so inside a larger protein it would be surface-exposed.",
+      "solutionSteps": [
+        {
+          "text": "Classify by side-chain chemistry: no polar or charged group means H.",
+          "math": "\\text{Gly, Val, Leu, Trp, Pro} \\to H\\;(\\text{nonpolar}),\\quad \\text{Ser, Asn} \\to P\\;(\\text{polar uncharged}),\\quad \\text{Glu} \\to P\\;(-),\\quad \\text{Lys} \\to P\\;(+)"
+        },
+        {
+          "text": "Read the letters off N-to-C.",
+          "math": "\\text{Gly Val Leu Trp Ser Lys Glu Pro Asn} \\;\\to\\; H\\,H\\,H\\,H\\,P\\,P\\,P\\,H\\,P"
+        },
+        {
+          "text": "Count H beads over chain length.",
+          "math": "f_H = \\frac{n_H}{n} = \\frac{5}{9} = 0.56"
+        },
+        {
+          "text": "H–H contacts need H beads adjacent along the backbone; an isolated H makes none.",
+          "math": "\\underbrace{H\\,H\\,H\\,H}_{\\text{run of 4}} \\Rightarrow 3\\;\\text{contacts},\\quad \\underbrace{H}_{\\text{isolated}} \\Rightarrow 0,\\quad \\Rightarrow\\; 3\\;\\text{H-H contacts}"
+        },
+        {
+          "text": "Sum formal charges at pH 7.0.",
+          "math": "z = (+1)_{\\text{Lys}} + (-1)_{\\text{Glu}} = 0"
+        }
+      ],
+      "note": "H means hydrophobic, not hydrogen bond. Usual errors: Pro is H yet a helix breaker; Tyr (hydroxyl) is P despite its aromatic ring.",
+      "topicIds": [
+        "protein-structure-and-folding"
+      ],
+      "formulaIds": []
+    },
+    {
+      "id": "bio3-q-protein-structure-and-folding-2",
+      "question": "A 60-residue polypeptide is modelled with 5 possible backbone conformations per residue, and a computer enumerates 10^9 conformations per second. (a) How many distinct conformations can the chain adopt? (b) How long would an exhaustive search take, in seconds and in years? (c) How many times longer is that than the age of the universe, 1.4 × 10^10 years? (d) What is the longest chain for which an exhaustive search would finish within 1 minute (60 s) at the same speed?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) N = 5^60 = 8.67 × 10^41 conformations. (b) t = 8.67 × 10^32 s = 2.75 × 10^25 years. (c) about 2.0 × 10^15 times the age of the universe. (d) 15 residues: 5^15 = 3.05 × 10^10 states ≈ 30.5 s fits, whereas 16 residues already needs 5^16 = 1.53 × 10^11 states ≈ 153 s and does not.",
+      "solutionSteps": [
+        {
+          "text": "Independent residues, so the count is exponential; use base-10 logs.",
+          "math": "\\log_{10} N = 60\\log_{10} 5 = 60 \\times 0.69897 = 41.94 \\;\\Rightarrow\\; N = 10^{41.94} = 8.67 \\times 10^{41}"
+        },
+        {
+          "text": "Search time = states divided by enumeration rate.",
+          "math": "t = \\frac{8.67 \\times 10^{41}}{1 \\times 10^{9}\\;\\mathrm{s^{-1}}} = 8.67 \\times 10^{32}\\;\\mathrm{s}"
+        },
+        {
+          "text": "Convert with 1 year = 3.156 × 10^7 s.",
+          "math": "t = \\frac{8.67 \\times 10^{32}\\;\\mathrm{s}}{3.156 \\times 10^{7}\\;\\mathrm{s\\,yr^{-1}}} = 2.75 \\times 10^{25}\\;\\mathrm{yr}"
+        },
+        {
+          "text": "Compare with the age of the universe.",
+          "math": "\\frac{2.75 \\times 10^{25}\\;\\mathrm{yr}}{1.4 \\times 10^{10}\\;\\mathrm{yr}} = 1.96 \\times 10^{15}"
+        },
+        {
+          "text": "Invert q^n at the state count the rate allows in one minute.",
+          "math": "n_{\\max} = \\frac{\\ln(1 \\times 10^{9} \\times 60)}{\\ln 5} = \\frac{24.82}{1.6094} = 15.4 \\;\\Rightarrow\\; n_{\\max} = 15\\;\\mathrm{residues}"
+        }
+      ],
+      "note": "The count grows exponentially, not linearly, with n, and a time needs the enumeration rate. This chain reproduces the slide's >10^25 years and the classic 'about 15–20 residues' brute-force limit.",
+      "topicIds": [
+        "protein-structure-and-folding"
+      ],
+      "formulaIds": [
+        "bio3-f-protein-structure-and-folding-levinthal-state-count"
+      ]
+    },
+    {
+      "id": "bio3-q-protein-structure-and-folding-3",
+      "question": "A 240-residue enzyme folds in one step. Each residue has 4 possible backbone conformations in the unfolded state, and calorimetry gives ΔH_folding = −860 kJ/mol, taken as temperature-independent. (a) What configurational entropy does the chain lose on folding, in J/(mol·K) and per residue? (b) What does that entropy loss cost as free energy at 298 K? (c) What is ΔG_folding at 298 K, how stable is the folded state per residue, and how large must the favourable driving force be per residue for the protein to fold at all? (d) At what temperature do the folded and unfolded states balance? (e) Compare the total stability with the 22.5 kJ/mol of a single hydrogen bond, and price a 10 K warming.",
+      "type": "Calculation",
+      "difficulty": "hard",
+      "answer": "(a) ΔS_folding = −2.766 × 10^3 J/(mol·K) = −2.77 kJ/(mol·K), i.e. −11.5 J/(mol·K) per residue. (b) +824.3 kJ/mol at 298 K. (c) ΔG_folding(298 K) = −35.7 kJ/mol, i.e. −0.15 kJ/mol per residue; the driving force must exceed T|ΔS|/n = 3.43 kJ/mol per residue, and the observed |ΔH|/n = 3.58 kJ/mol per residue, a margin of only 0.15 kJ/mol per residue. (d) T_m = 311 K ≈ 38 °C. (e) The whole protein is worth only 35.7/22.5 = 1.6 hydrogen bonds; a 10 K warming costs 27.7 kJ/mol, i.e. 78 % of the total stability, and a 13 K warming reaches the melting temperature.",
+      "solutionSteps": [
+        {
+          "text": "Folding collapses 4^240 microstates into one, so the chain pays n k_B ln q with k_B = 8.314 J/(mol·K); the per-residue price is constant.",
+          "math": "\\Delta S_{\\mathrm{folding}} = -n\\,k_B\\ln q = -240 \\times 8.314 \\times \\ln 4 = -2.766 \\times 10^{3}\\;\\mathrm{J\\,mol^{-1}K^{-1}},\\quad \\Delta s = \\frac{-2.766 \\times 10^{3}}{240} = -11.53\\;\\mathrm{J\\,mol^{-1}K^{-1}}\\text{ per residue}"
+        },
+        {
+          "text": "Entropy loss as free energy at 298 K; since ΔS < 0 the term −TΔS is positive and opposes folding.",
+          "math": "-T\\Delta S = -(298\\;\\mathrm{K})(-2.766\\;\\mathrm{kJ\\,mol^{-1}K^{-1}}) = +824.3\\;\\mathrm{kJ\\,mol^{-1}}"
+        },
+        {
+          "text": "Add the enthalpic gain, divide by n, and compare the driving force with the price per residue it must pay.",
+          "math": "\\Delta G = \\Delta H - T\\Delta S = -860 + 824.3 = -35.7\\;\\mathrm{kJ\\,mol^{-1}},\\quad \\frac{\\Delta G}{n} = -0.15\\;\\mathrm{kJ\\,mol^{-1}}\\text{ per residue},\\quad \\frac{T|\\Delta S|}{n} = 3.43 < \\frac{|\\Delta H|}{n} = 3.58\\;\\mathrm{kJ\\,mol^{-1}}\\text{ per residue}"
+        },
+        {
+          "text": "The balancing (melting) temperature is where ΔG = 0.",
+          "math": "T_m = \\frac{\\Delta H}{\\Delta S} = \\frac{-860\\;\\mathrm{kJ\\,mol^{-1}}}{-2.766\\;\\mathrm{kJ\\,mol^{-1}K^{-1}}} = 311\\,\\mathrm{K} \\approx 38^{\\circ}\\mathrm{C}"
+        },
+        {
+          "text": "Price the stability against one hydrogen bond and a 10 K warming, using dΔG/dT = −ΔS.",
+          "math": "\\frac{35.7}{22.5} = 1.6\\text{ hydrogen bonds},\\qquad \\frac{d\\Delta G}{dT} = -\\Delta S = +2.766\\;\\mathrm{kJ\\,mol^{-1}K^{-1}} \\;\\Rightarrow\\; 10\\,\\mathrm{K}\\text{ costs } 27.7\\;\\mathrm{kJ\\,mol^{-1}}"
+        }
+      ],
+      "note": "Entropy carries K^-1 and −TΔS is the free-energy term; adding TΔS, or losing the entropy sign, makes chain entropy appear to stabilise the fold. A small negative ΔG still means the folded state wins — marginal, not unstable.",
+      "topicIds": [
+        "protein-structure-and-folding"
+      ],
+      "formulaIds": [
+        "bio3-f-protein-structure-and-folding-folding-entropy-penalty",
+        "bio3-f-protein-structure-and-folding-folding-free-energy"
+      ]
+    },
+    {
+      "id": "bio3-q-protein-structure-and-folding-4",
+      "question": "Explain, mechanistically, how a protein finds its native structure and why the fold is only marginally stable. (a) Where does the entropic cost of folding come from, and what are the signs of ΔG at the top and at the bottom of the folding funnel? (b) Why does the funnel resolve Levinthal's paradox rather than violate physics? (c) Why do hydrogen bonds and salt bridges not hold a fold together by themselves, and why is the hydrophobic effect a solvent effect rather than a bond? (d) Anfinsen's dogma assumes the native state is the global free-energy minimum. Give one reason a given sequence may have no such minimum under the experimental conditions, and explain how a protein region can nevertheless be functional while never adopting a well-defined fold.",
+      "type": "Explanation",
+      "difficulty": "medium",
+      "answer": "(a) Folding collapses the q^n unfolded microstates into one, so the chain loses conformational entropy (ΔS < 0) and pays −TΔS > 0: folding is uphill in the unfolded ensemble (ΔG > 0), downhill in the native basin (ΔG < 0), where the native state is the free-energy minimum (Anfinsen's dogma). (b) The width of the funnel at each height counts the conformations at that free energy, and there are astronomically many downhill routes into the narrow native basin: the chain falls down the funnel instead of enumerating it, so folding takes microseconds to seconds although the space grows as q^n. (c) H-bonds and salt bridges are made and broken in both states, so they roughly cancel (the two states differ by only ~2 H-bonds of 20–25 kJ/mol each); the hydrophobic gain is paid by the solvent, since burying nonpolar groups releases ordered water — which is why solvating a small hydrophobe is itself unfavourable. (d) A native minimum exists only under some (T, pH, salt); if none is accessible the chain misfolds or aggregates. Intrinsically disordered regions (up to 50 % of eukaryotic proteins contain them) never adopt a well-defined fold yet function: a flexible segment presents many binding surfaces and recruits many partners, central to signalling; structure can form on binding by induced fit (the partner moulds the chain) or conformational selection (the chain already samples the bound shape and the partner traps it).",
+      "solutionSteps": [
+        {
+          "text": "Entropic bookkeeping: the unfolded chain samples q^n microstates, the native state is one.",
+          "math": "S_{\\mathrm{unfolded}} = k_B\\ln q^{n} = n\\,k_B\\ln q \\;\\Rightarrow\\; \\Delta S_{\\mathrm{folding}} = -n\\,k_B\\ln q < 0,\\quad -T\\Delta S = +n\\,k_B T\\ln q > 0"
+        },
+        {
+          "text": "Read the funnel: at the top the unfolded ensemble is lower in free energy, at the bottom the native basin is.",
+          "math": "\\text{top: } \\Delta G_{\\mathrm{folding}} > 0 \\qquad \\text{native basin: } \\Delta G_{\\mathrm{folding}} < 0,\\quad \\Delta G \\approx -1\\;\\mathrm{kJ\\,mol^{-1}}\\text{ per residue}"
+        },
+        {
+          "text": "The funnel width counts conformations, so many downhill routes replace the missing global search.",
+          "math": "N_{\\mathrm{states}} = q^{n}\\;\\text{(exponential)},\\quad \\text{downhill routes} \\gg 1 \\;\\Rightarrow\\; \\text{folding in } \\mu\\mathrm{s}\\text{ to s}"
+        },
+        {
+          "text": "Compare the forces: H-bonds and salt bridges are paid for roughly in both states, the hydrophobic gain is a gain in solvent entropy; and a native minimum needs some (T, pH, salt), while an IDP has no single native basin yet stays functional.",
+          "math": "\\Delta G_{\\mathrm{H-bond}} \\approx 0\\;(\\text{self-cancelling}),\\quad \\text{one H-bond} \\approx 20{-}25\\;\\mathrm{kJ\\,mol^{-1}},\\quad \\Delta S_{\\mathrm{solvent}} > 0"
+        }
+      ],
+      "note": "The classic wrong answer is 'hydrogen bonds hold the fold together'. H-bonds are self-cancelling, H in the HP model means hydrophobic, and the hydrophobic effect is a solvent effect, not an H–H bond.",
+      "topicIds": [
+        "protein-structure-and-folding"
+      ],
+      "formulaIds": [
+        "bio3-f-protein-structure-and-folding-folding-entropy-penalty",
+        "bio3-f-protein-structure-and-folding-folding-free-energy"
+      ]
+    }
+  ]
+}

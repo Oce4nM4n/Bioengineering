@@ -1,0 +1,154 @@
+{
+  "formulas": [
+    {
+      "id": "bio3-f-proteins-as-materials-and-food-self-assembly-equilibrium",
+      "name": "Self-assembly: free energy and equilibrium constant",
+      "priority": "high",
+      "latex": "\\Delta G = \\Delta H - T\\Delta S \\qquad K_{\\mathrm{eq}} = \\exp\\left(-\\frac{\\Delta G^{\\circ}}{RT}\\right)",
+      "summary": "Free-energy change of an assembly reaction, and the equilibrium constant for how much assembled state is populated at T.",
+      "variables": [
+        {"symbol": "\\Delta G", "name": "Gibbs free energy change", "unit": "kJ/mol", "description": "Assembled minus free state; negative favours assembly."},
+        {"symbol": "\\Delta H", "name": "Enthalpy change", "unit": "kJ/mol", "description": "Heat released as the contacts form."},
+        {"symbol": "T", "name": "Absolute temperature", "unit": "K", "description": "Kelvin temperature (25 C = 298 K)."},
+        {"symbol": "\\Delta S", "name": "Entropy change", "unit": "J/mol/K", "description": "Loss of disorder on ordering."},
+        {"symbol": "K_{\\mathrm{eq}}", "name": "Equilibrium constant", "unit": "1", "description": "Assembled-to-free ratio at equilibrium."},
+        {"symbol": "\\Delta G^{\\circ}", "name": "Standard Gibbs free energy change", "unit": "kJ/mol", "description": "Standard-state free energy; enters K_eq."},
+        {"symbol": "R", "name": "Gas constant", "unit": "J/mol/K", "description": "8.314 J/(mol K)."}
+      ],
+      "whenToUse": "Judging how favourable an assembled structure is, or converting a binding constant into a free energy.",
+      "recognise": [
+        "thermodynamically most stable state, lowest Gibbs free energy",
+        "equilibrium or binding constant, how much is assembled",
+        "temperature dependence of folding or assembly",
+        "why weak transient hydrogen bonds build order"
+      ],
+      "rearrangements": [
+        {"for": "\\Delta G^{\\circ}", "latex": "\\Delta G^{\\circ} = -RT\\ln K_{\\mathrm{eq}}", "note": "Measured equilibrium constant to free energy."},
+        {"for": "T", "latex": "T = \\frac{\\Delta H - \\Delta G}{\\Delta S}", "note": "Temperature where assembly stops being favoured."}
+      ],
+      "assumptions": [
+        "Equilibrium; the system is not kinetically trapped.",
+        "Dilute solution, activities = concentrations, K_eq dimensionless.",
+        "Delta H and Delta S constant over the range used.",
+        "Single-step two-state equilibrium, so assembled/free = K_eq."
+      ],
+      "workedExample": {
+        "question": "A protein filament forms at 25 C with Delta H = -30.0 kJ/mol and Delta S = -60 J/(mol K). Find Delta G, K_eq and the fraction of subunits in the filament.",
+        "steps": [
+          "T = 298 K; RT = 8.314 x 298 = 2478 J/mol = 2.48 kJ/mol (slide value at room temperature).",
+          "Delta G = -30.0 - (298 x -0.060) = -12.12 kJ/mol.",
+          "-Delta G/(RT) = 12120/2478 = 4.89, so K_eq = exp(4.89) = 1.33 x 10^2.",
+          "Fraction assembled = 133/134 = 0.993."
+        ],
+        "answer": "Delta G = -12.1 kJ/mol, K_eq = 1.3 x 10^2, about 99.3 % of subunits assembled at 25 C."
+      },
+      "commonMistakes": [
+        "exp(-Delta G/RT) needs the standard-state Delta G, not the actual one.",
+        "Ordering costs -T Delta S; Delta H must pay for it.",
+        "Using 25 instead of 298 K changes RT by an order of magnitude.",
+        "A few kJ/mol is not negligible: RT = 2.5 kJ/mol at 298 K, so 20 kJ/mol gives K_eq = 3 x 10^3."
+      ],
+      "topicIds": ["proteins-as-materials-and-food"]
+    },
+    {
+      "id": "bio3-f-proteins-as-materials-and-food-strength-toughness",
+      "name": "Strength and toughness of a protein fibre",
+      "priority": "medium",
+      "latex": "\\sigma = \\frac{F_{\\max}}{A} \\qquad U = \\int_{0}^{\\varepsilon_{\\mathrm{f}}} \\sigma(\\varepsilon)\\,\\mathrm{d}\\varepsilon",
+      "summary": "Strength is the stress at failure; toughness is the work per unit volume absorbed up to failure, the area under the stress-strain curve.",
+      "variables": [
+        {"symbol": "\\sigma", "name": "Engineering stress", "unit": "Pa", "description": "Load on the original cross-section; maximum = strength."},
+        {"symbol": "F_{\\max}", "name": "Maximum load at failure", "unit": "N", "description": "Force carried just before breaking."},
+        {"symbol": "A", "name": "Original cross-sectional area", "unit": "m²", "description": "Area before loading; cylinder: pi d^2/4."},
+        {"symbol": "U", "name": "Toughness", "unit": "Pa", "description": "Work per unit volume to failure; 1 Pa = 1 J/m³."},
+        {"symbol": "\\varepsilon", "name": "Engineering strain", "unit": "1", "description": "Fractional extension; dimensionless."},
+        {"symbol": "\\varepsilon_{\\mathrm{f}}", "name": "Strain at failure", "unit": "1", "description": "Extension at break; upper limit of the integral."}
+      ],
+      "whenToUse": "How strong a protein fibre is, how much work it absorbs before breaking, or how spider silk compares mechanically with silkworm silk.",
+      "recognise": [
+        "strength, stress at failure, maximum load",
+        "toughness, energy absorbed, work to break",
+        "stress-strain curve and the area under it",
+        "fibres that are strong and tough at once"
+      ],
+      "rearrangements": [
+        {"for": "F_{\\max}", "latex": "F_{\\max} = \\sigma A", "note": "Load a fibre of given cross-section carries."},
+        {"for": "A", "latex": "A = \\frac{F_{\\max}}{\\sigma}", "note": "Cross-section needed for a given load (sizing a fibre)."},
+        {"for": "U", "latex": "U = \\frac{1}{2}\\,\\sigma\\,\\varepsilon_{\\mathrm{f}}", "note": "Closed form for a curve linear up to failure."}
+      ],
+      "assumptions": [
+        "Uniaxial loading, uniform stress over the cross-section.",
+        "Engineering stress and strain: original area and length used.",
+        "Quasi-static loading, so absorbed work = area under the curve.",
+        "Monotonic failure of one specimen, no defect statistics."
+      ],
+      "workedExample": {
+        "question": "A spider-silk fibre of diameter 10 micrometres breaks at 100 mN. Its stress-strain curve is linear up to 1000 MPa at 2.0 % strain, then rises to failure at 1273 MPa and 20 % strain. Find strength and toughness.",
+        "steps": [
+          "A = pi (d/2) squared = pi x (5 x 10^-6 m) squared = 7.854 x 10^-11 m².",
+          "Strength = F_max/A = 0.100 N / 7.854 x 10^-11 m² = 1.273 x 10^9 Pa = 1273 MPa.",
+          "Toughness = area under the curve. Triangle: 0.5 x 1000 MPa x 0.020 = 10 MPa.",
+          "Trapezium: 0.5 x (1000 + 1273) MPa x (0.20 - 0.020) = 0.5 x 2273 x 0.18 = 205 MPa.",
+          "U = 10 + 205 = 215 MPa = 215 MJ/m³."
+        ],
+        "answer": "Strength 1273 MPa (1.27 GPa); toughness 215 MPa = 215 MJ/m³ of work per unit volume."
+      },
+      "commonMistakes": [
+        "Unit slip: 1 micrometre squared = 10^-12 m²; mixing them gives a 10^12 error.",
+        "Using the stretched (true) area instead of the original one for strength.",
+        "Toughness is not stress x strain; only a linear curve gives one half of sigma x epsilon.",
+        "Strength is not stiffness; stiffness is the slope of the linear region."
+      ],
+      "topicIds": ["proteins-as-materials-and-food"]
+    },
+    {
+      "id": "bio3-f-proteins-as-materials-and-food-metal-binding-capacity",
+      "name": "Metal-binding capacity of a protein fibre",
+      "priority": "medium",
+      "latex": "C = w_{\\mathrm{p}}\\,s\\,\\frac{M_{\\mathrm{metal}}}{M_{\\mathrm{protein}}} \\qquad \\left[\\ \\text{g metal per g dry fibre}\\ \\right]",
+      "summary": "Capacity of a protein fibre for a heavy metal ion, set by the number of coordinating groups per molecule, the two molar masses and the protein content of the fibre.",
+      "variables": [
+        {"symbol": "C", "name": "Metal-binding capacity", "unit": "g/g", "description": "Mass of metal bound per gram of dry fibre; multiply by 1000 for mg/g."},
+        {"symbol": "w_{\\mathrm{p}}", "name": "Protein mass fraction of the dry fibre", "unit": "1", "description": "Grams of protein per gram of dry fibre."},
+        {"symbol": "s", "name": "Binding sites per protein molecule", "unit": "1", "description": "Number of amine or thiol groups, each binding one metal ion."},
+        {"symbol": "M_{\\mathrm{metal}}", "name": "Molar mass of the metal ion", "unit": "g/mol", "description": "207.2 g/mol for Pb2+."},
+        {"symbol": "M_{\\mathrm{protein}}", "name": "Molar mass of the protein", "unit": "g/mol", "description": "Molar mass of the fibre protein, e.g. 50 000 g/mol."}
+      ],
+      "whenToUse": "How much lead, mercury or cadmium a protein fibre can take up, and how much of that fibre is needed to clean a given volume of water.",
+      "recognise": [
+        "metal-binding capacity in mg per gram of fibre",
+        "amine and thiol groups binding Pb2+, Hg2+ or Cd2+",
+        "stoichiometry of coordinating sites per protein molecule",
+        "how much filter material a water batch needs"
+      ],
+      "rearrangements": [
+        {"for": "s", "latex": "s = \\frac{C\\,M_{\\mathrm{protein}}}{w_{\\mathrm{p}}\\,M_{\\mathrm{metal}}}", "note": "Sites per molecule implied by a measured capacity."},
+        {"for": "m_{\\mathrm{metal}}", "latex": "m_{\\mathrm{metal}} = C\\,m_{\\mathrm{fibre}}", "note": "Mass of metal removed by a given mass of fibre."}
+      ],
+      "assumptions": [
+        "Each site binds exactly one metal ion; no partial occupancy and no cooperative binding.",
+        "All sites are equivalent and the metal is not lost to precipitation or desorption.",
+        "The protein content and the site count are the same throughout the fibre.",
+        "Capacity is quoted per gram of dry fibre; the working capacity is lower than the stoichiometric one."
+      ],
+      "workedExample": {
+        "question": "A dry protein fibre is 35 % protein by mass. The protein has molar mass 50 000 g/mol and 8 metal-coordinating groups per molecule. What is the theoretical capacity for Pb2+ (M = 207.2 g/mol), and how much dry fibre is needed to remove 0.72 mg of Pb2+ if only 78 % of the sites are used?",
+        "steps": [
+          "Sites per gram of protein: s/M_protein = 8/50000 = 1.60 x 10^-4 mol sites per g protein.",
+          "Lead per gram of protein: 1.60 x 10^-4 mol x 207.2 g/mol = 0.03315 g = 33.2 mg Pb per g protein.",
+          "Per gram of dry fibre: 0.35 x 33.2 = 11.6 mg Pb per g dry fibre.",
+          "Working capacity: 0.78 x 11.6 = 9.05 mg Pb per g dry fibre.",
+          "Mass of fibre for 0.72 mg Pb: 0.72/9.05 = 0.080 g = 80 mg of dry fibre."
+        ],
+        "answer": "Theoretical capacity 11.6 mg Pb per g dry fibre (33.2 mg per g protein); 78 % of the sites are occupied, so the working capacity is 9.0 mg/g and 80 mg of dry fibre removes 0.72 mg of Pb2+."
+      },
+      "commonMistakes": [
+        "Quoting the capacity per gram of protein instead of per gram of dry fibre; the fibre is only part protein.",
+        "Forgetting the protein fraction w_p when converting from protein to fibre.",
+        "Assuming every site is occupied; buried, sterically blocked or fouled sites stay empty.",
+        "Sizing a filter from the theoretical capacity instead of the measured working capacity, which under-doses it."
+      ],
+      "topicIds": ["proteins-as-materials-and-food"]
+    }
+  ]
+}

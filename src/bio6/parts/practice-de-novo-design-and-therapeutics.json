@@ -1,0 +1,150 @@
+{
+  "practice": [
+    {
+      "id": "bio6-q-de-novo-design-and-therapeutics-1",
+      "question": "A biotech replaces its hybridoma antibody route with a fully in-silico mimibinder pipeline (design, in-vitro transcription and translation, screening, expression). The hybridoma route takes 8 months per binder and the mimibinder route takes 12 days per binder, both measured to the same endpoint: a screened, expressed binder. (a) What is the fold speed-up of the mimibinder route? (b) How much calendar time is saved per binder, in hours and in days, and what fraction of the hybridoma timeline is deleted? (c) Name the two steps of the hybridoma route that are absent from the mimibinder route and explain why deleting them, rather than making screening faster, produces the speed-up.",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "(a) S = 20-fold speed-up. (b) 5472 h (228 days = 7.6 months) saved per binder, i.e. 95 % of the hybridoma timeline deleted. (c) Animal immunization (raising an immune response) and the fusion of plasma cells with myeloma cells to make and expand hybridomas are absent: the binder is designed in silico instead of found in an immune response, so no animal and no hybridoma cloning is needed. Screening and protein expression occur in both routes, so the saving comes from deleting the two immunological bottlenecks, not from faster screening.",
+      "solutionSteps": [
+        {
+          "text": "Put both durations in hours so the ratio is clean (1 month = 30 days, 1 day = 24 h).",
+          "math": "t_{\\mathrm{hybridoma}} = 8 \\times 30 \\times 24 = 5760\\ \\mathrm{h}, \\qquad t_{\\mathrm{mimibinder}} = 12 \\times 24 = 288\\ \\mathrm{h}"
+        },
+        {
+          "text": "The speed-up is a ratio of elapsed times (the mimibinder route replaces the hybridoma route, it is not added to it); the hours cancel, so S is dimensionless.",
+          "math": "S = \\frac{t_{\\mathrm{hybridoma}}}{t_{\\mathrm{mimibinder}}} = \\frac{5760\\ \\mathrm{h}}{288\\ \\mathrm{h}} = 20"
+        },
+        {
+          "text": "Subtract to get the calendar time removed per binder and express it as a fraction of the original timeline.",
+          "math": "\\Delta t = 5760 - 288 = 5472\\ \\mathrm{h} = 228\\ \\mathrm{d}, \\qquad \\frac{\\Delta t}{t_{\\mathrm{hybridoma}}} = \\frac{5472}{5760} = 0.95 = 95\\,\\%"
+        },
+        {
+          "text": "Cross-check with the speed-up form of the formula: the deleted fraction must equal 1 - 1/S.",
+          "math": "\\frac{\\Delta t}{t_{\\mathrm{hybridoma}}} = 1 - \\frac{1}{S} = 1 - \\frac{1}{20} = 0.95"
+        },
+        {
+          "text": "Identify from the two slide pipelines which steps have no counterpart in the mimibinder route.",
+          "math": "\\mathrm{immunization},\\ \\mathrm{fusion},\\ \\mathrm{expansion}\\ \\mathrm{deleted}\\ \\Rightarrow\\ S = 20"
+        }
+      ],
+      "note": "Trap: do not add the two durations (8 months + 12 days) and do not credit faster screening - screening is common to both pipelines, and the saving is the deleted immunisation and hybridoma fusion.",
+      "topicIds": [
+        "de-novo-design-and-therapeutics"
+      ],
+      "formulaIds": [
+        "bio6-f-de-novo-design-and-therapeutics-discovery-speedup"
+      ]
+    },
+    {
+      "id": "bio6-q-de-novo-design-and-therapeutics-2",
+      "question": "A mouse rescue protocol injects 40 uL of a 2.5 uM cobra neurotoxin solution together with SHRT binder stock at 0.50 mM, and the dose is labelled 1:5 toxin:binder (molar). The final injection volume is fixed at 100 uL by adding buffer. (a) What volume of the 0.50 mM binder stock must be added? (b) What is the molar excess R of binder over toxin, and what concentrations of toxin and binder are actually delivered in the 100 uL injection? (c) What mass of binder is that, for a 12 kDa binder? (d) How much more binder stock (and how many extra micrograms of protein) must be added to the same toxin aliquot to reach a 1:10 toxin:binder dose, and what binder concentration is then delivered?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) 1.0 uL of the 0.50 mM stock, containing 500 pmol of binder. (b) R = 5 (five binder molecules per toxin molecule); the 100 uL injection contains 1.0 uM toxin and 5.0 uM binder. (c) 6.0 ug of binder protein (500 pmol x 12 kDa). (d) 1.0 uL more stock (2.0 uL in total, 12 ug of protein, i.e. 6 ug more) gives R = 10 and delivers 10 uM binder together with 1.0 uM toxin.",
+      "solutionSteps": [
+        {
+          "text": "Read the dose label as an excess of binder over toxin: in '1:5 toxin:binder' the toxin is listed first, so there are five binder molecules per toxin molecule, R = 5.",
+          "math": "R = \\frac{n_{\\mathrm{binder}}}{n_{\\mathrm{toxin}}} = 5"
+        },
+        {
+          "text": "Convert the toxin aliquot into an amount (1 uM x 1 uL = 1 pmol).",
+          "math": "n_{\\mathrm{toxin}} = c_{\\mathrm{toxin}} V_{\\mathrm{toxin}} = (2.5\\ \\mu\\mathrm{M})(40\\ \\mu\\mathrm{L}) = 100\\ \\mathrm{pmol}"
+        },
+        {
+          "text": "Required binder amount, then the volume of stock that contains it (0.50 mM = 500 uM = 500 pmol per uL).",
+          "math": "n_{\\mathrm{binder}} = R\\, n_{\\mathrm{toxin}} = 5 \\times 100 = 500\\ \\mathrm{pmol}, \\qquad V_{\\mathrm{binder}} = \\frac{500\\ \\mathrm{pmol}}{500\\ \\mathrm{pmol}\\,\\mu\\mathrm{L}^{-1}} = 1.0\\ \\mu\\mathrm{L}"
+        },
+        {
+          "text": "Top up to the fixed 100 uL injection and read the delivered concentrations; since both species share the final volume, the concentration ratio must equal the amount ratio.",
+          "math": "c_{\\mathrm{toxin}} = \\frac{100\\ \\mathrm{pmol}}{100\\ \\mu\\mathrm{L}} = 1.0\\ \\mu\\mathrm{M}, \\qquad c_{\\mathrm{binder}} = \\frac{500\\ \\mathrm{pmol}}{100\\ \\mu\\mathrm{L}} = 5.0\\ \\mu\\mathrm{M}, \\qquad \\frac{5.0}{1.0} = 5 = R"
+        },
+        {
+          "text": "Convert the binder amount to mass for a 12 kDa protein.",
+          "math": "m = nM = (5.0 \\times 10^{-10}\\ \\mathrm{mol})(1.2 \\times 10^{4}\\ \\mathrm{g\\,mol^{-1}}) = 6.0 \\times 10^{-6}\\ \\mathrm{g} = 6.0\\ \\mu\\mathrm{g}"
+        },
+        {
+          "text": "For a 1:10 dose the binder amount must double; the extra stock volume and extra mass follow, and the toxin stays at 1.0 uM because the total injection volume is unchanged.",
+          "math": "n_{\\mathrm{binder}} = 10 \\times 100 = 1000\\ \\mathrm{pmol}, \\qquad V_{\\mathrm{binder}} = \\frac{1000}{500} = 2.0\\ \\mu\\mathrm{L} \\Rightarrow \\Delta V = 1.0\\ \\mu\\mathrm{L}, \\qquad \\Delta m = 6.0\\ \\mu\\mathrm{g}, \\qquad c_{\\mathrm{binder}} = \\frac{1000\\ \\mathrm{pmol}}{100\\ \\mu\\mathrm{L}} = 10\\ \\mu\\mathrm{M}"
+        }
+      ],
+      "note": "Trap: '1:5 toxin:binder' lists toxin first, so the binder is in five-fold molar excess (R = 5); the wrong reading gives a factor-5 error. Also hold the final injection volume fixed, so adding binder must not dilute the toxin.",
+      "topicIds": [
+        "de-novo-design-and-therapeutics"
+      ],
+      "formulaIds": [
+        "bio6-f-de-novo-design-and-therapeutics-binder-excess-ratio"
+      ]
+    },
+    {
+      "id": "bio6-q-de-novo-design-and-therapeutics-3",
+      "question": "Live imaging of A375 melanoma cells in the NY1-B04*BIKE CAR T-cell arm at a 1:1 effector:target ratio shows the area confluence (normalised to day 0, so 100 % is the baseline of every series) flat at 100 % for the first 8 h and then falling to 70 % by 60 h. The untransduced (UTD) control arm at 1:1 rises from 100 % at 0 h to 340 % at 60 h. Model each arm as A(t) = A_0 e^{k(t-t_0)} with t_0 = 8 h for the treated arm and t_0 = 0 h for the control. (a) What is the net growth constant k of the treated arm's decline phase and its e-folding (cell-loss) time, and what does the sign of k say about proliferation versus death? (b) How long after the decline starts does the treated confluence fall to 50 % of baseline, and at which imaging time does that happen? (c) What are the control arm's growth constant and doubling time? (d) At 60 h, by what factor, and in how many e-foldings, is the cancer-cell area lower in the CAR T arm than in the control?",
+      "type": "Interpretation",
+      "difficulty": "hard",
+      "answer": "(a) k = -6.86 x 10^-3 h^-1, i.e. an e-folding (cell-loss) time tau = 146 h; the negative sign means the CAR T cells destroy tumour cells faster than the tumour cells divide, so the covered area falls instead of merely being arrested. (b) 101 h after the decline starts, i.e. at 109 h of imaging. (c) k_control = 2.04 x 10^-2 h^-1 and a doubling time of 34 h. (d) 4.86-fold lower cancer-cell area at 60 h, i.e. 1.58 e-foldings (ln 4.86 = 1.58).",
+      "solutionSteps": [
+        {
+          "text": "Fit the treated arm from the two endpoints of the decline phase; the first 8 h are a flat lag and are not part of the decay.",
+          "math": "k = \\frac{\\ln\\left(A(t)/A_0\\right)}{t - t_0} = \\frac{\\ln(70/100)}{60 - 8} = \\frac{-0.3567}{52\\ \\mathrm{h}} = -6.86 \\times 10^{-3}\\ \\mathrm{h}^{-1}"
+        },
+        {
+          "text": "The e-folding (cell-loss) time is the reciprocal of the rate constant; for a negative k it is the time in which the covered area falls by a factor e.",
+          "math": "\\tau = \\frac{1}{|k|} = \\frac{1}{6.86 \\times 10^{-3}\\ \\mathrm{h}^{-1}} = 146\\ \\mathrm{h}"
+        },
+        {
+          "text": "Halving time of the treated arm: set A/A_0 = 0.5, then add the lag back on to convert elapsed time into imaging time.",
+          "math": "\\Delta t = \\frac{\\ln(0.5)}{k} = \\frac{-0.6931}{-6.86 \\times 10^{-3}\\ \\mathrm{h}^{-1}} = 101\\ \\mathrm{h}, \\qquad t = t_0 + \\Delta t = 8\\ \\mathrm{h} + 101\\ \\mathrm{h} = 109\\ \\mathrm{h}"
+        },
+        {
+          "text": "Control arm: with t_0 = 0 the endpoint fold change 3.40 gives the growth constant, and the doubling time follows from ln 2 divided by k.",
+          "math": "k_{\\mathrm{control}} = \\frac{\\ln(340/100)}{60\\ \\mathrm{h}} = \\frac{1.2238}{60\\ \\mathrm{h}} = 2.04 \\times 10^{-2}\\ \\mathrm{h}^{-1}, \\qquad t_{1/2} = \\frac{\\ln 2}{k_{\\mathrm{control}}} = \\frac{0.6931}{2.04 \\times 10^{-2}\\ \\mathrm{h}^{-1}} = 34.0\\ \\mathrm{h}"
+        },
+        {
+          "text": "Compare the arms at the same imaging time: the CAR T arm holds less cancer-cell area by the ratio of the two endpoint confluences, and in e-foldings this ratio is its natural logarithm.",
+          "math": "\\frac{A_{\\mathrm{control}}(60\\ \\mathrm{h})}{A_{\\mathrm{treated}}(60\\ \\mathrm{h})} = \\frac{340}{70} = 4.86, \\qquad \\ln(4.86) = 1.58"
+        }
+      ],
+      "note": "Trap: 70 % is a fold change of 0.70, not 70; the 8 h flat lag is not part of the decay; halving time is 0.693 tau, not tau; and a falling curve means a negative net constant (killing), not growth arrest.",
+      "topicIds": [
+        "de-novo-design-and-therapeutics"
+      ],
+      "formulaIds": [
+        "bio6-f-de-novo-design-and-therapeutics-a375-confluence-growth"
+      ]
+    },
+    {
+      "id": "bio6-q-de-novo-design-and-therapeutics-4",
+      "question": "A partner company wants a de novo-designed protein to target an NY-ESO-1-expressing breast-cancer cell. (a) Explain why a conventional antibody cannot be used to reach the intracellular NY-ESO-1 antigen, and why a T-cell receptor (TCR) on its own is hard to engineer for this target. (b) Explain how a de novo-designed pMHC binder, used as the binding module of the NY1-B04 CAR (CD8-alpha - CD28 - CD3-zeta), circumvents both problems. (c) Name the three computational tools of the closed-loop binder-design pipeline, the knob or filter metric each one uses, and the two diversification routes that feed the loop back. (d) Give the size of the NY1 library, the NY-ESO-1 epitope peptide, the HLA allele that presents it, and the PDB ID of the solved binder-pMHC complex.",
+      "type": "Explanation",
+      "difficulty": "medium",
+      "answer": "(a) Antibodies are too large and too polar to cross the plasma membrane, so they see only surface antigens (CD19, BCMA, HER2) and never cytosolic neoantigens (KRAS, p53, BRCA2) or shared antigens (NY-ESO-1, MAGE-A4, Gp100, Melan-A). A TCR can reach them because the cytosolic protein is cleaved into peptides, loaded onto MHC in the APC cytosol and delivered to the surface as pMHC; but a TCR recognises the peptide only in the context of the MHC groove, so its specificity depends on the whole pMHC surface - that is why TCRs are hard to engineer for specificity and affinity. (b) The NY1 minibinder is designed against the pMHC itself and binds the displayed NY-ESO-1 peptide-HLA-A*02:01 complex on the cell surface, so nothing has to enter the cytosol, and because it reads a surface pMHC rather than a free peptide it escapes the MHC-context constraint of a TCR; fused to the CAR (CD8-alpha - CD28 - CD3-zeta) on an engineered T cell, binding is converted into killing of the NY-ESO-positive target cell. (c) RFdiffusion generates the backbone (knob: hotspot placement on the pMHC target), ProteinMPNN designs the sequence (knob: sampling temperature), AlphaFold2 filters computationally (metrics IpAE and pLDDT); after lab testing the design is diversified by sequence diversification with ProteinMPNN (temperature) and partial diffusion with RFdiffusion (number of diffusion timesteps), which feed back into the design and filtering steps. (d) 44 minibinders; epitope SLLMWITQC; HLA allele A*02:01; PDB ID 2bnr.",
+      "solutionSteps": [
+        {
+          "text": "State the accessibility limit of antibodies: they act on the outside of the cell, so intracellular antigens are out of reach whatever the affinity.",
+          "math": "\\mathrm{Ab}\\rightarrow\\mathrm{surface}\\,\\mathrm{antigen}, \\qquad \\mathrm{Ab}\\nrightarrow\\mathrm{cytosolic}\\,\\mathrm{antigen}"
+        },
+        {
+          "text": "State how TCRs do reach intracellular antigens, and the price they pay: recognition is peptide-in-MHC, i.e. context dependent.",
+          "math": "\\mathrm{cytosolic}\\,\\mathrm{protein}\\rightarrow\\mathrm{peptides}\\rightarrow\\mathrm{pMHC}\\rightarrow\\mathrm{surface}\\,\\mathrm{pMHC}, \\qquad \\mathrm{TCR}\\leftarrow\\mathrm{pMHC}\\,\\mathrm{peptide}"
+        },
+        {
+          "text": "Show how the designed binder plus the CAR sidesteps both constraints: it recognises a surface pMHC (not a free peptide, no cytosolic entry) and hands the signal to a T cell.",
+          "math": "\\mathrm{minibinder}\\leftarrow\\mathrm{surface}\\,\\mathrm{pMHC}\\,\\mathrm{peptide}\\ \\Rightarrow\\ \\mathrm{CAR}\\ \\mathrm{T\\,cell}\\ \\Rightarrow\\ \\mathrm{target\\ cell\\ killed}"
+        },
+        {
+          "text": "Reconstruct the closed-loop pipeline with the control knob of each stage and the two feedback branches.",
+          "math": "\\mathrm{pMHC\\ target}\\rightarrow\\mathrm{RFdiffusion}\\rightarrow\\mathrm{ProteinMPNN}\\rightarrow\\mathrm{AF2}\\rightarrow\\mathrm{lab}\\rightarrow\\mathrm{diversification}\\ \\rightarrow\\ \\left\\{\\mathrm{MPNN},\\ \\mathrm{RFdiffusion}\\right\\}\\rightarrow\\mathrm{loop}"
+        },
+        {
+          "text": "Recall the identifiers of the NY1 design and its solved complex.",
+          "math": "N_{\\mathrm{NY1}} = 44, \\qquad \\mathrm{epitope} = \\mathrm{SLLMWITQC}, \\qquad \\mathrm{allele} = \\mathrm{HLA}\\text{-}\\mathrm{A}*02{:}01, \\qquad \\mathrm{PDB}\\ \\mathrm{ID} = 2\\mathrm{bnr}"
+        }
+      ],
+      "note": "Trap: antibodies fail on accessibility, not affinity; the TCR limitation is MHC context, not peptide identity. Also RFdiffusion designs the backbone while ProteinMPNN designs the sequence, and the 190 angstrom value on the NY1 slide is clipped and unlabelled.",
+      "topicIds": [
+        "de-novo-design-and-therapeutics"
+      ],
+      "formulaIds": []
+    }
+  ]
+}

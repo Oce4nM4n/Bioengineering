@@ -1,0 +1,156 @@
+{
+  "practice": [
+    {
+      "id": "bio2-q-genetic-code-1",
+      "question": "The standard genetic code reads RNA (A, U, G, C) three bases at a time and must name 20 proteinogenic amino acids plus one stop signal, i.e. 21 meanings. (a) Show that a code of 2 bases per codon cannot work but a code of 3 bases per codon can, and state how many codons each contains. (b) How many of the 64 codons are sense codons and how many are stop codons? Name the stop codons. (c) On average, how many codons does one amino acid have, and which amino acids sit at the two extremes? (d) The code holds 64 codons but needs only 21 meanings. How many codons are surplus synonyms, and what fraction of the code is that?",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "(a) 4^2 = 16 < 21, so 2 bases per codon are impossible; 4^3 = 64 >= 21, so 3 bases work and give 64 codons. (b) 61 sense codons and 3 stop codons (UAA, UAG, UGA). (c) 61/20 = 3.05 codons per amino acid on average; Met and Trp have 1 each, Leu, Ser and Arg have 6 each. (d) 64 - 21 = 43 surplus synonymous codons = 43/64 = 67 % of the code; only 33 % is strictly needed.",
+      "solutionSteps": [
+        {
+          "text": "Count the meanings the code must carry: 20 amino acids plus the stop signal.",
+          "math": "N_{\\mathrm{aa}} = 20 + 1 = 21"
+        },
+        {
+          "text": "Test candidate codon lengths by counting how many codes each one gives.",
+          "math": "4^1 = 4,\\; 4^2 = 16 < 21,\\; 4^3 = 64 \\geq 21 \\;\\Rightarrow\\; k_{\\min} = 3"
+        },
+        {
+          "text": "Split the 64 codons into sense codons and the three stop codons.",
+          "math": "N_{\\mathrm{sense}} = 64 - 3 = 61,\\; N_{\\mathrm{stop}} = 3\\; (\\mathrm{UAA},\\;\\mathrm{UAG},\\;\\mathrm{UGA})"
+        },
+        {
+          "text": "Average the 61 sense codons over the 20 amino acids; the spread is very uneven.",
+          "math": "\\bar{g} = \\frac{61}{20} = 3.05,\\; g_{\\mathrm{Met}} = g_{\\mathrm{Trp}} = 1,\\; g_{\\mathrm{Leu}} = g_{\\mathrm{Ser}} = g_{\\mathrm{Arg}} = 6"
+        },
+        {
+          "text": "Count the codons that are surplus synonyms beyond the first for each meaning.",
+          "math": "N_{\\mathrm{syn}} = 64 - 21 = 43,\\; \\frac{43}{64} = 67\\%"
+        }
+      ],
+      "note": "Trap: the slide caption 4^3 = 16 amino acids is a typo - 4^3 = 64 codons, of which 61 are sense. Also 64/21 and 61/20 both land near 3, so say which numerator you used. Skill: the counting rule k = ceil(log_A N) behind exam question 3.",
+      "topicIds": [
+        "genetic-code"
+      ],
+      "formulaIds": [
+        "bio2-f-genetic-code-codon-space"
+      ]
+    },
+    {
+      "id": "bio2-q-genetic-code-2",
+      "question": "Using the standard codon table, explain (a) why the code is called degenerate but still unambiguous, and where the degeneracy sits in the table; (b) why a change in the third base of a codon is usually silent and what that buys the cell; (c) how Leu, Ser and Arg break the pattern; (d) how AUG can be both the start codon and the only Met codon without the code becoming ambiguous. State the numbers: how many of the 20 amino acids vary only in the third base, and how many codons Leu, Ser and Arg each have.",
+      "type": "Explanation",
+      "difficulty": "medium",
+      "answer": "(a) Degenerate means several codons spell the same amino acid (61 sense codons for 20 amino acids, about 3.05 each); unambiguous means each codon spells exactly one amino acid, read in a fixed triplet frame. (b) For 17 of the 20 amino acids every codon sits in one block of the table and differs only in the third base (Val = GUU/GUC/GUA/GUG), so a third-base substitution gives a synonymous codon; this tolerates point mutations and lets one tRNA anticodon read several synonymous codons. (c) Leu (CUN + UUR), Ser (UCN + AGY) and Arg (CGN + AGR) each split over two blocks and have 6 codons each; here a third-base change can alter the amino acid (UUA to UUU gives Phe). (d) AUG is not a second codon for Met: start is specified by where the ribosome begins and by the surrounding context, not by the code, so AUG keeps a single meaning and the code stays unambiguous. The price is 64 slots for 21 meanings.",
+      "solutionSteps": [
+        {
+          "text": "Separate the two terms with the counts from the table.",
+          "math": "\\text{degenerate: } 61 > 20,\\; \\text{unambiguous: } 1\\;\\text{codon} \\rightarrow 1\\;\\text{meaning}"
+        },
+        {
+          "text": "Locate the degeneracy: for 17 of the 20 amino acids the family is a single block that varies only in the third base.",
+          "math": "\\mathrm{Val}:\\; \\mathrm{GUN},\\; \\mathrm{Gly}:\\; \\mathrm{GGN},\\; N \\in \\{\\mathrm{A,C,G,U}\\},\\; 17\\;\\text{of}\\;20"
+        },
+        {
+          "text": "Show the three exceptions, whose families are split over two blocks each, and note that a third-base change can then change the amino acid.",
+          "math": "\\mathrm{Leu}:\\;\\mathrm{CUN}+\\mathrm{UUR},\\; \\mathrm{Ser}:\\;\\mathrm{UCN}+\\mathrm{AGY},\\; \\mathrm{Arg}:\\;\\mathrm{CGN}+\\mathrm{AGR},\\; g = 6,\\; \\mathrm{UUA} \\rightarrow \\mathrm{UUU} = \\mathrm{Phe}"
+        },
+        {
+          "text": "State the pay-off and the price: silent third-base errors and one tRNA reading several synonymous codons, bought with 43 surplus codons.",
+          "math": "\\text{silent third-base change} = 1\\;\\text{for the 17 one-block families},\\; N_{\\mathrm{syn}} = 43"
+        },
+        {
+          "text": "Explain AUG: the start signal is read from position and context, so the code itself stays one codon = one meaning.",
+          "math": "\\mathrm{AUG} \\rightarrow \\mathrm{Met} = \\mathrm{start},\\; 1\\;\\text{codon} \\rightarrow 1\\;\\text{meaning}"
+        }
+      ],
+      "note": "Trap: degenerate does not mean ambiguous (many codes per amino acid, never one code with two meanings). Second trap: a third-base change is silent only inside a one-block family; in the UUR block of Leu, UUA to UUU gives Phe.",
+      "topicIds": [
+        "genetic-code"
+      ],
+      "formulaIds": [
+        "bio2-f-genetic-code-codon-space",
+        "bio2-f-genetic-code-synonymous-sequences",
+        "bio2-f-genetic-code-sequence-space"
+      ]
+    },
+    {
+      "id": "bio2-q-genetic-code-3",
+      "question": "A synthetic peptide tag has the one-letter sequence W T H Y E K L (Trp-Thr-His-Tyr-Glu-Lys-Leu) and is followed by a stop codon. (a) Write one DNA sequence that encodes the tag followed by a stop (use the DNA letters T, not U). (b) How many distinct DNA sequences encode exactly this tag, counting all three possible stop codons? (c) How many if the stop codon is fixed in advance as TAA? (d) The construct is 24 nucleotides long. How many bits does one construct carry, how many bits does the peptide itself need, and what fraction of the 4^24 = 2.81 x 10^14 possible 24-mers translate, in a fixed reading frame, to this exact tag? How many random 24-mers must be generated to get one expected hit?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) 5'-TGG ACT CAT TAT GAA AAA CTC TAA-3' (24 nucleotides). (b) 1 x 4 x 2 x 2 x 2 x 2 x 6 x 3 = 1152 distinct DNA sequences. (c) 1 x 4 x 2 x 2 x 2 x 2 x 6 = 384 distinct DNA sequences. (d) One construct carries 24 x 2 = 48 bits while the peptide needs only 7 x log2(20) = 30.3 bits; 1152 of the 2.81 x 10^14 possible 24-mers translate to the tag, a fraction 4.09 x 10^-12, so about 2.44 x 10^11 random 24-mers give one expected hit.",
+      "solutionSteps": [
+        {
+          "text": "Read each residue off the DNA codon table (T in place of U) and add a stop codon.",
+          "math": "\\mathrm{TGG}\\;\\mathrm{ACT}\\;\\mathrm{CAT}\\;\\mathrm{TAT}\\;\\mathrm{GAA}\\;\\mathrm{AAA}\\;\\mathrm{CTC}\\;\\mathrm{TAA}"
+        },
+        {
+          "text": "Count the codons available for each residue: Trp 1, Thr 4, His 2, Tyr 2, Glu 2, Lys 2, Leu 6, stop 3.",
+          "math": "g = 1,\\,4,\\,2,\\,2,\\,2,\\,2,\\,6,\\; g_{\\mathrm{stop}} = 3"
+        },
+        {
+          "text": "Multiply the residue choices; the choices at different positions are independent.",
+          "math": "N_{\\mathrm{pep}} = 1 \\times 4 \\times 2 \\times 2 \\times 2 \\times 2 \\times 6 = 384"
+        },
+        {
+          "text": "Add the stop codon as one more factor of 3, or drop it if the stop is prescribed.",
+          "math": "N_{\\mathrm{DNA}} = 384 \\times 3 = 1152,\\; N_{\\mathrm{fixed\\ stop}} = 384"
+        },
+        {
+          "text": "Convert to bits: 2 bits per nucleotide for DNA, log2(20) = 4.32 bits per residue for the peptide.",
+          "math": "24 \\times 2 = 48\\;\\text{bits},\\; 7 \\log_2 20 = 30.3\\;\\text{bits}"
+        },
+        {
+          "text": "Take the tag's share of the 24-nucleotide space and invert it for the library size.",
+          "math": "\\frac{1152}{4^{24}} = \\frac{1152}{2.81 \\times 10^{14}} = 4.09 \\times 10^{-12},\\; \\frac{2.81 \\times 10^{14}}{1152} = 2.44 \\times 10^{11}"
+        }
+      ],
+      "note": "Traps: forgetting the stop factor 3 (1152 versus 384), using 4 codons per residue as if the code were non-degenerate (Trp has 1, Leu 6), and writing RNA letters in a DNA answer. Skill: turning a codon-table lookup into a screening budget.",
+      "topicIds": [
+        "genetic-code"
+      ],
+      "formulaIds": [
+        "bio2-f-genetic-code-synonymous-sequences",
+        "bio2-f-genetic-code-sequence-space"
+      ]
+    },
+    {
+      "id": "bio2-q-genetic-code-4",
+      "question": "A company builds a random library in which every construct is 30 nucleotides long and is read in one fixed frame as 9 codons for a peptide plus 1 stop codon. The whole library space holds 4^30 = 1.15 x 10^18 constructs, of which 61^9 x 3 = 3.51 x 10^16 (3.04 %) translate into a full 9-residue peptide; the peptide space itself is 20^9 = 5.12 x 10^11. (a) Why is the DNA space 2.25 x 10^6 times larger than the peptide space, and how much of that factor comes from codon redundancy versus the free stop slot? (b) Where do the other 97 % of the library go, i.e. which constructs fail to give a 9-residue peptide? (c) On average how many constructs encode one peptide, and how does that average hide the fact that some peptides are extremely rare? How many constructs must be screened before the rarest 9-residue peptide appears even once?",
+      "type": "Interpretation",
+      "difficulty": "hard",
+      "answer": "(a) 4^30/20^9 = (64/20)^9 x 64 = 3.2^9 x 64 = 2.25 x 10^6: each residue slot offers 64 triplets but only 20 residues (3.52 x 10^4 in total, the redundancy of the code) and the tenth triplet may be anything in the DNA space (factor 64) while the peptide space counts no stop meaning. (b) About 35 % of constructs contain a stop codon inside the first 9 triplets, truncating the peptide, and 95 % do not end in a stop at all: the fraction that yields a 9-residue peptide is (61/64)^9 x 3/64 = 3.04 %, so 96.96 % fail. (c) On average (61/20)^9 x 3 = 6.85 x 10^4 constructs encode one peptide, but the average is taken over peptides weighted by their codon counts: a peptide of nine Trp residues has one codon combination and so is encoded by only 3 constructs, meaning 4^30/3 = 3.8 x 10^17 constructs must be screened to see it once.",
+      "solutionSteps": [
+        {
+          "text": "Ratio the two spaces and split the factor: each residue slot offers 4^3 = 64 triplets for 20 residues, and the tenth triplet is unconstrained.",
+          "math": "\\frac{4^{30}}{20^{9}} = \\left(\\frac{64}{20}\\right)^{9} \\times 64 = 3.2^{9} \\times 64 = 2.25 \\times 10^{6}"
+        },
+        {
+          "text": "Find the fraction that gives a complete peptide: nine sense codons and a stop in the tenth slot.",
+          "math": "\\left(\\frac{61}{64}\\right)^{9} \\times \\frac{3}{64} = 0.0304 \\;\\Rightarrow\\; 96.96\\%\\;\\text{fail}"
+        },
+        {
+          "text": "Split the failures into the two causes: an internal stop truncates the peptide, and a sense codon in the tenth slot means no proper termination.",
+          "math": "1 - \\left(\\frac{61}{64}\\right)^{9} = 35.0\\%\\;\\text{internal stop},\\; 1 - \\frac{3}{64} = 95.3\\%\\;\\text{no terminal stop}"
+        },
+        {
+          "text": "Average the constructs per peptide: the 61 sense codons are shared by 20 residues, and the stop codon adds a factor 3.",
+          "math": "\\overline{N} = \\left(\\frac{61}{20}\\right)^{9} \\times 3 = 3.05^{9} \\times 3 = 6.85 \\times 10^{4}"
+        },
+        {
+          "text": "Find the extreme case: the peptide spelled by the fewest codons is nine Trp residues, with one codon combination and 3 stops.",
+          "math": "N_{\\mathrm{Trp}_9} = 1 \\times 3 = 3,\\; \\frac{4^{30}}{3} = 3.8 \\times 10^{17}"
+        }
+      ],
+      "note": "Traps: comparing DNA and protein spaces at the same length (one 9-residue peptide needs 30 nucleotides, not 9), and counting the stop as a 20th meaning in the peptide space. Skill: reading a sequence space as a screening budget, and seeing that an average hides a long tail.",
+      "topicIds": [
+        "genetic-code"
+      ],
+      "formulaIds": [
+        "bio2-f-genetic-code-sequence-space",
+        "bio2-f-genetic-code-codon-space"
+      ]
+    }
+  ]
+}

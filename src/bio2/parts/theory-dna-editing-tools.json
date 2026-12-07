@@ -1,0 +1,121 @@
+{
+  "theory": [
+    {
+      "topicId": "dna-editing-tools",
+      "title": "Recombinant DNA, cloning vectors and CRISPR-Cas",
+      "blocks": [
+        {
+          "type": "p",
+          "html": "Deliberate genetic engineering has to do six things, and slides bio2 p-64–65 list them: insert, delete, sequence, cut and paste, deliver the DNA into cells and verify it, and make it replicate alongside the host genome. The edit is drawn as two colour strips of equal length — <em>Original sequence</em> above, <em>New sequence</em> below, about 15 coloured base blocks each — with the same blocks reordered and one block black rather than a base colour; the base letters are too small to read, so what survives is the shape of the edit, not the sequence. The list is illustrated with a DNA-origami model (a folded coloured tile sheet crossed by pale scaffold helices) with no caption or labels. Two prerequisites feed in: PCR (previous topic) makes the pieces you paste, and the lac operon (previous topic) supplies the <em>lacZ</em> gene you will break in the vector."
+        },
+        {
+          "type": "figure",
+          "html": "<figure><svg viewBox=\"0 0 460 92\" role=\"img\" aria-label=\"Bacterial DNA cut with restriction enzymes, a gene of interest inserted into a plasmid vector and joined by ligase into a recombinant plasmid built in vitro\" style=\"width:100%;height:auto\"><rect x=\"2\" y=\"18\" width=\"72\" height=\"30\" rx=\"6\" fill=\"#e8eef4\" stroke=\"#7d8b99\"/><text x=\"38\" y=\"30\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1d2733\">Bacterial</text><text x=\"38\" y=\"43\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1d2733\">DNA</text><path d=\"M78 33 H98\" stroke=\"#55606b\" stroke-width=\"2.5\"/><polygon points=\"98,28 108,33 98,38\" fill=\"#55606b\"/><g stroke=\"#c2621a\" stroke-width=\"3\" fill=\"none\"><path d=\"M112 14 l13 20\"/><path d=\"M125 14 l-13 20\"/></g><text x=\"118\" y=\"54\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1d2733\">cut</text><circle cx=\"166\" cy=\"33\" r=\"20\" fill=\"none\" stroke=\"#d8a33c\" stroke-width=\"7\"/><path d=\"M166 13 A20 20 0 0 1 182 45\" fill=\"none\" stroke=\"#2f8f9d\" stroke-width=\"7\"/><text x=\"166\" y=\"72\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1d2733\">Vector + gene of interest</text><path d=\"M192 33 H214\" stroke=\"#55606b\" stroke-width=\"2.5\"/><polygon points=\"214,28 224,33 214,38\" fill=\"#55606b\"/><rect x=\"230\" y=\"18\" width=\"52\" height=\"30\" rx=\"6\" fill=\"#f6e3cf\" stroke=\"#c2621a\"/><text x=\"256\" y=\"37\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1d2733\">Ligase</text><path d=\"M286 33 H308\" stroke=\"#55606b\" stroke-width=\"2.5\"/><polygon points=\"308,28 318,33 308,38\" fill=\"#55606b\"/><circle cx=\"356\" cy=\"33\" r=\"21\" fill=\"none\" stroke=\"#d8a33c\" stroke-width=\"7\"/><path d=\"M356 12 A21 21 0 0 1 356 54\" fill=\"none\" stroke=\"#2f8f9d\" stroke-width=\"7\"/><text x=\"356\" y=\"72\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1d2733\">Recombinant plasmid</text><text x=\"424\" y=\"30\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1d2733\">in vitro</text><text x=\"424\" y=\"44\" text-anchor=\"middle\" font-size=\"9\" fill=\"#55606b\">outside the cell</text></svg></figure>",
+          "caption": "Slide bio2 p-66, the isolation of recombinant DNA: <em>Bacterial DNA</em> → <em>Cut with Restriction enzymes</em> → a scissors with <em>Fragments & recombinant DNA are obtained</em> → <em>Vector 1</em> or <em>Vector 2</em> (the slide separates them with the word OR) → <em>Vector 1 + Vector 2</em> → ligase icons → a double-stranded segment carrying two boxes labelled <em>gene</em> → a circular plasmid marked <em>In vitro (performed outside the cell, synthetically)</em>. The label over the double-stranded segment appears to read “HMH gene” but is not fully legible."
+        },
+        {
+          "type": "p",
+          "html": "“Cut and paste” is literal. A type-II restriction enzyme recognises a specific short sequence and cuts there: on the vector map of bio2 p-68, <em>BamHI</em> and <em>HindIII</em> are drawn as short red blocks. BamHI cuts 5′-GGATCC-3′ and HindIII 5′-AAGCTT-3′ in a staggered way that leaves single-stranded 5′ overhangs. Cut the insert and the vector with the same enzyme and the overhangs are complementary, so the two pieces base-pair and anneal; DNA ligase then seals the nicks in the sugar-phosphate backbone. The slide's argument for why this works outside a cell is that the cell already runs the same chemistry: its ligase joins Okazaki fragments on the lagging strand during replication (p-67 — helicase at the fork, polymerase making the fragments, 5′→3′ synthesis from NTPs)."
+        },
+        {
+          "type": "details",
+          "title": "Joining two DNA ends: the chemistry behind the slide",
+          "html": "The p-67 diagram draws two beaded chains with yellow <em>NTP</em> circles and a red curved arrow marking the condensation step: the growing chain's 3′-OH attacks the incoming nucleotide's 5′-phosphate and a phosphodiester bond forms — the same linkage seen in polymerisation. The ligation step differs in one respect: there is no template and no dNTP to add, so ligase must seal a pre-existing nick between a 3′-OH and a 5′-phosphate, using the energy of an adenylated intermediate rather than of triphosphate hydrolysis. Watch the slide's heading: it prints “Lipases facilitate formation of intact DNA strands by catalysing the formation of phosphodiester bonds”. Lipases hydrolyse ester bonds; ligases make them. The caption has it right: “DNA ligases link up fragments to form a connected DNA strand.”"
+        },
+        {
+          "type": "equation",
+          "latex": "N_{\\mathrm{sites}} \\approx \\frac{N}{4^{n}} \\qquad \\text{with } 4^{6} = 4096\\text{ bp per site for a 6-cutter}",
+          "caption": "Why a 6-cutter is rare enough to be usable. A type-II enzyme needs n specific bases in a row; if the sequence were random with 4 equally likely bases, a match at any given position has probability 4^-n, so a 6-cutter cuts on average once per 4096 bp. The assumption is the catch — real genomes are not random — which is why vectors are engineered to carry one chosen site, a multiple cloning site (MCS), for the insert. The slide's caption names the MCS explicitly."
+        },
+        {
+          "type": "table",
+          "head": ["Feature on the plasmid map (bio2 p-68)", "Job it does"],
+          "rows": [
+            ["lacI", "Repressor of the vector's own lac operator; keeps lacZ quiet until induction"],
+            ["lacZ (with its promoter)", "The blue-white reporter — an insert landing in the cloning site disrupts it"],
+            ["M13", "Sequencing primer-binding site beside the cloning site"],
+            ["BamHI", "Restriction site drawn as a red block; the cut/insertion site"],
+            ["HindIII", "Second restriction site on the map"],
+            ["Origin of replication (ori)", "Where plasmid replication starts, so the vector copies itself in the host"],
+            ["Ampicillin resistance gene (AmpR)", "Selectable marker — only cells that took up the plasmid survive on ampicillin"],
+            ["Tetracycline resistance (tetR)", "Second selectable marker on the same ring"],
+            ["Pol I", "DNA polymerase I, marked on the map"],
+            ["Restriction sites for insertion enzymes", "The dashed segment called out as where the insert goes"]
+          ],
+          "caption": "The annotated plasmid map on slide bio2 p-68. The promoter/lacZ label above the ring is too small to read, so the lacZ entry comes from the second map and the screening table; the two stacked maps at the right show the same circle before and after insertion, with a red segment at the BamHI position in both."
+        },
+        {
+          "type": "p",
+          "html": "Selection is two independent filters, not one. The vector carries selectable antibiotic-resistance markers, so plating on ampicillin keeps only cells that took up a plasmid at all; the slide's caption states the funnel — most bacteria take up no DNA, and of those that do, only a small fraction take up recombinant DNA. The second filter is blue-white screening. The vector's <em>lacZ</em> sits under its own lac promoter/operator with <em>lacI</em> on the same ring: the same operon machinery covered in the gene-regulation topic. An empty vector keeps <em>lacZ</em> intact, makes β-galactosidase and cleaves the chromogenic substrate in the plate to give blue colonies; an insert landing in the cloning site disrupts <em>lacZ</em>, so no enzyme, no blue product, white colonies. The slide shows the outcome as a photograph of a circular agar plate with a cloudy lawn and a paler cleared halo; it never states how many colonies are blue and how many white."
+        },
+        {
+          "type": "table",
+          "head": ["What the cell took up", "Growth on ampicillin", "lacZ", "Colony"],
+          "rows": [
+            ["Nothing", "No", "—", "No colony"],
+            ["Empty vector (ligated without an insert)", "Yes", "Intact", "Blue"],
+            ["Recombinant plasmid with the insert", "Yes", "Disrupted by the insert", "White"]
+          ],
+          "caption": "Reconstructed from slide bio2 p-68: the slide's own four-column table is too small to read cell by cell, but the pairing it does make legible is Resistant / Blue / White, which reconstructs as above."
+        },
+        {
+          "type": "p",
+          "html": "Delivery is the competence step. The slide names two routes: temperature shock for bacteria and electroporation for eukaryotes, both of which open the membrane so DNA can enter. What happens next has two branches, drawn as two schematics on bio2 p-69. Circular plasmid DNA is taken up episomally — the left schematic runs plasmid → uptake → expression → a daughter cell still carrying the plasmid — and the new DNA is propagated independently of the chromosome. Linear DNA can integrate into the chromosome, which the right schematic shows as a short branch labelled <em>Low frequency</em>; once integrated, the new DNA is propagated as an integral part of the chromosome. Both routes end in protein expression, because the vector carries its own origin of replication and a promoter."
+        },
+        {
+          "type": "equation",
+          "latex": "N_{\\mathrm{colonies}} = N_{\\mathrm{cells}} \\cdot p_{\\mathrm{uptake}} \\cdot p_{\\mathrm{recombinant}}",
+          "caption": "The funnel the slide caption describes, written out: the colonies you can pick are the product of how many cells you plated, how many took up any plasmid, and how many of those took up a recombinant plasmid. Antibiotic selection removes the second factor; blue-white screening separates the third. Neither tells you the insert is right — the “verify” requirement on p-65 still needs sequencing or a colony PCR."
+        },
+        {
+          "type": "p",
+          "html": "CRISPR/Cas9 is a bacterial immune system turned into a tool. Slide bio2 p-70 lays the mechanism out in one left-to-right chain in <em>Streptococcus pyogenes</em>, an adaptive immune system: the genome carries a CRISPR array of repeats with spacers between them (spacers = DNA captured from earlier invaders) next to a <em>Cas operon</em>; the array is transcribed into pre-crRNA, still carrying its repeat structure and a hairpin; it is matured into crRNA plus tracrRNA, which are loaded into Cas9; the complex then scans DNA for a PAM-adjacent match to its guide and cuts, leaving a displaced strand. Cas9's two nuclease domains are named on the diagram — HNH and RuvC — with the catalytic residues D10 and D14 marked on the protein body, and the target duplex carries “ATG” mid-strand with 5′ and 3′ ends labelled. Slide p-71 draws Cas9 as a C-shaped body (nuclease lobe and other domain) clamped round the DNA with the gRNA threaded through, one cleavage mark at the intended site and a red “Off target” arrow pointing away."
+        },
+        {
+          "type": "figure",
+          "html": "<figure><svg viewBox=\"0 0 460 116\" role=\"img\" aria-label=\"Five stages from the CRISPR array to cleavage of a PAM-adjacent target: array with spacers and Cas operon, pre-crRNA hairpin, mature crRNA and tracrRNA, the Cas9 complex, and the cut target\" style=\"width:100%;height:auto\"><rect x=\"8\" y=\"10\" width=\"64\" height=\"5\" rx=\"2\" fill=\"#8a94a0\"/><rect x=\"10\" y=\"20\" width=\"12\" height=\"11\" rx=\"2\" fill=\"#2f8f9d\"/><rect x=\"26\" y=\"20\" width=\"12\" height=\"11\" rx=\"2\" fill=\"#2f8f9d\"/><rect x=\"42\" y=\"20\" width=\"12\" height=\"11\" rx=\"2\" fill=\"#2f8f9d\"/><rect x=\"58\" y=\"20\" width=\"12\" height=\"11\" rx=\"2\" fill=\"#2f8f9d\"/><text x=\"40\" y=\"46\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1d2733\">CRISPR array</text><text x=\"40\" y=\"58\" text-anchor=\"middle\" font-size=\"9\" fill=\"#55606b\">spacers</text><path d=\"M10 76 h13\" stroke=\"#c2621a\" stroke-width=\"2.5\"/><polygon points=\"23,72 23,80 30,76\" fill=\"#c2621a\"/><path d=\"M32 76 h13\" stroke=\"#c2621a\" stroke-width=\"2.5\"/><polygon points=\"45,72 45,80 52,76\" fill=\"#c2621a\"/><path d=\"M54 76 h13\" stroke=\"#c2621a\" stroke-width=\"2.5\"/><polygon points=\"67,72 67,80 74,76\" fill=\"#c2621a\"/><text x=\"40\" y=\"94\" text-anchor=\"middle\" font-size=\"9\" fill=\"#55606b\">Cas operon</text><path d=\"M118 22 V44 a10 10 0 1 0 20 0 V22\" fill=\"none\" stroke=\"#6b4fa0\" stroke-width=\"2.5\"/><rect x=\"106\" y=\"62\" width=\"44\" height=\"9\" rx=\"2\" fill=\"#cfe0ea\"/><path d=\"M118 62 V71 M132 62 V71\" stroke=\"#6b4fa0\" stroke-width=\"1.6\"/><text x=\"128\" y=\"88\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1d2733\">pre-crRNA</text><text x=\"128\" y=\"102\" text-anchor=\"middle\" font-size=\"9\" fill=\"#55606b\">hairpin, repeats</text><path d=\"M196 26 h40\" stroke=\"#6b4fa0\" stroke-width=\"3\"/><path d=\"M200 38 h36\" stroke=\"#2f8f9d\" stroke-width=\"3\"/><text x=\"216\" y=\"58\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1d2733\">crRNA</text><text x=\"216\" y=\"70\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1d2733\">tracrRNA</text><ellipse cx=\"304\" cy=\"40\" rx=\"28\" ry=\"19\" fill=\"#9aa5b1\"/><path d=\"M276 40 h56\" stroke=\"#6b4fa0\" stroke-width=\"2.5\"/><text x=\"304\" y=\"78\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1d2733\">Cas9 complex</text><text x=\"304\" y=\"91\" text-anchor=\"middle\" font-size=\"9\" fill=\"#55606b\">HNH, RuvC, D10, D14</text><path d=\"M360 32 h74 M360 42 h74\" stroke=\"#3f7a34\" stroke-width=\"2\"/><text x=\"376\" y=\"26\" text-anchor=\"middle\" font-size=\"9\" fill=\"#3f7a34\">ATG</text><path d=\"M392 26 V48\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><rect x=\"416\" y=\"27\" width=\"26\" height=\"20\" rx=\"3\" fill=\"#d8a33c\"/><text x=\"429\" y=\"41\" text-anchor=\"middle\" font-size=\"9\" fill=\"#1d2733\">PAM</text><text x=\"398\" y=\"66\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1d2733\">target site</text><text x=\"398\" y=\"79\" text-anchor=\"middle\" font-size=\"9\" fill=\"#c0392b\">Cas9 cuts here</text></svg></figure>",
+          "caption": "The five-stage chain of slide bio2 p-70, left to right: CRISPR array (repeats with spacers, beside the Cas operon) → pre-crRNA (hairpin plus repeat/spacer blocks) → mature crRNA + tracrRNA → the Cas9 complex, with HNH and RuvC labelled and the catalytic residues D10 and D14 marked on the body → a target duplex with 5′/3′ ends, “ATG” mid-strand, the adjacent PAM and the red cut mark. The gene names inside the Cas operon are not legible."
+        },
+        {
+          "type": "equation",
+          "latex": "p_{\\mathrm{match}} = \\left(\\frac{1}{4}\\right)^{20}\\left(\\frac{1}{4}\\right)^{2} = 4^{-22} = 2^{-44} \\approx 6 \\cdot 10^{-14}",
+          "caption": "How specific is a guide? Cas9 is given a 20-nt protospacer and needs an NGG PAM immediately next to it, so 22 positions must be specified; with 4 equally likely bases that is p = (1/4)^22 = 2^-44, and at the module's 2 bits per nucleotide a 20-nt guide is 40 bits of specification. Real specificity is worse than 2^-44: mismatches in the PAM-distal half of the protospacer are tolerated and it is mainly the PAM-proximal seed region that must match — which is why off-target cuts appear, as the red “Off target” arrow on slide bio2 p-71."
+        },
+        {
+          "type": "list",
+          "title": "What CRISPR/Cas is used for (bio2 p-71 to p-75)",
+          "items": [
+            "Basic research: disease models, gene editing and gene silencing; by delivering Cas9 plus guide RNAs into a cell, the genome can be cut at any desired location, relatively quickly.",
+            "Diagnostics and therapeutics: cancer, sickle cell disease, HIV, blindness, cystic fibrosis — many such diseases trace to a single point mutation, often just 1 wrong amino acid.",
+            "Generating GMOs.",
+            "The first approvals: on 8 December 2023 the US FDA approved the first cell-based gene therapies for sickle cell disease — Casgevy and Lyfgenia — for patients 12 years and older. Casgevy is the first approved treatment to use novel genome-editing technology.",
+            "The recognition: the 2020 Nobel Prize in Chemistry to Emmanuelle Charpentier and Jennifer A. Doudna. The slide's phrase for what they made possible is “the democratization of genetic engineering”."
+          ]
+        },
+        {
+          "type": "details",
+          "title": "Germline editing and the He Jiankui case",
+          "html": "The line the lecture draws is somatic versus germline: editing a patient's own cells to treat their disease proceeds, editing an embryo is ethically blocked. The case that made the line concrete is slide bio2 p-75. The naturally occurring <em>CCR5 delta 32</em> loss-of-function variant disables one of the mechanisms by which HIV enters a cell, and exists naturally in some people. He Jiankui deliberately introduced it into human embryos. His post at Southern University of Science and Technology in Shenzhen was terminated on 21/12/2019 and he was sentenced to 3 years jail on 30/12/2019. The slide raises the two larger risks: rogue biotechnology and novel bioweapons. The article crop beside it carries the headline “Gene edits to CRISPR babies might have shortened their life expectancy” — an edit that works in principle can still fail in a whole organism."
+        },
+        {
+          "type": "note",
+          "title": "What the examiner asks",
+          "variant": "exam",
+          "html": "Q17 — what is CRISPR-Cas and what is it used for — is the only exam item on this material, but the whole recombinant-DNA half is slide-only. A full answer should cover: (i) definition — a site-directed double-stranded break made by Cas9 using a guide RNA, borrowed from an adaptive bacterial immune system, that needs a PAM and requires you to know the target sequence; (ii) the Nobel Prize, 2020 Chemistry, Charpentier and Doudna; (iii) applications — gene editing and gene regulation in many species, disease models and silencing, diagnostics and therapeutics (cancer, sickle cell, HIV, blindness, cystic fibrosis), GMOs; (iv) the approvals — Casgevy and Lyfgenia, 8 December 2023, patients 12 years and older, Casgevy the first approved treatment using novel genome-editing technology; (v) the ethics — somatic editing licensed, germline and embryo editing blocked (He Jiankui, CCR5 delta 32, post terminated 21/12/2019, 3 years jail on 30/12/2019); (vi) the mechanics of the older route — restriction enzymes, ligase, a vector with ori + selectable marker + MCS, blue-white screening, then transformation (temperature shock in bacteria, electroporation in eukaryotes)."
+        },
+        {
+          "type": "note",
+          "title": "Classic mistakes",
+          "variant": "mistake",
+          "html": "<ul><li>Calling the vector's own marker genes the gene of interest: AmpR and tetR select; the insert is what you cloned.</li><li>Reversing blue and white: Blue = empty vector with intact lacZ; White = recombinant with lacZ disrupted by the insert.</li><li>Thinking antibiotic resistance proves the insert is correct — it only proves a plasmid is present. Verify by sequencing or colony PCR.</li><li>Believing the slide's heading on p-67: it prints “Lipases”. Lipases hydrolyse ester bonds; ligases form phosphodiester bonds.</li><li>Reading the poll slides as votes: all four gene-editing options print 89.89% (and all four operon options 80.88%) although the drawn bar fills are visibly unequal — a Vevox rendering artefact, 280138 participants, session ID 167-685-738.</li><li>Confusing molecular cloning with cloning an organism — the p-66 caption flags Dolly explicitly.</li><li>Thinking the Cas9 cut is random: the guide sequence and an adjacent NGG PAM are both required, the cut lands a fixed distance upstream of the PAM, and off-target cutting is a real, shown failure mode.</li></ul>"
+        },
+        {
+          "type": "note",
+          "title": "Key idea",
+          "variant": "key",
+          "html": "Recombinant DNA is a cut-and-paste plus a screen: cut both pieces with the same restriction enzyme, let the sticky ends anneal, seal with ligase, put the recombinant plasmid into a cell, select it with its marker genes, then verify it. CRISPR/Cas9 replaces the cut-and-paste with a programmable, addressable cut — the same idea, made cheap, precise and usable in any species, which is what the 2020 Nobel Prize and the Casgevy approval mark. It hands the next topic its tool: the engineered cells that become cell factories (insulin, washing enzymes) are built with exactly these methods."
+        }
+      ]
+    }
+  ]
+}

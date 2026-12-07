@@ -1,0 +1,133 @@
+{
+  "formulas": [
+    {
+      "id": "bio5-f-antibiotics-and-resistance-log-reduction",
+      "name": "Log reduction of a bacterial kill (log10 CFU)",
+      "priority": "high",
+      "latex": "R = \\log_{10}\\left(\\frac{N_0}{N(t)}\\right) = k t \\quad \\text{and} \\quad N(t) = N_0 \\cdot 10^{-k t}",
+      "summary": "Computes how many orders of magnitude of viable bacteria an antibiotic killed (R is the log10 of the fold change) and how many survive at time t.",
+      "variables": [
+        {"symbol": "N_0", "name": "initial viable count", "unit": "cells", "description": "Viable cells (CFU) in the sample before the antibiotic is added."},
+        {"symbol": "N(t)", "name": "surviving viable count", "unit": "cells", "description": "Viable cells (CFU) remaining after exposure for time t."},
+        {"symbol": "R", "name": "log reduction", "unit": "1", "description": "Orders of magnitude by which the population fell; R = 3 means a 1000-fold kill."},
+        {"symbol": "k", "name": "killing rate constant", "unit": "1/h", "description": "First-order rate constant of the exponential killing phase."},
+        {"symbol": "t", "name": "exposure time", "unit": "h", "description": "Time the antibiotic has been in contact with the culture."}
+      ],
+      "whenToUse": "Whenever a question gives CFU counts before and after an antibiotic exposure and asks how many logs were killed, or asks you to separate resistance (growth at high drug concentration) from tolerance or persistence (survival without a rise in MIC).",
+      "recognise": ["log reduction, log kill, 'how many logs'", "CFU before and after, colony counts, survival curve", "kill curve, time-kill experiment", "resistance vs tolerance, persisters, MDK"],
+      "rearrangements": [
+        {"for": "R", "latex": "R = \\log_{10}\\left(\\frac{N_0}{N}\\right)", "note": "log reduction straight from two colony counts"},
+        {"for": "N(t)", "latex": "N(t) = N_0 \\cdot 10^{-k t}", "note": "survivors at time t from the starting count and the killing rate"},
+        {"for": "k", "latex": "k = \\frac{R}{t}", "note": "killing rate constant when the log reduction and the time are known"}
+      ],
+      "assumptions": [
+        "N and N0 are viable counts (CFU) from the same dilution and plating series.",
+        "The fall in CFU means cells were killed, not merely growth-inhibited and then outgrown.",
+        "k is constant over the interval, i.e. killing is exponential; a plateau at the end of the curve (the persister tail) is not described by the single-exponential model.",
+        "The counts are precise enough that N0/N keeps two significant figures."
+      ],
+      "workedExample": {
+        "question": "A culture contains 8.0 x 10^8 viable cells (CFU) when the antibiotic is added at t = 0; after 5 h only 4.5 x 10^5 CFU are left. How many log reductions have occurred, what fraction survived, and what is k?",
+        "steps": [
+          "Ratio: N0/N = (8.0 x 10^8)/(4.5 x 10^5) = 1.78 x 10^3, i.e. a 1778-fold kill",
+          "Log reduction: R = log10(1.78 x 10^3) = log10(1.78) + 3 = 0.25 + 3 = 3.25 logs",
+          "Fraction surviving: N/N0 = 1/1778 = 5.6 x 10^-4 (0.056 %); check 4.5 x 10^5 / 8.0 x 10^8 = 5.6 x 10^-4",
+          "k = R/t = 3.25 / 5 h = 0.65 h^-1"
+        ],
+        "answer": "R = 3.25 log reductions (a 1778-fold kill); 5.6 x 10^-4 of the population survived (0.056 %); k = 0.65 h^-1."
+      },
+      "commonMistakes": [
+        "Reading a log reduction as a fold change: 3.25 logs is a 10^3.25 = 1778-fold kill, not a 3.25-fold kill.",
+        "Subtracting raw CFU counts: subtract the log10 values (8.90 - 5.65 = 3.25) or take log10 of the ratio.",
+        "Calling the surviving tail resistance: in the persister experiment log10 CFU fell only about 2.7 (8.0 -> 5.35) by t = 5 h and then plateaued at about 5.4-5.5; those cells are tolerant, not resistant.",
+        "Ignoring dilutions: N0 and N must come from the same dilution series."
+      ],
+      "topicIds": ["antibiotics-and-resistance"]
+    },
+    {
+      "id": "bio5-f-antibiotics-and-resistance-resistance-lag",
+      "name": "Resistance lag: years from commercialisation to first reported resistance",
+      "priority": "high",
+      "latex": "\\Delta t = t_{\\mathrm{res}} - t_{\\mathrm{launch}}",
+      "summary": "Computes the number of years between an antibiotic class reaching the market and the first report of resistance to it.",
+      "variables": [
+        {"symbol": "t_{\\mathrm{launch}}", "name": "commercialisation year", "unit": "1", "description": "Calendar year in which the class was commercialised (1942 for penicillin, 1985 for carbapenems)."},
+        {"symbol": "t_{\\mathrm{res}}", "name": "year of first reported resistance", "unit": "1", "description": "Calendar year of the first report of a resistant isolate to that class."},
+        {"symbol": "\\Delta t", "name": "resistance lag", "unit": "1", "description": "Years between launch and first reported resistance; negative when resistance was already reported when the drug was launched."}
+      ],
+      "whenToUse": "When a question refers to the p-63 timeline (launch years versus first reported resistance) and asks for the time lag, the spread of lags, or which classes were already compromised at launch.",
+      "recognise": ["years between launch and resistance", "commercialisation vs first resistance", "golden age of discovery / post-antibiotic era timeline", "table of antibiotic classes with two year columns"],
+      "rearrangements": [
+        {"for": "t_{\\mathrm{res}}", "latex": "t_{\\mathrm{res}} = t_{\\mathrm{launch}} + \\Delta t", "note": "the year resistance appears after a given lag"},
+        {"for": "t_{\\mathrm{launch}}", "latex": "t_{\\mathrm{launch}} = t_{\\mathrm{res}} - \\Delta t", "note": "recovering the launch year from the resistance year and the lag"}
+      ],
+      "assumptions": [
+        "Both dates belong to the same antibiotic class and the same example drug.",
+        "Years are read as the integers printed on the p-63 timeline.",
+        "'First reported resistance' is the first published report, not the date the gene was sequenced.",
+        "The lag describes the class on average; individual drugs and pathogens can differ."
+      ],
+      "workedExample": {
+        "question": "From the p-63 table: what is the lag for carbapenems (imipenem, 1985 / 1993) and for fluoroquinolones (ciprofloxacin, 1987 / 1985), and what does each sign mean?",
+        "steps": [
+          "Carbapenems: lag = 1993 - 1985 = 8 years",
+          "Fluoroquinolones: lag = 1985 - 1987 = -2 years",
+          "Reading: carbapenems were used for 8 years before resistance appeared; fluoroquinolones were launched into a population that already carried resistant bacteria."
+        ],
+        "answer": "Carbapenem lag = 8 years; fluoroquinolone lag = -2 years, i.e. resistance predates launch."
+      },
+      "commonMistakes": [
+        "Assuming resistance always follows launch: aminoglycosides (1945 vs 1946), phenolics (1948 vs 1949) and fluoroquinolones (1985 vs 1987) were reported resistant at or before commercialisation (the p-63 table also gives tetracyclines 1952 vs 1950).",
+        "Taking the absolute value: the sign carries the message, since a negative lag means resistance was already present.",
+        "Quoting one 'average lag': over the 13 classes on p-63 the median lag is 1 year and the mean +1.5 years, but the spread runs from -2 years (tetracyclines, fluoroquinolones) to +8 years (carbapenems).",
+        "Reading the two years off the wrong side of the axis: commercialisation is above the axis, first reported resistance below it."
+      ],
+      "topicIds": ["antibiotics-and-resistance"]
+    },
+    {
+      "id": "bio5-f-antibiotics-and-resistance-ks-condensation",
+      "name": "KS-catalysed decarboxylative Claisen condensation (polyketide chain extension)",
+      "priority": "medium",
+      "latex": "\\mathrm{Chain}_n{-}\\mathrm{SCoA} + \\mathrm{HOOC{-}CH(CH_3){-}C(=O){-}SCoA} \\xrightarrow{\\mathrm{KS}} \\mathrm{Chain}_{n+2}{-}\\mathrm{SCoA} + \\mathrm{CO_2} + \\mathrm{CoA{-}SH}",
+      "summary": "States the stoichiometry of one ketosynthase step: one extender is condensed onto the chain, releasing one CO2 and one CoA-SH while the chain index rises by two.",
+      "variables": [
+        {"symbol": "\\mathrm{Chain}_n{-}\\mathrm{SCoA}", "name": "chain thioester (substrate)", "unit": "mol", "description": "The growing polyketide chain carried on the ACP thioester, n carbons long, that enters the KS active site."},
+        {"symbol": "\\mathrm{HOOC{-}CH(CH_3){-}C(=O){-}SCoA}", "name": "(2S)-methylmalonyl-CoA extender", "unit": "mol", "description": "The extender unit loaded by the AT domain and decarboxylated during the condensation."},
+        {"symbol": "\\mathrm{Chain}_{n+2}{-}\\mathrm{SCoA}", "name": "extended chain thioester (product)", "unit": "mol", "description": "The chain after one condensation, two carbons longer and still thioester-bound to the carrier."},
+        {"symbol": "\\mathrm{CO_2}", "name": "carbon dioxide released", "unit": "mol", "description": "The carboxyl carbon of the extender, expelled in the decarboxylative step."},
+        {"symbol": "\\mathrm{CoA{-}SH}", "name": "free coenzyme A", "unit": "mol", "description": "CoA released from the ACP carrier with its thiol proton; the AT domain reloads it with a new extender."},
+        {"symbol": "n", "name": "chain carbon number", "unit": "1", "description": "Number of carbons carried by the chain before the condensation."},
+        {"symbol": "\\mathrm{KS}", "name": "ketosynthase domain", "unit": "1", "description": "The condensing catalytic domain of each module that performs the decarboxylative Claisen reaction."}
+      ],
+      "whenToUse": "When asked how the modular polyketide synthase builds the erythromycin backbone: how many extensions happen, how many CO2 and CoA-SH are released, and how far the chain grows from the propionyl starter.",
+      "recognise": ["AT KS ACP TE module domains", "starter and extender unit, propionyl-CoA, MeMal-CoA", "decarboxylative Claisen, CO2 released", "6-deoxyerythronolide B / erythromycin assembly line"],
+      "rearrangements": [
+        {"for": "\\mathrm{CO_2}", "latex": "n_{\\mathrm{CO_2}} = n_{\\mathrm{ext}}", "note": "one mole of CO2 (and one of CoA-SH) per mole of extender condensed"},
+        {"for": "n", "latex": "n = n_{\\mathrm{starter}} + 2\\,n_{\\mathrm{ext}}", "note": "chain carbon number after a given number of extender condensations"},
+        {"for": "n_{\\mathrm{ext}}", "latex": "n_{\\mathrm{ext}} = \\frac{n - n_{\\mathrm{starter}}}{2}", "note": "number of condensations needed to reach a given chain length"}
+      ],
+      "assumptions": [
+        "Each module that receives an extender performs exactly one KS condensation, and the AT domain has already loaded that extender onto the ACP.",
+        "The chain index n counts carbons, so one condensation lengthens the chain by two carbons and the third carbon of the extender leaves as CO2 (the p-65 accounting).",
+        "Modules without an extender (the starter module) release no CO2.",
+        "TE cyclisation and release happen after the last condensation and change neither the carbon count nor the CO2 balance."
+      ],
+      "workedExample": {
+        "question": "On the p-65 assembly line Module 1 loads a propionyl-CoA starter (3 carbons) and the extender (2S)-MeMal-CoA is loaded in Modules 3-6, i.e. four condensations. How long is the released chain and how many moles of CO2 and CoA-SH are released per mole of product?",
+        "steps": [
+          "Chain length: n = n_starter + 2 x n_ext = 3 + 2 x 4 = 11 carbons",
+          "CO2: one per condensation, so 4 mol CO2 per mol of product",
+          "CoA-SH: one per condensation, so 4 mol CoA-SH per mol of product"
+        ],
+        "answer": "An 11-carbon polyketide chain (by the p-65 accounting); 4 mol CO2 and 4 mol CoA-SH released per mole of product."
+      },
+      "commonMistakes": [
+        "Forgetting the CO2: the extender's carboxyl carbon does not end up in the chain, so the chain is shorter than the carbons loaded.",
+        "Counting the starter module as an extender load: Module 1 loads propionyl-CoA and releases no CO2.",
+        "Assuming every module takes an extender: on p-65 the extender arrows go into Modules 3-6 only.",
+        "Applying the two-carbon increment to the mature 6-dEB ring: the accounting applies to the chain while it is still on the carrier, before TE cyclises and releases it."
+      ],
+      "topicIds": ["antibiotics-and-resistance"]
+    }
+  ]
+}

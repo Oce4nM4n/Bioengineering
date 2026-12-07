@@ -1,0 +1,136 @@
+{
+  "formulas": [
+    {
+      "id": "bio5-f-microbial-metabolism-redox-free-energy",
+      "name": "Free energy released by a redox reaction",
+      "priority": "high",
+      "latex": "\\Delta G^{\\circ\\prime} = -\\,n F\\,\\Delta E^{\\circ\\prime}",
+      "summary": "Computes the standard biochemical free energy change (kJ/mol) of a redox reaction from the electrons transferred and the reduction-potential gap between donor and acceptor.",
+      "variables": [
+        {"symbol": "\\Delta G^{\\circ\\prime}", "name": "standard Gibbs free energy change", "unit": "kJ/mol", "description": "Energy released (negative) or needed (positive) per mole of reaction at pH 7 and 25 degrees C."},
+        {"symbol": "n", "name": "electrons transferred", "unit": "1", "description": "Moles of electrons moved per mole of reaction, taken from the balanced half-reaction."},
+        {"symbol": "F", "name": "Faraday constant", "unit": "C/mol", "description": "Charge per mole of electrons: 96485 C/mol, i.e. 96.485 kJ per mol per volt."},
+        {"symbol": "\\Delta E^{\\circ\\prime}", "name": "potential gap", "unit": "V", "description": "E°′ of the terminal electron acceptor minus E°′ of the electron donor, at pH 7."}
+      ],
+      "whenToUse": "When you are given reduction potentials for a donor and an acceptor and must rank acceptors, size the energy yield, or explain why an anaerobic acceptor gives less ATP than O2.",
+      "recognise": ["'how much free energy is released when ... is reduced by ...'", "'which terminal electron acceptor gives the largest energy yield?'", "'why do methanogens need a very low-potential electron donor?'"],
+      "rearrangements": [
+        {"for": "\\Delta E^{\\circ\\prime}", "latex": "\\Delta E^{\\circ\\prime} = E^{\\circ\\prime}_{\\text{acceptor}} - E^{\\circ\\prime}_{\\text{donor}}", "note": "Use when you are handed the two half-cell potentials instead of their difference."},
+        {"for": "n", "latex": "n = -\\,\\Delta G^{\\circ\\prime} / (F\\,\\Delta E^{\\circ\\prime})", "note": "Recovers the electron count from a measured free energy and a potential gap."},
+        {"for": "\\Delta E^{\\circ\\prime}", "latex": "\\Delta E^{\\circ\\prime} = -\\,\\Delta G^{\\circ\\prime} / (n F)", "note": "Converts a known free-energy change into the potential gap."}
+      ],
+      "assumptions": [
+        "Both potentials are standard biochemical potentials (E°′) at pH 7, so H+ is not written out.",
+        "n is taken from the balanced half-reactions of the same donor and acceptor pair.",
+        "The reaction is at standard state; in the cell the driving force depends on the actual concentrations."
+      ],
+      "workedExample": {
+        "question": "Methanogens run CO2 + 4 H2 to CH4 + 2 H2O. Using E°′(CO2/CH4) = -0.24 V and E°′(2H+/H2) = -0.41 V at pH 7, how much free energy is released per mole of CH4?",
+        "steps": [
+          "Potential gap: -0.24 V - (-0.41 V) = +0.17 V.",
+          "Balance the half-reactions: CO2 + 8 H+ + 8 e- -> CH4 + 2 H2O and 4 H2 -> 8 H+ + 8 e-, so n = 8 electrons per mole of CH4.",
+          "Delta G = -(8)(96485 C/mol)(0.17 V) = -131219 J/mol, i.e. about -131 kJ/mol."
+        ],
+        "answer": "Delta G°′ = -131 kJ/mol per mole of CH4. With O2 instead (0.82 - (-0.41) = 1.23 V) the same 8 electrons release -949 kJ/mol, about 7 times more."
+      },
+      "commonMistakes": [
+        "Subtracting in the wrong order (donor minus acceptor); a spontaneous redox reaction must give a negative Delta G°′.",
+        "Reporting J/mol instead of kJ/mol: F·Delta E°′ = C·V = J, so divide by 1000.",
+        "Taking n = 2 for CO2 to CH4; the balanced half-reaction moves 8 electrons.",
+        "Ranking acceptors on E°′ alone; the yield is set by the product n·Delta E°′."
+      ],
+      "topicIds": ["microbial-metabolism"]
+    },
+    {
+      "id": "bio5-f-microbial-metabolism-atp-yield",
+      "name": "ATP yield of a metabolic route",
+      "priority": "medium",
+      "latex": "N_{\\mathrm{ATP}} = N_{\\mathrm{SLP}} + a\\,N_{\\mathrm{NADH}} + b\\,N_{\\mathrm{FADH_2}}",
+      "summary": "Adds the ATP from substrate-level phosphorylation to the ATP made by oxidative phosphorylation per NADH and per FADH2, giving the ATP yield of one glucose.",
+      "variables": [
+        {"symbol": "N_{\\mathrm{ATP}}", "name": "total ATP yield", "unit": "molecules", "description": "ATP molecules made from one molecule of glucose by the route."},
+        {"symbol": "N_{\\mathrm{SLP}}", "name": "substrate-level ATP", "unit": "molecules", "description": "ATP made by direct phosphate transfer from a substrate: 2 per glucose in fermentation, 4 in full aerobic oxidation."},
+        {"symbol": "a", "name": "ATP per NADH", "unit": "1", "description": "2.5 in the modern accounting, 3 in the classical one; smaller with anaerobic acceptors."},
+        {"symbol": "N_{\\mathrm{NADH}}", "name": "NADH produced per glucose", "unit": "molecules", "description": "10 per glucose in full aerobic oxidation."},
+        {"symbol": "b", "name": "ATP per FADH2", "unit": "1", "description": "1.5 in the modern accounting, 2 in the classical one; these electrons skip complex I."},
+        {"symbol": "N_{\\mathrm{FADH_2}}", "name": "FADH2 produced per glucose", "unit": "molecules", "description": "2 per glucose in full aerobic oxidation."}
+      ],
+      "whenToUse": "When a question asks how much ATP a microbe gets from glucose (or another substrate) and you know which carriers were reduced, or asks why aerobic respiration beats fermentation.",
+      "recognise": ["'how many ATP per glucose?'", "'why is the ATP yield of aerobic respiration so much higher?'", "'compare the ATP yield of aerobic and anaerobic respiration'"],
+      "rearrangements": [
+        {"for": "N_{\\mathrm{NADH}}", "latex": "N_{\\mathrm{NADH}} = \\left(N_{\\mathrm{ATP}} - N_{\\mathrm{SLP}} - b\\,N_{\\mathrm{FADH_2}}\\right) / a", "note": "Back-calculate how many NADH must be respired to reach a stated ATP yield."},
+        {"for": "N_{\\mathrm{SLP}}", "latex": "N_{\\mathrm{SLP}} = N_{\\mathrm{ATP}} - a\\,N_{\\mathrm{NADH}} - b\\,N_{\\mathrm{FADH_2}}", "note": "Isolates the substrate-level share; it is the whole yield (2 ATP) in fermentation, where no carrier is respired."},
+        {"for": "N_{\\mathrm{FADH_2}}", "latex": "N_{\\mathrm{FADH_2}} = \\left(N_{\\mathrm{ATP}} - N_{\\mathrm{SLP}} - a\\,N_{\\mathrm{NADH}}\\right) / b", "note": "The same back-calculation for the FADH2 term."}
+      ],
+      "assumptions": [
+        "The substrate is glucose and 10 NADH, 2 FADH2 and 4 substrate-level ATP per glucose are known.",
+        "a and b are the same for every carrier of that type and already include the cost of importing ADP and Pi.",
+        "Oxygen is the terminal acceptor; with NO3-, SO42- or CO2 the smaller potential gap shrinks a and b.",
+        "Growth and maintenance costs are ignored; the two kinds of phosphorylation add independently."
+      ],
+      "workedExample": {
+        "question": "A bacterium oxidises one glucose completely to 6 CO2 with O2. With a = 2.5, b = 1.5 and 4 ATP from substrate-level phosphorylation, how much ATP does it make, and what would fermentation of the same glucose give?",
+        "steps": [
+          "Full aerobic oxidation of one glucose gives 10 NADH, 2 FADH2 and 4 substrate-level ATP (2 in glycolysis, 2 in the TCA cycle).",
+          "From NADH: 10 x 2.5 = 25 ATP. From FADH2: 2 x 1.5 = 3 ATP. Oxidative phosphorylation gives 25 + 3 = 28 ATP.",
+          "Total: 4 + 25 + 3 = 32 ATP; about 2 ATP go into transporting ADP and Pi, so about 30 ATP is usable.",
+          "Fermentation: no carrier is respired, so the yield is the substrate-level ATP alone, 2 ATP per glucose."
+        ],
+        "answer": "About 32 ATP made (about 30 net) per glucose aerobically against 2 ATP per glucose by fermentation, roughly 15 times more."
+      },
+      "commonMistakes": [
+        "Saying anaerobic means no ATP; anaerobic respiration still makes ATP, just less, because the acceptor sits at a lower potential.",
+        "Mixing the classical (3 and 2 ATP per carrier) and modern (2.5 and 1.5) accountings, or subtracting the transport cost twice.",
+        "Counting the 4 substrate-level ATP twice; they are already inside N_SLP.",
+        "Confusing the carbon source with the energy source; the substrate tells you where the carbon and the electrons come from."
+      ],
+      "topicIds": ["microbial-metabolism"]
+    },
+    {
+      "id": "bio5-f-microbial-metabolism-overall-reactions",
+      "name": "Overall reactions of the main energy routes",
+      "priority": "medium",
+      "latex": "\\begin{aligned}\\text{Photosynthesis:}\\ & 6\\,\\mathrm{CO_2} + 6\\,\\mathrm{H_2O} \\xrightarrow{h\\nu} \\mathrm{C_6H_{12}O_6} + 6\\,\\mathrm{O_2} \\\\ \\text{Fermentation:}\\ & \\mathrm{C_6H_{12}O_6} \\rightarrow 2\\,\\mathrm{C_2H_5OH} + 2\\,\\mathrm{CO_2} \\\\ \\text{Aerobic respiration:}\\ & \\mathrm{C_6H_{12}O_6} + 6\\,\\mathrm{O_2} \\rightarrow 6\\,\\mathrm{CO_2} + 6\\,\\mathrm{H_2O} \\\\ \\text{Methanogenesis:}\\ & \\mathrm{CO_2} + 4\\,\\mathrm{H_2} \\rightarrow \\mathrm{CH_4} + 2\\,\\mathrm{H_2O}\\end{aligned}",
+      "summary": "Gives the balanced overall reaction of each energy route, so you can state the stoichiometry (how many O2, CO2, H2 or CH4 per molecule of substrate) in an exam answer.",
+      "variables": [
+        {"symbol": "\\mathrm{CO_2}", "name": "carbon dioxide", "unit": "mol", "description": "Inorganic carbon: the carbon source of autotrophs and the product of respiration; 6 mol per mol glucose oxidised."},
+        {"symbol": "\\mathrm{H_2O}", "name": "water", "unit": "mol", "description": "Split in photosynthesis, formed in aerobic respiration and in methanogenesis."},
+        {"symbol": "\\mathrm{C_6H_{12}O_6}", "name": "glucose", "unit": "mol", "description": "Organic substrate oxidised in fermentation and respiration and synthesised in photosynthesis."},
+        {"symbol": "\\mathrm{O_2}", "name": "oxygen", "unit": "mol", "description": "Terminal electron acceptor of aerobic respiration (4 electrons each) and product of oxygenic photosynthesis."},
+        {"symbol": "\\mathrm{C_2H_5OH}", "name": "ethanol", "unit": "mol", "description": "Reduced end product of alcoholic fermentation: 2 mol per mol of glucose."},
+        {"symbol": "\\mathrm{CH_4}", "name": "methane", "unit": "mol", "description": "End product of methanogenesis and the gas that methanotrophs consume where it meets O2."},
+        {"symbol": "\\mathrm{H_2}", "name": "hydrogen", "unit": "mol", "description": "Electron donor of methanogenesis (4 mol per mol CH4) and of many chemolithoautotrophs."}
+      ],
+      "whenToUse": "When an exam question asks you to describe an energy-providing process and you must state the balanced reaction, the electron donor and the terminal acceptor.",
+      "recognise": ["'describe the main energy-providing processes that microorganisms can use'", "'write the balanced equation for ...'", "'what is the product of methanogenesis?'"],
+      "rearrangements": [
+        {"for": "\\mathrm{O_2}", "latex": "6\\,\\mathrm{O_2} + \\mathrm{C_6H_{12}O_6} \\rightarrow 6\\,\\mathrm{CO_2} + 6\\,\\mathrm{H_2O}", "note": "Aerobic respiration with the acceptor first, for when the question names O2."},
+        {"for": "\\mathrm{CO_2}", "latex": "\\mathrm{C_6H_{12}O_6} \\rightarrow 2\\,\\mathrm{C_2H_5OH} + 2\\,\\mathrm{CO_2}", "note": "Fermentation: no external acceptor appears, so there is no electron transport chain."},
+        {"for": "\\mathrm{H_2}", "latex": "4\\,\\mathrm{H_2} + \\mathrm{CO_2} \\rightarrow \\mathrm{CH_4} + 2\\,\\mathrm{H_2O}", "note": "Methanogenesis written donor-first, the reaction run by the DTU TBR1 biofilm bioreactor."}
+      ],
+      "assumptions": [
+        "Equations are written per mole of the stated substrate with coefficients in lowest whole numbers.",
+        "Photosynthesis is the oxygenic version (water split, O2 released); anoxygenic photosynthesis uses H2S and releases S0.",
+        "Respiration is written with glucose as donor; a chemolithoautotroph uses H2, H2S, Fe2+ or NH3 instead.",
+        "Fermentation is shown as the ethanol route; the lactate route gives 2 lactate and no CO2.",
+        "Assimilation of carbon into biomass is left out of the stoichiometry."
+      ],
+      "workedExample": {
+        "question": "One mole of glucose is fully oxidised by aerobic respiration. How many moles of O2 are consumed, how many moles of CO2 are released, and how many moles of electrons are transferred?",
+        "steps": [
+          "From the aerobic respiration equation: 1 mol C6H12O6 uses 6 mol O2 and gives 6 mol CO2.",
+          "Each O2 accepts 4 electrons (O2 + 4 H+ + 4 e- -> 2 H2O), so 6 mol O2 takes 6 x 4 = 24 mol of electrons.",
+          "For comparison, fermenting the same glucose gives 2 mol CO2, no external electrons accepted, and only 2 ATP."
+        ],
+        "answer": "6 mol O2 consumed, 6 mol CO2 released and 24 mol of electrons transferred per mol of glucose, against 2 mol CO2 and 0 external electrons in fermentation."
+      },
+      "commonMistakes": [
+        "Unbalancing photosynthesis; it must be 6 CO2 + 6 H2O to 1 glucose + 6 O2.",
+        "Putting O2 on the left of photosynthesis and on the right of respiration.",
+        "Calling fermentation anaerobic respiration; no external acceptor appears in a fermentation equation.",
+        "Leaving H2 out of methanogenesis: CO2 is the carbon source, H2 the electron donor."
+      ],
+      "topicIds": ["microbial-metabolism"]
+    }
+  ]
+}

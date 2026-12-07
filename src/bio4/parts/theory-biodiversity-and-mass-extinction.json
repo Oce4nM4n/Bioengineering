@@ -1,0 +1,132 @@
+{
+  "theory": [
+    {
+      "topicId": "biodiversity-and-mass-extinction",
+      "title": "Biodiversity, biomass distribution and the sixth mass extinction",
+      "blocks": [
+        {
+          "type": "p",
+          "html": "Biodiversity is the variety of living systems: species richness, the genetic variation inside each species, and the diversity of ecosystems that hold them. The scale is the point. Of the order of <strong>8.7 million eukaryotic (animal and plant) species</strong> exist on Earth, only <strong>ca. 1.2 million</strong> are known to science, and on top of that there are probably millions of bacterial and archaeal species (plus viruses, if you count them as living). <strong>99 % of all species that have ever lived are extinct.</strong> The 8.7 M figure is the Mora et al. estimate (<em>PLoS Biology</em> 2011), and the same paper explains why the counting curve for species has not plateaued: we have described roughly 14 % of what is out there, so most biodiversity is still unobserved. That is the quantitative entry point for the first half of this module — mutation, recombination and horizontal gene transfer generate the variation, and speciation converts it into new species."
+        },
+        {
+          "type": "details",
+          "title": "The Mora et al. figure: cumulative described taxa against time",
+          "html": "Seven panels. Panels A–F are small-multiple line charts, one per taxonomic level, with a shared x-axis ‘Year’ (ticks 1750, 1950; panel F also 1960) and a rotated shared y-axis ‘Number of taxa’. Each panel holds four smooth saturating curves rising from the lower left to a plateau by ~1950, in fixed colour order green (leftmost/lowest) → yellow → orange → red (highest/rightmost). Panel F (Species) additionally carries one thin grey line that leaves the coloured bundle near 1950 and rises steeply to the top right <em>without</em> saturating — the species curve has not plateaued, which is exactly why the total is still unknown. Panel G is a log-scale summary: ‘Higher taxa (log scale)’ against ‘Taxonomic level’, ticks 1–6 on both axes, a rising diagonal carrying the tier labels Phylum (1, bottom left), Class, Order, Family, Genus, Species (6, top right, in bold red), and a red curve terminating at Species. Printed y-axis ticks: Phylum 15/30; Class 10/20; Order 20/40/60; Family 120/300/500; Genus 20000/60000/100000; Species 5000000/50000000/100000000. Only axis ticks are printed — no individual curve values."
+        },
+        {
+          "type": "p",
+          "html": "Biomass is a <em>standing stock</em>: the mass of living material present at one moment, measured in gigatonnes of carbon (1 Gt C = 10<super>15</super> g of carbon). Carbon is the currency because it is the backbone of every organic molecule, so one number compares taxa with completely different body plans. Bar-On et al. (<em>PNAS</em> 2018) partition Earth’s total as plants 450, bacteria 70, fungi 12, archaea 7, protists 4, animals 2 and viruses 0.2 Gt C — the seven groups sum to ≈545 Gt C, of which plants alone are ≈83 %. Split by <em>realm</em> the same total is 450 Gt C terrestrial, 70 Gt C deep subsurface and only 6 Gt C marine; consumers account for 120 Gt C on land and 5 Gt C at sea. Most of the biomass on Earth is therefore plant material on land plus microbes in the deep subsurface, and animals — the group engineers usually picture — are under 1 %."
+        },
+        {
+          "type": "equation",
+          "latex": "B_{\\text{standing}} \\;\\approx\\; \\frac{P}{\\lambda}",
+          "caption": "Standing biomass ≈ productivity ÷ turnover rate (P in Gt C yr⁻¹, λ in yr⁻¹). Long-lived structural biomass (wood) has a very small λ, so even moderate productivity accumulates into a huge standing stock; animals turn over fast (short lives, high feeding rates), so their standing stock stays small. This is why plants dominate biomass while the animals that dominate the fossil record are so rare."
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox=\"0 0 330 165\" role=\"img\" aria-label=\"Bar chart of total Earth biomass by taxon in gigatonnes of carbon: plants 450, bacteria 70, fungi 12, archaea 7, protists 4, animals 2, viruses 0.2\"><g font-family=\"system-ui,sans-serif\" font-size=\"9\" fill=\"#222\"><text x=\"66\" y=\"24\" text-anchor=\"end\">Plants</text><rect x=\"70\" y=\"14\" width=\"220\" height=\"12\" fill=\"#3a9b52\"/><text x=\"294\" y=\"24\">450</text><text x=\"66\" y=\"44\" text-anchor=\"end\">Bacteria</text><rect x=\"70\" y=\"34\" width=\"34\" height=\"12\" fill=\"#e08b2e\"/><text x=\"108\" y=\"44\">70</text><text x=\"66\" y=\"64\" text-anchor=\"end\">Fungi</text><rect x=\"70\" y=\"54\" width=\"6\" height=\"12\" fill=\"#8a6b3d\"/><text x=\"80\" y=\"64\">12</text><text x=\"66\" y=\"84\" text-anchor=\"end\">Archaea</text><rect x=\"70\" y=\"74\" width=\"3.4\" height=\"12\" fill=\"#8d6bb5\"/><text x=\"78\" y=\"84\">7</text><text x=\"66\" y=\"104\" text-anchor=\"end\">Protists</text><rect x=\"70\" y=\"94\" width=\"2\" height=\"12\" fill=\"#3aa0b0\"/><text x=\"76\" y=\"104\">4</text><text x=\"66\" y=\"124\" text-anchor=\"end\">Animals</text><rect x=\"70\" y=\"114\" width=\"1\" height=\"12\" fill=\"#c0392b\"/><text x=\"75\" y=\"124\">2</text><text x=\"66\" y=\"144\" text-anchor=\"end\">Viruses</text><rect x=\"70\" y=\"134\" width=\"0.6\" height=\"12\" fill=\"#7a8b99\"/><text x=\"75\" y=\"144\">0.2</text><text x=\"70\" y=\"160\" font-size=\"8\">Gt C — redrawn from Bar-On et al., PNAS 2018 (Figure A)</text></g></svg>",
+          "caption": "Total Earth biomass by taxon (Gt C). Plants 450, bacteria 70, fungi 12, archaea 7, protists 4, animals 2, viruses 0.2."
+        },
+        {
+          "type": "table",
+          "head": ["Animal group", "Biomass (Gt C)"],
+          "rows": [
+            ["Arthropods", "1"],
+            ["Fish", "0.7"],
+            ["Molluscs", "0.2"],
+            ["Annelids", "0.2"],
+            ["Livestock", "0.1"],
+            ["Cnidarians", "0.1"],
+            ["Humans", "0.06"],
+            ["Nematodes", "0.02"],
+            ["Wild mammals", "0.007"],
+            ["Wild birds", "0.002"]
+          ],
+          "caption": "The 2 Gt C ‘animals’ sector of Figure A, magnified as the fan-shaped Figure B (Bar-On et al., PNAS 2018)."
+        },
+        {
+          "type": "p",
+          "html": "The animal sector is where humans show up. Humans carry 0.06 Gt C of biomass — roughly nine times all wild mammals (0.007 Gt C) and thirty times all wild birds (0.002 Gt C), and the slide states it in numbers of animals: <strong>200 000 wolves vs. 900 000 000 dogs</strong>, <strong>20 000 wild cats vs. 400 000 000 domesticated cats</strong>, plus 1.2 billion cows and 25 billion chickens. The punchline on the slide: ‘It seems a success strategy to associate oneself (voluntarily or not) with humans!’ Note the two different metrics — biomass sums mass, so a few very large domestic mammals can outweigh millions of small wild ones, whereas the population counts measure abundance. By either metric, the human-associated fauna now dominates the mammals of the planet."
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox=\"0 0 320 160\" role=\"img\" aria-label=\"Schematic of the regional extinction-rate curves: percentage change in extinction against thousand years before present, with an arrow marking the arrival of Homo sapiens\"><g font-family=\"system-ui,sans-serif\" font-size=\"8\" fill=\"#333\"><line x1=\"32\" y1=\"120\" x2=\"296\" y2=\"120\" stroke=\"#666\"/><line x1=\"32\" y1=\"120\" x2=\"32\" y2=\"30\" stroke=\"#666\"/><g text-anchor=\"middle\"><text x=\"32\" y=\"132\">100</text><text x=\"82\" y=\"132\">50</text><text x=\"142\" y=\"132\">10</text><text x=\"182\" y=\"132\">5</text><text x=\"238\" y=\"132\">1</text><text x=\"294\" y=\"132\">0.1</text></g><text x=\"164\" y=\"146\" text-anchor=\"middle\">Thousand years before present</text><g text-anchor=\"end\"><text x=\"28\" y=\"43\">0%</text><text x=\"28\" y=\"118\">−100%</text></g><text x=\"13\" y=\"75\" transform=\"rotate(-90 13 75)\" text-anchor=\"middle\">% change in extinction</text><path d=\"M36 40 L150 40 Q160 42 164 95 Q166 112 172 116\" fill=\"none\" stroke=\"#2f6fb5\" stroke-width=\"2.2\"/><path d=\"M36 40 L222 40 Q232 42 236 95 Q238 112 244 116\" fill=\"none\" stroke=\"#e07b1f\" stroke-width=\"2.2\"/><path d=\"M166 22 L166 36\" stroke=\"#333\"/><path d=\"M162 32 L166 40 L170 32 z\" fill=\"#333\"/><text x=\"172\" y=\"24\">H. sapiens arrival</text><text x=\"104\" y=\"32\" fill=\"#2f6fb5\">Species</text><text x=\"186\" y=\"32\" fill=\"#e07b1f\">Linx</text></g></svg>",
+          "caption": "Schematic of one row of the six-region × two-column grid on the slide ‘Biodiversity decline dates back to the emergence of modern humans’. The x-axis is reversed (present at the right), the y-axis is percentage change in extinction from 0 % down to −100 %, and the H. sapiens arrow falls between the 10 and 5 thousand-year ticks. Rows: Africa, Eurasia, Australia, N. America, S. America, Madagascar; columns: Species (blue) and Linx (orange)."
+        },
+        {
+          "type": "p",
+          "html": "The mechanism is archaeological and ecological, and the curve shape says it: in every region sampled, extinction rates sit flat at 0 % for the older two-thirds of the axis and then depart sharply, and the departure follows the arrival of modern humans. Overhunting, then habitat conversion, then the loss of the large herbivores that other species ate, produce a cascade rather than a single cause. The <em>Science</em> 2022 reconstruction ‘Collapse of terrestrial mammal food webs since the Late Pleistocene’ compares food webs that are ‘Extant ⇔ Extinct’ with those that are ‘Extant’ at six sites — La Brea (California), Coro Azul (Colombia), Andramananjato (Madagascar), Lascaux (France), Shanxi (China) and New South Wales (Australia) — and the depleted networks have lost their top and intermediate consumers. One curve subtlety worth knowing: the blue Species-based curves start dropping <em>before</em> the orange Linnaean-taxonomy-based ones, because the taxonomic count only sees formally described fossils — a lineage can be abundant and diverse yet leave few described taxa, so the Linx curve lags the true loss."
+        },
+        {
+          "type": "table",
+          "head": ["Group (IUCN-evaluated species)", "1600–1700", "1700–1800", "1800–1900", "1900–2014 (panel A)", "1900–2010 (panel B)"],
+          "rows": [
+            ["Mammals", "≈0.38", "0.47", "0.78", "≈1.40", "≈2.05"],
+            ["Birds", "≈0.02", "0.08", "≈0.40", "≈1.35", "≈1.5"],
+            ["Vertebrates", "≈0.05", "≈0.13", "≈0.38", "≈0.95", "≈1.6"],
+            ["Other vertebrates", "≈0.03", "≈0.05–0.10", "≈0.10", "≈0.55", "≈1.55"],
+            ["Background (dotted line)", "—", "—", "—", "≈0.10", "≈0.10"]
+          ],
+          "caption": "Cumulative extinctions as % of IUCN-evaluated species, after Ceballos et al., Science Advances 2015 (‘Accelerated modern human-induced species losses: Entering the sixth mass extinction’). Curve values are readings off the plots, not printed numbers; only the axis ticks, the ‘Background’ label and the background-rate sentence are printed."
+        },
+        {
+          "type": "equation",
+          "latex": "r_{\\mathrm{bg}} = 2\\,\\frac{\\text{species}}{10^{6}\\,\\text{species}\\cdot\\text{yr}}, \\qquad 500\\ \\text{yr}\\times\\frac{2}{10^{6}} = 0.10\\ \\%",
+          "caption": "The background extinction rate printed under the Ceballos graphs, and what it predicts for 1500–2000: 0.10 % of species lost — exactly the level of the dotted ‘Background’ reference line. Mammals at ≈2.05 % are roughly 20× that rate, and every group sits above it after 1800."
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox=\"0 0 330 110\" role=\"img\" aria-label=\"Timeline of Earth's five past mass extinctions and the ongoing sixth, with ages and percentage species losses\"><g font-family=\"system-ui,sans-serif\" font-size=\"8\" fill=\"#333\"><line x1=\"14\" y1=\"54\" x2=\"318\" y2=\"54\" stroke=\"#999\"/><g fill=\"#fff\" stroke=\"#b03a2e\" stroke-width=\"2\"><circle cx=\"30\" cy=\"54\" r=\"12\"/><circle cx=\"80\" cy=\"54\" r=\"12\"/><circle cx=\"130\" cy=\"54\" r=\"12\"/><circle cx=\"180\" cy=\"54\" r=\"12\"/><circle cx=\"230\" cy=\"54\" r=\"12\"/></g><circle cx=\"292\" cy=\"54\" r=\"13\" fill=\"#e67e22\" stroke=\"#a04000\" stroke-width=\"1.5\"/><g text-anchor=\"middle\" font-size=\"9\"><text x=\"30\" y=\"58\">1</text><text x=\"80\" y=\"58\">2</text><text x=\"130\" y=\"58\">3</text><text x=\"180\" y=\"58\">4</text><text x=\"230\" y=\"58\">5</text><text x=\"292\" y=\"58\" fill=\"#fff\">6</text></g><g text-anchor=\"middle\"><text x=\"30\" y=\"32\">445</text><text x=\"80\" y=\"32\">375–360</text><text x=\"130\" y=\"32\">252</text><text x=\"180\" y=\"32\">200</text><text x=\"230\" y=\"32\">66</text><text x=\"292\" y=\"32\" font-weight=\"bold\" fill=\"#c0392b\">ongoing</text></g><g text-anchor=\"middle\"><text x=\"30\" y=\"80\">60/70%</text><text x=\"80\" y=\"80\">75%</text><text x=\"130\" y=\"80\">95%</text><text x=\"180\" y=\"80\">70/50%</text><text x=\"230\" y=\"80\">75%</text><text x=\"292\" y=\"80\" font-weight=\"bold\" fill=\"#c0392b\">Probable</text></g><g text-anchor=\"middle\" font-size=\"7\"><text x=\"30\" y=\"92\">Ordovician</text><text x=\"80\" y=\"92\">Devonian</text><text x=\"130\" y=\"92\">Permian</text><text x=\"180\" y=\"92\">Triassic</text><text x=\"230\" y=\"92\">Cretaceous</text><text x=\"292\" y=\"92\">Homo sapiens</text></g><text x=\"14\" y=\"104\" font-size=\"7\">Ages in millions of years ago; percentages = species wiped out</text></g></svg>",
+          "caption": "Earth’s ‘mass extinctions’: during the last 500 million years, Earth has experienced five periods when at least half the living creatures were wiped out. Event 1 is annotated ‘Global rate exceeded 100 %’; event 6 is solid orange and labelled ‘Probable’, ‘ongoing’, ‘Homo sapiens’."
+        },
+        {
+          "type": "p",
+          "html": "Each past event has a different trigger — an intense ice age (Ordovician), a drop in oxygen levels (Devonian), an asteroid impact with intense volcanic activity (Permian), massive volcanic activity plus asteroid impacts (Triassic), an asteroid impact (Cretaceous) — but the ecological consequence is the same: a large fraction of the living species goes. The fossil record (<em>Nature</em> 2000; Masters et al., <em>Science</em> 2020) adds the crucial point that <strong>recovery is delayed</strong>: family diversity rebounds only long after each extinction, because biotic recovery requires reversing the conditions that caused the extinction in the first place — the cause must disappear before the lineage can come back. That is why the present event, marked ‘Probable / ongoing / Homo sapiens’, is expected to behave like the others even though its trigger (habitat conversion, overexploitation, pollution, climate change) is human rather than volcanic. It is also why the module’s line ‘more than 99 % of all species that ever existed on earth are extinct’ is a statement about deep time, and not about today."
+        },
+        {
+          "type": "note",
+          "title": "Two numbers that are constantly confused",
+          "variant": "mistake",
+          "html": "Do not read ‘99 % of all species that have ever lived are extinct’ as ‘we have already lost 99 % of biodiversity’. The 99 % is a background statement about the whole history of life; the ongoing loss is what the Ceballos data measure, and there mammals have lost ≈2.05 % of IUCN-evaluated species since 1500 against a background of 0.10 % — about 20× the background rate. Second mistake: a mass extinction is not ‘a lot of extinctions’. The slide’s criterion is that at least half the living creatures are wiped out in a short geological interval, which is why the sixth event is called <em>probable</em> rather than proven — the criterion has not yet formally been met."
+        },
+        {
+          "type": "list",
+          "title": "The value of biodiversity: productivity, services, discovery and where to protect it",
+          "items": [
+            "Productivity: Tilman et al. (Nature 2000) show that community biomass rises steeply with plant species richness and then saturates, approaching ≈0.9–1.0 of the maximum by a richness of 30 (axes: richness 0–30, community biomass 0.0–1.0). Diverse communities are more productive under natural conditions, because species with different temperatures for optimal growth fill overlapping niches.",
+            "Ecosystem services: clean air, clean water and soil, food, raw materials, and recreational spaces — all five are listed on the slide.",
+            "Ethics: the slide also asks whether biodiversity has value beyond our own use; the deck poses this as the five-statement Vevox poll ‘What is your view on biodiversity?’ (I do not care how many species are out there as long as the basis for human life is not seriously threatened / it is an inherent good beyond utilitarian considerations / I only care about it as a resource to be exploited / large fluctuations have always been part of Earth’s history / it is a very high good that civilisational development must be subservient to). The poll results are masked on the slide, so it is a question, not data.",
+            "Undiscovered resources: paclitaxel (taxol) was found through a large-scale cytotoxicity screen of natural products; it stabilises microtubules and blocks cell division, and it came from the Pacific yew (Taxus brevifolia) — an example of destroying species before their uses are known.",
+            "25 biodiversity hotspots (Myers et al., Nature 2000): California Floristic Province, Mesoamerica, Caribbean, Chocó-Darién, Tropical Andes, Cerrado, Central Chile, Atlantic Forest, Polynesia/Micronesia, Mediterranean Basin, Caucasus, Eastern Arc Mountains, W. African Forests, Succulent Karoo, Cape Floristic Province, Madagascar, Indo-Burma, Sundaland, Wallacea, Western Ghats and Sri Lanka, South-East Asia, Philippines, Southwest Australia, New Caledonia, New Zealand.",
+            "They appear as small, scattered red patches on the world map (islands, mountain chains, Mediterranean and tropical belts) while the interiors of Asia, the Sahara, northern Eurasia, interior Australia and the Amazon basin are unmarked — so protecting all 25 is relatively cost effective. (The printed caption ‘The hotspot expanses comprise 30-3% of the red areas’ is garbled on the slide and cannot be reconstructed.)"
+          ]
+        },
+        {
+          "type": "table",
+          "head": ["Programme (1000 km² of farmland restored)", "Domestic gain", "Market leakage", "Net effect"],
+          "rows": [
+            ["Brazil — soy-producing land restored", "≈ +0.10", "≈ −0.02", "Gain exceeds leakage"],
+            ["United Kingdom — arable land restored", "no visible bar (≈ 0)", "≈ −0.03", "Leakage substantial, local benefit not offset"]
+          ],
+          "caption": "Vertebrate extinctions avoided per 1000 km² of farmland restored (worked example from the Guardian/Nature-style article ‘Time to fix the biodiversity leak’, 13 June 2024). Axis ticks run 0.1, 0.08, 0.06, 0.04, 0.02, 0, −0.02, −0.04; bar heights are read off the graphic, exact values are not printed."
+        },
+        {
+          "type": "p",
+          "html": "Leakage is the market response to local conservation, and it is the reason this topic belongs in an engineering course. Restoring soy land in Brazil benefits local biodiversity but lowers Brazilian soy yields, so Brazil exports less; producers in other countries scale up to fill the same markets and their biodiversity falls. The UK case is the mirror image: restoring arable land cuts domestic wheat, barley and oilseed-rape production, and the foregone output is met by scaling up imports, very largely from higher-biodiversity countries. In the worked numbers Brazil’s local gain (+0.10 vertebrate extinctions avoided per 1000 km²) is larger than its leakage (−0.02), whereas the UK’s leakage (−0.03) is not offset by a visible local gain. The engineering lesson: an intervention has to be designed at the level of the market and the trade flows, not at the level of the field. The same ‘control the system, not just the local process’ logic runs through the rest of the module — gene drives that convert wild-type alleles (Mendelian 50 % transmission pushed above 50 %), de-extinction that must re-create four ecosystem processes (nutrient migration, trampling/compaction, snow and temperature regimes, vegetation composition), and agriculture as the dominant human force on the nitrogen cycle."
+        },
+        {
+          "type": "note",
+          "title": "What the examiner asks",
+          "variant": "exam",
+          "html": "Likely questions: (1) Why does the number of described species keep rising while the higher taxa in the Mora et al. figure have plateaued, and what does that imply about the 8.7 million estimate? (2) Why is plant biomass (450 Gt C) so much larger than animal biomass (2 Gt C)? Use standing biomass versus turnover. (3) Compare the background rate of 2 species per million species per year with the ≈2.05 % of IUCN-evaluated mammal species lost since 1500, and state the excess factor. (4) Name the five past mass extinctions with ages and percentage losses, and explain why recovery lags each of them. (5) Why are the 25 biodiversity hotspots relatively cost effective to protect? (6) Explain biodiversity leakage using the Brazil and UK numbers."
+        },
+        {
+          "type": "note",
+          "title": "Key takeaway",
+          "variant": "key",
+          "html": "Biodiversity is a standing stock of 8.7 million eukaryotic species of which only ca. 1.2 million are described, 99 % of all species ever having gone extinct, and it is 83 % plants by biomass (450 of ≈545 Gt C) — while modern humans are now removing it at roughly 20× the background extinction rate, which is why this is called the sixth mass extinction, with recovery lagging every previous event and local conservation partly undone by market leakage."
+        }
+      ]
+    }
+  ]
+}

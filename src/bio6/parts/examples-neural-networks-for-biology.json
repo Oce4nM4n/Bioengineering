@@ -1,0 +1,193 @@
+{
+  "examples": [
+    {
+      "id": "bio6-e-neural-networks-for-biology-1",
+      "category": "Forward pass and softmax",
+      "title": "Toxicity MLP: forward pass, class probabilities and parameter count",
+      "difficulty": "medium",
+      "prompt": "A multilayer perceptron labels a compound as toxic or safe from three scaled molecular descriptors. The input is x = (1, 2, 3) (dimensionless). The single hidden layer has 3 neurons with ReLU activation, weights W1 = [[1, 0, -1], [0.5, 1, 0.5], [-1, 1, 2]] and biases b1 = (0, 0.5, -1). The output layer has 2 neurons (toxic, safe) with weights W2 = [[1, -0.5, 0.25], [0, 1, -1]] and biases b2 = (0.5, 0.25), followed by a softmax. (a) Find the hidden activations and the two output scores. (b) Compute the two class probabilities. (c) How many free parameters (weights plus biases) does the whole network have? (d) A trainer adds one more neuron to the hidden layer: how many extra parameters does that add, and what is the new total?",
+      "given": [
+        "Input vector x = (1, 2, 3), dimensionless scaled descriptors",
+        "Hidden layer, 3 neurons, ReLU: W1 = [[1, 0, -1], [0.5, 1, 0.5], [-1, 1, 2]], b1 = (0, 0.5, -1)",
+        "Output layer, 2 neurons, softmax: W2 = [[1, -0.5, 0.25], [0, 1, -1]], b2 = (0.5, 0.25)",
+        "Extra hidden neuron in part (d): 1 neuron"
+      ],
+      "recognise": "The question hands you explicit weight matrices and biases and asks for activations, scores, class probabilities or a parameter count: that is a fully connected forward pass followed by a softmax, and 'how many weights does this network have' means weights plus biases.",
+      "concepts": [
+        "fully connected forward pass as weighted sum plus bias",
+        "ReLU clips negative pre-activations to zero",
+        "softmax turns scores into probabilities summing to 1",
+        "parameter count of a dense layer is n_in * n_out + n_out",
+        "adding a neuron changes the layer it joins and the layer after it"
+      ],
+      "steps": [
+        {
+          "text": "Compute the hidden pre-activations: each neuron forms the weighted sum of the three inputs plus its own bias.",
+          "math": "z_1 = 1(1) + 0(2) - 1(3) + 0 = -2,\\quad z_2 = 0.5(1) + 1(2) + 0.5(3) + 0.5 = 4.5,\\quad z_3 = -1(1) + 1(2) + 2(3) - 1 = 6"
+        },
+        {
+          "text": "Apply ReLU element-wise: positive values pass through, negative ones are clipped to zero.",
+          "math": "\\mathbf{h} = \\left(\\max(0,-2),\\; \\max(0,4.5),\\; \\max(0,6)\\right) = (0,\\; 4.5,\\; 6)"
+        },
+        {
+          "text": "Push the hidden activations through the output layer to get the two raw scores.",
+          "math": "z_{\\mathrm{tox}} = 1(0) - 0.5(4.5) + 0.25(6) + 0.5 = -0.25,\\quad z_{\\mathrm{safe}} = 0(0) + 1(4.5) - 1(6) + 0.25 = -1.25"
+        },
+        {
+          "text": "Apply the softmax: exponentiate each score and normalise by the sum, so the scores become probabilities.",
+          "math": "e^{-0.25} = 0.7788,\\quad e^{-1.25} = 0.2865,\\quad p_{\\mathrm{tox}} = \\frac{0.7788}{0.7788 + 0.2865} = 0.731,\\quad p_{\\mathrm{safe}} = 0.269"
+        },
+        {
+          "text": "Count the free parameters: the hidden layer has 3 x (3 weights + 1 bias), the output layer 2 x (3 weights + 1 bias).",
+          "math": "N = (3\\cdot 3 + 3) + (3\\cdot 2 + 2) = 12 + 8 = 20"
+        },
+        {
+          "text": "The new hidden neuron needs 3 input weights and 1 bias, and each of the 2 output neurons needs one extra weight from it, so 6 parameters are added.",
+          "math": "\\Delta N = (3 + 1) + 2 = 6,\\quad N_{\\mathrm{new}} = 20 + 6 = 26"
+        }
+      ],
+      "answer": "(a) Hidden activations (0, 4.5, 6); output scores (-0.25, -1.25) for (toxic, safe). (b) p(toxic) = 0.731, p(safe) = 0.269, dimensionless and summing to 1. (c) 20 free parameters. (d) 6 extra parameters, giving 26 in total.",
+      "units": "dimensionless (probabilities and parameter counts)",
+      "verification": [
+        "The two softmax outputs add to 1.000 (0.731 + 0.269), and the larger score (-0.25 > -1.25) must give the larger probability.",
+        "Recompute (b) from the ratio form: p_tox = e^{z_tox - z_safe} / (1 + e^{z_tox - z_safe}) = e^{1.0}/(1 + e^{1.0}) = 2.7183/3.7183 = 0.7311, the same value as 0.7788/1.0653.",
+        "Count parameters by shape instead: hidden weights are a 3 x 3 matrix plus 3 biases = 12, output weights 2 x 3 = 6 plus 2 biases = 8, total 20; the extra neuron adds 3 + 1 + 2 = 6, giving 26."
+      ],
+      "commonMistakes": [
+        "Softmaxing the hidden activations instead of the output scores.",
+        "Counting only weights: 3 x 3 + 3 x 2 = 15 instead of 20.",
+        "Adding a hidden neuron as 3 + 1 = 4 parameters and forgetting the two new weights connecting it to the output neurons.",
+        "Reading the raw scores as probabilities: they can be negative and do not sum to 1."
+      ],
+      "alternatives": [
+        "Shift both scores by the larger one before exponentiating: p_tox = 1/(1 + e^{-(z_tox - z_safe)}) = 1/(1 + e^{-1}) = 0.731, which avoids overflow for large scores.",
+        "Count parameters edge by edge: 3 x 3 + 3 x 2 = 15 edges plus 3 + 2 = 5 biases, i.e. 20."
+      ],
+      "topicIds": ["neural-networks-for-biology"],
+      "formulaIds": ["bio6-f-neural-networks-for-biology-mlp-forward-pass-softmax"]
+    },
+    {
+      "id": "bio6-e-neural-networks-for-biology-2",
+      "category": "Weight sharing and parameter counting",
+      "title": "How many parameters does a CNN layer really need?",
+      "difficulty": "medium",
+      "prompt": "A first CNN layer detects nuclei in a 64 x 64 pixel fluorescence microscopy image (8-bit grey levels, 0 to 255). The layer applies 16 filters, each 3 x 3 pixels, with stride 1 and no padding, and each filter has its own bias. (a) How many free parameters does this layer have, and does that number change if the image is resized to 256 x 256? (b) A fully connected layer taking the same 64 x 64 image as input and giving one output needs one weight per pixel plus one bias. How many parameters is that, and how many times more than the CNN layer? (c) One filter is a box filter with all nine weights equal to 1/9 and bias 0, i.e. a local mean. The top-left 4 x 4 block of the image has grey levels 10 12 11 9 / 14 15 13 10 / 9 11 10 8 / 13 12 12 11. Compute the filter output at output positions (1,1) and (2,2).",
+      "given": [
+        "Image size 64 x 64 pixels (grey levels 0-255), resized variant 256 x 256 pixels",
+        "Convolution layer: 16 filters, each 3 x 3 pixels, stride 1, no padding, one bias per filter",
+        "Fully connected comparison layer: 64 x 64 = 4096 inputs, 1 output, 1 bias",
+        "Box filter weights all 1/9, bias 0; 4 x 4 pixel block 10 12 11 9 / 14 15 13 10 / 9 11 10 8 / 13 12 12 11"
+      ],
+      "recognise": "The question asks how many parameters a CNN needs, or gives a filter and an image block and asks for a filter response at a pixel: that is a 2-D convolution with weight sharing, where the parameter count is K^2 + 1 per filter and the same weights slide across the image.",
+      "concepts": [
+        "convolution as a sliding weighted sum",
+        "weight sharing fixes the parameter count at K^2 + 1 per filter",
+        "feature map size with stride 1 and no padding",
+        "parameter count as the fair comparison between CNN and fully connected"
+      ],
+      "steps": [
+        {
+          "text": "Each filter has K^2 = 9 weights plus one bias, and the same filter is reused at every position of the image, so the count depends only on the number of filters and the kernel size.",
+          "math": "N_{\\mathrm{CNN}} = 16(3\\cdot 3 + 1) = 16 \\cdot 10 = 160"
+        },
+        {
+          "text": "Resizing changes the number of output positions, not the number of weights, because the weights are shared across all positions.",
+          "math": "64\\times 64 \\text{ gives } (64-3+1)^2 = 3844 \\text{ outputs per filter},\\quad 256\\times 256 \\text{ gives } 254^2 = 64516,\\quad N_{\\mathrm{CNN}} = 160 \\text{ in both cases}"
+        },
+        {
+          "text": "The fully connected alternative needs one weight per input pixel plus one bias, so it scales with the area of the image.",
+          "math": "N_{\\mathrm{FC}} = 64\\cdot 64 + 1 = 4097,\\quad \\frac{4097}{160} = 25.6"
+        },
+        {
+          "text": "Apply the box filter at position (1,1): sum the 3 x 3 patch of grey levels and divide by 9, since each of the nine weights is 1/9.",
+          "math": "y_{1,1} = \\frac{1}{9}(10 + 12 + 11 + 14 + 15 + 13 + 9 + 11 + 10) = \\frac{105}{9} = 11.67"
+        },
+        {
+          "text": "Slide the same nine weights to position (2,2): only the pixels change, the weights do not.",
+          "math": "y_{2,2} = \\frac{1}{9}(15 + 13 + 10 + 11 + 10 + 8 + 12 + 12 + 11) = \\frac{102}{9} = 11.33"
+        }
+      ],
+      "answer": "(a) 160 free parameters, unchanged by resizing to 256 x 256. (b) The fully connected layer has 4097 parameters, 25.6 times the CNN layer's 160. (c) y_{1,1} = 11.67 and y_{2,2} = 11.33 grey levels.",
+      "units": "dimensionless parameter counts; filter outputs in grey levels (range 0-255)",
+      "verification": [
+        "Output map size: a 3 x 3 filter with stride 1 and no padding on a 64 x 64 image gives 62 x 62 = 3844 positions, so the CNN's 160 parameters are each reused about 3844 times, while the fully connected layer needs 4097 parameters for a single output.",
+        "Back-substitute the ratio: 4097/160 = 25.6; on a 256 x 256 image the fully connected layer would need 65537 parameters against the CNN's 160, a ratio of about 410, so the advantage of weight sharing grows with image size.",
+        "Unit check on (c): 11.67 and 11.33 lie inside the 0-255 grey-level range and equal the local means of the two 3 x 3 blocks (105/9 and 102/9), as a mean filter must; a plain sum would give 105 and 102, nine times too large."
+      ],
+      "commonMistakes": [
+        "Counting one weight per pixel (4097) for the CNN: that is the fully connected count and forgets the weight sharing.",
+        "Forgetting the per-filter bias: 16 x 9 = 144 instead of 160.",
+        "Summing the 3 x 3 patch without dividing by 9, giving 105 and 102 instead of 11.67 and 11.33.",
+        "Claiming the CNN parameter count grows with the image; it depends only on the number of filters and the kernel size."
+      ],
+      "alternatives": [
+        "Per output position: one CNN filter carries 10 parameters over 3844 outputs, i.e. 0.0026 parameters per output, while the fully connected layer carries 4097 for one output, which is what buys the 25.6 fold gap.",
+        "Recount as 16 filters x (9 weights + 1 bias) = 160 against 4096 pixel weights + 1 bias = 4097; the ratio 25.6 is the same whichever order you multiply."
+      ],
+      "topicIds": ["neural-networks-for-biology"],
+      "formulaIds": ["bio6-f-neural-networks-for-biology-cnn-convolution-weight-sharing"]
+    },
+    {
+      "id": "bio6-e-neural-networks-for-biology-3",
+      "category": "Compression ratio and reconstruction error",
+      "title": "Protein-sequence autoencoder: compression ratio and reconstruction error",
+      "difficulty": "easy",
+      "prompt": "An autoencoder compresses protein sequence fragments without labels. Each fragment is 20 residues long and is encoded one-hot over the 20 standard amino acids, so a fragment is a vector of 20 x 20 = 400 numbers (dimensionless). The encoder squeezes every fragment into a latent code of 50 numbers, and the decoder rebuilds a full 400-number vector from it. For one validation fragment the decoder returns a sequence in which exactly 3 residues are wrong (each is a substituted residue: the correct amino-acid letter replaced by a different one; nothing is inserted or deleted), while the other 17 residues are exactly right. (a) What is the compression ratio rho of the code, and the compression factor c? (b) What is the squared reconstruction error e of this fragment? (c) What is the mean squared error per input entry? (d) Is the compression lossless, and what does that tell you about what the autoencoder learned?",
+      "given": [
+        "Fragment length 20 residues, one-hot over 20 amino acids: 400 numbers per fragment (dimensionless)",
+        "Latent code size 50 numbers (dimensionless)",
+        "Reconstruction of one fragment: 3 substituted residues, 17 correct residues, no insertions or deletions"
+      ],
+      "recognise": "The wording mentions encoder, decoder, latent representation and reconstruction, or asks how well a model reproduces its own input: that is the autoencoder reconstruction error, and the compression ratio is latent size over input size.",
+      "concepts": [
+        "autoencoder trained only on reconstruction error",
+        "one-hot encoding of residues",
+        "compression ratio versus compression factor",
+        "lossy compression and discarded information",
+        "mean squared error per input entry"
+      ],
+      "steps": [
+        {
+          "text": "Size the input and the code, then form the compression ratio and take its inverse for the factor.",
+          "math": "n_{\\mathrm{input}} = 20\\cdot 20 = 400,\\quad n_{\\mathrm{latent}} = 50,\\quad \\rho = \\frac{50}{400} = 0.125,\\quad c = \\frac{400}{50} = 8"
+        },
+        {
+          "text": "Price one substituted residue: in one-hot the true letter's entry falls from 1 to 0 and the substituted letter's entry rises from 0 to 1, so two entries are wrong by one unit each.",
+          "math": "\\Delta e = (1-0)^2 + (0-1)^2 = 1 + 1 = 2"
+        },
+        {
+          "text": "Three substituted residues therefore contribute 3 x 2 = 6 to the squared error, and the 17 correct residues contribute nothing.",
+          "math": "e = 3 \\cdot 2 + 17 \\cdot 0 = 6"
+        },
+        {
+          "text": "Spread the squared error over the 400 input entries to get the mean squared error per entry.",
+          "math": "\\mathrm{MSE} = \\frac{e}{400} = \\frac{6}{400} = 0.015"
+        },
+        {
+          "text": "Interpret the bottleneck: 400 - 50 = 350 numbers are discarded, so exact recovery is impossible and the compression is lossy by construction.",
+          "math": "\\text{discarded} = 400 - 50 = 350,\\quad \\frac{350}{400} = 0.875 \\text{ of the input cannot be carried through the code}"
+        }
+      ],
+      "answer": "(a) rho = 0.125, compression factor c = 8 (an 8-fold smaller code). (b) Squared reconstruction error e = 6 (dimensionless). (c) Mean squared error per input entry = 0.015. (d) The compression is lossy: 350 of the 400 numbers are discarded by the bottleneck, so the original fragment cannot be recovered exactly, and the D-type substitution seen on the slide is the visible price of that.",
+      "units": "dimensionless (ratio, factor, squared error, MSE)",
+      "verification": [
+        "Multiply out: rho = 50/400 = 1/8 and 1/rho = 8 = c; also 400 - 50 = 350 numbers are thrown away, so at most 12.5 % of the input survives the bottleneck, which is exactly why 3 residues come back wrong.",
+        "Recompute (b) a second way: only 6 of the 400 one-hot entries are wrong (the 3 missing true letters and the 3 spurious substituted letters), and each wrong entry contributes 1^2 = 1, so e = 6, the same as 3 residues x 2.",
+        "Back-substitute (c): 6/400 = 0.015 equals the fraction of wrong entries, as it must since each wrong one-hot entry contributes exactly 1; per residue this is 6/20 = 0.3, against a maximum possible 2.",
+        "Biological benchmark: 17/20 = 85 % of residues correct is far above the 5 % a random guess over 20 amino acids would give, and 3 substitutions in 20 residues is a plausible error rate for a compressed code, so the numbers describe a working but imperfect autoencoder."
+      ],
+      "commonMistakes": [
+        "Counting a substituted residue as an error of 1 instead of 2: in one-hot both the missing true letter and the spurious wrong letter are wrong entries.",
+        "Reporting rho = 0.125 when the compression factor is asked for; the factor is its inverse, 8.",
+        "Dividing the per-fragment error by 20 (residues) instead of 400 (input entries) when the mean squared error per input entry is asked for.",
+        "Concluding the autoencoder is a lossless compressor because the reconstruction mostly looks right: 350 of 400 numbers were discarded, so exact recovery is impossible."
+      ],
+      "alternatives": [
+        "Use the per-residue route: each wrong residue contributes 2/20 = 0.1 per input entry of that residue and there are 3 of 20 residues, so MSE = (3/20)(0.1) = 0.015.",
+        "Compute the compression factor directly as input numbers per latent number, 400/50 = 8, and note that the ratio and the factor are inverses, so rho = 1/8."
+      ],
+      "topicIds": ["neural-networks-for-biology"],
+      "formulaIds": ["bio6-f-neural-networks-for-biology-autoencoder-reconstruction-error"]
+    }
+  ]
+}

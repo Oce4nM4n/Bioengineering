@@ -1,0 +1,144 @@
+{
+  "practice": [
+    {
+      "id": "bio6-q-ai-in-biology-framing-1",
+      "question": "The bacterium Escherichia coli K-12 carries one circular chromosome of 4.6 × 10^6 base pairs and is haploid (one copy per cell). DNA uses the 4-symbol alphabet A, C, G, T. Sequencing of this strain shows that 90 % of the bases are protein-coding. A reference collection stores 5000 whole genomes as uncompressed binary. (a) How many bits does one base carry in the maximum-entropy (uniform) case? (b) How many bits, and how many bytes, does one genome hold? (c) How many coding bases and how many coding bits are there in one genome? (d) How many gigabytes does the 5000-genome collection need? (1 GB = 10^9 bytes)",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "(a) 2 bits per base; (b) 9.2 × 10^6 bits = 1.15 × 10^6 bytes = 1.15 MB per genome; (c) 4.14 × 10^6 coding bases carrying 8.28 × 10^6 bits, i.e. 90 % of the genome's information; (d) 5.75 × 10^9 bytes = 5.75 GB for the collection.",
+      "solutionSteps": [
+        {
+          "text": "Convert the alphabet size into information per symbol. Uniform base frequencies give the maximum-entropy bound that a real genome can only approach.",
+          "math": "\\log_2 4 = 2\\ \\mathrm{bits/base}"
+        },
+        {
+          "text": "Multiply by the genome length, then convert bits to bytes (1 byte = 8 bits).",
+          "math": "I = 4.6\\times10^{6}\\times 2 = 9.2\\times10^{6}\\ \\mathrm{bits},\\qquad S = \\frac{9.2\\times10^{6}}{8} = 1.15\\times10^{6}\\ \\mathrm{bytes} = 1.15\\ \\mathrm{MB}"
+        },
+        {
+          "text": "Apply the coding fraction to the base count and re-attach 2 bits per base; the coding bits must come out as exactly 90 % of the total.",
+          "math": "L_{\\mathrm{coding}} = 0.90\\times 4.6\\times10^{6} = 4.14\\times10^{6}\\ \\mathrm{bases},\\qquad I_{\\mathrm{coding}} = 4.14\\times10^{6}\\times 2 = 8.28\\times10^{6}\\ \\mathrm{bits}"
+        },
+        {
+          "text": "Multiply by the number of genomes and convert bytes to gigabytes.",
+          "math": "S_{\\mathrm{bank}} = 5000\\times 1.15\\times10^{6} = 5.75\\times10^{9}\\ \\mathrm{bytes} = 5.75\\ \\mathrm{GB}"
+        }
+      ],
+      "note": "Bacteria are haploid, so there is no factor 2 for ploidy. The trap is the logarithm: log2 4 = 2 bits per base, not log10 4 = 0.602 decimal digits, which would make the answer 100× too small.",
+      "topicIds": [
+        "ai-in-biology-framing"
+      ],
+      "formulaIds": [
+        "bio6-f-ai-in-biology-framing-genome-information"
+      ]
+    },
+    {
+      "id": "bio6-q-ai-in-biology-framing-2",
+      "question": "Sequencing of Mycobacterium tuberculosis gives a genome of 4.4 × 10^6 bases with a G+C content of 65 %, split evenly between the two bases (G = 32.5 %, C = 32.5 %, A = 17.5 %, T = 17.5 %). A collection stores 1200 haploid genomes. (a) How many bits does one base carry at these frequencies? (b) How many bytes does one genome take under entropy coding, and how many under a fixed 2-bit code? (c) What percentage of the fixed-code size is saved by entropy coding, and how many gigabytes does the 1200-genome collection take under entropy coding? (d) A colleague claims that 'a G+C-rich genome stores more information than an A+T-rich genome of the same length, because G and C are more complex than A and T'. Explain why this is wrong.",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "(a) H = 1.934 bits per base; (b) entropy coded 8.51 × 10^6 bits = 1.064 × 10^6 bytes = 1.064 MB per genome, against 8.8 × 10^6 bits = 1.10 × 10^6 bytes = 1.10 MB for the fixed 2-bit code; (c) the saving is 3.3 %, and the collection takes 1200 × 1.064 × 10^6 = 1.28 × 10^9 bytes = 1.28 GB; (d) information per base is set by the frequency distribution, not by the identity of the bases — an A+T-rich genome with the same 65/35 split has exactly the same 1.934 bits/base — and a more skewed distribution (whether AT-rich or GC-rich) carries fewer bits and compresses better, so the uniform 2 bits/base is only an upper bound.",
+      "solutionSteps": [
+        {
+          "text": "Use the Shannon entropy of the base distribution; the four frequencies collapse into two equal pairs, so only two logarithms are needed (log2 0.325 = -1.6215, log2 0.175 = -2.5146).",
+          "math": "H = -\\left(2\\times 0.325\\log_2 0.325 + 2\\times 0.175\\log_2 0.175\\right) = 1.0540 + 0.8801 = 1.9341\\ \\mathrm{bits/base}"
+        },
+        {
+          "text": "Multiply by the genome length and convert bits to bytes for the entropy-coded file.",
+          "math": "I = 4.4\\times10^{6}\\times 1.9341 = 8.510\\times10^{6}\\ \\mathrm{bits},\\qquad S = \\frac{8.510\\times10^{6}}{8} = 1.064\\times10^{6}\\ \\mathrm{bytes} = 1.064\\ \\mathrm{MB}"
+        },
+        {
+          "text": "Compute the fixed 2-bit code size and express the difference as a percentage saving relative to that fixed code.",
+          "math": "S_{2\\,\\mathrm{bit}} = \\frac{4.4\\times10^{6}\\times 2}{8} = 1.10\\times10^{6}\\ \\mathrm{bytes},\\qquad \\mathrm{saving} = \\frac{1.100-1.064}{1.100}\\times 100\\% = 3.3\\%"
+        },
+        {
+          "text": "Scale the entropy-coded size up to the 1200-genome collection.",
+          "math": "S_{\\mathrm{bank}} = 1200\\times 1.064\\times10^{6} = 1.276\\times10^{9}\\ \\mathrm{bytes} = 1.28\\ \\mathrm{GB}"
+        },
+        {
+          "text": "Explain the colleague's error: entropy depends only on the marginal frequencies, so relabelling the bases cannot change it, and skew (not base identity) is what reduces information per base below the 2-bit maximum.",
+          "math": "H(p) = H(\\text{relabelled}\\ p),\\qquad 1 \\le H \\le \\log_2 4 = 2\\ \\mathrm{bits/base}"
+        }
+      ],
+      "note": "Two traps: the entropy is symmetric in the base labels, so 'GC-rich is more complex' is false; and the saving must be quoted against the fixed 2-bit code (3.3 %), not against the genome itself.",
+      "topicIds": [
+        "ai-in-biology-framing"
+      ],
+      "formulaIds": [
+        "bio6-f-ai-in-biology-framing-genome-information"
+      ]
+    },
+    {
+      "id": "bio6-q-ai-in-biology-framing-3",
+      "question": "A biotech company moves from 'let us find out what a novel enzyme from a deep-sea bacterium does' to 'deliver 200 g/L of that enzyme in a fed-batch bioreactor, with titre and purity as the two measured objectives'. Using the module's framing, (a) state what changed between discovery mode and engineering mode, and name the indicator that tells you which mode you are in; (b) say which of the three AI capabilities matter most for the new bottleneck and why; (c) explain why an AI model does not remove the wet lab from this project; and (d) explain why 'the genome is a program that can be compiled and run' is a wrong reading of the same enzyme's sequence.",
+      "type": "Explanation",
+      "difficulty": "medium",
+      "answer": "(a) The first project has no specification and no objective: success is a new fact and the bottleneck is experimental throughput (13 years for the first human genome is the scale of that problem). The second has a specification (200 g/L in fed-batch), measured objectives (titre, purity) and a success criterion (a construct that meets spec); the bottleneck moves to model error and validation. The indicator is whether a measurable objective exists before the experiment is run. (b) Research & Data Analysis to extract signal from the omics and imaging data used to select the enzyme and the strain, and Smart Decision Making to choose which candidate condition to run next; Reduction in Human Error then guards the fermentation control loop. (c) AI multiplies candidates per unit time and makes the objective computable, but every panel of the applications map ends in a measured biological outcome: only the fermenter reports titre and purity, so the wet lab stays in the loop as the source of truth. (d) A genome is not a compilable program: in humans only ~2 % of the 3 billion bases are protein-coding and the rest controls when and where genes switch; for the bacterium the gene must first be located, expressed in a host and optimised against a physical process.",
+      "solutionSteps": [
+        {
+          "text": "Separate the two modes by asking whether a measurable objective exists before the experiment; the objective, not the technique, defines engineering mode.",
+          "math": "\\text{discovery: open-ended search, no objective} \\qquad\\text{engineering: specification} + \\text{measured objective}"
+        },
+        {
+          "text": "Locate the bottleneck: once the objective is computable, model error and validation become the constraint, while experiments remain the source of truth.",
+          "math": "\\varepsilon = |\\hat{y} - y| \\ \\to\\ \\text{bottleneck} = \\text{model error} + \\text{validation}"
+        },
+        {
+          "text": "Map the project onto the three capabilities and the four domains; each domain runs the same loop and ends in a measured outcome, so experiments are not replaced.",
+          "math": "\\text{3 capabilities},\\ \\text{4 domains} \\ \\to\\ \\text{data} \\to \\text{model} \\to \\text{decision} \\to \\text{measured outcome}"
+        },
+        {
+          "text": "Reject the 'compile the genome' reading by computing how small the coding part of a human genome is.",
+          "math": "f_{\\mathrm{coding}} \\approx 0.02 \\Rightarrow I_{\\mathrm{coding}} \\approx 0.02\\times 6\\times10^{9}\\ \\mathrm{bits} = 1.2\\times10^{8}\\ \\mathrm{bits}"
+        },
+        {
+          "text": "Connect to the PROTEIN slide: one shared embedding, seven prediction heads, and seven separate physical validations — an embedding is a representation, not an answer.",
+          "math": "1\\ \\text{embedding} \\to 7\\ \\text{prediction heads} \\to 7\\ \\text{physical validations}"
+        }
+      ],
+      "note": "This is the module's likely exam question (mechanism + map + limits). Practise naming the mechanism, not just the slogan: 3 capabilities, 4 domains, 7 PROTEIN tasks, and the five reasons biology is hard for AI (noisy data, few labels, expensive experiments, high dimensionality, physics constraints).",
+      "topicIds": [
+        "ai-in-biology-framing"
+      ],
+      "formulaIds": [
+        "bio6-f-ai-in-biology-framing-genome-information"
+      ]
+    },
+    {
+      "id": "bio6-q-ai-in-biology-framing-4",
+      "question": "A group designs a de novo binder: a peptide of 140 residues, each position drawn from the 20 standard amino acids. An automated assay can test 2 × 10^5 variants per day, every day of the year. The observable universe contains about 10^80 atoms. (a) How many distinct sequences exist for this peptide, and how does that compare with the atoms in the observable universe? (b) At the stated throughput, how many years of continuous screening would it take to test every candidate, and what fraction of the design space does one day's budget cover? (c) The space exceeds one day's budget by a large factor; state that factor and explain what it means for the role of AI — what AI can and cannot do.",
+      "type": "Estimation",
+      "difficulty": "hard",
+      "answer": "(a) N = 20^140 ≈ 1.39 × 10^182 sequences, about 1.39 × 10^102 times the ~10^80 atoms in the observable universe; (b) 1.39 × 10^182 / (2 × 10^5 per day) = 6.95 × 10^176 days ≈ 1.9 × 10^174 years of continuous screening, roughly 10^164 times the age of the universe, and one day's budget covers a fraction ≈1.4 × 10^-177 of the space; (c) the space exceeds one day's budget by ≈7 × 10^176, so brute force is impossible and the model cannot enumerate the space either: it must compress it — encode the sequence once into an embedding, read cheap prediction heads off that representation and hand the assay a handful of informed candidates. AI steers candidate generation and makes the objective computable; it does not perform the assay, and it does not guarantee that any candidate works.",
+      "solutionSteps": [
+        {
+          "text": "Count the space in log10 form, because 20^140 is not writable; each residue adds log10 20 = 1.30103 to the exponent.",
+          "math": "\\log_{10} N = L\\log_{10} 20 = 140\\times 1.30103 = 182.14"
+        },
+        {
+          "text": "Return to scientific notation and divide by the atom count to compare with the observable universe.",
+          "math": "N = 10^{182.14} \\approx 1.39\\times10^{182},\\qquad \\frac{N}{10^{80}} \\approx 1.39\\times10^{102}"
+        },
+        {
+          "text": "Divide the space by the daily throughput, then convert days to years with 365 days per year.",
+          "math": "t = \\frac{1.39\\times10^{182}}{2\\times10^{5}\\ \\mathrm{day}^{-1}} = 6.95\\times10^{176}\\ \\mathrm{days} = \\frac{6.95\\times10^{176}}{365} \\approx 1.9\\times10^{174}\\ \\mathrm{years}"
+        },
+        {
+          "text": "Express one day's budget as a fraction of the space, which is the direct measure of how thin the sampling is.",
+          "math": "\\frac{2\\times10^{5}}{1.39\\times10^{182}} \\approx 1.4\\times10^{-177}\\ \\text{of the space}"
+        },
+        {
+          "text": "State the design conclusion: the ratio of space to budget sets what a model must do, which is compress the space and steer a few candidates into the scarce assay.",
+          "math": "\\frac{N}{N_{\\mathrm{day}}} = \\frac{1.39\\times10^{182}}{2\\times10^{5}} \\approx 7\\times10^{176}\\ \\to\\ \\text{compress, propose, then test}"
+        }
+      ],
+      "note": "The trap is the exponent: each residue adds 1.301 decades, so 140 residues give 10^182, not 10^140. The exam skill is connecting the combinatorial size to the engineering conclusion — a model must propose, an experiment must decide.",
+      "topicIds": [
+        "ai-in-biology-framing"
+      ],
+      "formulaIds": [
+        "bio6-f-ai-in-biology-framing-sequence-space"
+      ]
+    }
+  ]
+}

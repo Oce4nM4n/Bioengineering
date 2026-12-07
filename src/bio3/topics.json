@@ -1,0 +1,402 @@
+[
+  {
+    "id": "protein-structure-and-folding",
+    "title": "Protein structure and folding: amino acids, the folding funnel and folding forces",
+    "priority": "high",
+    "summary": "Amino acids and functional groups, the four structure levels, Anfinsen, Levinthal and the folding funnel, the forces behind marginal stability, the HP model and IDPs.",
+    "prerequisites": [],
+    "sources": [
+      "s-02.md",
+      "s-03.md"
+    ],
+    "absorbs": [
+      "The protein folding problem: Anfinsen, Levinthal and the folding funnel",
+      "Why proteins fold: competing forces and marginal stability",
+      "HP lattice model and the NP-complete folding search",
+      "Intrinsically disordered proteins (IDPs)"
+    ],
+    "evidence": "Exam list names E5, E7, E8, E9, E10, E11; concept frequency: folding driving forces N=2 (E10, B16), HP model N=2 (E7, B16), AA recognition N=2 (E9, B16), structure levels N=1 (E8), folding entropy N=1 (E5), IDPs N=1 (E11).",
+    "formulaIds": [
+      "bio3-f-protein-structure-and-folding-levinthal-state-count",
+      "bio3-f-protein-structure-and-folding-folding-entropy-penalty",
+      "bio3-f-protein-structure-and-folding-folding-free-energy"
+    ],
+    "exampleIds": [
+      "bio3-e-protein-structure-and-folding-1",
+      "bio3-e-protein-structure-and-folding-2",
+      "bio3-e-protein-structure-and-folding-3"
+    ],
+    "calculatorIds": [],
+    "simIds": [
+      "folding-entropy-funnel"
+    ],
+    "examIds": [
+      "bio3-q-protein-structure-and-folding-1",
+      "bio3-q-protein-structure-and-folding-2",
+      "bio3-q-protein-structure-and-folding-3",
+      "bio3-q-protein-structure-and-folding-4"
+    ]
+  },
+  {
+    "id": "misfolding-and-aggregation",
+    "title": "Misfolding, aggregation and the diseases of failed folding",
+    "priority": "medium",
+    "summary": "Solubility and the edge of solvability, aggregation-disease taxonomy, sickle-cell HbS polymerisation, phase separation, membraneless organelles, cross-beta amyloid.",
+    "prerequisites": [
+      "protein-structure-and-folding"
+    ],
+    "sources": [
+      "s-02.md",
+      "s-03.md",
+      "s-11.md"
+    ],
+    "absorbs": [
+      "Solubility, misfolding, aggregation and the \"edge of solvability\"",
+      "Protein aggregation diseases (the misfolding table)",
+      "Sickle cell disease: one substitution, polymerisation, sickling",
+      "Liquid–liquid phase separation and membraneless organelles",
+      "The structure of amyloid fibrils"
+    ],
+    "evidence": "Only E12 (aggregation diseases) is in the exam list, concept frequency N=1, no quiz item - read-and-recall only (caution 10); sickle cell, phase separation and amyloid are slides only.",
+    "formulaIds": [
+      "bio3-f-misfolding-and-aggregation-lattice-mixing-free-energy",
+      "bio3-f-misfolding-and-aggregation-critical-chi",
+      "bio3-f-misfolding-and-aggregation-hbs-polymerisation"
+    ],
+    "exampleIds": [
+      "bio3-e-misfolding-and-aggregation-1",
+      "bio3-e-misfolding-and-aggregation-2",
+      "bio3-e-misfolding-and-aggregation-3"
+    ],
+    "calculatorIds": [],
+    "simIds": [
+      "hbs-polymerisation-threshold"
+    ],
+    "examIds": [
+      "bio3-q-misfolding-and-aggregation-1",
+      "bio3-q-misfolding-and-aggregation-2",
+      "bio3-q-misfolding-and-aggregation-3",
+      "bio3-q-misfolding-and-aggregation-4"
+    ]
+  },
+  {
+    "id": "entropic-elasticity",
+    "title": "Entropic elasticity: stretching disordered chains and single- versus double-stranded DNA",
+    "priority": "high",
+    "summary": "Random-coil end-to-end statistics and the entropic restoring force, and comparing the force to stretch ssDNA versus dsDNA via Kuhn length and contour length.",
+    "prerequisites": [
+      "protein-structure-and-folding"
+    ],
+    "sources": [
+      "s-02.md",
+      "s-12.md"
+    ],
+    "absorbs": [
+      "Entropic elasticity of disordered polymer chains",
+      "Exercise Q2 — entropic elasticity of biomolecules"
+    ],
+    "evidence": "E4 plus quiz B03 and B04 - concept frequency 3 (E4, B03, B04); B03 asks the ssDNA/dsDNA force ratio from persistence lengths 2.2 vs 50 nm, B04 the effect of raising T.",
+    "formulaIds": [
+      "bio3-f-entropic-elasticity-entropic-force",
+      "bio3-f-entropic-elasticity-ss-vs-ds-dna-force"
+    ],
+    "exampleIds": [
+      "bio3-e-entropic-elasticity-1",
+      "bio3-e-entropic-elasticity-2",
+      "bio3-e-entropic-elasticity-3"
+    ],
+    "calculatorIds": [
+      "entropic-stretch-force"
+    ],
+    "simIds": [],
+    "examIds": [
+      "bio3-q-entropic-elasticity-1",
+      "bio3-q-entropic-elasticity-2",
+      "bio3-q-entropic-elasticity-3",
+      "bio3-q-entropic-elasticity-4"
+    ]
+  },
+  {
+    "id": "protein-machines-and-allostery",
+    "title": "Proteins as machines: channels, motors and allostery",
+    "priority": "medium",
+    "summary": "Membrane transport extended to rotary motors and transistors, voltage-gated channels and the action potential, cooperative oxygen binding and the Bohr effect, designed allostery.",
+    "prerequisites": [
+      "protein-structure-and-folding"
+    ],
+    "sources": [
+      "s-01.md",
+      "s-04.md",
+      "s-05.md"
+    ],
+    "absorbs": [
+      "Proteins as versatile nanoscale machines",
+      "Allostery, cooperativity and the Bohr effect",
+      "Designed allostery: glucose-sensitive insulin",
+      "ATP synthase as a rotary molecular motor",
+      "Voltage-gated ion channels as biological transistors"
+    ],
+    "evidence": "E13 (allostery) and E14 (voltage-gated channels) are in the exam list but untested in detail - concept frequency 1 each, no quiz item, so read-and-recall only.",
+    "formulaIds": [
+      "bio3-f-protein-machines-and-allostery-nernst-reversal-potential",
+      "bio3-f-protein-machines-and-allostery-pump-free-energy",
+      "bio3-f-protein-machines-and-allostery-hill-cooperative-binding"
+    ],
+    "exampleIds": [
+      "bio3-e-protein-machines-and-allostery-1",
+      "bio3-e-protein-machines-and-allostery-2",
+      "bio3-e-protein-machines-and-allostery-3"
+    ],
+    "calculatorIds": [],
+    "simIds": [
+      "nitrogen-fixation-energy"
+    ],
+    "examIds": [
+      "bio3-q-protein-machines-and-allostery-1",
+      "bio3-q-protein-machines-and-allostery-2",
+      "bio3-q-protein-machines-and-allostery-3",
+      "bio3-q-protein-machines-and-allostery-4"
+    ]
+  },
+  {
+    "id": "enzyme-catalysis",
+    "title": "Enzymes as catalysts: activation barriers, rate and the cost of fixing nitrogen",
+    "priority": "high",
+    "summary": "Barrier lowering without changing dG, rate proportional to exp(-dG/RT), enzymes versus non-biological catalysts, carbonic anhydrase and nitrogenase, Haber-Bosch versus enzymatic fixation.",
+    "prerequisites": [
+      "protein-structure-and-folding"
+    ],
+    "sources": [
+      "s-05.md",
+      "s-12.md"
+    ],
+    "absorbs": [
+      "Enzymes: nature's catalysts and the physics of catalysis",
+      "Enzyme mechanism case studies: carbonic anhydrase and nitrogenase",
+      "Exercise Q1 — enzyme catalysis energetics",
+      "Exercise Q3 — nitrogen fixation: enzyme versus industry"
+    ],
+    "evidence": "Highest-frequency group: 'Enzyme landscape / barriers' N=6 (E2, E15, B01, B02, D3a, D3c), 'Nitrogen fixation' N=5 (B05, B06, B07, D3a, D3c), 'Stoichiometry & energy cost' N=6 (E3, B05, B06, B07, B10, B11); exam bullets E2, E15, E3.",
+    "formulaIds": [
+      "bio3-f-enzyme-catalysis-barrier-rate",
+      "bio3-f-enzyme-catalysis-energy-per-mole-ammonia",
+      "bio3-f-enzyme-catalysis-catalyst-mass",
+      "bio3-f-enzyme-catalysis-michaelis-menten",
+      "bio3-f-enzyme-catalysis-barrier-rate-ratio"
+    ],
+    "exampleIds": [
+      "bio3-e-enzyme-catalysis-1",
+      "bio3-e-enzyme-catalysis-2",
+      "bio3-e-enzyme-catalysis-3",
+      "bio3-e-enzyme-catalysis-4",
+      "bio3-e-enzyme-catalysis-5"
+    ],
+    "calculatorIds": [
+      "enzyme-barrier-rate"
+    ],
+    "simIds": [
+      "nitrogen-fixation-energy"
+    ],
+    "examIds": [
+      "bio3-q-enzyme-catalysis-1",
+      "bio3-q-enzyme-catalysis-2",
+      "bio3-q-enzyme-catalysis-3",
+      "bio3-q-enzyme-catalysis-4",
+      "bio3-q-enzyme-catalysis-5",
+      "bio3-q-enzyme-catalysis-6"
+    ]
+  },
+  {
+    "id": "protein-engineering",
+    "title": "Engineering proteins: rational design, directed evolution and phage display",
+    "priority": "high",
+    "summary": "Improving enzymes by structure-based design, mutation plus selection or computational design, industrial applications, phage display as genotype-phenotype linkage, library sizing.",
+    "prerequisites": [
+      "protein-structure-and-folding",
+      "enzyme-catalysis"
+    ],
+    "sources": [
+      "s-06.md",
+      "s-07.md",
+      "s-08.md",
+      "s-13.md"
+    ],
+    "absorbs": [
+      "Industrial and biotechnological applications of enzymes",
+      "Enzyme improvement: rational design, directed evolution and computational design",
+      "Protein display technologies and phage display",
+      "Exercise Q5 — creating improved proteins"
+    ],
+    "evidence": "E16 and E1 tested by four quiz items B12-B15; 'Directed evolution & engineering' N=3 (E16, B12, B13), 'Sequence space & library size' N=3 (E1, B14, B15); E19 phage display N=1, industrial applications slides only.",
+    "formulaIds": [
+      "bio3-f-protein-engineering-sequence-space",
+      "bio3-f-protein-engineering-library-size",
+      "bio3-f-protein-engineering-library-hits",
+      "bio3-f-protein-engineering-arrhenius"
+    ],
+    "exampleIds": [
+      "bio3-e-protein-engineering-4",
+      "bio3-e-protein-engineering-1",
+      "bio3-e-protein-engineering-2",
+      "bio3-e-protein-engineering-3"
+    ],
+    "calculatorIds": [],
+    "simIds": [
+      "directed-evolution-library"
+    ],
+    "examIds": [
+      "bio3-q-protein-engineering-1",
+      "bio3-q-protein-engineering-2",
+      "bio3-q-protein-engineering-3",
+      "bio3-q-protein-engineering-4"
+    ]
+  },
+  {
+    "id": "antibodies-and-antivenom",
+    "title": "Antibodies and nanobodies: structure, diversity, applications and antivenom dosing",
+    "priority": "high",
+    "summary": "Antibody architecture, V(D)J recombination and somatic hypermutation, class switching, antibodies as detection and Alzheimer's therapeutics, nanobodies and antivenom dosing.",
+    "prerequisites": [
+      "protein-structure-and-folding"
+    ],
+    "sources": [
+      "s-07.md",
+      "s-08.md",
+      "s-12.md",
+      "s-13.md"
+    ],
+    "absorbs": [
+      "Antibody architecture and antigen binding",
+      "Antibody diversity: V(D)J recombination, somatic hypermutation, class switching",
+      "Antibody applications: detection, diagnostics and Alzheimer's therapeutics",
+      "Nanobodies: discovery, size and biomedical uses",
+      "Exercise Q4 — neutralising venom toxins with antivenom"
+    ],
+    "evidence": "E17, E18 exam-list bullets; four quiz items B08-B11 test antivenom sizing (LD50 counts, 4:1 antibody ratio, vial count) and give 'Antibodies & applications' N=3 (E17, B10, B11); caution 2: antivenom dosing is not itself in the exam list.",
+    "formulaIds": [
+      "bio3-f-antibodies-and-antivenom-ld50-victim-count",
+      "bio3-f-antibodies-and-antivenom-antivenom-vial-dose"
+    ],
+    "exampleIds": [
+      "bio3-e-antibodies-and-antivenom-1",
+      "bio3-e-antibodies-and-antivenom-2",
+      "bio3-e-antibodies-and-antivenom-3"
+    ],
+    "calculatorIds": [
+      "antivenom-dose"
+    ],
+    "simIds": [],
+    "examIds": [
+      "bio3-q-antibodies-and-antivenom-1",
+      "bio3-q-antibodies-and-antivenom-2",
+      "bio3-q-antibodies-and-antivenom-3",
+      "bio3-q-antibodies-and-antivenom-4"
+    ]
+  },
+  {
+    "id": "protein-production-and-turnover",
+    "title": "Making, measuring and breaking down proteins: synthesis, code expansion, mass spectrometry, proteasome",
+    "priority": "high",
+    "summary": "Chemical synthesis versus ribosomal production, genetic code expansion with orthogonal tRNA/aaRS pairs, ubiquitin-proteasome degradation and PROTACs, mass spectrometry and proteomics.",
+    "prerequisites": [
+      "protein-structure-and-folding"
+    ],
+    "sources": [
+      "s-08.md",
+      "s-09.md",
+      "s-10.md",
+      "s-13.md"
+    ],
+    "absorbs": [
+      "Mass spectrometry and proteomics",
+      "Making proteins: chemical synthesis versus ribosomal synthesis",
+      "Genetic code expansion with orthogonal tRNA/aaRS",
+      "Ubiquitin–proteasome system and PROTACs",
+      "Exercise Q6 — generic properties of proteins"
+    ],
+    "evidence": "E20, E21, E22 exam-list bullets; four quiz items B17-B20 test the 0.99^n max length, species count, peptide mass/charge and m/z - 'Mass spectrometry & proteomics' N=3 (E20, B19, B20), 'Chemical vs recombinant production' N=3 (E21, B17, B18); E22 N=1.",
+    "formulaIds": [
+      "bio3-f-protein-production-and-turnover-sp-peptide-yield",
+      "bio3-f-protein-production-and-turnover-peptide-mass-to-charge"
+    ],
+    "exampleIds": [
+      "bio3-e-protein-production-and-turnover-1",
+      "bio3-e-protein-production-and-turnover-2",
+      "bio3-e-protein-production-and-turnover-3"
+    ],
+    "calculatorIds": [
+      "peptide-mass-mz"
+    ],
+    "simIds": [],
+    "examIds": [
+      "bio3-q-protein-production-and-turnover-1",
+      "bio3-q-protein-production-and-turnover-2",
+      "bio3-q-protein-production-and-turnover-3",
+      "bio3-q-protein-production-and-turnover-4"
+    ]
+  },
+  {
+    "id": "proteins-as-materials-and-food",
+    "title": "Proteins as materials and sustainable food: self-assembly, fibres, silk and plant proteins",
+    "priority": "medium",
+    "summary": "Molecular self-assembly and its biological examples, proteins as structural materials, wastewater-treatment fibres, pea-protein films, spider silk and recombinant spinning, alternative food proteins.",
+    "prerequisites": [
+      "protein-structure-and-folding"
+    ],
+    "sources": [
+      "s-10.md",
+      "s-11.md"
+    ],
+    "absorbs": [
+      "Proteins as food: alternative sources, SEEDFOOD and the live poll",
+      "Proteins as materials and molecular self-assembly",
+      "Protein fibres for wastewater treatment and protein films as plastic substitutes",
+      "Spider silk: structure, spinning and recombinant production"
+    ],
+    "evidence": "E23 (self-assembly) and E24 (sustainable food proteins) appear with no quiz item - concept frequency 1 each, read-and-recall only (caution 10); caution 9 (four exercise pages missing) means no exercise link can be fully excluded.",
+    "formulaIds": [
+      "bio3-f-proteins-as-materials-and-food-self-assembly-equilibrium",
+      "bio3-f-proteins-as-materials-and-food-strength-toughness",
+      "bio3-f-proteins-as-materials-and-food-metal-binding-capacity"
+    ],
+    "exampleIds": [
+      "bio3-e-proteins-as-materials-and-food-1",
+      "bio3-e-proteins-as-materials-and-food-2",
+      "bio3-e-proteins-as-materials-and-food-3"
+    ],
+    "calculatorIds": [],
+    "simIds": [],
+    "examIds": [
+      "bio3-q-proteins-as-materials-and-food-1",
+      "bio3-q-proteins-as-materials-and-food-2",
+      "bio3-q-proteins-as-materials-and-food-3",
+      "bio3-q-proteins-as-materials-and-food-4"
+    ]
+  },
+  {
+    "id": "module-orientation-and-take-homes",
+    "title": "Module orientation, BIO2 recap and the take-home messages",
+    "priority": "low",
+    "summary": "Administrative framing of BIO3, a BIO2 recap of central dogma and gene regulation, how digital DNA becomes analog protein function, and the three take-home messages.",
+    "prerequisites": [],
+    "sources": [
+      "s-01.md",
+      "s-11.md",
+      "s-12.md"
+    ],
+    "absorbs": [
+      "Course orientation, admin and BIO2 recap (low priority)",
+      "Digital DNA to analog protein function",
+      "Module wrap-up: take-home messages and teaching assistants"
+    ],
+    "evidence": "No exam-list bullet and no quiz item touches admin, the BIO2 recap, the DNA-to-protein framing slide or the wrap-up - slides-only, so low; the framing slide carries 6 bullets, 2 BIO2 cross-references and no numbers.",
+    "formulaIds": [],
+    "exampleIds": [],
+    "calculatorIds": [],
+    "simIds": [],
+    "examIds": [
+      "bio3-q-module-orientation-and-take-homes-1",
+      "bio3-q-module-orientation-and-take-homes-2"
+    ]
+  }
+]

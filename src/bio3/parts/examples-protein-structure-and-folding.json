@@ -1,0 +1,131 @@
+{
+  "examples": [
+    {
+      "id": "bio3-e-protein-structure-and-folding-1",
+      "category": "Levinthal paradox and the size of the conformational search",
+      "title": "Exhaustive search of a 120-residue chain",
+      "difficulty": "medium",
+      "prompt": "A 120-residue polypeptide is modelled with 4 possible backbone conformations per residue (helix right, helix left, extended strand, turn). (a) How many distinct conformations can the chain adopt? (b) A large computer cluster enumerates 10^12 conformations per second. How long would an exhaustive search take, in seconds and in years? (c) How many times longer is that than the age of the universe (1.4 × 10^10 years)? (d) What is the longest chain for which an exhaustive search would finish within one hour at the same speed?",
+      "given": [
+        "n = 120 residues",
+        "q = 4 conformations per residue (dimensionless)",
+        "r = 1 × 10^12 conformations per second",
+        "Age of the universe = 1.4 × 10^10 years",
+        "One hour = 3.6 × 10^3 s"
+      ],
+      "recognise": "Asks how many conformations a chain of a given length can adopt, or how long exhaustive search would take: Levinthal's paradox — count q^n microstates, then divide by the enumeration rate.",
+      "concepts": [
+        "Conformational space grows as q^n, exponentially in n",
+        "Search time = number of states / enumeration rate",
+        "Real folding is downhill on a funnel, not a search"
+      ],
+      "steps": [
+        {"text": "Each residue independently has 4 options, so the chain has 4^120 microstates; use base-10 logs.", "math": "\\log_{10} N = 120\\log_{10} 4 = 120 \\times 0.60206 = 72.25 \\;\\Rightarrow\\; N = 1.77 \\times 10^{72}"},
+        {"text": "Divide the state count by the enumeration rate to get the search time.", "math": "t = \\frac{1.77 \\times 10^{72}}{1 \\times 10^{12}\\;\\mathrm{s^{-1}}} = 1.77 \\times 10^{60}\\;\\mathrm{s}"},
+        {"text": "Convert seconds to years with 1 year = 3.156 × 10^7 s.", "math": "t = \\frac{1.77 \\times 10^{60}\\;\\mathrm{s}}{3.156 \\times 10^{7}\\;\\mathrm{s\\,yr^{-1}}} = 5.6 \\times 10^{52}\\;\\mathrm{yr}"},
+        {"text": "Divide by the age of the universe to show exhaustive search is impossible.", "math": "\\frac{5.6 \\times 10^{52}\\;\\mathrm{yr}}{1.4 \\times 10^{10}\\;\\mathrm{yr}} = 4.0 \\times 10^{42}"},
+        {"text": "Invert q^n at the state count the rate allows in one hour, then round down to whole residues.", "math": "n_{\\max} = \\frac{\\ln(1 \\times 10^{12} \\times 3.6 \\times 10^{3})}{\\ln 4} = \\frac{35.82}{1.3863} = 25.8 \\;\\Rightarrow\\; n_{\\max} = 25\\;\\mathrm{residues}"}
+      ],
+      "answer": "1.77 × 10^72 conformations; an exhaustive search needs 1.77 × 10^60 s ≈ 5.6 × 10^52 years, about 4 × 10^42 times the age of the universe; the longest chain searchable in one hour is 25 residues (4^25 = 1.13 × 10^15 states ≈ 1.1 × 10^3 s, while 26 residues would already need 4.5 × 10^3 s ≈ 1.25 h).",
+      "units": "1 (count of conformations); time in s and years; chain length in residues",
+      "verification": [
+        "Units: states / (states per s) = s, and s / (3.156 × 10^7 s per yr) = yr.",
+        "Second route to the count: 4^120 = 2^240 = 1024^24 ≈ 10^72.2, matching 1.77 × 10^72.",
+        "Benchmark: the slide's 100-residue, 3-state chain needs more than 10^25 years to search exhaustively; ours needs far more, confirming exponential growth."
+      ],
+      "commonMistakes": [
+        "Thinking the state count grows linearly with n; it grows as q^n, each residue multiplying it by 4.",
+        "Reporting a time without dividing the state count by the enumeration rate."
+      ],
+      "alternatives": [
+        "Work in logs: log10 t = n log10 q − log10 r; for (d) test 4^25 = 1.13 × 10^15 (1.1 × 10^3 s, fits) against 4^26 = 4.50 × 10^15 (4.5 × 10^3 s, does not)."
+      ],
+      "topicIds": ["protein-structure-and-folding"],
+      "formulaIds": ["bio3-f-protein-structure-and-folding-levinthal-state-count"]
+    },
+    {
+      "id": "bio3-e-protein-structure-and-folding-2",
+      "category": "Folding forces: entropy penalty, free energy and marginal stability",
+      "title": "Why a 150-residue enzyme is only marginally stable",
+      "difficulty": "hard",
+      "prompt": "A 150-residue enzyme folds in one step. Each residue has 3 possible backbone conformations in the unfolded state, and calorimetry gives ΔH_folding = −465 kJ/mol. (a) How much configurational entropy does the chain lose on folding, and what is that loss per residue? (b) What does the entropy loss cost as free energy at 298 K? (c) What is ΔG_folding at 298 K and how stable is the folded state per residue? (d) At what temperature do the folded and unfolded states balance? (e) How does the stability of the whole protein compare with the energy of one hydrogen bond (22.5 kJ/mol), and what does that imply for a single mutation or a 10 K warming?",
+      "given": [
+        "n = 150 residues",
+        "q = 3 conformations per residue",
+        "k_B = 8.314 J/(mol·K)",
+        "T = 298 K",
+        "ΔH_folding = −465 kJ/mol",
+        "One hydrogen bond ≈ 22.5 kJ/mol"
+      ],
+      "recognise": "Gives chain length and q and asks for entropy of folding, ΔG of folding, stability per residue or a melting temperature: the forces nearly cancel, so the numbers are close to zero.",
+      "concepts": [
+        "ΔS_folding = −n k_B ln q grows linearly with chain length",
+        "ΔG = ΔH − TΔS: the entropic penalty opposes the favourable enthalpy",
+        "Folded proteins are only marginally stable, of order a kJ/mol per residue"
+      ],
+      "steps": [
+        {"text": "Folding collapses 3^150 unfolded microstates into one native conformation, so the chain pays n k_B ln q.", "math": "\\Delta S_{\\mathrm{folding}} = -n\\,k_B\\ln q = -150 \\times 8.314 \\times 1.0986 = -1.370 \\times 10^{3}\\;\\mathrm{J\\,mol^{-1}K^{-1}}"},
+        {"text": "Divide by n: the cost per residue is constant, so the total penalty grows linearly with chain length.", "math": "\\Delta s = \\frac{\\Delta S_{\\mathrm{folding}}}{n} = \\frac{-1.370 \\times 10^{3}}{150} = -9.13\\;\\mathrm{J\\,mol^{-1}K^{-1}}\\text{ per residue}"},
+        {"text": "Turn the entropy loss into a free-energy cost at 298 K; since ΔS < 0 the term −TΔS is positive and opposes folding.", "math": "-T\\Delta S = -(298\\;\\mathrm{K})(-1.370\\;\\mathrm{kJ\\,mol^{-1}K^{-1}}) = +408.3\\;\\mathrm{kJ\\,mol^{-1}}"},
+        {"text": "Add the enthalpic gain: the two terms nearly cancel, and divide by n for the per-residue stability.", "math": "\\Delta G = \\Delta H - T\\Delta S = -465 + 408.3 = -56.7\\;\\mathrm{kJ\\,mol^{-1}}, \\quad \\frac{-56.7}{150} = -0.38\\;\\mathrm{kJ\\,mol^{-1}}\\text{ per residue}"},
+        {"text": "The balancing (melting) temperature is where ΔG = 0, i.e. where the two states are equally stable.", "math": "T_m = \\frac{\\Delta H}{\\Delta S} = \\frac{-465\\;\\mathrm{kJ\\,mol^{-1}}}{-1.370\\;\\mathrm{kJ\\,mol^{-1}K^{-1}}} = 339\\,\\mathrm{K} \\approx 66^{\\circ}\\mathrm{C}"},
+        {"text": "Compare the total stability with one hydrogen bond, and price a 10 K rise using dΔG/dT = −ΔS.", "math": "\\frac{56.7}{22.5} = 2.5\\text{ hydrogen bonds}, \\qquad \\frac{d\\Delta G}{dT} = -\\Delta S = +1.370\\;\\mathrm{kJ\\,mol^{-1}K^{-1}} \\;\\Rightarrow\\; 10\\,\\mathrm{K} \\text{ costs } 13.7\\;\\mathrm{kJ\\,mol^{-1}}"}
+      ],
+      "answer": "ΔS_folding = −1.37 × 10^3 J/(mol·K) = −9.13 J/(mol·K) per residue, costing +408.3 kJ/mol at 298 K; with ΔH = −465 kJ/mol this gives ΔG_folding(298 K) = −56.7 kJ/mol, i.e. −0.38 kJ/mol per residue, and a balancing temperature T_m = 339 K (66 °C); the folded state wins by only about 2.5 hydrogen bonds for the whole chain, and a 10 K warming already costs 13.7 kJ/mol (a quarter of the total stability).",
+      "units": "kJ/(mol·K) for the entropy; kJ/mol for ΔG and the entropic cost; K for the melting temperature",
+      "verification": [
+        "Back-substitution at the melting point: ΔG(339 K) = −465 − 339 × (−1.370) = −465 + 464.43 = −0.57 kJ/mol, as it must be.",
+        "Second route to the per-residue stability: ΔG_res = −(T_m − T)|ΔS_res| = −(339 − 298) × (1.370/150) = −41 × 0.00913 = −0.374 kJ/mol per residue.",
+        "Benchmark: kJ/(mol·K) times K gives kJ/mol, and |ΔG_res| = 0.38 kJ/mol per residue is the textbook order for marginal stability, so one point mutation (1–5 kJ/mol) can flip the sign of ΔG."
+      ],
+      "commonMistakes": [
+        "Adding TΔS instead of subtracting it, which makes the entropy loss appear to stabilise the fold.",
+        "Reporting ΔS in kJ/mol instead of kJ/(mol·K), or confusing ΔS with the −TΔS free-energy term.",
+        "Reading a small |ΔG| as 'not folded': ΔG < 0 means the folded state wins, just barely."
+      ],
+      "alternatives": [
+        "Predict ΔS from the configurational model rather than from calorimetry, and use ΔG_res = −(T_m − T)|ΔS_res| to avoid ΔH and ΔS separately."
+      ],
+      "topicIds": ["protein-structure-and-folding"],
+      "formulaIds": ["bio3-f-protein-structure-and-folding-folding-entropy-penalty", "bio3-f-protein-structure-and-folding-folding-free-energy"]
+    },
+    {
+      "id": "bio3-e-protein-structure-and-folding-3",
+      "category": "Amino-acid classification and the HP model",
+      "title": "Writing a peptide as an HP sequence",
+      "difficulty": "easy",
+      "prompt": "You are given the 9-residue peptide Ala–Val–Leu–Ser–Lys–Phe–Glu–Trp–Gly. (a) Classify each residue as nonpolar (H) or polar/charged (P) in the HP model of Dill. (b) Write the HP sequence in N-to-C order. (c) What fraction of the residues is hydrophobic, and what does that imply about whether this peptide would stay folded in water?",
+      "given": [
+        "Peptide sequence: Ala–Val–Leu–Ser–Lys–Phe–Glu–Trp–Gly (9 residues)",
+        "HP rule: H = nonpolar side chain, P = polar or charged side chain"
+      ],
+      "recognise": "A peptide sequence is given and the HP string or the nonpolar/polar/charged classes are asked for: this is the amino-acid classification category (exam item E9) that feeds the HP model.",
+      "concepts": [
+        "H beads are Gly, Ala, Val, Leu, Ile, Pro, Met, Phe, Trp; everything else is P",
+        "In the HP model H-H contacts are favourable and P-P or P-water contacts are not",
+        "A high hydrophobic fraction drives aggregation rather than a soluble fold"
+      ],
+      "steps": [
+        {"text": "Classify each side chain by its chemistry: no polar or charged group means H, anything else means P. Gly counts as H even though its side chain is only hydrogen.", "math": "\\text{Ala, Val, Leu, Phe, Trp, Gly} \\to H, \\quad \\text{Ser, Lys, Glu} \\to P"},
+        {"text": "Read the classes off in N-to-C order to get the HP sequence.", "math": "\\text{H H H P P H P H H} \\quad (9\\,\\mathrm{residues})"},
+        {"text": "Count the H beads and divide by the chain length to get the hydrophobic fraction.", "math": "f_H = \\frac{n_H}{n} = \\frac{6}{9} = 0.67"},
+        {"text": "The two H runs (Ala–Val–Leu and Trp–Gly) already give three backbone-adjacent H-H contacts, which is where the favourable energy of the lattice fold comes from.", "math": "\\text{H-run of 3} \\Rightarrow 2\\,\\text{contacts}, \\quad \\text{H-run of 2} \\Rightarrow 1\\,\\text{contact}; \\quad 2 + 1 = 3"}
+      ],
+      "answer": "Ala, Val, Leu, Phe, Trp and Gly are H; Ser, Lys and Glu are P, so the HP sequence is H H H P P H P H H; the hydrophobic fraction is 6/9 = 0.67. At 67% hydrophobic this peptide is too hydrophobic to remain a soluble folded molecule: the nonpolar side chains drive it towards aggregation unless they are buried in a core or covered by solvent.",
+      "units": "1 (HP letters); dimensionless fraction f_H",
+      "verification": [
+        "Count check: 6 H + 3 P = 9 residues, matching the given chain length, and 0.67 × 9 = 6 reproduces the number of H beads.",
+        "Benchmark: soluble folded proteins are roughly half hydrophobic; 0.67 is well above that, so this peptide would be expected to aggregate, consistent with the 'edge of solvability' picture."
+      ],
+      "commonMistakes": [
+        "Reading H as hydrogen bond: in the HP model H = hydrophobic, P = polar.",
+        "Calling Gly polar or Ser hydrophobic: only side chains with no polar or charged group (Gly, Ala, Val, Leu, Ile, Pro, Met, Phe, Trp) are H.",
+        "Ignoring that Pro breaks helices: Pro is still nonpolar (H), but it is a helix breaker."
+      ],
+      "alternatives": [
+        "Classify from the side chain only, ignoring the backbone, which is polar in every residue."
+      ],
+      "topicIds": ["protein-structure-and-folding"]
+    }
+  ]
+}

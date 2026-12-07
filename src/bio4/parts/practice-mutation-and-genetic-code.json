@@ -1,0 +1,165 @@
+{
+  "practice": [
+    {
+      "id": "bio4-q-mutation-and-genetic-code-1",
+      "question": "A coding sequence, read 5' to 3' on the coding strand starting at DNA position 1, is ATG TGG AAC CCG GCA TTT GGG TAA (24 bases), so the stop codon occupies DNA positions 22-24 and the wild-type polypeptide has 7 amino acid residues (Met-Trp-Asn-Pro-Ala-Phe-Gly). Four mutants are studied: (i) DNA position 4 changes from T to C; (ii) DNA position 10 changes from C to A; (iii) DNA position 22 changes from T to G; (iv) two bases are inserted between DNA positions 9 and 10. For each mutant give the codon number and the base slot (1, 2 or 3) inside that codon, the wild-type and mutant codon with its amino acid, the effect on the polypeptide (length in amino acid residues and what changes), and whether the base change is a transition or a transversion.",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(i) Position 4 = codon 2, slot 1: TGG (Trp) -> CGG (Arg), a missense transition; the polypeptide is still 7 residues long. (ii) Position 10 = codon 4, slot 1: CCG (Pro) -> ACG (Thr), a missense transversion; the polypeptide is still 7 residues long. (iii) Position 22 = codon 8, slot 1: the stop codon TAA -> GAA (Glu), a loss-of-stop transversion, so the chain is no longer terminated at position 24 and translation runs on into the 3' untranslated region until a new stop appears, giving an extended, usually non-functional protein. (iv) Delta n = 2 and 2 mod 3 = 2, which is not 0, so the reading frame shifts: codons 1-3 (positions 1-9) are unaffected but every codon from codon 4 onwards is re-read in the new frame.",
+      "solutionSteps": [
+        {
+          "text": "Split the sequence into triplets and fix the position numbering, so that every later lookup is unambiguous.",
+          "math": "\\text{ATG TGG AAC CCG GCA TTT GGG TAA},\\qquad p_{\\text{stop}} = 3 \\times 7 + 1 = 22,\\qquad L = \\left\\lfloor \\frac{22-1}{3} \\right\\rfloor = 7"
+        },
+        {
+          "text": "Convert any DNA position into the codon it hits and the slot it occupies (1, 2 or 3) inside that codon.",
+          "math": "n_c = \\left\\lceil \\frac{p}{3} \\right\\rceil, \\qquad b = \\left((p-1) \\bmod 3\\right) + 1"
+        },
+        {
+          "text": "(i) Position 4 is slot 1 of codon 2; TGG becomes CGG, Trp is replaced by Arg, so the chain is missense but still 7 residues. T to C is pyrimidine to pyrimidine.",
+          "math": "n_c = \\lceil 4/3 \\rceil = 2,\\ b = 1:\\ \\text{TGG} \\to \\text{CGG}\\ (\\text{Trp} \\to \\text{Arg}),\\ \\text{missense},\\ \\text{pyrimidine} \\to \\text{pyrimidine} \\Rightarrow \\text{transition},\\ L = 7"
+        },
+        {
+          "text": "(ii) Position 10 is slot 1 of codon 4 (positions 10-12); CCG becomes ACG, Pro is replaced by Thr, so the chain is missense but still 7 residues. C to A is pyrimidine to purine.",
+          "math": "n_c = \\lceil 10/3 \\rceil = 4,\\ b = 1:\\ \\text{CCG} \\to \\text{ACG}\\ (\\text{Pro} \\to \\text{Thr}),\\ \\text{missense},\\ \\text{pyrimidine} \\to \\text{purine} \\Rightarrow \\text{transversion},\\ L = 7"
+        },
+        {
+          "text": "(iii) Position 22 is slot 1 of codon 8, which is the stop codon itself; TAA becomes GAA (Glu), so the chain is no longer terminated there and is extended into the 3' UTR. T to G is pyrimidine to purine.",
+          "math": "n_c = \\lceil 22/3 \\rceil = 8,\\ b = 1:\\ \\text{TAA} \\to \\text{GAA}\\ (\\text{Glu}),\\ \\text{loss-of-stop},\\ \\text{pyrimidine} \\to \\text{purine} \\Rightarrow \\text{transversion}"
+        },
+        {
+          "text": "(iv) The frame test decides whether an indel is a frame-shift: only a length that is a multiple of three keeps the reading frame.",
+          "math": "\\Delta n = 2,\\qquad 2 \\bmod 3 = 2 \\neq 0 \\Rightarrow \\text{frame shifted from codon 4 onwards}"
+        }
+      ],
+      "note": "Position 10 sits in codon 4, not codon 3: always round the position up and then take the slot. And do not count the stop codon as an amino acid when you judge a loss-of-stop.",
+      "topicIds": [
+        "mutation-and-genetic-code"
+      ],
+      "formulaIds": [
+        "bio4-f-mutation-and-genetic-code-reading-frame"
+      ]
+    },
+    {
+      "id": "bio4-q-mutation-and-genetic-code-2",
+      "question": "Nitrous acid, formed from nitrite preservatives and present in smoked foods and tobacco smoke, deaminates cytosine bases in DNA: the exocyclic amino group is replaced by a carbonyl group and ammonia is released, so cytosine becomes uracil. (a) Trace the molecular route from the cytosine lesion to a C -> T transition mutation in the daughter DNA molecule, explaining at each step why the outcome is fixed. (b) Classify each of the following base changes by its chemistry as transition or transversion: A -> G, T -> C, A -> T, G -> C, T -> A, C -> G. (c) Explain why a silent (synonymous) point mutation can still be harmful to the gene even though the amino acid sequence of the protein is unchanged.",
+      "type": "Explanation",
+      "difficulty": "easy",
+      "answer": "(a) Deamination replaces the amino group with a carbonyl and releases ammonia, giving uracil. Uracil is a pyrimidine that makes exactly the same Watson-Crick base pair with adenine as thymine does, so the lesion creates no mispair and escapes proofreading and mismatch repair. When the strand is copied, A is inserted opposite U; in the next replication A templates T, so the daughter duplex carries a stable T:A base pair where the original C:G was: C:G -> U:G -> U:A -> T:A. The lesion is normally removed beforehand by uracil-DNA glycosylase, which initiates base-excision repair. (b) Transitions: A -> G and T -> C (purine -> purine, pyrimidine -> pyrimidine). Transversions: A -> T, T -> A, G -> C, C -> G (purine <-> pyrimidine). (c) A synonymous change can still alter an exonic splicing enhancer or silencer, change mRNA secondary structure and hence mRNA stability and half-life, alter codon usage and therefore translation efficiency and ribosome pausing, or change mRNA localisation; the amount of protein made, its timing and where it is made can all change even though its sequence does not.",
+      "solutionSteps": [
+        {
+          "text": "Write the chemical step: hydrolysis of cytosine releases ammonia and leaves uracil, whose ring now carries a carbonyl where the amino group was.",
+          "math": "\\mathrm{cytosine}\\;\\xrightarrow{+\\,\\mathrm{H_2O}\\;,\\; -\\,\\mathrm{NH_3}}\\;\\mathrm{uracil}"
+        },
+        {
+          "text": "Uracil is read as thymine, so the lesion makes no mispair: this is why proofreading and mismatch repair, which look for wrongly paired bases, cannot detect it.",
+          "math": "\\text{U:A and T:A are the same Watson-Crick pair} \\Rightarrow \\text{no mispair to recognise}"
+        },
+        {
+          "text": "Replication copies the lesion instead of removing it, and the copy is stable, so the change becomes a permanent substitution in the daughter DNA.",
+          "math": "\\text{C:G} \\to \\text{U:G} \\to \\text{U:A} \\to \\text{T:A}"
+        },
+        {
+          "text": "Classify the outcome by base class: both C and T are pyrimidines, so this is a transition, not a transversion.",
+          "math": "\\text{pyrimidine} \\to \\text{pyrimidine} \\Rightarrow \\text{transition}"
+        },
+        {
+          "text": "Apply the same base-class rule to the six changes asked for in part (b).",
+          "math": "\\text{transitions: A}\\to\\text{G},\\ \\text{T}\\to\\text{C};\\qquad \\text{transversions: A}\\to\\text{T},\\ \\text{T}\\to\\text{A},\\ \\text{G}\\to\\text{C},\\ \\text{C}\\to\\text{G}"
+        },
+        {
+          "text": "Part (c): the phenotype depends on gene expression, not only on the amino acid sequence, so a synonymous change can still be deleterious.",
+          "math": "\\Delta\\text{amino acid} = 0,\\qquad \\Delta\\text{(splicing, mRNA stability, translation efficiency)} \\neq 0"
+        }
+      ],
+      "note": "Deamination gives a transition because uracil mimics thymine, not because the helix is distorted; and 'silent' describes the protein sequence only - a synonymous change can still be harmful.",
+      "topicIds": [
+        "mutation-and-genetic-code"
+      ]
+    },
+    {
+      "id": "bio4-q-mutation-and-genetic-code-3",
+      "question": "A morphogen is secreted from a single localised anterior source in an embryo and diffuses along the anterior-posterior (A-P) axis with an exponential concentration profile. Its source concentration is 250 arb. units, taken as C_0 = 100 %, and its decay length is lambda = 50 % of the A-P axis length. Two thresholds switch cell fate: 150 arb. units (60 % of C_0) and 50 arb. units (20 % of C_0). Eight cells sit along the axis with their centres at 6.25 %, 18.75 %, 31.25 %, 43.75 %, 56.25 %, 68.75 %, 81.25 % and 93.75 % of the A-P length. (a) At which A-P positions is each threshold crossed? (b) How many cell fates result, and how wide is each fate zone in % of the A-P axis length? (c) A mutation in the upstream regulator lowers the source concentration by 30 %, to 175 arb. units, with no change in lambda: where do the two boundaries move, how far, and which zone widths change? (d) Which fate does each of the eight cells adopt in the wild type and in the mutant?",
+      "type": "Calculation",
+      "difficulty": "hard",
+      "answer": "(a) Threshold 1 (60 %) is crossed at 25.54 % A-P and threshold 2 (20 %) at 80.47 % A-P. (b) Three fates (two thresholds + 1): blue 0-25.54 % (width 25.54 %), white 25.54-80.47 % (width 54.93 %) and orange-red 80.47-100 % (width 19.53 %). (c) Both boundaries move anteriorly by the same amount, delta x = 50 ln(0.70) = -17.83 % A-P, to 7.71 % and 62.64 %. The zone between the thresholds keeps its width (54.93 %), while the blue zone shrinks to 7.71 % and the orange-red zone widens to 37.36 %. (d) Wild type: the cells at 6.25 % and 18.75 % are blue, those at 31.25 %, 43.75 %, 56.25 % and 68.75 % are white, and those at 81.25 % and 93.75 % are orange-red (2 blue, 4 white, 2 orange-red). Mutant: only the cell at 6.25 % is blue (61.8 %, just above the 60 % threshold), the cells at 18.75 %, 31.25 %, 43.75 % and 56.25 % are white, and the cells at 68.75 %, 81.25 % and 93.75 % are orange-red - so the 18.75 % cell switches blue -> white and the 68.75 % cell switches white -> orange-red (1 blue, 4 white, 3 orange-red).",
+      "solutionSteps": [
+        {
+          "text": "Express both thresholds as percentages of the source concentration and write the exponential gradient.",
+          "math": "C(x) = C_0 \\exp\\left(-\\frac{x}{\\lambda}\\right),\\quad C_{\\text{th1}} = \\frac{150}{250} = 60\\,\\%,\\quad C_{\\text{th2}} = \\frac{50}{250} = 20\\,\\%"
+        },
+        {
+          "text": "Invert the exponential at each threshold: a boundary lies where the decaying gradient has fallen to the threshold value.",
+          "math": "x_1 = 50 \\ln\\left(\\frac{100}{60}\\right) = 50 \\times 0.51083 = 25.54\\,\\%,\\qquad x_2 = 50 \\ln\\left(\\frac{100}{20}\\right) = 50 \\times 1.60944 = 80.47\\,\\%"
+        },
+        {
+          "text": "Two thresholds on one gradient give three fates; measure each zone between the boundaries and the ends of the axis.",
+          "math": "N_{\\text{fates}} = N_{\\text{th}} + 1 = 3,\\qquad w_{\\text{blue}} = 25.54\\,\\%,\\quad w_{\\text{white}} = 80.47 - 25.54 = 54.93\\,\\%,\\quad w_{\\text{orange}} = 100 - 80.47 = 19.53\\,\\%"
+        },
+        {
+          "text": "Mutant: the source concentration drops to 70 % of the old C_0. Because the gradient is proportional to C_0, every crossing moves by the same amount, lambda ln(C_0'/C_0).",
+          "math": "\\Delta x = 50 \\ln\\left(\\frac{70}{100}\\right) = -17.83\\,\\%,\\qquad x_1' = 25.54 - 17.83 = 7.71\\,\\%,\\qquad x_2' = 80.47 - 17.83 = 62.64\\,\\%"
+        },
+        {
+          "text": "Check by direct inversion, then measure the new zone widths: only the outer zones change, because the zone between the two thresholds keeps its width.",
+          "math": "50 \\ln\\left(\\frac{70}{60}\\right) = 7.71\\,\\%,\\quad 50 \\ln\\left(\\frac{70}{20}\\right) = 62.64\\,\\%;\\quad w_{\\text{blue}}' = 7.71\\,\\%,\\ w_{\\text{white}}' = 62.64 - 7.71 = 54.93\\,\\%,\\ w_{\\text{orange}}' = 100 - 62.64 = 37.36\\,\\%"
+        },
+        {
+          "text": "Evaluate the wild-type gradient at the eight cell centres and compare each value with the two thresholds (above 60 % blue, 20-60 % white, below 20 % orange-red).",
+          "math": "C(x) = 100 \\exp\\left(-\\frac{x}{50}\\right) \\Rightarrow 88.2,\\ 68.7,\\ 53.5,\\ 41.7,\\ 32.5,\\ 25.3,\\ 19.7,\\ 15.3\\,\\%"
+        },
+        {
+          "text": "The mutant gradient is 70 % of the wild type at every position, so the same cells read lower concentrations and two of them change fate.",
+          "math": "C'(x) = 70 \\exp\\left(-\\frac{x}{50}\\right) \\Rightarrow 61.8,\\ 48.1,\\ 37.5,\\ 29.2,\\ 22.7,\\ 17.7,\\ 13.8,\\ 10.7\\,\\%"
+        }
+      ],
+      "note": "Changing the source concentration shifts every boundary by the same distance, so the zone between the two thresholds keeps its width while the two outer zones trade width - yet individual cells can still change fate, because the number of cells per zone depends on the zone widths, not on the boundaries alone.",
+      "topicIds": [
+        "mutation-and-genetic-code"
+      ],
+      "formulaIds": [
+        "bio4-f-mutation-and-genetic-code-morphogen-threshold"
+      ]
+    },
+    {
+      "id": "bio4-q-mutation-and-genetic-code-4",
+      "question": "A DNA sample from cultured cells contains N_0 = 6.0 x 10^8 atoms of the radioactive isotope 14C, whose half-life is 5730 yr = 1.81 x 10^11 s (1 yr = 3.156 x 10^7 s). (a) How many 14C atoms decay in 50 years, and what fraction of the 14C survives? (b) The lecture states that about 5 x 10^10 14C decays occur in DNA during a human lifetime of 80 years: how many 14C atoms must the DNA pool of the body contain to give that many decays? (c) A 14C decay converts 14C into 14N, which is not one of the four DNA bases. Which of the three DNA-repair pathways deals with such a lesion, and why is it not the mismatch-repair pathway? (d) In the same cell a replication error has left a G:T mismatch in the new strand, a UV photon of wavelength below 280 nm has produced a thymine dimer, a hydroxyl radical has oxidised a guanine to 8-oxoguanine, and DNA polymerase I has been inhibited. Name the pathway that removes each of the three lesions and say why it is the right one, and say what the inhibition of DNA polymerase I does to all three repair pathways.",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "(a) About 3.6 x 10^6 of the 6.0 x 10^8 14C atoms decay in 50 years (0.60 %), leaving 5.96 x 10^8 atoms (99.40 %). (b) N_0 = 5.2 x 10^12 14C atoms, because 80 years corresponds to a decayed fraction of 0.96 %. (c) Excision repair: a 14C to 14N lesion leaves a chemically damaged base and no mispair, and mismatch repair recognises only wrongly paired bases in the new strand, so it has nothing to recognise. (d) G:T mismatch -> mismatch repair (a mispair is present that escaped proofreading by DNA polymerase III); thymine dimer -> excision repair (a bulky covalent lesion that distorts the helix, not a mispair); 8-oxoguanine -> excision repair (a chemically damaged base; it still pairs with A, so it can escape proofreading and be fixed as a G -> T transition). Inhibiting DNA polymerase I blocks all three pathways, because proofreading, mismatch repair and excision repair all end with DNA polymerase I filling the gap and DNA ligase sealing the nick; the nick is never sealed, the lesions persist and are resolved only by other routes such as recombination, which raises the risk of chromosome breakage.",
+      "solutionSteps": [
+        {
+          "text": "Convert the elapsed time to seconds so it matches the half-life, which is given in seconds.",
+          "math": "t = 50 \\times 3.156 \\times 10^{7} = 1.578 \\times 10^{9} \\text{ s},\\qquad \\frac{t}{t_{1/2}} = \\frac{1.578 \\times 10^{9}}{1.81 \\times 10^{11}} = 0.00872"
+        },
+        {
+          "text": "Get the surviving fraction from the half-life law and subtract it from 1 to get the decayed fraction.",
+          "math": "2^{-0.00872} = e^{-0.00604} = 0.99397,\\qquad f = 1 - 0.99397 = 0.00603\\ (0.60\\,\\%)"
+        },
+        {
+          "text": "Multiply by N_0 for the number of decays; the survivors are what is left of N_0.",
+          "math": "N_{\\text{dec}} = 6.0 \\times 10^{8} \\times 0.00603 = 3.6 \\times 10^{6},\\qquad N(t) = 6.0 \\times 10^{8} - 3.6 \\times 10^{6} = 5.96 \\times 10^{8}"
+        },
+        {
+          "text": "For the lifetime figure: convert 80 yr, get its decayed fraction, then invert the relation for N_0 (the body DNA pool is not diluted or degraded in this estimate).",
+          "math": "t = 80 \\times 3.156 \\times 10^{7} = 2.525 \\times 10^{9} \\text{ s},\\quad f = 1 - 2^{-0.01395} = 0.00962,\\qquad N_0 = \\frac{5 \\times 10^{10}}{0.00962} = 5.2 \\times 10^{12}"
+        },
+        {
+          "text": "Order the three repair pathways as they act: proofreading during replication, then mismatch repair as backup, then excision repair for damaged bases, all finished by gap filling and ligase sealing. Total 3 + 4 + 4 = 11 numbered steps.",
+          "math": "3 + 4 + 4 = 11,\\qquad \\text{Pol III (proofreading)} \\to \\text{mismatch repair} \\to \\text{excision repair} \\to \\text{Pol I fills, ligase seals}"
+        },
+        {
+          "text": "Assign each lesion by asking whether a mispair is present: a mispair is the signal for mismatch repair, a chemically altered or bulky base is the signal for excision repair.",
+          "math": "\\text{G:T mispair} \\Rightarrow \\text{mismatch repair};\\quad \\text{thymine dimer, 8-oxoguanine, 14C}\\to\\text{14N} \\Rightarrow \\text{excision repair}"
+        }
+      ],
+      "note": "Mixing years and seconds is the classic trap here; and a chemically damaged base is not a mispair, so mismatch repair cannot be the pathway that removes it - the same reason 8-oxoguanine can slip through and become a fixed G -> T transition.",
+      "topicIds": [
+        "mutation-and-genetic-code"
+      ],
+      "formulaIds": [
+        "bio4-f-mutation-and-genetic-code-carbon14-decay"
+      ]
+    }
+  ]
+}

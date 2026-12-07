@@ -1,0 +1,115 @@
+{
+  "theory": [
+    {
+      "topicId": "bioengineering-course",
+      "title": "Course, tracks and project menus",
+      "blocks": [
+        {
+          "type": "p",
+          "html": "Course 27020 Bioengineering is a machine with one branch point: six weeks of identical lectures, then one choice — the track — which fixes the rest of the term (sub-courses, project menu, project group) and ends in two separately assessed outputs, a poster and an exam. This topic is the map that the rest of BIO 1 hangs on. The six learning objectives are what the examiner turns into questions, and red titles mark the key slides — in BIO 1 the <em>Characteristics of living systems</em> and <em>How is energy stored/converted in living systems</em> slides."
+        },
+        {
+          "type": "table",
+          "head": ["Item", "What the slides state"],
+          "rows": [
+            ["Course", "27020 Bioengineering; created 2019; compulsory for most DTU engineering students inside the Polytechnical Foundation"],
+            ["Module", "BIO 1 — 'The characteristics and physical requirements of life'; term Autumn 2026; organiser Prof. Alexander K. Buell, Protein Biophysics group"],
+            ["Contributors", "9 departments: Bioengineering, Health Tech, Energy, Electrical Engineering, Mechanical Engineering, Chemical Engineering, Construct, Nanolab, Compute"],
+            ["Enrolment", "7.9.2026 17:00 to 14.9.2026 13:00, first come first served; cap \\(80\\) students printed for BED, MIM and ENV"]
+          ]
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox='0 0 400 104' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Common core, then one track of four, then project 40 percent and exam 80 percent, both passed separately.'><defs><marker id='b' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0 10 5 0 10z' fill='#258'/></marker></defs><g font-family='system-ui,sans-serif' font-size='11'><rect x='0' y='6' width='104' height='32' rx='5' fill='#eef' stroke='#258'/><text x='7' y='20' font-weight='700'>Common core</text><text x='7' y='32' fill='#444'>6 weeks, BIO 1–6</text><path d='M106 22h10' stroke='#258' marker-end='url(#b)'/><rect x='118' y='6' width='92' height='32' rx='5' fill='#ffe' stroke='#b60'/><text x='125' y='20' font-weight='700'>Enrol in 1 track</text><text x='125' y='32' fill='#444'>7.9.–14.9. 2026</text><path d='M212 22h10' stroke='#258' marker-end='url(#b)'/><rect x='224' y='2' width='110' height='40' rx='5' fill='#eef' stroke='#258'/><text x='231' y='15' font-weight='700'>BED · MIM</text><text x='231' y='27' font-weight='700'>NEURO · ENV</text><text x='231' y='38' fill='#444'>5 topics each</text><path d='M279 42v8h-60v8' stroke='#258' fill='none' marker-end='url(#b)'/><rect x='0' y='58' width='186' height='38' rx='5' fill='#f2f0fb' stroke='#54a'/><text x='7' y='74' font-weight='700'>Project poster + talk = 40 %</text><text x='7' y='88' fill='#444'>groups of 6, passed on its own</text><path d='M188 77h16' stroke='#258' marker-end='url(#b)'/><circle cx='218' cy='77' r='10' fill='#fff' stroke='#175'/><text x='218' y='81' font-size='9' font-weight='700' text-anchor='middle'>AND</text><path d='M230 77h14' stroke='#258' marker-end='url(#b)'/><rect x='246' y='58' width='150' height='38' rx='5' fill='#eef7f0' stroke='#175'/><text x='253' y='74' font-weight='700'>Final exam = 80 %</text><text x='253' y='88' fill='#444'>2 h, multiple choice</text></g></svg>",
+          "caption": "One common core, one irreversible track choice, then two outputs that are each passed on their own."
+        },
+        {
+          "type": "table",
+          "head": ["Track", "Name as printed", "Inside the track", "Project menu"],
+          "rows": [
+            ["BED", "Bioelectronic devices", "4 sub-courses BED 1–BED 4, 4 lecturers: physical bioelectronics and biosensors, transducers and biomarker/disease detection, mechanical and energy-harvesting devices, Same Pitch Workshop", "5 topics, slide 19"],
+            ["MIM", "Biomimetics, Biomaterials, Bioinspired design", "4 sub-tracks MIM1+3b, MIM2, MIM3a, MIM4, from load-carrying structures up to molecular motors", "5 topics, slide 22"],
+            ["NEURO", "NeuroRobotics", "brain/neuron model → neural network → NeuroRobotics (brain modelling, adaptive control, sensorimotor learning) or Neuromorphic engineering (spiking NN, event-based sensors, asynchronous circuits, AI hardware) → robot in a command/feedback loop with the Environment", "5 topics, slide 26"],
+            ["ENV", "Environmental Bioengineering", "4 modules: microbial metabolism and bioenergetics; biomass and anaerobic digestion; carbon cycle, activated sludge, Monod kinetics; nitrogen cycle and biological nitrogen removal", "5 topics, slide 29"]
+          ]
+        },
+        {
+          "type": "table",
+          "head": ["Block", "Calendar weeks", "Course weeks", "Dates", "Parallel tracks"],
+          "rows": [
+            ["Block-I", "36–41", "1–6", "31.8., 7.9., 14.9., 21.9., 28.9., 5.10.", "BIO1, BIO2, BIO3, BIO4, BIO5, BIO6"],
+            ["Block-II", "42–46 + 48", "7, 8, 9, 10, 11+12", "12.10., 19.10., 26.10., 2.11., 9.11.+23.11.", "MMU1/MMU2, NBLU1/NBLU2, NBLU3/NBLU4, MM3/MM4"],
+            ["Block-III", "47+48", "project work", "—", "project work"],
+            ["Poster evaluation", "49", "20", "20.11. (text: poster session 30.11.2026)", "poster session"]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "How the grade is made",
+          "items": [
+            "Final exam: 80 % — graded 2 h multiple-choice paper, all aids allowed, closed internet.",
+            "Poster plus performance at the presentation: 40 % — interdisciplinary groups of 6 students.",
+            "The project must address one of five major challenges in modern bioengineering, presented as a scientific poster.",
+            "The poster is scored on four criteria: novelty/originality, quality of solution, quality of quantitative analysis, quality of language and figures — no per-criterion weights are printed.",
+            "Mandatory assignments before and after some Block-I and Block-II lectures must be completed before you may sit the exam."
+          ]
+        },
+        {
+          "type": "equation",
+          "latex": "w_{\\mathrm{exam}} + w_{\\mathrm{project}} = 80\\,\\% + 40\\,\\% = 120\\,\\% \\ne 100\\,\\%",
+          "caption": "The two printed weights are two separately reported components, not slices of one 100 % pie."
+        },
+        {
+          "type": "equation",
+          "latex": "\\text{Passed} = \\big(\\text{exam passed}\\big) \\wedge \\big(\\text{project passed}\\big)",
+          "caption": "Missing the enrolment window removes the project, and the project must be passed independently of the exam."
+        },
+        {
+          "type": "note",
+          "title": "The one-line takeaway",
+          "variant": "key",
+          "html": "\\(6\\) shared weeks → \\(1\\) of \\(4\\) tracks → a project worth \\(40\\,\\%\\) passed on its own, plus a \\(2\\,\\mathrm{h}\\) exam worth \\(80\\,\\%\\) — and a track choice you cannot change after 14.9.2026, 13:00."
+        },
+        {
+          "type": "note",
+          "title": "Classic errors",
+          "variant": "mistake",
+          "html": "Three traps. (1) Adding the weights to make a grade out of 100: they are two separate components and sum to \\(120\\,\\%\\), so the project cannot simply be the remaining 20 %. (2) Answering '12 departments': twelve DTU departments work with Health Research and Innovation at the Technical University Hospital, but only <strong>nine</strong> contribute to 27020 in autumn 2026. (3) Saying the NEURO track is uncapped: a cap of \\(80\\) is printed for ENV, MIM and BED only, and the slide is silent on NEURO."
+        },
+        {
+          "type": "list",
+          "title": "Six learning objectives of BIO 1 (the examinable spine)",
+          "items": [
+            "Understand the physical properties and requirements of living systems.",
+            "Perform simple calculations on molecular diffusion.",
+            "Perform simple calculations on pressure-driven flow.",
+            "Calculate simple energy conversions.",
+            "Calculate the osmotic pressure of a solution.",
+            "Perform simple calculations on capillary transport."
+          ]
+        },
+        {
+          "type": "details",
+          "title": "The four project menus in full (5 topics each, 20 in total)",
+          "html": "<p>Every menu uses the same 'catch-phrase: gloss' template, so a good title is a short claim plus the practical consequence it buys — that template is itself part of the marking (novelty, quality of solution, quality of quantitative analysis).</p><p><strong>BED (slide 19)</strong> — 1. The one-hour antibiogram: point-of-care antibiotic susceptibility testing · 2. Beyond glucose: continuous sensing of a molecule that has no enzyme · 3. An implant the body doesn't reject: chronic neural interfaces · 4. Microbes as the power supply: self-sustaining environmental sensing · 5. Ready for the next outbreak: diagnostics that survive evolution and have no cold chain.</p><p><strong>MIM (slide 22)</strong> — 1. Form-finding: structures that discover their own shape · 2. Replacing engineering plastics with self-assembling biopolymers · 3. The implant that outlives the patient: the bone-material interface · 4. Robustness: structures that survive what they were not designed for · 5. Machines at the nanoscale: molecular motors and active materials.</p><p><strong>NEURO / bio-inspired (slide 26)</strong> — 1. Twenty watts: intelligence on a biological energy budget · 2. Closing the loop: prosthetics that move like limbs · 3. Vision without frames: event-based sensing and restoring sight · 4. Detecting the failing brain decades early · 5. Learning like a brain: plasticity rules that hardware can actually implement.</p><p><strong>ENV (slide 29)</strong> — 1. The energy-neutral wastewater treatment plant: nitrogen removal without aeration · 2. Protein without farmland: single-cell protein from waste gases · 3. Liquid fuels for the sectors that cannot be electrified · 4. Closing the nitrogen loop between the farm and the plant · 5. New designs of wastewater treatment plants to remove micropollutants.</p>"
+        },
+        {
+          "type": "note",
+          "title": "What the examiner asks",
+          "variant": "exam",
+          "html": "'How is the final grade of 27020 built, and what exactly must be passed?' · 'Name the four tracks and state how many project topics each menu contains.' · 'Which nine departments contribute to the course, and which number belongs to the TUH health initiative instead?' · 'State the six learning objectives of BIO 1.' · 'When does track instruction start, and what must you have completed before you may sit the exam?'"
+        },
+        {
+          "type": "quote",
+          "html": "Life is a self-sustaining chemical system capable of Darwinian evolution.",
+          "cite": "Slide 'What is life?' (BIO 1, slide 33) — quoted on the slide under the line 'But no universally accepted definition of life!'"
+        },
+        {
+          "type": "details",
+          "title": "What the slides leave unresolved (do not assert these)",
+          "html": "<ul><li>The NEURO track cap is not printed.</li><li>The last Block-II code reads 'MM3/MM4' (probably MMU3/MMU4, third character faint).</li><li>Calendar week 48 appears in two blocks (Block-II '46+48' and Block-III '47+48').</li><li>The poster date is 20.11. in the timetable but 30.11.2026 in the text.</li><li>The five 'major challenges' are never named, and no per-criterion poster weights or score scale are printed.</li><li>The compendium carries reading for weeks 1–5 although six BIO blocks run in weeks 1–6.</li></ul>"
+        }
+      ]
+    }
+  ]
+}

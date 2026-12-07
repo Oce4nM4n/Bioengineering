@@ -1,0 +1,121 @@
+{
+  "formulas": [
+    {
+      "id": "bio6-f-neural-networks-for-biology-mlp-forward-pass-softmax",
+      "name": "Fully connected layer forward pass and softmax",
+      "priority": "high",
+      "latex": "\\mathbf{h}^{(l)} = \\sigma\\!\\left(\\mathbf{W}^{(l)}\\mathbf{h}^{(l-1)} + \\mathbf{b}^{(l)}\\right), \\qquad \\hat{\\mathbf{y}} = \\mathrm{softmax}\\!\\left(\\mathbf{W}^{(L)}\\mathbf{h}^{(L-1)} + \\mathbf{b}^{(L)}\\right)",
+      "summary": "Turns weights and biases into activations and output scores into class probabilities.",
+      "variables": [
+        {"symbol": "\\mathbf{h}^{(l)}", "name": "Activations", "unit": "1", "description": "Outputs of layer l, input of l+1."},
+        {"symbol": "\\mathbf{W}^{(l)}", "name": "Weights", "unit": "1", "description": "n_l by n_{l-1}, one per edge."},
+        {"symbol": "\\mathbf{b}^{(l)}", "name": "Biases", "unit": "1", "description": "One bias per neuron."},
+        {"symbol": "\\sigma", "name": "Activation", "unit": "1", "description": "Element-wise non-linearity, e.g. ReLU."},
+        {"symbol": "\\hat{\\mathbf{y}}", "name": "Output", "unit": "1", "description": "Output-layer values (2 toxicity probabilities)."},
+        {"symbol": "\\mathrm{softmax}", "name": "Softmax", "unit": "1", "description": "Turns scores into probabilities summing to 1."},
+        {"symbol": "L, l", "name": "Layer indices", "unit": "1", "description": "L is the output layer, l the computed one."},
+        {"symbol": "z_k", "name": "Score of class k", "unit": "1", "description": "Raw weighted sum of output unit k."},
+        {"symbol": "e", "name": "Euler's number", "unit": "1", "description": "Base of natural logs in softmax."},
+        {"symbol": "n_l", "name": "Neurons in layer l", "unit": "1", "description": "Layer size, n_{l-1} the previous one."},
+        {"symbol": "N_l", "name": "Parameters of layer l", "unit": "1", "description": "Weights plus biases of that layer."}
+      ],
+      "whenToUse": "Weights and biases are given: compute the outputs, or count the MLP's parameters.",
+      "recognise": ["weighted sum of its inputs plus a bias", "why a non-linear activation is needed", "how many weights does this network have", "scores become probabilities summing to 1"],
+      "rearrangements": [
+        {"for": "class probability (two-class softmax)", "latex": "\\hat{y}_1 = \\frac{e^{z_1}}{e^{z_1} + e^{z_2}}", "note": "The slide's 2-output case; for K classes sum e^{z_j}."},
+        {"for": "parameters N_l of layer l", "latex": "N_l = n_{l-1} n_l + n_l", "note": "Weights plus biases; summed over layers gives 46."}
+      ],
+      "assumptions": ["Weights and biases are given or trained.", "The activation is non-linear, else stacked layers stay one linear map.", "Every neuron of layer l connects to every neuron of layer l-1."],
+      "workedExample": {
+        "question": "Inputs x = (1, 2). Hidden layer W1 = [[1, -1], [0.5, 2]], b1 = (0.5, -1), ReLU. Output layer W2 = [[1, 0.5], [-0.5, 1]], b2 = (0.25, 0). Find the class probabilities.",
+        "steps": [
+          "z1 = (1*1 + (-1)*2 + 0.5, 0.5*1 + 2*2 + (-1)) = (-0.5, 3.5)",
+          "h1 = ReLU(z1) = (0, 3.5)",
+          "z2 = (1*0 + 0.5*3.5 + 0.25, -0.5*0 + 1*3.5 + 0) = (2.0, 3.5)",
+          "softmax: e^2.0 = 7.389, e^3.5 = 33.115, sum 40.504; p1 = 7.389/40.504 = 0.182, p2 = 33.115/40.504 = 0.818",
+          "parameters: (2*2 + 2) + (2*2 + 2) = 6 + 6 = 12"
+        ],
+        "answer": "p(class 1) = 0.182, p(class 2) = 0.818 (dimensionless, sum 1); 12 parameters."
+      },
+      "commonMistakes": ["Adding the bias after the activation.", "Reading the slide's RNN outputs 0.4, 0.8, 0.7, 0.3 as binding probabilities: they sum to 2.2, so they are un-normalised per-base scores.", "Counting only weights: the slide's 3-4-4-2 MLP has (3*4+4) + (4*4+4) + (4*2+2) = 16 + 20 + 10 = 46 including biases."],
+      "topicIds": ["neural-networks-for-biology"]
+    },
+    {
+      "id": "bio6-f-neural-networks-for-biology-cnn-convolution-weight-sharing",
+      "name": "2-D convolution and the weight-sharing parameter count",
+      "priority": "high",
+      "latex": "y_{i,j} = b + \\sum_{k=0}^{K-1} \\sum_{l=0}^{K-1} w_{k,l}\\,x_{i+k,\\,j+l}",
+      "summary": "Gives one feature-map value from a filter whose weights are reused at every position.",
+      "variables": [
+        {"symbol": "y_{i,j}", "name": "Output value", "unit": "1", "description": "Filter response at pixel (i,j)."},
+        {"symbol": "b", "name": "Filter bias", "unit": "1", "description": "Offset added at every position."},
+        {"symbol": "w_{k,l}", "name": "Kernel weight", "unit": "1", "description": "Weight at row k, column l of the filter."},
+        {"symbol": "x_{i+k, j+l}", "name": "Input pixel", "unit": "1", "description": "Intensity at that offset from the output."},
+        {"symbol": "K", "name": "Kernel side", "unit": "1", "description": "Filter is K by K, so 3 by 3 has 9 weights."},
+        {"symbol": "i, j", "name": "Output indices", "unit": "1", "description": "Position in the feature map."},
+        {"symbol": "k, l", "name": "Kernel offsets", "unit": "1", "description": "Row and column inside the filter."},
+        {"symbol": "N", "name": "Free parameters", "unit": "1", "description": "Weights plus biases of the filter."},
+        {"symbol": "H, W", "name": "Image size", "unit": "1", "description": "Image height and width in pixels."}
+      ],
+      "whenToUse": "A question asks for a filter's response at one pixel, or why a CNN needs fewer parameters than a fully connected layer.",
+      "recognise": ["slides a small kernel over the image", "the same filter is reused at every position", "why a CNN needs fewer parameters than a fully connected network", "feature map with one cell highlighted red"],
+      "rearrangements": [
+        {"for": "N, parameters of one filter", "latex": "N = K^2 + 1", "note": "9 weights + 1 bias for 3 by 3, whatever the image size."},
+        {"for": "CNN versus fully connected count", "latex": "N_{\\mathrm{CNN}} = K^2 + 1, \\qquad N_{\\mathrm{FC}} = H\\,W + 1", "note": "10 against 26 for a 5 by 5 image."}
+      ],
+      "assumptions": ["The input is a regular grid of pixels and one filter is applied everywhere.", "Stride 1 and no padding unless stated.", "Pixel intensities and filter weights are dimensionless numbers on a common scale.", "The filter is shared, so its parameter count does not grow with image size."],
+      "workedExample": {
+        "question": "A 4 by 4 image has rows 1 2 3 4 / 5 6 7 8 / 9 10 11 12 / 13 14 15 16. A 3 by 3 vertical-edge filter with weights column-wise (+1, 0, -1) and bias 0.5 is convolved with it. Find the output at the top-left position, and compare the parameter count with a fully connected layer on a 5 by 5 image.",
+        "steps": [
+          "Only the first and third columns of the filter are non-zero, so only columns 1 and 3 contribute.",
+          "y_1,1 = 0.5 + (x_1,1 - x_1,3) + (x_2,1 - x_2,3) + (x_3,1 - x_3,3) = 0.5 + (1 - 3) + (5 - 7) + (9 - 11) = 0.5 - 6 = -5.5",
+          "Filter parameters: K^2 + 1 = 9 + 1 = 10, independent of image size.",
+          "Fully connected on 5 by 5: H*W + 1 = 25 + 1 = 26, so the CNN needs 10 against 26 (2.6 times fewer)."
+        ],
+        "answer": "y_1,1 = -5.5 (dimensionless intensity); 10 free parameters against 26 for a fully connected layer on a 5 by 5 image."
+      },
+      "commonMistakes": ["Counting one weight per pixel (fully connected) instead of one per kernel entry: 26 against 10.", "Forgetting the bias in the filter count (K^2 + 1, not K^2).", "Using different weights at each position, which destroys the weight sharing."],
+      "topicIds": ["neural-networks-for-biology"]
+    },
+    {
+      "id": "bio6-f-neural-networks-for-biology-autoencoder-reconstruction-error",
+      "name": "Autoencoder reconstruction error and compression ratio",
+      "priority": "medium",
+      "latex": "\\mathcal{L}(\\theta) = \\frac{1}{N}\\sum_{i=1}^{N}\\left\\|\\mathbf{x}_i - \\mathrm{Decoder}\\!\\left(\\mathrm{Encoder}\\!\\left(\\mathbf{x}_i\\right)\\right)\\right\\|_2^2, \\qquad \\rho = \\frac{n_{\\mathrm{latent}}}{n_{\\mathrm{input}}}",
+      "summary": "Measures how well the decoder reproduces the input and how much smaller the latent code is than the encoded input.",
+      "variables": [
+        {"symbol": "\\mathcal{L}(\\theta)", "name": "Loss (MSE)", "unit": "1", "description": "Mean squared error over the training set, the only training signal."},
+        {"symbol": "\\theta", "name": "Parameters", "unit": "1", "description": "Encoder and decoder weights and biases."},
+        {"symbol": "N", "name": "Training examples", "unit": "1", "description": "Count of sequences in the training set."},
+        {"symbol": "i", "name": "Example index", "unit": "1", "description": "Which training example."},
+        {"symbol": "\\mathbf{x}_i", "name": "Input encoding", "unit": "1", "description": "Example i as numbers (one-hot residues)."},
+        {"symbol": "\\mathrm{Encoder}", "name": "Encoder", "unit": "1", "description": "Squeezes the input into the latent code."},
+        {"symbol": "\\mathrm{Decoder}", "name": "Decoder", "unit": "1", "description": "Expands the latent code back to input shape."},
+        {"symbol": "n_{\\mathrm{latent}}", "name": "Latent size", "unit": "1", "description": "Numbers in the bottleneck."},
+        {"symbol": "n_{\\mathrm{input}}", "name": "Input size", "unit": "1", "description": "Numbers in the encoded input."},
+        {"symbol": "\\rho", "name": "Compression ratio", "unit": "1", "description": "Latent over input size, below 1 means compression."},
+        {"symbol": "e_i", "name": "Error of one example", "unit": "1", "description": "Contribution of example i to the loss."},
+        {"symbol": "c", "name": "Compression factor", "unit": "1", "description": "Inverse of the ratio, e.g. 10 means a 10-fold smaller code."}
+      ],
+      "whenToUse": "A question asks how an autoencoder is trained, how large its reconstruction error is, or what its compression ratio is.",
+      "recognise": ["encoder, decoder, latent representation and reconstruction", "the protein sequence R G A D I comes back as R G A E I", "is the compression lossless", "what error is the autoencoder trained on"],
+      "rearrangements": [
+        {"for": "error of one example e_i", "latex": "e_i = \\left\\|\\mathbf{x}_i - \\mathrm{Decoder}\\!\\left(\\mathrm{Encoder}\\!\\left(\\mathbf{x}_i\\right)\\right)\\right\\|_2^2", "note": "In one-hot a D to E swap gives 1 squared plus 1 squared = 2."},
+        {"for": "compression factor", "latex": "c = \\frac{n_{\\mathrm{input}}}{n_{\\mathrm{latent}}} = \\frac{1}{\\rho}", "note": "The same compression as a number above 1, e.g. 10-fold smaller."}
+      ],
+      "assumptions": ["The latent code is narrower than the input, so information must be dropped.", "The error is measured in the same encoded space as the input (one-hot residues here).", "No labels are needed: the reconstruction error is the whole training signal."],
+      "workedExample": {
+        "question": "A sequence autoencoder encodes 5-residue sequences one-hot over a 6-letter alphabet {A, D, E, G, I, R}, so each input is 5 by 6 = 30 numbers, and its latent code holds 3 numbers. For the slide's example the input R G A D I is reconstructed as R G A E I. Find the compression ratio and the mean squared reconstruction error of this sequence.",
+        "steps": [
+          "n_input = 5 residues by 6 letters = 30 numbers, n_latent = 3, so rho = 3/30 = 0.1, a 10-fold smaller code.",
+          "Only residue 4 differs (D to E); in one-hot the D entry is -1 and the E entry is +1, so that residue contributes (-1)^2 + (1)^2 = 2, and the other four residues give 0.",
+          "Total squared error for the sequence e_1 = 2, which per input entry is 2/30 = 0.067.",
+          "Compression factor c = 30/3 = 10."
+        ],
+        "answer": "rho = 0.1 (code 10 times smaller than the 30-number one-hot input) and reconstruction MSE per input entry = 2/30 = 0.067 (dimensionless), i.e. 2 of the 30 entries are wrong."
+      },
+      "commonMistakes": ["Claiming the autoencoder is a lossless compressor: the D to E substitution shows information was discarded.", "Counting the D to E error as 1; with one-hot encoding two entries change, so it is 2.", "Reporting rho when the compression factor is asked for; the factor is its inverse, 1/rho = 10 here."],
+      "topicIds": ["neural-networks-for-biology"]
+    }
+  ]
+}

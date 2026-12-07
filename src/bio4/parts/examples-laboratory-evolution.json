@@ -1,0 +1,180 @@
+{
+  "examples": [
+    {
+      "id": "bio4-e-laboratory-evolution-1",
+      "category": "generations-per-transfer",
+      "title": "Two transfers a day: doublings per transfer and time to 6,500 generations",
+      "difficulty": "medium",
+      "prompt": "An ALE strain is kept by serial dilution: every 12 hours 5 % of the culture (f = 0.05) is transferred into fresh medium of the same working volume and regrows to the same density, so the protocol runs 2 transfers per day. How many generations (cell doublings) elapse per transfer, and how many days of running are needed to accumulate 6,500 generations? For comparison, how many generations would the same number of days give if the transfer fraction were 1 % transferred once a day (the LTEE schedule)?",
+      "given": [
+        "Transfer fraction f = 0.05 (5 % of the culture moved into fresh medium at each transfer)",
+        "One transfer every 12 hours, i.e. 2 transfers per day",
+        "Target G = 6,500 generations (cell doublings)",
+        "Comparison schedule: f = 0.01, 1 transfer per day (the LTEE schedule)"
+      ],
+      "recognise": "A transferred percentage plus a transfer frequency plus a question about 'generations' or 'how many days' means the serial-dilution protocol calculation: find the regrowth factor 1/f, turn it into doublings with log2, then divide.",
+      "concepts": [
+        "A generation is one doubling, so a transferred fraction f must regrow by 1/f and d = log2(1/f) doublings elapse per transfer.",
+        "Generations per transfer times number of transfers gives the generation count; the regrowth factor is 1/f, not 1/(1-f), because only the transferred cells carry over."
+      ],
+      "steps": [
+        {
+          "text": "Find the regrowth factor: only 5 % carries over into the same volume, so the culture must grow 20-fold to refill the vessel.",
+          "math": "\\frac{1}{f} = \\frac{1}{0.05} = 20"
+        },
+        {
+          "text": "Convert the growth factor into doublings: d doublings give a factor 2^d, so d = log2(1/f) = ln(20)/ln(2).",
+          "math": "d = \\log_{2}\\!\\left(\\frac{1}{f}\\right) = \\log_{2}(20) = \\frac{2.9957}{0.6931} = 4.3219 \\approx 4.32"
+        },
+        {
+          "text": "Turn the target generation count into a number of transfers: each transfer supplies d generations, so N = G/d.",
+          "math": "N = \\frac{G}{d} = \\frac{6500}{4.3219} = 1504\\ \\text{transfers}"
+        },
+        {
+          "text": "Convert transfers into calendar days at 2 transfers per day.",
+          "math": "t = \\frac{N}{2} = \\frac{1504}{2} = 752\\ \\text{days}"
+        },
+        {
+          "text": "Do the comparison schedule: a 1 % transfer needs log2(100) = 6.64 doublings, and 752 days is 752 transfers.",
+          "math": "G' = 752 \\times 6.6439 = 4996 \\approx 5000\\ \\text{generations}"
+        }
+      ],
+      "answer": "d = log2(20) = 4.32 generations per transfer; N = 6500/4.3219 = 1504 transfers, i.e. 752 days at 2 transfers per day. On the 1 %-once-a-day schedule 6.64 generations per transfer give about 5000 generations in the same 752 days.",
+      "units": "generations per transfer (doubling count) and days",
+      "verification": [
+        "Back-substitution: 1504 transfers x 4.3219 generations per transfer = 6500 generations, so the schedule hits the target exactly.",
+        "Powers check: 2^4.32 = 16 x 2^0.32 = 20.0, so 4.32 doublings give exactly the 20-fold growth needed from a 5 % inoculum.",
+        "Benchmark against the LTEE: 1 % transferred daily gives 5000/6.64 = 753 days per 5000 generations, matching the slide's 5000-generations-per-2-year tick; our schedule makes 2 x 4.3219 = 8.64 generations per day, so 6500 generations in 752 days is consistent."
+      ],
+      "commonMistakes": [
+        "Using log10 instead of log2: log10(20) = 1.30 gives 6500/1.30 = 5000 transfers = 2500 days, a 3.3-fold error.",
+        "Taking the regrowth factor 20 as the number of generations: 6500/20 = 325 transfers = 163 days.",
+        "Using 1/(1-f) = 1/0.95 as the regrowth factor: log2(1.053) = 0.07 generations per transfer, which is nonsense.",
+        "Quoting 1504 transfers as the answer and never converting to days, or dividing the days by 2 instead of dividing the transfers by 2."
+      ],
+      "alternatives": [
+        "Work per day: 2 transfers/day x log2(20) = 8.64 generations/day, so days = 6500/8.64 = 752.",
+        "Use f = 2^-d: a 1 % transfer needs 6.64 doublings and a 5 % transfer 4.32, so the smaller the inoculum, the more doublings per transfer."
+      ],
+      "topicIds": ["laboratory-evolution"],
+      "formulaIds": ["bio4-f-laboratory-evolution-generations-per-transfer"]
+    },
+    {
+      "id": "bio4-e-laboratory-evolution-2",
+      "category": "mutation-accumulation-rate",
+      "title": "Per-lineage mutation rate and a mutator population running five times faster",
+      "difficulty": "medium",
+      "prompt": "One sequenced LTEE population carries 45 fixed mutations after 20,000 generations. A second, independent population evolves under a mutator phenotype and accumulates mutations at 5 times the rate of the first. Give the mutation accumulation rate of the first population in mutations per generation per lineage, the rate of the mutator population, the number of mutations the mutator population will have accumulated by generation 20,000, and the generation at which the mutator population will have accumulated as many mutations (45) as the first population had at generation 20,000.",
+      "given": [
+        "Sequenced population: M = 45 mutations fixed after G = 20,000 generations",
+        "Mutator population rate = 5 x the rate of the sequenced population",
+        "Both populations descend from the same ancestral strain at generation 0",
+        "The rate is taken as constant over the period (the LTEE accumulation line is straight)"
+      ],
+      "recognise": "'Mutation accumulation rate', 'mutations per generation', 'how many mutations by generation X' and a mutator '5 times the rate' signal mu = M/G with a per-lineage denominator.",
+      "concepts": [
+        "mu = M/G counts substitutions fixed in one lineage per generation; it is not a population rate, so the 12 LTEE populations never enter the calculation.",
+        "With a constant rate the count scales linearly with generations, M = mu G; a fold change in rate gives the same fold change in count at fixed G and the inverse change in the generations needed for a fixed count."
+      ],
+      "steps": [
+        {
+          "text": "Rate of the sequenced population: divide the fixed mutations by the generations of evolution (not by the number of transfers).",
+          "math": "\\mu_{1} = \\frac{M}{G} = \\frac{45}{20000} = 2.25 \\times 10^{-3}\\ \\text{mutations per generation per lineage}"
+        },
+        {
+          "text": "Scale the rate for the mutator population by the fold difference in rate.",
+          "math": "\\mu_{2} = 5\\,\\mu_{1} = 5 \\times 2.25 \\times 10^{-3} = 1.125 \\times 10^{-2}\\ \\text{mutations per generation per lineage}"
+        },
+        {
+          "text": "Predict the mutator count at generation 20,000 by multiplying its rate by the number of generations.",
+          "math": "M_{2} = \\mu_{2}\\,G = 1.125 \\times 10^{-2} \\times 20000 = 225\\ \\text{mutations}"
+        },
+        {
+          "text": "Invert the relation to find when the mutator population has made the 45 mutations that the first population made by generation 20,000.",
+          "math": "G_{2} = \\frac{M}{\\mu_{2}} = \\frac{45}{1.125 \\times 10^{-2}} = 4000\\ \\text{generations}"
+        }
+      ],
+      "answer": "mu_1 = 2.25 x 10^-3 (quoted as 2.3 x 10^-3) mutations per generation per lineage; mu_2 = 1.125 x 10^-2 (about 1.1 x 10^-2); 225 mutations in the mutator population by generation 20,000; and the mutator population accumulates 45 mutations after 4,000 generations.",
+      "units": "mutations per generation per lineage; mutations; generations",
+      "verification": [
+        "Back-substitution: 1.125 x 10^-2 x 4000 = 45 mutations and 1.125 x 10^-2 x 20000 = 225 mutations, both as stated.",
+        "Ratio check: 225/45 = 5, exactly the assumed fold difference in rate; conversely the mutator needs 20000/5 = 4000 generations for the same count.",
+        "Benchmark: 1/mu_1 = 444 generations per mutation per lineage, and whole-genome substitution rates in E. coli are of order 10^-3 per generation, so the value is biologically plausible.",
+        "Protocol check: 4000/6.64 = 602 transfers for the mutator against 20000/6.64 = 3012 for the wild type, a five-fold reduction matching the five-fold rate increase."
+      ],
+      "commonMistakes": [
+        "Putting the number of transfers (20000/6.64 = 3012) in the denominator: 45/3012 = 1.5 x 10^-2, a 6.6-fold error, because the denominator must be generations.",
+        "Treating the rate as a population rate by dividing by 12 or multiplying the counts by 12; the 45 mutations come from one sequenced lineage.",
+        "Adding the mutator's extra mutations to the 45 instead of scaling, or stopping the count when fitness saturates: in ALE the fitness curve saturates while the mutation curve keeps climbing."
+      ],
+      "alternatives": [
+        "Ratios only: at 20,000 generations the mutator has 5 x 45 = 225 mutations, and since it makes 5 x as many per generation it needs 20000/5 = 4000 generations to make 45.",
+        "Use the rearranged form G = M/mu for the last part and mu = M/G for the first, keeping the same single lineage throughout."
+      ],
+      "topicIds": ["laboratory-evolution"],
+      "formulaIds": ["bio4-f-laboratory-evolution-mutation-accumulation-rate"]
+    },
+    {
+      "id": "bio4-e-laboratory-evolution-3",
+      "category": "folding-free-energy-threshold",
+      "title": "Which error-prone PCR variants stay folded? Mutant dG and the tolerance of the parent",
+      "difficulty": "hard",
+      "prompt": "A directed-evolution screen starts from a parent enzyme whose folding free energy is dG_parent = -14 kcal/mol. This protein family folds stably only while its folding free energy stays at or below -10 kcal/mol; above that threshold the core unfolds and the enzyme is inactive. Two variants recovered from an error-prone PCR library carry single mutations that change the folding free energy by dG_f = -3 kcal/mol (variant A) and by dG_f = +5 kcal/mol (variant B). What is the folding free energy of each variant, which variant stays folded and active, how much can the parent's folding free energy rise before it unfolds, and how much further can variant A's folding free energy rise before it unfolds?",
+      "given": [
+        "Parent folding free energy dG_parent = -14 kcal/mol",
+        "Folding threshold of this protein family: folded and active at or below -10 kcal/mol; the core unfolds above -10 kcal/mol",
+        "Variant A: single mutation changing the folding free energy by dG_f = -3 kcal/mol",
+        "Variant B: single mutation changing the folding free energy by dG_f = +5 kcal/mol",
+        "Free-energy contributions of parent and mutation are additive (same pH, buffer and temperature)"
+      ],
+      "recognise": "'Folding free energy', 'dG_f', 'still folds / is it functional', 'threshold' and parent values in kcal/mol identify dG_mut = dG_parent + dG_f, where the verdict comes from comparing the mutant value with the threshold rather than from the number alone.",
+      "concepts": [
+        "dG_f is the change in folding free energy caused by the mutation, so it must be added to the parent value: dG_mut = dG_parent + dG_f.",
+        "More negative dG_mut means a more stable protein, and folding is judged against the protein's own threshold, so the parent's headroom decides whether a change is tolerated.",
+        "Directed evolution randomises the mutation and designs the screen; the screen alone decides which variant is kept."
+      ],
+      "steps": [
+        {
+          "text": "Add the mutation's change to the parent's folding free energy for variant A.",
+          "math": "\\Delta G_{\\text{mut,A}} = \\Delta G_{\\text{parent}} + \\Delta G_f = (-14) + (-3) = -17\\ \\text{kcal/mol}"
+        },
+        {
+          "text": "Do the same for variant B.",
+          "math": "\\Delta G_{\\text{mut,B}} = (-14) + (+5) = -9\\ \\text{kcal/mol}"
+        },
+        {
+          "text": "Compare each mutant with the folding threshold of -10 kcal/mol: variant A sits on the stable side (more negative) so it stays folded and active; variant B sits 1 kcal/mol past the threshold so its core unfolds and it is inactive.",
+          "math": "-17 \\leq -10 \\Rightarrow \\text{folded, active}; \\qquad -9 > -10 \\Rightarrow \\text{unfolded, inactive}"
+        },
+        {
+          "text": "Ask how much the parent can absorb: the largest rise in folding free energy that still leaves it at or below the threshold.",
+          "math": "\\Delta G_{f,\\max} = \\Delta G_{\\text{threshold}} - \\Delta G_{\\text{parent}} = (-10) - (-14) = +4\\ \\text{kcal/mol}"
+        },
+        {
+          "text": "Do the same for variant A, whose folding free energy now sits 3 kcal/mol lower than the parent's, so it has 3 kcal/mol more headroom.",
+          "math": "\\Delta G_{f,\\max}^{A} = (-10) - (-17) = +7\\ \\text{kcal/mol}"
+        }
+      ],
+      "answer": "dG_mut,A = -17 kcal/mol (folded and active); dG_mut,B = -9 kcal/mol (core unfolds, inactive); the parent tolerates a rise of +4 kcal/mol in folding free energy, and variant A tolerates a further rise of +7 kcal/mol.",
+      "units": "kcal/mol",
+      "verification": [
+        "Back-substitution into the defining equation: (-14) + (-3) = -17 and (-14) + (+5) = -9, reproducing the mutant values used in the threshold comparison.",
+        "Headroom consistency: the parent's 4 kcal/mol tolerance plus the 3 kcal/mol gained by variant A's mutation gives variant A's 7 kcal/mol tolerance (4 + 3 = 7).",
+        "Cross-check of the verdict: variant B overshoots the threshold by exactly 1 kcal/mol, which is precisely how much its +5 kcal/mol mutation overran the parent's 4 kcal/mol of headroom.",
+        "Order-of-magnitude check: single-residue folding free-energy changes of a few kcal/mol and protein folding stabilities of 10-15 kcal/mol are the standard values for this calculation, so headroom of 4-7 kcal/mol is physically reasonable."
+      ],
+      "commonMistakes": [
+        "Reading dG_f = -3 kcal/mol as the stability of variant A rather than the change it causes: A's folding free energy is -17 kcal/mol, not -3 kcal/mol.",
+        "Subtracting instead of adding: -14 - (-3) = -11 and -14 - 5 = -19, which reverses the verdict, making B look folded and A unfolded.",
+        "Comparing the magnitudes -3 and +5 while ignoring the signs: the two mutations push the folding free energy in opposite directions, so only the signed sum can be compared with the threshold.",
+        "Judging from the size of dG_f alone and ignoring the parent's headroom: a +3 kcal/mol change is absorbed by a parent at -14 kcal/mol but pushes a parent at -11 kcal/mol above the -10 kcal/mol threshold."
+      ],
+      "alternatives": [
+        "Work with headroom instead of absolute values: the parent has 4 kcal/mol of headroom, variant A gains 3 kcal/mol of stability (headroom 7) and variant B loses 5 (headroom -1, i.e. 1 kcal/mol past the threshold).",
+        "Back-solve from the threshold: the change a mutation must supply to push the parent over the edge is dG_f = dG_threshold - dG_parent = +4 kcal/mol, so any mutation above +4 destabilises it; conversely dG_parent = dG_mut - dG_f recovers the parent."
+      ],
+      "topicIds": ["laboratory-evolution"],
+      "formulaIds": ["bio4-f-laboratory-evolution-folding-free-energy-shift"]
+    }
+  ]
+}

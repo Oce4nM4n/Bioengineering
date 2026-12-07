@@ -1,0 +1,75 @@
+{
+  "examples": [
+    {
+      "id": "bio5-e-carbon-and-climate-1",
+      "category": "Ocean acidification and calcification (pH, [H+], free Ca2+)",
+      "title": "Free calcium bill for coccolith formation at pH 7.9",
+      "difficulty": "hard",
+      "prompt": "Two Emiliania huxleyi cultures grow on identical media: A at pH 8.2, B at pH 7.9, both building the same coccolith plates. Free Ca2+ is 0.717 µM at pH 8.2 and 4.52 µM at pH 7.8. Assume the free calcium needed per plate scales log-linearly with pH: c2 = c1*10^(k*(pH1-pH2)). (a) Find k from the calibration. (b) How much free Ca2+ does medium B need, and how much more than medium A? (c) By what factor does [H+] rise from A to B, and what are the two [H+] values?",
+      "given": ["Medium A: pH 8.2", "Medium B: pH 7.9", "Free [Ca2+] at pH 8.2: 0.717 µM", "Free [Ca2+] at pH 7.8: 4.52 µM", "Same temperature, salinity and coccolith load"],
+      "recognise": "Two pH values with two free-calcium numbers plus a request for a factor or a concentration: the ocean-acidification pattern.",
+      "concepts": ["pH is logarithmic: [H+] = 10^-pH", "Falling pH makes CO3(2-) scarce, so more free Ca2+ is needed for the same plate", "Fitting a log-linear law to two calibration points"],
+      "steps": [
+        {"text": "Two points give the exponent: 10^(k*0.4) = 4.52/0.717 = 6.304.", "math": "k = \\frac{\\log_{10}(4.52/0.717)}{8.2-7.8} = \\frac{0.7994}{0.4} = 2.00"},
+        {"text": "Apply it to the 0.3-unit drop 8.2 -> 7.9: factor 10^0.6.", "math": "c_{7.9} = 0.717\\times10^{2.00\\times0.3} = 0.717\\times3.981 = 2.85\\ \\mu\\mathrm{M}"},
+        {"text": "Extra free Ca2+ for one plate = difference between the media.", "math": "\\Delta c = 2.85-0.717 = 2.13\\ \\mu\\mathrm{M} = 2.13\\times10^{-6}\\ \\mathrm{mol\\,L^{-1}}"},
+        {"text": "0.3 pH units multiply [H+] by 10^(pH1-pH2); [H+] = 10^-pH.", "math": "\\frac{[\\mathrm{H}^{+}]_{7.9}}{[\\mathrm{H}^{+}]_{8.2}} = 10^{8.2-7.9} = 10^{0.3} = 2.00,\\quad [\\mathrm{H}^{+}]_{8.2} = 10^{-8.2} = 6.31\\times10^{-9}\\ \\mathrm{mol\\,L^{-1}},\\quad [\\mathrm{H}^{+}]_{7.9} = 10^{-7.9} = 1.26\\times10^{-8}\\ \\mathrm{mol\\,L^{-1}}"}
+      ],
+      "answer": "k = 2.00 per pH unit; free [Ca2+] at pH 7.9 = 2.85 µM, i.e. 2.13 µM (2.13e-6 mol/L) more than at pH 8.2; [H+] rises 2.0-fold (6.31e-9 -> 1.26e-8 mol/L).",
+      "units": "µM for free Ca2+, mol/L for [H+], fold for the ratio",
+      "verification": ["k reproduces the calibration: 0.717 x 10^(2.00 x 0.4) = 4.52 µM.", "Second route: 6.304^(0.3/0.4) = 3.98, so 0.717 x 3.98 = 2.85 µM, same as step 2.", "Units: 2.13 µM = 2.13e-6 mol/L; 10^-8.2 mol/L is a normal slightly alkaline seawater value."],
+      "commonMistakes": ["0.3 pH units read as a 0.3% change in [H+]: the factor is 10^0.3 = 2.0.", "Total seawater calcium (about 10 mM) used instead of the slide's FREE [Ca2+].", "Expecting free Ca2+ to fall as pH falls: it rises, because CO3(2-) becomes scarce."],
+      "alternatives": ["Skip k and interpolate: c = 0.717 x (4.52/0.717)^((8.2-pH)/0.4) gives 2.85 µM directly."],
+      "topicIds": ["carbon-and-climate"],
+      "formulaIds": ["bio5-f-carbon-and-climate-ocean-acidification"]
+    },
+    {
+      "id": "bio5-e-carbon-and-climate-2",
+      "category": "DMSP lyase chemistry, acid-base speciation and the DMS/CCN link",
+      "title": "DMSP lyase in a mesocosm: acrylate speciation and sulfate seed",
+      "difficulty": "easy",
+      "prompt": "A 2.0 m3 mesocosm of surface seawater at pH 8.10 holds algae with a DMSP pool of 0.42 µmol/L. Over 24 h the DMSP lyase cleaves 6.0% of it; each cleavage gives one DMS and one acrylic acid. The slide gives pKa = 4.4 for the acrylic acid / acrylate pair. Acrylic acid stays in the water, DMS vents to the air. (a) How much DMS and acrylic acid are released (mol and µmol/L)? (b) What is the acrylate : acrylic acid ratio and what percentage is acrylate? (c) How many moles of H+ does the dissociation release, and what fraction of the mesocosm's alkalinity is that? (d) One sulfate forms per DMS oxidized: what mass of DMS is vented and what mass of sulfate aerosol results?",
+      "given": ["Mesocosm: 2.0 m3 = 2.0e3 L", "Seawater pH: 8.10", "DMSP: 0.42 µmol/L", "DMSP lyase cleaves 6.0% in 24 h", "pKa (acrylic acid / acrylate): 4.4", "Total alkalinity: 2400 µmol/L", "Molar masses: DMS 62.13 g/mol, sulfate 96.06 g/mol"],
+      "recognise": "A pKa printed beside an acid/base equilibrium plus a lyase arrow splitting one molecule into two: the DMSP/DMS slide problem.",
+      "concepts": ["At ocean pH the acrylic acid product is essentially all acrylate", "One DMS and one acrylic acid per DMSP cleaved; one sulfur per DMS"],
+      "steps": [
+        {"text": "DMSP pool, cleaved fraction; one DMS and one acrylic acid per cleavage.", "math": "n_{\\mathrm{DMSP}} = 0.42\\ \\mu\\mathrm{mol\\,L^{-1}}\\times2.0\\times10^{3}\\ \\mathrm{L} = 840\\ \\mu\\mathrm{mol},\\quad n_{\\mathrm{DMS}} = n_{\\text{acrylic acid}} = 0.060\\times840 = 50.4\\ \\mu\\mathrm{mol} = 5.04\\times10^{-5}\\ \\mathrm{mol},\\quad c = 0.0252\\ \\mu\\mathrm{mol\\,L^{-1}}"},
+        {"text": "Ocean pH is 3.7 units above pKa, so acrylate dominates.", "math": "\\frac{[\\mathrm{acrylate}]}{[\\text{acrylic acid}]} = 10^{8.10-4.4} = 10^{3.70} = 5.01\\times10^{3},\\quad f_{\\mathrm{acrylate}} = \\frac{5.01\\times10^{3}}{5.01\\times10^{3}+1} = 0.9998\\ (99.98\\%)"},
+        {"text": "Each acrylate carries one charge, so each means one H+ released; compare with the alkalinity that absorbs it.", "math": "n_{\\mathrm{H}^{+}} = 5.04\\times10^{-5}\\times0.9998 = 5.04\\times10^{-5}\\ \\mathrm{mol},\\quad n_{\\mathrm{alk}} = 2400\\ \\mu\\mathrm{mol\\,L^{-1}}\\times2.0\\times10^{3}\\ \\mathrm{L} = 4.8\\ \\mathrm{mol},\\quad n_{\\mathrm{H}^{+}}/n_{\\mathrm{alk}} = 1.05\\times10^{-5}"},
+        {"text": "One sulfur per DMS, so complete oxidation gives one sulfate per DMS.", "math": "m_{\\mathrm{DMS}} = 5.04\\times10^{-5}\\ \\mathrm{mol}\\times62.13\\ \\mathrm{g\\,mol^{-1}} = 3.13\\ \\mathrm{mg},\\quad m_{\\mathrm{SO_4}} = 5.04\\times10^{-5}\\ \\mathrm{mol}\\times96.06\\ \\mathrm{g\\,mol^{-1}} = 4.84\\ \\mathrm{mg}"}
+      ],
+      "answer": "50.4 µmol each of DMS and acrylic acid (0.0252 µmol/L); acrylate : acrylic acid = 5.0e3, so 99.98% is acrylate; 5.04e-5 mol H+ = 1.05e-5 of the 4.8 mol alkalinity; 3.13 mg vented DMS gives 4.84 mg sulfate aerosol.",
+      "units": "µmol, µmol/L, mol, mg",
+      "verification": ["1:1 stoichiometry: both products are 6.0% of the 840 µmol pool; 0.42 x 0.060 x 2000 L = 50.4 µmol.", "Sulfur conserved: 3.13 mg DMS holds 1.62 mg S and 4.84 mg SO4^2- holds 1.62 mg S.", "Buffering: 50.4 µmol of acid against 4.8 mol alkalinity is 1e-5 relative, so the pH stays at 8.10."],
+      "commonMistakes": ["Applying pKa 4.4 to DMSP itself: it belongs to the acrylic acid / acrylate pair.", "Inverting the ratio: acrylate dominates at pH 8.10, so 10^(pKa-pH) picks the wrong species.", "Treating the lyase cleavage as an equilibrium: the arrow is one-way."],
+      "alternatives": ["From the definitions: [acrylic acid] = c/(1+10^(pH-pKa)), [acrylate] = c - [acrylic acid]."],
+      "topicIds": ["carbon-and-climate"],
+      "formulaIds": ["bio5-f-carbon-and-climate-acrylic-acid-pka"]
+    },
+    {
+      "id": "bio5-e-carbon-and-climate-3",
+      "category": "Power-to-X methanisation: stoichiometry, limiting reactant, electron and mass balance",
+      "title": "Methanisation reactor fed 1200 mol/h H2 and 250 mol/h CO2",
+      "difficulty": "medium",
+      "prompt": "A wind-powered electrolyser sends H2 to a methanisation biofilm reactor that also takes waste CO2 from a biogas plant. The reactor runs CO2 + 4 H2 -> CH4 + 2 H2O, with H2 as electron donor and the CO2 carbon as electron acceptor; the electrolyser splits water, 2 H2O -> 2 H2 + O2. Given the flows below, (a) which reactant is limiting and how much CH4 and H2O leave per hour? (b) How much H2 and O2 does the electrolyser make per hour, and how much H2 is left over? (c) How many moles of electrons are transferred per hour? (d) Does the mass balance close? (e) What fraction of the hydrogen's chemical energy ends up in the methane?",
+      "given": ["H2 from the electrolyser, fed to the reactor: 1.20e3 mol/h", "CO2 fed to the reactor: 2.50e2 mol/h", "Conversion of the limiting reactant: 100%, no side products", "Molar masses: H2 2.016, CO2 44.01, CH4 16.04, H2O 18.02, O2 32.00 g/mol", "Lower heating values: CH4 802 kJ/mol, H2 240 kJ/mol"],
+      "recognise": "'Methanisation', 'Power-to-X' or 'H2 as e-donor and CO2 as e-acceptor' with a mol/h feed: the stoichiometry problem.",
+      "concepts": ["4 mol H2 per mol CO2, from 8 electrons per carbon", "Limiting reactant with a surplus stream", "Closing the electron and mass balances"],
+      "steps": [
+        {"text": "Compare the feed with the stoichiometric demand of 4 mol H2 per mol CO2.", "math": "n_{\\mathrm{H_2,need}} = 4\\times250 = 1000\\ \\mathrm{mol\\,h^{-1}} < 1200\\ \\mathrm{mol\\,h^{-1}}\\ \\Rightarrow\\ \\mathrm{CO_2}\\ \\text{is limiting}"},
+        {"text": "Methanisation products follow the CO2 one-for-one and two-for-one.", "math": "n_{\\mathrm{CH_4}} = 250\\ \\mathrm{mol\\,h^{-1}} = 4.01\\ \\mathrm{kg\\,h^{-1}},\\quad n_{\\mathrm{H_2O}} = 2\\times250 = 500\\ \\mathrm{mol\\,h^{-1}} = 9.01\\ \\mathrm{kg\\,h^{-1}}"},
+        {"text": "2 H2O give 2 H2 and 1 O2, so oxygen comes out at half the hydrogen rate; only 1000 of the 1200 mol/h is used.", "math": "n_{\\mathrm{O_2}} = \\tfrac{1}{2}n_{\\mathrm{H_2}} = 600\\ \\mathrm{mol\\,h^{-1}} = 19.2\\ \\mathrm{kg\\,h^{-1}},\\quad n_{\\mathrm{H_2,spare}} = 1200-1000 = 200\\ \\mathrm{mol\\,h^{-1}} = 0.40\\ \\mathrm{kg\\,h^{-1}}"},
+        {"text": "Each H2 donates 2 electrons, each CO2 carbon accepts 8 (C from +4 to -4).", "math": "n_{e^-} = 2\\times1000 = 2000\\ \\mathrm{mol\\,h^{-1}} = 8\\times250 = 2000\\ \\mathrm{mol\\,h^{-1}}"},
+        {"text": "Mass balance on the reactor: CO2 and H2 in, CH4 and H2O out.", "math": "m_{\\mathrm{in}} = (250\\times44.01 + 1000\\times2.016)\\ \\mathrm{g\\,h^{-1}} = 13.02\\ \\mathrm{kg\\,h^{-1}},\\quad m_{\\mathrm{out}} = (250\\times16.04 + 500\\times18.02)\\ \\mathrm{g\\,h^{-1}} = 13.02\\ \\mathrm{kg\\,h^{-1}}"},
+        {"text": "Compare methane energy with the hydrogen consumed; the shortfall leaves as heat.", "math": "E_{\\mathrm{CH_4}} = 250\\times802 = 200500\\ \\mathrm{kJ\\,h^{-1}} = 200.5\\ \\mathrm{MJ\\,h^{-1}},\\quad E_{\\mathrm{H_2}} = 1000\\times240 = 240000\\ \\mathrm{kJ\\,h^{-1}},\\quad \\eta = 200.5/240.0 = 0.835"}
+      ],
+      "answer": "CO2 is limiting: 250 mol/h CH4 (4.01 kg/h) and 500 mol/h H2O (9.01 kg/h) leave the reactor; the electrolyser makes 1200 mol/h H2 and 600 mol/h O2 (19.2 kg/h) and leaves 200 mol/h H2 unused; 2000 mol/h of electrons are transferred; the mass balance closes at 13.02 kg/h in and out; 200.5 of the 240.0 MJ/h of hydrogen energy ends up as methane, i.e. 83.5%.",
+      "units": "mol/h for the streams, kg/h for masses, mol/h for electrons, % for the energy efficiency",
+      "verification": ["Electron balance from two directions: 2 x 1000 mol H2 and 8 x 250 mol CO2 both give 2000 mol e-.", "Mass balance closes at 13.02 kg/h in and out (the 1.5 g/h gap in the raw numbers is molar-mass rounding); carbon is 250 mol in and 250 mol out.", "Order of magnitude: 4.01 kg/h is about 32 t of biomethane per year at 8000 h, the scale of the DTU TBR1 pilot reactor."],
+      "commonMistakes": ["Writing CO2 + 2 H2 -> CH4 + O2: the carbon needs 8 electrons, so 4 H2 per CO2.", "Calling H2 the electron acceptor: H2 is the donor, the CO2 carbon the acceptor.", "Consuming all 1200 mol/h H2: only 1000 is needed, so 200 is spare and O2 comes out at 600, not 300, mol/h."],
+      "alternatives": ["Get the H2 demand from electron balance: 8 electrons per CO2 and 2 per H2 imply 4 H2 per CO2."],
+      "topicIds": ["carbon-and-climate"],
+      "formulaIds": ["bio5-f-carbon-and-climate-methanisation-stoichiometry"]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "code": "BIO2",
+  "title": "The central dogma — information flow in biology",
+  "shortTitle": "The central dogma",
+  "subtitle": "How DNA becomes RNA becomes protein — and how cells read, copy, switch on and deliberately rewrite that information.",
+  "summary": "BIO2 follows the central dogma as a working system: replication, transcription, translation and the genetic code, with the chemistry, energetics and fidelity that make each step possible. It then widens to regulation — the lac operon, transcription factors, epigenetics — and to deliberate engineering of the same flow through recombinant DNA, CRISPR/Cas and engineered cell factories. Nearly half the exam questions and every quiz item are quantitative, so the module also builds the counting machinery: codon tables, reading frames, and bit budgets for genome, transcriptome, proteome and metabolome.",
+  "accent": "#7c3aed",
+  "accentStrong": "#5b21b6",
+  "accentSoft": "#f1e9fe",
+  "accentBorder": "#d5bdfb",
+  "overview": "<p>BIO2 follows information through the cell. It opens with the central dogma — DNA copied into RNA, RNA translated into protein — and asks what each step needs chemically and physically: base pairing and the double helix, a template and a polymerase, a ribosome and the genetic code, and chromatin to fit two metres of DNA into a five-micrometre nucleus.</p><p>DNA is then treated as a physical material rather than an abstraction: a charged polyelectrolyte, a scaffold for DNA origami, an information-storage medium benchmarked against flash memory and against Landauer's limit on erasing a bit, and the substrate for PCR and three generations of sequencing, with the Human Genome Project's 2.7 billion dollars as the cost anchor. A short excursion raises the privacy questions that follow from whole-genome data.</p><p>The last third is about control and about engineering. Regulation runs from positive and negative control through the lac operon to eukaryotic initiation, regulons and epigenetic marks; that leads to recombinant DNA, cloning vectors and blue-white screening, and on to CRISPR/Cas9, its applications and the germline-editing case, engineered organisms as cell factories, GMOs and synthetic biology.</p><ul><li><strong>Theory pages</strong> follow the slides in lecture order: structure, replication, transcription, translation, the genetic code, regulation, then biotechnology.</li><li><strong>Exercise pages</strong> work the sheet's four questions — encoding a peptide, chance ORFs, the size of the sequence space, and the information content of a cell — with worked answers, since the sheet prints none.</li><li><strong>Exam-facing pages</strong> collect the calculations the exam list asks for: reading the codon table, frames and ORFs, and bit budgets for genome, transcriptome, proteome and metabolome.</li></ul>",
+  "theoryLede": "The theory pages follow the lecture slides in order and keep every number, name and mechanism the slides carry, with printed caveats left in place wherever the source itself is uncertain.",
+  "priorityNotes": "<p>Priorities come from a counted reading of the two documents that define the exam: the BIO2 exam-question list (23 questions — six applied, A1–A6, plus seventeen qualitative, Q1–Q17) and the BIO2 exercise sheet (23 items — the eighteen DTU Learn quiz items BIO2-01–BIO2-18 plus five discussion parts: 1a, 4aD, 4dD, 4f, 4g). All 46 items are counted, so the figures below are item-touches, and the tiers are read straight off that concept-frequency count with no extra weighting.</p><p><strong>Highest priority — information content and genome size.</strong> Genome size is touched by 12 items and information content in bits and bytes by 9, the two largest counts in the set. They run through applied questions A3, A5 and A6, nine of the eighteen quiz items (B04, B05, B10–B13, B14, B15, B18) and the discussion parts 4aD, 4f and 4g, all resting on four counting rules: 2 bits per nucleotide, 5 bits per amino acid, log2 N bits per copy number, and 8 bits to a byte. The unit conversions from cubic micrometres to litres to cubic metres, and the protein synthesis rate behind the ribosome count, are the parts that most often go wrong, so they get worked numbers rather than formulas alone.</p><p><strong>Medium priority — the sequence-level machinery.</strong> Frames and ORFs (6 items), the codon table and genetic code (6), sequence space (6), degeneracy and alternative codes (5), chance-ORF probability (5) and the proteome (5). These are applied questions A1–A4, the qualitative Q10, and quiz items B01–B09, B15 and B16 plus part 1a. Because question 2b does not restate the counting rule from 2a — a start codon, then the internal codons, then the stop, which is not counted — that rule is stated explicitly wherever it is used.</p><p><strong>Lower priority — mechanisms asked in words only.</strong> Translation and the ribosome, the transcriptome, the metabolome and copy numbers are each touched by 4 items, and information density, volume conversion and synthesis rate by 3 each; chromatin and histones, gene regulation and DNA data storage by 2 each. Fourteen further concepts — the central dogma, replication and transcription (Q2), genotype and phenotype (Q1), the double helix (Q3), DNA versus RNA in chemistry and in role (Q7, Q8), proofreading (Q11), transcription factors (Q13), the lac operon (Q14), epigenetics (Q15), PCR (Q5), sequencing (Q6), DNA data storage (Q16) and CRISPR-Cas (Q17) — are asked by exactly one item each. Across the whole set, 24 items ask for a calculation, 17 for a derivation, 10 for an order-of-magnitude estimate, 15 for an explanation of a mechanism and 6 for a comparison of two systems.</p><p><strong>Not on the exam list.</strong> Large parts of the module have no question behind them: recombinant DNA and cloning vectors, cell factories and industrial biotechnology, GMOs, synthetic biology, DNA origami, Landauer's limit and bit erasure, genome privacy, and the mRNA vaccine excursion. PCR is the sharpest case — the principle and an amplification calculation are asked (Q5) but no exercise or quiz item backs them, so the site has to supply one. The exam set contains no multiple-choice and no graph-reading question at all.</p>",
+  "sources": [
+    "BIO_02.pdf — BIO2 lecture slides (94 pages)",
+    "Exercises_BIO2_Autumn2026.pdf — BIO2 exercise sheet (18 quiz items)",
+    "BIO2_exam_questions.pdf — BIO2 exam-question list"
+  ],
+  "related": [
+    {
+      "module": "bio1",
+      "note": "Before the central dogma can be followed, the physical constraints on motion, energy and charge separation have to be in place — that is BIO1."
+    },
+    {
+      "module": "bio3",
+      "note": "Translation ends where BIO3 begins: the nucleotide sequence determines an amino-acid sequence, and that sequence folds into a working protein."
+    },
+    {
+      "module": "bio4",
+      "note": "Mutation and recombination are the engines of evolution, and they are only possible because DNA replication copies information faithfully."
+    },
+    {
+      "module": "bio5",
+      "note": "Bacteria run the same information flow without a nucleus, with operons and quorum sensing instead of the eukaryotic machinery."
+    },
+    {
+      "module": "bio6",
+      "note": "Sequence data is the raw material of modern computational biology, and sequence models are among the AI methods BIO6 surveys."
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "examples": [
+    {
+      "id": "bio4-e-biodiversity-and-mass-extinction-1",
+      "category": "Standing biomass versus turnover",
+      "title": "Why forest standing biomass dwarfs zooplankton standing biomass",
+      "difficulty": "medium",
+      "prompt": "The global tropical-forest biome fixes 4.0 Gt C of carbon per year and its living carbon pool turns over at 0.02 per year. The global marine zooplankton compartment fixes 0.10 Gt C of carbon per year and turns over at 2.0 per year. (a) Estimate the standing biomass of each compartment in Gt C. (b) By what factor does the forest standing stock exceed the zooplankton standing stock, and how does that factor split into a productivity part and a turnover part? (c) Give the mean turnover time of each compartment in years. (d) What turnover rate (per year) would zooplankton need to hold 200 Gt C at its own productivity, and what mean turnover time would that correspond to?",
+      "given": [
+        "Forest productivity P = 4.0 Gt C per year",
+        "Forest turnover rate lambda = 0.02 per year (mean turnover time 50 yr)",
+        "Zooplankton productivity P = 0.10 Gt C per year",
+        "Zooplankton turnover rate lambda = 2.0 per year (mean turnover time 0.5 yr)"
+      ],
+      "recognise": "The question asks how much living material is present at one moment (a standing stock), or why one group holds far more biomass than another, and supplies a production rate and a turnover rate: that is B = P/lambda.",
+      "concepts": [
+        "Standing biomass is a stock, productivity is a flow",
+        "Turnover rate lambda is the fraction of the stock replaced per year, tau = 1/lambda",
+        "Long-lived structural carbon (wood) makes plant standing stock huge at moderate productivity",
+        "Fast turnover keeps consumer standing stock small"
+      ],
+      "steps": [
+        {
+          "text": "Match the quantity asked for. A standing stock is the mass present at one instant, not a production rate, so use B = P/lambda (steady state: production balances losses) and invert lambda for the turnover time.",
+          "math": "B_{\\text{standing}} = \\frac{P}{\\lambda}, \\qquad \\tau = \\frac{1}{\\lambda}"
+        },
+        {
+          "text": "Forest compartment: divide productivity by the turnover rate. Units multiply out: (Gt C per year) divided by (per year) leaves Gt C.",
+          "math": "B_{\\text{forest}} = \\frac{4.0\\ \\text{Gt C yr}^{-1}}{0.02\\ \\text{yr}^{-1}} = 200\\ \\text{Gt C}"
+        },
+        {
+          "text": "Zooplankton compartment: the same calculation. Its turnover rate is 100 times larger, so the stock collapses even though its productivity is only 40 times smaller.",
+          "math": "B_{\\text{zoo}} = \\frac{0.10\\ \\text{Gt C yr}^{-1}}{2.0\\ \\text{yr}^{-1}} = 0.050\\ \\text{Gt C}"
+        },
+        {
+          "text": "Form the ratio and split it, because B = P/lambda makes the stock ratio equal to (productivity ratio) x (turnover ratio). Check: 40 x 100 = 4000.",
+          "math": "\\frac{B_{\\text{forest}}}{B_{\\text{zoo}}} = \\frac{200}{0.050} = 4000 = \\frac{4.0}{0.10} \\times \\frac{2.0}{0.02} = 40 \\times 100"
+        },
+        {
+          "text": "Invert the turnover rates into mean turnover times. This is the physical difference between the compartments: forest carbon sits for decades, zooplankton carbon for half a year.",
+          "math": "\\tau_{\\text{forest}} = \\frac{1}{0.02\\ \\text{yr}^{-1}} = 50\\ \\text{yr}, \\qquad \\tau_{\\text{zoo}} = \\frac{1}{2.0\\ \\text{yr}^{-1}} = 0.50\\ \\text{yr}"
+        },
+        {
+          "text": "Part (d): rearrange B = P/lambda to lambda = P/B, use the zooplankton productivity with the forest target stock, then invert for the turnover time.",
+          "math": "\\lambda_{\\text{needed}} = \\frac{P_{\\text{zoo}}}{B_{\\text{forest}}} = \\frac{0.10\\ \\text{Gt C yr}^{-1}}{200\\ \\text{Gt C}} = 5.0 \\times 10^{-4}\\ \\text{yr}^{-1} = 0.00050\\ \\text{yr}^{-1}, \\qquad \\tau_{\\text{needed}} = \\frac{1}{5.0 \\times 10^{-4}\\ \\text{yr}^{-1}} = 2000\\ \\text{yr}"
+        },
+        {
+          "text": "Interpret: forest productivity exceeds zooplankton productivity by only 40x, yet the forest standing stock is 4000x larger because of the extra factor of 100 from slow turnover of long-lived wood. Large standing biomass therefore says nothing about productivity or about species richness.",
+          "math": "B_{\\text{forest}} = 200\\ \\text{Gt C},\\ B_{\\text{zoo}} = 0.050\\ \\text{Gt C},\\ B_{\\text{forest}}/B_{\\text{zoo}} = 4000,\\ \\tau_{\\text{forest}} = 50\\ \\text{yr},\\ \\tau_{\\text{zoo}} = 0.50\\ \\text{yr},\\ \\lambda_{\\text{needed}} = 5.0 \\times 10^{-4}\\ \\text{yr}^{-1}"
+        }
+      ],
+      "answer": "Forest standing biomass 200 Gt C; zooplankton standing biomass 0.050 Gt C; the forest stock is 4000 times larger (40 from productivity, 100 from turnover); mean turnover times 50 yr and 0.50 yr; zooplankton would need lambda = 5.0 x 10^-4 per year (mean turnover time 2000 yr) to hold 200 Gt C at its own productivity.",
+      "units": "Gt C (standing biomass), yr (turnover time), per year (turnover rate), dimensionless (ratios)",
+      "verification": [
+        "Units: (Gt C per year) / (per year) = Gt C, a mass; and (per year)^-1 = per year, so no unit is invented.",
+        "Order of magnitude: 200 Gt C is under half of the 450 Gt C of plant carbon on Earth, and 0.050 Gt C is about 2.5 % of the 2 Gt C animal sector, both plausible for these compartments.",
+        "Independent route: B_zoo = P x tau = 0.10 Gt C per year x 0.50 yr = 0.050 Gt C, and 40 x 100 = 4000 reproduces the ratio directly."
+      ],
+      "commonMistakes": [
+        "Multiplying P by lambda instead of dividing, which gives Gt C per year squared rather than a mass.",
+        "Using the turnover time (50 yr) where the rate (0.02 per year) belongs, inverting the result by a factor of 2500.",
+        "Comparing standing biomass as if it measured productivity or species richness; a large stock can coexist with a small production rate."
+      ],
+      "alternatives": [
+        "Work with turnover times: B = P x tau, since 1/lambda = tau; this gives the same 200 Gt C and 0.050 Gt C directly."
+      ],
+      "topicIds": ["biodiversity-and-mass-extinction"],
+      "formulaIds": ["bio4-f-biodiversity-and-mass-extinction-standing-biomass"]
+    },
+    {
+      "id": "bio4-e-biodiversity-and-mass-extinction-2",
+      "category": "Background extinction rate and excess factor",
+      "title": "How many times above background is the extinction rate of an island vertebrate fauna?",
+      "difficulty": "medium",
+      "prompt": "An island state has assessed its vertebrate fauna: 5000 species. Field surveys between 1950 and 2020 (70 yr) recorded 35 species that went extinct. (a) What cumulative percentage of the assessed species was lost? (b) Express the observed rate in the same convention as the background rate, i.e. species lost per 10^6 species per year. (c) The background extinction rate is 2 species per 10^6 species per year; how many times background is the observed rate? (d) How many years at the background rate would be needed to produce the same cumulative loss, and how many of the 35 extinctions would background processes alone explain? (e) Does this qualify as a mass extinction?",
+      "given": [
+        "Assessed vertebrate pool N = 5000 species",
+        "Recorded extinctions E = 35 species over 70 yr (1950-2020)",
+        "Background rate r_bg = 2 species per 10^6 species per year = 2 x 10^-6 per year",
+        "Mass-extinction criterion: at least 50 % of living species wiped out in a short geological interval"
+      ],
+      "recognise": "The question supplies a number of extinctions, a species pool, a time interval and the background rate of 2 species per million species per year, and asks for an excess factor: convert the count into a percentage and then into a rate in the same units as the background rate before dividing.",
+      "concepts": [
+        "Cumulative loss percentage = extinctions divided by the assessed pool",
+        "Normalising a rate as species per 10^6 species per year makes it comparable across pool sizes",
+        "Excess factor F = observed rate divided by background rate",
+        "A mass extinction is defined by a fraction of species lost, not by absolute number of extinctions"
+      ],
+      "steps": [
+        {
+          "text": "Set the comparison up properly: both the observed loss and the background expectation must refer to the same pool and the same time window, so convert the count into a percentage of the pool and then into a rate in the background convention.",
+          "math": "r_{\\mathrm{bg}} = \\frac{2\\ \\text{species}}{10^{6}\\ \\text{species}\\cdot\\text{yr}} = 2 \\times 10^{-6}\\ \\text{yr}^{-1}, \\qquad F = \\frac{r_{\\mathrm{obs}}}{r_{\\mathrm{bg}}}"
+        },
+        {
+          "text": "Part (a): cumulative loss as a percentage of the assessed pool. The denominator is the pool that was surveyed, not the world's species.",
+          "math": "L_{\\mathrm{obs}} = \\frac{35}{5000} \\times 100\\% = 0.70\\%"
+        },
+        {
+          "text": "Part (b): first the raw loss rate, then the same rate expressed as a fraction of the pool per year.",
+          "math": "\\dot{E}_{\\mathrm{obs}} = \\frac{35\\ \\text{species}}{70\\ \\text{yr}} = 0.50\\ \\text{species per yr}, \\qquad r_{\\mathrm{obs}} = \\frac{0.50}{5000} = 1.0 \\times 10^{-4}\\ \\text{yr}^{-1}"
+        },
+        {
+          "text": "Rewrite that rate in the background convention: multiply by 10^6 species to read it as species lost per million species per year.",
+          "math": "r_{\\mathrm{obs}} = 1.0 \\times 10^{-4}\\ \\text{yr}^{-1} = \\frac{100\\ \\text{species}}{10^{6}\\ \\text{species}\\cdot\\text{yr}}"
+        },
+        {
+          "text": "Part (c): the excess factor is the ratio of two rates with the same units and the same denominator, so it is dimensionless. 100/2 = 50.",
+          "math": "F = \\frac{r_{\\mathrm{obs}}}{r_{\\mathrm{bg}}} = \\frac{1.0 \\times 10^{-4}}{2 \\times 10^{-6}} = 50"
+        },
+        {
+          "text": "Part (d), two ways: solve the background accumulation formula for the time needed to reach 0.70 %, and count the extinctions the background rate alone predicts for this pool over the same 70 yr.",
+          "math": "\\Delta t_{\\mathrm{bg}} = \\frac{L_{\\mathrm{obs}}}{100\\% \\cdot r_{\\mathrm{bg}}} = \\frac{0.70}{100 \\times 2 \\times 10^{-6}} = 3500\\ \\text{yr}, \\qquad E_{\\mathrm{bg}} = 2 \\times 10^{-6} \\times 70 \\times 5000 = 0.7\\ \\text{species}"
+        },
+        {
+          "text": "Part (e): interpret. The loss is 50x background, but a mass extinction needs about half the species wiped out, so 0.70 % in 70 yr is not one; and the '99 % of species that ever lived are extinct' figure is a deep-time background statement, not current loss.",
+          "math": "L_{\\mathrm{obs}} = \\frac{35}{5000} \\times 100\\% = 0.70\\%, \\ r_{\\mathrm{obs}} = \\frac{100\\ \\text{species}}{10^{6}\\ \\text{species}\\cdot\\text{yr}} = 50 \\times r_{\\mathrm{bg}}, \\ \\Delta t_{\\mathrm{bg}} = 3500\\ \\text{yr}, \\ E_{\\mathrm{bg}} = 0.7\\ \\text{species}"
+        }
+      ],
+      "answer": "Cumulative loss 0.70 % of the 5000 assessed species; observed rate 100 species per 10^6 species per year, i.e. 50 times the background rate of 2 per 10^6 per year; the same 0.70 % loss would take 3500 yr at the background rate, and background alone explains only 0.7 of the 35 extinctions, so this is a 50-fold excess but not a mass extinction.",
+      "units": "% of species lost; species per 10^6 species per year; dimensionless (excess factor); yr",
+      "verification": [
+        "Independent route: the excess factor also equals the ratio of times, 3500 yr at background divided by 70 yr observed = 50, matching F = 50.",
+        "Units multiply out: 2 x 10^-6 per year x 70 yr x 5000 species = 0.7 species, an integer count, and 100 species per 10^6 species per year converts back to 1.0 x 10^-4 per year.",
+        "Sanity: the background expectation is 0.7 of the 35 observed extinctions, so essentially all observed loss is non-background, consistent with a 50-fold excess."
+      ],
+      "commonMistakes": [
+        "Reading 2 species per million per year as 2 % per year, which inflates the excess factor by a factor of 10^4.",
+        "Dividing 2.05 % by the number 2, mixing a percentage with a rate that has a different denominator.",
+        "Comparing a 70 yr observed window with a background expectation computed over a different interval; both must span 1950-2020."
+      ],
+      "alternatives": [
+        "Skip the percentage and work in counts: expected background extinctions over 70 yr = 0.7 species, so 34.3 of the 35 exceed background, and the time factor 3500/70 gives the same 50-fold excess."
+      ],
+      "topicIds": ["biodiversity-and-mass-extinction"],
+      "formulaIds": ["bio4-f-biodiversity-and-mass-extinction-background-extinction-rate"]
+    },
+    {
+      "id": "bio4-e-biodiversity-and-mass-extinction-3",
+      "category": "Biodiversity leakage and the net effect of restoration",
+      "title": "A 4200 km2 restoration programme: local gain versus market leakage",
+      "difficulty": "hard",
+      "prompt": "A national restoration programme has two components, both measured in vertebrate extinctions avoided per 1000 km2 of farmland restored. Component A converts 3000 km2 of cereal farmland to grassland: domestic gain +0.09 per 1000 km2, market leakage -0.05 per 1000 km2, because the forgone grain is replaced by imports from higher-biodiversity countries. Component B restores 1200 km2 of peatland: domestic gain +0.16 per 1000 km2, market leakage -0.19 per 1000 km2, because the forgone imports are themselves replaced by further production abroad. (a) What is the net effect of each component per 1000 km2? (b) What is the total net effect of each component at its actual area? (c) What is the net effect of the whole 4200 km2 programme, and what is its area-average value per 1000 km2? (d) How many km2 of component A would be needed to cancel component B's net loss? (e) By what percentage must component B's leakage be reduced for it to break even?",
+      "given": [
+        "Component A: area 3000 km2, domestic gain +0.09 extinctions avoided per 1000 km2, leakage -0.05 per 1000 km2",
+        "Component B: area 1200 km2, domestic gain +0.16 extinctions avoided per 1000 km2, leakage -0.19 per 1000 km2",
+        "Metric: vertebrate extinctions avoided per 1000 km2 of farmland restored",
+        "Leakage is negative; domestic gain is positive; leakage scales linearly with area restored"
+      ],
+      "recognise": "The question gives a local gain and a market leakage per 1000 km2 and asks for a net effect, so add the signed bars; the wording 'domestic gain', 'market leakage' and 'extinctions avoided per 1000 km2' identifies the leakage calculation.",
+      "concepts": [
+        "Net effect = domestic gain plus (negative) market leakage",
+        "Leakage is the market response that moves the biodiversity cost to other countries",
+        "Per-1000 km2 coefficients are scaled by area/1000 km2, so the metric is a count, not a percentage",
+        "A programme can be locally beneficial and globally net negative"
+      ],
+      "steps": [
+        {
+          "text": "Fix the sign convention and the formula before touching numbers: the leakage bar is negative, so it is added as a negative quantity, and both terms act on the same quantity (vertebrate extinctions avoided).",
+          "math": "N_{\\mathrm{net}} = N_{\\mathrm{domestic}} + N_{\\mathrm{leakage}} = N_{\\mathrm{domestic}} - |N_{\\mathrm{leakage}}|"
+        },
+        {
+          "text": "Part (a), component A: 0.09 minus 0.05 leaves a small positive net; the local gain is larger than the leakage.",
+          "math": "N_{\\mathrm{net,A}} = (+0.09) + (-0.05) = +0.04"
+        },
+        {
+          "text": "Part (a), component B: 0.16 minus 0.19 is negative, so restoring this land is a net loss of biodiversity once the market response is counted.",
+          "math": "N_{\\mathrm{net,B}} = (+0.16) + (-0.19) = -0.03"
+        },
+        {
+          "text": "Part (b): multiply each per-1000 km2 value by the programme size in units of 1000 km2 to get counts of extinctions avoided.",
+          "math": "N_A = 0.04 \\times \\frac{3000\\ \\text{km}^{2}}{1000\\ \\text{km}^{2}} = 0.04 \\times 3 = +0.12, \\qquad N_B = (-0.03) \\times \\frac{1200\\ \\text{km}^{2}}{1000\\ \\text{km}^{2}} = -0.03 \\times 1.2 = -0.036"
+        },
+        {
+          "text": "Part (c): add the two totals for the programme and divide by the total area to get the area-average rate; the programme as a whole is positive because A outweighs B.",
+          "math": "N_{\\mathrm{total}} = (+0.12) + (-0.036) = +0.084, \\qquad A_{\\mathrm{total}} = 3000 + 1200 = 4200\\ \\text{km}^{2}, \\qquad \\frac{0.084}{4.2} = +0.02"
+        },
+        {
+          "text": "Part (d): the number of 1000 km2 units of A needed to cancel B's loss is B's total loss divided by A's net gain per unit.",
+          "math": "A_{\\mathrm{offset}} = \\frac{0.036}{0.04} \\times 1000\\ \\text{km}^{2} = 0.9 \\times 1000\\ \\text{km}^{2} = 900\\ \\text{km}^{2}"
+        },
+        {
+          "text": "Part (e): break-even for B requires the leakage magnitude to fall to the domestic gain, so the leakage must be cut by 0.19 - 0.16 = 0.03 per 1000 km2, i.e. by 15.8 % of its current value.",
+          "math": "\\frac{0.19 - 0.16}{0.19} \\times 100\\% = 15.8\\%"
+        },
+        {
+          "text": "Interpret: the metric is a count of extinctions avoided, so adding a domestic gain to a leakage is legitimate; a local win in one country is undone in another whenever the market replaces the forgone output. The engineering response has to act on trade and demand, not only on the field.",
+          "math": "N_{\\mathrm{net,A}} = +0.04,\\ N_A = +0.12,\\ N_{\\mathrm{net,B}} = -0.03,\\ N_B = -0.036,\\ N_{\\mathrm{total}} = +0.084\\ \\text{over}\\ 4200\\ \\text{km}^{2},\\ \\text{average} = +0.02,\\ A_{\\mathrm{offset}} = 900\\ \\text{km}^{2},\\ \\text{leakage cut} = 15.8\\%"
+        }
+      ],
+      "answer": "Component A: +0.04 vertebrate extinctions avoided per 1000 km2, +0.12 over its 3000 km2. Component B: -0.03 per 1000 km2, -0.036 over its 1200 km2. The full 4200 km2 programme is net +0.084 vertebrate extinctions avoided, an area average of +0.02 per 1000 km2; 900 km2 of type-A restoration would cancel component B's loss, and component B only breaks even if its leakage is cut by at least 15.8 % (from 0.19 to 0.16 per 1000 km2).",
+      "units": "vertebrate extinctions avoided (per 1000 km2 restored)",
+      "verification": [
+        "Dimension check: multiplying a per-1000 km2 value by area/1000 km2 cancels the area unit and leaves a pure count of extinctions avoided.",
+        "Independent route: the area average is +0.02 per 1000 km2, which multiplied by 4.2 units of 1000 km2 returns +0.084, the sum of the two component totals.",
+        "Sign sanity: component B is negative, so the combined value +0.084 must lie between the two totals (+0.12 and -0.036); it does, and it equals their sum."
+      ],
+      "commonMistakes": [
+        "Adding the leakage as a positive number, so +0.09 + 0.05 = +0.14 and the loss is hidden.",
+        "Inventing a domestic gain for a component whose bars show leakage exceeding the local benefit.",
+        "Reading the axis as a percentage; the quantity is a count of extinctions avoided per 1000 km2, and 0.04 does not mean 4 %."
+      ],
+      "alternatives": [
+        "Do the whole calculation in units of 1000 km2 from the start (A = 3 units, B = 1.2 units, total 4.2 units), which gives the same totals and the same area average with fewer separate scalings."
+      ],
+      "topicIds": ["biodiversity-and-mass-extinction"],
+      "formulaIds": ["bio4-f-biodiversity-and-mass-extinction-biodiversity-leakage-net"]
+    }
+  ]
+}

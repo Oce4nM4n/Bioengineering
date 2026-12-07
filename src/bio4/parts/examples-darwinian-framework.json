@@ -1,0 +1,125 @@
+{
+  "examples": [
+    {
+      "id": "bio4-e-darwinian-framework-1",
+      "category": "Hardy-Weinberg equilibrium and the gene pool",
+      "title": "Genotyping a wild bird population and testing it for Hardy-Weinberg equilibrium",
+      "difficulty": "medium",
+      "prompt": "400 great tits (Parus major) were caught and genotyped at one autosomal locus: 160 individuals are AA, 180 are Aa and 60 are aa. (a) What are the frequencies p and q of alleles A and a in the gene pool? (b) Which genotype frequencies does Hardy-Weinberg predict, and how many AA, Aa and aa individuals does it expect in 400? (c) Is the population in Hardy-Weinberg equilibrium at this locus?",
+      "given": [
+        "N = 400 diploid individuals at one autosomal locus",
+        "Observed: 160 AA, 180 Aa, 60 aa individuals",
+        "Chi-square 5 % critical value, 1 d.o.f.: 3.84"
+      ],
+      "recognise": "Genotype counts at one locus: count gene copies, get allele frequencies, test against Hardy-Weinberg.",
+      "concepts": [
+        "Allele frequencies are fractions of gene copies (2N), not of individuals",
+        "p^2, 2pq, q^2 expand (p+q)^2; 2pq because a heterozygote forms in two orders"
+      ],
+      "steps": [
+        {"text": "Two copies per individual, so frequencies are per gene copy.", "math": "2N = 2 \\times 400 = 800 \\text{ gene copies}"},
+        {"text": "Add the A copies (both of each AA, one of each Aa) and the a copies (one of each Aa, both of each aa).", "math": "n_A = 2(160) + 180 = 500, \\quad n_a = 180 + 2(60) = 300"},
+        {"text": "Divide by the total copies; the two frequencies must add to 1.", "math": "p = \\frac{500}{800} = 0.625, \\quad q = \\frac{300}{800} = 0.375, \\quad p + q = 1.000"},
+        {"text": "Expand (p+q)^2, then multiply by N for expected counts.", "math": "p^2 = 0.390625, \\quad 2pq = 2(0.625)(0.375) = 0.46875, \\quad q^2 = 0.140625; \\quad N_{AA} = 400(0.390625) = 156.25, \\quad N_{Aa} = 400(0.46875) = 187.5, \\quad N_{aa} = 400(0.140625) = 56.25"},
+        {"text": "Chi-square on 1 degree of freedom (3 classes, 1 parameter estimated): far below the 5 % critical value, so the population is consistent with equilibrium.", "math": "\\chi^2 = \\frac{3.75^2}{156.25} + \\frac{7.5^2}{187.5} + \\frac{3.75^2}{56.25} = 0.09 + 0.30 + 0.25 = 0.64 < 3.84 \\quad \\Rightarrow \\quad \\text{not rejected}"}
+      ],
+      "answer": "p = 0.625 and q = 0.375; Hardy-Weinberg predicts 39.1 % AA, 46.9 % Aa and 14.1 % aa, i.e. 156, 188 and 56 individuals in 400; chi-square = 0.64 < 3.84, so the population is in Hardy-Weinberg equilibrium at this locus.",
+      "units": "1 (dimensionless frequencies); expected counts in individuals",
+      "verification": [
+        "0.625 + 0.375 = 1.000 and 0.390625 + 0.46875 + 0.140625 = 1.000000, so the terms partition the population.",
+        "Copy counts back-substitute: 500 + 300 = 800 = 2 x 400 gene copies.",
+        "Expected counts differ from observed by at most 7.5 of 400 individuals (under 2 %), the sampling error expected in 400 birds."
+      ],
+      "commonMistakes": [
+        "Dividing by 400 instead of 800, which would give p = 1.25.",
+        "Using pq instead of 2pq, so the genotype frequencies sum to 0.765 instead of 1.",
+        "Reading dominance into the equation: it affects the phenotype, not the genotype frequencies."
+      ],
+      "alternatives": [
+        "Scale instead of recomputing: 4 000 birds from the same gene pool give 1 562.5 AA, 1 875 Aa and 562.5 aa, because the model fixes frequencies and counts scale with N."
+      ],
+      "topicIds": ["darwinian-framework"],
+      "formulaIds": ["bio4-f-darwinian-framework-hardy-weinberg"]
+    },
+    {
+      "id": "bio4-e-darwinian-framework-2",
+      "category": "One generation of selection against a recessive deleterious allele",
+      "title": "Why a recessive disease allele barely falls under a 20 % fitness penalty",
+      "difficulty": "hard",
+      "prompt": "A recessive deleterious allele a lowers the fitness of aa homozygotes by s = 0.20, so AA and Aa have relative fitness 1.00 and aa has 0.80. The population holds 10 000 diploid individuals with allele frequencies p = 0.70 (allele A) and q = 0.30 (allele a), and mating is random. (a) How many AA, Aa and aa individuals are there, and how many survive to breed? (b) What is the frequency of allele a among the survivors, and how much does q change in one generation? (c) Explain why that change is so small despite the large fitness penalty.",
+      "given": [
+        "Population N = 10 000 diploid individuals, random mating",
+        "Allele frequencies p = 0.70 (A), q = 0.30 (a); a is recessive and deleterious",
+        "Fitnesses w(AA) = w(Aa) = 1.00, w(aa) = 0.80, so s = 0.20"
+      ],
+      "recognise": "A deleterious allele given as a fitness deficit s: build the genotype classes, weight them by fitness, read the new allele frequency off the survivors.",
+      "concepts": [
+        "Selection changes the gene pool of the population, not the individuals",
+        "A recessive deleterious allele is sheltered in heterozygotes"
+      ],
+      "steps": [
+        {"text": "Random mating puts the starting population at Hardy-Weinberg genotype frequencies.", "math": "p^2 = 0.49, \\quad 2pq = 0.42, \\quad q^2 = 0.09; \\quad N_{AA} = 10000(0.49) = 4900, \\quad N_{Aa} = 10000(0.42) = 4200, \\quad N_{aa} = 10000(0.09) = 900"},
+        {"text": "Weight each class by its fitness; only aa homozygotes are penalised, and 900 x 0.80 = 720 of them survive.", "math": "\\bar{w} = \\frac{4900(1) + 4200(1) + 900(0.80)}{10000} = \\frac{4900 + 4200 + 720}{10000} = \\frac{9820}{10000} = 0.982"},
+        {"text": "Count the a copies left in the 9820 survivors (two per surviving aa, one per surviving Aa) and divide by their 2 x 9820 gene copies.", "math": "q' = \\frac{2(720) + 4200}{2(9820)} = \\frac{5640}{19640} = 0.2872, \\quad \\Delta q = 0.2872 - 0.300 = -0.0128, \\quad p' = 1 - q' = 0.7128"},
+        {"text": "Cross-check with the closed form for a recessive deleterious allele; the two routes must agree.", "math": "q' = \\frac{q(1 - sq)}{1 - s q^2} = \\frac{0.30(0.94)}{0.982} = \\frac{0.282}{0.982} = 0.2872"},
+        {"text": "Shelter count: of the 6 000 a copies in the population, 4 200 sit in Aa heterozygotes where the allele is invisible to selection.", "math": "\\frac{4200}{6000} = 0.70 \\text{ of allele copies hidden in heterozygotes}"}
+      ],
+      "answer": "Initially 4900 AA, 4200 Aa and 900 aa; 9820 of 10 000 survive to breed (w-bar = 0.982). After one generation a falls from q = 0.300 to q = 0.287, so Delta q = -0.0128 and p rises to 0.713. The change is small because 70 % of all a copies (4200 of 6000) hide in Aa heterozygotes, where the allele does not affect fitness.",
+      "units": "1 (dimensionless allele frequency); survivor counts in individuals",
+      "verification": [
+        "Two independent routes agree: counting gene copies among the survivors gives q' = 0.2872 and the closed form gives 0.2872; also p' = p/(1 - s q^2) = 0.70/0.982 = 0.7128 = 1 - q'.",
+        "Copy check on the survivors: 9820 individuals carry 19 640 gene copies, and 5640 a copies + 14 000 A copies = 19 640.",
+        "Order of magnitude: only 9 % of individuals are aa and 70 % of the a copies are sheltered, so a 1.3 % drop per generation is the right size for a 20 % fitness penalty."
+      ],
+      "commonMistakes": [
+        "Dividing the survivor a copies by 2 x 10 000 = 20 000 instead of 2 x 9820 = 19 640, as if the 180 individuals that died had still bred.",
+        "Applying s to the heterozygote as well, i.e. treating the allele as dominant: the fall would be faster and the formula wrong.",
+        "Concluding that s = 0.20 means the allele frequency drops by 0.20; selection acts on genotypes, and only aa homozygotes are affected."
+      ],
+      "alternatives": [
+        "Skip the survivor table: use the closed form q' = q(1 - sq)/(1 - s q^2) = 0.2872 directly, then p' = 1 - q'."
+      ],
+      "topicIds": ["darwinian-framework"],
+      "formulaIds": ["bio4-f-darwinian-framework-selection-change", "bio4-f-darwinian-framework-hardy-weinberg"]
+    },
+    {
+      "id": "bio4-e-darwinian-framework-3",
+      "category": "Random versus adaptive mutation (Luria-Delbruck fluctuation test)",
+      "title": "Using the variance-to-mean ratio to ask whether the antibiotic induced the mutation",
+      "difficulty": "easy",
+      "prompt": "Twelve identical cultures of a bacterium are grown without antibiotic and then plated on antibiotic medium. The mean number of resistant colonies per plate is 45 colonies, and the variance of the counts across the 12 plates is 2.5 x 10^4 colonies squared. (a) What variance-to-mean ratio does the constant-variance model predict, in which mutations appear only when the plate is spread? (b) What does the random-mutation-during-growth model predict? (c) Which model fits, and did the antibiotic induce the mutations?",
+      "given": [
+        "m = 12 identical cultures, same inoculum and plating conditions",
+        "Mean resistant colonies per plate: 45 colonies",
+        "Variance of the counts across plates: 2.5 x 10^4 colonies squared"
+      ],
+      "recognise": "Colony counts summarised by a mean and a variance: the variance-to-mean ratio separates mutations appearing at plating from mutations that arose earlier during growth.",
+      "concepts": [
+        "Constant variance (Poisson) means the mutation appears only at plating, i.e. adaptively",
+        "Variance of order mean squared means an early mutation seeded a clone during growth"
+      ],
+      "steps": [
+        {"text": "Constant-variance model: a Poisson count has variance equal to its mean, so the ratio would be exactly 1.", "math": "\\mathrm{Var}(N) = \\langle N \\rangle = 45, \\qquad \\frac{\\mathrm{Var}(N)}{\\langle N \\rangle} = 1"},
+        {"text": "Random-mutation-during-growth model: an early mutation seeds a whole clone, so the spread scales with the square of the mean.", "math": "\\mathrm{Var}(N) \\approx \\langle N \\rangle^{2} = 45^{2} = 2025, \\qquad \\frac{\\mathrm{Var}(N)}{\\langle N \\rangle} \\approx 45"},
+        {"text": "Observed ratio, and its size relative to both predictions.", "math": "\\frac{\\mathrm{Var}(N)}{\\langle N \\rangle} = \\frac{2.5 \\times 10^{4}}{45} = 556; \\quad \\frac{2.5 \\times 10^{4}}{2025} = 12.3"},
+        {"text": "The spread is 556 times the constant-variance line and 12 times even the square-law estimate, which is itself only an order-of-magnitude estimate.", "math": "\\mathrm{Var}(N) \\gg \\langle N \\rangle \\quad \\Rightarrow \\quad \\text{mutations arose before plating}"}
+      ],
+      "answer": "Variance-to-mean ratio 556, instead of the 1 of the constant-variance model and the 45 of the square-law model: the mutations arose randomly during growth, before the plates were spread, so they are random with respect to need and the antibiotic did not induce them.",
+      "units": "1 (dimensionless variance-to-mean ratio)",
+      "verification": [
+        "Back-substitution: a Poisson count with mean 45 would have variance 45 colonies squared, and the observed 2.5 x 10^4 is 556 times larger, excluding the constant-variance model by more than two orders of magnitude.",
+        "Order of magnitude against the lecture plot: the slide's variance axis is log-scaled from 10^0 to 10^5, and 2.5 x 10^4 lies between 10^4 and 10^5, where the observed points sit far above the fitted constant-variance line at about 10^1.5 to 10^1.7."
+      ],
+      "commonMistakes": [
+        "Comparing the variance with the mean instead of the variance-to-mean ratio; the models differ by orders of magnitude, not by a factor of two.",
+        "Reading a huge variance as more mutation: it means a few mutations happened much earlier and were amplified into clones.",
+        "Reading the log-scaled variance axis as if it were linear, which hides how far the points sit above the fitted line."
+      ],
+      "alternatives": [
+        "Compare the observed variance directly with the two predicted variances (45, 2025 and 25 000 colonies squared) instead of forming ratios; the conclusion is the same."
+      ],
+      "topicIds": ["darwinian-framework"],
+      "formulaIds": ["bio4-f-darwinian-framework-fluctuation-test"]
+    }
+  ]
+}

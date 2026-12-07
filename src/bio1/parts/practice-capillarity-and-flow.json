@@ -1,0 +1,136 @@
+{
+  "practice": [
+    {
+      "id": "bio1-q-capillarity-and-flow-1",
+      "question": "Water (surface tension γ = 0.073 N/m, density ρ = 1000 kg/m³, g = 9.81 m/s²) stands in a wide beaker. A vertical glass capillary of inner radius 0.50 mm is dipped into it and the glass is completely wetted (contact angle θ = 0°, so cos θ = 1). (a) How high above the beaker's free surface does the water column stand? (b) The capillary is exchanged for one of inner radius 0.20 mm with the same wetting behaviour: what is the new column height, and how many times higher is it than in (a)? (c) If the glass were instead coated so that the contact angle became 120°, what would happen to the column in the 0.20 mm tube?",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "(a) h = 2.98 × 10⁻² m ≈ 3.0 cm; (b) h = 7.44 × 10⁻² m ≈ 7.4 cm, i.e. 2.5 times the height in (a); (c) h = −3.72 × 10⁻² m, so the liquid is pushed 3.7 cm below the free surface instead of rising.",
+      "solutionSteps": [
+        {
+          "text": "Surface tension pulls along the contact line (circumference 2πr₀) with vertical component 2πr₀γcosθ; the lifted column weighs ρgπr₀²h. Equating them and cancelling πr₀ gives Jurin's law, in which r₀ is the radius, not the diameter.",
+          "math": "2\\pi r_0 \\gamma \\cos\\theta = \\rho g \\pi r_0^2 h \\;\\Longrightarrow\\; h = \\frac{2\\gamma\\cos\\theta}{\\rho g r_0}"
+        },
+        {
+          "text": "(a) Convert the radius to metres (0.50 mm = 5.0 × 10⁻⁴ m) and substitute with cos 0° = 1.",
+          "math": "h_a = \\frac{2(0.073)(1)}{(1000)(9.81)(5.0\\times10^{-4})} = \\frac{0.146}{4.905}\\,\\mathrm{m} = 2.98\\times10^{-2}\\,\\mathrm{m}"
+        },
+        {
+          "text": "(b) Because h ∝ 1/r₀ the thinner tube must lift 0.50/0.20 = 2.5 times more; substituting directly must reproduce exactly that factor.",
+          "math": "h_b = \\frac{0.146}{(1000)(9.81)(2.0\\times10^{-4})} = \\frac{0.146}{1.962}\\,\\mathrm{m} = 7.44\\times10^{-2}\\,\\mathrm{m},\\quad \\frac{h_b}{h_a} = \\frac{0.50}{0.20} = 2.5"
+        },
+        {
+          "text": "(c) cos 120° = −0.5, so the vertical pull of surface tension is downwards and the liquid is depressed below the reservoir surface instead of rising.",
+          "math": "h_c = \\frac{2(0.073)(-0.5)}{(1000)(9.81)(2.0\\times10^{-4})} = -3.72\\times10^{-2}\\,\\mathrm{m}"
+        }
+      ],
+      "note": "Traps: Jurin's law takes the radius r₀, so putting the diameter in halves the height; and the sign of cos θ decides whether the column rises or falls. The exam skill is reading the contact angle from the wording (wetting vs non-wetting).",
+      "topicIds": ["capillarity-and-flow"],
+      "formulaIds": ["bio1-f-capillarity-and-flow-jurin"]
+    },
+    {
+      "id": "bio1-q-capillarity-and-flow-2",
+      "question": "Blood (dynamic viscosity η = 3.5 × 10⁻³ Pa·s, density ρ = 1060 kg/m³) flows through a terminal arteriole of inner diameter d = 30 µm and length l = 2.0 cm, driven by a pressure drop Δp = 2.0 × 10³ Pa along it. (a) What volume flow rate Q does the arteriole carry? (b) What is the mean speed v of the blood in it? (c) At the same Δp, η and l, the arteriole is replaced by one with half the radius. By what factor does the flow rate change, and what does that tell you about the design of the vascular tree?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) Q = 5.7 × 10⁻¹³ m³/s; (b) v = 8.0 × 10⁻⁴ m/s = 0.80 mm/s; (c) the flow rate falls by a factor of 16 (to 3.55 × 10⁻¹⁴ m³/s), because Q ∝ d⁴ — which is why the circulation must branch into millions of short parallel vessels instead of using one big pipe.",
+      "solutionSteps": [
+        {
+          "text": "Convert to SI first: the diameter enters as d⁴, so any slip in d or l is punished by a large factor.",
+          "math": "d^{4} = (3.0\\times10^{-5}\\,\\mathrm{m})^{4} = 8.1\\times10^{-19}\\,\\mathrm{m}^{4},\\quad \\eta l = (3.5\\times10^{-3})(0.020) = 7.0\\times10^{-5}"
+        },
+        {
+          "text": "Apply Hagen–Poiseuille for the laminar flow rate.",
+          "math": "Q = \\frac{\\pi\\Delta p\\, d^{4}}{128\\,\\eta\\, l} = \\frac{\\pi(2.0\\times10^{3})(8.1\\times10^{-19})}{128(7.0\\times10^{-5})} = \\frac{5.09\\times10^{-15}}{8.96\\times10^{-3}} = 5.68\\times10^{-13}\\,\\mathrm{m}^{3}/\\mathrm{s}"
+        },
+        {
+          "text": "The mean speed is the flow rate spread over the cross-section A = π(d/2)² = π(1.5 × 10⁻⁵)² = 7.07 × 10⁻¹⁰ m².",
+          "math": "v = \\frac{Q}{A} = \\frac{5.68\\times10^{-13}}{7.07\\times10^{-10}} = 8.0\\times10^{-4}\\,\\mathrm{m}/\\mathrm{s} = 0.80\\,\\mathrm{mm}/\\mathrm{s}"
+        },
+        {
+          "text": "Cross-check with the compact form v = Δp d²/(32 η l): it must give the same speed, and it confirms that the consistent velocity formula has d², not d.",
+          "math": "v = \\frac{(2.0\\times10^{3})(9.0\\times10^{-10})}{32(3.5\\times10^{-3})(0.020)} = \\frac{1.8\\times10^{-6}}{2.24\\times10^{-3}} = 8.0\\times10^{-4}\\,\\mathrm{m}/\\mathrm{s}"
+        },
+        {
+          "text": "(c) At fixed Δp, η and l the flow rate scales as d⁴, so halving the radius (a quarter of d) divides the flow by 2⁴ = 16. That is why the heart splits its output into millions of parallel capillaries: each branch is short and slow, while their combined cross-section is huge.",
+          "math": "\\frac{Q_{\\mathrm{new}}}{Q} = \\left(\\frac{1}{2}\\right)^{4} = \\frac{1}{16},\\quad Q_{\\mathrm{new}} = \\frac{5.68\\times10^{-13}}{16} = 3.55\\times10^{-14}\\,\\mathrm{m}^{3}/\\mathrm{s}"
+        },
+        {
+          "text": "Laminar check: use the diameter as the characteristic length. Re ≪ 10, so Poiseuille's law is legitimate in the arteriole.",
+          "math": "\\mathrm{Re} = \\frac{\\rho\\, u\\, d}{\\eta} = \\frac{(1060)(8.0\\times10^{-4})(3.0\\times10^{-5})}{3.5\\times10^{-3}} = 7.3\\times10^{-3} \\ll 10"
+        }
+      ],
+      "note": "Traps: using the radius where the diameter d is required (Q then comes out 16× too small), and the exercise-sheet formula v = Δp d/(32 η L), whose units are 1/s rather than m/s. Part (c) is the d⁴ argument the examiner uses to explain the vessel tree.",
+      "topicIds": ["capillarity-and-flow"],
+      "formulaIds": ["bio1-f-capillarity-and-flow-poiseuille", "bio1-f-capillarity-and-flow-reynolds"]
+    },
+    {
+      "id": "bio1-q-capillarity-and-flow-3",
+      "question": "Blood (ρ = 1060 kg/m³, η = 3.5 × 10⁻³ Pa·s) flows with a mean speed of 0.35 m/s in a muscular artery of inner diameter 5.0 mm, and with a mean speed of 0.40 mm/s in a capillary of inner diameter 6.0 µm. (a) Compute the Reynolds number of each flow and say which regime each is in. (b) At what mean speed would the capillary flow have to reach Re = 10, and is that plausible? (c) Explain why the laminar Poiseuille law may be used to describe the capillary flow but not the artery flow, and what the difference in regime means for how material is mixed in each vessel.",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "(a) Artery: Re = 5.3 × 10², in the vortex-shedding band (10–1000) and far outside the laminar range; capillary: Re = 7.3 × 10⁻⁴, deeply laminar. (b) u = 5.5 m/s would be needed for Re = 10 in the capillary, about 1.4 × 10⁴ times its actual speed, so it is not plausible. (c) Poiseuille's law is a laminar law, valid only where inertia is negligible (Re ≪ 10), as in the capillary; in the artery inertia dominates and the flow is vortex-shedding or turbulent, so the laminar law must not be used there. At low Re the streamlines do not mix material, so exchange in a capillary happens by diffusion, which is why the body needs an enormous capillary area rather than one wide pipe.",
+      "solutionSteps": [
+        {
+          "text": "Choose the regime test: for pipe flow the characteristic length is the tube diameter (not the radius) and the speed is the mean speed; Re is dimensionless and compares inertial with viscous forces.",
+          "math": "\\mathrm{Re} = \\frac{\\rho\\, u\\, d}{\\eta}"
+        },
+        {
+          "text": "Artery: build the numerator 1060 × 0.35 = 371, then × 5.0 × 10⁻³ = 1.855, and divide by 3.5 × 10⁻³.",
+          "math": "\\mathrm{Re}_{\\mathrm{artery}} = \\frac{(1060)(0.35)(5.0\\times10^{-3})}{3.5\\times10^{-3}} = \\frac{1.855}{3.5\\times10^{-3}} = 5.3\\times10^{2}"
+        },
+        {
+          "text": "Interpret: 530 is far above the laminar range Re ≪ 10 and sits in the 10–1000 band where streamlines separate into a train of vortices, with turbulence starting around 400. The artery flow is inertia-dominated.",
+          "math": "10 \\ll \\mathrm{Re}_{\\mathrm{artery}} \\approx 530 \\;\\Rightarrow\\; \\text{vortex shedding, not laminar}"
+        },
+        {
+          "text": "Capillary: the same blood in a 833× narrower tube at an 875× lower speed, so Re collapses to a value three orders of magnitude below 1 and the flow is deeply laminar.",
+          "math": "\\mathrm{Re}_{\\mathrm{cap}} = \\frac{(1060)(4.0\\times10^{-4})(6.0\\times10^{-6})}{3.5\\times10^{-3}} = \\frac{2.54\\times10^{-6}}{3.5\\times10^{-3}} = 7.3\\times10^{-4} \\ll 1"
+        },
+        {
+          "text": "(b) Rearrange for the speed that reaches the threshold Re = 10 and compare it with the speed the blood actually has there.",
+          "math": "u = \\frac{\\mathrm{Re}\\,\\eta}{\\rho\\, d} = \\frac{(10)(3.5\\times10^{-3})}{(1060)(6.0\\times10^{-6})} = \\frac{0.035}{6.36\\times10^{-3}} = 5.5\\,\\mathrm{m}/\\mathrm{s},\\quad \\frac{u_{\\mathrm{req}}}{u_{\\mathrm{actual}}} = \\frac{5.5}{4.0\\times10^{-4}} \\approx 1.4\\times10^{4}"
+        },
+        {
+          "text": "(c) Mechanism: Poiseuille's law comes from balancing viscous drag against the pressure gradient with inertia neglected, so it is legitimate in the capillary (Re ≪ 1) but not in the artery. At low Re there is no vortex mixing, so exchange across the capillary wall is purely diffusive and slow.",
+          "math": "\\mathrm{Re}_{\\mathrm{cap}} \\approx 7\\times10^{-4} \\Rightarrow \\text{laminar, Poiseuille valid};\\quad \\mathrm{Re}_{\\mathrm{artery}} \\approx 5\\times10^{2} \\Rightarrow \\text{inertia-dominated, Poiseuille invalid}"
+        }
+      ],
+      "note": "Traps: using the radius as the characteristic length (doubles Re and can flip the regime), and applying Poiseuille to a large artery because 'it is a pipe'. Re is a ratio of forces, not a speed — but a capillary could never reach Re = 10 at a plausible speed.",
+      "topicIds": ["capillarity-and-flow"],
+      "formulaIds": ["bio1-f-capillarity-and-flow-reynolds", "bio1-f-capillarity-and-flow-poiseuille"]
+    },
+    {
+      "id": "bio1-q-capillarity-and-flow-4",
+      "question": "The heart pumps about 5 L/min of blood, and the body disposes of it through a hierarchy of branching vessels: the aorta splits into arteries, arterioles and finally about 10⁹ capillaries of inner diameter 8 µm and length 1.0 mm. Blood has density 1060 kg/m³ and dynamic viscosity 3.5 × 10⁻³ Pa·s, and the pressure drop across the whole capillary bed is 2.0 × 10³ Pa. (a) Using Hagen–Poiseuille, compute the flow rate in one capillary and the total flow through the bed of 10⁹ capillaries, and compare the total with the heart's output. (b) Compute the mean speed inside one capillary, the time a blood cell spends there, and the Reynolds number. (c) Explain, with reference to your numbers, why the circulation is built as a branching tree of short small vessels rather than as one large pipe, and why exchange in a capillary is limited to diffusion.",
+      "type": "Explanation",
+      "difficulty": "hard",
+      "answer": "(a) One capillary carries Q = 5.7 × 10⁻¹⁴ m³/s, so the bed of 10⁹ capillaries carries 5.7 × 10⁻⁵ m³/s = 57 mL/s, comparable with the heart's 5 L/min = 83 mL/s. (b) v = 1.14 × 10⁻³ m/s, residence time l/v ≈ 0.88 s, Re = 2.8 × 10⁻³. (c) No single capillary could carry the heart's output — that would need Δp ≈ 3 × 10¹² Pa — so the flow must be split into 10⁹ parallel branches, each of which can be fed by a pressure drop the heart can sustain. The branching also multiplies the total cross-sectional area (5.0 × 10⁻² m²), so the blood slows to about 1 mm/s and spends ~0.9 s at the wall, which is the slow, near-steady state exchange needs. Since Re ≈ 3 × 10⁻³ the flow is laminar with no vortex mixing, so exchange across the wall is purely diffusive and slow; that is why the tree needs an enormous wall area, 10⁹ π d l ≈ 2.5 × 10⁴ m², instead of one wide pipe.",
+      "solutionSteps": [
+        {
+          "text": "Convert the capillary size to SI and take the fourth power; the bed's capillaries are in parallel, so the total flow is N times the single-capillary flow.",
+          "math": "d^{4} = (8.0\\times10^{-6}\\,\\mathrm{m})^{4} = 4.10\\times10^{-21}\\,\\mathrm{m}^{4},\\quad \\eta l = (3.5\\times10^{-3})(1.0\\times10^{-3}) = 3.5\\times10^{-6}"
+        },
+        {
+          "text": "(a) Flow in one capillary from Hagen–Poiseuille; the 10⁹ capillaries are identical and in parallel.",
+          "math": "Q_{\\mathrm{one}} = \\frac{\\pi\\Delta p\\, d^{4}}{128\\,\\eta\\, l} = \\frac{\\pi(2.0\\times10^{3})(4.10\\times10^{-21})}{128(3.5\\times10^{-6})} = \\frac{2.57\\times10^{-17}}{4.48\\times10^{-4}} = 5.75\\times10^{-14}\\,\\mathrm{m}^{3}/\\mathrm{s}"
+        },
+        {
+          "text": "Total bed flow, and the heart's output for comparison: they are the same order, so the capillary geometry is the right one.",
+          "math": "Q_{\\mathrm{bed}} = 10^{9}\\times5.75\\times10^{-14} = 5.75\\times10^{-5}\\,\\mathrm{m}^{3}/\\mathrm{s} = 57\\,\\mathrm{mL}/\\mathrm{s},\\quad Q_{\\mathrm{heart}} = \\frac{5\\times10^{-3}}{60} = 8.3\\times10^{-5}\\,\\mathrm{m}^{3}/\\mathrm{s} = 83\\,\\mathrm{mL}/\\mathrm{s}"
+        },
+        {
+          "text": "(b) Mean speed from v = Q/A with A = π(d/2)² = π(4.0 × 10⁻⁶)² = 5.03 × 10⁻¹¹ m²; the residence time l/v sets how long a cell is in contact with the wall, and Re uses the diameter as the length scale.",
+          "math": "v = \\frac{5.75\\times10^{-14}}{5.03\\times10^{-11}} = 1.14\\times10^{-3}\\,\\mathrm{m}/\\mathrm{s},\\quad t = \\frac{l}{v} = \\frac{1.0\\times10^{-3}}{1.14\\times10^{-3}} \\approx 0.88\\,\\mathrm{s},\\quad \\mathrm{Re} = \\frac{(1060)(1.14\\times10^{-3})(8.0\\times10^{-6})}{3.5\\times10^{-3}} = 2.8\\times10^{-3} \\ll 10"
+        },
+        {
+          "text": "(c) The mechanism in numbers. No single capillary could carry the heart's output: through one 8 µm capillary of 1 mm length, pushing 5 L/min would need a pressure drop of about 3 × 10¹² Pa, far beyond anything an organism can generate. Branching solves this: at every junction the flow is divided, and because Q ∝ d⁴ each branch needs only a small share of the flow at a modest pressure drop. The branching also multiplies the total cross-sectional area (10⁹ tubes of area 5.0 × 10⁻¹¹ m², i.e. 5.0 × 10⁻² m² in total), so the velocity has dropped to about 1 mm/s and each cell spends about 0.9 s at the wall — exactly the slow, near-steady state that exchange needs. With Re ≈ 3 × 10⁻³ the flow is laminar with no vortex mixing, so exchange across the wall is purely diffusive and slow; hence the tree needs an enormous total wall area rather than one wide pipe.",
+          "math": "\\Delta p_{\\text{one tube}} = \\frac{8.3\\times10^{-5}}{5.75\\times10^{-14}}\\times 2.0\\times10^{3} \\approx 3\\times10^{12}\\,\\mathrm{Pa},\\quad A_{\\mathrm{wall}} = 10^{9}\\pi d l = 2.5\\times10^{4}\\,\\mathrm{m}^{2}"
+        }
+      ],
+      "note": "The trap is to claim the tree is simply hydraulically 'better' than one big pipe — a single 25 cm-diameter pipe would have lower resistance. The reason for the tree is exchange: enormous wall area, low velocity, laminar flow, and a pressure drop the heart can generate along each short branch. Exam skill: linking the d⁴ law and the Reynolds number to the architecture of the circulation.",
+      "topicIds": ["capillarity-and-flow"],
+      "formulaIds": ["bio1-f-capillarity-and-flow-poiseuille", "bio1-f-capillarity-and-flow-reynolds"]
+    }
+  ]
+}

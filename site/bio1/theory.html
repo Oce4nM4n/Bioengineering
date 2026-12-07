@@ -26,7 +26,7 @@
   </a>
   <nav class="nav-group" aria-label="Module sections">
     <div class="nav-group-title">BIO1</div>
-    <a class="nav-link" href="index.html"><span class="nav-dot"></span>Overview</a><a class="nav-link" href="theory.html" aria-current="page"><span class="nav-dot"></span>Theory</a><a class="nav-link" href="formulas.html"><span class="nav-dot"></span>Formulas</a><a class="nav-link" href="examples.html"><span class="nav-dot"></span>Worked examples</a><a class="nav-link" href="calculators.html"><span class="nav-dot"></span>Calculators</a><a class="nav-link" href="simulations.html"><span class="nav-dot"></span>Simulations</a><a class="nav-link" href="exam.html"><span class="nav-dot"></span>Exam prep</a>
+    <a class="nav-link" href="index.html"><span class="nav-dot"></span>Overview</a><a class="nav-link" href="theory.html" aria-current="page"><span class="nav-dot"></span>Theory</a><a class="nav-link" href="formulas.html"><span class="nav-dot"></span>Formulas</a><a class="nav-link" href="examples.html"><span class="nav-dot"></span>Worked examples</a><a class="nav-link" href="calculators.html"><span class="nav-dot"></span>Calculators</a><a class="nav-link" href="simulations.html"><span class="nav-dot"></span>Simulations</a><a class="nav-link" href="glossary.html"><span class="nav-dot"></span>Glossary</a><a class="nav-link" href="tables.html"><span class="nav-dot"></span>Quick facts &amp; tables</a><a class="nav-link" href="exam.html"><span class="nav-dot"></span>Exam prep</a>
   </nav>
   <nav class="nav-group" aria-label="Search">
     <a class="nav-link" href="../search.html"><span class="nav-dot"></span>Search everything</a>
@@ -458,6 +458,9 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <div class="callout callout-exam"><div class="callout-title">What the examiner asks</div><ul><li><strong>BI01-06 and BI01-07 — Question 2a.</strong> How long does a dopamine-sized molecule (D = 10⁻⁹ m²/s) need to cross a 20 nm synaptic cleft, and a whole nerve cell of about 100 µm? Use t ≈ x²/(2D).</li><li><strong>BI01-08 — Question 2b.</strong> A protein with about ten times the diameter: find its D from Stokes–Einstein and repeat the same two times.</li><li><strong>BI01-09 — Question 2c.</strong> Brain to leg, about 1 m: how long, and how does the brain actually talk to the leg?</li><li><strong>BI01-10 — Question 2d.</strong> Swim or wait? Plot x = vt against x ≈ √(2Dt) for v = 30 µm/s and D = 500 µm²/s, read off where the curves cross, and say above which distance swimming pays off.</li><li><strong>The bonus.</strong> How many glucose molecules must be waiting at the destination for the trip to be worth the effort? (Drag F = 6πηRV, power P = Fv, 38 ATP per glucose, 20 k_BT per ATP.)</li><li><strong>Conceptual.</strong> What is diffusion, why is it spontaneous and statistical, what does Fick's law say about the direction and size of the flux, and why can a cell not be too large?</li></ul></div>
 <div class="callout callout-mistake"><div class="callout-title">Classic mistakes</div><ul><li><strong>Dropping the 2.</strong> Writing t = x/D or t = x²/D. The relation is t ≈ x²/(2D), and the factor 2 is the difference between a 5 s and a 10 s answer.</li><li><strong>Confusing ⟨x⟩ with the spread.</strong> ⟨x⟩ = 0 by symmetry is a statement about the average displacement of many particles, not a claim that diffusion does nothing; the growing quantity is √⟨x²⟩.</li><li><strong>Slipping on units.</strong> The distance is squared, so a factor of 10 in x is a factor of 100 in t. 100 µm is 10⁻⁴ m, and a slip there is the classic way to lose a factor of a hundred.</li><li><strong>Getting the size dependence of D wrong.</strong> D ∝ 1/r, not 1/r², so a protein ten times bigger diffuses ten times slower, and its times are ten times longer.</li><li><strong>Using √(Dt) instead of √(2Dt).</strong> The missing √2 shifts the swim/diffusion crossover by the same factor.</li><li><strong>Treating diffusion as directed.</strong> Individual molecules do not walk down the gradient; the net flux is an ensemble average. A diffusing molecule's net displacement is zero even though the cloud spreads.</li></ul></div>
 <div data-calc="bio1-diffusion-time"></div>
+<div data-calc="stokes-einstein"></div>
+<div data-calc="swim-vs-wait"></div>
+<div data-calc="ficks-law"></div>
 <div data-sim="bio1-diffusion-vs-swimming"></div>
 <div data-sim="bio1-surface-to-volume"></div>
 <div data-sim="bio1-flow-regimes"></div>
@@ -659,6 +662,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <details class="explain"><summary>The colour-scale figure on the same slide</summary><div class="explain-body">The same slide carries a figure headed 'Membrane Potentials, Coefficients': a vertical colour bar running teal/cyan at the top through green to pink/magenta at the bottom, with tick marks and short row labels, and skeletal head-group and backbone formulae keyed to the bar with red captions. The tick values, the row labels and the red captions are not legible at the resolution the slides were captured at, so do not quote numbers from it — but the shape tells the point: different membrane lipids get different coefficients, so permittivity and membrane potential are material properties set by the lipid composition. That is also the link to the left figure: the amphiphiles self-assemble into the bilayer that provides the insulator, and the lipid chemistry sets the ε_r in the capacitance formula.</div></details>
 <div data-calc="bio1-membrane-capacitor"></div>
 <div data-calc="bio1-atp-budget"></div>
+<div data-calc="excess-membrane-charge"></div>
 
 <div class="formula-card" id="bio1-capacitor">
   <h3>Plate capacitor</h3>
@@ -856,6 +860,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <p>Because life is a non-equilibrium state, transport of matter, energy and information is essential, each with its own mechanism — the next run of slides: diffusion, capillarity, pressure-driven flow and molecular motors, ranked in a class poll. The module's take-home slide returns to the claim: living systems hold a steady state far from equilibrium. For an engineer it is the design rule of a bioreactor: supply the flux, and the steady state maintains itself.</p>
 <div data-calc="bio1-atp-budget"></div>
 <div data-calc="bio1-free-energy-budget"></div>
+<div data-calc="capacitor-energy"></div>
 
 <div class="formula-card" id="bio1-f-energy-and-dissipation-capacitor-energy">
   <h3>Energy stored in a charge-separated membrane (parallel-plate capacitor)</h3>
@@ -993,6 +998,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <div class="callout callout-mistake"><div class="callout-title">Classic errors</div><ul><li>'Miller created life in the lab.' He did not. He showed that amino acids form abiotically under assumed early-Earth conditions — a chemistry result, not a living system.</li><li>'The early atmosphere was definitely H2, CH4 and NH3.' That was Miller's strongly reducing assumption, not an established fact; the lecture's point is that abiotic synthesis works, not that the gas mix is settled.</li><li>'A high 13C/12C ratio proves life.' It is evidence for selective carbon processing in a 4.1-Ga mineral inclusion — powerful, but it is not a fossil, and the slide's claim is about the earliest possible date.</li><li>'The RNA world means early life was made of RNA.' The ribosome shows RNA is catalytic in modern life; the hypothesis is about an early stage that may itself have been preceded by an energy metabolism.</li><li>'RNA is more stable than proteins' (the poll's distractor). The ribosome does not argue stability at all; RNA's 2'-OH makes it reactive and labile. The argument is information plus catalysis in one molecule.</li><li>'Life is a passive product of its environment.' Slide 49 says the opposite: life has shaped Earth beyond recognition.</li></ul></div>
 <div class="callout callout-key"><div class="callout-title">One-line takeaway</div>Life's molecules can be made without life: Miller's 1953 spark turned reducing gases and water into amino acids, and RNA can store information and catalyse at the same time — so the origin of life can be pushed back to the earliest moment the rock record allows, the 4.1-Ga zircon with enriched 13C/12C.</div>
 <p>The slide order tells the story: origin (48) → life remakes the planet (49) → Miller (50) → RNA world (51) → autocatalysis and why life developed (52–53) → and then the search outward. The class poll 'What do you think about the chance of life existing outside earth?' and the Webb and Perseverance slides take the question to Mars and exoplanet atmospheres — the same abiogenesis-versus-panspermia question, now with instruments. From there the module turns to what life must obey physically: body size, energy density, and the transport processes (diffusion, capillarity, pressure-driven flow) that a non-equilibrium living system depends on.</p>
+<div data-calc="carbon-isotope-ratio"></div>
 
 <div class="formula-card" id="bio1-f-origin-of-life-carbon-isotope-ratio">
   <h3>Carbon isotope ratio 13C/12C and delta-13C</h3>
@@ -1312,6 +1318,7 @@ H400000v40H845.2724
 s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
 c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
 M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1133em;"><span></span></span></span></span></span></span></span></span> is meant. Quoting <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9991em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">M</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">b</span></span></span></span></span></span></span></span></span></span></span> as a curve to interpolate without the three assumptions that predict <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span>, or applying the quarter-power exponent to a quantity the model gives as isometric. Reading the energy-density chart as energy per volume when it is energy per mass, or quoting the oil/wood comparison backwards (1 barrel of oil ≈ 5.7 tonnes of wood).</div>
+<div data-calc="allometric-law"></div>
 <div data-sim="bio1-flow-regimes"></div>
 <div data-sim="bio1-turing-pattern"></div>
 
@@ -1776,6 +1783,13 @@ s76,-153,76,-153s77,-151,77,-151c0.7,0.7,35.7,202,105,604c67.3,400.7,102,602.7,1
 <script src="../assets/js/modules/bio1-calculators/02-poiseuille-flow.js"></script>
 <script src="../assets/js/modules/bio1-calculators/03-atp-budget.js"></script>
 <script src="../assets/js/modules/bio1-calculators/04-free-energy-budget.js"></script>
+<script src="../assets/js/modules/bio1-calculators/05-stokes-einstein.js"></script>
+<script src="../assets/js/modules/bio1-calculators/06-swim-vs-wait.js"></script>
+<script src="../assets/js/modules/bio1-calculators/07-excess-membrane-charge.js"></script>
+<script src="../assets/js/modules/bio1-calculators/08-capacitor-energy.js"></script>
+<script src="../assets/js/modules/bio1-calculators/09-allometric-law.js"></script>
+<script src="../assets/js/modules/bio1-calculators/10-carbon-isotope-ratio.js"></script>
+<script src="../assets/js/modules/bio1-calculators/11-ficks-law.js"></script>
 <script src="../assets/js/modules/bio1-sims/01-flow-regimes.js"></script>
 <script src="../assets/js/modules/bio1-sims/02-cell-tonicity.js"></script>
 <script src="../assets/js/modules/bio1-sims/03-turing-pattern.js"></script>

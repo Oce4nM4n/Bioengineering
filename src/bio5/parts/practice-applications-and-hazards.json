@@ -1,0 +1,69 @@
+{
+  "practice": [
+    {
+      "id": "bio5-q-applications-and-hazards-1",
+      "question": "A country's annual fruit harvest is m_0 = 8.0 x 10^8 kg. The UN FAO estimates that more than 25 % of food production is lost post-harvest to microbial growth. (a) How much of the fruit is lost and how much reaches the consumer? (b) A cold chain brings the post-harvest loss down to 6 %: how much fruit is saved and how much then reaches the consumer? (c) Name one biological and one non-biological countermeasure against post-harvest spoilage and explain the logic of the biological one.",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "(a) 2.0 x 10^8 kg (200,000 t) is lost and 6.0 x 10^8 kg reaches the consumer; both are lower bounds because the FAO figure is 'more than 25 %'. (b) With the cold chain only 4.8 x 10^7 kg is lost, so 1.52 x 10^8 kg is saved and 7.52 x 10^8 kg reaches the consumer. (c) Non-biological: the cold chain (refrigeration) plus hygiene and modified-atmosphere packaging. Biological: inoculate the fruit with antagonistic microorganisms (biocontrol) that outcompete the spoilage moulds and bacteria for nutrients and surface sites; the same biofilm logic gave about 85-90 % efficacy versus about 60 % for wild type in the tomato R. solanacearum example.",
+      "solutionSteps": [
+        {"text": "Turn the quoted percentage into a fraction and apply it to the harvested mass.", "math": "f_{loss} = \\frac{L}{100} = \\frac{25}{100} = 0.25, \\qquad m_{lost} = f_{loss}\\,m_0 = 0.25\\,(8.0\\times10^{8}\\ \\mathrm{kg}) = 2.0\\times10^{8}\\ \\mathrm{kg}"},
+        {"text": "Subtract the loss from the harvest to get what reaches the consumer; never add lost and kept mass.", "math": "m_{kept} = m_0(1-f_{loss}) = (8.0\\times10^{8}\\ \\mathrm{kg})(0.75) = 6.0\\times10^{8}\\ \\mathrm{kg}"},
+        {"text": "Repeat for the cold chain and take the difference as the fruit saved.", "math": "m_{lost}^{cold} = 0.06(8.0\\times10^{8}) = 4.8\\times10^{7}\\ \\mathrm{kg}, \\quad m_{kept}^{cold} = (8.0\\times10^{8})(0.94) = 7.52\\times10^{8}\\ \\mathrm{kg}, \\quad \\Delta m = 2.0\\times10^{8} - 4.8\\times10^{7} = 1.52\\times10^{8}\\ \\mathrm{kg}"},
+        {"text": "Give the countermeasure: the cold chain is the non-biological one; biocontrol adds antagonistic microbes that suppress the spoilage organism.", "math": "\\eta_{bio} \\approx 85\\,\\% \\text{to}\\ 90\\,\\%, \\qquad \\eta_{wild} \\approx 60\\,\\%"}
+      ],
+      "note": "Trap: 25 % is a fraction of production (not 0.25 %) and it applies to the harvested mass, not the delivered mass; 'more than 25 %' makes every answer a lower bound.",
+      "topicIds": ["applications-and-hazards"],
+      "formulaIds": ["bio5-f-applications-and-hazards-post-harvest-food-loss"]
+    },
+    {
+      "id": "bio5-q-applications-and-hazards-2",
+      "question": "An engineered E. coli strain is used as a cell factory for a therapeutic protein. A 4.0 L fermenter is inoculated at t_0 = 0 h with N_0 = 8.0 x 10^6 cells and grows exponentially with a doubling time g = 0.60 h. It is harvested at t = 9 h, when the product-to-biomass yield coefficient is Y_{P/X} = 5.0 x 10^-12 g of protein per cell. (a) How many doublings has the culture gone through and how many cells are present at harvest? (b) How much protein is in the fermenter at harvest, and what titre concentration does that correspond to? (c) In the production vessel, mixing and oxygen transfer are worse, so g = 0.80 h; with the harvest still at t = 9 h, how much protein is made and how much less is that than in (b)?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) 15 doublings, giving N = 8.0 x 10^6 x 2^15 = 2.62 x 10^11 cells. (b) P = 1.31 g of protein, a titre of 1.31/4.0 = 0.33 g/L. (c) 11.25 doublings, N = 1.95 x 10^10 cells and P = 0.097 g of protein (titre 0.024 g/L), i.e. 13.5 times less protein, a shortfall of 1.21 g.",
+      "solutionSteps": [
+        {"text": "Convert the doubling time into a specific growth rate and count the doublings in the 9 h of growth.", "math": "\\mu = \\frac{\\ln 2}{g} = \\frac{0.693}{0.60\\ \\mathrm{h}} = 1.155\\ \\mathrm{h}^{-1}, \\qquad n = \\frac{t-t_0}{g} = \\frac{9\\ \\mathrm{h}}{0.60\\ \\mathrm{h}} = 15"},
+        {"text": "Grow the inoculum with the exact doubling form (powers of two, no rounding of e).", "math": "N = N_0\\,2^{n} = (8.0\\times10^{6})(32\\,768) = 2.62\\times10^{11}\\ \\mathrm{cells}"},
+        {"text": "Convert biomass into product mass, then divide by the working volume to get the titre concentration.", "math": "P = Y_{P/X}\\,N = (5.0\\times10^{-12}\\ \\mathrm{g\\,cell^{-1}})(2.62\\times10^{11}\\ \\mathrm{cells}) = 1.31\\ \\mathrm{g}, \\qquad c_P = \\frac{1.31\\ \\mathrm{g}}{4.0\\ \\mathrm{L}} = 0.33\\ \\mathrm{g\\,L^{-1}}"},
+        {"text": "Repeat the growth calculation with the slower doubling time; the product still tracks biomass.", "math": "n' = \\frac{9\\ \\mathrm{h}}{0.80\\ \\mathrm{h}} = 11.25, \\qquad N' = (8.0\\times10^{6})\\,2^{11.25} = (8.0\\times10^{6})(2435.6) = 1.95\\times10^{10}\\ \\mathrm{cells}"},
+        {"text": "Scale the titre and express the penalty as a fold change: because output grows exponentially, a 33 % longer doubling time costs 3.75 doublings, i.e. a factor of 13.5 in product.", "math": "P' = (5.0\\times10^{-12})(1.95\\times10^{10}) = 0.097\\ \\mathrm{g}, \\qquad \\frac{P}{P'} = 2^{15-11.25} = 2^{3.75} = 13.5"}
+      ],
+      "note": "Traps: mu = ln 2/g, not 1/g (that inflates growth by about 44 % per doubling), and the titre is a mass per volume, so the 1.31 g must be divided by the 4.0 L.",
+      "topicIds": ["applications-and-hazards"],
+      "formulaIds": ["bio5-f-applications-and-hazards-batch-growth-kinetics"]
+    },
+    {
+      "id": "bio5-q-applications-and-hazards-3",
+      "question": "The slide on Streptococcus pyogenes (bio5 p-18) shows cocci in chains in an electron micrograph, cream colonies on red blood agar in a zig-zag streak, crusted lesions on a child's cheek, and a four-step cycle diagram (brown mouse, plate, mouse with syringe, plate). (a) State Koch's four postulates for S. pyogenes and match each step to the slide evidence. (b) Why does this cycle turn a correlation (the bacterium is present in sick patients) into a causal claim? (c) Give two reasons why the postulates fail for viruses and obligate intracellular organisms, explain the 'great plate count anomaly', and state what asymptomatic carriers show.",
+      "type": "Explanation",
+      "difficulty": "hard",
+      "answer": "(a) 1 - take the organism from the diseased animal (the child with crusted lesions, the sick mouse) and grow it in pure culture (cream colonies on blood agar); 2 - inoculate that pure culture into a healthy, susceptible host (mouse with syringe), which develops the same disease; 3 - re-isolate the organism from the newly diseased host (back onto a plate); 4 - the re-isolated organism reproduces the same disease in a second healthy host. (b) The same organism is carried over at every step, so the host is the only variable that changes; the disease follows the microbe, not the patient. (c) Viruses and obligate intracellular organisms cannot be grown in pure culture on cell-free medium, so step 1 fails; unculturable species break step 1 as well - the great plate count anomaly, where counts by microscopy or DNA methods run 10-100 times the colony counts, so most environmental microbes are missed by plating. Carriers show that infection does not guarantee disease: the microbe can be present in a healthy host, so presence alone is not proof of causation.",
+      "solutionSteps": [
+        {"text": "Order the four numbered steps of the cycle (arrows 1-2 blue, 3-4 red): isolate, inoculate, re-isolate, reproduce.", "math": "1 \\to 2 \\to 3 \\to 4:\\ \\text{isolate} \\to \\text{inoculate} \\to \\text{re-isolate} \\to \\text{reproduce}"},
+        {"text": "Map each step to the slide evidence: EM cocci in chains, cream colonies on blood agar, the child's lesions, the mouse injections.", "math": "\\text{child} \\to \\text{agar} \\to \\text{mouse} \\to \\text{agar}"},
+        {"text": "Give the reason the cycle is causal: the organism is constant while the host is changed, so the microbe is isolated as the variable.", "math": "\\text{organism} = \\text{constant}, \\quad \\text{host} = \\text{changed}"},
+        {"text": "Give the two failure modes: no pure culture without living cells, and unculturable species where the plate undercounts the population.", "math": "R = \\frac{N_{\\mathrm{DNA}}}{N_{\\mathrm{colonies}}} \\approx 10\\text{ to }100"},
+        {"text": "State the carrier point: the microbe can be present in a healthy host, so infection and disease are not the same thing.", "math": "\\text{infection} \\ne \\text{disease}"}
+      ],
+      "note": "Trap: stopping at 'found in the sick patient and grew it in pure culture'. Causation is only established after re-isolation (3) and reproduction of the same disease in a second healthy host (4); the slide alone does not prove virulence.",
+      "topicIds": ["applications-and-hazards"]
+    },
+    {
+      "id": "bio5-q-applications-and-hazards-4",
+      "question": "An ocean iron-fertilisation campaign south of Australia (39.5 S, 140 E to 143 E) raised algal growth from 10-20 % to up to 3 times and produced a visible bloom 40 days after fertilisation. (a) Why does added iron stimulate primary production in this ocean? (b) Why is the same fertilisation a double-edged sword: which other organism benefits and what does it make? (c) Explain the mechanism by which that product damages the nervous system, name the organ that is the classic target and the name of the human disease. (d) Describe how the toxin reaches people and name one intervention that breaks the chain.",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "(a) The open ocean is Fe-limited, and iron is a cofactor of photosynthetic and nitrogen-fixing enzymes, so relieving the limitation raises chlorophyll a and growth and with it CO2 drawdown. (b) The toxin producer, the diatom Pseudo-nitzschia, is Fe-limited too, so it blooms as well and makes the neurotoxin domoic acid: the same iron that lifts the useful bloom lifts the toxic one. (c) Domoic acid is an agonist at glutamate (AMPA/kainate) receptors, so it causes sustained excitation and excitotoxic neuronal death; the hippocampus is the classic target, giving amnesic shellfish poisoning in humans and seizures in sea lions and seals. (d) Filter-feeding shellfish (mussels, oysters, scallops) filter the toxic diatoms out of the water and concentrate domoic acid in their tissue, so people are poisoned by eating them; monitoring the water and shellfish for domoic acid and closing the fishery during a bloom breaks the chain.",
+      "solutionSteps": [
+        {"text": "Read the quantitative claims off the slide and express the growth gain as a factor.", "math": "\\frac{G_{after}}{G_{before}} \\approx 3, \\qquad t_{bloom} = 40\\ \\mathrm{d}, \\qquad 39.5^{\\circ}\\mathrm{S},\\ 140^{\\circ}\\mathrm{E}\\text{ to }143^{\\circ}\\mathrm{E}"},
+        {"text": "Explain why iron stimulates the bloom: ocean primary production is Fe-limited and iron is needed by the photosynthetic and N-fixing machinery.", "math": "\\text{Fe-limited} + \\text{Fe added} \\to \\text{limitation relieved} \\to \\text{chlorophyll } a \\uparrow"},
+        {"text": "Explain the double edge: the toxin producer is Fe-limited as well, so the same fertilisation lifts the diatom bloom and its toxin.", "math": "\\text{Pseudo-nitzschia} \\uparrow \\to \\text{domoic acid} \\uparrow"},
+        {"text": "Give the mechanism at the receptor and the target organ; the toxin is an excitotoxin, not a structural poison.", "math": "\\text{glutamate receptor} \\to \\text{excitotoxicity} \\to \\text{hippocampus} \\to \\text{amnesia}"},
+        {"text": "Give the route to humans and the intervention that breaks it.", "math": "\\text{diatom} \\to \\text{filter-feeding shellfish} \\to \\text{human}; \\quad \\text{close fishery during bloom}"}
+      ],
+      "note": "Trap: writing 'iron fertilisation is bad'. It is a trade-off - the same iron drives both the CO2-capturing bloom and the toxic bloom, which is why the answer is monitoring and closing the fishery, not removing the iron.",
+      "topicIds": ["applications-and-hazards"]
+    }
+  ]
+}

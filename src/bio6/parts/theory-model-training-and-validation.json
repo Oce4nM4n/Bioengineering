@@ -1,0 +1,120 @@
+{
+  "theory": [
+    {
+      "topicId": "model-training-and-validation",
+      "title": "Training, validation and why biology is hard for AI",
+      "blocks": [
+        {
+          "type": "p",
+          "html": "Supervised learning is a search over parameter space: the optimiser moves the weights to minimise an objective function defined by prediction error. That is the intended answer to the lecture poll on the optimisation view of supervised learning, and it explains why a training pipeline needs three separate sets of data. The <b>training</b> set fits the weights; the <b>validation</b> set is used to choose the architecture, the learning rate, the regularisation strength and the stopping epoch; the <b>test</b> set is held out untouched, so it gives an honest estimate of performance on new experimental data. A model that fits the data it was shown may still fail on data it was not. This is the machinery behind the method-selection flowchart of the previous section and the linear / SVM / gradient-boosting and neural-network families that follow."
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox='0 0 440 118' width='100%' role='img' aria-label='train validation test split and five-fold cross-validation'><g fill='#3b82c4'><rect x='10' y='30' width='230' height='18'/><rect x='10' y='70' width='46' height='18'/><rect x='56' y='70' width='46' height='18'/><rect x='102' y='70' width='46' height='18'/><rect x='148' y='70' width='46' height='18'/><rect x='194' y='70' width='46' height='18'/></g><rect x='240' y='30' width='85' height='18' fill='#f4a6b8'/><rect x='325' y='30' width='105' height='18' fill='#8fc98f'/><rect x='240' y='70' width='46' height='18' fill='#8fc98f'/><g stroke='#999' stroke-dasharray='4 3'><line x1='240' y1='24' x2='240' y2='54'/><line x1='325' y1='24' x2='325' y2='54'/></g><g font-size='11' fill='#333'><text x='125' y='20' text-anchor='middle'>Training</text><text x='377' y='20' text-anchor='middle'>Validation + test</text><text x='125' y='104' text-anchor='middle'>Validation (5 folds)</text><text x='263' y='104' text-anchor='middle'>Test</text></g></svg>",
+          "caption": "Panel a of the Greener et al. (2022) review figure (Nat Rev Mol Cell Biol 23, 40-55): the upper bar is training (blue), validation (pink) and test (green) separated by two dashed rules; the lower bar is k-fold cross-validation - the training data cut into 5 equal folds, each used once as the validation set while the other four train the model, plus 1 held-out test block."
+        },
+        {
+          "type": "p",
+          "html": "A model can only learn from numbers, so every categorical feature has to be turned into one. <b>One-hot encoding</b> gives each category its own component that is 1.0 when that category applies and 0.0 otherwise: it tells the model that Helix, Sheet and Coil are unordered and equally far apart. <b>Continuous encoding</b> instead gives every component an intensity between 0 and 1, so it can carry graded or ordered information: a pixel is encoded by its RGB values, a partly helical residue by how much of each structural state it has."
+        },
+        {
+          "type": "table",
+          "head": ["Encoding", "Input", "Vector (dimensionless, in [0, 1])"],
+          "rows": [
+            ["One-hot", "Helix", "(1.0, 0.0, 0.0)"],
+            ["One-hot", "Sheet", "(0.0, 1.0, 0.0)"],
+            ["One-hot", "Coil", "(0.0, 0.0, 1.0)"],
+            ["Continuous", "Structural state mixture", "(0.00, 0.57, 1.00)"],
+            ["Continuous", "Pixel, RGB channels", "(0.96, 0.42, 1.00)"]
+          ],
+          "caption": "Panels b and c of the figure: one-hot has a single active component of 1.0; the continuous vectors carry green 0.57 with blue 1.00, and red 0.96, green 0.42, blue 1.00."
+        },
+        {
+          "type": "p",
+          "html": "Panel d fits the same data three ways. <b>Underfit</b>: a straight dashed line through a scattered cloud - the model is too simple to capture the trend, so it has high bias and misses structure. <b>Good fit</b>: a smooth curve that hugs the points. <b>Overfit</b>: a wiggling curve that follows local noise rather than the underlying trend - the model has enough capacity to memorise the training points, so it has high variance and will fail on new points. Training loss keeps falling in the overfit case; only validation loss reveals it."
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox='0 0 440 130' width='100%' role='img' aria-label='underfit, good fit and overfit'><g fill='none' stroke='#3b82c4' stroke-width='5' stroke-linecap='round'><path d='M25,50h.1M40,72h.1M55,38h.1M70,62h.1M85,32h.1M100,66h.1'/><path d='M175,62h.1M190,42h.1M205,33h.1M220,30h.1M235,36h.1M250,50h.1M265,66h.1'/><path d='M325,62h.1M340,42h.1M355,33h.1M370,30h.1M385,36h.1M400,50h.1M415,66h.1'/></g><g fill='none' stroke='#d64545' stroke-width='2.5' stroke-dasharray='6 4'><path d='M18,84L118,28'/><path d='M168,64Q218,16 272,70'/><path d='M318,64C328,32 344,8 354,46C364,78 374,4 384,46C394,72 404,42 420,70'/></g><g font-size='11' fill='#333' text-anchor='middle'><text x='68' y='112'>Underfit</text><text x='220' y='112'>Good fit</text><text x='370' y='112'>Overfit</text></g></svg>",
+          "caption": "Panel d: blue data points and the red dashed model. A straight line underfits, a smooth arc fits well, and a wiggling curve overfits by chasing noise."
+        },
+        {
+          "type": "p",
+          "html": "Two panels cover the optimisation knobs. Panel e plots loss against training time for three learning rates \\(\\eta\\): <i>Too low</i> descends slowly and is still falling at the right edge, <i>Good</i> falls steeply to the lowest plateau, and <i>Too high</i> falls quickly but settles on a higher plateau, because a step that large overshoots the minimum and oscillates around it. Panel f is <b>early stopping</b>: the training loss falls monotonically and flattens, the validation loss falls to a minimum and then rises, and the dashed vertical line marks that validation minimum - the epoch at which training is stopped. The vertical gap between the two curves is the generalisation gap."
+        },
+        {
+          "type": "table",
+          "head": ["Curve in the figure", "Shape", "Meaning"],
+          "rows": [
+            ["Too low (blue, panel e)", "falls slowly, still descending at the right edge", "steps too small, training has not converged"],
+            ["Good (green, panel e)", "steep fall to the lowest plateau", "fast early progress, converges to a low loss"],
+            ["Too high (red, panel e)", "falls quickly, then levels off at a higher loss", "overshoots the minimum and oscillates"],
+            ["Early stopping (panel f)", "training loss falls and flattens; validation loss falls, then rises; dashed line at its minimum", "stop training at the validation minimum"]
+          ],
+          "caption": "Panels e and f of the figure. These are schematics: they carry no numeric axis values, only the curve labels."
+        },
+        {
+          "type": "equation",
+          "latex": "\\mathcal{L}(\\theta) = \\frac{1}{N}\\sum_{i=1}^{N}\\left(y_i - f_{\\theta}(x_i)\\right)^{2} \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_{\\theta}\\mathcal{L}(\\theta_t)",
+          "caption": "Mean-squared prediction error - the objective being minimised - and one gradient-descent step, with learning rate \\(\\eta\\) and weights \\(\\theta\\)."
+        },
+        {
+          "type": "equation",
+          "latex": "\\bar{E}_{\\mathrm{CV}} = \\frac{1}{5}\\sum_{k=1}^{5} E_k \\qquad t^{*} = \\arg\\min_{t}\\, \\mathcal{L}_{\\mathrm{val}}(t)",
+          "caption": "Mean validation error over the 5 cross-validation folds, and the early-stopping epoch: the time at which the validation loss is minimal."
+        },
+        {
+          "type": "note",
+          "title": "Classic mistakes",
+          "variant": "mistake",
+          "html": "Reading performance off the training set: a good training fit only shows that the optimiser worked. Tuning the architecture, learning rate or stopping epoch against the test set, which turns the test set into a second validation set and destroys the only honest estimate of generalisation. Using one-hot and continuous encodings interchangeably, and reading panel e (loss vs training time) as if it were panel f (early stopping on validation loss)."
+        },
+        {
+          "type": "note",
+          "title": "Key takeaway",
+          "variant": "key",
+          "html": "Training data fits the weights, validation data chooses the settings, test data measures generalisation; and in biology the achievable fit is limited by noisy data, scarce labels, expensive experiments, high dimensionality and physics constraints."
+        },
+        {
+          "type": "note",
+          "title": "What the examiner asks",
+          "variant": "exam",
+          "html": "Three live-poll questions (VeVox session 118-309-615) come from this topic. (1) 'From an optimisation perspective, supervised learning can be described as:' - A, searching parameter space to minimise an objective function defined by prediction error. (2) A model that performs poorly on new experimental data: B, the model learned dataset-specific noise and spurious correlations - not A (the optimisation algorithm failed to converge), not C (the training dataset was too large), not D (the architecture lacks parameters). (3) Why deep neural networks suit sequences and structures: A, they approximate complex nonlinear functions without requiring explicit feature engineering - they do not guarantee generalisation, reduce the need for experimental validation, or inherently incorporate physical constraints."
+        },
+        {
+          "type": "list",
+          "title": "Why biology is hard for AI",
+          "items": [
+            "Noisy data: measurements are stochastic, heterogeneous and full of artefacts, so a fit can chase noise.",
+            "Few labels: the true answer usually needs an expensive wet-lab experiment.",
+            "Expensive experiments: each new label costs months, so data cannot be scaled on demand as in vision or language.",
+            "High dimensionality: genomes, proteomes and images carry tens of thousands of features per sample against few labels.",
+            "Physics constraints: real systems obey conservation, folding and thermodynamic rules that a generic model neither knows nor respects."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Ten quick tips for deep learning in biology",
+          "items": [
+            "1. Choose the method to fit the data and the question, not the other way round.",
+            "2. Always build a simple baseline first - it is usually most of the way to the answer.",
+            "3. Make the pipeline reproducible: fixed seeds, versions, published splits.",
+            "4. Understand and look at your data before modelling it.",
+            "5. Start from a simple architecture; add capacity only when the baseline demands it.",
+            "6. Treat hyper-parameters as part of the model and optimise them systematically.",
+            "7. Fight overfitting actively: more data, regularisation, early stopping.",
+            "8. Keep the model interpretable enough to check that it makes sense.",
+            "9. Do not over-interpret: a good prediction is not a mechanism.",
+            "10. Think about the ethics - bias, privacy and the people behind the data."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Overfitting, and the biology-specific twist",
+          "variant": "deep",
+          "html": "Overfitting is the running failure story of the module. A model that scores well on the training data and badly on new experimental data has learned dataset-specific noise and spurious correlations, and it will fail in the lab. Biology adds a twist: training data and 'new' data often come from different labs, protocols, instruments and organisms, so the distribution shift between training and deployment can be larger than the noise the model is fitting. The autoencoder in the neural-network slide that follows shows the same idea in miniature - it reconstructs the protein sequence R, G, A, D, I as R, G, A, E, I, getting the fourth residue wrong, because reconstruction error is exactly the sum of what the model failed to learn."
+        }
+      ]
+    }
+  ]
+}

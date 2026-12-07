@@ -1,0 +1,194 @@
+{
+  "practice": [
+    {
+      "id": "bio6-q-ml-foundations-and-methods-1",
+      "question": "Five systems are described. (1) A bedside monitor alarms when heart rate leaves a band hard-coded into firmware (40 human-written rules), never fitted to patient data. (2) Gradient-boosted trees predict from 9 serum biomarkers whether a patient is readmitted within 30 days, trained on 4 000 past admissions with the outcome recorded. (3) A convolutional neural network reads 512 by 512 pixel cryo-EM micrographs and marks ribosome pixels, trained on 5 000 images with hand-drawn masks. (4) k-means with k = 4 runs on 20 000 single-cell profiles of 2 000 normalised gene-expression values; no cell-type labels exist. (5) A simulated gripper is paid +1 for lifting a block and -1 for dropping one and improves its grasping policy from that feedback alone. (a) For each system, state whether it is AI only, ML or DL, and which paradigm applies, naming the signal that decides it. (b) For the two systems with labels, name the target type (class or value) and the model family the p-030 decision tree selects, and the branch you follow. (c) A colleague calls system (1) machine learning because computer science sits inside AI; explain why that is wrong. (d) Why are deep networks particularly useful for biological data such as amino-acid or nucleotide sequences?",
+      "type": "Explanation",
+      "difficulty": "easy",
+      "answer": "(1) AI only, not ML: a human wrote the rules and no parameter is fitted to data. (2) ML, supervised classification (labels available, target is a class); the p-030 flowchart selects SVM / random forest / gradient boosting, and it is not deep learning because the 9 features are hand-made. (3) Deep learning, supervised (the masks are labels); the flowchart selects a 2D CNN because the inputs are raw spatial/image data. (4) ML, unsupervised clustering with k = 4: groups are invented by similarity, not labels. (5) ML, reinforcement learning: the signal is the reward delivered after each action, so the agent trades exploration against exploitation. (c) ML sits inside AI, and ML additionally requires that the parameters come from data; a hard-coded rule set fits nothing, so system (1) is AI but not ML. (d) Deep networks approximate complex nonlinear functions and learn the representation from raw sequences, so no hand-crafted sequence features are needed.",
+      "solutionSteps": [
+        {
+          "text": "Use the nesting as the test: AI includes every programmed machine, ML requires that parameters be fitted to data, DL requires that the feature representation is learned too.",
+          "math": "\\text{AI} \\supset \\text{ML} \\supset \\text{DL};\\quad \\text{ML} \\Rightarrow \\text{parameters fitted to data},\\ \\text{DL} \\Rightarrow \\text{features learned as well}"
+        },
+        {
+          "text": "System 1: a human wrote the 40 rules and nothing is fitted to data, so it is AI only and not ML; the paradigm question does not arise at all.",
+          "math": "\\text{(1): human-written rules, no fitted parameter} \\Rightarrow \\text{AI only, not ML}"
+        },
+        {
+          "text": "System 2: every admission arrives with its readmission outcome, so the signal is labelled input-output pairs and the paradigm is supervised; the target is readmitted or not, a class, so it is classification.",
+          "math": "\\text{(2): labelled } (x_i, y_i),\\ y_i \\in \\{+1,-1\\} \\Rightarrow \\text{supervised},\\ \\text{class target} \\Rightarrow \\text{classification}"
+        },
+        {
+          "text": "System 2, branch: enough data, a small fixed feature count (9), a class target and labels available all point to the same pink box. Hand-made features keep it out of DL.",
+          "math": "\\text{class} + \\text{labels} + 9\\ \\text{features} \\Rightarrow \\text{SVM / random forest / gradient boosting}"
+        },
+        {
+          "text": "System 3: the masks are labels, so it is supervised; the inputs are raw pixels, many of them and spatial, so the image branch fires before the class-versus-value question, and the network learns its own filters.",
+          "math": "\\text{(3): raw image data} \\Rightarrow \\text{2D convolutional neural network};\\quad \\text{DL} \\subset \\text{ML},\\ \\text{supervised}"
+        },
+        {
+          "text": "System 4: no labels exist, so the paradigm is unsupervised; a class-shaped output without labels goes to clustering, which invents groups by similarity rather than applying labels you chose.",
+          "math": "\\text{(4): no labels} \\Rightarrow \\text{unsupervised};\\quad \\text{class-shaped output, no labels} \\Rightarrow \\text{clustering},\\ k = 4"
+        },
+        {
+          "text": "System 5: the only signal is a reward delivered after each action, so it is reinforcement learning, where the agent trades exploration against exploitation; it is not in the p-030 tree.",
+          "math": "\\text{(5): reward after each action} \\Rightarrow \\text{reinforcement learning}:\\ \\text{exploration vs exploitation}"
+        },
+        {
+          "text": "Part (c): being inside AI does not make something ML. ML adds the requirement that the machine fits parameters to data; system 1 fits nothing, so it is AI but not ML.",
+          "math": "\\text{subset relation} \\ne \\text{same thing};\\quad \\text{rule set}:\\ \\text{no fitted } \\beta,\\ \\text{no fitted } w"
+        },
+        {
+          "text": "Part (d): a deep network is a flexible nonlinear function approximator that reads the raw sequence and learns its own representation, so hand-crafted residue or base features are unnecessary.",
+          "math": "\\hat{y} = f_{\\theta}(\\text{raw sequence}),\\ \\theta \\text{ fitted to data};\\quad \\text{complex nonlinear function, no engineered features}"
+        }
+      ],
+      "note": "Trap: AI, ML and DL are strictly nested, and 'a human wrote the rules' (AI) is not the same as 'a human supplied data and an objective' (ML). On the flowchart the data-sufficiency and feature-count questions come before the class-versus-value question, so a CNN is picked because the data are images, not because the target is a class.",
+      "topicIds": [
+        "ml-foundations-and-methods"
+      ],
+      "formulaIds": []
+    },
+    {
+      "id": "bio6-q-ml-foundations-and-methods-2",
+      "question": "In a batch culture the viable cell density y (in 10^6 cells/mL) was measured at five incubation times t (in h): (0 h, 2.0), (1 h, 3.1), (2 h, 3.6), (4 h, 4.8), (8 h, 6.2), all in 10^6 cells/mL. (a) Fit the straight line y-hat = beta_0 + beta_1 t by ordinary least squares and report beta_0 and beta_1 with units. (b) Report the residual sum of squares SSE, the coefficient of determination R^2 and the residual standard error. (c) Predict the viable density at t = 6 h. (d) Interpret the slope in words, and explain why the fitted intercept differs from the measured 2.0 x 10^6 cells/mL at t = 0 h and why the line must not be extrapolated far beyond 8 h.",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "beta_1 = 0.50 x 10^6 cells mL^-1 h^-1 and beta_0 = 2.44 x 10^6 cells/mL, so y-hat = (2.44 + 0.50 t) x 10^6 cells/mL with t in h; SSE = 0.432 x 10^12 cells^2/mL^2; R^2 = 0.959 (95.9 percent of the variance explained); residual standard error = 0.38 x 10^6 cells/mL; the predicted viable density at t = 6 h is 5.44 x 10^6 cells/mL.",
+      "solutionSteps": [
+        {
+          "text": "Take the means; the least-squares line always passes through the point of means, so work with deviations.",
+          "math": "\\bar{t} = \\frac{0 + 1 + 2 + 4 + 8}{5} = 3\\ \\text{h},\\qquad \\bar{y} = \\frac{2.0 + 3.1 + 3.6 + 4.8 + 6.2}{5} = 3.94 \\times 10^{6}\\ \\text{cells/mL}"
+        },
+        {
+          "text": "Form the sum of squared time deviations from -3, -2, -1, 1 and 5 h.",
+          "math": "S_{tt} = (-3)^2 + (-2)^2 + (-1)^2 + 1^2 + 5^2 = 40\\ \\text{h}^2"
+        },
+        {
+          "text": "Form the cross-deviation sum, multiplying the deviation columns; the density deviations are -1.94, -0.84, -0.34, 0.86 and 2.26.",
+          "math": "S_{ty} = (-3)(-1.94) + (-2)(-0.84) + (-1)(-0.34) + (1)(0.86) + (5)(2.26) = 20.00\\ \\text{h} \\times 10^{6}\\ \\text{cells/mL}"
+        },
+        {
+          "text": "Divide to get the slope, then the intercept from the point of means. The slope is the density gained per hour.",
+          "math": "\\beta_1 = \\frac{20.00\\ \\text{h} \\times 10^{6}\\ \\text{cells/mL}}{40\\ \\text{h}^2} = 0.50 \\times 10^{6}\\ \\text{cells}\\,\\text{mL}^{-1}\\,\\text{h}^{-1},\\qquad \\beta_0 = \\bar{y} - \\beta_1 \\bar{t} = 3.94 \\times 10^{6} - 0.50 \\times 10^{6}(3) = 2.44 \\times 10^{6}\\ \\text{cells/mL}"
+        },
+        {
+          "text": "Justify the intercept: setting the gradient of the SSE with respect to beta_0 to zero forces the residuals to sum to zero, so the line passes through (t-bar, y-bar) and not through the first measured point.",
+          "math": "\\frac{\\partial}{\\partial \\beta_0}\\sum_i (y_i - \\hat{y}_i)^2 = 0 \\Rightarrow \\sum_i (y_i - \\hat{y}_i) = 0 \\Rightarrow \\hat{y}(\\bar{t}) = \\bar{y}"
+        },
+        {
+          "text": "Predict at each time, subtract, square and add to get the SSE.",
+          "math": "\\hat{y} = 2.44,\\ 2.94,\\ 3.44,\\ 4.44,\\ 6.44;\\quad y - \\hat{y} = -0.44,\\ 0.16,\\ 0.16,\\ 0.36,\\ -0.24;\\quad \\text{SSE} = 0.1936 + 0.0256 + 0.0256 + 0.1296 + 0.0576 = 0.432\\times 10^{12}\\ \\text{cells}^2\\text{/mL}^2"
+        },
+        {
+          "text": "Quantify the fit: the total sum of squares is 10.432 x 10^12 cells^2/mL^2, so R^2 = 1 - SSE/SST, and the residual standard error uses n - 2 = 3 degrees of freedom.",
+          "math": "\\text{SST} = 10.432\\times 10^{12}\\ \\text{cells}^2\\text{/mL}^2,\\quad R^2 = 1 - \\frac{0.432}{10.432} = 0.959,\\quad s = \\sqrt{\\frac{0.432}{5 - 2}} = 0.38\\times 10^{6}\\ \\text{cells/mL}"
+        },
+        {
+          "text": "Predict at 6 h by inserting the time into the fitted line.",
+          "math": "\\hat{y}(6\\ \\text{h}) = 2.44\\times 10^{6} + 0.50\\times 10^{6}(6) = 5.44 \\times 10^{6}\\ \\text{cells/mL}"
+        },
+        {
+          "text": "Interpretation: the culture grows on average by 0.50 x 10^6 cells/mL per hour over the measured window; the intercept is forced by the fit over all five points (OLS does not honour the t = 0 measurement), and a constant rate can only hold while growth is not saturating, so predicting far past 8 h is outside the model's assumption.",
+          "math": "\\text{slope} = 0.50 \\times 10^{6}\\ \\text{cells}\\,\\text{mL}^{-1}\\,\\text{h}^{-1};\\quad \\text{linear model valid only for } 0 \\le t \\le 8\\ \\text{h}"
+        }
+      ],
+      "note": "Trap: OLS minimises squared residuals over all five points, so it neither passes through (0 h, 2.0) nor through the last point; the fitted intercept 2.44 is forced by the fit. Exam skill: setting the gradient of the SSE to zero shows why the line passes through the point of means.",
+      "topicIds": [
+        "ml-foundations-and-methods"
+      ],
+      "formulaIds": [
+        "bio6-f-ml-foundations-and-methods-ols-least-squares"
+      ]
+    },
+    {
+      "id": "bio6-q-ml-foundations-and-methods-3",
+      "question": "A droplet-sensing pipeline decides whether each microfluidic droplet contains a viable cell. Two dimensionless descriptors in [0,1] are used: x1 = normalised live/dead green fluorescence and x2 = normalised debris scatter signal. A viable droplet is labelled y = +1 and an empty or lysed droplet y = -1. After training, a soft-margin SVM has separating hyperplane w = (3, -2), b = 0 and penalty weight C = 0.5. The training samples are (0.90, 0.10) with y = +1; (0.20, 0.70) with y = -1; (0.60, 0.40) with y = +1; (0.50, 0.60) with y = -1; (0.30, 0.20) with y = +1; and (0.80, 0.50) with y = +1. (a) Compute the hinge loss of every sample. (b) Compute the total hinge loss and the soft-margin objective at C = 0.5. (c) Give the equations of the two margin lines and the width of the margin band. (d) Which samples are misclassified and which are support vectors? (e) A new droplet arrives with x = (0.70, 0.30); what class does the SVM assign, and what would its hinge loss be if it were known to be empty? (f) If C were raised to 1.0 and w, b were kept fixed, what would happen to the objective, and what would a retrained solution look like?",
+      "type": "Calculation",
+      "difficulty": "hard",
+      "answer": "Hinge losses 0, 0.2, 0, 1.3, 0.5 and 0 (dimensionless); total hinge loss (total slack) 2.0; soft-margin objective at C = 0.5 equal to 7.5 (dimensionless); margin lines 3x1 - 2x2 = +1 and 3x1 - 2x2 = -1 with band width M = 0.555 (dimensionless, half-margin 0.277); sample 4 is misclassified; samples 2, 3, 4 and 5 are support vectors; the new droplet is assigned +1 (viable) and would carry a hinge loss of 2.5 if it were truly empty; raising C to 1.0 raises the objective to 8.5 for the same w, and a retrained solution would allow fewer margin violations at the price of a narrower margin.",
+      "solutionSteps": [
+        {
+          "text": "Evaluate the decision function for each sample; the sign of f_i must agree with the label for the sample to be classified correctly.",
+          "math": "f_i = 3x_1 - 2x_2:\\quad f_1 = 2.5,\\ f_2 = -0.8,\\ f_3 = 1.0,\\ f_4 = 0.3,\\ f_5 = 0.5,\\ f_6 = 1.4"
+        },
+        {
+          "text": "Form the functional margins; a positive value means the correct side, and the value 1 is the margin line itself.",
+          "math": "y_i f_i = 2.5,\\ 0.8,\\ 1.0,\\ -0.3,\\ 0.5,\\ 1.4"
+        },
+        {
+          "text": "Apply the hinge: the loss is zero once the point is correctly classified outside the band, and is the shortfall of the functional margin below 1 otherwise.",
+          "math": "\\mathcal{L}_i = \\max\\left(0, 1 - y_i f_i\\right) = 0,\\ 0.2,\\ 0,\\ 1.3,\\ 0.5,\\ 0;\\qquad \\sum_i \\xi_i = 2.0"
+        },
+        {
+          "text": "Evaluate the objective: the first term is the price of the margin, the second is C times the total slack, the price of the violations.",
+          "math": "\\frac{1}{2}\\|w\\|^2 + C\\sum_i \\xi_i = \\frac{1}{2}(9 + 4) + 0.5(2.0) = 6.5 + 1.0 = 7.5"
+        },
+        {
+          "text": "The two dashed margin lines in the p-033 panel-b picture are the boundary shifted by plus and minus one functional margin; their separation follows from the length of the normal vector.",
+          "math": "\\text{margin lines: } 3x_1 - 2x_2 = \\pm 1;\\qquad \\|w\\| = \\sqrt{13} = 3.606,\\quad M = \\frac{2}{\\|w\\|} = \\frac{2}{\\sqrt{13}} = 0.555,\\quad \\frac{1}{\\|w\\|} = 0.277"
+        },
+        {
+          "text": "Classify the samples: sample 4 has y_4 f_4 < 0 and is on the wrong side, while samples 2, 3, 4 and 5 have y_i f_i <= 1, so they sit on or inside the band and pin the hyperplane down.",
+          "math": "\\text{misclassified: sample 4};\\qquad \\text{support vectors } (y_i f_i \\le 1): \\text{samples 2, 3, 4, 5}"
+        },
+        {
+          "text": "Score the new droplet: its functional value is positive, so it is called viable, and a wrongly empty droplet would pay the full shortfall plus one.",
+          "math": "f_7 = 3(0.70) - 2(0.30) = 1.5 > 0 \\Rightarrow \\hat{y}_7 = +1;\\qquad \\text{if } y_7 = -1:\\ \\mathcal{L}_7 = 1 - (-1.5) = 2.5"
+        },
+        {
+          "text": "Double C: for the same w and b the penalty term simply doubles, so the objective rises by the total slack; a retrained solution would tolerate fewer violations and settle for a narrower margin, since C trades margin width against allowed violations.",
+          "math": "\\text{objective at } C = 1.0 = 6.5 + 1.0(2.0) = 8.5;\\qquad \\text{large } C \\Rightarrow \\text{fewer violations, smaller } M"
+        }
+      ],
+      "note": "Trap: the margin band is 2/||w|| = 0.555, not the half-margin 0.277, and the hinge is truncated at zero, so samples 1, 3 and 6 contribute nothing. Sample 3 has y_3 f_3 exactly 1, i.e. it lies on the margin line with zero loss. Also C does not set the margin of a given w; changing C changes the training outcome, not the evaluation of a trained vector.",
+      "topicIds": [
+        "ml-foundations-and-methods"
+      ],
+      "formulaIds": [
+        "bio6-f-ml-foundations-and-methods-soft-margin-svm"
+      ]
+    },
+    {
+      "id": "bio6-q-ml-foundations-and-methods-4",
+      "question": "(a) One student claims that biological systems are harder to model than engineered systems mainly because they do not obey deterministic physical laws; a second claims it is mainly because biological data sets are small and less diverse. Give the better explanation and state the mechanism, and say why each claim is weaker. (b) A protein-structure classifier scores 0.97 accuracy on its training set but only 0.61 on new experimental data from another laboratory. Which explanation is most consistent with this observation, and why should the other three candidate explanations be rejected: the optimiser failed to converge, the training set was too large, the architecture lacks sufficient parameters? (c) In the learning-rate panel of p-031, what does a too-low learning rate look like and what does it cost? What does a too-high learning rate look like, and when exactly does early stopping fire?",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "(a) The better explanation is that biological processes are governed by stochastic interactions across many coupled spatial and temporal scales, so the same input can lead to different outputs and parameters fitted on one realisation of the process do not transfer; 'no deterministic laws' is weak because physical laws do hold, and 'small data' is a practical issue handled by getting more data rather than the reason in principle. (b) The model learned dataset-specific noise and spurious correlations, i.e. it overfitted the training set (0.97 train against 0.61 on new data); the optimiser did converge (the training score is high), too much training data cannot cause the failure (more data usually helps), and too few parameters would underfit and give a poor training score as well. (c) A too-low learning rate shows a loss that falls slowly and is still descending at the end of training, leaving a high loss and an undertrained model at wasted cost; a too-high rate falls fast but plateaus at a higher loss, oscillating around a poorer solution; early stopping fires at the minimum of the validation loss, after which training loss keeps falling while validation loss rises.",
+      "solutionSteps": [
+        {
+          "text": "Part (a), the better explanation: the difficulty is intrinsic noise plus coupling across scales, not the absence of physical lawfulness. With stochastic coupling, two runs from the same input can differ, so a model fitted on one realisation does not transfer to the next.",
+          "math": "\\text{better: stochastic interactions across coupled spatial and temporal scales} \\Rightarrow \\text{same input, different output, no transfer}"
+        },
+        {
+          "text": "Part (a), why the two claims are weaker: biology does obey physical laws, so the first claim mislocates the problem; and small data is a practical shortage that the p-030 tree answers by getting more data, not the reason biological modelling is harder in principle.",
+          "math": "\\text{claim (1): no deterministic laws} \\Rightarrow \\text{weak (laws do hold)};\\quad \\text{claim (2): small data} \\Rightarrow \\text{practical, not fundamental}"
+        },
+        {
+          "text": "Part (b), the consistent explanation: a large gap between training and new-data performance means the fitted parameters captured the training set's quirks (scanner, laboratory site, batch effects) instead of biology.",
+          "math": "\\text{train accuracy } 0.97 \\gg \\text{accuracy on new data } 0.61 \\Rightarrow \\text{dataset-specific noise and spurious correlations}"
+        },
+        {
+          "text": "Part (b), rejecting the alternatives: a failed optimiser would leave the training score low, too much training data cannot produce this gap, and too few parameters would underfit, which again shows up as a poor training score.",
+          "math": "\\text{reject: optimiser failed (train error low); too much data (cannot hurt); too few parameters (would underfit)}"
+        },
+        {
+          "text": "Part (c), learning rate: the good curve falls steeply to the lowest plateau; a too-low rate falls slowly and is still descending at the right edge, so training ends at a high loss with an undertrained model; a too-high rate falls quickly but levels off at a higher loss.",
+          "math": "\\text{good} \\to \\text{steep fall to lowest plateau};\\ \\text{too low} \\to \\text{slow fall, still descending, ends high};\\ \\text{too high} \\to \\text{plateau at higher loss}"
+        },
+        {
+          "text": "Part (c), early stopping: the validation curve has a minimum followed by a rise while the training curve keeps falling, so training must be stopped at that minimum; the wiggling curve in the overfit panel is the same failure seen in the scatter.",
+          "math": "\\text{early stopping fires at } \\min \\text{ of validation loss};\\ \\text{training loss falls, validation loss rises}"
+        }
+      ],
+      "note": "Trap: the intended poll answers are 'stochastic interactions across coupled scales' and 'learned dataset-specific noise and spurious correlations'; neither the optimiser, the amount of data, nor the number of parameters explains a high training score with a low score on new data. Exam skill: read the validation curve, not the training curve, and keep the test block blind until the end.",
+      "topicIds": [
+        "ml-foundations-and-methods"
+      ],
+      "formulaIds": [
+        "bio6-f-model-training-and-validation-early-stopping-gap"
+      ]
+    }
+  ]
+}

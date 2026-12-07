@@ -1,0 +1,69 @@
+{
+  "practice": [
+    {
+      "id": "bio1-q-bioengineering-course-1",
+      "question": "The 2 h multiple-choice final exam of 27020 Bioengineering counts 80 % of the final grade and the poster with the presentation counts 40 %. A student is graded 7.0 on the exam and 8.5 on the poster with the presentation, both on the 10-point scale. (a) What final grade G is reported? (b) With the poster grade fixed at 8.5, what exam grade reaches a final grade of exactly 10.0? (c) Why can the reported final grade exceed 10 points?",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "(a) G = 0.80 x 7.0 + 0.40 x 8.5 = 5.6 + 3.4 = 9.0 grade points. (b) g_exam = (10.0 - 0.40 x 8.5)/0.80 = 6.6/0.80 = 8.25 grade points. (c) The two printed weights sum to 120 %, so they act on a 10-point grade and give a scale that runs to 12.0 points; the report is a weighted sum, not a percentage.",
+      "solutionSteps": [
+        {"text": "Convert the printed percentages to fractions of one; they belong to two separately reported components and deliberately sum to 120 %, not 100 %.", "math": "w_{\\mathrm{exam}} = 0.80,\\quad w_{\\mathrm{project}} = 0.40,\\quad w_{\\mathrm{exam}} + w_{\\mathrm{project}} = 1.20"},
+        {"text": "Scale each component grade by its own weight and add the contributions.", "math": "G = 0.80 \\times 7.0 + 0.40 \\times 8.5 = 5.6 + 3.4 = 9.0"},
+        {"text": "Rearrange the grade equation for the exam grade that makes G = 10.0 with the poster grade held at 8.5.", "math": "g_{\\mathrm{exam}} = \\frac{G - w_{\\mathrm{project}} g_{\\mathrm{project}}}{w_{\\mathrm{exam}}} = \\frac{10.0 - 0.40 \\times 8.5}{0.80} = \\frac{6.6}{0.80} = 8.25"},
+        {"text": "Bound the report: both components at the top grade 10 give the largest possible value, so 9.0 and 10.0 are both legal.", "math": "0 \\le G \\le 0.80 \\times 10 + 0.40 \\times 10 = 12.0"}
+      ],
+      "note": "Do not renormalise to 80/120 and 40/120: that weighted average is 7.5, but the course reports the weighted sum 9.0. Second trap: reading 9.0 as 90 %.",
+      "topicIds": ["bioengineering-course"],
+      "formulaIds": ["bio1-f-bioengineering-course-grade-weights"]
+    },
+    {
+      "id": "bio1-q-bioengineering-course-2",
+      "question": "Track self-enrolment in 27020 Bioengineering opens on 7.9.2026 at 17:00 and closes on 14.9.2026 at 13:00, first come first served. Block-I covers course weeks 1-6 on the dates 31.8., 7.9., 14.9., 21.9., 28.9. and 5.10.2026, and the four tracks start teaching in Block-II on 12.10.2026. (a) For how many hours is the enrolment window open? (b) In which course weeks does the window open and close, and how many whole weeks pass between the closing deadline and the first day of track teaching? (c) A student enrols in BED at 14.9.2026 12:30. Is the attempt inside the window, and does that guarantee a place in BED?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) 164 h = 6 days 20 h. (b) It opens in course week 2 (7.9.) and closes in course week 3 (14.9.); from 14.9.2026 to 12.10.2026 there are 28 days = 4 whole weeks, i.e. course week 3 to course week 7. (c) Yes, the attempt is inside the window, 30 min before the 13:00 deadline, but a place in BED is not guaranteed: the printed cap of 80 students is first come first served.",
+      "solutionSteps": [
+        {"text": "Turn the two dates into a duration: 7 days minus the 4 h between 17:00 and 13:00.", "math": "t_{\\mathrm{window}} = 7 \\times 24\\ \\mathrm{h} - 4\\ \\mathrm{h} = 164\\ \\mathrm{h} = 6\\ \\mathrm{d}\\ 20\\ \\mathrm{h}"},
+        {"text": "Read the course weeks of the two dates off the Block-I date list.", "math": "\\text{opens in course week } 2,\\quad \\text{closes in course week } 3"},
+        {"text": "Count from the deadline to the first day of track teaching: 16 remaining days of September plus 12 days of October.", "math": "\\Delta t = (30 - 14 + 12)\\ \\mathrm{d} = 28\\ \\mathrm{d} = 4\\ \\mathrm{weeks},\\quad 7 - 3 = 4\\ \\text{course weeks}"},
+        {"text": "Compare the attempt time with the deadline; the first-come-first-served cap is a second, separate condition.", "math": "12{:}30 < 13{:}00 \\Rightarrow 30\\ \\mathrm{min}\\ \\text{before the deadline},\\quad \\text{inside the window}"}
+      ],
+      "note": "Traps: reading 'first come first served' as 'everyone who is inside the window gets in' (the 80-student cap for BED still binds), and reading the six BIO lecture blocks as six tracks.",
+      "topicIds": ["bioengineering-course"],
+      "formulaIds": ["bio1-f-bioengineering-course-menu-counts"]
+    },
+    {
+      "id": "bio1-q-bioengineering-course-3",
+      "question": "Two students sit the 2 h final exam of 27020 Bioengineering. Student A passes the exam with grade 10 on the 10-point scale but the group project is graded a fail (poster grade 0). Student B fails the exam with grade 3 but passes the project with a poster-and-presentation grade of 9. (a) What final grade does each student get, and does each pass the course? (b) Student A claims the failed project cost only the 20 % missing from 100 %. Explain why that is wrong. (c) Can a student who passes both components ever be reported a final grade above 10 points?",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "(a) A: G = 0.80 x 10 + 0.40 x 0 = 8.0, and A does not pass the course (exam passed, project failed). B: G = 0.80 x 3 + 0.40 x 9 = 2.4 + 3.6 = 6.0, and B does not pass the course (exam failed, project passed). (b) The 80 % and 40 % are weights of two separately assessed outputs, each with its own pass/fail decision, not slices of one 100 % grade; the pass rule is a logical AND, so no exam mark compensates for a failed project. (c) Yes: with both components at 10 the reported grade is 0.80 x 10 + 0.40 x 10 = 12.0, so the reported scale runs to 12 grade points.",
+      "solutionSteps": [
+        {"text": "Compute the weighted sum for each student, keeping the printed weights 80 % and 40 %.", "math": "G_A = 0.80 \\times 10 + 0.40 \\times 0 = 8.0,\\quad G_B = 0.80 \\times 3 + 0.40 \\times 9 = 2.4 + 3.6 = 6.0"},
+        {"text": "Apply the pass rule: exam and project are separate pass/fail decisions and both are required.", "math": "P = E \\cdot R,\\quad (E_A, R_A) = (1, 0) \\Rightarrow P_A = 0,\\quad (E_B, R_B) = (0, 1) \\Rightarrow P_B = 0"},
+        {"text": "Show that the weights are not a 100 % pie: they sum to 120 %, so the project is not the remaining 20 % and the rule is not a weighted sum of pass flags.", "math": "w_{\\mathrm{exam}} + w_{\\mathrm{project}} = 0.80 + 0.40 = 1.20 \\ne 1"},
+        {"text": "Bound the reported grade for a student who passes both components.", "math": "G_{\\max} = 0.80 \\times 10 + 0.40 \\times 10 = 12.0 > 10"}
+      ],
+      "note": "The trap is thinking a strong exam compensates for a failed project, or that a failed project simply subtracts 20 % from the grade. Exam and project are ANDed, not averaged.",
+      "topicIds": ["bioengineering-course"],
+      "formulaIds": ["bio1-f-bioengineering-course-grade-weights", "bio1-f-bioengineering-course-pass-rule"]
+    },
+    {
+      "id": "bio1-q-bioengineering-course-4",
+      "question": "The coordinator of 27020 Bioengineering expects 300 students in BIO 1. After six shared weeks the students split over the four tracks BED, MIM, NEURO and ENV. A cap of 80 students is printed for BED, MIM and ENV, first come first served; no cap is printed for NEURO. Each project is done by an interdisciplinary group of 6 students, and each group takes one of the 5 topics in its own track's menu. (a) How many students can the three capped tracks seat between them, and how many complete groups of 6 does that pool form? (b) How many students must then go to NEURO for all 300 to be seated, and how many complete groups of 6 does that form? (c) In NEURO, how many groups share each of the 5 topics on average, and what does that show about topics versus groups? (d) Why is a course-wide capacity of 320 students not defensible?",
+      "type": "Calculation",
+      "difficulty": "hard",
+      "answer": "(a) 3 x 80 = 240 students, which is 240/6 = 40 complete groups of 6. (b) 300 - 240 = 60 students must go to NEURO, which is 60/6 = 10 complete groups of 6. (c) 10 groups over 5 topics means 2 groups per topic on average: several groups work on the same topic in parallel, so the 5 topics per menu are not a limit on the number of groups. (d) 320 comes from 4 x 80, i.e. from adding a cap of 80 to NEURO that the slides never print; the evidence supports at least 240 students plus an unprinted NEURO capacity.",
+      "solutionSteps": [
+        {"text": "Multiply the printed cap by the number of tracks that have one; the NEURO cap is not printed and must not be assumed.", "math": "N_{\\mathrm{capped}} = n_{\\mathrm{capped}} c = 3 \\times 80 = 240\\ \\text{students}"},
+        {"text": "Convert seated students into complete groups of 6; the division is exact.", "math": "n_{\\mathrm{groups}} = \\frac{240}{6} = 40\\ \\text{groups},\\quad 40 \\times 6 = 240"},
+        {"text": "The students left over must go to NEURO, whose cap is not printed, so the cohort size fixes the number there.", "math": "N_{\\mathrm{NEURO}} = 300 - 240 = 60\\ \\text{students},\\quad n_{\\mathrm{groups,NEURO}} = \\frac{60}{6} = 10"},
+        {"text": "Spread the NEURO groups over the 5 topics of its menu: topics are shared between groups.", "math": "\\frac{10\\ \\text{groups}}{5\\ \\text{topics}} = 2\\ \\text{groups per topic, on average}"},
+        {"text": "Give a bound instead of the unsupported total: with NEURO unprinted the course can seat at least 240 students.", "math": "N_{\\mathrm{total}} = 240 + N_{\\mathrm{NEURO}} \\ge 240,\\quad 4 \\times 80 = 320\\ \\text{ is not supported}"}
+      ],
+      "note": "Traps: quoting 320 seats (that adds a NEURO cap of 80 that is never printed), confusing the 5 topics per menu with the number of groups, and reading the 6 shared lecture weeks as 6 tracks.",
+      "topicIds": ["bioengineering-course"],
+      "formulaIds": ["bio1-f-bioengineering-course-menu-counts"]
+    }
+  ]
+}

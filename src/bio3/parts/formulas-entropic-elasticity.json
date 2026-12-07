@@ -1,0 +1,90 @@
+{
+"formulas": [
+{
+"id": "bio3-f-entropic-elasticity-entropic-force",
+"name": "Entropic force, entropy and coil size of a disordered chain",
+"priority": "high",
+"latex": "f = -k_B T\\,\\frac{3R}{N l^{2}} = -k_{\\mathrm{spring}} R, \\qquad k_{\\mathrm{spring}} = \\frac{3 k_B T}{N l^{2}}, \\qquad \\sqrt{\\langle R^{2}\\rangle} = l \\sqrt{N}",
+"summary": "Force needed to hold a disordered polymer or DNA at extension R, its Hookean spring constant, and the equilibrium coil size.",
+"variables": [
+{"symbol": "f", "name": "restoring force", "unit": "N", "description": "Force the chain exerts against the extension; magnitude holds it at R."},
+{"symbol": "k_B", "name": "Boltzmann constant", "unit": "J/K", "description": "1.38 × 10^-23 J/K per molecule; 8.31 J/mol/K."},
+{"symbol": "T", "name": "temperature", "unit": "K", "description": "Absolute temperature; f is proportional to it."},
+{"symbol": "R", "name": "end-to-end distance", "unit": "nm", "description": "Distance between the two held ends of the chain."},
+{"symbol": "N", "name": "number of Kuhn segments", "unit": "1", "description": "Number of independent segments, N = L/l."},
+{"symbol": "l", "name": "Kuhn length", "unit": "nm", "description": "Length of one independent segment; l = 2p."},
+{"symbol": "p", "name": "persistence length", "unit": "nm", "description": "Length over which the chain direction stays correlated."},
+{"symbol": "L", "name": "contour length", "unit": "nm", "description": "Fully stretched length; N = L/l."},
+{"symbol": "k_{\\mathrm{spring}}", "name": "entropic spring constant", "unit": "N/m", "description": "Hookean stiffness, f = -k_spring R."},
+{"symbol": "\\langle R^{2}\\rangle", "name": "mean-square end-to-end distance", "unit": "m²", "description": "Mean-square distance between the chain ends; equals N l²."},
+{"symbol": "S", "name": "configurational entropy", "unit": "J/K", "description": "Entropy at extension R, per molecule (multiply by N_A for J/mol/K)."}
+],
+"whenToUse": "Any question about the force needed to hold or stretch a disordered polymer or DNA at extension R, how it scales with T, N, l or R, the entropy lost on stretching, or the coil size.",
+"recognise": ["restoring force", "force needed to hold the chain at end-to-end distance R", "entropic spring", "force-extension relation", "effect of raising the temperature on the stretching force", "root-mean-square end-to-end distance of the coil", "entropy lost when the chain is stretched"],
+"rearrangements": [
+{"for": "S", "latex": "S(R) - S(0) = -\\frac{3 k_B R^{2}}{2 N l^{2}}", "note": "Entropy lost per molecule on stretching to R; differentiating gives f = T dS/dR."},
+{"for": "k_{\\mathrm{spring}}", "latex": "k_{\\mathrm{spring}} = \\frac{3 k_B T}{N l^{2}} = \\frac{3 k_B T}{2 L p}", "note": "Chain stiffness in N/m; extension is then R = |f|/k_spring."},
+{"for": "R", "latex": "R = -\\frac{f N l^{2}}{3 k_B T}", "note": "Extension produced by a given restoring force f (use |f| for a magnitude)."},
+{"for": "N", "latex": "N = \\frac{L}{l} = \\frac{L}{2p}", "note": "Kuhn segments from contour length and persistence length."}
+],
+"assumptions": ["Gaussian freely jointed chain: R << L, no excluded volume (the exercise's R = 5 µm = L/2 stretches the Hookean law past its comfortable range, so treat the quoted force as data).", "Kuhn segments independent, the orientation correlation having decayed to 1/e^2.", "Constant T, quasi-static equilibrium; elasticity purely entropic, no strained bonds."],
+"workedExample": {
+"question": "ssDNA with contour length L = 10 µm and persistence length p = 2.2 nm is stretched at 298 K to R = 5 µm. What holding force is needed?",
+"steps": [
+"l = 2p = 4.4 nm, N = L/l = 10000/4.4 = 2273, so N l² = (L/l) l² = L l = 4.4 × 10^4 nm² = 4.4 × 10^-14 m²; the coil's own size is l sqrt(N) = 4.4 nm × sqrt(2273) = 210 nm.",
+"|f| = 3 k_B T R/(N l²) = 3 × (1.38 × 10^-23 J/K) × 298 K × (5 × 10^-6 m)/(4.4 × 10^-14 m²) = 6.17 × 10^-26/(4.4 × 10^-14) = 1.40 × 10^-12 N.",
+"Check: dsDNA (p = 50 nm, l = 100 nm, N l² = 10^6 nm² = 1.0 × 10^-12 m²) gives 6.17 × 10^-26/(1.0 × 10^-12) = 6.2 × 10^-14 N ≈ 60 fN, the value quoted in the exercise; R = 5 µm is half the contour length, so this is an extrapolation and the quoted force is best used as data."
+],
+"answer": "|f| = 1.4 × 10^-12 N = 1.4 pN (the chain pulls back with 1.4 pN)."
+},
+"commonMistakes": [
+"Using p where l belongs: l = 2p, so 50 nm becomes 100 nm (dsDNA) and 2.2 nm becomes 4.4 nm (ssDNA); using p consistently gives N l² = L p instead of 2 L p, so the absolute force comes out 2× too large.",
+"Using N = L/p instead of N = L/l.",
+"Dropping the factor 3 (the slide writes ⟨f⟩ = -(k_B T/N b²) R): the quoted force is then 3× too small, although ratios are unaffected.",
+"Thinking a higher temperature lowers the force: f ∝ k_B T, so it rises; and reporting a negative f when the question asks how large a force is needed."
+],
+"topicIds": ["entropic-elasticity"]
+},
+{
+"id": "bio3-f-entropic-elasticity-ss-vs-ds-dna-force",
+"name": "Force ratio for single- versus double-stranded DNA",
+"priority": "high",
+"latex": "\\frac{f_{\\mathrm{ss}}}{f_{\\mathrm{ds}}} = \\frac{N_{\\mathrm{ds}} l_{\\mathrm{ds}}^{2}}{N_{\\mathrm{ss}} l_{\\mathrm{ss}}^{2}} = \\frac{L l_{\\mathrm{ds}}}{L l_{\\mathrm{ss}}} = \\frac{p_{\\mathrm{ds}}}{p_{\\mathrm{ss}}}",
+"summary": "How many times more force is needed to stretch single-stranded than double-stranded DNA of the same contour length to the same extension.",
+"variables": [
+{"symbol": "f_{\\mathrm{ss}}", "name": "force on ssDNA", "unit": "N", "description": "Holding force for the single-stranded molecule at the given extension."},
+{"symbol": "f_{\\mathrm{ds}}", "name": "force on dsDNA", "unit": "N", "description": "Holding force for the double-stranded molecule at the same extension."},
+{"symbol": "N_{\\mathrm{ss}}", "name": "segments of ssDNA", "unit": "1", "description": "Kuhn segments of the single-stranded molecule, N = L/l."},
+{"symbol": "N_{\\mathrm{ds}}", "name": "segments of dsDNA", "unit": "1", "description": "Kuhn segments of the double-stranded molecule, N = L/l."},
+{"symbol": "l_{\\mathrm{ss}}", "name": "Kuhn length of ssDNA", "unit": "nm", "description": "Kuhn length of single-stranded DNA, l = 2p = 4.4 nm."},
+{"symbol": "l_{\\mathrm{ds}}", "name": "Kuhn length of dsDNA", "unit": "nm", "description": "Kuhn length of double-stranded DNA, l = 2p = 100 nm."},
+{"symbol": "p_{\\mathrm{ss}}", "name": "persistence length of ssDNA", "unit": "nm", "description": "2.2 nm; a single strand has no rigid helix, so it is floppy."},
+{"symbol": "p_{\\mathrm{ds}}", "name": "persistence length of dsDNA", "unit": "nm", "description": "50 nm; two strands and stacked base pairs hold the double helix rigid over tens of nanometres."},
+{"symbol": "L", "name": "contour length", "unit": "nm", "description": "Contour length of both molecules (10 µm); it cancels in the ratio."}
+],
+"whenToUse": "Comparing the stiffness of ssDNA and dsDNA, or any question asking how many times larger the force is for one DNA than for the other.",
+"recognise": ["single-stranded versus double-stranded DNA", "how many times larger is the force", "persistence length of ssDNA and dsDNA", "Kuhn length is twice the persistence length", "same contour length, same extension"],
+"rearrangements": [
+{"for": "f_{\\mathrm{ss}}", "latex": "f_{\\mathrm{ss}} = f_{\\mathrm{ds}} \\frac{p_{\\mathrm{ds}}}{p_{\\mathrm{ss}}}", "note": "Turns a known force on one DNA into the force on the other (60 fN × 22.7 ≈ 1.4 pN)."},
+{"for": "N", "latex": "N = \\frac{L}{l} = \\frac{L}{2p}", "note": "Kuhn segments from contour length and persistence length."},
+{"for": "l", "latex": "l = 2p", "note": "Kuhn length from persistence length."}
+],
+"assumptions": ["Same contour length L, extension R and temperature for both, so R, k_B and T cancel.", "Kuhn statistics apply to both, with l = 2p and N = L/l.", "Only the entropic contribution is compared; enthalpic stretching and excluded volume ignored."],
+"workedExample": {
+"question": "A dsDNA molecule with contour length L = 10 µm and persistence length p = 50 nm is stretched to R = 5 µm and needs 60 fN. A ssDNA molecule has the same contour length but p = 2.2 nm. How many times larger a force does the ssDNA need?",
+"steps": [
+"dsDNA: l = 2p = 100 nm, N = L/l = 10000/100 = 100, so N l² = 100 × (100 nm)² = 10^6 nm² = 1.0 × 10^-12 m².",
+"ssDNA: l = 4.4 nm, N = L/l = 10000/4.4 = 2273, so N l² = 2273 × (4.4 nm)² = 4.4 × 10^4 nm² = 4.4 × 10^-14 m².",
+"Ratio (R, k_B and T cancel): f_ss/f_ds = N_ds l_ds²/(N_ss l_ss²) = 10^6/(4.4 × 10^4) = 22.7, the same as p_ds/p_ss = 50/2.2 = 22.7; f_ss = 22.7 × 60 fN = 1360 fN = 1.4 pN."
+],
+"answer": "About 23 times larger: roughly 1.4 pN instead of 60 fN."
+},
+"commonMistakes": [
+"Cancelling N between the two molecules: N differs (100 versus 2273) because l differs, and it is N l² = 2 L p that enters the force.",
+"Forgetting that the Kuhn length is twice the persistence length; using p directly changes N l² by a factor 2, so the absolute forces come out 2× too large; the ss/ds force ratio is unchanged (22.7) as long as the same convention is used for both molecules — mixing conventions (l = 2p for one, l = p for the other) is what actually breaks the ratio.",
+"Reading R = 5 µm as half the contour length L = 10 µm and objecting that the Gaussian regime needs R << L: that extrapolation is exactly why the quoted 60 fN is best treated as a data point and the answer taken from the p ratio."
+],
+"topicIds": ["entropic-elasticity"]
+}
+]
+}

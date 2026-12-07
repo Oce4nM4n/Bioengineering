@@ -1,0 +1,162 @@
+{
+  "examples": [
+    {
+      "id": "bio5-e-evolution-and-gene-transfer-1",
+      "category": "Mutation supply and probability of mutation",
+      "title": "How many mutants does a growing culture supply?",
+      "difficulty": "medium",
+      "prompt": "A marine bacterium with generation time 20 min grows from 10^6 cells in rich medium for 8 h. Its mutation rate is 2 x 10^-7 per cell per generation. (a) How many generations pass in 8 h? (b) What is the population size after 8 h? (c) How many new mutants per generation are expected at that point? (d) What is the probability that a given lineage has accumulated a mutation after 8 h?",
+      "given": [
+        "Generation time g = 20 min = 1/3 h",
+        "Mutation rate mu = 2 x 10^-7 per cell per generation",
+        "Starting population N0 = 10^6 cells",
+        "Growth time t = 8 h"
+      ],
+      "recognise": "A per-cell-per-generation mutation rate plus a generation time and a population size: the question wants the mutant supply M = N mu and the chance that one lineage has mutated.",
+      "concepts": [
+        "Mutation supply scales with population size, not with the rate alone",
+        "Generations, not hours, are the currency of mutation",
+        "A large population is many independent lottery draws per generation"
+      ],
+      "steps": [
+        {
+          "text": "One generation is one doubling, so convert g to hours and count doublings.",
+          "math": "g=20\\,\\text{min}=1/3\\,\\text{h},\\quad n=\\frac{t}{g}=\\frac{8}{1/3}=24\\ \\text{generations}"
+        },
+        {
+          "text": "Each doubling doubles the population, so apply 2^n to the start count.",
+          "math": "N=N_0 2^{n}=10^{6}\\times 2^{24}=10^{6}\\times 1.678\\times 10^{7}=1.68\\times 10^{13}\\ \\text{cells}"
+        },
+        {
+          "text": "Each of the N cells can mutate once per generation, so the expected new mutants are N mu.",
+          "math": "M=N\\mu=1.68\\times 10^{13}\\times 2\\times 10^{-7}=3.36\\times 10^{6}\\ \\text{mutants per generation}"
+        },
+        {
+          "text": "A lineage mutates at least once in n generations with probability 1-(1-mu)^n; n mu is tiny, so the limit applies.",
+          "math": "P=1-(1-\\mu)^{n}=1-(1-2\\times 10^{-7})^{24}\\approx n\\mu=24\\times 2\\times 10^{-7}=4.8\\times 10^{-6}"
+        }
+      ],
+      "answer": "(a) n = 24 generations; (b) N = 1.68 x 10^13 cells; (c) M = 3.4 x 10^6 new mutants per generation; (d) P = 4.8 x 10^-6 per lineage, about 1 in 2 x 10^5 lineages.",
+      "units": "generations; cells; mutants per generation; dimensionless probability",
+      "verification": [
+        "Second route to the same numbers: mu_g = 0.693/g = 2.08 h^-1 gives n = mu_g t/ln 2 = 2.08 x 8/0.693 = 24 and N = 10^6 e^{2.08 x 8} = 1.7 x 10^13 cells, matching the doubling route.",
+        "Magnitude check: n mu = 4.8 x 10^-6 is far below 1, which justifies P ~ n mu; and M = 3.4 x 10^6 mutants per generation shows a resistance mutant is certain to exist somewhere even though only 1 lineage in 2.1 x 10^5 carries it."
+      ],
+      "commonMistakes": [
+        "Treating mu as a per-population rate: it is per cell per generation, so the population enters only through M = N mu; ignoring N undercounts the supply by a factor of N.",
+        "Mixing the two mus: mu = 2 x 10^-7 is a dimensionless per-division probability, mu_g = 0.693/g = 2.08 h^-1 is the specific growth rate; swapping them ruins n = mu_g t/ln 2."
+      ],
+      "alternatives": [
+        "Take the generations from the growth rate instead of the generation time: mu_g = 0.693/g = 2.08 h^-1, n = mu_g t/ln 2 = 24, then N = N0 e^{mu_g t} = 1.7 x 10^13 cells."
+      ],
+      "topicIds": ["evolution-and-gene-transfer"],
+      "formulaIds": ["bio5-f-evolution-and-gene-transfer-mutation-supply"]
+    },
+    {
+      "id": "bio5-e-evolution-and-gene-transfer-2",
+      "category": "Selection and takeover of resistance",
+      "title": "How long until a resistant minority owns the culture?",
+      "difficulty": "hard",
+      "prompt": "A resistant mutant first appears at one cell in 10^7 cells (p0 = 10^-7). Under the antibiotic the resistant cells grow 20% faster than the sensitive ones (s = 1.2), and the culture grows with specific growth rate mu_g = 0.35 h^-1. (a) How long until resistance reaches 1% of the population? (b) How long until it reaches 50%? (c) If the mutant were 100-fold rarer (p0 = 10^-9), how much extra time would part (b) need?",
+      "given": [
+        "Initial resistant frequency p0 = 10^-7 (one cell in 10^7 cells)",
+        "Fitness ratio s = 1.2 (resistant growth rate divided by sensitive growth rate)",
+        "Specific growth rate mu_g = 0.35 h^-1",
+        "Target frequencies 1% and 50%"
+      ],
+      "recognise": "An initial allele frequency, a fitness ratio and a growth rate, with a question about how fast the allele takes over: this is the odds form of the logistic equation solved for time.",
+      "concepts": [
+        "Selection multiplies the odds of an allele, not the frequency itself",
+        "Time to takeover depends only logarithmically on p0",
+        "Resistance appears fast because one mutant is enough, not many"
+      ],
+      "steps": [
+        {
+          "text": "Write the odds form and solve it for time; the exponent rate is the fitness advantage times the growth rate.",
+          "math": "\\frac{p_t}{1-p_t}=\\frac{p_0}{1-p_0}\\,e^{(s-1)\\mu_g t}\\quad\\Rightarrow\\quad t=\\frac{\\ln\\!\\left[\\frac{p_t(1-p_0)}{p_0(1-p_t)}\\right]}{(s-1)\\mu_g},\\qquad (s-1)\\mu_g=0.2\\times 0.35=0.07\\ \\text{h}^{-1}"
+        },
+        {
+          "text": "(a) The odds must rise from 10^-7 to 0.01/0.99 = 0.0101, a factor of about 1.01 x 10^5.",
+          "math": "t=\\frac{\\ln\\!\\left[\\frac{0.01\\,(1-10^{-7})}{10^{-7}\\,(1-0.01)}\\right]}{0.07}=\\frac{\\ln(1.01\\times 10^{5})}{0.07}=\\frac{11.52}{0.07}=165\\ \\text{h}"
+        },
+        {
+          "text": "(b) At 50% the odds are 1, so the required odds growth is the inverse of the starting odds.",
+          "math": "t=\\frac{\\ln\\!\\left[\\frac{0.5(1-10^{-7})}{10^{-7}\\,(0.5)}\\right]}{0.07}=\\frac{\\ln(9.999\\times 10^{6})}{0.07}=\\frac{16.12}{0.07}=230\\ \\text{h}"
+        },
+        {
+          "text": "(c) Only p0 changes, and log(p0) enters additively, so 100-fold rarer costs ln(100) divided by the same rate.",
+          "math": "\\Delta t=\\frac{\\ln(10^{-7}/10^{-9})}{0.07}=\\frac{4.605}{0.07}=65.8\\ \\text{h}"
+        }
+      ],
+      "answer": "(a) about 165 h (6.9 days) to reach 1% resistant; (b) about 230 h (9.6 days) to reach 50%; (c) about 66 h (2.7 days) extra if p0 is 100-fold smaller.",
+      "units": "hours",
+      "verification": [
+        "Back-substitute (a): odds after 164.6 h = 10^-7 e^{0.07 x 164.6} = 10^-7 x 1.01 x 10^5 = 1.01 x 10^-2, and 0.0101/(1+0.0101) = 1.0%, the target.",
+        "Dimension and magnitude check: the logarithm is dimensionless and (s-1) mu_g = 0.07 h^-1, so t is in hours; the exponent 0.07 x 230 = 16.1 gives e^16.1 ~ 10^7, exactly the factor needed to raise the odds from 10^-7 to 1."
+      ],
+      "commonMistakes": [
+        "Writing e^{s mu_g t} instead of e^{(s-1) mu_g t}: with s = 1 (neutral) nothing may change, which the wrong form would violate.",
+        "Using the mutation rate mu (10^-6 to 10^-9) where the specific growth rate mu_g (h^-1) belongs; the exponent would then be meaningless.",
+        "Forgetting that p0 is a fraction (10^-7, not 1) and that p_t is a fraction, not a cell count."
+      ],
+      "alternatives": [
+        "Work with the rearranged form p_t = p0 e^{E}/(1-p0+p0 e^{E}) and solve numerically, or use the odds directly: p_t/(1-p_t) = 10^-7 e^{0.07 t}, which for p_t = 0.01 gives e^{0.07 t} = 1.01 x 10^5."
+      ],
+      "topicIds": ["evolution-and-gene-transfer"],
+      "formulaIds": ["bio5-f-evolution-and-gene-transfer-selection-on-resistance"]
+    },
+    {
+      "id": "bio5-e-evolution-and-gene-transfer-3",
+      "category": "Kill curves and persister fractions",
+      "title": "Reading a biphasic kill curve: log reduction and persisters",
+      "difficulty": "medium",
+      "prompt": "A culture is treated with an antibiotic. CFU counts (as log10 CFU) are 7.5 at t = 0, 5.8 at t = 1 h and 4.9 at t = 5 h, when the antibiotic is removed; after removal the count climbs back at 0.15 log10 units per hour. Single-cell tracking of 250 cells shows 18 that regrow after the drug is removed. (a) What is the kill rate in the first hour and over the following four hours? (b) What is the total log10 reduction at t = 5 h and what fraction of the starting CFU is still culturable? (c) What fraction of the tracked cells were persisters, and how does that compare with the CFU fraction in (b)? (d) How long after drug removal does the CFU count climb back to its starting value?",
+      "given": [
+        "log10(CFU): 7.5 at t = 0, 5.8 at t = 1 h, 4.9 at t = 5 h (drug removed)",
+        "Regrowth rate after removal: 0.15 log10 units per hour",
+        "Single-cell tracking: 18 of 250 cells regrew",
+        "CFU counts and single-cell tracking are different measurements of the same exposure"
+      ],
+      "recognise": "A kill curve quoted as log10(CFU) values plus the number of individual trajectories that regrow: the amount of killing is a difference of logs, and the regrowing trajectories give the persister fraction.",
+      "concepts": [
+        "Log10 reduction measures killing; the surviving fraction is 10^-L",
+        "Biphasic killing: fast and slow phases have very different rates",
+        "Persisters are a phenotypic minority that seeds relapse, not mutants"
+      ],
+      "steps": [
+        {
+          "text": "Kill rate is the loss of log10 CFU per hour; compute it per phase because the curve is biphasic.",
+          "math": "k_{\\text{fast}}=\\frac{7.5-5.8}{1\\ \\text{h}}=1.7\\ \\text{log}_{10}\\text{-units}\\,\\text{h}^{-1},\\qquad k_{\\text{slow}}=\\frac{5.8-4.9}{4\\ \\text{h}}=0.225\\ \\text{log}_{10}\\text{-units}\\,\\text{h}^{-1}"
+        },
+        {
+          "text": "The total reduction is the difference of the two log counts; the surviving fraction is 10^-L.",
+          "math": "L=\\log_{10}N_0-\\log_{10}N_t=7.5-4.9=2.6,\\qquad \\frac{N_t}{N_0}=10^{-L}=10^{-2.6}=2.5\\times 10^{-3}\\;(0.25\\%)"
+        },
+        {
+          "text": "The persister fraction is counted per single-cell trajectory, not per CFU.",
+          "math": "f_p=\\frac{N_{\\text{regrow}}}{N_{\\text{measured}}}=\\frac{18}{250}=0.072=7.2\\%"
+        },
+        {
+          "text": "To recover, the count must climb the same 2.6 log units it lost, at the measured 0.15 log10 units per hour.",
+          "math": "t=\\frac{2.6\\ \\text{log}_{10}\\text{-units}}{0.15\\ \\text{log}_{10}\\text{-units}\\,\\text{h}^{-1}}=17.3\\ \\text{h}"
+        }
+      ],
+      "answer": "(a) 1.7 log10 units per hour in the first hour and 0.225 log10 units per hour over hours 1-5 (7.6-fold slower); (b) L = 2.6 log10 units, so 2.5 x 10^-3 of the starting CFU (about 8 x 10^4 of 3.2 x 10^7) is still culturable; (c) f_p = 18/250 = 7.2% of the tracked cells, about 29-fold larger than the 0.25% CFU fraction; (d) about 17 h after drug removal.",
+      "units": "log10 units per hour; dimensionless fractions; hours",
+      "verification": [
+        "Back-substitute (b): 10^7.5 x 10^-2.6 = 10^4.9 = 7.9 x 10^4 culturable cells, and 1.7/0.225 = 7.6, so the slow phase kills 7.6-fold slower per hour, which is why the curve bends instead of running straight.",
+        "Check (d): 17.3 h x 0.15 log10 units per hour = 2.6 log10 units, exactly the decline that has to be recovered; and the 7.2% single-cell persister fraction exceeds the 0.25% CFU survivor fraction because CFU counts only culturable cells while the drug is still present, whereas tracking sees every survivor that later regrows."
+      ],
+      "commonMistakes": [
+        "Subtracting CFU numbers instead of logs: 7.5 - 4.9 = 2.6 log10 units, and the surviving fraction is 10^-2.6 = 0.25%, not 2.6%.",
+        "Fitting one constant kill rate to a biphasic curve: the first hour is about 1.7 log10 units per hour, the slow phase only 0.225.",
+        "Calling the 18 regrowing cells mutants: persisters are phenotypic survivors with no mutation required, so no mutation rate enters this problem."
+      ],
+      "alternatives": [
+        "Convert to counts first: N0 = 10^7.5 = 3.2 x 10^7 and Nt = 10^4.9 = 7.9 x 10^4 CFU, then L = log10(3.2 x 10^7 / 7.9 x 10^4) = 2.6 log10 units and the surviving fraction 7.9 x 10^4 / 3.2 x 10^7 = 0.25%."
+      ],
+      "topicIds": ["evolution-and-gene-transfer"],
+      "formulaIds": ["bio5-f-evolution-and-gene-transfer-kill-curve-and-persisters"]
+    }
+  ]
+}

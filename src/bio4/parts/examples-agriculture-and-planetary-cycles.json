@@ -1,0 +1,211 @@
+{
+  "examples": [
+    {
+      "id": "bio4-e-agriculture-and-planetary-cycles-1",
+      "category": "Unit conversion and flux comparison",
+      "title": "Fertiliser nitrogen load of a river basin against the cycle's arrows",
+      "difficulty": "medium",
+      "prompt": "A 1.0 × 10⁶ ha river basin in a major grain belt grows cereals on 60 % of its area and applies 160 kg N per hectare per year to that cropped land as urea. (a) Express the basin's total fertiliser nitrogen input in moles of N per year. (b) Express the same input in TgN per year. (c) How many times larger is it than the whole global Haber–Bosch arrow (3.3 × 10⁹ mol N yr⁻¹) and than the human-facilitated input arrow (9.7 × 10⁹ mol N yr⁻¹)? (d) If 35 % of the applied nitrogen leaves the field each year by leaching and volatilisation, how many moles of N per year are exported towards rivers and lakes?",
+      "given": [
+        "Basin area: 1.0 × 10⁶ ha",
+        "Share of basin under cereals: 60 %",
+        "Fertiliser application rate: 160 kg N ha⁻¹ yr⁻¹",
+        "Molar mass of nitrogen: 14.0 g mol⁻¹",
+        "Haber–Bosch arrow on the nitrogen-cycle diagram: 3.3 × 10⁹ mol N yr⁻¹",
+        "Human-facilitated nitrogen input arrow: 9.7 × 10⁹ mol N yr⁻¹",
+        "Fraction of applied N lost from the field by leaching and volatilisation: 35 %"
+      ],
+      "recognise": "A fertiliser rate per hectare per year that has to be turned into a global-scale nitrogen flux, or compared with the mol yr⁻¹ arrows of the nitrogen-cycle diagram, is a mass-to-mole conversion problem: n_N = m_N / M_N must come before any comparison.",
+      "concepts": [
+        "Mass flux to molar flux, n_N = m_N / M_N with M_N = 14.0 g mol⁻¹",
+        "Cropland area and application rate to a total annual load",
+        "Comparing a regional load with global cycle fluxes in one unit system",
+        "Fate of surplus nitrogen: leaching and volatilisation"
+      ],
+      "steps": [
+        {
+          "text": "Find the cropped area; only that part of the basin receives fertiliser.",
+          "math": "A_{crop} = 1.0 \\times 10^{6}\\ \\mathrm{ha} \\times 0.60 = 6.0 \\times 10^{5}\\ \\mathrm{ha}"
+        },
+        {
+          "text": "Multiply by the application rate to get the total mass of nitrogen applied per year, and convert kg to g.",
+          "math": "m_N = 6.0 \\times 10^{5}\\ \\mathrm{ha} \\times 160\\ \\mathrm{kg\\ N\\ ha^{-1}\\ yr^{-1}} = 9.6 \\times 10^{7}\\ \\mathrm{kg\\ N\\ yr^{-1}} = 9.6 \\times 10^{10}\\ \\mathrm{g\\ N\\ yr^{-1}}"
+        },
+        {
+          "text": "Divide the mass flux by the molar mass of N; this is the unit the diagram uses.",
+          "math": "n_N = \\frac{9.6 \\times 10^{10}\\ \\mathrm{g\\ N\\ yr^{-1}}}{14.0\\ \\mathrm{g\\ mol^{-1}}} = 6.86 \\times 10^{9}\\ \\mathrm{mol\\ N\\ yr^{-1}}"
+        },
+        {
+          "text": "Convert the same flux into the slide's mass unit, remembering 1 Tg = 10¹² g.",
+          "math": "m_{\\mathrm{TgN}} = \\frac{9.6 \\times 10^{10}\\ \\mathrm{g\\ N\\ yr^{-1}}}{10^{12}\\ \\mathrm{g\\ TgN^{-1}}} = 0.096\\ \\mathrm{TgN\\ yr^{-1}}"
+        },
+        {
+          "text": "Compare in mol N yr⁻¹, so both sides are in the same unit system.",
+          "math": "\\frac{n_N}{n_{\\mathrm{HB}}} = \\frac{6.86 \\times 10^{9}}{3.3 \\times 10^{9}} = 2.08, \\qquad \\frac{n_N}{n_{\\mathrm{human}}} = \\frac{6.86 \\times 10^{9}}{9.7 \\times 10^{9}} = 0.71"
+        },
+        {
+          "text": "Apply the loss fraction to find the nitrogen exported from the field towards water and air.",
+          "math": "n_{\\mathrm{loss}} = 0.35 \\times 6.86 \\times 10^{9}\\ \\mathrm{mol\\ N\\ yr^{-1}} = 2.40 \\times 10^{9}\\ \\mathrm{mol\\ N\\ yr^{-1}}"
+        }
+      ],
+      "answer": "(a) 6.9 × 10⁹ mol N yr⁻¹; (b) 0.096 TgN yr⁻¹ (about 9.6 × 10⁷ kg N yr⁻¹); (c) 2.1 times the global Haber–Bosch arrow and 71 % of the entire human-facilitated input of 9.7 × 10⁹ mol N yr⁻¹; (d) 2.4 × 10⁹ mol N yr⁻¹ exported from the field.",
+      "units": "mol N yr⁻¹ (part b in TgN yr⁻¹)",
+      "verification": [
+        "Back-substitution: 6.86 × 10⁹ mol N yr⁻¹ × 14.0 g mol⁻¹ = 9.6 × 10¹⁰ g N yr⁻¹ = 9.6 × 10⁷ kg N yr⁻¹, and dividing by the 6.0 × 10⁵ cropped ha returns exactly the given 160 kg N ha⁻¹ yr⁻¹.",
+        "Cross-check in mass units: the Haber–Bosch arrow is 3.3 × 10⁹ mol × 14 g mol⁻¹ = 0.046 TgN yr⁻¹ and the human-facilitated arrow 0.136 TgN yr⁻¹, so 0.096 / 0.046 = 2.1 and 0.096 / 0.136 = 0.71, the same ratios found in moles.",
+        "Order of magnitude: 96 000 t N yr⁻¹ over 1.0 × 10⁶ ha is the right size for an intensively farmed grain belt, so no factor of 10⁹ is missing."
+      ],
+      "commonMistakes": [
+        "Comparing the load with the slide's 125, 85, 45, 35, 57 and 69 TgN atmospheric totals: each of those bundles several fluxes and is about 500 times the biggest single arrow, so they are not per-arrow labels.",
+        "Dropping the kg-to-g or g-to-Tg factor, which makes the answer 10³ or 10⁹ times too large.",
+        "Using 28.0 g mol⁻¹ (the molar mass of N₂) for a flux counted in nitrogen atoms: every result is wrong by a factor of two.",
+        "Comparing a mass flux (kg N yr⁻¹) directly with mol yr⁻¹ arrows."
+      ],
+      "alternatives": [
+        "Convert per hectare first: 160 kg N ha⁻¹ yr⁻¹ = 1.6 × 10⁵ g → 1.14 × 10⁴ mol N ha⁻¹ yr⁻¹, then multiply by 6.0 × 10⁵ ha to reach 6.86 × 10⁹ mol N yr⁻¹.",
+        "Do the whole comparison in TgN yr⁻¹: 0.096 TgN yr⁻¹ against 0.046 and 0.136 TgN yr⁻¹ gives the same 2.1 and 0.71."
+      ],
+      "topicIds": ["agriculture-and-planetary-cycles"],
+      "formulaIds": ["bio4-f-agriculture-and-planetary-cycles-n-flux-unit-conversion"]
+    },
+    {
+      "id": "bio4-e-agriculture-and-planetary-cycles-2",
+      "category": "One-box transient and mitigation timing",
+      "title": "How fast does a cut in agricultural methane relax the atmospheric burden?",
+      "difficulty": "medium",
+      "prompt": "The Global Methane Budget 2017 puts agriculture and waste at 227 TgCH₄ per year, and the atmospheric lifetime of CH₄ is τ = 9 yr. Model the agricultural-and-waste methane as one well-mixed box with the same lifetime. (a) What steady-state burden does this source support on its own? (b) A national package cuts the source by 40 % (to 136.2 TgCH₄ yr⁻¹) starting at t = 0, with the effect instantaneous. Write the burden C(t) for t ≥ 0. (c) What is the burden 9 yr and 18 yr after the cut, and what fraction of the pre-cut burden is left at those times? (d) How long does the gap between the burden and its new steady state take to halve, and how does that compare with CO₂, for which τ ≈ 1000 yr?",
+      "given": [
+        "Agricultural and waste methane source (2017): 227 TgCH₄ yr⁻¹",
+        "Cut in that source: 40 %, applied instantly at t = 0",
+        "Methane atmospheric lifetime: τ = 9 yr",
+        "Carbon dioxide lifetime for comparison: τ_CO₂ ≈ 1000 yr"
+      ],
+      "recognise": "The question quotes a CH₄ lifetime and asks how the atmospheric burden changes after an emissions cut, or how long a relaxation takes. That is the one-box model dC/dt = E − C/τ with C(t) = C_ss + (C_0 − C_ss)e^{−t/τ}.",
+      "concepts": [
+        "One-box budget model of an atmospheric trace gas",
+        "Steady-state burden C_ss = Eτ",
+        "Exponential relaxation with time constant τ after a step change in emissions",
+        "e-folding time versus half-life of the gap (τ ln 2)",
+        "Why a short-lived gas is a fast mitigation lever"
+      ],
+      "steps": [
+        {
+          "text": "A constant source balances a sink that removes a fraction 1/τ of the burden each year, so the steady-state burden is the source times the lifetime.",
+          "math": "C_{ss,1} = E_1\\tau = 227\\ \\mathrm{TgCH_4\\ yr^{-1}} \\times 9\\ \\mathrm{yr} = 2043\\ \\mathrm{TgCH_4}"
+        },
+        {
+          "text": "Compute the post-cut source and the steady state it now supports.",
+          "math": "E_2 = 227 \\times 0.60 = 136.2\\ \\mathrm{TgCH_4\\ yr^{-1}}, \\qquad C_{ss,2} = 136.2 \\times 9 = 1225.8\\ \\mathrm{TgCH_4}"
+        },
+        {
+          "text": "Write the relaxation: the burden starts at C_0 = 2043 and decays toward 1225.8 with time constant τ = 9 yr.",
+          "math": "C(t) = C_{ss,2} + (C_0 - C_{ss,2})e^{-t/\\tau} = 1225.8 + 817.2\\,e^{-t/9}\\ \\mathrm{TgCH_4}"
+        },
+        {
+          "text": "Evaluate at one and two lifetimes after the cut.",
+          "math": "C(9) = 1225.8 + 817.2\\,e^{-1} = 1225.8 + 300.7 = 1526\\ \\mathrm{TgCH_4}, \\qquad C(18) = 1225.8 + 817.2\\,e^{-2} = 1225.8 + 110.6 = 1336\\ \\mathrm{TgCH_4}"
+        },
+        {
+          "text": "Express the same results as fractions of the pre-cut burden; note the burden settles at 60 % of its old value, not at zero.",
+          "math": "\\frac{C(9)}{C_0} = 0.6 + 0.4\\,e^{-1} = 0.747, \\qquad \\frac{C(18)}{C_0} = 0.6 + 0.4\\,e^{-2} = 0.654"
+        },
+        {
+          "text": "The gap to the new steady state is 817.2 e^{−t/9}; it halves when the exponential halves, i.e. after one half-life τ ln 2.",
+          "math": "e^{-t/9} = 0.5 \\Rightarrow t = 9\\ln 2 = 6.2\\ \\mathrm{yr}, \\qquad t_{\\mathrm{CO_2}} = 1000\\ln 2 \\approx 693\\ \\mathrm{yr}"
+        }
+      ],
+      "answer": "(a) 2043 TgCH₄; (b) C(t) = 1225.8 + 817.2 e^{−t/9} TgCH₄, with a new steady state of 1226 TgCH₄; (c) 1526 TgCH₄ after 9 yr (74.7 % of the pre-cut burden) and 1336 TgCH₄ after 18 yr (65.4 %); (d) the gap halves in 9 ln 2 = 6.2 yr, against 693 yr for CO₂.",
+      "units": "TgCH₄",
+      "verification": [
+        "Steady-state check: at C = 2043 TgCH₄ the sink removes C/τ = 2043/9 = 227 TgCH₄ yr⁻¹, exactly the emission rate, so dC/dt = 0 and the box is self-consistent.",
+        "Endpoint check: the closed form gives C(0) = 1225.8 + 817.2 = 2043 TgCH₄ and tends to 1225.8 TgCH₄ as t → ∞, so it starts at the old steady state and asymptotes to the new one.",
+        "Realised reduction: after 9 yr the burden has fallen by 2043 − 1526 ≈ 517 TgCH₄, which is 63 % (= 1 − e⁻¹) of the 817 TgCH₄ the cut can ever remove — most of the benefit arrives within one lifetime, as the theory predicts for a short-lived gas.",
+        "Scale check: 2043 TgCH₄ for one source alone is the right order for 227 TgCH₄ yr⁻¹ with a 9-year lifetime; the real global burden is ~5000 TgCH₄ for all sources summed, so this one-box number is a fraction of it, as it should be."
+      ],
+      "commonMistakes": [
+        "Treating τ = 9 yr as the time for the burden to halve: τ is the e-folding time, the burden falls by 1/e per 9 yr, and halving the gap takes τ ln 2 = 6.2 yr; the burden itself never halves, because it settles at C_ss,2.",
+        "Writing C(t) = C_ss e^{−t/τ} so the burden decays to zero: the box keeps losing C/τ every year, so it asymptotes to the steady state set by the remaining emissions.",
+        "Assuming a 40 % cut in emissions gives a 40 % cut in the atmospheric burden: the burden only ever falls to 60 % of its old value, and only asymptotically.",
+        "Changing the sink when emissions change; the sink is fixed, so the new steady state follows from E_2 alone."
+      ],
+      "alternatives": [
+        "Work with normalised fractions: C(t)/C_0 = 0.6 + 0.4 e^{−t/9}, which gives 0.747 at t = 9 yr and 0.654 at t = 18 yr without carrying the large numbers.",
+        "Compute the realised reduction as 817.2(1 − e^{−t/9}): 63.2 % of the eventual reduction after 9 yr and 86.5 % after 18 yr, which answers 'how much of the promised benefit has been delivered'."
+      ],
+      "topicIds": ["agriculture-and-planetary-cycles"],
+      "formulaIds": ["bio4-f-agriculture-and-planetary-cycles-methane-one-box-budget"]
+    },
+    {
+      "id": "bio4-e-agriculture-and-planetary-cycles-3",
+      "category": "Nutrient loading and oxygen budget",
+      "title": "Agricultural runoff: the oxygen debt of a nitrogen-driven bloom",
+      "difficulty": "hard",
+      "prompt": "A shallow lake of surface area 2.0 × 10⁶ m² and mean depth 8 m receives 1.12 × 10⁵ kg of nitrogen per year from agricultural runoff in its catchment. Assume the lake is well mixed, that phytoplankton assimilate the entire nitrogen load with Redfield molar stoichiometry C:N = 106:16, that the resulting algal biomass dies and is decomposed aerobically with 1 mol O₂ consumed per mole of organic carbon, and that the surface water starts at 8 mg dissolved O₂ per litre. (a) Convert the nitrogen load into moles of N per year and into the algal carbon it can support. (b) What is the annual oxygen demand of the aerobic decomposition of that bloom? (c) How much dissolved oxygen does the lake hold, and how does the annual demand compare with it? (d) Ignoring re-aeration and mixing, how long does it take to strip the dissolved oxygen, and what nitrogen load would exactly balance the lake's oxygen budget?",
+      "given": [
+        "Lake surface area: 2.0 × 10⁶ m²",
+        "Lake mean depth: 8 m",
+        "Nitrogen load from agricultural runoff: 1.12 × 10⁵ kg N yr⁻¹",
+        "Molar mass of nitrogen: 14.0 g mol⁻¹",
+        "Redfield stoichiometry of the algae: C:N = 106:16 (molar)",
+        "Oxygen demand of aerobic decomposition: 1 mol O₂ per mole of organic carbon",
+        "Molar mass of O₂: 32.0 g mol⁻¹",
+        "Dissolved oxygen at the start: 8 mg L⁻¹"
+      ],
+      "recognise": "An agricultural nitrogen load delivered to a water body, with a question about what happens to its oxygen, is the eutrophication chain: surplus N fertilises algae, the algae die, their aerobic decomposition consumes dissolved O₂, and the lake goes anoxic.",
+      "concepts": [
+        "Eutrophication as an oxygen problem caused by a nutrient surplus",
+        "Redfield stoichiometry C:N = 106:16 to size an algal bloom",
+        "Stoichiometric oxygen demand of decomposition, 1 mol O₂ per mol C",
+        "Dissolved-oxygen inventory versus oxygen demand",
+        "A nitrogen load that exactly balances a lake's oxygen budget"
+      ],
+      "steps": [
+        {
+          "text": "Convert the runoff load into moles of N per year, the unit the Redfield ratio needs.",
+          "math": "n_N = \\frac{1.12 \\times 10^{5}\\ \\mathrm{kg} \\times 10^{3}\\ \\mathrm{g\\ kg^{-1}}}{14.0\\ \\mathrm{g\\ mol^{-1}}} = 8.0 \\times 10^{6}\\ \\mathrm{mol\\ N\\ yr^{-1}}"
+        },
+        {
+          "text": "Apply the Redfield ratio: every 16 mol of N assimilated go with 106 mol of organic carbon.",
+          "math": "n_C = n_N \\times \\frac{106}{16} = 8.0 \\times 10^{6} \\times 6.625 = 5.30 \\times 10^{7}\\ \\mathrm{mol\\ C\\ yr^{-1}} = 6.36 \\times 10^{8}\\ \\mathrm{g\\ C\\ yr^{-1}}"
+        },
+        {
+          "text": "Turn the carbon into an oxygen demand: aerobic decomposition of one mole of organic carbon consumes one mole of O₂.",
+          "math": "n_{O_2} = 5.30 \\times 10^{7}\\ \\mathrm{mol\\ O_2\\ yr^{-1}} \\times 32.0\\ \\mathrm{g\\ mol^{-1}} = 1.70 \\times 10^{9}\\ \\mathrm{g\\ O_2\\ yr^{-1}} = 1696\\ \\mathrm{t\\ O_2\\ yr^{-1}}"
+        },
+        {
+          "text": "Compute the lake's volume and its dissolved-oxygen inventory at the starting concentration.",
+          "math": "V = 2.0 \\times 10^{6}\\ \\mathrm{m^2} \\times 8\\ \\mathrm{m} = 1.6 \\times 10^{7}\\ \\mathrm{m^3} = 1.6 \\times 10^{10}\\ \\mathrm{L}, \\qquad m_{O_2} = 8\\ \\mathrm{mg\\ L^{-1}} \\times 1.6 \\times 10^{10}\\ \\mathrm{L} = 1.28 \\times 10^{8}\\ \\mathrm{g} = 128\\ \\mathrm{t\\ O_2}"
+        },
+        {
+          "text": "Compare the annual demand with the inventory and take the ratio as the time to strip the oxygen, neglecting re-aeration.",
+          "math": "\\frac{1696\\ \\mathrm{t\\ O_2\\ yr^{-1}}}{128\\ \\mathrm{t\\ O_2}} = 13.3, \\qquad t = \\frac{128}{1696}\\ \\mathrm{yr} = 0.075\\ \\mathrm{yr} \\approx 28\\ \\mathrm{days}"
+        },
+        {
+          "text": "Find the load that exactly balances the inventory by scaling the actual load with the same 1/13.3 factor.",
+          "math": "n_{N,max} = 8.0 \\times 10^{6}\\ \\mathrm{mol\\ N\\ yr^{-1}} \\times \\frac{128}{1696} = 6.0 \\times 10^{5}\\ \\mathrm{mol\\ N\\ yr^{-1}} = 8.5\\ \\mathrm{t\\ N\\ yr^{-1}}"
+        }
+      ],
+      "answer": "(a) 8.0 × 10⁶ mol N yr⁻¹, supporting 5.3 × 10⁷ mol C yr⁻¹ = 636 t C yr⁻¹ of algal carbon; (b) an annual decomposition demand of 5.3 × 10⁷ mol O₂ yr⁻¹ = 1696 t O₂ yr⁻¹; (c) the lake holds 128 t O₂, so one year's decay demand is 13.3 times its whole dissolved-oxygen inventory; (d) the oxygen is stripped in 0.075 yr ≈ 28 days, and only about 6.0 × 10⁵ mol N yr⁻¹ (8.5 t N yr⁻¹) of runoff would exactly balance the budget.",
+      "units": "t O₂ yr⁻¹ (oxygen demand), t O₂ (inventory), mol N yr⁻¹ (loads)",
+      "verification": [
+        "Mass balance on the decomposition: 1 mol O₂ (32 g) per mol C (12 g) means the demand must be 32/12 = 2.67 times the carbon mass oxidised: 636 t C × 2.67 = 1698 t O₂, matching the 1696 t from the mole route.",
+        "Back-substitution of the balancing load: 6.0 × 10⁵ mol N yr⁻¹ × 106/16 = 4.0 × 10⁶ mol C yr⁻¹ → 4.0 × 10⁶ mol O₂ yr⁻¹ = 1.28 × 10⁸ g = 128 t O₂, exactly the lake's dissolved-oxygen inventory.",
+        "Order of magnitude: 636 t of algal carbon per year over 1.6 × 10⁷ m³ is about 40 g C m⁻³ yr⁻¹, and the Redfield formula gives roughly 159 g of dry algal matter per mol N, i.e. about 1.3 × 10³ t of biomass per year — a plausible bloom for a lake of this size.",
+        "Direction of the conclusion: the oxygen inventory is small (only 128 t in 1.6 × 10⁷ m³), which is why a nutrient surplus shows up as anoxic water and fish kills within weeks rather than as a slow decline."
+      ],
+      "commonMistakes": [
+        "Treating eutrophication as a nutrient problem only: the nutrient surplus kills fish through the oxygen debt it creates when the bloom decays.",
+        "Reading the Redfield ratio 106:16 as a mass ratio instead of a molar one, which mis-scales the algal carbon and hence the oxygen demand.",
+        "Forgetting that the stoichiometric demand is 1 mol O₂ per mol of carbon (not per mol of algae): the demand comes out roughly eight times too small.",
+        "Using 28.0 g mol⁻¹ for the nitrogen load or 16.0 g mol⁻¹ for O₂, which puts every result out by a factor of two."
+      ],
+      "alternatives": [
+        "Do the calculation in mass units throughout: 1.12 × 10⁵ kg N → 636 t C at Redfield → 1696 t O₂, needing moles only for the Redfield ratio itself.",
+        "Instead of the time to strip the inventory, compute the load that exactly balances it (6.0 × 10⁵ mol N yr⁻¹ = 8.5 t N yr⁻¹) and note that the actual load is 13.3 times that.",
+        "Rescale the time linearly with the starting oxygen: at 4 mg L⁻¹ the same bloom strips the inventory in about 14 days."
+      ],
+      "topicIds": ["agriculture-and-planetary-cycles"],
+      "formulaIds": ["bio4-f-agriculture-and-planetary-cycles-n-flux-unit-conversion"]
+    }
+  ]
+}

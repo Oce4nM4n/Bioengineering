@@ -1,0 +1,272 @@
+{
+  "theory": [
+    {
+      "topicId": "ml-foundations-and-methods",
+      "title": "AI, ML and DL: taxonomy and classical methods",
+      "blocks": [
+        {
+          "type": "p",
+          "html": "AI, ML and DL are nested sets, not synonyms. The slide defines <strong>AI</strong> as <em>“a subset of computer science that enables machines to carry out tasks more traditionally done by humans”</em> — a human writes the rules. <strong>ML</strong> is <em>“a subset of AI that enables computers to effectively learn from data, without being specifically programmed to do so”</em>: the human supplies data and an objective, the machine supplies the parameters fitted to them. <strong>DL</strong> is the <em>“further sub-field of machine learning that seeks to deal with information with a logic structure similar to how a human would draw conclusions”</em> — it learns the feature representation itself instead of being handed engineered features. Every DL system is ML and every ML system is AI, but most AI is not ML."
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox=\"0 0 620 200\" style=\"max-width:100%;height:auto\"><rect x=\"6\" y=\"6\" width=\"608\" height=\"188\" rx=\"12\" fill=\"#e9f0fa\" stroke=\"#1d3f77\" stroke-width=\"3\"/><text x=\"22\" y=\"34\" font-size=\"18\" font-weight=\"700\" fill=\"#1d3f77\">Artificial Intelligence</text><rect x=\"46\" y=\"44\" width=\"540\" height=\"136\" rx=\"10\" fill=\"#efe7f3\" stroke=\"#7b4f86\" stroke-width=\"2.5\"/><text x=\"62\" y=\"68\" font-size=\"16\" font-weight=\"700\" fill=\"#5b3a67\">Machine Learning</text><rect x=\"132\" y=\"80\" width=\"418\" height=\"86\" rx=\"9\" fill=\"#e6ebe5\" stroke=\"#5d7358\" stroke-width=\"2\"/><text x=\"148\" y=\"106\" font-size=\"15\" font-weight=\"700\" fill=\"#42563d\">Deep Learning</text><text x=\"148\" y=\"130\" font-size=\"12\" fill=\"#42563d\">learns its own feature representation</text></svg>",
+          "caption": "Slide p-027: three nested rounded boxes — AI (navy) contains ML (mauve) contains DL (grey-green), each with its own icon."
+        },
+        {
+          "type": "p",
+          "html": "Machine learning splits by the signal that is available, and that single difference generates every other distinction. Labelled input–output pairs let the model be told the answer (supervised). Unlabelled data force the model to find structure itself (unsupervised). A reward delivered after an action makes the model trade exploration against exploitation (reinforcement). The slide's analogies say exactly this: the teacher gives questions and answers; a box of photos is sorted without knowing labels; a dog is trained by reward when it sits."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Paradigm",
+            "Signal available",
+            "Slide's analogy",
+            "Task families and examples on p-028"
+          ],
+          "rows": [
+            [
+              "Supervised",
+              "Labelled input–output pairs",
+              "“Teacher gives questions and answers.”",
+              "Classification (image classification, customer retention, diagnostics); Regression (forecasting, predictions, process optimization)"
+            ],
+            [
+              "Unsupervised",
+              "Unlabelled data; similarity only",
+              "“Given a box of photos, sort them without knowing labels.”",
+              "Dimensionality reduction (structure discovery, meaningful compression, fraud detection); Clustering (recommended systems, customer segmentation)"
+            ],
+            [
+              "Reinforcement",
+              "Reward after each action",
+              "“Training a dog — reward when it sits.”",
+              "Real-time decisions, game AI, skill acquisition, robot navigation"
+            ]
+          ],
+          "caption": "Slide p-028: a central MACHINE LEARNING disc surrounded by overlapping unsupervised (pink), supervised (orange) and reinforcement-learning (purple) discs, each carrying its application labels."
+        },
+        {
+          "type": "p",
+          "html": "Method selection on slide p-030 is a fixed pipeline — <strong>Define task → Obtain data → Form test set (if supervised) → Select model → Train → Tune → Test (if supervised)</strong> — followed by a decision tree that asks what the data look like before it asks what the output should be. The order is the message: the test set is carved out <em>before</em> a model is chosen, so it stays blind to every later decision."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Branch of the slide p-030 flowchart",
+            "Model it points to"
+          ],
+          "rows": [
+            [
+              "Sufficient data? — No",
+              "Get more data (pink box)"
+            ],
+            [
+              "Sufficient data? — Yes → small, fixed number of features or no data labels? — Yes",
+              "Go to the class-or-value question"
+            ],
+            [
+              "…and not that → connections between entities? — Yes",
+              "Graph convolutional network"
+            ],
+            [
+              "…— No → spatial or image data? — Yes",
+              "2D/3D convolutional neural network"
+            ],
+            [
+              "…— No → sequential data? — Yes",
+              "Recurrent neural network / 1D convolutional neural network"
+            ],
+            [
+              "…— No",
+              "Multilayer perceptron"
+            ],
+            [
+              "Predicting class or value? — just visualizing",
+              "Dimensionality reduction"
+            ],
+            [
+              "…— a value",
+              "Regression methods"
+            ],
+            [
+              "…— a class → labelled data? — Yes",
+              "Support vector machine / random forest / gradient boosting"
+            ],
+            [
+              "…— a class → labelled data? — No",
+              "Clustering"
+            ]
+          ],
+          "caption": "Slide p-030; the only numerals on the flowchart are the dimensionality qualifiers 2D/3D and 1D."
+        },
+        {
+          "type": "p",
+          "html": "Five classical methods carry the biomedical examples on slide p-033. All of them map measured features to an output, but each assumes a different shape for that mapping — a straight line, a margin, an additive sum of trees, an orthogonal rotation, or nothing at all — and that assumption is what decides whether the method suits the data."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Slide p-033 panel",
+            "Mechanism",
+            "Schematic and biomedical example"
+          ],
+          "rows": [
+            [
+              "a · Linear regression",
+              "Least-squares straight line through labelled points",
+              "Weight vs Height scatter with a red dashed fit; a grey “Features” arrow feeds the axes"
+            ],
+            [
+              "b · Support vector machine",
+              "Widest-margin hyperplane; hinge loss penalises violations",
+              "Ordered protein (upper left) vs disordered protein (lower right), with two dashed margin lines"
+            ],
+            [
+              "c · Gradient boosting",
+              "Add shallow trees, each fitted to the current error",
+              "Stack of small trees with + and − leaves predicting Drug property 1 and Drug property 2"
+            ],
+            [
+              "d · PCA",
+              "Rotate onto the directions of greatest variance",
+              "PC1 and PC2 drawn through an elongated Weight–Height cloud"
+            ],
+            [
+              "e · Clustering",
+              "Group unlabelled points by similarity; no target",
+              "Cell types as overlapping ellipses in Gene 1 expression / Gene 2 expression space"
+            ]
+          ],
+          "caption": "Slide p-033: five method schematics; none carries axis ticks, units or printed data values — all quantitative content is the axis names."
+        },
+        {
+          "type": "list",
+          "title": "Choosing between the five classical methods",
+          "items": [
+            "Regression: continuous target (weight from height); interpretable, linear by assumption.",
+            "SVM: small-to-medium samples, many features, a clear margin — ordered vs disordered protein.",
+            "Gradient boosting: tabular, mixed-type data; usually the strongest classical baseline.",
+            "PCA: unsupervised compression and visualisation before modelling — PC1 and PC2.",
+            "Clustering: no labels at all — groups such as cell types in expression space."
+          ]
+        },
+        {
+          "type": "equation",
+          "latex": "\\hat{y}_i = \\beta_0 + \\sum_{j=1}^{p}\\beta_j x_{ij}, \\qquad \\hat{\\beta} = \\arg\\min_{\\beta}\\sum_{i=1}^{n}\\left(y_i - \\hat{y}_i\\right)^2",
+          "caption": "Ordinary least squares: the slope and intercept are the values that minimise the total squared residual, so the red dashed line in panel a is the least-squares line."
+        },
+        {
+          "type": "equation",
+          "latex": "\\min_{w,b,\\xi} \\tfrac{1}{2}\\|w\\|^2 + C\\sum_i \\xi_i \\quad \\text{subject to}\\quad y_i\\left(w^\\top x_i + b\\right) \\ge 1 - \\xi_i",
+          "caption": "Soft-margin SVM: maximise the margin (smallest w) while paying C per margin violation xi; the two dashed lines in panel b are the margin boundaries."
+        },
+        {
+          "type": "equation",
+          "latex": "\\mathbf{z}_k = \\left(\\mathbf{X} - \\bar{\\mathbf{X}}\\right)^\\top \\mathbf{v}_k, \\qquad \\mathbf{v}_k = \\arg\\max_{\\|\\mathbf{v}\\|=1} \\mathrm{Var}\\left(\\mathbf{X}\\mathbf{v}\\right)",
+          "caption": "PCA: project the centred data onto the direction of greatest variance; PC1 and PC2 in panel d are the first two eigenvectors of the covariance matrix."
+        },
+        {
+          "type": "equation",
+          "latex": "F_m(x) = F_{m-1}(x) + \\eta\\, h_m(x), \\qquad h_m \\text{ is fitted to the residual } y - F_{m-1}(x)",
+          "caption": "Gradient boosting: each new shallow tree h_m is fitted to the errors of the ensemble so far and added with learning rate eta; panel c stacks such trees with + and − leaves."
+        },
+        {
+          "type": "details",
+          "title": "Deeper: what the tree leaves out, and how features become numbers",
+          "html": "<strong>“Sufficient data” is a ratio, not a count.</strong> A model family's capacity must be matched to the sample size; when it is not, the tree's own pink answer — get more data — is the right one. <strong>“Small, fixed number of features” is the trigger for the classical methods:</strong> with a handful of measured features, an SVM or gradient-boosted trees on those features is usually enough, while deep networks pay off when the inputs are many and raw (pixels, residues, voxels). <strong>Clustering in panel e is k-means:</strong> assign each point to the nearest centroid, move each centroid to the mean of its members, repeat until the within-cluster sum of squares stops falling; the number of clusters is chosen in advance and the groups are assumed roughly spherical. <strong>Features must be numeric first:</strong> the training figure encodes categories one-hot — Helix (1.0, 0.0, 0.0), Sheet (0.0, 1.0, 0.0), Coil (0.0, 0.0, 1.0) — and continuous quantities directly, e.g. (0.00, 0.57, 1.00), with a pixel's RGB triple (0.96, 0.42, 1.00); every value lies in [0, 1]."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Paradigm",
+            "Family",
+            "Algorithms on slide p-035",
+            "Count"
+          ],
+          "rows": [
+            [
+              "Supervised",
+              "Machine learning",
+              "SVM, KNN, Regression, Random forest",
+              "4"
+            ],
+            [
+              "Supervised",
+              "Deep learning",
+              "CNN, RNN",
+              "2"
+            ],
+            [
+              "Unsupervised",
+              "Clustering",
+              "Hierarchical, K-means",
+              "2"
+            ],
+            [
+              "Unsupervised",
+              "Dimensionality reduction",
+              "PCA, tSNE, NMF",
+              "3"
+            ]
+          ],
+          "caption": "11 algorithms in 4 families under 2 paradigms — 6 supervised (4 ML + 2 DL), 5 unsupervised. The slide's second column pairs each algorithm with an example use and a data type: gene expression, SNP, amino acid sequence, nucleotide sequence, single-cell RNA sequencing."
+        },
+        {
+          "type": "note",
+          "title": "The one-line takeaway",
+          "variant": "key",
+          "html": "AI ⊃ ML ⊃ DL: the field only narrows. Machine learning is supervised, unsupervised or reinforcement learning depending on the signal you have. The method follows the data — how much of it, how many features, whether it is labelled — and a decision tree, not fashion, should pick it."
+        },
+        {
+          "type": "note",
+          "title": "What the examiner asks",
+          "variant": "exam",
+          "html": "“Which explanation is most consistent with [poor performance on] poor or new experimental data?” (poll p-036) — the intended answer is <strong>the model learned dataset-specific noise and spurious correlations</strong>, not a failed optimiser, not too much training data, not too few parameters. Two more polls from the same lecture: “From an optimisation perspective, supervised learning can be described as” → <strong>searching parameter space to minimise an objective function defined by prediction error</strong>; “Why are deep neural networks particularly useful for biological datasets such as sequences or structures?” → <strong>approximating complex nonlinear functions without explicit feature engineering</strong>."
+        },
+        {
+          "type": "note",
+          "title": "Classic mistakes",
+          "variant": "mistake",
+          "html": "(1) Treating AI, ML and DL as synonyms, or placing DL outside ML — the nesting is strict. (2) Calling unsupervised clustering a classification: clustering invents groups, it does not apply labels you chose. (3) Expecting regression to output classes or classification to output numbers — the split follows the target type on the flowchart. (4) Quoting the p-025 poll's bars: every percentage renders as “###%”, so no vote share exists — the intended answer to “why is biology harder to model than engineered systems” is A, stochastic interactions across many coupled spatial and temporal scales."
+        },
+        {
+          "type": "p",
+          "html": "<strong>Transfer learning: reuse a pre-trained model instead of training from scratch.</strong> It is the standard answer to a shortage of labelled data. A model is trained once on a large, general dataset; what it has learned is then reused — and usually fine-tuned — on a smaller, specific dataset. The BIO6 exam list defines it in exactly these terms: <em>“Transfer learning, a method where pre-trained models are fine-tuned for a new task, has been adapted in protein prediction tasks”</em> (E9). The lecture slides never introduce the method, so this section works from the list’s own definition and from what the protein-prediction material makes visible."
+        },
+        {
+          "type": "p",
+          "html": "Three things change when the model starts from a pre-trained solution. The features that the source dataset already paid for are reused, so the target task only has to learn what is different about it. The amount of target data needed falls by orders of magnitude, because the model is no longer solving the task from scratch. And the optimisation starts from a good solution rather than from a random one, so it converges in fewer steps and needs less compute. Formally, training from scratch on a small target dataset minimises <em>L</em>(θ) over a badly underdetermined problem; transfer learning starts from the source optimum θ₀ and then minimises the target loss with a quadratic prior that keeps the solution near it."
+        },
+        {
+          "type": "equation",
+          "latex": "\\theta_0 = \\operatorname*{arg\\,min}_{\\theta} L_{\\mathrm{source}}(\\theta), \\qquad \\theta^{*} = \\operatorname*{arg\\,min}_{\\theta}\\;\\Big[L_{\\mathrm{target}}(\\theta) + \\lambda \\lVert \\theta - \\theta_0 \\rVert^{2}\\Big]",
+          "caption": "Transfer learning as a prior. The first line is the expensive pre-training on the source dataset; the second is fine-tuning on the target dataset, with λ setting how far the weights may move from the pre-trained solution. λ = 0 is ordinary training from scratch on the target data, and λ → ∞ leaves the model at θ₀."
+        },
+        {
+          "type": "list",
+          "title": "What changes, and what does not",
+          "items": [
+            "The input layer usually changes, because the target data may present different features — a different fingerprint, a different resolution, a different vocabulary.",
+            "The last layer usually changes, because the number of classes, or the regression target, is usually different.",
+            "The body of the network is usually kept, and that is where the transferable features live.",
+            "Two variants matter in biology: feature extraction, where the body is frozen and only the head is retrained, and fine-tuning, where part or all of the body is unfrozen and training continues, usually at a smaller learning rate.",
+            "Fine-tuning is the variant E9 refers to: the pre-trained model is adapted, not merely reused."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "The one-line takeaway",
+          "variant": "key",
+          "html": "Fine-tuning reuses what a large dataset already paid for. In protein prediction it is why a single target can be predicted from a small amount of target data instead of from a whole database of labelled structures."
+        },
+        {
+          "type": "details",
+          "title": "Deeper: when transfer learning fails",
+          "html": "<strong>It inherits the source dataset’s bias.</strong> A model pre-trained on a database that over-represents well-studied proteins carries that over-representation into the fine-tuned result — which is exactly the pitfall E10 asks about. <strong>Domain mismatch.</strong> A model pre-trained on one species, one assay or one structural class can be a worse starting point than a smaller model trained on the target distribution directly. <strong>Catastrophic forgetting.</strong> Fine-tuning hard on a narrow target can erase the general features that made the source model worth pre-training; the quadratic prior in the equation above is what limits this. <strong>Leakage.</strong> If the target data is already inside the source dataset, the reported performance measures memorisation rather than transfer. <strong>More is not always better.</strong> Freezing more of the network is not automatically the safer choice: if the target domain differs strongly from the source, a model that can adapt its body can beat one that cannot."
+        }
+      ]
+    }
+  ]
+}

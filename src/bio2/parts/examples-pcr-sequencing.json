@@ -1,0 +1,138 @@
+{
+  "examples": [
+    {
+      "id": "bio2-e-pcr-sequencing-1",
+      "category": "PCR amplification - amplicon copy number after n cycles",
+      "title": "Copy number from an efficiency-corrected diagnostic PCR",
+      "difficulty": "medium",
+      "prompt": "A diagnostic PCR for a bacterial pathogen runs in a 50 µL reaction. The sample contributes 30 copies of the target duplex to the tube, the polymerase copies 90 % of the templates present in each cycle (E = 0.90), and the machine runs 32 cycles. How many amplicon molecules are in the tube at the end of cycle 32, and what concentration of amplicon does that correspond to in the 50 µL reaction?",
+      "given": [
+        "Starting template in the reaction: 30 target duplexes (molecules)",
+        "PCR efficiency per cycle: 90 % (E = 0.90, dimensionless)",
+        "Number of cycles: 32 (cycles)",
+        "Reaction volume: 50 µL"
+      ],
+      "recognise": "It asks how many copies of a target exist after a given number of cycles and supplies a starting copy number N_0, a per-cycle efficiency E and a cycle count n - the signature of N_n = N_0 (1+E)^n. A reaction volume turns the count into a concentration.",
+      "concepts": [
+        "Each cycle multiplies the copy number by (1+E)",
+        "Efficiency below 1 makes 2^n an overestimate",
+        "Only the primer-flanked stretch is copied, so these are amplicon copies, not genome copies",
+        "Count becomes concentration by dividing by the reaction volume"
+      ],
+      "steps": [
+        {"text": "Every template present is copied each cycle and the parents survive, so the count is multiplied by (1+E) = 1.9 per cycle; write that growth law with the numbers in.", "math": "N_n = N_0\\,(1+E)^n = 30 \\times 1.9^{32}"},
+        {"text": "Evaluate the growth factor by repeated squaring, which keeps the power of ten exact.", "math": "1.9^{16} = 2.8844\\times10^{4} \\quad\\Rightarrow\\quad 1.9^{32} = \\left(2.8844\\times10^{4}\\right)^{2} = 8.320\\times10^{8}"},
+        {"text": "Multiply by the starting copies to get the number of amplicon molecules in the tube.", "math": "N_{32} = 30 \\times 8.320\\times10^{8} = 2.496\\times10^{10}\\ \\text{molecules}"},
+        {"text": "Divide once by the total reaction volume to express the product as a concentration.", "math": "c = \\frac{2.496\\times10^{10}\\ \\text{molecules}}{50\\ \\mu\\mathrm{L}} = 4.99\\times10^{8}\\ \\frac{\\text{molecules}}{\\mu\\mathrm{L}}"},
+        {"text": "Quantify how far a 90 % reaction falls short of ideal doubling, as a size check on the answer.", "math": "\\frac{N_0 2^{32}}{N_{32}} = \\left(\\frac{2}{1.9}\\right)^{32} = 5.2"}
+      ],
+      "answer": "2.50 × 10^10 amplicon molecules at the end of cycle 32, i.e. 5.0 × 10^8 molecules per µL in the 50 µL reaction",
+      "units": "amplicon molecules (5.0 × 10^8 molecules per µL)",
+      "verification": [
+        "Independent route: ln(1.9) = 0.641854, so 1.9^32 = e^(32 × 0.641854) = e^20.5393 = 8.3198 × 10^8, and 30 × 8.3198 × 10^8 = 2.496 × 10^10 - the same number as the repeated-squaring route.",
+        "Back-substitution: 2.496 × 10^10 / 50 µL = 4.99 × 10^8 molecules per µL, so a 1 nL droplet would hold about 5 × 10^5 molecules, the copy numbers seen in real qPCR wells at high cycle numbers.",
+        "Order of magnitude: ideal doubling would give 30 × 2^32 = 1.29 × 10^11, and 1.29 × 10^11 / 2.496 × 10^10 = 5.2, matching the (2/1.9)^32 penalty in the last step."
+      ],
+      "commonMistakes": [
+        "Using 2^n instead of N_0 (1+E)^n: 2^32 ignores the 90 % efficiency and overestimates the yield 5.2-fold (1.29 × 10^11 instead of 2.50 × 10^10 molecules).",
+        "Forgetting N_0: the answer is 30 × 1.9^32, not 1.9^32 - the 30 starting copies are already in the tube.",
+        "Reporting 2.50 × 10^10 per µL: the total number of molecules is divided by the total reaction volume once, giving 4.99 × 10^8 molecules per µL."
+      ],
+      "alternatives": [
+        "Logarithmic route: ln(N_32/30) = 32 ln 1.9 = 20.5393, so N_32 = 30 e^20.5393 = 2.496 × 10^10 molecules.",
+        "Ideal-plus-penalty route: N_32 = N_0 2^32 / (2/1.9)^32 = 1.288 × 10^11 / 5.16 = 2.50 × 10^10 molecules."
+      ],
+      "topicIds": ["pcr-sequencing"],
+      "formulaIds": ["bio2-f-pcr-sequencing-amplification"]
+    },
+    {
+      "id": "bio2-e-pcr-sequencing-2",
+      "category": "PCR cycle counting - cycles required to reach a target copy number",
+      "title": "Cycles needed to clear a detection threshold",
+      "difficulty": "medium",
+      "prompt": "A real-time PCR assay for a respiratory virus is called positive only when the well contains at least 2.5 × 10^7 copies of the amplicon. The reaction is set up with 5 copies of the target duplex, and the enzyme works at 85 % efficiency (E = 0.85), so the copy number is multiplied by 1.85 in every cycle. How many cycles must the machine run to be sure the threshold is reached?",
+      "given": [
+        "Detection threshold: 2.5 × 10^7 amplicon copies (molecules)",
+        "Starting template in the reaction: 5 target duplexes (molecules)",
+        "Per-cycle efficiency: 85 % (E = 0.85, dimensionless)",
+        "Growth factor per cycle: 1 + E = 1.85 (dimensionless)"
+      ],
+      "recognise": "It gives a copy number that must be reached and asks for the number of cycles - the inverse of the amplification law. At least, how many cycles must and a threshold copy number are the triggers; solve N_t = N_0 (1+E)^n for n and round up, because half a cycle cannot be run and the threshold is a minimum.",
+      "concepts": [
+        "Logarithmic rearrangement of the amplification law",
+        "Rounding up: cycles are whole numbers and a threshold is a minimum, not a target",
+        "Efficiency below 1 costs cycles relative to ideal doubling",
+        "Limit-of-detection reasoning in a diagnostic assay"
+      ],
+      "steps": [
+        {"text": "Set the amplification law equal to the threshold and take logarithms to isolate the cycle count.", "math": "n = \\frac{\\ln\\left(N_t / N_0\\right)}{\\ln\\left(1+E\\right)} = \\frac{\\ln\\left(2.5\\times10^{7} / 5\\right)}{\\ln 1.85}"},
+        {"text": "The reaction must grow by a factor of five million; take the log of that ratio, not of N_t alone.", "math": "\\frac{N_t}{N_0} = \\frac{2.5\\times10^{7}}{5} = 5.0\\times10^{6}, \\qquad \\ln\\left(5.0\\times10^{6}\\right) = 15.4249"},
+        {"text": "Divide by the logarithm of the per-cycle growth factor.", "math": "\\ln 1.85 = 0.615186 \\quad\\Rightarrow\\quad n = \\frac{15.4249}{0.615186} = 25.07"},
+        {"text": "Round up, because 25 cycles fall short of the threshold.", "math": "n = \\left\\lceil 25.07 \\right\\rceil = 26\\ \\text{cycles}"},
+        {"text": "Check both neighbouring cycle counts directly against the threshold.", "math": "N_{25} = 5\\times1.85^{25} = 2.39\\times10^{7} < 2.5\\times10^{7}; \\qquad N_{26} = 5\\times1.85^{26} = 4.42\\times10^{7} > 2.5\\times10^{7}"}
+      ],
+      "answer": "26 cycles (25.07 calculated), giving 4.42 × 10^7 amplicon copies",
+      "units": "cycles",
+      "verification": [
+        "Back-substitution: at 26 cycles the well holds 5 × 1.85^26 = 4.42 × 10^7 copies, above the 2.5 × 10^7 threshold, while 25 cycles give only 2.39 × 10^7 copies, so the threshold is met from cycle 26 onwards.",
+        "Log-base cross-check: n = log10(5.0 × 10^6)/log10(1.85) = 6.698970/0.267172 = 25.07, identical to the natural-log route because the bases cancel in the ratio.",
+        "Sanity comparison with ideal doubling: at E = 1 the same task needs log2(5.0 × 10^6) = 22.25, i.e. 23 cycles, so 85 % efficiency must cost extra cycles - and 26 is 3 more than 23."
+      ],
+      "commonMistakes": [
+        "Rounding down to 25 cycles: that gives 2.39 × 10^7 copies, below the 2.5 × 10^7 threshold, so the well would be called negative.",
+        "Taking the log of N_t alone instead of the ratio N_t/N_0: log2(2.5 × 10^7) ≈ 24.6 counts cycles from a single molecule, not from the 5 copies actually in the tube.",
+        "Mixing log bases, e.g. ln(5.0 × 10^6) divided by log10(1.85): both logarithms must have the same base."
+      ],
+      "alternatives": [
+        "Trial-and-check: 25 cycles give 5 × 1.85^25 = 2.39 × 10^7 (short), 26 give 4.42 × 10^7 (enough), so 26 cycles.",
+        "Repeated squaring: 1.85^16 = 18 825.5, so 1.85^24 = 2.583 × 10^6 and 1.85^25 = 4.779 × 10^6; multiplying by the 5 starting copies shows which cycle count first exceeds the threshold."
+      ],
+      "topicIds": ["pcr-sequencing"],
+      "formulaIds": ["bio2-f-pcr-sequencing-cycles-for-target"]
+    },
+    {
+      "id": "bio2-e-pcr-sequencing-3",
+      "category": "DNA sequencing - depth of coverage, read counts and data volume",
+      "title": "How much sequencing gives 30x coverage of a genome?",
+      "difficulty": "easy",
+      "prompt": "A laboratory wants to sequence a human germ-line genome of 3.0 × 10^9 base pairs to an average depth of coverage of 30x, using an Illumina-style sequencing-by-synthesis run of single-end 150 bp reads. How many base pairs of sequence must be read in total, how many 150 bp reads does that correspond to, and how many bytes of sequence data does the run produce if each base is stored as 2 bits (1 GB = 10^9 bytes)?",
+      "given": [
+        "Genome size: 3.0 × 10^9 base pairs (bp)",
+        "Required average depth of coverage: 30x (dimensionless)",
+        "Read length: 150 bp per single-end read (bp)",
+        "Storage per base: 2 bits (bits per nucleotide)"
+      ],
+      "recognise": "It asks how much sequencing a genome needs - coverage, read count and data volume. Coverage is bases read divided by bases in the genome, a read length converts bases into a number of reads, and bits per base convert bases into file size. Generation-2 sequencing by synthesis gives many parallel short reads, so coverage is bought by sheer read count.",
+      "concepts": [
+        "Depth of coverage = bases sequenced / genome size",
+        "Read count = bases read / read length",
+        "Data volume: bases × bits per base / 8 bits per byte",
+        "Short-read parallelism: coverage comes from read count, not from longer reads"
+      ],
+      "steps": [
+        {"text": "Coverage is the ratio of bases read to bases present, so multiply the genome size by the depth.", "math": "B = 30 \\times 3.0\\times10^{9}\\ \\mathrm{bp} = 9.0\\times10^{10}\\ \\mathrm{bp}"},
+        {"text": "Convert bases into reads using the fixed read length of the run.", "math": "R = \\frac{9.0\\times10^{10}\\ \\mathrm{bp}}{150\\ \\mathrm{bp}} = 6.0\\times10^{8}\\ \\text{reads}"},
+        {"text": "Convert the same number of bases into raw storage: 2 bits per base, and 8 bits to a byte.", "math": "M = 9.0\\times10^{10} \\times 2 = 1.8\\times10^{11}\\ \\text{bits} = \\frac{1.8\\times10^{11}}{8} = 2.25\\times10^{10}\\ \\text{bytes} = 22.5\\ \\text{GB}"},
+        {"text": "Back-substitute the read count and re-derive the coverage to confirm both numbers.", "math": "6.0\\times10^{8}\\ \\text{reads} \\times 150\\ \\mathrm{bp} = 9.0\\times10^{10}\\ \\mathrm{bp}; \\qquad \\frac{9.0\\times10^{10}}{3.0\\times10^{9}} = 30"}
+      ],
+      "answer": "9.0 × 10^10 bp of sequence, i.e. 6.0 × 10^8 reads of 150 bp, producing 2.25 × 10^10 bytes (22.5 GB) of sequence data at 2 bits per base",
+      "units": "reads of 150 bp (and bytes of data)",
+      "verification": [
+        "Unit check: coverage (dimensionless) × bp = bp; bp / (bp per read) = reads; bases × (bits per base) / (bits per byte) = bytes.",
+        "Cross-check against one genome copy: 3.0 × 10^9 bases × 2 bits / 8 = 0.75 GB, and 30 copies of that is 22.5 GB - the same data volume as the run, as it must be.",
+        "Benchmark: 6 × 10^8 reads is the right order of magnitude for a short-read human genome (a run delivers 10^8 to 10^9 reads per sample), and 30x coverage is the standard target for variant calling."
+      ],
+      "commonMistakes": [
+        "Dividing instead of multiplying when converting coverage to bases: 3.0 × 10^9 / 30 would give 1 × 10^8 bp, a coverage of 1/30 instead of 30.",
+        "Forgetting the bits-to-bytes conversion: 1.8 × 10^11 bits is not the file size; dividing by 8 gives 2.25 × 10^10 bytes.",
+        "Using the diploid 6.0 × 10^9 bp for a germ-line sample, which would halve the read count to 3.0 × 10^8; the haploid genome of 3.0 × 10^9 bp is the right denominator."
+      ],
+      "alternatives": [
+        "Work per read: each 150 bp read contributes 150 bp of coverage, so 30 × 3.0 × 10^9 / 150 = 6.0 × 10^8 reads follows directly.",
+        "Work per genome copy: one copy is 0.75 GB at 2 bits per base, so 30 copies give 22.5 GB; each read stores 150 × 2 = 300 bits = 37.5 bytes, and 6.0 × 10^8 × 37.5 bytes = 2.25 × 10^10 bytes."
+      ],
+      "topicIds": ["pcr-sequencing"],
+      "formulaIds": []
+    }
+  ]
+}

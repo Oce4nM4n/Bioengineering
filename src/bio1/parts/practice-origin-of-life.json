@@ -1,0 +1,69 @@
+{
+  "practice": [
+    {
+      "id": "bio1-q-origin-of-life-1",
+      "question": "The RNA world hypothesis is offered as a solution to the origin-of-life 'chicken-and-egg' problem. (a) State that problem. (b) Explain the MECHANISM by which the RNA world solves it: name the two jobs of life that one molecule must do, say which job DNA and which job protein can do, and say what the ribose 2'-OH group contributes. (c) Give one line of modern experimental evidence for the hypothesis, naming the organism and the ribosomal subunit. (d) State one thing the hypothesis does NOT claim, and explain why 'RNA is more stable than proteins' is the wrong argument.",
+      "type": "Explanation",
+      "difficulty": "easy",
+      "answer": "(a) To copy itself a molecule must store information; to build anything it must be catalysed. DNA stores information but does not catalyse; protein catalyses but cannot carry the information needed to build itself. (b) RNA does both jobs in one folded strand: its own template and its own catalyst, so replication and catalysis need not evolve separately. Its 2'-OH makes the backbone reactive and labile, helping prebiotic polymerisation. (c) The 30S ribosomal subunit of Thermus thermophilus: the peptide-bond-forming catalytic centre is made entirely of RNA; RNA is central to all life (mRNA, tRNA, ribosome). (d) It does not claim early life was pure RNA, nor that the RNA world was the very first stage - it may be an intermediate preceded by an energy metabolism. 'More stable than proteins' is wrong: the 2'-OH makes RNA less stable; the argument is information plus catalysis in one molecule.",
+      "solutionSteps": [
+        {"text": "Assign the two jobs to DNA, protein and RNA.", "math": "\\mathrm{DNA}: \\text{information only}, \\quad \\mathrm{protein}: \\text{catalysis only}, \\quad \\mathrm{RNA}: \\text{information + catalysis}"},
+        {"text": "Mechanism: one folded RNA is template and catalyst at once.", "math": "\\text{RNA template} \\to \\text{RNA catalyst} \\to \\text{RNA template}"},
+        {"text": "Evidence: a ribosome with an all-RNA active centre, from a thermophile; today's RNA chemistry is inherited chemistry.", "math": "\\text{30S subunit of Thermus thermophilus}: \\ \\text{active centre entirely RNA}"},
+        {"text": "Caveat, and why the stability distractor fails: the 2'-OH is a liability.", "math": "\\mathrm{2'-OH}: \\ \\text{reactive, labile backbone} \\Rightarrow \\text{easier polymerisation, worse long-term storage}"}
+      ],
+      "note": "Trap: the poll's distractor 'RNA is more stable than proteins'. RNA is the LESS stable molecule; the exam wants information PLUS catalysis in one molecule.",
+      "topicIds": ["origin-of-life"],
+      "formulaIds": ["bio1-f-origin-of-life-autocatalytic-growth"]
+    },
+    {
+      "id": "bio1-q-origin-of-life-2",
+      "question": "A graphite inclusion inside a 4.1-billion-year-old zircon is analysed by mass spectrometry and contains 1.28 atom % 13C and 98.72 atom % 12C, with no other isotopes present. The VPDB standard ratio is R_std = N(13C)/N(12C) = 0.0112372, and the inclusion holds 4.0 x 10^15 carbon atoms in total. (a) Calculate the isotope ratio R of the inclusion. (b) Calculate delta-13C relative to VPDB, in per mil. (c) How many 13C atoms does the inclusion contain, and how many more 13C atoms would a VPDB-standard sample with the same total carbon contain? (d) Interpret the sign of delta-13C physically, and state what the measurement does and does not prove about life at 4.1 Ga.",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) R = 1.28/98.72 = 0.012966 (dimensionless). (b) delta-13C = (0.012966/0.0112372 - 1) x 1000 = +154 per mil. (c) 5.12 x 10^13 atoms of 13C; a VPDB-standard sample of the same total carbon holds (0.0112372/1.0112372) x 4.0 x 10^15 = 4.44 x 10^13, i.e. 6.8 x 10^12 fewer. (d) Positive delta = enriched in heavy 13C = 12C preferentially consumed = selectively processed carbon, not primordial; it dates carbon processing to 4.1 Ga, the limit of the rock record, but as a mineral inclusion it is not proof of life at 4.1 Ga.",
+      "solutionSteps": [
+        {"text": "Atom percentages, so the ratio follows directly - no mass-to-mole conversion is needed.", "math": "R = \\frac{f_{13}}{f_{12}} = \\frac{1.28}{98.72} = 0.012966"},
+        {"text": "Deviation from VPDB in per mil, keeping the sign.", "math": "\\delta^{13}\\mathrm{C} = \\left(\\frac{R_{\\mathrm{sample}}}{R_{\\mathrm{std}}} - 1\\right)\\times 1000 = \\left(\\frac{0.012966}{0.0112372} - 1\\right)\\times 1000 = +154\\ \\text{per mil}"},
+        {"text": "Count the 13C atoms and compare with the standard composition, whose own 13C fraction is R_std/(1+R_std).", "math": "N(^{13}\\mathrm{C}) = 0.0128 \\times 4.0\\times 10^{15} = 5.12\\times 10^{13}, \\quad N_{\\mathrm{std}}(^{13}\\mathrm{C}) = \\frac{0.0112372}{1.0112372}\\times 4.0\\times 10^{15} = 4.44\\times 10^{13}"},
+        {"text": "Interpretation: heavy-isotope enrichment means the light 12C was consumed - selective processing, not proof of life.", "math": "\\delta^{13}\\mathrm{C} > 0 \\Rightarrow {}^{12}\\mathrm{C}\\ \\text{depleted},\\ {}^{13}\\mathrm{C}\\ \\text{enriched} \\Rightarrow \\text{selective processing, not proof of life}"}
+      ],
+      "note": "Trap: reading a positive delta as proof of life; 4.1 Ga is the earliest date for carbon processing, not for life itself.",
+      "topicIds": ["origin-of-life"],
+      "formulaIds": ["bio1-f-origin-of-life-carbon-isotope-ratio"]
+    },
+    {
+      "id": "bio1-q-origin-of-life-3",
+      "question": "Miller's 1953 discharge experiment used a strongly reducing gas mixture (H2, CH4, NH3) with water, whereas modern geochemistry favours a weakly reducing early atmosphere dominated by N2 and CO2. (a) List Miller's inputs, his energy source and his main products. (b) Explain why the experiment is still accepted as a demonstration of abiotic synthesis even though his particular gas mixture is now treated as an assumption rather than as the real early atmosphere. (c) Explain why Miller's result is not evidence that life began on Earth. (d) Contrast abiogenesis and panspermia as explanations of life on Earth, and name one kind of observation that would favour one over the other.",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "(a) Inputs: H2, CH4, NH3 and water vapour; energy: an electrical discharge (spark) for lightning, vessel heated in boiling water; products: several amino acids (glycine and alanine among them; the lecture chromatogram labels histidine and lysine), plus HCN and other organics. (b) The transferable claim is that energy plus simple gases gives organic molecules without any life present: later experiments with weakly reducing N2/CO2 mixtures and with impact, UV or volcanic energy repeat it, so Miller's gas mix is an assumption, not the conclusion. (c) His products are non-living molecules - no template self-copying, no heredity, no metabolism, no compartment - so the result is chemistry, not life. (d) Abiogenesis: life arose from non-living matter on Earth; it needs a chemical path from simple molecules to self-replicating systems and predicts a local origin in the first habitable settings. Panspermia: life was seeded from space; it needs a route surviving radiation, heat, vacuum and time, and predicts an earlier record of life elsewhere (Mars, exoplanets). An older or independent record of life elsewhere (fossils or biosignatures on Mars) would favour panspermia; an unbroken terrestrial abiotic-to-biotic pathway around 4 Ga would favour abiogenesis.",
+      "solutionSteps": [
+        {"text": "The recipe as a reaction scheme: simple reducing gases + water + spark -> organics.", "math": "\\mathrm{H_2,\\ CH_4,\\ NH_3,\\ H_2O} \\xrightarrow{\\text{spark (lightning)}} \\text{amino acids},\\ \\mathrm{HCN},\\ \\text{other organics}"},
+        {"text": "Why the conclusion survives the gas-mix correction: the transferable claim is abiotic synthesis.", "math": "\\text{simple gases} + \\text{energy} \\to \\text{organic molecules}, \\quad \\text{no life required}"},
+        {"text": "Chemistry is not biology: nothing in the flask copied itself or metabolised.", "math": "\\text{amino acids} \\neq \\text{self-replicating, evolving, metabolising system}"},
+        {"text": "The two routes, and the observation that separates them.", "math": "\\text{abiogenesis: origin on Earth} \\quad \\text{vs} \\quad \\text{panspermia: arrival from space} \\;\\Rightarrow\\; \\text{older life record elsewhere favours panspermia}"}
+      ],
+      "note": "Traps: 'Miller created life in the lab' and 'the early atmosphere was definitely H2, CH4, NH3'. The result demonstrates abiotic synthesis under assumed conditions; the gas mix was an assumption.",
+      "topicIds": ["origin-of-life"],
+      "formulaIds": ["bio1-f-osmosis-ideal"]
+    },
+    {
+      "id": "bio1-q-origin-of-life-4",
+      "question": "A self-replicating RNA-like chain follows A + S -> 2A with rate constant k = 0.50 L/(mol s) in a CLOSED vessel that initially holds [S]0 = 1.0 x 10^-3 mol/L of free monomers and [A]0 = 1.0 x 10^-6 mol/L of chains; no monomers are resupplied. (a) Write the two rate equations and show that [A] + [S] is conserved; define C = [A] + [S]. (b) Derive the closed-vessel growth law and use it to find the time t needed for [A] to reach 5.0 x 10^-4 mol/L. (c) Give the instantaneous doubling time of the chain at the start, and again when [A] = 5.0 x 10^-4 mol/L. (d) Compare with the constant-substrate approximation (substrate in excess and continuously resupplied) and explain the difference in terms of Proess's dynamic kinetic stability.",
+      "type": "Calculation",
+      "difficulty": "hard",
+      "answer": "(a) d[A]/dt = k[A][S], d[S]/dt = -k[A][S], so d([A]+[S])/dt = 0 and [A] + [S] = C = 1.001 x 10^-3 mol/L is conserved. (b) With [S] = C - [A], d[A]/dt = k[A](C-[A]), which integrates to [A]/(C-[A]) = ([A]0/S0) e^{kCt}, hence t = (1/kC) ln([A](C-[A]0)/([A]0(C-[A]))) = 1.38 x 10^4 s = 3.83 h to reach [A] = 5.0 x 10^-4 mol/L. (c) Doubling time 1.39 x 10^3 s (23 min) at the start, and 2.77 x 10^3 s (46 min) when [A] = 5.0 x 10^-4 mol/L and [S] = 5.01 x 10^-4 mol/L. (d) The constant-substrate approximation gives 1.243 x 10^4 s = 3.45 h, about 10 % short: with a finite monomer pool the effective rate constant k[S] falls as [S] is consumed, so growth slows and stalls as [S] -> 0, whereas a resupplied pool keeps the exponential going. Dynamic kinetic stability is therefore about how well a system uses the resources available to it to sustain autocatalytic reactions, not about thermodynamic stability.",
+      "solutionSteps": [
+        {"text": "Each replication consumes one S and adds one A, so the total is conserved.", "math": "\\frac{d[A]}{dt} = k[A][S], \\quad \\frac{d[S]}{dt} = -k[A][S] \\quad\\Rightarrow\\quad \\frac{d}{dt}\\left([A]+[S]\\right) = 0, \\quad C = [A]_0 + [S]_0 = 1.001\\times 10^{-3}\\ \\mathrm{mol\\,L^{-1}}"},
+        {"text": "Substitute [S] = C - [A] and integrate by separating variables with u = [A]/(C-[A]).", "math": "\\frac{d[A]}{dt} = k[A](C-[A]) \\Rightarrow \\frac{[A]}{C-[A]} = \\frac{[A]_0}{S_0}\\,\\mathrm{e}^{kCt}, \\quad t = \\frac{1}{kC}\\ln\\left(\\frac{[A]\\left(C-[A]_0\\right)}{[A]_0\\left(C-[A]\\right)}\\right)"},
+        {"text": "Insert numbers: kC and the ratio of the u values give the time.", "math": "\\frac{(5.0\\times 10^{-4})(1.000\\times 10^{-3})}{(1.0\\times 10^{-6})(5.01\\times 10^{-4})} = 998.0, \\quad t = \\frac{\\ln 998.0}{5.005\\times 10^{-4}\\ \\mathrm{s^{-1}}} = 1.38\\times 10^{4}\\ \\mathrm{s} = 3.83\\ \\mathrm{h}"},
+        {"text": "Instantaneous doubling times from the local rate constant k[S].", "math": "t_{1/2} = \\frac{\\ln 2}{k[S]}: \\quad \\frac{0.6931}{0.50 \\times 1.0\\times 10^{-3}} = 1.39\\times 10^{3}\\ \\mathrm{s}\\ (23\\ \\mathrm{min}), \\quad \\frac{0.6931}{0.50 \\times 5.01\\times 10^{-4}} = 2.77\\times 10^{3}\\ \\mathrm{s}\\ (46\\ \\mathrm{min})"},
+        {"text": "Compare with excess substrate: a finite, shrinking resource pool slows the autocatalysis.", "math": "t_{\\mathrm{excess}} = \\frac{\\ln([A]/[A]_0)}{k[S]_0} = \\frac{\\ln 500}{5.0\\times 10^{-4}} = 1.243\\times 10^{4}\\ \\mathrm{s} = 3.45\\ \\mathrm{h} \\;(\\approx 10\\% \\text{ short})"}
+      ],
+      "note": "Trap: dropping the substrate, or holding [S] constant in a closed vessel. The conserved quantity is [A]+[S], the growth is logistic, and the doubling time roughly doubles as the monomer pool halves.",
+      "topicIds": ["origin-of-life"],
+      "formulaIds": ["bio1-f-origin-of-life-autocatalytic-growth"]
+    }
+  ]
+}

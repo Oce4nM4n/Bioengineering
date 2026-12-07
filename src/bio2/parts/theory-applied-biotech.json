@@ -1,0 +1,116 @@
+{
+  "theory": [
+    {
+      "topicId": "applied-biotech",
+      "title": "Cell factories, GMOs and synthetic biology",
+      "blocks": [
+        {
+          "type": "p",
+          "html": "So far the module has only read DNA; here you write it. A <em>cell factory</em> is a host organism — bacterium, yeast or mammalian cell — whose genome is rewritten so that its existing metabolism converts a cheap feedstock into a valuable product. The loop is the module's loop: design the DNA, build it with restriction enzymes, ligase and a plasmid vector (or with CRISPR/Cas), test it in the cell, then scale it up in a fermenter."
+        },
+        {
+          "type": "figure",
+          "html": "<figure><svg viewBox=\"0 0 460 74\" role=\"img\" aria-label=\"Cheap substrate into a vessel of engineered micro-organisms, product out\" style=\"width:100%;height:auto\"><g font-size=\"12\" fill=\"#1d2733\" text-anchor=\"middle\"><rect x=\"2\" y=\"8\" width=\"86\" height=\"34\" rx=\"7\" fill=\"#e8eef4\" stroke=\"#7d8b99\"/><text x=\"45\" y=\"23\">Cheap</text><text x=\"45\" y=\"38\">substrate</text><path d=\"M92 25h30\" stroke=\"#55606b\" stroke-width=\"3\"/><path d=\"M122 19l10 6-10 6z\" fill=\"#55606b\"/><rect x=\"140\" y=\"0\" width=\"112\" height=\"50\" rx=\"9\" fill=\"#4d5c6b\"/><g fill=\"#9fd0ef\"><circle cx=\"168\" cy=\"18\" r=\"8\"/><circle cx=\"192\" cy=\"32\" r=\"8\"/><circle cx=\"218\" cy=\"16\" r=\"8\"/><circle cx=\"234\" cy=\"32\" r=\"8\"/></g><text x=\"196\" y=\"66\">engineered micro-organisms</text><path d=\"M258 25h32\" stroke=\"#55606b\" stroke-width=\"3\"/><path d=\"M290 19l10 6-10 6z\" fill=\"#55606b\"/><rect x=\"308\" y=\"8\" width=\"150\" height=\"34\" rx=\"7\" fill=\"#e8eef4\" stroke=\"#7d8b99\"/><text x=\"383\" y=\"23\">Product</text><text x=\"383\" y=\"38\" font-size=\"11\">insulin, washing enzymes</text></g></svg></figure>",
+          "caption": "The cell-factory flow of slide bio2 p-78. The slide carries no numbers — industrial scale is shown photographically, by a stainless bioreactor with a person for scale and a fermentation hall of tall tanks."
+        },
+        {
+          "type": "p",
+          "html": "Why a cell? A cell is a self-replicating catalyst: once a strain makes insulin, every doubling of the culture doubles the factory as well as the product. The alternative — chemical synthesis, or extraction from animals — needs high-pressure chemistry or an animal supply chain; the slide puts it bluntly: insulin used to be extracted from the pancreas of pigs and human growth hormone from the brains of calves, and now they are made by bacteria. In Denmark this is routine: Novo Nordisk and Novozymes run cell factories for insulin and washing enzymes at tank scale."
+        },
+        {
+          "type": "table",
+          "head": ["Protein", "Produced in", "Treated"],
+          "rows": [
+            ["Insulin", "<em>E. coli</em>", "Diabetes mellitus"],
+            ["Human growth hormone (hGH)", "<em>E. coli</em>", "NGH deficiency in children (as printed)"],
+            ["Various interferons", "<em>E. coli</em>", "Leukaemia, chronic hepatitis C, genital warts, MS"],
+            ["Hirudin", "<em>Saccharomyces cerevisiae</em>", "Thrombosis"],
+            ["Glucagon", "<em>Saccharomyces cerevisiae</em>", "Hypoglycaemia"],
+            ["Hepatitis B surface antigen (HBsAg)", "<em>Saccharomyces cerevisiae</em>", "Component of the hepatitis B vaccine"],
+            ["Factor VIII", "Chinese hamster ovary (CHO) cells", "Haemophilia"],
+            ["Erythropoietin", "CHO cells", "Anaemia"],
+            ["Tissue plasminogen activator (tPA)", "CHO cells", "Heart attacks and strokes"]
+          ],
+          "caption": "Table X.1 (slide bio2 p-79): proteins approved for clinical use made by recombinant DNA, grouped by host — three each from <em>E. coli</em>, <em>S. cerevisiae</em> and CHO cells."
+        },
+        {
+          "type": "note",
+          "title": "Why the host matters",
+          "variant": "deep",
+          "html": "The slide gives the grouping but not the reasoning. <em>E. coli</em> is a bacterium: it grows fast on simple media and will pump out a bacterial protein, but it has no endoplasmic reticulum, no Golgi, and so no glycosylation and no eukaryotic folding or secretion machinery. <em>Saccharomyces cerevisiae</em> is a eukaryote: it folds, glycosylates and secretes, and is still cheap and robust to ferment — hence hirudin, glucagon and HBsAg are made there. CHO cells are mammalian, so their secretory machinery puts human-like sugar chains on the protein, the level demanded by the plasma proteins Factor VIII, erythropoietin and tPA. Host choice follows what the product itself needs."
+        },
+        {
+          "type": "list",
+          "title": "Two transgenic-crop strategies on the slide (bio2 p-80)",
+          "items": [
+            "Golden rice: the grain is engineered to synthesise β-carotene, the vitamin A precursor, in the endosperm, to address vitamin A deficiency, described on the slide as a major issue in Africa and Asia. Three grain close-ups show the colour progression from wild type through Golden rice 1 to Golden rice 2.",
+            "Salt tolerance: increasing salinisation from years of irrigation in dry climates makes it harder to grow crops productively, so there is scope for engineering more salt-tolerant plants.",
+            "The wider case for GM crops: as drought, salinisation, flooding and heat waves make conventional cropping harder, GMOs can add nutritional value and resistance to pests and disease."
+          ]
+        },
+        {
+          "type": "figure",
+          "html": "<figure><svg viewBox=\"0 0 460 82\" role=\"img\" aria-label=\"Golden rice grains from grey-white to orange, and two potted rice plants, the shorter one marked 40%\" style=\"width:100%;height:auto\"><g font-size=\"11\" fill=\"#1d2733\" text-anchor=\"middle\"><ellipse cx=\"42\" cy=\"22\" rx=\"22\" ry=\"12\" fill=\"#dcdcd6\"/><ellipse cx=\"110\" cy=\"22\" rx=\"22\" ry=\"12\" fill=\"#e6bb3a\"/><ellipse cx=\"178\" cy=\"22\" rx=\"22\" ry=\"12\" fill=\"#dd7a1c\"/><text x=\"42\" y=\"50\">Wild type</text><text x=\"110\" y=\"50\">Golden rice 1</text><text x=\"178\" y=\"50\">Golden rice 2</text><g stroke=\"#3f7a34\" stroke-width=\"3\" fill=\"none\"><path d=\"M258 66V20M258 34l-12-10M258 48l12-10M258 60l-10-10\"/></g><text x=\"258\" y=\"78\">tall, dense, green</text><g stroke=\"#c9bd49\" stroke-width=\"3\" fill=\"none\"><path d=\"M350 66V46M350 56l-9-6\"/></g><text x=\"350\" y=\"78\">shorter, sparser</text><text x=\"404\" y=\"36\" font-size=\"14\">40%</text><path d=\"M404 44v14\" stroke=\"#1d2733\" stroke-width=\"2\"/><path d=\"M398 56h12l-6 10z\" fill=\"#1d2733\"/></g></svg></figure>",
+          "caption": "Left: the slide's three grain close-ups on black — grey-white, golden-yellow, orange — labelled Wild type, Golden rice 1, Golden rice 2. Right: the two potted rice plants, a tall dense bright-green plant and a shorter, sparser yellow-green one carrying the slide's only printed number, a 40% arrow pointing at the stunted plant. The slide never says what the 40% measures."
+        },
+        {
+          "type": "list",
+          "title": "Engineered organisms already in commercial products",
+          "items": [
+            "Yeast-produced heme gives the taste of real meat to a plant-derived burger (slide p-81, illustrated with a Danish flag).",
+            "Perfect Day: recombinantly expressed dairy proteins — caseins and whey — sold direct to consumers, with the claim that they can be tailored to be more than real dairy (p-82).",
+            "AgroBrewers: CRISPR-engineered yeast produces the flavour components of hops, giving beer flavour at a lower environmental footprint than hopped beer (p-83).",
+            "Spider silk: recombinantly expressed silk proteins spun as blue filaments and made up into a jacket (p-86)."
+          ]
+        },
+        {
+          "type": "p",
+          "html": "Synthetic biology is where the parts of the cell stop being a description and become a design kit: instead of moving one gene at a time, you assemble many characterised genetic parts into a device, put the device in a cell and read out a product. The applied proof is whole-pathway reconstruction — Zhang et al. (<em>Nature</em> 2022) rebuilt the multi-step enzymatic route to the anti-cancer drug vinblastine, enzyme by enzyme, inside yeast cell factories, turning the plant into a microbial supply chain (DOI 10.1038/s41586-022-05161-3; the slide prints received 12 April 2023, accepted 27 July 2023, published online 18 August 2022, out of order). The slide's scheme is banded — pale blue across the top, pale yellow middle-left, pale pink lower-right, structures linked by enzyme-labelled arrows running both ways — but the compound and enzyme names are too small to read on screen, so only the architecture is legible."
+        },
+        {
+          "type": "list",
+          "title": "The four stacked foundations of synthetic biology (bio2 p-89)",
+          "items": [
+            "Genetic engineering — recombinant DNA, PCR, automated sequencing — under a brace labelled Legacy technologies.",
+            "Automated construction: made-to-order DNA, as a service.",
+            "Standards, like interfaces and APIs: assembly standards, representation standards, modelling standards.",
+            "Abstraction via standard representations: composite devices and modularity, with iGEM's BioBricks as the worked example."
+          ]
+        },
+        {
+          "type": "quote",
+          "html": "In the framework of synthetic biology, biology has thus become an engineering discipline. Thousands of genetic building blocks are now available and can often be combined to produce complex outputs.",
+          "cite": "Speaker notes, slide bio2 p-89, Foundations of Synthetic Biology"
+        },
+        {
+          "type": "details",
+          "title": "Student-scale case: DTU BioBuilders and an engineered Pseudomonas putida",
+          "html": "The team engineered <em>Pseudomonas putida</em> into a biomanufacturer of the siderophore pyoverdine, adding protein engineering of <em>PvdC</em> — the main enzyme of pyoverdine biosynthesis — to improve its thermostability and activity, so the strain turns a waste stream into a high-value product. The slide's flow chart runs left to right in seven stages: a feedstock bale; an arrow marked Purified substrate; a vessel of coloured pellets for Toxic waste preconditioning; a closed green recycling loop back to the next step; a blue fermenter for Degradation and Spilling, with a magnified cell inset; a column of alternating red and blue bands for Product purification; and finally a cluster of Hepatocyte cells. No numbers are printed — the point is the architecture: a designed strain, a re-engineered enzyme and a purification train, all specified as modules that can be swapped."
+        },
+        {
+          "type": "equation",
+          "latex": "P(\\mathrm{ORF}_n) = \\frac{1}{64}\\left(1 - \\frac{3}{64}\\right)^{n-1}\\frac{3}{64}",
+          "caption": "Why an engineered gene must be specified rather than hoped for: the chance that one reading frame yields a genuine n-residue ORF is 1/64 for the ATG start, (1 − 3/64) for each of the n − 1 internal codons and 3/64 for the stop. For n = 30 this is about 1.8 × 10⁻⁴ per position, for n = 300 about 4 × 10⁻¹⁰ — so a 4-million-base-pair bacterial genome contains thousands of chance 30-residue ORFs but essentially none of length 300. Real genes, including synthetic ones, have to be built on purpose."
+        },
+        {
+          "type": "note",
+          "title": "Key idea",
+          "variant": "key",
+          "html": "A cell factory is a cell whose genome has been rewritten so its metabolism runs towards one product: build the gene, host it in a bacterium, yeast or mammalian cell, and let fermentation scale the output. Synthetic biology is the same practice made modular and standardised, so parts, devices and whole pathways can be assembled to order."
+        },
+        {
+          "type": "note",
+          "title": "What the examiner asks",
+          "variant": "exam",
+          "html": "Expect: (i) name the production host for insulin and for Factor VIII and justify the difference; (ii) explain how β-carotene made in the rice endosperm addresses vitamin A deficiency, and why salt tolerance is the other lever; (iii) give the four foundations of synthetic biology and say what standards and abstraction buy you; (iv) explain how a whole natural-product pathway can be rebuilt in yeast and what the vinblastine paper demonstrates; (v) judge the slide evidence — the 40% annotation and the poll percentages are not measurements. Use the module's constants: 4 bases, 64 codons, 3 stop codons, 1/64 for ATG and 3/64 for a stop."
+        },
+        {
+          "type": "note",
+          "title": "Classic mistakes",
+          "variant": "mistake",
+          "html": "<ul><li>Reading the GMO poll's results slide as data: all three options print 86.00% (and all four gene-editing options print 89.89%) although the drawn bar fills are visibly unequal — a Vevox rendering artefact, not a vote share.</li><li>Presenting the 40% arrow on the stunted rice plant as a yield or growth figure; the slide does not say what it measures.</li><li>Saying CHO is simply a newer or better host than <em>E. coli</em>: the choice follows from what the product needs — folding, glycosylation, secretion.</li><li>Conflating strain engineering with germline editing: commercial engineering of yeast for hops, heme or casein is routine, whereas He Jiankui's CCR5-Δ32 embryos (post terminated 21/12/2019, 3 years jail on 30/12/2019) were the ethically blocked case — with the FDA approving the somatic sickle-cell therapies Casgevy and Lyfgenia on 8 December 2023 for patients 12 years and older.</li></ul>"
+        }
+      ]
+    }
+  ]
+}

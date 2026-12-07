@@ -1,0 +1,209 @@
+{
+  "examples": [
+    {
+      "id": "bio6-e-diffusion-and-generative-models-1",
+      "category": "Forward diffusion and the noise-prediction training loss",
+      "title": "Corrupting a fluorescence pixel to level t = 3 and scoring the network",
+      "difficulty": "easy",
+      "prompt": "A diffusion model generates 2D fluorescence images of bacterial colonies on a plate. Pixel intensities are scaled so that clean data have unit variance and pixel values are dimensionless. The noise schedule has three steps: beta_1 = 0.04, beta_2 = 0.06, beta_3 = 0.10. A clean pixel has value x_0 = 1.5. The training draw at level t = 3 uses the standard-normal noise epsilon = 0.5. The trained network returns a predicted noise epsilon_theta = 0.35 for that noised pixel. (a) Find the noised pixel value x_3 at level 3. (b) Find the squared training loss for this pixel. (c) Find the model's clean-pixel estimate x_0_hat from x_3 and the predicted noise, and state how far it sits from the true x_0.",
+      "given": [
+        "beta_1 = 0.04, beta_2 = 0.06, beta_3 = 0.10 (dimensionless noise-variance schedule)",
+        "clean pixel x_0 = 1.5 (dimensionless, unit-variance scaled intensity)",
+        "true noise draw epsilon = 0.5 (standard normal, dimensionless)",
+        "network output epsilon_theta = 0.35 (dimensionless, predicted noise)",
+        "target noise level t = 3 (timestep index, dimensionless)"
+      ],
+      "recognise": "A beta schedule plus 'corrupt to level t', 'noised pixel' or 'closed form' signals the t-step forward diffusion; if the question also asks what the network predicts or for a squared error, it is the noise-prediction training loss.",
+      "concepts": [
+        "closed-form t-step Gaussian corruption",
+        "cumulative signal factor bar alpha_t = product of (1 - beta_s)",
+        "network predicts the added noise, not the image",
+        "MSE training loss on the noise",
+        "inverting the corruption to estimate x_0"
+      ],
+      "steps": [
+        {
+          "text": "Build the cumulative signal factor by multiplying the per-step survival factors; the t-step form is a product of (1 - beta_s), not of alpha_s.",
+          "math": "\\bar\\alpha_1 = 1-\\beta_1 = 0.96,\\quad \\bar\\alpha_2 = 0.96\\times 0.94 = 0.9024,\\quad \\bar\\alpha_3 = 0.9024\\times 0.90 = 0.81216"
+        },
+        {
+          "text": "Take the square roots of the signal and noise factors: the signal is scaled by sqrt(bar alpha) and the noise by sqrt(1 - bar alpha).",
+          "math": "\\sqrt{\\bar\\alpha_3} = 0.90120,\\qquad \\sqrt{1-\\bar\\alpha_3} = \\sqrt{0.18784} = 0.43341"
+        },
+        {
+          "text": "Corrupt the clean pixel in one shot. Because every step is Gaussian, t steps compose into a single draw, so no step-by-step simulation is needed.",
+          "math": "x_3 = 0.90120\\times 1.5 + 0.43341\\times 0.5 = 1.35180 + 0.21670 = 1.56850"
+        },
+        {
+          "text": "Score the network: the loss is the squared error between the noise that was actually added and the noise the network claims was added.",
+          "math": "\\mathcal{L} = (\\epsilon-\\epsilon_\\theta)^2 = (0.5-0.35)^2 = 0.0225"
+        },
+        {
+          "text": "Invert the corruption with the predicted noise to get the clean-pixel estimate used during sampling.",
+          "math": "\\hat{x}_0 = \\frac{x_3-\\sqrt{1-\\bar\\alpha_3}\\,\\epsilon_\\theta}{\\sqrt{\\bar\\alpha_3}} = \\frac{1.56850-0.43341\\times 0.35}{0.90120} = \\frac{1.41681}{0.90120} = 1.57214"
+        },
+        {
+          "text": "Read off the error: the estimate overshoots the true pixel, and the overshoot equals the noise error rescaled into pixel space.",
+          "math": "\\hat{x}_0-x_0 = \\sqrt{\\frac{1-\\bar\\alpha_3}{\\bar\\alpha_3}}\\,(\\epsilon-\\epsilon_\\theta) = 0.48092\\times 0.15 = 0.07214"
+        }
+      ],
+      "answer": "x_3 = 1.569 dimensionless; squared loss L = 0.0225 dimensionless^2; clean-pixel estimate x_0_hat = 1.572, i.e. 0.072 above the true x_0 = 1.500",
+      "units": "dimensionless (unit-variance scaled pixel intensity)",
+      "verification": [
+        "The two weights partition the variance exactly: 0.90120^2 + 0.43341^2 = 0.81216 + 0.18784 = 1.00000, so nothing is left over between signal and noise.",
+        "Back-substitution: rebuilding x_3 from the step-5 estimate and the PREDICTED noise, sqrt(0.81216) x 1.57214 + sqrt(0.18784) x 0.35 = 1.41681 + 0.15169 = 1.56850, reproduces the value from step 3.",
+        "Signal-to-noise ratio at level 3 is bar alpha/(1-bar alpha) = 0.81216/0.18784 = 4.32, i.e. mostly signal with modest grain, as expected for an intermediate diffusion level.",
+        "Magnitude sanity: the noise contribution to the pixel is 0.2167, about 14 percent of the clean value 1.5 - the right order for a mid-level corruption of unit-variance data."
+      ],
+      "commonMistakes": [
+        "Using the single-step factor alpha_t = 1 - beta_t instead of the cumulative sqrt(bar alpha_t); at large t the signal must vanish, which only the cumulative product reproduces.",
+        "Building bar alpha as a product of alpha_s rather than of (1 - beta_s), or taking the square root before multiplying instead of after.",
+        "Reading the network output as the predicted image x_0; it predicts the added noise, so the loss is a noise-space MSE."
+      ],
+      "alternatives": [
+        "Factor the closed form so the signal-to-noise ratio shows up inside the bracket: x_3 = sqrt(bar alpha_3)[x_0 + sqrt((1-bar alpha_3)/bar alpha_3) epsilon] = 0.90120[1.5 + 0.48092 x 0.5] = 1.56850.",
+        "Work in pixel space instead: the noise-space error maps to a pixel error of sqrt((1-bar alpha_3)/bar alpha_3) times the noise error, giving 0.07214 directly without recomputing x_3."
+      ],
+      "topicIds": ["diffusion-and-generative-models"],
+      "formulaIds": ["bio6-f-diffusion-and-generative-models-forward-diffusion"]
+    },
+    {
+      "id": "bio6-e-diffusion-and-generative-models-2",
+      "category": "Reverse (denoising) step and the clean-structure estimate",
+      "title": "One reverse step: from a noised coordinate to a less-noisy coordinate",
+      "difficulty": "medium",
+      "prompt": "A diffusion model generates backbone coordinates of a protein binder for a toxin target; coordinates are scaled so that x_0 is dimensionless with unit variance. The schedule has two steps: beta_1 = 0.10 and beta_2 = 0.20, so alpha_2 = 0.80, bar alpha_1 = 0.90 and bar alpha_2 = 0.72. A clean coordinate x_0 = 2.0 was corrupted at level 2 with the standard-normal draw epsilon = 1.1, and the denoiser given that sample returns epsilon_theta = 0.6. (a) Find the current sample x_2. (b) Find the clean-structure estimate x_0_hat that the self-conditioning loop feeds back. (c) Take one reverse step with sigma_t = sqrt(beta_2) and the fresh draw z = -0.5; find x_1. (d) What would x_1 be if the sampler added no fresh randomness (z = 0)?",
+      "given": [
+        "beta_1 = 0.10, beta_2 = 0.20 (dimensionless noise-variance schedule)",
+        "alpha_2 = 0.80, bar alpha_1 = 0.90, bar alpha_2 = 0.72 (dimensionless cumulative factors)",
+        "clean coordinate x_0 = 2.0 (dimensionless, unit-variance scaled coordinate)",
+        "true noise draw epsilon = 1.1 and network output epsilon_theta = 0.6 (dimensionless, standard normal)",
+        "sigma_t = sqrt(beta_2) and fresh draw z = -0.5 (dimensionless)"
+      ],
+      "recognise": "Mentions of x_t, a reverse or denoising step, predicted noise and a fresh draw z mark the generative loop running from noise back to the sample; a request for the x_0 estimate marks the self-conditioning shortcut.",
+      "concepts": [
+        "reverse step: subtract predicted noise, rescale by 1/sqrt(alpha_t), add fresh randomness",
+        "x_0 prediction as the self-conditioning feedback",
+        "sigma_t as the step noise scale",
+        "DDIM-style deterministic step with z = 0"
+      ],
+      "steps": [
+        {
+          "text": "Write down the cumulative factors and the one-step factor that the reverse formula needs.",
+          "math": "\\bar\\alpha_1 = 1-0.10 = 0.90,\\quad \\bar\\alpha_2 = 0.90\\times 0.80 = 0.72,\\quad \\alpha_2 = 1-\\beta_2 = 0.80"
+        },
+        {
+          "text": "Take the roots needed later: the signal and noise weights of the forward form, the rescaling factor of the reverse step and the step noise scale.",
+          "math": "\\sqrt{\\bar\\alpha_2} = 0.84853,\\quad \\sqrt{1-\\bar\\alpha_2} = \\sqrt{0.28} = 0.52915,\\quad \\sqrt{\\alpha_2} = 0.89443,\\quad \\sigma_2 = \\sqrt{\\beta_2} = 0.44721"
+        },
+        {
+          "text": "Rebuild the current sample from the clean coordinate and the true draw; this is the state the denoiser sees.",
+          "math": "x_2 = \\sqrt{0.72}\\,x_0 + \\sqrt{0.28}\\,\\epsilon = 0.84853\\times 2.0 + 0.52915\\times 1.1 = 1.69706 + 0.58207 = 2.27912"
+        },
+        {
+          "text": "Invert the corruption with the predicted noise to get the clean-structure estimate; this is the X_0 that RoseTTAFold-style guidance and self-conditioning use.",
+          "math": "\\hat{x}_0 = \\frac{x_2-\\sqrt{1-\\bar\\alpha_2}\\,\\epsilon_\\theta}{\\sqrt{\\bar\\alpha_2}} = \\frac{2.27912-0.52915\\times 0.6}{0.84853} = \\frac{1.96163}{0.84853} = 2.31180"
+        },
+        {
+          "text": "Run one reverse step: subtract the predicted noise with weight beta_t/sqrt(1-bar alpha_t), divide by sqrt(alpha_t), then add the fresh randomness.",
+          "math": "x_1 = \\frac{1}{\\sqrt{\\alpha_2}}\\left(x_2-\\frac{\\beta_2}{\\sqrt{1-\\bar\\alpha_2}}\\epsilon_\\theta\\right)+\\sigma_2 z = \\frac{2.27912-0.37796\\times 0.6}{0.89443} + 0.44721\\times(-0.5) = \\frac{2.05234}{0.89443} - 0.22361 = 2.07098"
+        },
+        {
+          "text": "Drop the fresh draw for a deterministic sampler: only the random term disappears.",
+          "math": "x_1(z=0) = 2.29459,\\qquad x_1 - x_1(z=0) = \\sigma_2 z = -0.22361"
+        }
+      ],
+      "answer": "x_2 = 2.279 dimensionless; x_0 estimate = 2.312; one reverse step x_1 = 2.071 with z = -0.5, or 2.295 for a deterministic (z = 0) step",
+      "units": "dimensionless (unit-variance scaled coordinate)",
+      "verification": [
+        "Perfect-prediction check: with epsilon_theta = epsilon = 1.1 the same bracket returns 2.08330, which equals the true posterior mean q(x_1 given x_2, x_0) = [sqrt(bar alpha_1) beta_2 x_0 + sqrt(alpha_2)(1-bar alpha_1) x_2]/(1-bar alpha_2) = 2.08330, so the formula is implemented correctly; the 0.2113 gap is purely the noise error scaled by (beta_2/sqrt(1-bar alpha_2))/sqrt(alpha_2) = 0.42258.",
+        "Direction check: the signal fraction rises from sqrt(bar alpha_2) = 0.84853 to sqrt(bar alpha_1) = 0.94868, and the sample moved from x_2 = 2.2791 to x_1 = 2.0710, i.e. 0.071 from the true x_0 = 2.0 compared with 0.279 before the step.",
+        "Dimension and magnitude check: everything is dimensionless, and the fresh-noise term sigma_2|z| = 0.44721 x 0.5 = 0.22361 is the right size for beta_2 = 0.20, whose standard deviation is sqrt(0.20) = 0.447.",
+        "Removing z changes the step by exactly 0.22361 and makes the chain reproducible; the leftover bracket 2.05234 is NOT x_1, because the 1/sqrt(alpha_2) prefactor is still required."
+      ],
+      "commonMistakes": [
+        "Running the chain in the wrong direction, corrupting x_0 further instead of denoising x_2 toward x_1.",
+        "Dropping the 1/sqrt(alpha_2) prefactor, which gives 2.052 instead of 2.071.",
+        "Forgetting the sigma_t z term, so the sampler looks deterministic and two runs give identical output.",
+        "Treating epsilon_theta as the predicted structure; the network predicts noise, not coordinates."
+      ],
+      "alternatives": [
+        "Substitute the forward closed form into the reverse step and simplify: x_1 = sqrt(bar alpha_2/alpha_2) x_0 + [sqrt(1-bar alpha_2)/sqrt(alpha_2)][epsilon - beta_2 epsilon_theta/(1-bar alpha_2)] + sigma_2 z = 0.94868 x 2.0 + 0.59161 x 0.67143 - 0.22361 = 2.07098.",
+        "The strict DDIM update written on the predicted clean structure, x_{t-1} = sqrt(bar alpha_{t-1}) x_0_hat + sqrt(1-bar alpha_{t-1}) epsilon_theta = 0.94868 x 2.31180 + 0.31623 x 0.6 = 2.38291, is a different deterministic sampler (not the posterior mean) and gives a slightly larger step than z = 0 in the DDPM form."
+      ],
+      "topicIds": ["diffusion-and-generative-models"],
+      "formulaIds": [
+        "bio6-f-diffusion-and-generative-models-forward-diffusion",
+        "bio6-f-diffusion-and-generative-models-reverse-step"
+      ]
+    },
+    {
+      "id": "bio6-e-diffusion-and-generative-models-3",
+      "category": "RFdiffusion design planning: conditioning regime and compute budget",
+      "title": "Budgeting an RFdiffusion binder campaign against a 1-month wet-lab window",
+      "difficulty": "medium",
+      "prompt": "A team uses RFdiffusion to design binders for a snake-venom toxin. Each candidate design is an independent run: one Gaussian start point N(0,1), T = 200 reverse denoising steps, and at every step one call to the denoising network (1.5 s per call) plus one RoseTTAFold call that supplies the self-conditioning guidance (6.0 s per call). The campaign must produce 500 candidates, and the cluster has 8 GPUs that run in parallel with perfect scaling. (a) Which RFdiffusion conditioning regime applies and what must be supplied? (b) How many denoiser calls and RoseTTAFold calls does one design need, and how long does one design take? (c) What is the total compute for the campaign in hours and in GPU-days, and how long does the campaign take on 8 GPUs? (d) The traditional hybridoma route takes 6 months and the design-and-express route 1 month: by what factor is the de novo route faster, and what fraction of the 1-month window does the diffusion compute consume?",
+      "given": [
+        "T = 200 reverse denoising steps per design (dimensionless count)",
+        "N = 500 candidate designs (dimensionless count)",
+        "denoiser call time = 1.5 s, RoseTTAFold call time = 6.0 s (per call, one of each per step)",
+        "G = 8 GPUs in parallel with perfect scaling (dimensionless count)",
+        "hybridoma route = 6 months, design-and-express route = 1 month (elapsed time)"
+      ],
+      "recognise": "A step count T, a number of designs N, seconds per network call and per structure-prediction call and a GPU count identify a compute-budget question for a guided diffusion run; the 6-months-versus-1-month pair identifies the de novo design speed-up.",
+      "concepts": [
+        "RoseTTAFold guidance applied at every reverse step",
+        "self-conditioning: the predicted X_0 is re-noised and fed back",
+        "binder design as a conditioning regime (Binding Target)",
+        "GPU-hour budgeting of a generative campaign",
+        "de novo design versus hybridoma discovery"
+      ],
+      "steps": [
+        {
+          "text": "Classify the task: a binder is generated for a given target structure, so the conditioning regime is Binder design and the object supplied is the Binding Target. Each candidate needs its own Gaussian start point.",
+          "math": "X_T \\sim \\mathcal{N}(0,1),\\qquad \\text{one Gaussian start point per candidate design}"
+        },
+        {
+          "text": "Count the model calls: one denoiser call and one RoseTTAFold call per step, because the guidance is applied at every step and not as a final filter.",
+          "math": "n_{\\text{denoiser}} = T = 200,\\qquad n_{\\text{RF}} = T = 200"
+        },
+        {
+          "text": "Add the two call times to get the cost of one step, then multiply by the step count to get the wall-clock time of one design.",
+          "math": "\\tau_{\\text{design}} = 200\\times(1.5+6.0)\\,\\mathrm{s} = 1500\\,\\mathrm{s} = 25\\,\\mathrm{min}"
+        },
+        {
+          "text": "Scale to the whole campaign: every design costs the same, so multiply by the number of candidates.",
+          "math": "\\tau_{\\text{campaign}} = 500\\times 1500\\,\\mathrm{s} = 750000\\,\\mathrm{s} = 208.33\\,\\mathrm{h} = 8.68\\ \\text{GPU-days}"
+        },
+        {
+          "text": "Split the work over the parallel GPUs; with perfect scaling the wall-clock time is the serial time divided by the GPU count.",
+          "math": "\\tau_{8} = \\frac{750000}{8}\\,\\mathrm{s} = 93750\\,\\mathrm{s} = 26.04\\,\\mathrm{h} = 1.09\\ \\text{days}"
+        },
+        {
+          "text": "Compare with the wet-lab timeline: the de novo route is six times faster in elapsed project time, and the diffusion compute is only a small slice of the one-month window.",
+          "math": "\\frac{6\\ \\text{months}}{1\\ \\text{month}} = 6,\\qquad \\frac{26.04\\,\\mathrm{h}}{30\\times 24\\,\\mathrm{h}} = 0.036"
+        }
+      ],
+      "answer": "Binder design with a Binding Target supplied; 200 denoiser calls and 200 RoseTTAFold calls per design (25 min per design, 400 calls); campaign = 200000 model calls = 208.3 GPU-hours = 8.68 GPU-days, which on 8 GPUs takes 26.0 h (1.09 days); the de novo route is 6x faster in elapsed time and the diffusion compute uses only 3.6 percent of the 1-month (720 h) window",
+      "units": "GPU-hours and GPU-days (call counts dimensionless)",
+      "verification": [
+        "Multiply the parallel and serial numbers back: 8 GPUs x 26.04 h = 208.3 h, and 8.68 GPU-days x 24 h = 208.3 h, so the parallel split is consistent with the serial budget.",
+        "Cost split: RoseTTAFold is 6.0 s of the 7.5 s step, i.e. 80 percent of the compute, matching the design principle that the structure predictor guides every single step rather than only filtering the final structure.",
+        "Scale sanity: 26 h of compute against a 30-day (720 h) expression-and-screening window is 3.6 percent, so the bottleneck is the wet lab, not the diffusion - the plausible planning conclusion behind a 6-month-to-1-month de novo speed-up.",
+        "Order-of-magnitude sanity: 100000 calls per model across the campaign is small work for a GPU cluster, yet it replaces an immunisation-plus-hybridoma workflow lasting 6 months, i.e. months of bench time are exchanged for hours of compute."
+      ],
+      "commonMistakes": [
+        "Counting one RoseTTAFold call per design instead of one per denoising step; guidance at every step means 200 calls per design, so the cost is underestimated 200-fold.",
+        "Forgetting the number of steps or the number of designs, quoting the cost of a single design or of a single step as the campaign budget.",
+        "Reading the 6-months-versus-1-month pair as a 6x gain in compute; it is a gain in elapsed project time, and diffusion compute is a small part of that month.",
+        "Forgetting that the 8 GPUs split the campaign only if the designs are independent runs, each with its own Gaussian start point."
+      ],
+      "alternatives": [
+        "Budget from the per-step cost instead: 7.5 s per step x 200 steps = 1500 s per design; x 500 designs = 750000 s; divide by 8 and by 3600 s per hour to get 26.04 h.",
+        "Switch to a 50-step DDIM sub-sequence: 50 x 7.5 = 375 s per design, 187500 s for the campaign = 52.08 h, and 6.51 h on 8 GPUs - a 4x cut in wall-clock time bought at the cost of sample diversity."
+      ],
+      "topicIds": ["diffusion-and-generative-models"],
+      "formulaIds": ["bio6-f-diffusion-and-generative-models-reverse-step"]
+    }
+  ]
+}

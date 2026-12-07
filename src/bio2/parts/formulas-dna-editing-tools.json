@@ -1,0 +1,87 @@
+{
+"formulas": [
+{
+"id": "bio2-f-dna-editing-tools-crispr-guide-specificity",
+"name": "Chance that a guide RNA plus PAM matches a random site",
+"priority": "high",
+"latex": "p_{\\mathrm{match}} = \\left(\\frac{1}{4}\\right)^{n_{\\mathrm{g}}}\\left(\\frac{1}{4}\\right)^{n_{\\mathrm{PAM}}} = 4^{-(n_{\\mathrm{g}}+n_{\\mathrm{PAM}})} = 2^{-2(n_{\\mathrm{g}}+n_{\\mathrm{PAM}})} \\approx 6 \\cdot 10^{-14}",
+"summary": "Probability a random genome position carries both the guide-matching protospacer and the adjacent PAM.",
+"variables": [
+{"symbol": "p_{\\mathrm{match}}", "name": "Probability of a perfect match", "unit": "1", "description": "Chance a genome position is a protospacer-plus-PAM target."},
+{"symbol": "n_{\\mathrm{g}}", "name": "Protospacer length", "unit": "1", "description": "Bases the guide pairs with; 20 nt for SpCas9."},
+{"symbol": "n_{\\mathrm{PAM}}", "name": "PAM length", "unit": "1", "description": "PAM length; 2 for the NGG PAM of SpCas9."},
+{"symbol": "4", "name": "Possible bases", "unit": "1", "description": "A, T, G, C equally likely; one position matches with p = 1/4."},
+{"symbol": "2", "name": "Bits per nucleotide", "unit": "1", "description": "log2 of 4; a 20-nt guide alone gives 40 bits."},
+{"symbol": "6 \\cdot 10^{-14}", "name": "Value for a 20-nt guide with NGG PAM", "unit": "1", "description": "Rounded 4^-22 = 2^-44 from the lecture."}
+],
+"whenToUse": "How specific a guide is, why Cas9 finds one site, how many perfect off-target matches a genome holds.",
+"recognise": ["\"how specific\" or \"probability of hitting a random site\"", "\"off-target\" risk of a guide RNA"],
+"rearrangements": [
+{"for": "n_{\\mathrm{g}}", "latex": "n_{\\mathrm{g}} = \\frac{\\ln\\left(1 / p_{\\mathrm{match}}\\right)}{\\ln 4} - n_{\\mathrm{PAM}}", "note": "Guide length needed to reach a target probability."},
+{"for": "n_{\\mathrm{PAM}}", "latex": "n_{\\mathrm{PAM}} = \\frac{\\ln\\left(1 / p_{\\mathrm{match}}\\right)}{\\ln 4} - n_{\\mathrm{g}}", "note": "Same calculation solved for the PAM length."}
+],
+"assumptions": [
+"Genome is random: each base independently A, T, G or C with p = 1/4.",
+"All n_g + n_PAM positions match exactly; the PAM sits 3-prime of the protospacer.",
+"One guide only; several guides multiply the possible sites.",
+"Ideal limit: mismatches in the PAM-distal half are tolerated, so real specificity is worse."
+],
+"workedExample": {
+"question": "A haploid human genome is 3 x 10^9 bp. With a 20-nt guide and an NGG PAM, how many perfect-match sites does the guide have?",
+"steps": [
+"Step 1: specified positions = 20 + 2 = 22.",
+"Step 2: p_match = 4^-22 = 2^-44 = 1 / 17592186044416 = 5.68 x 10^-14 (lecture rounds to 6 x 10^-14).",
+"Step 3: 3 x 10^9 x 5.68 x 10^-14 = 1.7 x 10^-4 matching sites.",
+"Step 4: far below 1, so a perfect match is unique; off-targets come from tolerated mismatches."
+],
+"answer": "About 1.7 x 10^-4 perfect-match sites per haploid genome, essentially only the intended target."
+},
+"commonMistakes": [
+"Using 20 positions instead of 22, forgetting the PAM and inflating the probability 16-fold.",
+"Reading 2^-44 as the chance of a mismatch; it is the chance of hitting a random site, while real off-target cuts come from tolerated mismatches.",
+"Counting NGG as two arbitrary bases (the lecture's 4^-22); only the first PAM base is random, so the strict count is 4^-21 = 2^-42."
+],
+"topicIds": ["dna-editing-tools"]
+},
+{
+"id": "bio2-f-dna-editing-tools-restriction-site-frequency",
+"name": "Expected number of restriction sites in a random DNA sequence",
+"priority": "medium",
+"latex": "N_{\\mathrm{sites}} \\approx \\frac{N}{4^{n}}",
+"summary": "Expected number of recognition sites for a type-II restriction enzyme in a random DNA sequence of length N.",
+"variables": [
+{"symbol": "N", "name": "Length of the DNA searched", "unit": "1", "description": "Base pairs scanned for the recognition site."},
+{"symbol": "n", "name": "Recognition sequence length", "unit": "1", "description": "Bases the enzyme needs in a row; 6 for BamHI (GGATCC) and HindIII (AAGCTT)."},
+{"symbol": "N_{\\mathrm{sites}}", "name": "Expected number of cut sites", "unit": "1", "description": "Mean count of places where the enzyme cuts."},
+{"symbol": "4", "name": "Possible bases", "unit": "1", "description": "A, T, G, C equally likely; one position matches with p = 1/4."}
+],
+"whenToUse": "How often a restriction enzyme cuts a genome, or how long a stretch of DNA must be to hold one site (4096 bp for a 6-cutter).",
+"recognise": ["\"how many sites\" or \"how often does this enzyme cut\"", "\"once every ... bp\" for a 6-base recognition sequence"],
+"rearrangements": [
+{"for": "n", "latex": "n = \\frac{\\ln\\left(N / N_{\\mathrm{sites}}\\right)}{\\ln 4}", "note": "Bases needed to cut on average once every N/N_sites bp."},
+{"for": "N", "latex": "N = N_{\\mathrm{sites}} \\cdot 4^{n}", "note": "Sequence length giving a chosen expected number of sites."},
+{"for": "4^{n}", "latex": "4^{n} = \\frac{N}{N_{\\mathrm{sites}}}", "note": "The bp-per-site spacing quoted in the lecture."}
+],
+"assumptions": [
+"Sequence is random: each base independently A, T, G or C with p = 1/4.",
+"The enzyme needs exactly n bases in a row; a type-II 6-cutter has n = 6.",
+"Real genomes are not random, so vectors carry one chosen site in an MCS."
+],
+"workedExample": {
+"question": "A 100 000 bp bacterial chromosome is searched for BamHI sites (GGATCC, a 6-cutter). How many cut sites are expected?",
+"steps": [
+"Step 1: n = 6, so 4^6 = 4096 and the chance of a match at any position is 1/4096.",
+"Step 2: N_sites = N / 4^n = 100 000 / 4096 = 24.4.",
+"Step 3: about 24 sites."
+],
+"answer": "About 24 BamHI sites (expected 24.4) in a 100 000 bp chromosome."
+},
+"commonMistakes": [
+"Answering 4096 sites: 4^n is bp per site, not the number of sites.",
+"Expecting a fixed count; the number of sites scales linearly with N.",
+"Treating the rule of thumb as exact for a real, biased genome."
+],
+"topicIds": ["dna-editing-tools"]
+}
+]
+}

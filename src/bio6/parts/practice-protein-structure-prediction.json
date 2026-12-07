@@ -1,0 +1,129 @@
+{
+  "practice": [
+    {
+      "id": "bio6-q-protein-structure-prediction-1",
+      "question": "A blind CASP model was submitted for a target of 14 residues. After superposition on the experimental structure the per-residue displacements were, in order for r1 to r14: 0.4, 1.6, 2.2, 3.9, 0.9, 5.5, 7.8, 1.1, 4.4, 3.4, 9.6, 0.6, 6.2 and 2.0 angstrom. (a) Compute the GDT score of the model. (b) Where does that score sit on the CASP benchmark: inside the flat 30-41 GDT band of CASP7 (2006) to CASP12 (2016), just under AlphaFold's about 57 GDT at CASP13 (2018), or near AlphaFold2's about 87 GDT at CASP14 (2020)?",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "GDT = 55.36 out of 100 (55.4 GDT points): far above the flat 30-41 band of CASP7-CASP12, just below AlphaFold's about 57 GDT at CASP13, far below AlphaFold2's about 87 GDT at CASP14.",
+      "solutionSteps": [
+        {
+          "text": "Count the four nested shells: d = 1 angstrom takes residues 1, 5, 12 (0.4, 0.9, 0.6); d = 2 adds 2, 8, 14 (1.6, 1.1, 2.0, exactly on the threshold so it counts); d = 4 adds 3, 4, 10 (2.2, 3.9, 3.4); d = 8 adds 6, 7, 9, 13 (5.5, 7.8, 4.4, 6.2). Only residue 11 (9.6) is outside every shell.",
+          "math": "n_1=3,\\ n_2=6,\\ n_4=9,\\ n_8=13,\\qquad P_1=21.43\\%,\\ P_2=42.86\\%,\\ P_4=64.29\\%,\\ P_8=92.86\\%"
+        },
+        {
+          "text": "Average the four shell percentages; cross-check with the counting route, which must agree exactly.",
+          "math": "\\mathrm{GDT}=\\frac{21.43+42.86+64.29+92.86}{4}=\\frac{221.44}{4}=55.36=\\frac{3+6+9+13}{4\\times 14}\\times 100"
+        },
+        {
+          "text": "Place it on the benchmark.",
+          "math": "30<55.36<57<87"
+        }
+      ],
+      "note": "Trap: GDT is the mean of four nested threshold counts, not an RMSD and not the sum of the four percentages (which would give 221.4, an impossible score).",
+      "topicIds": [
+        "protein-structure-prediction"
+      ],
+      "formulaIds": [
+        "bio6-f-protein-structure-prediction-gdt-score"
+      ]
+    },
+    {
+      "id": "bio6-q-protein-structure-prediction-2",
+      "question": "A gene has a coding region of 543 nucleotides that ends in one stop codon, read in the standard genetic code. (a) How many residues does the protein have, and how many different proteins of that length can the code spell? (b) If folding were attempted by exhaustive search over the roughly three accessible (phi, psi) backbone basins per residue, evaluated at 1 nanosecond per conformation, how many conformations must be searched and how long would that take, in years and as a multiple of the age of the universe (1.38e10 years)?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "180 residues; about 1.53e234 different proteins of that length; about 7.61e85 backbone conformations per protein, needing about 2.41e69 years at 1 nanosecond per conformation, roughly 1.75e59 times the age of the universe.",
+      "solutionSteps": [
+        {
+          "text": "Codons from nucleotides, minus the stop codon, give the chain length.",
+          "math": "n=\\frac{543}{3}-1=180\\ \\text{residues}"
+        },
+        {
+          "text": "20^n sequences (different proteins) against 3^n conformations (foldings of one protein); take log10 of each.",
+          "math": "N_{\\mathrm{seq}}=20^{180},\\ \\log_{10}=180\\times 1.30103=234.19\\Rightarrow 1.53\\times 10^{234};\\qquad N_{\\mathrm{conf}}=3^{180},\\ \\log_{10}=180\\times 0.47712=85.88\\Rightarrow 7.61\\times 10^{85}"
+        },
+        {
+          "text": "Multiply by 1 nanosecond = 1.0e-9 s per conformation, then convert to years (1 year = 3.156e7 s).",
+          "math": "t=7.61\\times 10^{85}\\times 1.0\\times 10^{-9}\\ \\mathrm{s}=7.61\\times 10^{76}\\ \\mathrm{s}=\\frac{7.61\\times 10^{76}}{3.156\\times 10^{7}}=2.41\\times 10^{69}\\ \\mathrm{yr}"
+        },
+        {
+          "text": "Compare with the age of the universe, 1.38e10 years: brute force is about 10^59 universes long (Levinthal's paradox), so the search had to be replaced, not accelerated.",
+          "math": "\\frac{2.41\\times 10^{69}}{1.38\\times 10^{10}}=1.75\\times 10^{59}"
+        }
+      ],
+      "note": "Trap: 20^n counts different proteins, 3^n counts the foldings of one protein; swapping the exponents, or forgetting the stop codon, is the standard error.",
+      "topicIds": [
+        "protein-structure-prediction"
+      ],
+      "formulaIds": [
+        "bio6-f-protein-structure-prediction-sequence-and-conformation-space"
+      ]
+    },
+    {
+      "id": "bio6-q-protein-structure-prediction-3",
+      "question": "Explain the mechanism behind AlphaFold's success. Your answer must cover: (i) why folding by brute force was hopeless - the kind of energetic terms involved and how the conformational space grows; (ii) why the six rounds CASP7 (2006) to CASP12 (2016) stayed inside the flat 30-41 GDT band despite a decade of physics-based methods, template search and faster computers; (iii) what self-attention contributes that a purely local model cannot give; and (iv) two things that AlphaFold2's about 87 GDT at CASP14 (2020) does NOT imply.",
+      "type": "Explanation",
+      "difficulty": "medium",
+      "answer": "The native fold minimises a total energy whose decisive terms are non-local, so the conformational space grows as about 3^n and brute force outlasts the universe; the pre-2018 methods only re-searched that space with heuristics limited by known templates, hence the flat 30-41 GDT band from 2006 to 2016. Self-attention lets every residue read every other position, so long-range contacts are represented directly instead of searched for, and AlphaFold2 reached about 87 GDT at CASP14. It does not mean folding is simple (the space is unchanged; only the enumeration was replaced by a learned map) and it does not mean physics is obsolete (it is learned implicitly from data).",
+      "solutionSteps": [
+        {
+          "text": "The native fold minimises an energy whose decisive terms are non-local, and each residue has only about three backbone basins, so the space grows exponentially.",
+          "math": "E=E_{\\mathrm{local}}+E_{\\mathrm{nonlocal}},\\qquad N_{\\mathrm{conf}}(n)\\approx 3^{\\,n},\\qquad t_{\\mathrm{brute}}=3^{\\,n}t_{\\mathrm{step}}"
+        },
+        {
+          "text": "The plateau: template search can only copy folds already known, and energy funnels or Monte Carlo only re-search the same space with a better heuristic. No new information entered the pipeline.",
+          "math": "\\text{CASP7}\\to\\text{CASP12}:\\ 34,\\ 41,\\ 34,\\ 30,\\ 30,\\ 41\\ \\mathrm{GDT}\\ \\Rightarrow\\ \\text{no sustained gain in 10 years}"
+        },
+        {
+          "text": "Self-attention lets each residue read every other position, so a residue pair at any sequence separation is coupled directly - exactly the non-local term the energy function needs, and out of reach for a local-window model.",
+          "math": "\\mathrm{Attn}(i)=\\sum_{j}w_{ij}\\,V_j,\\qquad w_{ij}\\ \\text{free for any }|i-j|"
+        },
+        {
+          "text": "Two things the result does not imply: not that folding is simple (the space is unchanged; only the enumeration was replaced by a learned map), and not that physics is obsolete (it is learned implicitly from data). It also does not imply that sequences lack the information to fix the fold. Step sizes: AlphaFold about 57, AlphaFold2 about 87, about 13 points left to the 100 ceiling; values read off gridlines, so approximate.",
+          "math": "f:\\text{sequence}\\to\\text{structure}\\ \\text{learned}\\ \\text{replaces}\\ \\text{enumeration of }3^{\\,n}\\ \\text{conformations};\\qquad 57-41=16,\\ 87-57=30,\\ 100-87=13"
+        }
+      ],
+      "note": "Trap: 'folding turned out to be simple' and 'physics-based simulation is now useless' are both wrong; sequences do determine the fold.",
+      "topicIds": [
+        "protein-structure-prediction"
+      ],
+      "formulaIds": [
+        "bio6-f-protein-structure-prediction-gdt-score",
+        "bio6-f-protein-structure-prediction-sequence-and-conformation-space"
+      ]
+    },
+    {
+      "id": "bio6-q-protein-structure-prediction-4",
+      "question": "An AlphaFold-style model of a 240-residue protein is deposited in the AlphaFold Protein Structure Database. Its pLDDT profile is: 120 residues above 90, 70 residues in the 70-90 band, 30 residues in the 50-70 band and 20 residues below 50. Its PAE matrix shows a dark green main diagonal inside each of two blocks of about 120 residues, but the off-diagonal region between the two blocks is pale. Compared with the experimental structure released later, the model scores GDT 61. (a) What percentage of the chain lies in the confident-or-better region (pLDDT above 70) and what percentage lies below 50? (b) The model scores 61 GDT - above AlphaFold's about 57 at CASP13 but far below AlphaFold2's about 87 at CASP14. Which confidence measure, pLDDT or PAE, explains the shortfall, and why? (c) What can and cannot be concluded about the relative orientation of the two domains, and about the 20 residues below pLDDT 50? (d) Would you design a small-molecule binder that must contact residues in both domains simultaneously using this model? Justify.",
+      "type": "Interpretation",
+      "difficulty": "hard",
+      "answer": "79.2% of the chain (190 of 240 residues) is at pLDDT above 70 and 8.3% (20 residues) is below 50. The PAE, not the pLDDT, explains the 61 GDT: each domain is internally reliable but their relative orientation is uncertain, and a wholly mis-placed 120-residue domain alone caps the score at 50 GDT. The inter-domain arrangement must not be relied on, the 20 residues below pLDDT 50 have no fixed conformation, and no binder spanning both domains should be designed from this model.",
+      "solutionSteps": [
+        {
+          "text": "Confidence bands as chain fractions (confident-or-better is pLDDT above 70); the GDT score means 61% of residues inside each shell on average.",
+          "math": "\\frac{120+70}{240}\\times 100=79.2\\%,\\qquad \\frac{20}{240}\\times 100=8.3\\%,\\qquad \\frac{30}{240}\\times 100=12.5\\%,\\qquad \\bar{n}=0.61\\times 240\\approx 146"
+        },
+        {
+          "text": "pLDDT is a per-residue local score; PAE asks about the relative placement of two residues. The dark diagonal inside each block says each domain is internally reliable; the pale off-diagonal between the blocks says the two domains' relative orientation is not.",
+          "math": "\\mathrm{PAE}_{\\mathrm{intra}}\\ \\text{small}\\Rightarrow\\text{fold reliable};\\qquad \\mathrm{PAE}_{\\mathrm{inter}}\\ \\text{large}\\Rightarrow\\text{relative placement uncertain}"
+        },
+        {
+          "text": "GDT compares every residue with its true position, so a rotated domain strips shell credit from roughly half the residues at once. The PAE, not the 79% pLDDT, predicts the shortfall.",
+          "math": "\\mathrm{GDT}_{\\max}=\\frac{4\\times 240-4\\times 120}{4\\times 240}\\times 100=50\\quad(\\text{one domain fully misplaced})"
+        },
+        {
+          "text": "Conclusions: the inter-domain orientation must not be used; the 20 residues below pLDDT 50 are a flexible or disordered stretch with no fixed conformation; a binder touching both domains cannot be designed from this model - design against one domain's site instead.",
+          "math": "\\text{one domain only, or a better relative placement first}"
+        }
+      ],
+      "note": "Trap: pLDDT is local and per-residue, so a model can be confident almost everywhere and still be globally wrong in its domain arrangement; an orange (below 50) stretch is not a conformation.",
+      "topicIds": [
+        "protein-structure-prediction"
+      ],
+      "formulaIds": [
+        "bio6-f-protein-structure-prediction-gdt-score"
+      ]
+    }
+  ]
+}

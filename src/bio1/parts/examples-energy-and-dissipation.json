@@ -1,0 +1,198 @@
+{
+  "examples": [
+    {
+      "id": "bio1-e-energy-and-dissipation-1",
+      "category": "Membrane capacitor energy and ATP power budget",
+      "title": "Turning a membrane charge separation into ATP",
+      "difficulty": "medium",
+      "prompt": "A spherical bacterial cell of radius 0.50 um has a lipid bilayer 4.0 nm thick with relative permittivity 2.0. The cell separates a charge Q = 3.1e-15 C across the membrane and rebuilds that separation 50 times per second. (a) What capacitance and what membrane potential does this produce? (b) How much free energy is stored in the separated charge, per cell and per mole of cells? (c) What power does the cell dissipate in this cycle, and how many ATP molecules per second could that power make, at 50 kJ per mole of ATP?",
+      "given": [
+        "Cell radius r = 0.50 um = 5.0e-7 m",
+        "Membrane thickness (plate separation) d = 4.0 nm = 4.0e-9 m",
+        "Relative permittivity of the bilayer = 2.0 (eps_0 = 8.854e-12 F/m)",
+        "Separated charge per cell Q = 3.1e-15 C",
+        "Gradient turnover rate = 50 rebuilds per second per cell",
+        "Free energy stored per mole of ATP = 50 kJ/mol"
+      ],
+      "recognise": "The wording gives charge separated across a membrane of known area and thickness, so the bilayer must be treated as a parallel-plate capacitor: capacitance from the geometry, potential from the charge, energy from QV/2, and a turnover rate converts stored energy into a power.",
+      "concepts": [
+        "lipid bilayer as a parallel-plate capacitor",
+        "capacitance from geometry C = A eps_r eps_0 / d",
+        "membrane potential from stored charge",
+        "stored electrical free energy and its turnover rate",
+        "free energy of ATP synthesis as the currency"
+      ],
+      "steps": [
+        {
+          "text": "The separated charge sits on the whole spherical membrane, so the plate area of the capacitor is the cell surface: A = 4 pi r^2.",
+          "math": "A = 4\\pi r^{2} = 4\\pi (5.0 \\times 10^{-7}\\ \\mathrm{m})^{2} = 3.14 \\times 10^{-12}\\ \\mathrm{m^{2}}"
+        },
+        {
+          "text": "The bilayer is a parallel-plate capacitor: the permittivity is eps_r eps_0 and the plate separation is the membrane thickness.",
+          "math": "C = \\frac{A \\varepsilon_r \\varepsilon_0}{d} = \\frac{(3.14 \\times 10^{-12})(2.0)(8.854 \\times 10^{-12})}{4.0 \\times 10^{-9}} = 1.39 \\times 10^{-14}\\ \\mathrm{F}"
+        },
+        {
+          "text": "The voltage the separated charge builds across the membrane is V = Q/C; this is the membrane potential.",
+          "math": "V = \\frac{Q}{C} = \\frac{3.1 \\times 10^{-15}}{1.39 \\times 10^{-14}} = 0.223\\ \\mathrm{V}"
+        },
+        {
+          "text": "The energy stored in a charged capacitor is QV/2, not QV: the factor 1/2 appears because the voltage rises linearly from 0 to V while the charge builds. This is the free energy ATP synthase can harvest.",
+          "math": "E = \\frac{1}{2}QV = \\frac{1}{2}(3.1 \\times 10^{-15})(0.223) = 3.46 \\times 10^{-16}\\ \\mathrm{J}"
+        },
+        {
+          "text": "Per mole of cells, multiply by Avogadro's number; a mole of cells is 6.022e23 cells, so the molar figure is enormous even though one cell stores only 0.35 pJ.",
+          "math": "E_{\\mathrm{mol}} = E N_A = (3.46 \\times 10^{-16})(6.022 \\times 10^{23}) = 2.08 \\times 10^{8}\\ \\mathrm{J\\,mol^{-1}} = 2.08 \\times 10^{5}\\ \\mathrm{kJ\\,mol^{-1}}"
+        },
+        {
+          "text": "The stored energy does not accumulate: every rebuild is followed by a discharge, so the energy flows out as heat at the turnover rate.",
+          "math": "P = 50 \\times 3.46 \\times 10^{-16} = 1.73 \\times 10^{-14}\\ \\mathrm{W}"
+        },
+        {
+          "text": "Convert the power into ATP: one ATP molecule stores dG/N_A, so divide the power by that energy.",
+          "math": "\\dot{N}_{\\mathrm{ATP}} = \\frac{P}{\\Delta G_{\\mathrm{ATP}}/N_A} = \\frac{1.73 \\times 10^{-14}}{(50 \\times 10^{3})/(6.022 \\times 10^{23})} = 2.1 \\times 10^{5}\\ \\mathrm{ATP/s}"
+        }
+      ],
+      "answer": "2.1e5 ATP molecules per second per cell, from a stored energy of 3.46e-16 J per cell (2.08e8 J per mole of cells), a capacitance of 1.39e-14 F and a membrane potential of 0.223 V, dissipating 1.73e-14 W per cell.",
+      "units": "F; V; J per cell; J/mol (kJ/mol); W per cell; ATP molecules per second",
+      "verification": [
+        "Back-substitution: Q = C V = (1.39e-14 F)(0.223 V) = 3.10e-15 C, the given charge.",
+        "Second route to the energy: Q^2/(2C) = (3.1e-15)^2/(2 x 1.39e-14) = 3.46e-16 J, identical to QV/2.",
+        "Unit check: A must be in m^2 and d in m for eps_0 in F/m; leaving d in nm makes C 1e9 times too large and V 1e9 times too small.",
+        "Scale check: 2.08e5 kJ per mole of cells divided by 50 kJ per mole ATP gives 4.2e3 ATP molecules stored per cell, and 50 rebuilds per second gives 2.1e5 ATP/s, the right order for a small bacterium."
+      ],
+      "commonMistakes": [
+        "Using E = QV instead of QV/2 doubles the energy.",
+        "Using eps_0 instead of eps_r eps_0 halves the capacitance and doubles the computed energy.",
+        "Leaving the area in um^2 and d in nm while plugging eps_0 in F/m; both must be in SI units."
+      ],
+      "alternatives": [
+        "Skip the capacitance altogether: E = Q^2 d/(2 A eps_r eps_0) = 3.46e-16 J in one line, the same value."
+      ],
+      "topicIds": ["energy-and-dissipation"],
+      "formulaIds": ["bio1-f-energy-and-dissipation-capacitor-energy"]
+    },
+    {
+      "id": "bio1-e-energy-and-dissipation-2",
+      "category": "Free energy, entropy production and heat at steady state",
+      "title": "Where the free energy of glucose oxidation goes",
+      "difficulty": "easy",
+      "prompt": "A cell at 310 K oxidises glucose completely: C6H12O6 + 6 O2 gives 6 CO2 + 6 H2O(l), with dH = -2803 kJ/mol and dS = -259 J/(mol K). The cell runs at steady state with no net growth, so its own entropy does not change, and it converts 40 per cent of the released free energy into ATP at 50 kJ per mole of ATP. (a) How much free energy does one mole of glucose release at 310 K? (b) How much entropy does the universe gain per mole of glucose? (c) Once the ATP has been spent, how much heat must the cell dump into its surroundings per mole of glucose so that its own entropy stays constant? (d) How many moles of ATP can be made per mole of glucose? Does any of this violate the second law?",
+      "given": [
+        "Reaction enthalpy dH = -2803 kJ/mol",
+        "Reaction entropy dS = -259 J/(mol K)",
+        "Cell and surroundings temperature T = 310 K",
+        "Fraction of the released free energy captured in ATP = 40 per cent",
+        "Free energy stored per mole of ATP = 50 kJ/mol",
+        "Steady state: the entropy change of the cell itself is about zero"
+      ],
+      "recognise": "Free energy per mole at a stated temperature, together with a heat output and the words steady state, points to dG = dH - T dS and to the entropy balance dS_universe = -dG/T; steady state means the cell's own entropy change is zero, so everything ends up as heat in the surroundings.",
+      "concepts": [
+        "Gibbs free energy from enthalpy and entropy",
+        "entropy production of the universe at constant T and P",
+        "steady state means the cell's own entropy is constant",
+        "free energy released leaves the cell as heat",
+        "second law and dissipative structures"
+      ],
+      "steps": [
+        {
+          "text": "Free energy is enthalpy minus T times entropy; convert dS to kJ so the two terms can be subtracted.",
+          "math": "\\Delta G = \\Delta H - T\\Delta S = -2803\\ \\mathrm{kJ\\,mol^{-1}} - (310\\ \\mathrm{K})(-0.259\\ \\mathrm{kJ\\,mol^{-1}\\,K^{-1}}) = -2803 + 80.3 = -2723\\ \\mathrm{kJ\\,mol^{-1}}"
+        },
+        {
+          "text": "At constant T and P the entropy produced by the reaction plus its surroundings equals minus the free-energy change divided by T.",
+          "math": "\\Delta S_{\\mathrm{universe}} = -\\frac{\\Delta G}{T} = \\frac{2723 \\times 10^{3}}{310} = 8.78 \\times 10^{3}\\ \\mathrm{J\\,mol^{-1}\\,K^{-1}} = 8.78\\ \\mathrm{kJ\\,mol^{-1}\\,K^{-1}} > 0"
+        },
+        {
+          "text": "At steady state the cell's own entropy is constant, so the surroundings must take up the whole entropy produced, and the heat they receive is T times that entropy.",
+          "math": "Q_{\\mathrm{diss}} = T\\Delta S_{\\mathrm{surroundings}} = (310\\ \\mathrm{K})(8.78\\ \\mathrm{kJ\\,mol^{-1}\\,K^{-1}}) = 2723\\ \\mathrm{kJ\\,mol^{-1}} = -\\Delta G"
+        },
+        {
+          "text": "Each mole of ATP takes a fixed slice of the released free energy, so the ATP yield follows by dividing the captured energy by 50 kJ per mole.",
+          "math": "n_{\\mathrm{ATP}} = \\frac{0.40 \\times 2723\\ \\mathrm{kJ\\,mol^{-1}}}{50\\ \\mathrm{kJ\\,mol^{-1}}} = 21.8\\ \\mathrm{mol\\ ATP}"
+        }
+      ],
+      "answer": "21.8 mol ATP per mole of glucose, from dG = -2723 kJ/mol, dS_universe = +8.78 kJ/(mol K) and 2723 kJ/mol of heat dumped into the surroundings. Nothing violates the second law: the cell's entropy stays constant at steady state while the surroundings gain entropy, so dS_universe is positive.",
+      "units": "kJ/mol; kJ/(mol K); mol ATP per mole of glucose",
+      "verification": [
+        "Back-substitution: -dG/T = 2723 kJ/mol divided by 310 K = 8.78 kJ/(mol K), which is positive, so the total entropy rises even though the cell's own entropy does not change.",
+        "Unit check: T dS must have the same unit as dH, so dS must be 0.259 kJ/(mol K); keeping dS in J/(mol K) while dH is in kJ/mol makes the T dS term wrong by a factor of 1000.",
+        "Order of magnitude: 0.4 mol of glucose (72 g) releases about 1090 kJ, the same order as a day's food intake for a human (about 2000 kJ/day)."
+      ],
+      "commonMistakes": [
+        "Mixing kJ and J in the T dS term, which is worth about 80 kJ/mol of free energy here.",
+        "Saying the cell's entropy falls because the cell is ordered: at steady state dS_cell is about zero and the increase happens in the surroundings.",
+        "Reading the negative dS of the reaction as a second-law violation: dS_universe = -dG/T is still positive because the free energy released is large."
+      ],
+      "alternatives": [
+        "Skip dG and go straight to entropy: dS_universe = -dH/T + dS = (2803/310) - 0.259 = 8.78 kJ/(mol K), and then Q_diss = T dS_universe = 2723 kJ/mol.",
+        "Use Q_diss = -dG directly, since at steady state every joule of free energy released must leave the cell as heat."
+      ],
+      "topicIds": ["energy-and-dissipation"],
+      "formulaIds": ["bio1-f-energy-and-dissipation-entropy-production"]
+    },
+    {
+      "id": "bio1-e-energy-and-dissipation-3",
+      "category": "Steady-state bioreactor energy and entropy balance",
+      "title": "Heat load and entropy export of a continuous culture",
+      "difficulty": "medium",
+      "prompt": "A 200 L continuous bioreactor grows a cell culture that oxidises glucose. The culture is held at steady state (glucose and biomass concentrations constant) at 310 K, and the bacteria consume glucose at 1.8 g per litre of reactor per hour. Complete oxidation of one mole of glucose releases 2720 kJ of free energy, and because the culture's own free energy is constant at steady state, all of it must leave the culture as heat. (a) How many moles of glucose are oxidised per second? (b) What power must be removed as heat? (c) At what rate does the culture export entropy to the surroundings in W/K, and what is the entropy produced per mole of glucose? (d) The reactor is cooled with water of specific heat capacity 4.18 kJ/(kg K) that enters at 15 C and leaves at 20 C: what water flow rate in kg/h is needed? Finally, explain in one sentence why steady state does not mean equilibrium for this culture.",
+      "given": [
+        "Reactor working volume V = 200 L = 0.200 m^3",
+        "Glucose consumption rate = 1.8 g per litre of reactor per hour",
+        "Molar mass of glucose M = 180.16 g/mol",
+        "Culture and surroundings temperature T = 310 K",
+        "Free energy released per mole of glucose oxidised = 2720 kJ/mol",
+        "Specific heat capacity of the cooling water = 4.18 kJ/(kg K)",
+        "Cooling water inlet temperature 15 C, outlet temperature 20 C"
+      ],
+      "recognise": "A rate of substrate consumption plus the words steady state and a free energy per mole points to an energy balance: molar rate times free energy gives the heat load, dividing the heat by T gives the exported entropy, and the cooling duty follows from c_p and the water temperature rise.",
+      "concepts": [
+        "steady state with a non-zero flux",
+        "heat load of a continuous bioreactor",
+        "entropy export to the surroundings",
+        "dissipative structures",
+        "cooling duty, specific heat capacity and flow rate"
+      ],
+      "steps": [
+        {
+          "text": "At steady state the glucose in equals the glucose consumed, so convert the volumetric rate to a molar rate using the molar mass of glucose.",
+          "math": "\\dot{n} = \\frac{(1.8\\ \\mathrm{g\\,L^{-1}\\,h^{-1}})(200\\ \\mathrm{L})}{180.16\\ \\mathrm{g\\,mol^{-1}}} = \\frac{360\\ \\mathrm{g\\,h^{-1}}}{180.16\\ \\mathrm{g\\,mol^{-1}}} = 2.00\\ \\mathrm{mol\\,h^{-1}} = 5.55 \\times 10^{-4}\\ \\mathrm{mol\\,s^{-1}}"
+        },
+        {
+          "text": "The culture's free energy does not change at steady state, so all the free energy released by catabolism leaves as heat; the heat load is the molar rate times the free energy per mole.",
+          "math": "P = \\dot{n}\\,\\Delta G = (5.55 \\times 10^{-4}\\ \\mathrm{mol\\,s^{-1}})(2720 \\times 10^{3}\\ \\mathrm{J\\,mol^{-1}}) = 1.51 \\times 10^{3}\\ \\mathrm{W} = 1.51\\ \\mathrm{kW}"
+        },
+        {
+          "text": "The surroundings receive this heat at 310 K, so the entropy they gain per second is the power divided by the temperature.",
+          "math": "\\dot{S} = \\frac{P}{T} = \\frac{1509.8\\ \\mathrm{W}}{310\\ \\mathrm{K}} = 4.87\\ \\mathrm{W\\,K^{-1}}"
+        },
+        {
+          "text": "Per mole of glucose the same entropy production follows from the free energy; since the cell's own entropy is constant (dS_cell = 0), all of it is exported, which is why the second law holds.",
+          "math": "\\Delta S_{\\mathrm{universe}} = -\\frac{\\Delta G}{T} = \\frac{2720 \\times 10^{3}\\ \\mathrm{J\\,mol^{-1}}}{310\\ \\mathrm{K}} = 8.77 \\times 10^{3}\\ \\mathrm{J\\,mol^{-1}\\,K^{-1}} > 0"
+        },
+        {
+          "text": "The cooling system must carry away the same power; the water takes up the heat with its own specific heat capacity, so m_dot c_p dT = P.",
+          "math": "\\dot{m} = \\frac{P}{c_p \\Delta T} = \\frac{1.51\\ \\mathrm{kJ\\,s^{-1}}}{(4.18\\ \\mathrm{kJ\\,kg^{-1}\\,K^{-1}})(5.0\\ \\mathrm{K})} = 0.0722\\ \\mathrm{kg\\,s^{-1}} = 260\\ \\mathrm{kg\\,h^{-1}}"
+        }
+      ],
+      "answer": "260 kg/h of cooling water over a 5 K rise removes the 1.51 kW heat load, which comes from 5.55e-4 mol/s (2.00 mol/h) of glucose and exports 4.87 W/K of entropy, equal to +8.77 kJ/(mol K) per mole of glucose with dS_cell = 0. The culture is at steady state, not equilibrium: concentrations and fluxes are constant and non-zero and detailed balance does not hold.",
+      "units": "mol/s; kW; W/K; kJ/(mol K); kg/h",
+      "verification": [
+        "Multiply the water flow back: (260 kg/h)(4.18 kJ/(kg K))(5.0 K) = 5434 kJ/h = 1.51 kW, exactly the heat load from step 2.",
+        "Second-law check: dS_universe = +8.77 kJ/(mol K) > 0 while dS_cell = 0, so local order in the culture is paid for by a larger entropy increase in the surroundings.",
+        "Scale check: 1.51 kW in 0.200 m^3 is 7.6 kW per cubic metre, the right order for an actively growing aerobic culture; a much smaller value would mean the culture is barely metabolising.",
+        "Cross-check of step 3 from step 4: (8.77 kJ/(mol K))(5.55e-4 mol/s) = 4.87 W/K, identical to P/T."
+      ],
+      "commonMistakes": [
+        "Treating steady state as equilibrium: then the culture would have no flux, no heat and no ATP, and it would be dead.",
+        "Using the glucose consumption rate in grams instead of converting to moles, which changes the heat load by a factor of about 180.",
+        "Forgetting that dS_cell = 0 at steady state, so the entropy produced must equal the entropy exported rather than sitting inside the cell."
+      ],
+      "alternatives": [
+        "Get the entropy export per mole from -dG/T and multiply by the molar rate: (8.77 kJ/(mol K))(5.55e-4 mol/s) = 4.87 W/K, the same as P/T."
+      ],
+      "topicIds": ["energy-and-dissipation"],
+      "formulaIds": ["bio1-f-energy-and-dissipation-entropy-production"]
+    }
+  ]
+}

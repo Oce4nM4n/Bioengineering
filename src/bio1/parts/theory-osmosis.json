@@ -1,0 +1,107 @@
+{
+  "theory": [
+    {
+      "topicId": "osmosis",
+      "title": "Osmosis, osmotic pressure and cell tonicity",
+      "blocks": [
+        {
+          "type": "p",
+          "html": "Osmosis is the net movement of water across a semipermeable membrane — one that passes water but not the solute. It is diffusion of a liquid, and it obeys the same random-walk physics as the diffusion topic: molecules move constantly in all directions and the net flux runs down the chemical-potential gradient. What makes osmosis a case of its own is that the solute cannot follow. The two sides hold different concentrations of solute, so the chemical potential of the water differs across the membrane, and water moves from the dilute side to the concentrated side until the pressure of the raised column balances that difference. So unlike free diffusion, the concentration difference does not disappear: it is held, and it is turned into a pressure. That pressure is the osmotic pressure. It is why life in the Dead Sea is hard — a cell whose interior is more dilute than the brine loses water through its own membrane, and the equilibrium it is heading towards is a much smaller cell."
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox='0 0 480 175' xmlns='http://www.w3.org/2000/svg' style='max-width:100%;height:auto' role='img' aria-label='Three-stage U-tube osmosis demonstration: equal levels, solute poured into one arm, then that arm stands higher'><g fill='none' stroke='#2563eb' stroke-width='4'><path d='M20 40 V95 Q20 115 40 115 Q60 115 60 95 V40'/><path d='M180 40 V95 Q180 115 200 115 Q220 115 220 95 V40'/><path d='M340 15 V95 Q340 115 360 115 Q380 115 380 95 V55'/></g><g fill='#333'><rect x='36' y='100' width='7' height='22'/><rect x='196' y='100' width='7' height='22'/><rect x='356' y='100' width='7' height='22'/></g><g font-family='system-ui,sans-serif' font-size='11' fill='#222'><text x='14' y='70'>M</text><text x='54' y='70'>M</text><text x='174' y='70'>M</text><text x='214' y='70'>M</text><text x='334' y='40'>M</text><text x='374' y='80'>M</text><text x='26' y='150'>1. levels equal</text><text x='176' y='150'>2. pour in M</text><text x='326' y='150'>3. left arm rises</text><text x='88' y='112' font-size='10'>Membrane</text></g><polygon points='166,14 186,7 192,20 172,27' fill='#eef3fb' stroke='#333'/><path d='M180 27 V36 M175 31 l5 7 l5 -7' stroke='#c0392b' fill='none' stroke-width='2'/><g fill='#111'><path d='M118 72 h20' stroke='#111'/><path d='M138 67 l8 5 l-8 5 z'/><path d='M278 72 h20' stroke='#111'/><path d='M298 67 l8 5 l-8 5 z'/></g></svg>",
+          "caption": "The slide's three-stage U-tube sequence, redrawn. Stage 1: both arms of the U-tube are marked M and stand level, with a membrane bar across the base. Stage 2: a beaker of M is poured into the left arm. Stage 3: the left column stands higher than the right, showing volume displaced across the membrane. The slide prints no numbers on this figure; the height difference is the hydrostatic pressure that has grown until it balances the osmotic pressure."
+        },
+        {
+          "type": "equation",
+          "latex": "p = \\frac{n}{V}\\,RT \\qquad \\Pi = c\\,RT",
+          "caption": "The two formulas printed on slide 47. Left: the pressure of an ideal gas, with n the amount of gas and V its volume. Right: the osmotic pressure of an ideal solution, with c the concentration of dissolved particles. The slide names no symbols; the exercise sheet says explicitly that c is 'the concentration of dissolved particles', and with R = 8.314 J/(mol·K) and T in kelvin, Pi comes out in pascals when c is in mol/m³."
+        },
+        {
+          "type": "p",
+          "html": "Why does the second formula look like the first? Two routes reach it. Mechanically: dissolved particles are in random thermal motion and strike the membrane, transferring momentum to it; the mean force per unit area of membrane is a real mechanical pressure, and counting those collisions gives the ideal-gas expression with the particle number density n/V replaced by the molar concentration c. Thermodynamically: at equilibrium the chemical potential of the water must be equal on both sides of the membrane, and because a solvent's chemical potential falls as RT ln x_w, the counter-pressure that equalises them is Pi = -(RT/V_w) ln x_w — which, for a dilute solution where x_w is about 1 - n_s/n_w, reduces to cRT. The ideal-gas form is therefore not a loose analogy but a result: the osmotic pressure of a dilute solution equals the pressure an ideal gas of the same solute concentration would exert."
+        },
+        {
+          "type": "list",
+          "title": "What the formula assumes, and how to read the symbols",
+          "items": [
+            "Dilute and ideal: solute particles far apart and not interacting, so x_w is about 1 - n_s/n_w. This is what the slide means by 'for ideal solution'.",
+            "Semi-permeable and rigid: the membrane passes water but not the solute, and it does not stretch, so only the water moves.",
+            "Counting particles, not formula units: on the slide c is already the dissolved-particle concentration. A dissociating salt therefore needs the van 't Hoff factor i, giving Pi = i c R T, with i = 2 for NaCl because each unit gives two ions.",
+            "Units: c in mol/m³, T in kelvin, R = 8.314 J/(mol·K), Pi in pascals. Using mol/L with this R makes the answer 1000 times too small.",
+            "Only the concentration difference matters: no reaction and no other gradients, and the flow finally stops when the hydrostatic head of the raised column, rho g dh, balances Pi — which is what the U-tube measures."
+          ]
+        },
+        {
+          "type": "table",
+          "head": ["Step", "Working", "Result"],
+          "rows": [
+            ["1 L of brine", "density 1.202 kg/L", "1202 g of solution"],
+            ["Salt in it", "26.3 % by weight", "0.263 × 1202 g = 316 g NaCl"],
+            ["Moles of NaCl", "316 g / 58.44 g/mol", "5.4 mol per litre"],
+            ["Osmotic particles", "each NaCl gives two ions", "10.8 mol/L = 1.08 × 10⁴ mol/m³"],
+            ["Osmotic pressure", "Pi = cRT = 1.08 × 10⁴ × 8.314 × 298", "2.68 × 10⁷ Pa ≈ 27 MPa ≈ 265 atm"]
+          ],
+          "caption": "Exercise sheet Question 3a, worked; one or two significant figures is all that is expected. Watch two different factors of two: the density is in kg/L while the molar mass is in g/mol, and one NaCl unit gives two ions."
+        },
+        {
+          "type": "note",
+          "title": "EX1 Q3: what the examiner asks",
+          "variant": "exam",
+          "html": "Question 3a is the quantitative one: 'Calculate the osmotic pressure of a saturated NaCl solution at 25 °C, assuming it behaves as an ideal solution', given 26.3 % NaCl by weight, density 1.202 kg/L and molar mass 58.44 g/mol, with the warning that each NaCl unit gives two ions. The answer is Pi ≈ 2.7 × 10⁷ Pa ≈ 27 MPa ≈ 265 atm. Question 3b is a discussion, not a number: how do microorganisms living in such conditions, for example in the Dead Sea, cope? Three routes earn marks — (i) the 'salt-in' strategy, accumulating inorganic ions inside so that the internal osmotic pressure matches the brine and there is no net water loss; (ii) compatible solutes such as glycine betaine, organic osmolytes that raise the internal osmotic pressure without disturbing the enzymes; (iii) keeping the interior dilute and pumping the surplus ions out, which costs ATP continuously. A rigid cell wall is a fourth, mechanical answer: it resists the pressure that would otherwise burst the cell. The red 'Question 3' call-out box on slide 47 carries no wording of its own."
+        },
+        {
+          "type": "p",
+          "html": "Turgor pressure is the pressure the cell's contents exert on the wall as water swells the cell, and the wall's elastic reaction is what stops the swelling. In a hypotonic medium a plant cell takes water in until the wall pushes back hard enough to balance the extra osmotic pressure; the cell is then firm, and that firmness is what lets a plant stand up. In a hypertonic medium water leaves, the vacuole shrinks, the membrane pulls away from the wall (plasmolysis) and the tissue goes limp. An animal cell has no wall, so nothing answers the swelling: the same gradient that makes a plant cell turgid makes a red blood cell swell and, if the gradient is large enough, burst."
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox='0 0 470 160' xmlns='http://www.w3.org/2000/svg' style='max-width:100%;height:auto' role='img' aria-label='Red blood cells in hypertonic, isotonic and hypotonic media: small crenated cells, normal biconcave discs, and large swollen cells'><g fill='#141414'><circle cx='78' cy='60' r='50'/><circle cx='235' cy='60' r='50'/><circle cx='392' cy='60' r='50'/></g><g fill='#e03131'><polygon points='58,46 64,44 62,52 70,54 64,60 68,68 60,66 58,74 54,66 46,68 50,60 44,54 52,52 50,44'/><polygon points='96,70 100,69 99,74 104,75 100,79 102,84 97,83 96,88 94,83 89,84 91,79 87,75 93,74 92,69'/><ellipse cx='222' cy='50' rx='15' ry='9'/><ellipse cx='250' cy='74' rx='13' ry='8'/><circle cx='384' cy='48' r='20'/><circle cx='408' cy='80' r='15'/></g><g fill='#f7a8a8'><ellipse cx='222' cy='50' rx='7' ry='4'/><ellipse cx='250' cy='74' rx='6' ry='3'/></g><g font-family='system-ui,sans-serif' font-size='13' fill='#222' text-anchor='middle'><text x='78' y='132'>Hypertonic</text><text x='235' y='132'>Isotonic</text><text x='392' y='132'>Hypotonic</text></g></svg>",
+          "caption": "The slide's red-blood-cell panels, redrawn as three dark circular fields. Hypertonic: cells drawn small, shrunken and crenated with spiky edges. Isotonic: normal biconcave discs of intermediate size, shown with a paler centre. Hypotonic: cells drawn larger and swollen or rounded. The slide prints the three panel labels above the fields, but the tiny labels on the two-arrow water-movement keys beneath them are illegible at slide resolution; the direction of water movement is given in the table below."
+        },
+        {
+          "type": "table",
+          "head": ["Medium", "Solute outside vs inside", "Water moves", "Red blood cell", "Plant cell"],
+          "rows": [
+            ["Hypertonic", "more outside", "out of the cell", "small, shrunken, crenated", "water leaves, vacuole shrinks, membrane pulls away from the wall — plasmolysis"],
+            ["Isotonic", "equal", "no net movement", "normal biconcave disc", "flaccid: no turgor pressure"],
+            ["Hypotonic", "less outside", "into the cell", "large, swollen, rounded", "water enters, vacuole swells, wall is pushed out — turgor pressure builds"]
+          ],
+          "caption": "The two cell figures on slide 47 read as one table. The red-blood-cell figure prints the labels Hypertonic, Isotonic and Hypotonic above three dark fields of red cells. The plant-cell figure is headed 'Osmosis and Turgor Pressure in Plant Cell' and shows three cross-sections with green cell walls, blue vacuoles and blue flux arrows, captioned 'In hypotonic solution', 'In isotonic solution' and 'In hypertonic solution' — the second word of each caption, and the arrow labels, are illegible at slide resolution."
+        },
+        {
+          "type": "note",
+          "title": "Where the marks are lost",
+          "variant": "mistake",
+          "html": "Six classic errors. (1) Plugging 25 into T instead of 298 K: the answer comes out at 2.2 MPa instead of 27 MPa, and the error is silent. (2) Forgetting the factor of two from NaCl dissociation: c must be 10.8 mol/L of particles, not 5.4 mol/L of salt, or the answer is half of it. (3) Mixing conventions: the slide's c counts particles, the site's calculator takes c in formula units and multiplies by i = 2. Using both gives 10.8 × 2 and a result four times too large, 54 MPa. (4) Using mol/L with R in J/(mol·K): a factor of 1000 too small. (5) Getting the water movement backwards: water moves towards the higher solute concentration, so it leaves a cell placed in hypertonic medium and enters it in hypotonic medium; 'hypertonic' describes the medium relative to the cell. (6) Expecting the cell to reach the medium's concentration. It does not — the membrane is exactly what keeps the two apart, so a cell in hypertonic medium shrinks and dies rather than equilibrating."
+        },
+        {
+          "type": "note",
+          "title": "The one line to remember",
+          "variant": "key",
+          "html": "Osmosis is water moving down its own gradient across a membrane the solute cannot cross; the pressure that stops it obeys the ideal-gas law, Pi = cRT with c the dissolved-particle concentration and T in kelvin, so saturated NaCl brine at 25 °C pulls with about 27 MPa, roughly 265 atmospheres — which is why halophiles have to match that pressure from the inside."
+        },
+        {
+          "type": "details",
+          "title": "Where the ideal-gas form really comes from",
+          "html": "Two derivations, both worth knowing. The statistical-mechanical statement is that the osmotic pressure equals the excess pressure the solute would exert as an ideal gas at the same number density: the same momentum transfer that gives the ideal-gas law, so Pi and p differ only in what is counted — n/V of gas versus c of solute particles. The thermodynamic route goes through the solvent's chemical potential, mu_w = mu_w° + RT ln x_w: requiring mu_w to be equal on both sides at equilibrium gives the general form Pi = -(RT/V_w) ln x_w, of which Pi = cRT is the dilute-solution limit. The second form also shows the assumption failing at high concentration: at 5.4 mol/L the NaCl solution is not dilute at all, the ions are close enough to interact, the effective van 't Hoff factor falls below 2, and the ideal answer is an overestimate. The exercise sheet tells you to assume an ideal solution, and that assumption is what the marks are for."
+        },
+        {
+          "type": "details",
+          "title": "Tonicity is not osmolarity",
+          "html": "Osmolarity counts every particle in the solution; tonicity counts only the particles that cannot cross the membrane, because only those create a lasting water gradient. A permeating solute — urea is the standard example — makes a solution iso-osmotic without making it isotonic: the urea diffuses in, the water follows it, and the cell's volume settles back. This distinction is why a cell in the Dead Sea has to match the external osmotic pressure with non-permeant solutes that it controls, not merely with a similar total particle count."
+        },
+        {
+          "type": "p",
+          "html": "Two connections to the rest of the module. Backwards: osmosis is diffusion of water, so it runs on the Fick's-law machinery of the diffusion topic with a membrane that the solute cannot cross, and it needs the water topic's polarity to make sense — a polar solvent that dissolves ionic solutes is precisely what makes the two sides of the membrane chemically different. Forwards: the U-tube is the same pressure-difference physics as the next topic. A column of height dh carries the hydrostatic pressure rho g dh that balances Pi, in the same way Jurin's law sets a capillary's rise and Poiseuille's law sets the flow through a tube from a pressure difference across it. Osmosis is also one of the transport mechanisms life ranks by speed, sitting alongside diffusion and pressure-driven flow in the class poll."
+        },
+        {
+          "type": "quote",
+          "html": "Osmosis is a major physical force for life has to deal with. Osmotic pressure can be calculated like the pressure of an ideal gas.",
+          "cite": "BIO1 slide 47, key message printed below the slide frame"
+        }
+      ]
+    }
+  ]
+}

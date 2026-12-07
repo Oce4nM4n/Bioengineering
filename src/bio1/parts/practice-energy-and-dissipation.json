@@ -1,0 +1,136 @@
+{
+  "practice": [
+    {
+      "id": "bio1-q-energy-and-dissipation-1",
+      "question": "A flat rectangular patch of lipid bilayer has an area of 2.5 um^2 (2.5e-12 m^2) and a thickness of 6.0 nm (6.0e-9 m). Its relative permittivity is 2.1 and it holds a separated charge of 2.0e-15 C (2.0 fC). (a) What capacitance does the patch have? (b) What membrane potential does that separated charge produce? (c) How much free energy is stored in the separated charge, per patch and per mole of patches?",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "C = 7.75e-15 F (7.75 fF), V = 0.258 V, and E = 2.58e-16 J per patch (0.26 pJ), i.e. 1.55e8 J per mole of patches (155 kJ/mol).",
+      "solutionSteps": [
+        {
+          "text": "The charge-separated bilayer behaves as a parallel-plate capacitor: the two charged faces are the plates, the plate area is the patch area and the plate separation is the bilayer thickness. Both must be in SI units, because eps_0 is given in F/m.",
+          "math": "A = 2.5 \\times 10^{-12}\\ \\mathrm{m^{2}},\\qquad d = 6.0 \\times 10^{-9}\\ \\mathrm{m}"
+        },
+        {
+          "text": "Capacitance from the geometry and the dielectric: the permittivity of the bilayer is eps_r eps_0, not eps_0 alone.",
+          "math": "C = \\frac{A \\varepsilon_r \\varepsilon_0}{d} = \\frac{(2.5 \\times 10^{-12})(2.1)(8.854 \\times 10^{-12})}{6.0 \\times 10^{-9}} = 7.75 \\times 10^{-15}\\ \\mathrm{F}"
+        },
+        {
+          "text": "The voltage the separated charge builds across the membrane is V = Q/C; this is the membrane potential.",
+          "math": "V = \\frac{Q}{C} = \\frac{2.0 \\times 10^{-15}\\ \\mathrm{C}}{7.75 \\times 10^{-15}\\ \\mathrm{F}} = 0.258\\ \\mathrm{V}"
+        },
+        {
+          "text": "The energy stored in a charged capacitor is QV/2, not QV: the factor 1/2 appears because the voltage rises linearly from 0 to V while the charge builds. This is the free energy ATP synthase can harvest.",
+          "math": "E = \\frac{1}{2}QV = \\frac{1}{2}(2.0 \\times 10^{-15}\\ \\mathrm{C})(0.258\\ \\mathrm{V}) = 2.58 \\times 10^{-16}\\ \\mathrm{J}"
+        },
+        {
+          "text": "Per mole of patches, multiply by Avogadro's number; a mole of patches is 6.022e23 patches, so the molar figure is large even though one patch stores only 0.26 pJ.",
+          "math": "E_{\\mathrm{mol}} = E N_A = (2.58 \\times 10^{-16}\\ \\mathrm{J})(6.022 \\times 10^{23}\\ \\mathrm{mol^{-1}}) = 1.55 \\times 10^{8}\\ \\mathrm{J\\,mol^{-1}} = 155\\ \\mathrm{kJ\\,mol^{-1}}"
+        }
+      ],
+      "note": "Trap: the stored energy is QV/2, not QV, and the dielectric is eps_r eps_0, so using eps_0 alone doubles the energy. Leaving d in nm and A in um^2 while plugging eps_0 in F/m makes C 1e9 times too large and V 1e9 times too small.",
+      "topicIds": ["energy-and-dissipation"],
+      "formulaIds": ["bio1-f-energy-and-dissipation-capacitor-energy"]
+    },
+    {
+      "id": "bio1-q-energy-and-dissipation-2",
+      "question": "A single cell is cultured in a sealed 1.0 litre flask at 300 K. Its internal concentrations and its total free energy content are constant, and it releases 9.0 kJ of heat into the flask every hour. (a) At what rate does the cell-plus-flask system produce entropy, in W/K? (b) Over one hour, what is the total entropy change of the cell plus the flask, and is the second law satisfied? (c) Is the cell at thermodynamic equilibrium? Answer using flux, detailed balance and free energy. (d) If the metabolic flux is switched off, in which direction does the free energy of the cell move, and what happens to the entropy of the cell?",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "Entropy is produced at 8.3e-3 W/K (8.33e-3 W K^-1), i.e. +30 J/K over one hour, so the second law holds. The cell is at steady state, not equilibrium: concentrations and free energy are constant but the flux is non-zero and detailed balance fails. When the flux stops, the cell's free energy falls towards its minimum and the cell's entropy rises as its ordered gradients decay.",
+      "solutionSteps": [
+        {
+          "text": "Turn the heat release into a power: the cell dumps 9.0 kJ every hour into the flask.",
+          "math": "P = \\frac{9.0 \\times 10^{3}\\ \\mathrm{J}}{3600\\ \\mathrm{s}} = 2.5\\ \\mathrm{W}"
+        },
+        {
+          "text": "The flask and cell together are an isolated system at 300 K, so the entropy they produce per second is the power divided by the temperature of the single heat bath.",
+          "math": "\\dot{S}_{\\mathrm{prod}} = \\frac{P}{T} = \\frac{2.5\\ \\mathrm{W}}{300\\ \\mathrm{K}} = 8.33 \\times 10^{-3}\\ \\mathrm{W\\,K^{-1}}"
+        },
+        {
+          "text": "The cell's own entropy does not change at steady state: gradients are rebuilt as fast as they are used. All of the entropy produced is therefore exported to the surroundings as heat.",
+          "math": "\\Delta S_{\\mathrm{cell}} = 0 \\quad \\Rightarrow \\quad \\Delta S_{\\mathrm{surroundings}} = \\dot{S}_{\\mathrm{prod}}\\,\\Delta t"
+        },
+        {
+          "text": "Entropy balance over one hour: the total entropy of cell plus flask rises, so the second law is satisfied even though the cell stays ordered.",
+          "math": "\\Delta S_{\\mathrm{universe}} = 0 + (8.33 \\times 10^{-3}\\ \\mathrm{W\\,K^{-1}})(3600\\ \\mathrm{s}) = +30\\ \\mathrm{J\\,K^{-1}} > 0"
+        },
+        {
+          "text": "Constant concentrations mean only that total production equals total consumption. The cell still runs fluxes (nutrient uptake, waste export, ion pumping), so detailed balance does not hold and the free energy of the cell is held constant above its minimum. Stopping the flux lets the cell relax to equilibrium: the free energy falls to its minimum and the cell's entropy rises as its organised gradients break down.",
+          "math": "\\dot{Q} \\neq 0,\\quad \\text{no detailed balance},\\quad \\Delta G_{\\mathrm{cell}} = \\text{constant and above the minimum}"
+        }
+      ],
+      "note": "Trap: constant concentrations do not mean equilibrium (the flux is constant and non-zero, detailed balance fails, and equilibrium would be a free-energy minimum and a dead cell). Second trap: at steady state the cell's entropy is unchanged, not negative, so the entropy increase is exported to the surroundings.",
+      "topicIds": ["energy-and-dissipation"],
+      "formulaIds": ["bio1-f-energy-and-dissipation-entropy-production"]
+    },
+    {
+      "id": "bio1-q-energy-and-dissipation-3",
+      "question": "Name the four forms of energy that life can harvest from its environment, giving one organism or system that uses each. Then explain why a cell whose internal concentrations stay constant is nevertheless not at thermodynamic equilibrium, using the ideas of flux, detailed balance and free energy. Finally, explain where the energy a cell dissipates finally goes, and why a living cell therefore does not violate the second law of thermodynamics.",
+      "type": "Explanation",
+      "difficulty": "medium",
+      "answer": "The four sources are: light (green plants, cyanobacteria); energy-rich inorganic compounds such as pyrite FeS2 (chemolithotrophic bacteria oxidising FeS2 or H2S); energy-rich organic compounds, i.e. reduced carbon (animals, fungi, chemoheterotrophic bacteria); and pre-existing environmental gradients in chemical composition or temperature (hydrothermal-vent bacteria using H2S/H2 or redox gradients). The cell is at steady state, not equilibrium: concentrations and free energy are constant but a non-zero flux runs through the cell, so detailed balance fails and the free energy is held above its minimum; at equilibrium the cell would be dead. The energy finally leaves as heat into the surroundings. The cell keeps its own entropy roughly constant while the surroundings gain entropy, so the total entropy of the universe still increases: local order is paid for by a larger entropy increase elsewhere.",
+      "solutionSteps": [
+        {
+          "text": "The four harvestable sources, with an example organism for each: photons (plants, cyanobacteria); reduced inorganic compounds such as pyrite FeS2 (chemolithotrophic bacteria); reduced organic compounds, i.e. fat, carbohydrate, protein (animals, fungi, heterotrophic bacteria); pre-existing gradients in chemical composition or temperature (hydrothermal-vent bacteria using redox or heat gradients).",
+          "math": "\\text{sources:}\\ \\text{light},\\ \\mathrm{FeS}_{2}\\ (\\mathrm{Fe}^{2+}),\\ \\text{reduced organic C},\\ \\nabla c,\\ \\nabla T"
+        },
+        {
+          "text": "Whatever the source, the cell converts it into one currency - chemical free energy in ion gradients and in long-lived (fat, starch) and short-lived (ATP, NADH) molecules. Catabolism releases that free energy, anabolism spends it, and ATP synthase couples a proton gradient to ADP + Pi -> ATP.",
+          "math": "E_{\\mathrm{in}} = E_{\\mathrm{stored}} + E_{\\mathrm{diss}}"
+        },
+        {
+          "text": "Why constant concentrations are not equilibrium: equilibrium requires no net flux and detailed balance (each forward process matched by its exact reverse), and it puts the free energy at its minimum. A living cell has a constant, non-zero flux, no detailed balance, and a free energy held constant above that minimum; at equilibrium it would be dead.",
+          "math": "\\dot{Q} \\neq 0,\\quad \\text{no detailed balance},\\quad \\Delta G_{\\mathrm{cell}} = \\text{constant, above the minimum}"
+        },
+        {
+          "text": "Where the energy goes and the second law: every joule that enters the cell leaves again, mostly as heat, into the surroundings. At steady state the cell's own entropy is roughly constant while the surroundings gain entropy, so the total entropy of the universe still rises - the cell is a dissipative structure (Prigogine) that creates local order paid for by a larger entropy increase elsewhere.",
+          "math": "\\Delta S_{\\mathrm{universe}} = \\Delta S_{\\mathrm{cell}} + \\Delta S_{\\mathrm{surroundings}} \\approx 0 + \\frac{Q_{\\mathrm{diss}}}{T} > 0"
+        }
+      ],
+      "note": "Exam skill: give the mechanism (flux, detailed balance, free-energy minimum) and then the entropy balance for the second-law part. The classic errors are to call steady state a free-energy minimum, to say the cell's entropy falls because it is ordered, and to say life violates the second law.",
+      "topicIds": ["energy-and-dissipation"],
+      "formulaIds": ["bio1-f-energy-and-dissipation-entropy-production"]
+    },
+    {
+      "id": "bio1-q-energy-and-dissipation-4",
+      "question": "A cell at 298 K sits in a large heat bath at the same temperature and runs at steady state, so its own entropy does not change. One metabolic reaction has a reaction enthalpy of -92 kJ/mol and a reaction entropy of -180 J/(mol K). (a) Starting from the entropy balance dS_universe = dS_cell + Q_diss/T and the relation dS_universe = -dG/T, derive the heat the cell must dump into the bath per mole of reaction at steady state, and show that it equals -dG. Also show that dS_universe can be written as dS - dH/T. (b) Apply your result: give dG, the heat dumped per mole and the entropy produced per mole, and check the two routes to dS_universe. (c) The reaction entropy is negative, yet the reaction is spontaneous at 298 K. Explain why, and state the temperature above which it would stop being spontaneous if dH and dS stayed at their given values.",
+      "type": "Derivation",
+      "difficulty": "hard",
+      "answer": "At steady state dS_cell = 0, so Q_diss = -dG, and dS_universe = dS - dH/T. Numerically dG = -92 - (298)(-0.180) = -38.4 kJ/mol, so the cell dumps 38.4 kJ/mol of heat into the bath and produces 129 J/(mol K) of entropy; the two routes agree: -dG/T = 38360/298 = 128.7 J/(mol K) and dS - dH/T = -180 + 308.7 = 128.7 J/(mol K). The reaction is spontaneous despite its negative entropy because the surroundings gain 309 J/(mol K) from the large negative dH, more than the 180 J/(mol K) the system loses. With dH = -92 kJ/mol and dS = -180 J/(mol K) held fixed it would stop being spontaneous above T = dH/dS = 511 K, where dG = 0.",
+      "solutionSteps": [
+        {
+          "text": "Write the two starting relations: the entropy balance for cell plus bath at one temperature, and the link between entropy production and free energy at constant T and P.",
+          "math": "\\Delta S_{\\mathrm{universe}} = \\Delta S_{\\mathrm{cell}} + \\frac{Q_{\\mathrm{diss}}}{T},\\qquad \\Delta S_{\\mathrm{universe}} = -\\frac{\\Delta G}{T}"
+        },
+        {
+          "text": "At steady state the cell rebuilds its gradients as fast as it uses them, so its own entropy is constant and dS_cell = 0. Substitute and multiply through by T.",
+          "math": "-\\frac{\\Delta G}{T} = \\frac{Q_{\\mathrm{diss}}}{T} \\quad \\Rightarrow \\quad Q_{\\mathrm{diss}} = -\\Delta G"
+        },
+        {
+          "text": "Insert the definition dG = dH - T dS and rearrange to obtain the entropy-production form, which shows directly that a reaction with a negative dS can still run if dH is negative enough.",
+          "math": "Q_{\\mathrm{diss}} = -\\Delta H + T\\Delta S \\quad \\Rightarrow \\quad \\Delta S_{\\mathrm{universe}} = \\frac{Q_{\\mathrm{diss}}}{T} = \\Delta S - \\frac{\\Delta H}{T}"
+        },
+        {
+          "text": "Evaluate the free energy at 298 K, converting dS to kJ so the two terms can be subtracted.",
+          "math": "\\Delta G = \\Delta H - T\\Delta S = -92\\ \\mathrm{kJ\\,mol^{-1}} - (298\\ \\mathrm{K})(-0.180\\ \\mathrm{kJ\\,mol^{-1}\\,K^{-1}}) = -38.36\\ \\mathrm{kJ\\,mol^{-1}}"
+        },
+        {
+          "text": "At steady state the heat dumped equals -dG, and the entropy produced is the heat divided by T.",
+          "math": "Q_{\\mathrm{diss}} = 38.4\\ \\mathrm{kJ\\,mol^{-1}},\\qquad \\Delta S_{\\mathrm{universe}} = \\frac{38.36 \\times 10^{3}\\ \\mathrm{J\\,mol^{-1}}}{298\\ \\mathrm{K}} = 128.7\\ \\mathrm{J\\,mol^{-1}\\,K^{-1}} > 0"
+        },
+        {
+          "text": "Check with the second route: the surroundings gain -dH/T = 309 J/(mol K) while the system loses 180 J/(mol K), so the total is positive. This is also why the reaction is spontaneous: the entropy gained by the surroundings exceeds the entropy lost by the system.",
+          "math": "\\Delta S - \\frac{\\Delta H}{T} = -180 - \\frac{-92000\\ \\mathrm{J\\,mol^{-1}}}{298\\ \\mathrm{K}} = -180 + 308.7 = 128.7\\ \\mathrm{J\\,mol^{-1}\\,K^{-1}}"
+        },
+        {
+          "text": "With dH and dS fixed, the reaction stops being spontaneous when dG changes sign. Since dS is negative and dH is negative, dG = -92 + 0.180 T reaches zero at T = 511 K; above that temperature the reaction is no longer spontaneous.",
+          "math": "\\Delta G = -92 + 0.180 T,\\qquad T_{\\mathrm{eq}} = \\frac{\\Delta H}{\\Delta S} = \\frac{-92000\\ \\mathrm{J\\,mol^{-1}}}{-180\\ \\mathrm{J\\,mol^{-1}\\,K^{-1}}} = 511\\ \\mathrm{K}"
+        }
+      ],
+      "note": "Trap: mixing kJ and J in the T dS term, and forgetting that dS_cell = 0 at steady state - that is exactly what makes Q_diss = -dG. Second trap: a negative reaction entropy does not mean a non-spontaneous reaction; the surroundings' gain, -dH/T, decides.",
+      "topicIds": ["energy-and-dissipation"],
+      "formulaIds": ["bio1-f-energy-and-dissipation-entropy-production"]
+    }
+  ]
+}

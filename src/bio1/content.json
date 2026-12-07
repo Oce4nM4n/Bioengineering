@@ -1,0 +1,231 @@
+{
+  "formulas": [
+    {
+      "id": "bio1-capacitor",
+      "name": "Plate capacitor",
+      "priority": "high",
+      "latex": "C = \\varepsilon_0 \\varepsilon_r \\frac{A}{d}",
+      "summary": "The capacitance of a parallel-plate capacitor: the two membrane surfaces are the plates, the lipid bilayer is the dielectric.",
+      "variables": [
+        {
+          "symbol": "C",
+          "name": "Capacitance",
+          "unit": "F",
+          "description": "Charge stored per volt across the membrane."
+        },
+        {
+          "symbol": "\\varepsilon_0",
+          "name": "Vacuum permittivity",
+          "unit": "F/m",
+          "description": "8.85 × 10⁻¹² F/m."
+        },
+        {
+          "symbol": "\\varepsilon_r",
+          "name": "Relative permittivity",
+          "unit": "—",
+          "description": "Dielectric constant of the bilayer, about 5."
+        },
+        {
+          "symbol": "A",
+          "name": "Membrane area",
+          "unit": "m²",
+          "description": "Surface area of the cell."
+        },
+        {
+          "symbol": "d",
+          "name": "Membrane thickness",
+          "unit": "m",
+          "description": "Thickness of the lipid bilayer, about 5 nm."
+        }
+      ],
+      "whenToUse": "Whenever a problem describes charge separation across a membrane, or asks about the resting potential as stored energy.",
+      "recognise": [
+        "A cell described as holding excess charge inside and the opposite charge outside.",
+        "Any question asking how much charge sits on the inner membrane surface."
+      ],
+      "rearrangements": [
+        {
+          "for": "Q",
+          "latex": "Q = C V",
+          "note": "Charge on each face of the membrane."
+        },
+        {
+          "for": "E",
+          "latex": "E = \\frac{1}{2} Q V",
+          "note": "Energy stored in the charge separation."
+        },
+        {
+          "for": "N",
+          "latex": "N = \\frac{Q}{e}",
+          "note": "Number of excess ions, with \\(e = 1.60 \\times 10^{-19}\\) C."
+        }
+      ],
+      "assumptions": [
+        "The membrane is treated as a uniform dielectric between two equipotential surfaces.",
+        "Real membranes are curved and contain ion channels, so this is a first-order model."
+      ],
+      "workedExample": {
+        "question": "A spherical cell of diameter 10 µm has a 5 nm membrane with εᵣ = 5, held at −70 mV. How much excess charge sits on the inner membrane surface?",
+        "steps": [
+          "Area: A = πd² = π(10 × 10⁻⁶)² ≈ 3.14 × 10⁻¹⁰ m².",
+          "Capacitance: C = ε₀ε_r A/d ≈ (8.85 × 10⁻¹²)(5)(3.14 × 10⁻¹⁰)/(5 × 10⁻⁹) ≈ 2.78 × 10⁻¹² F = 2.78 pF.",
+          "Charge: |Q| = |C V| ≈ (2.78 × 10⁻¹²)(0.070) ≈ 1.95 × 10⁻¹³ C = 195 fC.",
+          "Number of ions: N = |Q|/e ≈ (1.95 × 10⁻¹³)/(1.60 × 10⁻¹⁹) ≈ 1.2 × 10⁶."
+        ],
+        "answer": "About 1.2 × 10⁶ excess negative charges — roughly one per 4 × 10⁴ potassium ions inside the cell."
+      },
+      "commonMistakes": [
+        "Forgetting that the cell is a sphere, so A = 4πr² = πd². Reaching for πr² understates the area fourfold.",
+        "Using the radius where the diameter is meant, or vice versa — check the exponent.",
+        "Dropping the factor of ε_r ≈ 5, which changes the answer by a factor of five."
+      ],
+      "topicIds": [
+        "electrostatics"
+      ],
+      "calculatorIds": [
+        "bio1-membrane-capacitor"
+      ],
+      "exampleIds": [
+        "bio1-example-capacitor"
+      ]
+    },
+    {
+      "id": "bio1-diffusion-time",
+      "name": "Diffusion time over a distance",
+      "priority": "high",
+      "latex": "t \\approx \\frac{x^2}{2D}",
+      "summary": "The time a molecule needs to random-walk a distance x with diffusion coefficient D.",
+      "variables": [
+        {
+          "symbol": "t",
+          "name": "Diffusion time",
+          "unit": "s",
+          "description": "Typical time to cover the distance."
+        },
+        {
+          "symbol": "x",
+          "name": "Distance",
+          "unit": "m",
+          "description": "How far the molecule has to travel."
+        },
+        {
+          "symbol": "D",
+          "name": "Diffusion coefficient",
+          "unit": "m²/s",
+          "description": "How fast the molecule random-walks."
+        }
+      ],
+      "whenToUse": "Any question asking how long something takes to diffuse, or comparing diffusion with directed transport.",
+      "recognise": [
+        "A question giving a diffusion coefficient and a distance.",
+        "A question about why a cell cannot be too large."
+      ],
+      "rearrangements": [
+        {
+          "for": "D",
+          "latex": "D \\approx \\frac{x^2}{2t}"
+        },
+        {
+          "for": "x",
+          "latex": "x \\approx \\sqrt{2Dt}"
+        }
+      ],
+      "assumptions": [
+        "Unbounded, uniform medium — no obstacles and no convection.",
+        "An order-of-magnitude estimate, not an exact solution of the diffusion equation."
+      ],
+      "workedExample": {
+        "question": "A neurotransmitter with D = 10⁻⁹ m²/s must cross a 100 µm nerve cell. How long?",
+        "steps": [
+          "t = x²/(2D) = (100 × 10⁻⁶)²/(2 × 10⁻⁹)",
+          "= (10⁻⁴)²/(2 × 10⁻⁹) = 10⁻⁸/(2 × 10⁻⁹) = 5 × 10⁰ s"
+        ],
+        "answer": "About 5 seconds — far too slow for signalling, which is why neurons use axons."
+      },
+      "commonMistakes": [
+        "Omitting the factor 2.",
+        "Mixing up nanometres and metres in the exponent."
+      ],
+      "topicIds": [
+        "diffusion"
+      ],
+      "calculatorIds": [
+        "bio1-diffusion-time"
+      ],
+      "simIds": [
+        "bio1-diffusion-vs-swimming"
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "bio1-example-capacitor",
+      "category": "Electrostatics",
+      "title": "Excess charge on a cell membrane",
+      "difficulty": "medium",
+      "prompt": "A spherical cell of diameter 10 µm contains 150 mM KCl and has a membrane potential of −70 mV. Its membrane is 5 nm thick with εᵣ = 5. (a) How many potassium ions are inside? (b) How many excess negative charges sit on the inner membrane surface? (c) Roughly how many ions is each excess charge shared with?",
+      "given": [
+        "Cell diameter d = 10 µm, so r = 5 µm and V = 4/3·πr³ ≈ 5.24 × 10⁻¹⁶ m³ = 5.24 × 10⁻¹³ L.",
+        "KCl concentration 150 mM = 0.150 mol/L, so n(K⁺) = 0.150 mol/L × 5.24 × 10⁻¹³ L = 7.86 × 10⁻¹⁴ mol.",
+        "N_A = 6.02 × 10²³ mol⁻¹, so N(K⁺) ≈ 4.7 × 10¹⁰ ions.",
+        "Membrane: d = 5 nm, εᵣ = 5, V = −70 mV."
+      ],
+      "recognise": "This is the capacitor problem from exercise 1b. The giveaway is a voltage across a thin dielectric with charge on both faces. Set up the capacitor model first, then count ions.",
+      "concepts": [
+        "Parallel-plate capacitor as a model for the membrane.",
+        "Converting a molarity into a number of molecules.",
+        "Charge per ion, using the elementary charge e = 1.60 × 10⁻¹⁹ C."
+      ],
+      "steps": [
+        {
+          "text": "Find the cell volume.",
+          "math": "V = 4/3·π(5 × 10⁻⁶)³ = 5.24 × 10⁻¹⁶ m³ = 5.24 × 10⁻¹³ L"
+        },
+        {
+          "text": "Find the number of potassium ions.",
+          "math": "n = 0.150 mol/L × 5.24 × 10⁻¹³ L = 7.86 × 10⁻¹⁴ mol → N = n·N_A = 4.7 × 10¹⁰"
+        },
+        {
+          "text": "Find the membrane area of the sphere.",
+          "math": "A = 4πr² = 4π(5 × 10⁻⁶)² = 3.14 × 10⁻¹⁰ m²"
+        },
+        {
+          "text": "Capacitance of the membrane.",
+          "math": "C = ε₀ε_r A/d = (8.85 × 10⁻¹²)(5)(3.14 × 10⁻¹⁰)/(5 × 10⁻⁹) = 2.78 × 10⁻¹² F"
+        },
+        {
+          "text": "Charge on each face of the membrane.",
+          "math": "|Q| = |C·V| = (2.78 × 10⁻¹²)(0.070) = 1.95 × 10⁻¹³ C = 195 fC"
+        },
+        {
+          "text": "Number of excess charges.",
+          "math": "N_excess = |Q|/e = (1.95 × 10⁻¹³)/(1.60 × 10⁻¹⁹) = 1.2 × 10⁶"
+        },
+        {
+          "text": "How many ions does each excess charge represent?",
+          "math": "(4.7 × 10¹⁰)/(1.2 × 10⁶) ≈ 3.9 × 10⁴  — so roughly one excess charge per 40 000 potassium ions"
+        }
+      ],
+      "answer": "(a) ≈ 4.7 × 10¹⁰ potassium ions; (b) ≈ 1.2 × 10⁶ excess negative charges; (c) about one per 4 × 10⁴ ions.",
+      "units": "ions (dimensionless counts)",
+      "verification": [
+        "The excess charge is a tiny fraction — about 2.6 × 10⁻⁵ of the total ion count — which is the physically sensible result for a resting potential.",
+        "Dimensional check: F/m × m²/m = F, so C is in farads; then C × V is in coulombs, and Q/e is a plain count."
+      ],
+      "commonMistakes": [
+        "Using d = 10 µm where the radius 5 µm is needed in the volume formula.",
+        "Forgetting the factor 4 when going from πr² (a circle) to 4πr² (a sphere).",
+        "Reporting the sign of Q: the inner surface is negative, so quote the magnitude and state the sign separately."
+      ],
+      "alternatives": [
+        "Do the whole thing in a consistent unit system — e.g. convert nm to m at the start and never again."
+      ],
+      "topicIds": [
+        "electrostatics"
+      ],
+      "formulaIds": [
+        "bio1-capacitor"
+      ]
+    }
+  ]
+}

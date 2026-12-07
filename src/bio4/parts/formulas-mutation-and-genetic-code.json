@@ -1,0 +1,140 @@
+{
+  "formulas": [
+    {
+      "id": "bio4-f-mutation-and-genetic-code-morphogen-threshold",
+      "name": "Morphogen gradient and threshold positions (French flag)",
+      "priority": "high",
+      "latex": "C(x) = C_0 \\exp\\left(-\\frac{x}{\\lambda}\\right), \\qquad x_{th} = \\lambda \\ln\\left(\\frac{C_0}{C_{th}}\\right)",
+      "summary": "Gives the morphogen concentration at any A-P position and the position where a threshold is crossed, i.e. where a cell-fate boundary sits.",
+      "variables": [
+        {"symbol": "C(x)", "name": "morphogen concentration at position x", "unit": "%", "description": "Concentration at A-P position x, as % of the source C_0; the slide's 200 arb. units at the source is 100 %."},
+        {"symbol": "C_0", "name": "source concentration", "unit": "%", "description": "Concentration at the anterior pole x = 0, the reference for all percentages."},
+        {"symbol": "C_{th}", "name": "threshold concentration", "unit": "%", "description": "Concentration that switches cell fate; the slide's 130 and 50 arb. units out of 200 are 65 % and 25 % of C_0."},
+        {"symbol": "x", "name": "position along the A-P axis", "unit": "%", "description": "Distance from the anterior pole as % of the A-P axis length (0-100 %)."},
+        {"symbol": "x_{th}", "name": "threshold crossing position", "unit": "%", "description": "A-P position where the gradient has fallen to C_th; a fate boundary."},
+        {"symbol": "\\lambda", "name": "decay length of the gradient", "unit": "%", "description": "e-folding distance along the axis; larger lambda means a shallower gradient."},
+        {"symbol": "N_{th}", "name": "number of thresholds", "unit": "1", "description": "Count of distinct threshold concentrations read by the cells (2 on the slide)."},
+        {"symbol": "N_{fates}", "name": "number of cell fates", "unit": "1", "description": "Number of distinct fates produced; one more than the number of thresholds."}
+      ],
+      "whenToUse": "A question gives a morphogen source concentration, decay length and thresholds, or asks where a fate boundary lies, how many fates a gradient makes, or how a gap-gene mutation moves the boundaries.",
+      "recognise": ["morphogen", "A-P axis", "French flag", "threshold", "gap gene", "Bicoid, Kruppel, Giant or Hunchback gradient", "cell fate boundary", "decaying gradient"],
+      "rearrangements": [
+        {"for": "\\lambda", "latex": "\\lambda = \\frac{x_{th}}{\\ln\\left(C_0/C_{th}\\right)}", "note": "Decay length implied by one observed crossing."},
+        {"for": "C_0", "latex": "C_0 = C_{th}\\,\\exp\\left(\\frac{x_{th}}{\\lambda}\\right)", "note": "Source concentration implied by a crossing."},
+        {"for": "N_{fates}", "latex": "N_{fates} = N_{th} + 1", "note": "Two thresholds on one gradient give three fates."},
+        {"for": "\\Delta x_{th}", "latex": "\\Delta x_{th} = \\lambda \\ln\\left(\\frac{C_0'}{C_0}\\right)", "note": "How far a change in source concentration shifts every boundary."}
+      ],
+      "assumptions": [
+        "The morphogen is made at one localised anterior source and decays exponentially with distance (constant degradation rate, no feedback, no extra depletion).",
+        "x is measured along the A-P axis as % of its length and the gradient is treated as one-dimensional.",
+        "All responding cells share the same thresholds, so position alone sets the fate."
+      ],
+      "workedExample": {
+        "question": "A morphogen is made at the anterior pole with source concentration 100 % of C_0 and decay length lambda = 25 % of the A-P axis. Thresholds act at 65 % and 25 % of C_0. (a) Where is each threshold crossed? (b) A mutation lowers the source concentration by 20 % to 80 %; where are the boundaries then?",
+        "steps": [
+          "(a) x_1 = lambda ln(C_0/C_th1) = 25 · ln(100/65) = 25 · 0.4308 = 10.77 % A-P",
+          "(a) x_2 = 25 · ln(100/25) = 25 · 1.3863 = 34.66 % A-P, so blue 0-10.8 %, white 10.8-34.7 %, orange-red 34.7-100 %",
+          "(b) x_1' = 25 · ln(80/65) = 25 · 0.2076 = 5.19 % and x_2' = 25 · ln(80/25) = 25 · 1.1632 = 29.08 %",
+          "(b) Both boundaries move anteriorly by 10.77 - 5.19 = 5.58 % and 34.66 - 29.08 = 5.58 %, so the zone widths (23.89 % for white) are unchanged"
+        ],
+        "answer": "Wild type: boundaries at 10.8 % and 34.7 % of the A-P axis. Mutant: boundaries at 5.2 % and 29.1 %, both shifted 5.6 % of the axis toward the anterior, with the three fate zones unchanged in width."
+      },
+      "commonMistakes": [
+        "Reading the boundary off the curve without inverting the exponential, and forgetting that 130 and 50 arb. units are 65 % and 25 % of the 200 arb. units at the source.",
+        "Equating the number of fates with the number of thresholds: two thresholds give three fates, and the cells per fate follow from the zone widths (slide: 8 cells, 3 blue, 2 white, 3 orange-red).",
+        "Treating the slide's fitted curve as one exponential: its own crossings, 130 arb. units at 40 % and 50 arb. units at 60 %, need lambda = 93 % and 43 %, so the slide curve is not a single exponential."
+      ],
+      "topicIds": ["mutation-and-genetic-code"]
+    },
+    {
+      "id": "bio4-f-mutation-and-genetic-code-reading-frame",
+      "name": "Reading-frame arithmetic for a point mutation",
+      "priority": "high",
+      "latex": "n_c = \\left\\lceil \\frac{p}{3} \\right\\rceil, \\qquad b = \\left((p-1) \\bmod 3\\right) + 1, \\qquad L = \\left\\lfloor \\frac{p_{\\text{stop}}-1}{3} \\right\\rfloor",
+      "summary": "Converts a DNA position of a mutation into the codon it hits, the base slot inside that codon, and the number of amino acids made before the stop codon.",
+      "variables": [
+        {"symbol": "p", "name": "DNA position of the mutation", "unit": "1", "description": "Position of the changed base counted from the first base of the coding sequence (slide values 1, 12, 14, 18)."},
+        {"symbol": "n_c", "name": "codon number", "unit": "1", "description": "Index of the codon containing the mutated base, counted from the first codon."},
+        {"symbol": "b", "name": "base slot in the codon", "unit": "1", "description": "Which of the three bases of the codon is mutated: 1, 2 or 3."},
+        {"symbol": "p_{\\text{stop}}", "name": "position of the stop codon", "unit": "1", "description": "DNA position of the first base of the stop codon in the coding direction."},
+        {"symbol": "L", "name": "length of the polypeptide", "unit": "1", "description": "Number of amino acids translated before the ribosome reaches the stop codon."},
+        {"symbol": "\\Delta n", "name": "net inserted or deleted bases", "unit": "1", "description": "Net bases added (positive) or lost (negative) by an indel, used for the frame test."},
+        {"symbol": "3", "name": "bases per codon", "unit": "1", "description": "The code is read in triplets, so three bases specify one amino acid."}
+      ],
+      "whenToUse": "A question gives a mutation position in DNA (as on the slide) or an insertion/deletion length and asks which codon or amino acid is hit, whether the frame shifts, or how long the protein is.",
+      "recognise": ["position in DNA", "which amino acid is affected", "silent, missense or nonsense", "frame-shift", "insertion of one base", "reading frame", "stop codon", "truncated protein"],
+      "rearrangements": [
+        {"for": "p", "latex": "p = 3n_c + b - 3", "note": "DNA position of the b-th base of codon n_c; the inverse of the codon/slot lookup."},
+        {"for": "p_{\\text{stop}}", "latex": "p_{\\text{stop}} = 3L + 1", "note": "Where the stop codon starts for a protein of L amino acids; compare with a nonsense position to decide truncation."},
+        {"for": "n_c", "latex": "n_c = \\frac{p - b + 3}{3}", "note": "Codon number from an exact position and slot."},
+        {"for": "\\Delta n", "latex": "\\Delta n \\bmod 3 = 0 \\Rightarrow \\text{reading frame preserved}", "note": "The frame test: an indel of a multiple of three keeps the frame, anything else changes every downstream codon."}
+      ],
+      "assumptions": [
+        "The coding sequence starts at DNA position 1, so position 1 is the first base of codon 1; add an offset if the numbering includes upstream DNA.",
+        "There is a single-base substitution at p or one indel of net length Δn, with no compensating changes.",
+        "The code is read 5' to 3' in triplets on the transcribed strand and the stop codon contributes no amino acid."
+      ],
+      "workedExample": {
+        "question": "A coding sequence starts at DNA position 1 and its stop codon occupies positions 16-18, so the normal protein has 5 amino acids. (a) A transition changes position 1 from C to T, creating a stop codon at positions 1-3: which codon and base slot is position 1, and how long is the mutant polypeptide? (b) An alternative mutation inserts 3 bases between positions 6 and 7: is the reading frame preserved?",
+        "steps": [
+          "(a) n_c = ceil(1/3) = 1 and b = ((1-1) mod 3) + 1 = 1, so position 1 is the first base of codon 1.",
+          "(a) Normal: L = floor((16-1)/3) = floor(5.00) = 5 amino acids, from codons 1-5 at positions 1-15.",
+          "(a) Mutant: the new stop at positions 1-3 gives L = floor((1-1)/3) = 0, so no amino acid is added and no protein is made (the slide's nonsense case).",
+          "(b) Δn = 3 and 3 mod 3 = 0, so the frame is preserved: codon boundaries after the insertion site are unchanged and every downstream amino acid matches the wild type."
+        ],
+        "answer": "Position 1 is the first base of codon 1; the normal polypeptide is 5 amino acids; the mutant polypeptide is 0 amino acids (nonsense, no protein); a 3-base insertion keeps the reading frame, unlike the slide's 1-base insertion, which changes every downstream amino acid."
+      },
+      "commonMistakes": [
+        "Using p/3 without rounding up: position 3 is the third base of codon 1, not the first base of codon 2.",
+        "Counting the stop codon as an amino acid, or reading a stop at position 1 as a shortened protein instead of no protein.",
+        "Calling every insertion a frame-shift: only an indel whose length is not a multiple of three shifts the frame.",
+        "Reading a DNA position directly as an amino-acid position: position 14 in DNA is codon 5, so amino acid 5 is the one changed."
+      ],
+      "topicIds": ["mutation-and-genetic-code"]
+    },
+    {
+      "id": "bio4-f-mutation-and-genetic-code-carbon14-decay",
+      "name": "Radioactive decay of 14C in DNA",
+      "priority": "medium",
+      "latex": "N_{dec} = N_0 \\left(1 - 2^{-t/t_{1/2}}\\right), \\qquad N(t) = N_0\\, 2^{-t/t_{1/2}}",
+      "summary": "Computes how many 14C atoms in a DNA sample have decayed into 14N after a given time, from the isotope's half-life.",
+      "variables": [
+        {"symbol": "N_0", "name": "initial number of 14C atoms", "unit": "1", "description": "Number of 14C atoms in the DNA sample at t = 0."},
+        {"symbol": "N(t)", "name": "14C atoms remaining", "unit": "1", "description": "Number of 14C atoms still undecayed after time t."},
+        {"symbol": "N_{dec}", "name": "14C atoms decayed", "unit": "1", "description": "Number of 14C atoms that have emitted a beta particle and become 14N."},
+        {"symbol": "t", "name": "elapsed time", "unit": "s", "description": "Time since the start of the observation, e.g. a human lifetime in seconds."},
+        {"symbol": "t_{1/2}", "name": "half-life of 14C", "unit": "s", "description": "Time for half the atoms to decay: 5730 yr = 1.81 x 10^11 s."}
+      ],
+      "whenToUse": "A question asks how many 14C decays hit DNA over a lifetime or a given period, or turns the slide's about 5 x 10^10 decays per human lifetime into a number of 14C atoms.",
+      "recognise": ["14C", "radioactive decay", "beta particle or beta emission", "half-life", "5 x 10^10 decays in a human lifetime", "14C to 14N"],
+      "rearrangements": [
+        {"for": "N_0", "latex": "N_0 = \\frac{N_{dec}}{1 - 2^{-t/t_{1/2}}}", "note": "Number of 14C atoms implied by an observed number of decays."},
+        {"for": "t", "latex": "t = t_{1/2}\\,\\log_{2}\\left(\\frac{N_0}{N(t)}\\right)", "note": "Time for the 14C count to fall by any factor."},
+        {"for": "t_{1/2}", "latex": "t_{1/2} = \\frac{t\\,\\ln 2}{\\ln\\left(N_0/N(t)\\right)}", "note": "Half-life from a measured start and end count."}
+      ],
+      "assumptions": [
+        "Decay is random and first order with a fixed half-life, independent of the chemical environment of the carbon atom.",
+        "The 14C count changes only by decay: the DNA is neither degraded nor diluted over the period.",
+        "A decay is counted as a mutation source: 14C to 14N in a base or in the sugar-phosphate backbone leaves a lesion to be repaired.",
+        "The period is short compared with the half-life, so the decayed fraction stays small (about 1 % here)."
+      ],
+      "workedExample": {
+        "question": "A purified DNA sample contains N_0 = 2.0 x 10^6 14C atoms. How many decay over 80 years, and what fraction survives? (t_1/2 = 5730 yr = 1.81 x 10^11 s.)",
+        "steps": [
+          "t = 80 x 365.25 x 24 x 3600 = 2.52 x 10^9 s",
+          "t/t_1/2 = 2.52 x 10^9 / 1.81 x 10^11 = 0.0139",
+          "decayed fraction = 1 - 2^(-0.0139) = 1 - e^(-0.00964) = 0.00959, i.e. 0.96 %",
+          "N_dec = 2.0 x 10^6 x 0.00959 = 1.92 x 10^4 decays, so N(t) = 2.0 x 10^6 - 1.92 x 10^4 = 1.98 x 10^6 atoms survive"
+        ],
+        "answer": "About 1.9 x 10^4 of the 2.0 x 10^6 14C atoms decay in 80 years (0.96 %), leaving 99.04 % (1.98 x 10^6 atoms). The same arithmetic explains the slide's 5 x 10^10 decays per human lifetime: that needs N_0 = 5 x 10^10 / 0.00959 = 5.2 x 10^12 14C atoms in the DNA pool being counted."
+      },
+      "commonMistakes": [
+        "Mixing years and seconds: 5730 yr has to become 1.81 x 10^11 s before it is combined with t.",
+        "Reading the slide's 5 x 10^10 decays as coming from one genome: that count is for the DNA of the body and its cell generations.",
+        "Thinking a 14C decay changes nothing chemically: 14C to 14N in a base or backbone leaves a lesion that must be repaired.",
+        "Expecting a large loss: in 80 years only about 1 % of the 14C is gone, so each genome carries few new lesions."
+      ],
+      "topicIds": ["mutation-and-genetic-code"]
+    }
+  ]
+}

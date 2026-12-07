@@ -1,0 +1,70 @@
+{
+  "practice": [
+    {
+      "id": "bio1-q-water-1",
+      "question": "Water dissolves table salt and glucose, but cooking oil does not dissolve in it. Explain at the molecular level why: name where the partial charges on the water molecule come from, say what hydrogen bonding does for a dissolved salt and for a dissolved sugar, and explain why oil is excluded. Then name one bulk property of water that follows from the same hydrogen-bond network and give one consequence of it for life.",
+      "type": "Explanation",
+      "difficulty": "easy",
+      "answer": "Oxygen has six valence electrons: two shared with the H atoms and two lone pairs. Oxygen pulls the shared pairs closer, so H carries δ+ and O δ−; the bent geometry (104.5°) stops the bond dipoles cancelling, so water has a permanent dipole μ = 1.85 D and is both a hydrogen-bond donor (δ+ H) and acceptor (δ− O). Around Na+ the δ− oxygens point in, around Cl− the δ+ hydrogens point in: an oriented hydration shell whose ion-dipole pull on a full charge (±e = ±1.60 × 10⁻¹⁹ C) prises the lattice apart, so the salt stays in solution. Glucose's five OH groups hydrogen-bond to water. Oil has no dipole and no hydrogen-bond sites, so it separates out. The same network gives high surface tension γ = 0.073 N m⁻¹ (surface molecules have fewer partners: insects walk on water, Jurin's law lifts a column) and high viscosity η = 1.0 × 10⁻³ Pa s (molecules are caged, so diffusion is slow).",
+      "solutionSteps": [
+        {"text": "Locate the charges: oxygen is more electronegative and holds two lone pairs, so the shared electrons sit nearer it.", "math": "q_{\\mathrm{H}} = +0.33\\,e,\\quad q_{\\mathrm{O}} = -0.66\\,e,\\quad e = 1.602\\times 10^{-19}\\,\\mathrm{C}"},
+        {"text": "Add the two bond dipoles along the bisector; the bent shape cancels the transverse parts.", "math": "\\mu = 2ql\\cos\\frac{\\theta}{2} = 2(0.33e)(0.096\\,\\mathrm{nm})\\cos 52.25^{\\circ} = 6.2\\times 10^{-30}\\,\\mathrm{C}\\,\\mathrm{m} = 1.86\\,\\mathrm{D} \\approx 1.85\\,\\mathrm{D}"},
+        {"text": "Compare an ion with a non-polar molecule: the ion-dipole energy scales with the ion's full charge and water's dipole.", "math": "U_{\\mathrm{ion-dip}} \\sim -\\frac{q_{\\mathrm{ion}}\\,\\mu}{4\\pi\\varepsilon_0 r^{2}},\\quad q_{\\mathrm{ion}} = \\pm e \\gg q_{\\mathrm{H}} = 0.33\\,e"},
+        {"text": "Carry the network down to the bulk constants.", "math": "\\gamma = 0.073\\,\\mathrm{N\\,m^{-1}},\\quad \\eta = 1.0\\times 10^{-3}\\,\\mathrm{Pa\\,s}"}
+      ],
+      "note": "Classic slips: δ+/δ− are partial charges on a neutral molecule (about 0.33 e), never H⁺ and O²⁻; and it is the bent geometry that leaves water polar. Exam skill: property → mechanism → consequence.",
+      "topicIds": ["water"],
+      "formulaIds": ["bio1-f-water-dipole"]
+    },
+    {
+      "id": "bio1-q-water-2",
+      "question": "A clean glass capillary of inner diameter 0.60 mm (inner radius 0.30 mm) stands in a beaker of water at 20 °C, where γ = 0.073 N/m, ρ = 1000 kg/m³ and g = 9.81 m/s², and the glass is completely wetted (θ = 0°, cos θ = 1). (a) How far above the water level in the beaker does the column stand? (b) The capillary is replaced by one of half the inner radius, 0.15 mm: what rise does that give, and by what factor has the rise changed? (c) Is the narrow-tube approximation self-consistent? Compare the bore with the capillary length of water.",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) The column stands 4.96 × 10⁻² m ≈ 4.96 cm above the beaker level. (b) With r₀ = 1.5 × 10⁻⁴ m the rise is 9.92 × 10⁻² m ≈ 9.92 cm, exactly twice as large, because h is inversely proportional to the radius. (c) The capillary length is √(γ/ρg) = 2.73 mm; the bore of 0.60 mm (and of the narrower tube, 0.30 mm) is well below it, so Jurin's law is self-consistent.",
+      "solutionSteps": [
+        {"text": "Balance the surface-tension force around the meniscus against the weight of the raised column.", "math": "2\\pi r_0\\gamma\\cos\\theta = \\rho g\\pi r_0^{2}h"},
+        {"text": "Cancel the common factor, write Jurin's law and insert the radius in metres.", "math": "h = \\frac{2\\gamma\\cos\\theta}{\\rho g r_0} = \\frac{2(0.073)(1)}{(1000)(9.81)(3.0\\times 10^{-4})} = \\frac{0.146}{2.943} = 4.96\\times 10^{-2}\\,\\mathrm{m}"},
+        {"text": "Repeat for the narrower capillary; the scaling h ∝ 1/r₀ does the work.", "math": "h = \\frac{0.146}{(1000)(9.81)(1.5\\times 10^{-4})} = \\frac{0.146}{1.4715} = 9.92\\times 10^{-2}\\,\\mathrm{m},\\quad \\frac{h_2}{h_1} = \\frac{r_1}{r_2} = 2"},
+        {"text": "Test the narrow-tube assumption against the capillary length.", "math": "l_c = \\sqrt{\\frac{\\gamma}{\\rho g}} = \\sqrt{\\frac{0.073}{(1000)(9.81)}} = 2.73\\times 10^{-3}\\,\\mathrm{m},\\quad 2r_0 = 6.0\\times 10^{-4}\\,\\mathrm{m} < l_c"}
+      ],
+      "note": "The trap: 0.60 mm is a diameter and Jurin's law needs the inner radius (0.30 mm); using the diameter doubles the rise to 9.9 cm. Also keep the factor 2 from the meniscus's Laplace pressure.",
+      "topicIds": ["water"],
+      "formulaIds": ["bio1-f-water-jurin"]
+    },
+    {
+      "id": "bio1-q-water-3",
+      "question": "A shallow lake of area 1.4 km² and depth 5.0 m at 4 °C freezes over in winter, forming a 12 cm thick sheet of ice (ρ_ice = 917 kg/m³); the liquid below stays at 4 °C (ρ = 1000 kg/m³), and liquid water has ρ = 999.8 kg/m³ at 0 °C. (a) Find the mass of the ice sheet, the volume of liquid water it came from, and the percentage expansion on freezing. (b) The sheet floats: does the level of the liquid surface change when the lake freezes, and how far above the original water surface does the top of the ice stand? (c) If the sheet melts completely and the lake returns to 4 °C, how does the level compare with before the freeze? (d) If instead the lake cools as liquid from 4 °C to 0 °C, by how much does the level rise, and which of the two effects dominates in winter?",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "(a) The sheet has volume 1.68 × 10⁵ m³ and mass 1.54 × 10⁸ kg, which was 1.54 × 10⁵ m³ of liquid water at 4 °C: freezing expands it by 9.05 %. (b) The liquid surface does not change, because the floating sheet displaces exactly the 1.54 × 10⁵ m³ of water it froze from; the expansion instead becomes freeboard, since only 917/1000 = 91.7 % of the ice is submerged, so the top of the 12 cm sheet stands 1.0 cm above the original surface. (c) No change at all: the meltwater (1.54 × 10⁵ m³ at 4 °C) exactly replaces the volume the ice came from. (d) Cooling 4 °C → 0 °C expands the liquid by only 2.0 × 10⁻⁴, so over a 5.0 m depth the level rises 1.0 mm; freezing (9.05 %) is about 450 times larger, and since the ice floats and insulates, a pond freezes top-down and stays liquid underneath at 4 °C.",
+      "solutionSteps": [
+        {"text": "Convert the sheet into a volume and a mass.", "math": "V_{\\mathrm{ice}} = At = (1.4\\times 10^{6})(0.12) = 1.68\\times 10^{5}\\,\\mathrm{m}^{3},\\quad m = \\rho_{\\mathrm{ice}}V_{\\mathrm{ice}} = (917)(1.68\\times 10^{5}) = 1.54\\times 10^{8}\\,\\mathrm{kg}"},
+        {"text": "Convert the same mass back to liquid water at 4 °C and compare the volumes: the expansion on freezing.", "math": "V_{\\mathrm{liq}} = \\frac{m}{\\rho_w} = 1.54\\times 10^{5}\\,\\mathrm{m}^{3},\\quad \\frac{\\Delta V}{V_{\\mathrm{liq}}} = \\frac{1000}{917} - 1 = 0.0905"},
+        {"text": "Archimedes on the floating sheet: the submerged fraction of its volume is the density ratio, and the displaced water volume equals the volume of liquid that froze, so the liquid surface does not move.", "math": "\\frac{V_{\\mathrm{sub}}}{V_{\\mathrm{ice}}} = \\frac{\\rho_{\\mathrm{ice}}}{\\rho_w} = 0.917,\\quad V_{\\mathrm{sub}} = \\frac{m}{\\rho_w} = V_{\\mathrm{liq}}"},
+        {"text": "The extra volume becomes freeboard; on melting the volume returns and the level is unchanged.", "math": "h_{\\mathrm{free}} = (1 - 0.917)(0.12\\,\\mathrm{m}) = 9.96\\times 10^{-3}\\,\\mathrm{m} \\approx 1.0\\,\\mathrm{cm}"},
+        {"text": "For liquid-only cooling the thermal expansion is far smaller than the freezing expansion.", "math": "\\frac{\\Delta V}{V_0} = \\frac{1000}{999.8} - 1 = 2.0\\times 10^{-4},\\quad \\Delta z = (5.0)(2.0\\times 10^{-4}) = 1.0\\times 10^{-3}\\,\\mathrm{m} = 1.0\\,\\mathrm{mm}"}
+      ],
+      "note": "The trap: 'the level rises when a lake freezes' is wrong for a floating sheet — the extra volume becomes freeboard, not a higher liquid surface. And liquid water is densest at 4 °C, not 0 °C.",
+      "topicIds": ["water"],
+      "formulaIds": ["bio1-f-water-density"]
+    },
+    {
+      "id": "bio1-q-water-4",
+      "question": "Water's permanent dipole moment is 1.85 D (1 D = 3.336 × 10⁻³⁰ C·m); its O–H bond length is l = 0.096 nm and the H–O–H angle is θ = 104.5°. (a) Put the oxygen at the origin and the angle bisector along x; by summing the charge moments of the two δ+ hydrogens and the δ− oxygen, show that the net dipole is μ = 2 q l cos(θ/2), where q is the partial charge on one hydrogen. (b) Use the measured μ to find q in coulombs and in units of e = 1.602 × 10⁻¹⁹ C, and give the total charge on the oxygen. (c) The molecule can also be treated as a dipole of charge 2q whose positive centre is the midpoint of the H–H line: give that distance from the oxygen and show it reproduces μ. Then give the separation you would quote if you used μ = q d with the per-hydrogen charge. (d) Why is the answer not simply 2 q l, and what would the dipole of a linear CO₂ molecule be?",
+      "type": "Derivation",
+      "difficulty": "hard",
+      "answer": "(a) The y-components cancel, μ_y = 0, and μ_x = 2 q l cos(θ/2). (b) q = μ/(2 l cos(θ/2)) = 6.17 × 10⁻³⁰/(1.175 × 10⁻¹⁰) = 5.25 × 10⁻²⁰ C = 0.33 e; the oxygen carries −2q = −0.66 e, so the molecule stays neutral. (c) The midpoint of the H–H line is l cos(θ/2) = 0.0588 nm from the oxygen, and 2q d = (1.05 × 10⁻¹⁹ C)(5.88 × 10⁻¹¹ m) = 6.17 × 10⁻³⁰ C·m = μ; with the per-hydrogen charge the quoted separation is d = μ/q = 0.118 nm, larger than the bond length. (d) 2 q l = 1.01 × 10⁻²⁹ C·m = 3.02 D would only hold if the two bond dipoles were collinear; at 104.5° their transverse parts cancel, so the naive sum is 1/cos(θ/2) = 1.63 times too large. CO₂ is linear and symmetric, so its two C=O dipoles cancel exactly and μ = 0.",
+      "solutionSteps": [
+        {"text": "Coordinates: each hydrogen sits at (l cos(θ/2), ±l sin(θ/2)) and the oxygen at the origin, so the y-components of the charge moment cancel.", "math": "\\mu_y = q\\,l\\sin\\frac{\\theta}{2} - q\\,l\\sin\\frac{\\theta}{2} = 0,\\quad \\mu_x = 2q\\,l\\cos\\frac{\\theta}{2}"},
+        {"text": "Convert μ to SI, evaluate the half-angle factor and solve for the partial charge.", "math": "\\mu = (1.85)(3.336\\times 10^{-30}) = 6.17\\times 10^{-30}\\,\\mathrm{C}\\,\\mathrm{m},\\quad \\cos 52.25^{\\circ} = 0.6122,\\quad q = \\frac{6.17\\times 10^{-30}}{2(9.6\\times 10^{-11})(0.6122)} = 5.25\\times 10^{-20}\\,\\mathrm{C} = 0.33\\,e"},
+        {"text": "The molecule is neutral, so the oxygen carries the rest of the negative charge.", "math": "q_{\\mathrm{O}} = -2q = -1.05\\times 10^{-19}\\,\\mathrm{C} = -0.66\\,e,\\quad 2q + q_{\\mathrm{O}} = 0"},
+        {"text": "Charge-centroid route: the positive charge 2q sits at the midpoint of the H–H line; with the per-hydrogen charge the quoted separation is larger than the bond length.", "math": "d_{\\mathrm{cm}} = l\\cos\\frac{\\theta}{2} = 5.88\\times 10^{-11}\\,\\mathrm{m},\\quad 2q\\,d_{\\mathrm{cm}} = 6.17\\times 10^{-30}\\,\\mathrm{C}\\,\\mathrm{m} = \\mu,\\quad d = \\frac{\\mu}{q} = 1.18\\times 10^{-10}\\,\\mathrm{m} = 0.118\\,\\mathrm{nm}"},
+        {"text": "Contrast the naive sum with the vector result, and the linear case.", "math": "2ql = 1.01\\times 10^{-29}\\,\\mathrm{C}\\,\\mathrm{m} = 3.02\\,\\mathrm{D},\\quad \\frac{2ql}{\\mu} = \\frac{1}{\\cos(\\theta/2)} = 1.63,\\quad \\mu_{\\mathrm{CO_2}} = 0"}
+      ],
+      "note": "The trap: a dipole is a vector, so the naive sum 2ql is wrong by 1/cos(θ/2); and δ+/δ− are partial charges of a neutral molecule (≈0.33 e), never H⁺ and O²⁻.",
+      "topicIds": ["water"],
+      "formulaIds": ["bio1-f-water-dipole"]
+    }
+  ]
+}

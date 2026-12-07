@@ -1,0 +1,204 @@
+{
+  "examples": [
+    {
+      "id": "bio3-e-proteins-as-materials-and-food-1",
+      "category": "Self-assembly thermodynamics",
+      "title": "Critical assembly temperature and equilibrium of a cross-beta filament",
+      "difficulty": "medium",
+      "prompt": "A plant-derived protein assembles into a cross-beta filament through a two-state association (free monomer <-> filament). Forming the filament releases 60.0 kJ/mol of enthalpy and costs 160 J/(mol K) of entropy; both are taken as temperature independent. (a) Find the temperature above which the filament is no longer thermodynamically favoured. (b) At 25 C, find the standard Gibbs free energy of assembly, the equilibrium constant, and the percentage of the protein that sits in filaments at equilibrium.",
+      "given": [
+        "Enthalpy of filament association, dH = -60.0 kJ/mol",
+        "Entropy of filament association, dS = -160 J/(mol K)",
+        "Temperature for part (b), T = 25 C = 298 K",
+        "Gas constant, R = 8.314 J/(mol K)"
+      ],
+      "recognise": "Words such as 'assembles', 'association', 'filament', 'favoured' with a given dH and dS mean a two-state self-assembly free energy; a question about the temperature at which assembly stops asks for the temperature where dG = 0.",
+      "concepts": [
+        "Self-assembly as a two-state equilibrium between free subunits and the assembled state",
+        "Gibbs free energy decides which state is populated",
+        "Critical temperature from dG = 0: the two states are then equally populated",
+        "Equilibrium constant from the Boltzmann factor exp(-dG/RT)",
+        "The entropy cost of ordering must be paid for by the enthalpy released when contacts form"
+      ],
+      "steps": [
+        {
+          "text": "Put the data in compatible units and get the thermal scale RT. The entropy must be in kJ/(mol K) before it is subtracted from dH, and RT at 298 K is the yardstick against which a few kJ/mol of driving force must be judged.",
+          "math": "\\Delta S = -0.160\\ \\mathrm{kJ/mol/K},\\quad RT = 8.314 \\times 298 = 2478\\ \\mathrm{J/mol} = 2.478\\ \\mathrm{kJ/mol}"
+        },
+        {
+          "text": "Part (a): the filament stops being favoured when the assembled and the free state have equal free energy, so set dG = dH - T dS = 0 and solve for T. Both dH and dS are negative, so the ratio is a positive temperature.",
+          "math": "T_c = \\frac{\\Delta H}{\\Delta S} = \\frac{-60.0\\ \\mathrm{kJ/mol}}{-0.160\\ \\mathrm{kJ/mol/K}} = 375\\ \\mathrm{K}"
+        },
+        {
+          "text": "Part (b): evaluate dG at 298 K. Ordering costs T dS = -47.68 kJ/mol, which the 60.0 kJ/mol released must pay for; the residue is the driving force for assembly.",
+          "math": "\\Delta G^{\\circ} = \\Delta H - T\\Delta S = -60.0 - (298)(-0.160) = -60.0 + 47.68 = -12.32\\ \\mathrm{kJ/mol}"
+        },
+        {
+          "text": "Convert the standard free energy into an equilibrium constant with the Boltzmann factor. dG must be in J/mol here, otherwise the exponent is off by a factor of 1000.",
+          "math": "K_{\\mathrm{eq}} = \\exp\\left(-\\frac{\\Delta G^{\\circ}}{RT}\\right) = \\exp\\left(\\frac{12320}{2478}\\right) = \\exp(4.972) = 1.44\\times 10^{2}"
+        },
+        {
+          "text": "In a two-state equilibrium [filament]/[free] = K_eq, so the assembled fraction is K_eq/(1+K_eq); with K_eq of order 100 the filament dominates.",
+          "math": "f_{\\mathrm{ass}} = \\frac{K_{\\mathrm{eq}}}{1+K_{\\mathrm{eq}}} = \\frac{144}{145} = 0.993 \\Rightarrow 99.3\\%"
+        }
+      ],
+      "answer": "(a) Critical assembly temperature T_c = 375 K (102 C). (b) dG = -12.3 kJ/mol at 298 K, K_eq = 1.44 x 10^2, so 99.3 % of the protein is assembled into filaments.",
+      "units": "K (critical temperature); kJ/mol (dG); dimensionless (K_eq); % (assembled fraction)",
+      "verification": [
+        "Back-substitute: at 375 K, dG = -60.0 - (375)(-0.160) = 0 kJ/mol, so assembled and free protein are equally populated there, which is what the critical temperature means.",
+        "Order of magnitude: 12.32 kJ/mol is about 5 RT at 298 K, and exp(5) is about 150, matching K_eq = 144 from the exponential.",
+        "Sanity against the folding picture: the entropy term consumes 47.7 of the 60.0 kJ/mol released, leaving a margin smaller than the 20-25 kJ/mol worth of a single hydrogen bond, which is why a bundle of many weak contacts is needed."
+      ],
+      "commonMistakes": [
+        "Using 25 instead of 298 K: T_c is unaffected but dG becomes -56 kJ/mol and K_eq absurdly large.",
+        "Mixing kJ/mol with J/mol inside exp(-dG/RT): the answer comes out 1000 times too large or too small.",
+        "Reading dG = 0 as 'assembly stops'; it only means the two states are equally populated.",
+        "Sign slip in T dS: writing -60.0 - 47.68 gives -107.7 kJ/mol and a nonsense K_eq of order 10^19."
+      ],
+      "alternatives": [
+        "Get K_eq without forming dG first, from the integrated van 't Hoff relation ln K_eq = -dH/(RT) + dS/R = 60000/2478 - 160/8.314 = 24.22 - 19.24 = 4.97, so K_eq = exp(4.97) = 144.",
+        "Get the critical temperature from the rearrangement T = (dH - dG)/dS with dG = 0, which is the same as dH/dS."
+      ],
+      "topicIds": [
+        "proteins-as-materials-and-food"
+      ],
+      "formulaIds": [
+        "bio3-f-proteins-as-materials-and-food-self-assembly-equilibrium"
+      ]
+    },
+    {
+      "id": "bio3-e-proteins-as-materials-and-food-2",
+      "category": "Strength and toughness of a protein fibre",
+      "title": "Strength, toughness and break energy of a recombinant spider-silk filament",
+      "difficulty": "medium",
+      "prompt": "A recombinant spider-silk monofilament of circular cross-section with area 5.00 x 10^-10 m^2 (diameter 25.2 micrometres) fails at a tensile load of 250 mN. Its engineering stress-strain curve is linear up to 300 MPa at a strain of 2.0 %, and then rises to failure at 500 MPa at a strain of 20 %. (a) Find the tensile strength of the filament. (b) Find the toughness, that is the work per unit volume absorbed up to failure. (c) Find the mass of one metre of filament and the total mechanical work needed to break it, for a density of 1300 kg/m^3.",
+      "given": [
+        "Cross-sectional area, A = 5.00 x 10^-10 m^2 (diameter 25.2 micrometres)",
+        "Load at failure, F_max = 250 mN",
+        "Stress-strain curve: linear to 300 MPa at 2.0 % strain, then to failure at 500 MPa at 20 % strain",
+        "Density of dry spider silk, rho = 1300 kg/m^3",
+        "Length for part (c), L = 1.0 m"
+      ],
+      "recognise": "'Fails at a load', 'strength' and 'maximum load' point to sigma = F_max/A with the original cross-section; 'toughness', 'work per unit volume' and 'area under the stress-strain curve' point to the integral of sigma d(epsilon).",
+      "concepts": [
+        "Engineering strength is the stress at failure on the original area, sigma = F_max/A",
+        "Toughness is the area under the engineering stress-strain curve up to failure",
+        "Piecewise integration: a triangle for the linear branch, a trapezium for the rising branch",
+        "Energy-density equivalence: 1 Pa = 1 J/m^3",
+        "Breaking work of a specimen equals toughness times its volume"
+      ],
+      "steps": [
+        {
+          "text": "Part (a): strength is the largest load the original cross-section carries, so divide the failure load (in N) by the area (in m^2).",
+          "math": "\\sigma_{\\max} = \\frac{F_{\\max}}{A} = \\frac{0.250\\ \\mathrm{N}}{5.00\\times 10^{-10}\\ \\mathrm{m^2}} = 5.00\\times 10^{8}\\ \\mathrm{Pa} = 500\\ \\mathrm{MPa}"
+        },
+        {
+          "text": "Part (b): the toughness is the area under the stress-strain curve, so split the curve into the linear branch (a triangle) and the rising branch (a trapezium) and add the two areas.",
+          "math": "U_1 = \\frac{1}{2}\\times 300\\ \\mathrm{MPa}\\times 0.020 = 3.0\\ \\mathrm{MPa}"
+        },
+        {
+          "text": "Add the trapezium between 2 % and 20 % strain, where the stress climbs from 300 to 500 MPa, using the mean stress times the strain interval.",
+          "math": "U_2 = \\frac{1}{2}(300+500)\\ \\mathrm{MPa}\\times(0.20-0.020) = 400\\ \\mathrm{MPa}\\times 0.18 = 72.0\\ \\mathrm{MPa}"
+        },
+        {
+          "text": "Total toughness; because 1 MPa = 1 MJ/m^3 the same number can be read as an energy density.",
+          "math": "U = U_1 + U_2 = 3.0 + 72.0 = 75.0\\ \\mathrm{MPa} = 75.0\\ \\mathrm{MJ/m^3}"
+        },
+        {
+          "text": "Part (c): the volume of one metre of filament is the area times the length and the mass follows from the density.",
+          "math": "V = AL = 5.00\\times10^{-10}\\ \\mathrm{m^3},\\quad m = \\rho V = 1300\\times 5.00\\times10^{-10} = 6.5\\times10^{-7}\\ \\mathrm{kg}"
+        },
+        {
+          "text": "Multiply the toughness (energy per unit volume) by that volume to get the total work to break the metre of filament; equivalently, integrate the load-extension curve.",
+          "math": "W = U V = 75.0\\times10^{6}\\ \\mathrm{Pa}\\times 5.00\\times10^{-10}\\ \\mathrm{m^3} = 3.75\\times10^{-2}\\ \\mathrm{J}"
+        }
+      ],
+      "answer": "(a) Strength = 500 MPa = 5.00 x 10^8 Pa. (b) Toughness U = 75.0 MPa = 75.0 MJ/m^3. (c) One metre of filament has mass 6.5 x 10^-7 kg (0.65 mg) and needs 3.75 x 10^-2 J (37.5 mJ) of work to break.",
+      "units": "Pa (strength); MPa = MJ/m^3 (toughness); kg (mass); J (work)",
+      "verification": [
+        "Cross-check of the strength: a circular filament of diameter 25.2 micrometres has A = pi d^2/4 = 4.99 x 10^-10 m^2, and 0.250 N over that area is 501 MPa, matching the 500 MPa read off the failure point of the curve.",
+        "Dimension check on toughness: MPa times dimensionless strain gives MPa, and 1 Pa = 1 J/m^3, so 75.0 MPa is 75.0 MJ/m^3 of work per unit volume.",
+        "Order-of-magnitude sanity: the modulus from the linear branch is 300 MPa / 0.020 = 15 GPa and the toughness is of order 10^2 MJ/m^3, the same scale as published spider-silk values (the lecture asserts silk's superiority without printing numbers, so treat this as a benchmark, not as slide data).",
+        "Cross-check of the break work: the average load over the 0.20 m extension is W / (0.20 m) = 0.1875 N, i.e. 75 % of the 0.250 N failure load, which is what a curve that reaches its maximum only at break implies."
+      ],
+      "commonMistakes": [
+        "Unit slip: 1 micrometre squared is 10^-12 m^2; mixing micrometres with m^2 gives a 10^12 error.",
+        "Using the stretched (true) area instead of the original one for the engineering strength.",
+        "Writing U = sigma x epsilon: only a curve that is linear all the way to failure gives U = 0.5 sigma epsilon.",
+        "Confusing strength with stiffness: stiffness is the slope of the linear branch (here 15 GPa), not the stress at failure.",
+        "Confusing toughness with the work needed to break a specimen: the latter needs the volume as well."
+      ],
+      "alternatives": [
+        "Integrate the load-extension curve instead: F_max = sigma_max A = 0.250 N and the extension to failure is L x 0.20, and the area under that curve equals U x A x L = 3.75 x 10^-2 J.",
+        "Compute the toughness as the sum of a rectangle and a triangle over the rising branch (300 x 0.18 + 0.5 x 200 x 0.18 = 54 + 18 = 72 MPa) instead of using the trapezium formula."
+      ],
+      "topicIds": [
+        "proteins-as-materials-and-food"
+      ],
+      "formulaIds": [
+        "bio3-f-proteins-as-materials-and-food-strength-toughness"
+      ]
+    },
+    {
+      "id": "bio3-e-proteins-as-materials-and-food-3",
+      "category": "Metal-binding capacity of a plant-protein filter fibre",
+      "title": "Lead-binding capacity of an engineered pea-protein filter fibre",
+      "difficulty": "easy",
+      "prompt": "A wastewater filter is made from an engineered pea protein. Each protein molecule carries 5 metal-coordinating groups (2 thiols from cysteine side chains and 3 amine groups from lysine side chains and the N-terminus), and each group binds exactly one Pb2+ ion. The dry filter fibre is 45 % protein by mass. (a) Find the theoretical lead-binding capacity of the dry fibre in mg Pb per g of fibre. (b) The fibre actually removes 6.0 mg Pb per g of dry fibre; what fraction of the binding sites is that? (c) How much dry fibre is needed to bring 5.0 L of water from 0.10 mg/L Pb2+ down to 0.010 mg/L Pb2+?",
+      "given": [
+        "Molar mass of the pea protein, M = 60000 g/mol",
+        "Metal-coordinating groups per protein molecule, 5 (2 thiols + 3 amines)",
+        "Protein content of the dry fibre, 45 % by mass",
+        "Molar mass of lead, M(Pb) = 207.2 g/mol",
+        "Measured capacity, 6.0 mg Pb per g of dry fibre",
+        "Water batch, 5.0 L at 0.10 mg/L Pb2+, target 0.010 mg/L Pb2+"
+      ],
+      "recognise": "A question about how much metal a protein fibre binds gives site stoichiometry (mol sites per mol protein), while a question about a batch of water gives a mass balance over the concentration change.",
+      "concepts": [
+        "Amine and thiol groups coordinate Lewis-basic metal cations such as Pb2+, Hg2+ and Cd2+",
+        "Binding capacity from stoichiometry: mol sites per mol protein, each site taking one ion",
+        "Protein mass fraction of the composite fibre",
+        "Working capacity is below the stoichiometric maximum",
+        "Mass balance for a water batch: delta concentration x volume"
+      ],
+      "steps": [
+        {
+          "text": "Part (a): count the sites in one gram of protein and convert them to mass of lead. One gram of protein is 1/60000 mol of protein, each carrying 5 sites.",
+          "math": "n_{\\mathrm{sites}} = \\frac{1}{60000}\\times 5 = 8.33\\times10^{-5}\\ \\mathrm{mol\\ per\\ g\\ protein},\\quad m_{\\mathrm{Pb}} = 8.33\\times10^{-5}\\ \\mathrm{mol}\\times 207.2\\ \\mathrm{g/mol} = 1.727\\times10^{-2}\\ \\mathrm{g} = 17.3\\ \\mathrm{mg\\ per\\ g\\ protein}"
+        },
+        {
+          "text": "The fibre is only 45 % protein, so scale the capacity down to one gram of dry fibre, keeping the guard digit from the previous step (17.27 mg Pb per g protein) so that the early rounding to 17.3 does not distort the product.",
+          "math": "C_{\\mathrm{fibre}} = 0.45\\times 17.27 = 7.77\\ \\mathrm{mg\\ Pb\\ per\\ g\\ dry\\ fibre}"
+        },
+        {
+          "text": "Part (b): the measured loading divided by the stoichiometric maximum is the fraction of sites actually occupied; the rest are buried in the fibre interior or blocked.",
+          "math": "f_{\\mathrm{used}} = \\frac{6.0}{7.77} = 0.77 \\Rightarrow 77\\%"
+        },
+        {
+          "text": "Part (c): mass balance on the batch. The lead to remove is the concentration drop times the volume, and the working capacity per gram of fibre was measured in part (b).",
+          "math": "m_{\\mathrm{fibre}} = \\frac{5.0\\ \\mathrm{L}\\times(0.10-0.010)\\ \\mathrm{mg/L}}{6.0\\ \\mathrm{mg/g}} = \\frac{0.45\\ \\mathrm{mg}}{6.0\\ \\mathrm{mg/g}} = 0.075\\ \\mathrm{g} = 75\\ \\mathrm{mg}"
+        }
+      ],
+      "answer": "(a) Theoretical capacity 7.8 mg Pb per g of dry fibre (17.3 mg Pb per g of protein). (b) 77 % of the binding sites are occupied. (c) 75 mg of dry fibre is needed to treat the 5.0 L batch.",
+      "units": "mg Pb per g dry fibre (capacity); % of sites occupied; mg dry fibre",
+      "verification": [
+        "Back-substitution: 0.075 g of fibre x 6.0 mg/g = 0.45 mg Pb removed; the batch then holds 0.50 mg - 0.45 mg = 0.05 mg in 5.0 L, i.e. 0.010 mg/L, exactly the target.",
+        "Dimension check on the capacity: (mol sites/mol protein) x (mol protein/g protein) x (g protein/g fibre) x (g Pb/mol Pb) x (1000 mg/g) gives mg Pb per g of fibre.",
+        "Sanity check on the stoichiometry: 5 sites per protein means 5 mol Pb per mol protein, and 60000 g protein binds 5 x 207.2 = 1036 g Pb, i.e. about 17 mg Pb per g protein; a site occupancy of 77 % is the expected order for a real fibre where some groups are not accessible."
+      ],
+      "commonMistakes": [
+        "Forgetting that the fibre is only 45 % protein and quoting 17.3 mg/g as the capacity per gram of fibre (a 2.2x overestimate).",
+        "Using 60 kg/mol or 60000 kg/mol inconsistently with the gram-based molar mass of lead.",
+        "Assuming every site is occupied and using the theoretical 7.8 mg/g instead of the measured 6.0 mg/g in part (c).",
+        "Treating Pb2+ as needing two binding groups, which halves the calculated capacity."
+      ],
+      "alternatives": [
+        "Work per mole of protein (5 mol Pb per mol protein) and convert at the end, instead of starting from one gram of protein.",
+        "Do part (c) from the measured capacity first (mass = lead removed / capacity per gram) rather than from the concentration drop."
+      ],
+      "topicIds": [
+        "proteins-as-materials-and-food"
+      ]
+    }
+  ]
+}

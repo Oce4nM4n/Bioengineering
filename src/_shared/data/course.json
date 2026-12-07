@@ -1,0 +1,35 @@
+{
+  "title": "27020 Interdisciplinary Bioengineering",
+  "subtitle": "An interactive learning and examination-preparation platform for the BIO1–BIO6 modules of 27020. Everything here is built from the official lecture slides, exercise sheets and exam-question lists — not from summaries of them.",
+  "modules": [
+    { "id": "bio1" },
+    { "id": "bio2" },
+    { "id": "bio3" },
+    { "id": "bio4" },
+    { "id": "bio5" },
+    { "id": "bio6" }
+  ],
+  "howToUse": "<p>Each module is a self-contained site with seven sections. They are ordered the way you would revise them:</p><ul><li><strong>Overview</strong> — every topic with its priority, prerequisites and links to the formulas, examples, calculators and practice questions that belong to it. Start here to see the shape of the module.</li><li><strong>Theory</strong> — each concept explained from first principles, with the mechanism, the equations, the assumptions and the links to neighbouring ideas.</li><li><strong>Formulas</strong> — the cheatsheet: every formula with its variables, units, rearrangements, a worked number and the classic mistakes.</li><li><strong>Worked examples</strong> — one per problem type from the exercise sheet, with the recognition step, every calculation and how to check the answer.</li><li><strong>Calculators</strong> — enter what you know, choose the unknown, and the calculator rearranges the equation and shows each step.</li><li><strong>Simulations</strong> — move a parameter and watch the model respond, so the intuition for the physics or chemistry settles in.</li><li><strong>Exam prep</strong> — the official exam-question list turned into priorities with recorded evidence, typical question shapes, traps, and practice questions with full solutions.</li></ul><p>Priorities are never guessed: each one records how many exam questions or exercise parts touch it.</p>",
+  "sources": [
+    "BIO1_with_comments - Copy.pdf — BIO1 lecture slides (78 pages)",
+    "BIO_02.pdf — BIO2 lecture slides (94 pages)",
+    "BIO03.pdf — BIO3 lecture slides (68 pages)",
+    "BIO04.pptx — BIO4 lecture slides (88 slides)",
+    "BIO5-microbes-fall2026.pptx — BIO5 lecture slides (77 slides)",
+    "BIO6 - AI and big data in biology_2026_Fall.pdf — BIO6 lecture slides (117 pages)",
+    "Exercises_BIO1_Autumn2026.pdf — BIO1 exercise sheet (20 quiz items)",
+    "Exercises_BIO2_Autumn2026.pdf — BIO2 exercise sheet (18 quiz items)",
+    "Exercises_BIO3_Autumn2026.pdf — BIO3 exercise sheet (20 quiz items)",
+    "Exercises_BIO5_Microbiology_Autumn2026.pdf — BIO5 exercise sheet (20 quiz items)",
+    "BIO1_exam_questions.pdf — BIO1 exam-question list",
+    "BIO2_exam_questions.pdf — BIO2 exam-question list",
+    "BIO3_exam_questions.pdf — BIO3 exam-question list",
+    "BIO4_exam_questions.pdf — BIO4 exam-question list",
+    "List of possible exam questions from microbiology on 27020.docx — BIO5 exam-question list (18 questions)",
+    "List_exam_questions_BIO5.pdf — BIO6 exam-question list (16 questions)",
+    "Bioengineering_Blueprint.pdf — course blueprint",
+    "27020 Bioengineering instructions project work Spring 2026.pdf — project-work instructions"
+  ],
+  "sourcesNote": "Every one of these files was opened and read — including rendering each page to an image so that diagrams, graphs and tables could be inspected, not just the extracted text. The full record is in <code>docs/00-source-manifest.md</code>.",
+  "notes": "<p><strong>There is no exercise sheet for BIO4 or BIO6.</strong> The BIO4 exam list says its quantitative material is \"covered in the exercises\", but no BIO4 exercise file exists in the workspace; the BIO4 worked examples are therefore derived from the exam list's stated skills and from the lecture material, and this gap is flagged on the BIO4 site itself. BIO6 is concept- and multiple-choice-oriented, so its practice material is built from the 16 documented exam questions.</p><p><strong>BIO5 / BIO6 numbering.</strong> Two artefacts disagree about which module is which: the microbiology deck's own title slide says \"BIO6\", and the AI exam-question PDF's header says \"BIO 05\" while its filename says BIO5 but its content is entirely AI. The resolution used throughout this platform is that <strong>BIO5 = Microbiology</strong> (slides, exercises and exam list all agree) and <strong>BIO6 = AI and big data in biology</strong> (lecture deck and exam list agree in substance). Both module sites carry a short note about this so nobody is misled by the original slides.</p><p>The course blueprint and the project-work instructions are administrative rather than examinable module content, so they inform the course context on this landing page rather than a module site.</p>"
+}

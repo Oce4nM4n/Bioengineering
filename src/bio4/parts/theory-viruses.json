@@ -1,0 +1,114 @@
+{
+  "theory": [
+    {
+      "topicId": "viruses",
+      "title": "Viruses: information flow, life cycles, phages and immune escape",
+      "blocks": [
+        {
+          "type": "p",
+          "html": "A virus is a genome in a package, not a cell: no ribosomes, no metabolism, no energy budget. It reproduces only by making a host cell do the work — hence 'molecular parasites, pirates of cells'. They are usually species-specific, because the receptors and enzymes they hijack are species-specific, and cross into new hosts (zoonosis) when a mutation lets them use a new receptor or template. Since the host supplies almost no machinery, viral genomes stay small and must encode the enzymes the host lacks."
+        },
+        {
+          "type": "note",
+          "title": "The one-line takeaway",
+          "variant": "key",
+          "html": "A virus must (i) turn its genome into mRNA the host ribosomes can read and (ii) copy that genome. The host gives DNA→RNA, DNA→DNA and RNA→protein, but no RNA→RNA and no RNA→DNA. Baltimore's seven groups are seven solutions to that one problem."
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox=\"0 0 560 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font:12px system-ui\"><rect x=\"15\" y=\"62\" width=\"95\" height=\"42\" rx=\"5\" fill=\"#dbeafe\" stroke=\"#1d4ed8\"/><text x=\"62\" y=\"88\" text-anchor=\"middle\">DNA</text><rect x=\"232\" y=\"62\" width=\"95\" height=\"42\" rx=\"5\" fill=\"#dcfce7\" stroke=\"#15803d\"/><text x=\"279\" y=\"88\" text-anchor=\"middle\">RNA</text><rect x=\"449\" y=\"62\" width=\"95\" height=\"42\" rx=\"5\" fill=\"#fde7c8\" stroke=\"#b45309\"/><text x=\"496\" y=\"88\" text-anchor=\"middle\">Protein</text><path d=\"M110 83h112\" stroke=\"#1d4ed8\" stroke-width=\"5\"/><polygon points=\"232,83 220,76 220,90\" fill=\"#1d4ed8\"/><path d=\"M327 83h112\" stroke=\"#15803d\" stroke-width=\"5\"/><polygon points=\"449,83 437,76 437,90\" fill=\"#15803d\"/><path d=\"M236 64C214 18 82 8 58 54\" stroke=\"#7c2d12\" stroke-width=\"4\" fill=\"none\"/><polygon points=\"52,62 48,50 60,50\" fill=\"#7c2d12\"/><path d=\"M254 62V42c0-12 48-12 48 0v20\" stroke=\"#7c2d12\" stroke-width=\"4\" fill=\"none\"/><polygon points=\"302,62 296,48 308,48\" fill=\"#7c2d12\"/><path d=\"M42 104v14c0 14 48 14 48 0v-10\" stroke=\"#1d4ed8\" stroke-width=\"4\" fill=\"none\"/><polygon points=\"90,106 83,120 97,120\" fill=\"#1d4ed8\"/><text x=\"120\" y=\"14\" fill=\"#7c2d12\">RNA→DNA: reverse transcriptase (RT)</text><text x=\"278\" y=\"28\" text-anchor=\"middle\" fill=\"#7c2d12\">RNA→RNA: RdRp</text><text x=\"66\" y=\"148\" text-anchor=\"middle\" fill=\"#1d4ed8\">DNA→DNA</text></svg>",
+          "caption": "Central dogma (slide 43): DNA→RNA→Protein in blue and green, the DNA→DNA replication loop, plus the two routes viruses add — RNA→DNA via reverse transcriptase (RT) and RNA→RNA via RNA-dependent RNA polymerase (RdRp), in maroon."
+        },
+        {
+          "type": "p",
+          "html": "The host has no enzyme that copies an RNA template into DNA and none that copies RNA into RNA, so every virus with an RNA genome must encode an RdRp, and every virus wanting a permanent copy inside the host nucleus must encode an RT. Consequences: a −ssRNA genome cannot be read by ribosomes at all, so its virion must arrive carrying RdRp; a +ssRNA genome is translated on arrival but still needs RdRp to copy itself, so it must first make that polymerase; a dsRNA virus keeps its genome inside the capsid and transcribes +mRNAs there; a retrovirus needs RT to integrate as a provirus."
+        },
+        {
+          "type": "table",
+          "head": ["Class", "Genome in the virion", "Route to mRNA", "Must encode", "Example on the slide"],
+          "rows": [
+            ["I", "dsDNA", "host RNA polymerase transcribes it", "none — host enzymes suffice", "T4 phage (e, 100 nm); adenovirus (f, 50 nm)"],
+            ["II", "ssDNA", "host DNA polymerase makes a dsDNA copy", "none", "no example printed"],
+            ["III", "dsRNA", "RdRp transcribes +mRNA in the capsid", "RdRp", "African swine fever virus (d, 50 nm)"],
+            ["IV", "+ssRNA", "genome is mRNA — translated at once", "RdRp, for replication only", "+ssRNA virus (b, 60 nm)"],
+            ["V", "−ssRNA", "RdRp must make +mRNA first", "RdRp, carried in the virion", "−ssRNA virus (a, 50 nm)"],
+            ["VI", "ssRNA-RT", "RT → dsDNA → provirus → host RNA pol", "reverse transcriptase", "HIV, RNA retrovirus (c, 20 nm)"],
+            ["VII", "dsDNA-RT", "RT copies the pregenomic RNA", "reverse transcriptase", "no example printed"]
+          ],
+          "caption": "Baltimore groups I–VII (slide 42); scale bars as printed on the six micrographs."
+        },
+        {
+          "type": "p",
+          "html": "Why so few genes? A virus needs no ribosomes, energy metabolism, membrane synthesis or DNA repair — it borrows all of it, so it encodes only genome replication, capsid and entry. The slide's log-log plots put the green viral band at ~10³–10⁵ bp with only ~10⁰–10¹ protein-coding genes, far below bacteria (~600–700 genes / ~0.55 Mb up to 10,000 genes / ~9–10 Mb) and eukaryotes (~10⁶–10⁹ bp, ~10³–10⁴ genes). The horizontal green streaks (~3×10³ to ~2×10⁵ bp at ~10⁰–10¹ genes) show extra length adds non-coding DNA, not new functions. Mimivirus breaks the pattern: ~1,000–1,100 genes and ~3–3.5 Mb, because it carries much of its own translation machinery."
+        },
+        {
+          "type": "note",
+          "title": "Classic errors",
+          "variant": "mistake",
+          "html": "(1) Taking the Baltimore class from the disease or host instead of the genome in the virion. (2) Treating +ssRNA and −ssRNA as a sign difference: what differs is whether the genome can be translated as it stands, so only the −ssRNA virion must carry polymerase. (3) Calling HIV just an 'RNA virus' and forgetting group VI is defined by reverse transcription and the provirus. (4) Reading the 10 numbered callouts on the phage life-cycle slide as a sequence — the numbering is not the cycle order (lysogenic 4→5→6, lytic 9→10→8→7). (5) Reading Omicron as 'more mutations = more escape'; it is where they sit."
+        },
+        {
+          "type": "p",
+          "html": "Phage anatomy and gene expression (T4 schematic, 8 callouts, slide 45): an icosahedral head packed with dsDNA, a ribbed contractile tail sheath, a base plate and four splayed tail fibres — 'the virus comes with an injection mechanism'. T4 attaches outside the bacterium and injects its DNA into the cytoplasm through the tail gate; the TEM shows about a dozen phages on one cell, heads out. Inside, the phage hijacks the host in two waves: early genes first (host RNA polymerase redirected to give T4 its own polymerase, a DNA polymerase, and nucleases that digest the host chromosome and recycle its nucleotides), then late genes (capsid, tail, base plate, fibres, lysis enzyme). The order is forced: late structural proteins cannot be made until the early proteins have rebuilt the machinery that makes them."
+        },
+        {
+          "type": "list",
+          "title": "Phage display: genotype tied to phenotype",
+          "items": [
+            "A peptide of interest is fused in frame to a capsid gene, so phage DNA (genotype) and the displayed peptide (phenotype) are physically coupled.",
+            "Panning: the library meets the immobilised target (antibody or protein).",
+            "Binding: phages whose peptide binds stay tethered to the well.",
+            "Washing: non-binders are stripped away — the selection step.",
+            "Elution: binders are released.",
+            "Phage amplification: recovered phages grow in E. coli, cloning their DNA; DNA isolation and sequencing reads the insert; 'Repeat' runs another round."
+          ]
+        },
+        {
+          "type": "p",
+          "html": "Two reproductive routes (slide 48, 10 callouts). Lytic: attach and inject, digest host DNA and take over its transcription and translation, replicate phage DNA and make phage proteins, assemble virions, lyse the cell, release new phages. Lysogenic: the injected DNA integrates into the host chromosome as a prophage and is copied with the host at every division, so the virus is inherited like a gene; stress or DNA damage makes the prophage excise and switch to the lytic route. One genome, two lifestyles: kill now, or spread silently first."
+        },
+        {
+          "type": "p",
+          "html": "HIV (retrovirus, 6 callouts, slide 49): the enveloped virion fuses with the target-cell membrane; reverse transcriptase copies the RNA genome into DNA inside the nucleus; that DNA integrates as a provirus; host RNA polymerase transcribes it and host ribosomes make viral proteins; spikes, genome and proteins assemble at the membrane and new virions bud away. Only integrated DNA is inherited with the host genome, so the RT step is what makes infection permanent, and the virus still needs its own RT and integration enzyme while riding on the host's DNA→RNA and RNA→protein routes."
+        },
+        {
+          "type": "p",
+          "html": "Omicron BA.1 (strain B.1.1.529) escapes because of where its mutations sit. The spike is a trimer of three protomers; each has an N-terminal domain (NTD), a receptor-binding domain (RBD) containing the receptor-binding motif (RBM) that engages human ACE2, and the S1/S2 junction above the S2 stalk. 26 substitutions are legible on the linear domain map and more than 20 cluster in the RBD/RBM (S371L, S373P, S375F, K417N, N440K, G446S, S477N, T478K, E484A, Q493R, G496S, Q498R, N501Y, Y505H); the rest sit isolated on NTD (A67V, T95I, G339D), the S1/S2 junction (H655V, N679K, P681H), S2 (T547K, N764K, D796Y) and the stalk (Q954H, N969K, L981F). Mechanism: most neutralising antibodies here bind the RBM, the same face that touches ACE2, so substitutions there can kill antibody recognition while leaving receptor binding intact — neutralisation and affinity are separable."
+        },
+        {
+          "type": "table",
+          "head": ["Comparison", "Result", "n"],
+          "rows": [
+            ["A: maximum % neutralisation", "WT: all six antibodies 100 %; Omicron: S2M11, ab8, ab1, 4-8 ≈ 0 %, 4A6 ≈ 15–20 %, S309 ≈ 100 % (error bar to ~120 %)", "—"],
+            ["C: vaccinated sera", "WT→Omicron 4.4x; Delta→Omicron 3.4x", "29 / 28"],
+            ["C: all convalescent", "WT→Omicron 6.3x; Delta→Omicron 9.2x", "8 / 8"],
+            ["D: WT→Omicron", "Delta 3.4x; Alpha 13.2x; Gamma 5.5x (convalescent sera)", "28"],
+            ["D: Delta→Omicron", "Delta 30.5x; Alpha 8.6x; Gamma 4.5x (convalescent sera)", "27"]
+          ],
+          "caption": "Omicron escape quantified (slide 51, Mannar et al., Science 2022): fold-dilution shifts in EC50. S309 is the one antibody that still neutralises Omicron."
+        },
+        {
+          "type": "equation",
+          "latex": "\\mathrm{EC}_{50,\\text{Omicron}} = F \\times \\mathrm{EC}_{50,\\text{WT}}",
+          "caption": "F is the fold-dilution shift: F = 30.5 for Delta-convalescent sera against Delta→Omicron — you need 30.5-fold more serum (30.5-fold less neutralising antibody) to reach 50 % neutralisation. The slides plot 'Log Fold Dilution EC50' on a 0–5 axis, so these are ratios of dilutions, not absolute titres."
+        },
+        {
+          "type": "note",
+          "title": "What the examiner asks",
+          "variant": "exam",
+          "html": "Classify T4, adenovirus, HIV, African swine fever virus and one +ssRNA and one −ssRNA virus into Baltimore groups and state the enzyme each must carry. Explain why a −ssRNA virion must package polymerase but a +ssRNA virion need not. Explain why viruses carry ~10⁰–10¹ genes and why Mimivirus breaks the pattern. Contrast lytic and lysogenic cycles and name the trigger. Walk the HIV cycle marking host versus viral steps. And explain Omicron escape structurally (>20 substitutions clustered in RBD/RBM) and quantitatively (30.5x for Delta-convalescent sera vs 4.4x for vaccinated)."
+        },
+        {
+          "type": "details",
+          "title": "Deeper: the 'football' claim, and the −ssRNA polymerase problem",
+          "html": "Panel (a) captions a negative-sense ssRNA virus whose 'surface area is larger than a football'; no numbers are printed there, only a 50 nm scale bar, so treat the comparison qualitatively. For a smooth sphere \\(A = 4\\pi r^2 = \\pi d^2\\), and every spike or projection on an enveloped particle adds exposed area on top of the smooth-sphere value — that is the point of an enveloped, spiky virion: a very large effective surface to present to host receptors and antibodies. Separately, a −ssRNA virus needs one polymerase to do two jobs, transcribing +mRNA and replicating the genome, so many carry ambisense genomes or split the functions across genome segments: some mRNAs are made by the polymerase that arrived with the virion, others only after a fresh polymerase has been made."
+        },
+        {
+          "type": "quote",
+          "html": "Viruses: Molecular parasites, 'pirates of cells'.",
+          "cite": "BIO4 slide 41 (DTU course 27020)"
+        }
+      ]
+    }
+  ]
+}

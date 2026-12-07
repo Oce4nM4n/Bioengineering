@@ -1,0 +1,201 @@
+{
+  "examples": [
+    {
+      "id": "bio1-e-origin-of-life-1",
+      "category": "Stable-isotope calculation and interpretation (13C/12C and delta-13C)",
+      "title": "Mass-percent carbon isotopes from the 4.1-Ga zircon",
+      "difficulty": "medium",
+      "prompt": "A graphite inclusion inside a 4.1-billion-year-old zircon is analysed by mass spectrometry: its carbon is 1.42 mass % 13C and 98.58 mass % 12C, with no other isotopes present. The VPDB standard has R_std = N(13C)/N(12C) = 0.0112372, and the inclusion holds 2.5 x 10^14 carbon atoms in total. (a) Convert the mass percentages into numbers of carbon atoms and find R = N(13C)/N(12C). (b) Find delta-13C relative to VPDB. (c) How many of the 2.5 x 10^14 atoms are 13C? (d) Interpret the sign of delta-13C physically, and say what the value does and does not prove about life at 4.1 Ga.",
+      "given": [
+        "13C: 1.42 mass % of the inclusion carbon",
+        "12C: 98.58 mass % of the inclusion carbon",
+        "Molar masses: 13C = 13.003 g/mol, 12C = 12.000 g/mol",
+        "VPDB standard ratio R_std = 0.0112372 (dimensionless)",
+        "Total carbon in the inclusion: 2.5 x 10^14 atoms"
+      ],
+      "recognise": "Names 13C/12C, delta-13C, the 4.1-Ga zircon graphite inclusion, Bell et al. (PNAS 2015), isotope fractionation or 'heavy-isotope enrichment'. It is also the case where the composition is given as mass percentages, so atom counts must be built first.",
+      "concepts": [
+        "13C/12C as a tracer of selective carbon processing",
+        "Mass fraction versus atom fraction: counts first, ratio second",
+        "delta-13C against VPDB, in per mil",
+        "Fractionation: carbon-fixing chemistry takes up 12C, leaving the residue heavy",
+        "Earliest evidence of carbon processing versus evidence of life"
+      ],
+      "steps": [
+        {
+          "text": "Take a 100 g basis so the mass percentages become gram masses, then convert to moles of atoms: the ratio must be built from atom counts, and 13C is 8.25 % heavier than 12C.",
+          "math": "n(^{12}\\mathrm{C}) = \\frac{98.58\\ \\mathrm{g}}{12.000\\ \\mathrm{g\\,mol^{-1}}} = 8.215\\ \\mathrm{mol}, \\quad n(^{13}\\mathrm{C}) = \\frac{1.42\\ \\mathrm{g}}{13.003\\ \\mathrm{g\\,mol^{-1}}} = 0.10921\\ \\mathrm{mol}"
+        },
+        {
+          "text": "Form the ratio from the atom counts (equivalently the mole counts). The percentages would cancel only if they were atom percentages.",
+          "math": "R = \\frac{N(^{13}\\mathrm{C})}{N(^{12}\\mathrm{C})} = \\frac{n(^{13}\\mathrm{C})}{n(^{12}\\mathrm{C})} = \\frac{0.10921}{8.215} = 0.013294"
+        },
+        {
+          "text": "Convert to an atom fraction of 13C, needed for the count in part (c); it also checks the ratio because f13 + f12 = 1.",
+          "math": "f_{13} = \\frac{R}{1+R} = \\frac{0.013294}{1.013294} = 0.013120, \\quad f_{12} = 1 - f_{13} = 0.986880"
+        },
+        {
+          "text": "Express the deviation from VPDB in per mil, using the sample ratio and keeping the sign.",
+          "math": "\\delta^{13}\\mathrm{C} = \\left(\\frac{R_{\\mathrm{sample}}}{R_{\\mathrm{std}}} - 1\\right)\\times 1000 = \\left(\\frac{0.013294}{0.0112372} - 1\\right)\\times 1000 = +183\\ \\text{per mil}"
+        },
+        {
+          "text": "Multiply the total atom count by the 13C atom fraction; the 12C count follows by subtraction and gives the ratio back.",
+          "math": "N(^{13}\\mathrm{C}) = f_{13} N_{\\mathrm{tot}} = 0.013120 \\times 2.5\\times 10^{14} = 3.28\\times 10^{12}\\ \\text{atoms}, \\quad N(^{12}\\mathrm{C}) = 2.467\\times 10^{14}\\ \\text{atoms}"
+        },
+        {
+          "text": "Interpretation: positive delta means the carbon holds more 13C than the standard, i.e. carbon-fixing chemistry consumed the light 12C and left the residue heavy. That is evidence of selective carbon processing at 4.1 Ga, the earliest date the rock record allows; the inclusion is a mineral inclusion, not a fossil, so it is not proof of life.",
+          "math": "R = 0.013294,\\ \\delta^{13}\\mathrm{C} = +183\\ \\text{per mil},\\ N(^{13}\\mathrm{C}) = 3.28\\times 10^{12}\\ \\text{atoms} \\Rightarrow {}^{13}\\mathrm{C}\\ \\text{enriched in the residue}"
+        }
+      ],
+      "answer": "R = 0.01329 (dimensionless), i.e. 1.312 atom % 13C; delta-13C = +183 per mil; N(13C) = 3.28 x 10^12 atoms of the 2.5 x 10^14 total; positive delta = heavy-isotope enrichment = selective carbon processing, not proof of life.",
+      "units": "dimensionless (R); per mil (delta-13C); atoms (count)",
+      "verification": [
+        "R is a ratio of atom counts, so it is dimensionless; the factor 1000 then converts the dimensionless ratio into per mil.",
+        "Two routes agree: n(13C)/(n(13C)+n(12C)) = 0.10921/8.32421 = 0.013120 = R/(1+R), and 1000 x (R - R_std)/R_std = +183 per mil equals the ratio-then-subtract route.",
+        "Round trip on the 100 g basis: 0.10921 mol x 13.003 g/mol = 1.420 g and 8.215 mol x 12.000 g/mol = 98.58 g; and R = 0.0133 is only about 1.2 x the Earth standard 0.0112, a plausible enrichment rather than a different order of magnitude."
+      ],
+      "commonMistakes": [
+        "Using the mass percentages as atom percentages: 1.42/98.58 = 0.0144 gives +281 per mil instead of +183, because 13C is 8.25 % heavier than 12C.",
+        "Reporting delta-13C as 183 % instead of 183 per mil, i.e. dropping the factor 1000.",
+        "Reading the ratio backwards, or calling the +183 per mil proof of life: it is evidence of selective carbon processing in a mineral inclusion, not a fossil."
+      ],
+      "alternatives": [
+        "Work on a 1 mol basis instead of 100 g (0.0142 g and 0.9858 g); only atom counts enter, so R is unchanged.",
+        "Fold the fractionation into one line for part (c): N(13C) = N_total x R/(1+R)."
+      ],
+      "topicIds": ["origin-of-life"],
+      "formulaIds": ["bio1-f-origin-of-life-carbon-isotope-ratio"]
+    },
+    {
+      "id": "bio1-e-origin-of-life-2",
+      "category": "Autocatalytic growth and competition between self-replicating systems",
+      "title": "Two competing RNA replicators: when does the faster one take over?",
+      "difficulty": "hard",
+      "prompt": "Two RNA-like replicators compete for the same pool of free monomers in a continuous-flow reactor. Both follow the autocatalytic scheme A + S -> 2A, and the substrate is held constant by continuous resupply, so each grows as [X](t) = [X]_0 exp(k_X[S]t). Replicator A has k_A = 0.020 L/(mol s) and replicator B has k_B = 0.045 L/(mol s); the monomer pool is [S] = 0.50 mM for both. Initially [A]_0 = 1.0 x 10^-8 mol/L and [B]_0 = 1.0 x 10^-12 mol/L. (a) Compute the growth rate constant k[S] for each replicator, in s^-1, and the doubling time of each. (b) At what time does B first overtake A in concentration? (c) How many doublings of B have occurred by that time? (d) Which replicator wins in the long run, and what does this show about the slide's claim that self-replicating systems competing for the same resources drive complexification?",
+      "given": [
+        "k_A = 0.020 L/(mol s); k_B = 0.045 L/(mol s)",
+        "[S] = 0.50 mM = 5.0 x 10^-4 mol/L, held constant by continuous resupply",
+        "[A]_0 = 1.0 x 10^-8 mol/L; [B]_0 = 1.0 x 10^-12 mol/L",
+        "Scheme A + S -> 2A: each A catalyses its own production",
+        "ln 2 = 0.6931, ln 10 = 2.3026"
+      ],
+      "recognise": "Mentions autocatalysis, self-replication, Proess, dynamic kinetic stability, doubling time, or two replicating systems competing for the same monomers; also 'how long until species X overtakes Y' together with exponential growth.",
+      "concepts": [
+        "Autocatalysis S + A -> 2A: the product is the catalyst for its own production",
+        "Pseudo-first-order growth law d[A]/dt = k[A][S], with k[S] in s^-1",
+        "Exponential growth [A](t) = [A]_0 exp(k[S]t) and doubling time ln2/(k[S])",
+        "Catch-up time between two competing replicators with different growth rates",
+        "Error-prone self-replication plus competition for a shared resource as a driver of complexification"
+      ],
+      "steps": [
+        {
+          "text": "With the monomer pool constant, each replicator obeys a pseudo-first-order rate law in its own concentration, d[X]/dt = k_X[X][S]; compute the effective rate constant k[S] first, and it must come out in s^-1.",
+          "math": "r_A = k_A[S] = 0.020\\ \\mathrm{L\\,mol^{-1}\\,s^{-1}} \\times 5.0\\times 10^{-4}\\ \\mathrm{mol\\,L^{-1}} = 1.0\\times 10^{-5}\\ \\mathrm{s^{-1}}, \\quad r_B = k_B[S] = 0.045 \\times 5.0\\times 10^{-4} = 2.25\\times 10^{-5}\\ \\mathrm{s^{-1}}"
+        },
+        {
+          "text": "One doubling means the concentration is multiplied by 2, so t_1/2 = ln2/(k[S]); B has the shorter doubling time although it starts 10^4 times smaller.",
+          "math": "t_{1/2,A} = \\frac{0.6931}{1.0\\times 10^{-5}\\ \\mathrm{s^{-1}}} = 6.93\\times 10^{4}\\ \\mathrm{s} = 19.3\\ \\mathrm{h}, \\quad t_{1/2,B} = \\frac{0.6931}{2.25\\times 10^{-5}\\ \\mathrm{s^{-1}}} = 3.08\\times 10^{4}\\ \\mathrm{s} = 8.56\\ \\mathrm{h}"
+        },
+        {
+          "text": "Set the two growth curves equal and solve for t; the ratio of the starting concentrations enters as a logarithm.",
+          "math": "[A]_0\\mathrm{e}^{r_A t} = [B]_0\\mathrm{e}^{r_B t} \\Rightarrow t^* = \\frac{\\ln\\left([A]_0/[B]_0\\right)}{r_B - r_A} = \\frac{\\ln\\left(10^{-8}/10^{-12}\\right)}{1.25\\times 10^{-5}\\ \\mathrm{s^{-1}}} = \\frac{9.2103}{1.25\\times 10^{-5}\\ \\mathrm{s^{-1}}} = 7.37\\times 10^{5}\\ \\mathrm{s}"
+        },
+        {
+          "text": "Express the catch-up time in days, which makes it comparable with laboratory and geological time.",
+          "math": "t^* = \\frac{7.37\\times 10^{5}\\ \\mathrm{s}}{86400\\ \\mathrm{s\\,day^{-1}}} = 8.53\\ \\mathrm{days}"
+        },
+        {
+          "text": "Count the doublings of B up to that moment: n = r_B t*/ln 2, since each doubling multiplies the concentration by 2.",
+          "math": "n = \\frac{r_B t^*}{\\ln 2} = \\frac{2.25\\times 10^{-5}\\times 7.37\\times 10^{5}}{0.6931} = 23.9 \\approx 24\\ \\text{doublings}"
+        },
+        {
+          "text": "Since r_B > r_A, B overtakes A at t* and pulls away: a slower, more error-prone replicator loses the same resource pool to a faster one, which is the slide's driver of complexification.",
+          "math": "\\frac{[B]}{[A]} = \\frac{[B]_0}{[A]_0}\\mathrm{e}^{(r_B-r_A)t} = 10^{-4}\\mathrm{e}^{1.25\\times 10^{-5}t}, \\quad t^* = 7.37\\times 10^{5}\\ \\mathrm{s}"
+        }
+      ],
+      "answer": "r_A = 1.0 x 10^-5 s^-1 with t_1/2,A = 6.93 x 10^4 s (19.3 h); r_B = 2.25 x 10^-5 s^-1 with t_1/2,B = 3.08 x 10^4 s (8.56 h); B overtakes A at t* = 7.37 x 10^5 s = 8.53 days, after about 24 doublings of B; B wins in the long run.",
+      "units": "s^-1 for k[S]; s (also h or days) for the times; dimensionless for the doubling count",
+      "verification": [
+        "Unit check: k has units L/(mol s) and [S] has units mol/L, so k[S] = 1/s and the doubling times come out in seconds.",
+        "Back-substitution at t*: [A] = 1.0 x 10^-8 exp(7.37) = 1.59 x 10^-5 mol/L and [B] = 1.0 x 10^-12 exp(16.58) = 1.59 x 10^-5 mol/L, so the curves really cross at t*.",
+        "Second route to t*: B must erase log2(10^4) = 13.3 doublings and gains one doubling on A every ln2/(r_B - r_A) = 5.54 x 10^4 s = 0.64 days, so t* = 13.3 x 0.64 days = 8.5 days; 24 doublings at 8.56 h each = 205 h = 8.6 days, matching."
+      ],
+      "commonMistakes": [
+        "Dropping the substrate from the rate law (d[A]/dt = k[A]): with [S] = 5.0 x 10^-4 mol/L the times are then 2000 times too short.",
+        "Forgetting that [S] must stay constant: the exponential form is only valid for a substrate pool in excess that is continuously resupplied; in a closed vessel both curves flatten.",
+        "Inverting the concentration ratio in the catch-up formula: ln([A]_0/[B]_0) = ln(10^4) is positive; using ln([B]_0/[A]_0) returns a negative time."
+      ],
+      "alternatives": [
+        "Use base-10 logarithms: t* = 2.3026 x log10([A]_0/[B]_0)/(r_B - r_A) = 2.3026 x 4/1.25 x 10^-5 = 7.37 x 10^5 s.",
+        "Convert the rates to per hour (r_A = 0.036 h^-1, r_B = 0.081 h^-1): t* = 9.2103/(0.081 - 0.036) h^-1 = 204.7 h = 8.53 days."
+      ],
+      "topicIds": ["origin-of-life"],
+      "formulaIds": ["bio1-f-origin-of-life-autocatalytic-growth"]
+    },
+    {
+      "id": "bio1-e-origin-of-life-3",
+      "category": "Miller-type abiotic synthesis: inputs, gas conditions and carbon budget",
+      "title": "Miller's reaction flask: what the strong reducing mixture actually delivers",
+      "difficulty": "easy",
+      "prompt": "A modern re-creation of Miller's 1953 discharge experiment is charged with a strongly reducing gas mixture: 0.40 mol H2, 0.10 mol CH4, 0.10 mol NH3 and 0.10 mol H2O vapour, i.e. 0.70 mol of gas in total, in a 20.0 L reaction flask held at 300 K. (a) What is the mole fraction of H2 in the starting mixture, and what is its partial pressure at 300 K? (b) What is the total pressure in the flask? (c) All the carbon in the flask comes from CH4. If glycine (C2H5NO2, molar mass 75.07 g/mol) were the only carbon sink, how much glycine could be made at most, and what fraction of the carbon budget would a recovered 1.2 mg of glycine represent? (d) Explain why the energy source had to be an electrical discharge rather than gentle heating, and name one thing Miller's experiment did not demonstrate.",
+      "given": [
+        "n(H2) = 0.40 mol, n(CH4) = 0.10 mol, n(NH3) = 0.10 mol, n(H2O) = 0.10 mol; total 0.70 mol",
+        "Flask volume V = 20.0 L = 2.00 x 10^-2 m3",
+        "Temperature T = 300 K; gas constant R = 8.314 J/(mol K)",
+        "Molar mass of glycine C2H5NO2 = 75.07 g/mol; recovered glycine = 1.2 mg",
+        "Miller 1953 inputs: H2, CH4, NH3 and water; energy = electrical discharge (spark)"
+      ],
+      "recognise": "Names Miller, an abiotic strongly reducing gas mixture (H2, CH4, NH3), a spark discharge, amino acids such as glycine or alanine, or asks what Miller did and did not show.",
+      "concepts": [
+        "Abiotic synthesis under simulated early-Earth conditions",
+        "Mole fraction and partial pressure in a gas mixture",
+        "Ideal gas law applied to the Miller-type reaction flask",
+        "Carbon budget: how much product is possible from the CH4 pool",
+        "What a Miller-type experiment shows (chemistry) and what it does not show (a living, self-replicating system)"
+      ],
+      "steps": [
+        {
+          "text": "The mole fraction is the amount of one gas over the total amount of gas; it multiplies the total pressure to give a partial pressure (Dalton's law).",
+          "math": "x_{\\mathrm{H_2}} = \\frac{0.40}{0.70} = 0.571, \\quad x_{\\mathrm{CH_4}} = x_{\\mathrm{NH_3}} = x_{\\mathrm{H_2O}} = \\frac{0.10}{0.70} = 0.143"
+        },
+        {
+          "text": "Get the total pressure from the ideal gas law p = (n/V)RT (the same form as the osmotic pressure relation), then the partial pressure of hydrogen from its mole fraction, keeping the mole fraction as the unrounded ratio 0.40/0.70 in the product; with R in J/(mol K) the volume must be in m3.",
+          "math": "P = \\frac{nRT}{V} = \\frac{0.70 \\times 8.314 \\times 300}{2.00\\times 10^{-2}} = 8.73\\times 10^{4}\\ \\mathrm{Pa} = 0.873\\ \\mathrm{bar}, \\quad p_{\\mathrm{H_2}} = x_{\\mathrm{H_2}} P = \\frac{0.40}{0.70} \\times 8.73\\times 10^{4} = 4.99\\times 10^{4}\\ \\mathrm{Pa} = 0.499\\ \\mathrm{bar}"
+        },
+        {
+          "text": "Carbon budget: each CH4 carries one carbon atom, so the flask holds 0.10 mol of carbon, and each glycine takes two, which caps the glycine at half the carbon moles.",
+          "math": "n(\\mathrm{C}) = 0.10\\ \\mathrm{mol}, \\quad n_{\\max}(\\mathrm{glycine}) = \\frac{0.10}{2} = 0.050\\ \\mathrm{mol}, \\quad m_{\\max} = 0.050 \\times 75.07\\ \\mathrm{g\\,mol^{-1}} = 3.75\\ \\mathrm{g}"
+        },
+        {
+          "text": "Compare the recovered glycine with that ceiling: convert 1.2 mg to moles, count the carbons that implies, and divide by the carbon budget.",
+          "math": "n_{\\mathrm{rec}}(\\mathrm{glycine}) = \\frac{1.2\\times 10^{-3}\\ \\mathrm{g}}{75.07\\ \\mathrm{g\\,mol^{-1}}} = 1.60\\times 10^{-5}\\ \\mathrm{mol}, \\quad f = \\frac{2 \\times 1.60\\times 10^{-5}}{0.10} = 3.2\\times 10^{-4} = 0.032\\ \\%"
+        },
+        {
+          "text": "Energy source: a discharge is needed because the spark breaks the simple gases into free radicals and ions that are far more reactive than the parent gases; those intermediates build the organic products, while gentle heating leaves the mixture too unreactive.",
+          "math": "\\mathrm{CH_4} \\xrightarrow{\\text{discharge}} \\mathrm{CH_3^{\\bullet}} + \\mathrm{H^{\\bullet}}, \\quad \\mathrm{H_2O} \\xrightarrow{\\text{discharge}} \\mathrm{OH^{\\bullet}} + \\mathrm{H^{\\bullet}}"
+        },
+        {
+          "text": "What Miller did not show: his products were non-living molecules. Nothing copied itself, stored information in a template or maintained a metabolism, so the experiment demonstrates abiotic synthesis of amino acids, not the origin of life.",
+          "math": "\\mathrm{H_2},\\ \\mathrm{CH_4},\\ \\mathrm{NH_3},\\ \\mathrm{H_2O} \\xrightarrow{\\text{spark}} \\text{amino acids} \\neq \\text{a living system}, \\quad \\text{recovered carbon share} = 3.2\\times 10^{-4}"
+        }
+      ],
+      "answer": "x(H2) = 0.571 and p(H2) = 0.499 bar (4.99 x 10^4 Pa); total pressure P = 0.873 bar (8.73 x 10^4 Pa); the 0.10 mol of carbon caps glycine at 0.050 mol = 3.75 g, of which a recovered 1.2 mg is only 3.2 x 10^-4 (0.032 %); the spark supplies the radicals, and the experiment gave amino acids, not life.",
+      "units": "mole fraction dimensionless; bar (or Pa); mol and g for glycine; % for the yield fraction",
+      "verification": [
+        "Dalton's-law check: p(H2) = 0.499 bar and each of the three minor gases has partial pressure (0.10/0.70) x 8.73 x 10^4 Pa = 0.1247 bar, so the partial pressures sum to 0.499 + 3 x 0.1247 = 0.873 bar, matching P = 0.873 bar.",
+        "Pressure regime: 0.70 mol in 20.0 L at 300 K gives 0.873 bar, slightly below 1 atm, the range Miller actually ran at, so the arithmetic describes a laboratory glass vessel.",
+        "Yield check: 1.2 mg = 1.2 x 10^-3 g is 1.60 x 10^-5 mol, about 3000 times smaller than the 0.050 mol stoichiometric ceiling, so the recovered 3.2 x 10^-4 carbon share is consistent."
+      ],
+      "commonMistakes": [
+        "Concluding that Miller created life: the experiment yields amino acids, not a replicating, evolving, metabolising system.",
+        "Treating H2, CH4 and NH3 as the established early-Earth atmosphere: they are Miller's strongly reducing assumption, which is why the result must be read as a demonstration of abiotic synthesis.",
+        "Using 20.0 L with R = 8.314 J/(mol K) without converting to m3, which makes the pressure 1000 times too large, and forgetting that glycine takes two carbons per molecule."
+      ],
+      "alternatives": [
+        "Get p(H2) directly instead of via the total pressure: p(H2) = n(H2)RT/V = 0.40 x 8.314 x 300/0.0200 = 4.99 x 10^4 Pa, identical to x(H2) x P.",
+        "Check the yield in mass instead of moles: glycine is 24.022/75.07 = 32 % carbon by mass, so 1.2 mg of glycine contains 3.8 x 10^-4 g of carbon out of 0.10 mol x 12.011 g/mol = 1.20 g of carbon, the same 3.2 x 10^-4 fraction."
+      ],
+      "topicIds": ["origin-of-life"]
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "formulas": [
+    {
+      "id": "bio2-f-information-content-of-cell-layer-bits",
+      "name": "Information content of one layer of a cell (bits and bytes)",
+      "priority": "high",
+      "latex": "I_{\\mathrm{bits}} = n\\left(\\ell \\log_2 q + \\left\\lceil \\log_2 C_{\\max} \\right\\rceil\\right), \\qquad I_{\\mathrm{bytes}} = \\frac{I_{\\mathrm{bits}}}{8}",
+      "summary": "Computes the bits (and bytes) needed to describe one layer of a cell — genome, transcriptome, proteome or metabolome — from species count, sequence length and copy number.",
+      "variables": [
+        {"symbol": "I_{\\mathrm{bits}}", "name": "Information content", "unit": "bits", "description": "Total bits needed to describe the layer."},
+        {"symbol": "n", "name": "Species count", "unit": "1", "description": "Distinct species in the layer: 1 genome, 1800 transcripts, 2300 proteins, 100 metabolites."},
+        {"symbol": "\\ell", "name": "Length per species", "unit": "1", "description": "Base pairs, nucleotides or amino acids per species."},
+        {"symbol": "q", "name": "Alphabet size", "unit": "1", "description": "Possible values per symbol: 4 for a nucleotide, 20 for an amino acid."},
+        {"symbol": "C_{\\max}", "name": "Maximum copy number", "unit": "molecules", "description": "Largest copy number of any one species; sets the copy-number field width for all species (1 for a single genome copy)."},
+        {"symbol": "I_{\\mathrm{bytes}}", "name": "Information content", "unit": "bytes", "description": "The same content divided by 8."},
+        {"symbol": "2", "name": "Logarithm base", "unit": "1", "description": "Bits mean base-2 logarithms."},
+        {"symbol": "8", "name": "Bits per byte", "unit": "bit", "description": "8 bits = 1 byte."}
+      ],
+      "whenToUse": "Any question asking how much information a cell or one of its layers needs: 'how many bytes does the genome/transcriptome/proteome/metabolome hold?', or the exam call-out 'quantifies the information content of the DNA, RNA and proteome'.",
+      "recognise": [
+        "'How many bytes of information does it hold?'",
+        "'How many bytes are needed to describe the transcriptome / proteome / metabolome?'",
+        "'Quantifies the information content of the DNA, RNA, and proteome etc.' (Question 6)",
+        "'a copy number of up to N needs log2 N bits'"
+      ],
+      "rearrangements": [
+        {"for": "I_{\\mathrm{bytes}}", "latex": "I_{\\mathrm{bytes}} = \\frac{n\\left(\\ell \\log_2 q + \\left\\lceil \\log_2 C_{\\max} \\right\\rceil\\right)}{8}", "note": "Bit budget written directly in bytes — what 4a, 4c, 4d and 4e ask for."},
+        {"for": "I_{\\mathrm{bytes}} (genome case)", "latex": "I_{\\mathrm{bytes}} = \\frac{N_{\\mathrm{bp}}}{4}", "note": "Genome form: 2 bits per bp = 0.25 byte per bp (4.6 Mbp → 1.15 MB)."},
+        {"for": "C_{\\max}", "latex": "b_{\\mathrm{copy}} = \\left\\lceil \\log_2 C_{\\max} \\right\\rceil, \\quad C_{\\max} \\leq 2^{b_{\\mathrm{copy}}}", "note": "Copy-number field: bits needed and the largest value it holds (19 bits → 524 288 copies)."}
+      ],
+      "assumptions": [
+        "A lower bound: only sequence, species identity and copy number are encoded — no annotation, regulation, folding or spatial organisation.",
+        "All species in a layer are different (the exercise allows this for the transcriptome because copy numbers are low).",
+        "Copy numbers are integers and the largest copy number sets the field width for every species.",
+        "One base pair carries 2 bits: the complementary strand adds no information.",
+        "Logarithms are rounded up, so every field can hold its value (2^5 = 32 ≥ 20)."
+      ],
+      "workedExample": {
+        "question": "Estimate the bytes needed to describe one E. coli cell: genome 4.6 Mbp; 1800 mRNA transcripts of 1000 nt with copy numbers up to 3; 2300 expressed proteins of 300 aa with copy numbers up to 300 000; 100 small metabolites with copy numbers up to 10^6.",
+        "steps": [
+          "Bits per symbol: nucleotide log2 4 = 2; amino acid log2 20 = 4.32, so 5 bits are needed (2^5 = 32 ≥ 20); 8 bits = 1 byte.",
+          "Copy-number fields: ceil(log2 3) = 2 bits; ceil(log2 300 000) = 19 bits (2^18 = 262 144 < 300 000 ≤ 2^19 = 524 288); ceil(log2 10^6) = 20 bits; naming one of 100 metabolites takes ceil(log2 100) = 7 bits.",
+          "Genome: 4.6×10^6 bp × 2 bits bp^-1 = 9.2×10^6 bits = 1.15×10^6 bytes = 1.15 MB.",
+          "Transcriptome: 1800 × (1000 × 2 + 2) = 1800 × 2002 = 3.60×10^6 bits = 4.50×10^5 bytes = 0.45 MB.",
+          "Proteome: 2300 × (300 × 5 + 19) = 2300 × 1519 = 3.49×10^6 bits = 4.37×10^5 bytes = 0.44 MB.",
+          "Metabolome: 100 × (7 + 20) = 2.7×10^3 bits = 3.4×10^2 bytes = 0.34 kB.",
+          "Total: (9.2 + 3.60 + 3.49 + 0.003)×10^6 = 1.63×10^7 bits = 2.04×10^6 bytes ≈ 2.0 MB; DNA is 9.2/16.3 ≈ 56% of it.",
+          "Same proteome in one doubling: 3×10^6 proteins × 300 aa = 9×10^8 aa; 15 aa s^-1 × 24 × 60 s = 2.16×10^4 aa per ribosome → 9×10^8 / 2.16×10^4 ≈ 4.2×10^4 ribosomes (~23 per transcript)."
+        ],
+        "answer": "≈2.0×10^6 bytes ≈ 2.0 MB for the whole cell: DNA 1.15 MB (56%), transcriptome 0.45 MB (22%), proteome 0.44 MB (22%), metabolome 0.34 kB (negligible); the same proteome needs ≈4.2×10^4 ribosomes per doubling."
+      },
+      "commonMistakes": [
+        "Double-counting the strands: a base pair has 4 possibilities, so 2 bits; the complementary strand carries no new information.",
+        "Counting every molecule: the proteome is 2300 species plus copy numbers, not 3 million separate 300-aa sequences (that would give 560 MB).",
+        "Dropping the copy-number bits (log2 300 000 ≈ 19, log2 3 ≈ 2) — the exercise explicitly asks for them.",
+        "Rounding log2 20 down to 4.32 bits: you must round up to 5.",
+        "Confusing Mb with MB: 1 Mb of DNA = 10^6 bp × 2 bits = 0.25 MB."
+      ],
+      "topicIds": ["information-content-of-cell"]
+    },
+    {
+      "id": "bio2-f-information-content-of-cell-dna-density",
+      "name": "Information density of DNA (per volume and per mass)",
+      "priority": "high",
+      "latex": "\\rho_V = \\frac{I_{\\mathrm{bytes}}}{V}, \\quad V = \\frac{\\pi}{6}d^{3}, \\quad \\rho_V^{\\mathrm{packed}} = \\rho_V\\left(\\frac{d_{\\mathrm{cell}}}{d_{\\mathrm{nucleus}}}\\right)^{3}, \\quad \\rho_m = \\frac{I_{\\mathrm{bits}}}{m_{\\mathrm{DNA}}}",
+      "summary": "Turns a bit/byte count into a data density — gigabytes per cubic metre of cell and bits per gram of DNA — and gives the factor by which packing DNA into the nucleus raises the density.",
+      "variables": [
+        {"symbol": "\\rho_V", "name": "Data density per volume", "unit": "GB/m³", "description": "Information per unit volume of cell or nucleus; equally bytes/m³."},
+        {"symbol": "I_{\\mathrm{bytes}}", "name": "Information content", "unit": "bytes", "description": "Bytes of DNA information held."},
+        {"symbol": "V", "name": "Volume", "unit": "m³", "description": "Volume of the cell (or nucleus) the DNA is spread through."},
+        {"symbol": "\\pi", "name": "Circle constant", "unit": "1", "description": "π = 3.1416, for the sphere volume."},
+        {"symbol": "d", "name": "Diameter", "unit": "m", "description": "Diameter of the spherical cell or nucleus."},
+        {"symbol": "\\rho_V^{\\mathrm{packed}}", "name": "Packed data density", "unit": "GB/m³", "description": "Density after the DNA is concentrated into the smaller nucleus."},
+        {"symbol": "d_{\\mathrm{cell}}", "name": "Cell diameter", "unit": "m", "description": "Diameter of the whole cell (50 µm in the exercise)."},
+        {"symbol": "d_{\\mathrm{nucleus}}", "name": "Nucleus diameter", "unit": "m", "description": "Diameter of the nucleus the DNA is packed into (10 µm in the exercise)."},
+        {"symbol": "\\rho_m", "name": "Storage density per mass", "unit": "bits/g", "description": "Stored bits per gram of DNA — the axis of the 'DNA as information storage' slide."},
+        {"symbol": "I_{\\mathrm{bits}}", "name": "Information content", "unit": "bits", "description": "Bits of DNA information held."},
+        {"symbol": "m_{\\mathrm{DNA}}", "name": "DNA mass", "unit": "g", "description": "Mass of DNA itself (0.5% of the cell's mass in E. coli)."}
+      ],
+      "whenToUse": "When a question asks for data density in gigabytes per cubic metre, for the factor gained by packing DNA into the nucleus, or for stored bits per gram (storage slide, Question 4).",
+      "recognise": [
+        "'What is the data density, in gigabytes per cubic metre?'",
+        "'By what factor does the density increase ... packed into the nucleus?'",
+        "'look up the capacity and physical size of a modern SSD and compare its data density'",
+        "'Stored bits per gram' (the DNA-as-storage slide, Question 4)"
+      ],
+      "rearrangements": [
+        {"for": "I_{\\mathrm{bytes}}", "latex": "I_{\\mathrm{bytes}} = \\rho_V V", "note": "Bytes held by a given volume at a given density."},
+        {"for": "V", "latex": "V = \\frac{4}{3}\\pi r^{3}", "note": "Sphere volume from a radius — equivalent to πd³/6."},
+        {"for": "d_{\\mathrm{nucleus}}", "latex": "d_{\\mathrm{nucleus}} = d_{\\mathrm{cell}}\\left(\\frac{\\rho_V}{\\rho_V^{\\mathrm{packed}}}\\right)^{1/3}", "note": "Invert the packing factor: the nucleus must be (ρ_cell/ρ_nuc)^(1/3) of the cell diameter."},
+        {"for": "m_{\\mathrm{DNA}}", "latex": "m_{\\mathrm{DNA}} = \\frac{I_{\\mathrm{bits}}}{\\rho_m}", "note": "DNA mass holding a given number of bits at a given bits-per-gram density."}
+      ],
+      "assumptions": [
+        "The DNA is spread evenly through the volume; only packing into the nucleus changes the density.",
+        "The cell and the nucleus are spheres, V = πd³/6.",
+        "1 GB = 10^9 bytes (decimal), 1 µm = 10^-6 m and 1 µm³ = 10^-18 m³.",
+        "For the per-mass density only the DNA's own mass counts (0.5% of the E. coli cell's mass).",
+        "Packing changes the volume, not the information content."
+      ],
+      "workedExample": {
+        "question": "A human cell holds 6.3 Gbp of DNA. What is the information density in GB m^-3 if the DNA fills a 50 µm spherical cell, and after it is packed into a 10 µm spherical nucleus?",
+        "steps": [
+          "Content: 6.3×10^9 bp × 2 bits bp^-1 = 1.26×10^10 bits = 1.575×10^9 bytes = 1.575 GB.",
+          "Cell volume: V = (π/6)(50×10^-6 m)³ = (π/6)(1.25×10^-13 m³) = 6.545×10^-14 m³.",
+          "Cell density: 1.575×10^9 B / 6.545×10^-14 m³ = 2.41×10^22 B m^-3 = 2.4×10^13 GB m^-3.",
+          "Nucleus: V = (π/6)(10×10^-6 m)³ = 5.236×10^-16 m³, so 1.575×10^9 B / 5.236×10^-16 m³ = 3.0×10^24 B m^-3 = 3.0×10^15 GB m^-3.",
+          "Check by the factor: (50/10)³ = 125, and 2.4×10^13 × 125 = 3.0×10^15 GB m^-3.",
+          "E. coli for comparison: 1.15×10^6 B in 1 µm³ = 10^-18 m³ → 1.15×10^24 B m^-3 = 1.15×10^15 GB m^-3; per mass, 9.2×10^6 bits in 0.5% of a ~1 pg cell (5×10^-15 g) → ≈1.8×10^21 bits g^-1, about 10^12 times the 10^9 bits g^-1 on the storage chart."
+        ],
+        "answer": "2.4×10^13 GB m^-3 in the 50 µm cell; 3.0×10^15 GB m^-3 packed into the 10 µm nucleus, a factor of 125 (and ≈1.8×10^21 bits g^-1 for E. coli DNA)."
+      },
+      "commonMistakes": [
+        "Slipping the unit cube: 1 µm³ = 10^-18 m³, not 10^-15 m³.",
+        "Using the radius where the diameter is meant in V = πd³/6 (or forgetting the π/6).",
+        "Using 2^30 bytes for a gigabyte; the exercise means 10^9 bytes.",
+        "Comparing densities per volume with densities per mass: a 1 TB SSD holds 10^12 B in ~5×10^-5 m³ of plastic → ~2×10^7 GB m^-3, so DNA in an E. coli cell is ~10^8 times denser per volume.",
+        "Forgetting that the per-mass figure uses the DNA mass, not the cell mass (DNA is only 0.5% of an E. coli cell)."
+      ],
+      "topicIds": ["information-content-of-cell"]
+    },
+    {
+      "id": "bio2-f-information-content-of-cell-copy-number-concentration",
+      "name": "Concentration from the number of molecules in a cell",
+      "priority": "medium",
+      "latex": "c = \\frac{N}{N_A V}",
+      "summary": "Converts a number of molecules inside a cell into a molar concentration, so metabolome copy numbers can be quoted in mM and µM.",
+      "variables": [
+        {"symbol": "c", "name": "Concentration", "unit": "mol/L", "description": "Molar concentration of the species in the cell."},
+        {"symbol": "N", "name": "Number of molecules", "unit": "molecules", "description": "Copy number of that species in the cell."},
+        {"symbol": "N_A", "name": "Avogadro constant", "unit": "1/mol", "description": "6.022×10^23 molecules per mole."},
+        {"symbol": "V", "name": "Cell volume", "unit": "L", "description": "Volume of the cell (1 µm³ = 10^-15 L for E. coli)."}
+      ],
+      "whenToUse": "When a question gives molecules per cell and asks for the concentration, or asks what concentrations the extreme metabolome copy numbers correspond to (exercise 4e).",
+      "recognise": [
+        "'What concentrations do these two extremes correspond to?'",
+        "'molecules per cell' → molarity",
+        "'the cell volume is 1 µm³ = 10^-15 L'",
+        "'abundance of the 100 most common small species'"
+      ],
+      "rearrangements": [
+        {"for": "N", "latex": "N = c\\,N_A V", "note": "Molecule count from a concentration and a volume — the inverse of the main form."},
+        {"for": "V", "latex": "V = \\frac{N}{c\\,N_A}", "note": "Volume needed to hold N molecules at concentration c."},
+        {"for": "c (in mM and µM)", "latex": "c\\,[\\mathrm{mM}] = \\frac{N}{N_A V} \\times 10^{3}", "note": "The units the metabolome answers want: 1.66×10^-3 mol/L = 1.66 mM."}
+      ],
+      "assumptions": [
+        "The cell volume is known (1 µm³ = 10^-15 L for E. coli).",
+        "Molecules are counted, and the count is treated as exact.",
+        "The species is free in the cytoplasm — no compartmentalisation or binding.",
+        "Copy numbers are integers and c is a bulk average over the cell volume."
+      ],
+      "workedExample": {
+        "question": "An E. coli cell has volume 1 µm³ = 10^-15 L. Its most abundant small species is present in 10^6 molecules and the rarest of the top 100 in about 100 molecules. What concentrations are these?",
+        "steps": [
+          "Abundant: c = 10^6 / (6.022×10^23 mol^-1 × 10^-15 L) = 10^6 / (6.022×10^8) = 1.66×10^-3 mol/L.",
+          "Rare: c = 100 / (6.022×10^23 × 10^-15) = 1.66×10^-7 mol/L.",
+          "Range: 10^6 / 100 = 10^4-fold between the two ends."
+        ],
+        "answer": "≈1.7 mM at the abundant end and ≈0.17 µM at the rare end — a 10^4-fold range over the top 100 species."
+      },
+      "commonMistakes": [
+        "Confusing the volume: a cell is 10^-15 L (10^-18 m³), not 10^-15 m³.",
+        "Confusing molecules with moles: 10^6 molecules is 1.66×10^-18 mol, which in 10^-15 L is 1.66×10^-3 mol/L.",
+        "Dropping N_A gives molecules per litre, not mol/L.",
+        "Forgetting that the same copy numbers cost bits: log2 10^6 ≈ 20 bits per species."
+      ],
+      "topicIds": ["information-content-of-cell"]
+    }
+  ]
+}

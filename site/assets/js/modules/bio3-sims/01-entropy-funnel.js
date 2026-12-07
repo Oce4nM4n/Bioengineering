@@ -20,7 +20,7 @@
     id: 'folding-entropy-funnel',
     name: 'Folding funnel — entropy penalty and sequence space',
     topic: 'Protein structure and folding',
-    topicIds: ['protein-structure-and-folding', 'module-orientation-and-take-homes'],
+    topicIds: ['protein-structure-and-folding'],
     description:
       'A protein does not fold by trying every possible shape. This model sets the two competing scalings against each other: the entropy price of folding grows linearly with chain length, while the number of conformations to be searched grows exponentially. Change the chain length, the conformations per residue, the temperature and the enthalpy per residue and see which effect wins.',
     model:

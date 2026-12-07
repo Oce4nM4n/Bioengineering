@@ -1,0 +1,41 @@
+{
+  "code": "BIO5",
+  "title": "The role of microorganisms",
+  "shortTitle": "Microbiology",
+  "subtitle": "How microbes drive climate and ecosystems, form the biofilms that foul and corrode engineered structures, and serve as both tools and targets of biotechnology.",
+  "summary": "BIO5 covers the microbiology behind biological and engineered systems: what microbes are, how they grow and diversify, how they move carbon and feed back on climate, and how they cause fouling, corrosion, infection and drug resistance. Its argument is that microbes are simultaneously the engineers and the material of any engineered system. Theory pages follow the 77 lecture slides, exercises the 20 graded quiz items, exam prep the exam-question list.",
+  "accent": "#b45309",
+  "accentStrong": "#92400e",
+  "accentSoft": "#fdf1e0",
+  "accentBorder": "#f3ce95",
+  "overview": "<p>BIO5 is the microbiology module of 27020. It asks one question from several directions: what do microorganisms do, and what do they do to us? The material starts with what microbes are — bacteria, archaea, fungi, algae, protozoa and slime moulds, with viruses alongside the prokaryote/eukaryote split — then their cell architecture and taxonomy, then the environments, organisms and technologies they populate.</p><p>Three threads run through the module. <strong>Microbes as engineers</strong>: cell factories making enzymes, antibiotics and colour; yeast that reconstructs the anti-cancer drug vinblastine; bioremediation, biocontrol and plant growth-promoting bacteria; methanation of CO₂ and H₂ into biomethane. <strong>Microbes as engineers' targets</strong>: pathogens and Koch's postulates, food spoilage and toxic blooms, biofouling, microbially influenced corrosion of steel, biofilms that shield bacteria from antibiotics, and the antibiotic resistance crisis. <strong>Microbes as research objects</strong>: the great plate count anomaly, metagenomics and MAGs, nanopore sequencing, fecal microbiome transplant, and single-cell microfluidics that expose what averages hide.</p><p>Quantitatively the module is light until it is not: growth arithmetic (µ = 0.693/g), ocean pH and free-calcium values behind carbonate deposition, mutation rates of 10⁻⁶–10⁻⁹ per generation, and the more than 25% of food production lost post-harvest. One worked case carries the climate material: coccolithophore carbon capture, the DMS–cloud–albedo feedback, then iron fertilisation against its domoic-acid risk.</p><p>The site is organised as <strong>theory pages</strong> built from the 77 lecture slides, keeping each figure and number with the claim it supports; <strong>exercise pages</strong> covering the 20 quiz items that carry the grading; and <strong>exam-prep pages</strong> keyed to the exam-question list, with the priority ranking shown so you know where the marks are.</p>",
+  "theoryLede": "<p>The theory pages follow the lecture slides: each page states the argument in plain language first, then keeps the slide's own figures, numbers and citations attached to the claim they support, flagging where a value was read off a graph rather than printed.</p>",
+  "priorityNotes": "<p>Priorities come from the two source documents, weighted towards the graded set: the exam list carries no marks and says the real questions will differ \"word for word\", so the 20 arrowed DTU Learn quiz items carry the grading signal.</p><ul><li><strong>High — growth kinetics</strong>: six quiz items (B01–B06), every one a calculation, plus exam bullets E3 (binary fission and the growth curve) and E4 (how growth rate is calculated). The only area that asks you to compute.</li><li><strong>High — biofilms</strong>: four quiz items (B14–B17) and exam bullets E7 (fouling and microbially influenced corrosion) and E15 (one advantage, one disadvantage).</li><li><strong>High — antibiotic resistance</strong>: three quiz items (B18–B20) and exam bullet E16 (why bacteria become resistant).</li><li><strong>High — methane and climate</strong>: three quiz items (B07–B09) and no exam bullet of its own.</li></ul><p>That is 16 of the 20 quiz items and 5 of the exam bullets (E3, E4, E7, E15, E16) on the high-priority areas.</p><p><strong>Medium</strong>: microbial biodiversity and early Earth (B10–B12), energy and carbon acquisition (B12, B13), determining abundance and function (E10, E11), taxonomy and rRNA phylogeny (E2, E5, E14), evolution and horizontal gene transfer (E12, E16, B18), and discovering new antibiotics (E17). <strong>Low</strong>: the synthetic-biology definition (E9), niche ubiquity (E1), the naming part of the adverse-effects question (E7), and the methane-mitigation sub-item (B09) — graded, but asked in a single sentence.</p><p><strong>Not asked at all</strong>: the DMS–cloud–albedo feedback, iron fertilisation and glacial rock flour (E6 asks only how to facilitate ocean CO₂ uptake), self-healing bio-concrete, industrial methanisation and Power-to-X, the permafrost record of ancient resistance, and the quantified extras the slides carry (corrosion half-reactions, ¹⁴C dating of the Yukon cores, PKS/NRPS module counts, GNPS statistics). Background, not revision targets.</p><p>Three traps: the mixed-culture target is 10⁹ cells/ml, not 10⁸ (the 9.9-hour figure only holds for 10⁹); growth rate should be taught both as µ = 0.693/g and as the two-count form µ = (ln N − ln N₀)/t; and E13 asks for the <em>advantage</em> of heterogeneity, which the slides never state outright — bet-hedging is the answer.</p>",
+  "sources": [
+    "BIO5-microbes-fall2026.pptx — BIO5 lecture slides (77 slides)",
+    "Exercises_BIO5_Microbiology_Autumn2026.pdf — BIO5 exercise sheet (20 quiz items)",
+    "List of possible exam questions from microbiology on 27020.docx — BIO5 exam-question list (18 questions)"
+  ],
+  "related": [
+    {
+      "module": "bio1",
+      "note": "Microbial life exists at the extremes of the physical constraints BIO1 quantifies — osmotic pressure, diffusion limits and heat transfer."
+    },
+    {
+      "module": "bio2",
+      "note": "Microbial genetics runs on the same central dogma, with horizontal gene transfer adding a route that eukaryotic cells do not have."
+    },
+    {
+      "module": "bio3",
+      "note": "Microbial enzymes are the workhorses of industrial biotechnology, and their properties are the protein chemistry of BIO3."
+    },
+    {
+      "module": "bio4",
+      "note": "Microbial populations are the experimental ground for evolution and ecology: fast generations, large populations, measurable selection."
+    },
+    {
+      "module": "bio6",
+      "note": "AI is now used across microbiology — from antimicrobial discovery to the analysis of metagenomic data — which BIO6 surveys."
+    }
+  ]
+}

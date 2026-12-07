@@ -1,0 +1,133 @@
+{
+  "practice": [
+    {
+      "id": "bio4-q-laboratory-evolution-1",
+      "question": "An adaptive laboratory evolution strain is kept by transferring 25 % of the culture into fresh medium of the same working volume every 8 hours, i.e. three transfers per day. How many generations (cell doublings) elapse per transfer, how many generations accumulate per day, and how many days of running are needed to accumulate 3,600 generations?",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "d = log2(1/0.25) = log2(4) = 2.00 generations per transfer; three transfers per day give 6 generations per day; 3,600 / 6 = 600 days, i.e. 1,800 transfers.",
+      "solutionSteps": [
+        {
+          "text": "Only a quarter of the culture carries over, so it must regrow 4-fold to fill the same working volume.",
+          "math": "\\frac{1}{f} = \\frac{1}{0.25} = 4"
+        },
+        {
+          "text": "A generation is one doubling, so 4 = 2^d doublings per transfer.",
+          "math": "d = \\log_{2}\\!\\left(\\frac{1}{f}\\right) = \\log_{2}(4) = 2.00"
+        },
+        {
+          "text": "Three transfers per day multiply this into the daily generation count.",
+          "math": "G_{\\text{day}} = 3\\,d = 3 \\times 2 = 6\\ \\text{generations per day}"
+        },
+        {
+          "text": "Divide the target by the daily rate; the same answer follows from 1,800 transfers times 2 generations each.",
+          "math": "t = \\frac{3600}{6} = 600\\ \\text{days};\\qquad N = 600 \\times 3 = 1800\\ \\text{transfers}"
+        }
+      ],
+      "note": "The trap is treating the 4-fold regrowth as 4 generations: a generation is a doubling, so log2(4) = 2. The regrowth factor is 1/f = 4, not 1/(1-f) = 1.33, because only the transferred cells carry over.",
+      "topicIds": [
+        "laboratory-evolution"
+      ],
+      "formulaIds": [
+        "bio4-f-laboratory-evolution-generations-per-transfer"
+      ]
+    },
+    {
+      "id": "bio4-q-laboratory-evolution-2",
+      "question": "One sequenced LTEE lineage carries 68 fixed mutations after 30,000 generations of evolution, and the mutation-accumulation line is straight, i.e. the rate is constant. (a) What is the mutation accumulation rate per generation per lineage? (b) How many fixed mutations would that lineage carry at 60,000 generations? (c) The LTEE transfers 1 % of each population into fresh DM25 medium once per day; how many transfers have been made by generation 60,000, and what average number of fixed mutations per transfer per lineage does that correspond to?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "mu = 68/30,000 = 2.27 x 10^-3 (about 2.3 x 10^-3) mutations per generation per lineage; 136 mutations at 60,000 generations; 60,000/6.6439 = 9,031 transfers, i.e. 136/9,031 = 0.0151 mutations per transfer per lineage, roughly one fixed mutation per 66 transfers.",
+      "solutionSteps": [
+        {
+          "text": "Divide fixed mutations by generations of evolution; the count comes from one lineage, so the other 11 LTEE populations never enter the calculation.",
+          "math": "\\mu = \\frac{M}{G} = \\frac{68}{30000} = 2.27 \\times 10^{-3}\\ \\text{mutations per generation per lineage}"
+        },
+        {
+          "text": "At a constant rate the count scales linearly with the number of generations.",
+          "math": "M = \\mu G = 2.27 \\times 10^{-3} \\times 60000 = 136\\ \\text{mutations}"
+        },
+        {
+          "text": "Transferring 1 % means the culture regrows 100-fold, which takes log2(100) doublings per transfer.",
+          "math": "d = \\log_{2}(100) = 6.6439\\ \\text{generations per transfer}"
+        },
+        {
+          "text": "Transfers needed to reach 60,000 generations, and the mutations per transfer that this represents.",
+          "math": "N = \\frac{G}{d} = \\frac{60000}{6.6439} = 9031\\ \\text{transfers};\\qquad \\frac{136}{9031} = 0.0151\\ \\text{mutations per transfer per lineage}"
+        }
+      ],
+      "note": "The trap is the denominator: the rate is per generation per lineage, so 68/3,031 transfers (2.2 x 10^-2) or dividing by 12 populations are both wrong. Do not stop the count when fitness saturates either - in ALE the mutation curve is still climbing at 5,000 generations.",
+      "topicIds": [
+        "laboratory-evolution"
+      ],
+      "formulaIds": [
+        "bio4-f-laboratory-evolution-mutation-accumulation-rate"
+      ]
+    },
+    {
+      "id": "bio4-q-laboratory-evolution-3",
+      "question": "A directed-evolution screen starts from a parent enzyme whose folding free energy is dG_parent = -16 kcal/mol; this family stays folded and enzymatically active only while its folding free energy stays at or below -12 kcal/mol, and above -12 kcal/mol the core unfolds. Three variants from an error-prone PCR library carry single mutations that change the folding free energy by dG_f = -4 kcal/mol (variant A), +3 kcal/mol (variant B) and +6 kcal/mol (variant C). Which variants would the screen keep as folded, active enzymes? Give the folding free energy of each variant, the largest rise in folding free energy each variant can still tolerate before it unfolds, and what the three dG_f values together show about what selection acts on.",
+      "type": "Interpretation",
+      "difficulty": "hard",
+      "answer": "Variant A: dG = -20 kcal/mol, folded and active, tolerates a further rise of +8 kcal/mol. Variant B: dG = -13 kcal/mol, folded and active, tolerates +1 kcal/mol. Variant C: dG = -10 kcal/mol, 2 kcal/mol above the threshold, so its core unfolds and it is inactive; the screen keeps A and B and rejects C. The parent itself tolerates a rise of +4 kcal/mol. Selection acts on the signed change and on the parent's headroom, not on the size of dG_f: the largest magnitude (-4 kcal/mol) is the change that keeps the protein folded, while +6 kcal/mol, of the same order of magnitude, destroys it.",
+      "solutionSteps": [
+        {
+          "text": "dG_f is the change the mutation causes, so it is added to the parent value; it is not the stability of the mutant.",
+          "math": "\\Delta G_{\\text{mut}} = \\Delta G_{\\text{parent}} + \\Delta G_f"
+        },
+        {
+          "text": "Apply the addition to each of the three variants.",
+          "math": "A: (-16)+(-4) = -20;\\quad B: (-16)+(+3) = -13;\\quad C: (-16)+(+6) = -10\\ \\text{kcal/mol}"
+        },
+        {
+          "text": "Compare each mutant with the folding threshold of -12 kcal/mol to decide function.",
+          "math": "-20 \\le -12\\ \\text{folded};\\quad -13 \\le -12\\ \\text{folded};\\quad -10 > -12\\ \\text{unfolded, inactive}"
+        },
+        {
+          "text": "Headroom: the rise in folding free energy each protein can still absorb before it unfolds.",
+          "math": "\\text{parent}: (-12)-(-16) = +4;\\ A: (-12)-(-20) = +8;\\ B: (-12)-(-13) = +1;\\ C: (-12)-(-10) = -2\\ \\text{kcal/mol}"
+        },
+        {
+          "text": "Cross-check: each variant's headroom is the parent's headroom minus its own dG_f, so a +3 change stays inside the +4 kcal/mol margin while a +6 change overshoots it by 2 kcal/mol.",
+          "math": "\\text{headroom} = (+4) - (\\Delta G_f)"
+        }
+      ],
+      "note": "The traps: reading dG_f = -4 kcal/mol as the stability of variant A (it is -20); comparing -4 with +6 by magnitude and ignoring the sign; and ignoring the parent's headroom of +4 kcal/mol, which is why +3 survives and +6 does not.",
+      "topicIds": [
+        "laboratory-evolution"
+      ],
+      "formulaIds": [
+        "bio4-f-laboratory-evolution-folding-free-energy-shift"
+      ]
+    },
+    {
+      "id": "bio4-q-laboratory-evolution-4",
+      "question": "In laboratory evolution the experimenter designs the environment, not the mutation. For each case below, give the mechanism. (a) Dallinger raised the growth temperature from 15 °C to 70 °C over seven years; the starting organisms showed stress at 23 °C and died at 70 °C, while the descendants grew at 70 °C and no longer grew at 23 °C. Which result is the evidence for Darwinian adaptation, and what does the loss of growth at 23 °C mean? (b) In ALE the fitness curve rises steeply and then saturates, while the accumulated mutation count is still climbing at 5,000 generations. Why does the count keep rising after the fitness gain has stopped? (c) In a 96-well directed-evolution screen, which part of the cycle is designed, and why is a plateau after several rounds of mutant libraries not a failure of the method? (d) In E. coli evolved at fixed lactose concentrations, normalised LacZ activity ends above 1.0 at 5 mM lactose, unchanged at 0.5 mM and below 1.0 at 0.1 mM. How does the dose set the direction and the size of the change?",
+      "type": "Explanation",
+      "difficulty": "medium",
+      "answer": "(a) The descendants growing at 70 °C where the ancestors died is the evidence: selection raised the population's growth optimum to the new temperature, and losing growth at 23 °C is the trade-off, since alleles that suit 70 °C cost performance at the old temperature - together they show adaptation to the environment, not mere tolerance of it. (b) Selection removes deleterious mutations but not neutral or nearly neutral ones, so after the large easy gains are taken further mutations keep accumulating while mean fitness no longer rises measurably; the count measures change in the genome, fitness measures the benefit of that change. (c) Only the screen is designed - error-prone PCR mutation is random and the experimenter decides what counts as YES. A plateau means the random libraries no longer contain a variant that passes that screen better, not that the method failed: change the library, the screen or the selection pressure. (d) Expression level is a heritable trait and selection acts on the net fitness effect of making more or less enzyme: abundant lactose pays for more enzyme (activity above 1.0), scarce lactose does not, so less enzyme is made (activity below 1.0), the dose sets the magnitude, and at the dose where benefit and cost balance the activity stays at 1.0.",
+      "solutionSteps": [
+        {
+          "text": "(a) Each step of the ramp is a new selection event, so the population tracks the optimum upward; the loss of growth at 23 °C is the cost of that adaptation.",
+          "math": "\\Delta T = 70 - 15 = 55\\ ^\\circ\\mathrm{C}\\ \\text{over}\\ 7\\ \\text{years}"
+        },
+        {
+          "text": "(b) Selection filters variants by their effect on fitness; neutral and near-neutral mutations accumulate, so a saturating fitness curve does not stop genome change.",
+          "math": "M = \\mu G \\ \\text{grows with}\\ G;\\qquad \\Delta\\bar{w} \\to 0"
+        },
+        {
+          "text": "(c) The library is random and the screen is chosen; a plateau is a property of the library and the screen, not of the method.",
+          "math": "P(\\text{variant better than parent}) \\to 0"
+        },
+        {
+          "text": "(d) Selection can only see the net fitness effect of the expression level, so the lactose dose fixes the direction and the size of the change.",
+          "math": "\\text{LacZ:}\\ 5\\ \\mathrm{mM} \\to \\approx 1.2;\\ 0.5\\ \\mathrm{mM} \\to 1.0;\\ 0.1\\ \\mathrm{mM} \\to \\approx 0.1"
+        }
+      ],
+      "note": "The trap is claiming that the experimenter designs the mutation: in directed evolution the library is random and only the screen is designed, so a plateau is not a failure. A second trap is reading the falling number of mutations as a falling rate of evolution - the count keeps rising after fitness saturates.",
+      "topicIds": [
+        "laboratory-evolution"
+      ]
+    }
+  ]
+}

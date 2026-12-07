@@ -1,0 +1,165 @@
+{
+  "practice": [
+    {
+      "id": "bio4-q-designing-biology-and-governance-1",
+      "question": "A genetic algorithm designs enzyme variants. Each candidate is a chromosome of 8 binary genes. The population holds four candidates with fitnesses 40, 25, 20 and 15 (fitness units), and on average 2 of the 8 genes are mutated in every offspring. (a) What is the selection probability of each candidate in one roulette-wheel draw? (b) How many times more likely is the fittest candidate to be copied than the weakest? (c) What is the per-gene mutation probability? (d) What fraction of all offspring carries at least one mutated gene?",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "(a) P = 0.40, 0.25, 0.20, 0.15 (dimensionless, summing to 1); (b) the fittest is copied 2.67 times as often as the weakest (40/15); (c) p_mut = 0.25 per gene; (d) P_any = 1 - 0.75^8 = 0.8999, so 90.0 % of offspring carry at least one mutated gene.",
+      "solutionSteps": [
+        {
+          "text": "Roulette-wheel selection normalises by the population's total fitness, not by the population size.",
+          "math": "\\sum_j f(x_j) = 40+25+20+15 = 100"
+        },
+        {
+          "text": "Divide each fitness by that total to get the probability of copying each candidate; the four probabilities must sum to 1.",
+          "math": "P(x_1) = 40/100 = 0.40,\\quad P(x_2) = 0.25,\\quad P(x_3) = 0.20,\\quad P(x_4) = 0.15"
+        },
+        {
+          "text": "In a ratio of two probabilities the normalisation cancels, so the fittest is copied in proportion to its fitness.",
+          "math": "\\frac{P(x_1)}{P(x_4)} = \\frac{f(x_1)}{f(x_4)} = \\frac{40}{15} = 2.67"
+        },
+        {
+          "text": "Convert the mean number of mutated genes per offspring into a per-gene rate.",
+          "math": "p_{\\mathrm{mut}} = \\frac{n_{\\mathrm{mut}}}{N_{\\mathrm{genes}}} = \\frac{2}{8} = 0.25"
+        },
+        {
+          "text": "An offspring is free of mutation only if all eight genes escape it, so take the complement of that probability.",
+          "math": "P_{\\mathrm{any}} = 1-\\left(1-p_{\\mathrm{mut}}\\right)^{8} = 1-0.75^{8} = 1-0.1001 = 0.8999"
+        }
+      ],
+      "note": "Trap: 0.25 is the per-gene rate, not the fraction of offspring that mutate (90 %). Normalising by the population size 4 would give 10, which is not a probability.",
+      "topicIds": [
+        "designing-biology-and-governance"
+      ],
+      "formulaIds": [
+        "bio4-f-designing-biology-and-governance-ga-selection-mutation",
+        "bio4-f-designing-biology-and-governance-crossover-design-space"
+      ]
+    },
+    {
+      "id": "bio4-q-designing-biology-and-governance-2",
+      "question": "A GA searches solutions encoded as 15 binary genes (each gene 0 or 1) and mutates each gene with probability 0.02 per offspring. (a) How many distinct designs can this GA ever produce? (b) A library must hold at least 100,000 distinct designs: what is the minimum number of binary genes per chromosome? (c) What fraction of the offspring carries at least one mutated gene, and how many offspring are produced on average before the first mutant appears? (d) Two parents are 1 0 1 0 0 1 1 0 1 1 0 0 0 1 0 and 0 1 0 1 1 0 0 1 0 0 1 1 0 0 1. One-point crossover after gene 8 gives two offspring: write them out and explain why this step adds no new allele to the population.",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "(a) 2^15 = 32,768 distinct designs; (b) 17 genes (2^16 = 65,536 < 100,000 <= 2^17 = 131,072); (c) P_any = 1 - 0.98^15 = 0.2614, so 26.1 % of offspring, i.e. a mutant every 3.8 offspring on average; (d) offspring 1 0 1 0 0 1 1 0 0 0 1 1 0 0 1 and 0 1 0 1 1 0 0 1 1 1 0 0 0 1 0 - every gene value is copied from one of the two parents, so the allele pool per locus stays at 2 and the 32,768-string design space is unchanged.",
+      "solutionSteps": [
+        {
+          "text": "A binary chromosome of N genes has 2^N possible strings, and the GA can never leave that set.",
+          "math": "N_{\\mathrm{space}} = 2^{15} = 32768"
+        },
+        {
+          "text": "Bracket the required library size between two powers of two to get the minimum gene count.",
+          "math": "2^{16} = 65536 < 100000 \\leq 131072 = 2^{17} \\Rightarrow N_{\\mathrm{genes}} = 17"
+        },
+        {
+          "text": "An offspring is a pure crossover recombinant only if all fifteen genes escape mutation, so take the complement.",
+          "math": "P_{\\mathrm{any}} = 1-\\left(1-0.02\\right)^{15} = 1-0.98^{15} = 1-0.7386 = 0.2614"
+        },
+        {
+          "text": "Mutants appear at rate P_any, so the waiting time in offspring is the reciprocal.",
+          "math": "1/P_{\\mathrm{any}} = 1/0.2614 = 3.83\\ \\text{offspring}"
+        },
+        {
+          "text": "One-point crossover after gene 8: the first eight genes come from one parent, the last seven from the other.",
+          "math": "x_1 = (1\\,0\\,1\\,0\\,0\\,1\\,1\\,0)(0\\,0\\,1\\,1\\,0\\,0\\,1),\\quad x_2 = (0\\,1\\,0\\,1\\,1\\,0\\,0\\,1)(1\\,1\\,0\\,0\\,0\\,1\\,0)"
+        },
+        {
+          "text": "Each gene of each offspring is copied verbatim from a parent, so crossover recombines existing alleles without enlarging the design space; only mutation flips a gene value.",
+          "math": "N_{\\mathrm{alleles}} = 2,\\quad N_{\\mathrm{space}} = 2^{15} = 32768\\ \\text{unchanged}"
+        }
+      ],
+      "note": "Trap: a novel combination of existing alleles is not a new allele - only mutation changes a gene value. And 0.02 is per gene, so just 26 % of offspring differ from their parents.",
+      "topicIds": [
+        "designing-biology-and-governance"
+      ],
+      "formulaIds": [
+        "bio4-f-designing-biology-and-governance-crossover-design-space"
+      ]
+    },
+    {
+      "id": "bio4-q-designing-biology-and-governance-3",
+      "question": "JCVI-syn3.0 retains 531 kb of DNA in 475 genes, of which 149 have unknown function. A team automates the search for a smaller genome: every chromosome carries one binary gene per JCVI-syn3.0 gene (1 = keep, 0 = delete), so a chromosome has 475 binary genes, and a candidate scores 1 if the transplanted cell still grows. Each round the team synthesises 8 candidate genomes; on average 3 of the 8 pass the growth test, and each passing candidate deletes 8 of the 149 unknown-function genes. (a) How many distinct delete-or-keep patterns exist, how many fitness evaluations would test each of them once, and how many generations of a population of 25 would that take? (b) How many rounds and how many candidate genomes are needed to delete all 149 unknown-function genes? (c) What fraction of the design space do those candidate genomes represent? (d) Give the average number of base pairs per gene in JCVI-syn3.0 and explain why a gene of unknown function can never be deleted on the strength of prediction alone. (e) Which operator can ever produce a pattern in which one particular unknown-function gene is deleted while all others are kept?",
+      "type": "Derivation",
+      "difficulty": "hard",
+      "answer": "(a) 2^475 = 9.8 x 10^142 patterns; testing each once needs 9.8 x 10^142 fitness evaluations, i.e. 3.9 x 10^141 generations at 25 candidates per generation; (b) 3 x 8 = 24 genes removed per round, so 149/24 = 6.21 rounds rounds up to 7 rounds and 7 x 8 = 56 candidate genomes built and transplanted; (c) 56/(9.8 x 10^142) = 5.7 x 10^-142 of the space; (d) 531 kb / 475 genes = 1.12 kb per gene, and a deletion is accepted only if the transplanted cell still grows - for a gene whose function is unknown no phenotype can be predicted, so the gene is kept until an actual deletion is tested and tolerated; (e) mutation only: crossover merely reshuffles keep/delete flags already present in the parents, so if no parent carries the deletion, crossover cannot introduce it, whereas mutation can flip the flag of one gene.",
+      "solutionSteps": [
+        {
+          "text": "Encode the genome as 475 binary genes, so the delete-or-keep search space is the binary design space.",
+          "math": "N_{\\mathrm{space}} = 2^{475} = 10^{475 \\times 0.30103} = 9.8\\times 10^{142}"
+        },
+        {
+          "text": "One fitness evaluation per pattern, and 25 evaluations per generation in the GA.",
+          "math": "N_{\\mathrm{eval}} = 2^{475} \\approx 9.8\\times 10^{142},\\quad N_{\\mathrm{generations}} = 9.8\\times 10^{142}/25 = 3.9\\times 10^{141}"
+        },
+        {
+          "text": "Each round the passing candidates delete 3 x 8 genes, so divide the 149 unknown-function genes by the genes removed per round and round up.",
+          "math": "3\\times 8 = 24\\ \\text{genes per round},\\quad N_{\\mathrm{rounds}} = 149/24 = 6.21 \\Rightarrow 7"
+        },
+        {
+          "text": "All 8 candidates are built and tested every round, whether they pass or not.",
+          "math": "N_{\\mathrm{built}} = 7\\times 8 = 56"
+        },
+        {
+          "text": "Express the search actually performed as a fraction of the patterns that exist.",
+          "math": "56/(9.8\\times 10^{142}) = 5.7\\times 10^{-142}"
+        },
+        {
+          "text": "Divide the retained genome length by the retained gene count to get the gene-density proxy; the unknown-function genes are a substantial share of what remains.",
+          "math": "531\\ \\mathrm{kb}/475\\ \\text{genes} = 1.12\\ \\mathrm{kb/gene},\\quad 149/475 = 0.314"
+        },
+        {
+          "text": "Crossover only swaps blocks of existing flags between parents, so it enlarges neither the allele pool nor the 2^475 space; mutation flips a flag and is therefore the only operator that can create a deletion no parent carried.",
+          "math": "P_{\\mathrm{any}} = 1-\\left(1-p_{\\mathrm{mut}}\\right)^{475}"
+        }
+      ],
+      "note": "Trap: rounding 149/24 down to 6 rounds leaves 5 genes undeleted, and claiming a gene of unknown function can be dropped because it sounds dispensable - the cycle is test-driven, not prediction-driven.",
+      "topicIds": [
+        "designing-biology-and-governance"
+      ],
+      "formulaIds": [
+        "bio4-f-designing-biology-and-governance-crossover-design-space"
+      ]
+    },
+    {
+      "id": "bio4-q-designing-biology-and-governance-4",
+      "question": "Explain, with mechanism, the following. (a) How does the JCVI top-down design-build-test cycle find out which genes a cell cannot do without, and why did JCVI-syn3.0 still have to keep 149 genes of unknown function? (b) How does bottom-up artificial life differ from top-down, and why was the chemically synthesised JCVI-syn1.0 genome not life from non-life? (c) In 2025 a genome language model wrote bacteriophage genomes that were synthesised and shown to infect and kill antibiotic-resistant bacteria: why is the result still subject to an evolutionary filter rather than being a purely computational design? (d) Give the bird-flu gain-of-function timeline (year and event for each of three years) and state the case for and the case against the research.",
+      "type": "Explanation",
+      "difficulty": "medium",
+      "answer": "(a) Propose a deletion, synthesise the modified genome, transplant it into a recipient Mycoplasma cell and keep the deletion only if the cell still grows; repeating this over about half of the genome gave JCVI-syn3.0 (531 kb, 475 genes, transcription and translation retained). The 149 genes of unknown function are kept because acceptance is experimental - for a gene whose role is unknown no phenotype can be predicted, so it can only be removed once an actual deletion is tested and the cell still grows. (b) Top-down starts from a living, working genome and takes parts away to ask what is essential for life; bottom-up tries to make life emerge by running open-ended evolution of a self-replicating chemical system in a vessel, fed blocks, nutrients and energy by a Master, with metabolite recycling, waste and energy leaving. JCVI-syn1.0 was not life from non-life because its synthetic genome only worked after transplantation into a live recipient cell that supplied cytoplasm, ribosomes and translation machinery - the DNA gave the instructions, the live cell gave the machine. (c) Generative design replaces crossover with a trained model used as the proposal distribution: the model proposes coherent genomes, and biology assigns the fitness - a proposed genome counts only if the phage it encodes really infects and kills the target strain. The model widens the search but cannot specify a working phenotype itself. (d) 2011: two teams independently made bird-flu viruses transmissible between ferrets, almost synonymous to respiratory transmissibility between humans; 2014: NIH funding was halted, with a call for a voluntary moratorium and a 1-year risk analysis (no grants for flu, SARS or MERS meanwhile); 2019: the two halted projects passed the N.Y.C. review process and funding was approved to resume. For: understanding how future pandemics arise so we can be prepared (Spanish flu, from birds, killed 50-100 million people). Against: the same work could create a pandemic on that scale, hence a moratorium, a formal risk analysis and public transparency about where the work is done.",
+      "solutionSteps": [
+        {
+          "text": "The top-down cycle is a repeated propose-synthesise-transplant-test loop; the test is cell growth after transplantation, and only deletions that pass it are kept.",
+          "math": "531\\ \\mathrm{kb},\\ 475\\ \\text{genes},\\ 149\\ \\text{genes of unknown function}"
+        },
+        {
+          "text": "Unknown-function genes survive because the fitness signal is the growth test, and for an unknown gene there is no predicted phenotype to justify a deletion.",
+          "math": "149/475 = 0.314\\ \\text{of the retained genes}"
+        },
+        {
+          "text": "Bottom-up runs the same evolutionary logic in a vessel: a replicating chemical system is mutated, self-replicates and is selected, with the Master supplying blocks, nutrients and energy and metabolites recycled back.",
+          "math": "\\text{mutation} \\rightarrow \\text{self-replication} \\rightarrow \\text{selection} \\rightarrow \\text{evolution}"
+        },
+        {
+          "text": "JCVI-syn1.0 supplied only the genome; the live recipient cell supplied cytoplasm and translation machinery, so no life arose from non-life.",
+          "math": "107\\ \\mathrm{kb}\\ \\text{synthetic genome} + \\text{live recipient cell (cytoplasm, ribosomes)}"
+        },
+        {
+          "text": "In generative design the model replaces crossover as the proposal distribution, but the filter stays biological: a genome counts only if its phage infects and kills.",
+          "math": "\\text{accepted} \\iff \\text{the encoded phage infects and kills the target strain}"
+        },
+        {
+          "text": "Policy arc: creation of the ferret-transmissible viruses, the funding halt with a voluntary moratorium and 1-year risk analysis, and the resumption after the N.Y.C. review, with the Spanish flu pandemic as the scale of the risk.",
+          "math": "2011 \\rightarrow 2014 \\rightarrow 2019,\\quad 50-100\\ \\text{million deaths (Spanish flu)}"
+        }
+      ],
+      "note": "Trap: the Vevox poll readouts are all 0 % before voting and the literal placeholder ##.##% afterwards, so no vote share may be quoted - the polls are questions, not data.",
+      "topicIds": [
+        "designing-biology-and-governance"
+      ],
+      "formulaIds": [
+        "bio4-f-designing-biology-and-governance-crossover-design-space"
+      ]
+    }
+  ]
+}

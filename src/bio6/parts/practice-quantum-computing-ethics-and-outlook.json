@@ -1,0 +1,140 @@
+{
+  "practice": [
+    {
+      "id": "bio6-q-quantum-computing-ethics-and-outlook-1",
+      "question": "A qubit in a hybrid sampler is prepared in the state |ψ⟩ = (√6/4)|0⟩ + (√10/4)|1⟩. (a) What is the probability of reading out 0 and of reading out 1, and do the two sum to 1? (b) In 3,200 shots, how many 0s and how many 1s are expected? (c) How many shots must be collected to obtain 1,000 zeros on average? (d) In one sentence, explain why one shot returns a single classical bit although the prepared state was a superposition.",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "P(0) = 6/16 = 0.375 and P(1) = 10/16 = 0.625, and they sum to 1; about 1,200 zeros and 2,000 ones in 3,200 shots; about 2,667 shots are needed for 1,000 zeros on average; each shot collapses the superposition to one random classical bit, because the amplitudes interfere only before the classical readout.",
+      "solutionSteps": [
+        {
+          "text": "Square the amplitudes to get readout probabilities and check normalisation.",
+          "math": "P(0) = \\left(\\frac{\\sqrt{6}}{4}\\right)^{2} = \\frac{6}{16} = 0.375, \\qquad P(1) = \\left(\\frac{\\sqrt{10}}{4}\\right)^{2} = \\frac{10}{16} = 0.625, \\qquad 0.375 + 0.625 = 1"
+        },
+        {
+          "text": "Multiply each probability by the number of shots for the expected counts.",
+          "math": "N_{0} = 3200 \\times 0.375 = 1200\\ \\text{zeros}, \\qquad N_{1} = 3200 \\times 0.625 = 2000\\ \\text{ones}"
+        },
+        {
+          "text": "Invert the zero-probability for the shot budget of 1,000 zeros.",
+          "math": "N_{\\text{shots}} = \\frac{1000}{0.375} = 2666.7 \\approx 2667\\ \\text{shots}"
+        },
+        {
+          "text": "Give the mechanism: a qubit stores amplitudes, only amplitudes interfere, and the readout itself is a random classical collapse to one basis state.",
+          "math": "\\lvert\\psi\\rangle = \\alpha\\lvert 0\\rangle + \\beta\\lvert 1\\rangle, \\qquad P(0) = \\lvert\\alpha\\rvert^{2}, \\quad P(1) = \\lvert\\beta\\rvert^{2}, \\qquad P(0) + P(1) = 1"
+        }
+      ],
+      "note": "Trap: an amplitude (√6/4) is not a probability — square it, and never add amplitudes to normalise. Exam skill: turning a prepared state into shot statistics.",
+      "topicIds": [
+        "quantum-computing-ethics-and-outlook"
+      ],
+      "formulaIds": [
+        "bio6-f-quantum-computing-ethics-and-outlook-qubit-state-and-measurement"
+      ]
+    },
+    {
+      "id": "bio6-q-quantum-computing-ethics-and-outlook-2",
+      "question": "A ligand-binding energy kernel must run as a depth-D = 5,000 two-qubit gate circuit. Two devices are shortlisted: (A) a superconducting transmon chip with two-qubit gate fidelity 99.9%, coherence time 500 µs and gate time 10 ns; (B) an NV-centre device operated at room temperature with two-qubit gate fidelity 99.93%, coherence time 1 ms and gate time 100 ns. (a) For each device give the two-qubit error per gate, the probability that the 5,000-layer circuit finishes without a two-qubit error, and the number of gates that fit into one coherence window. (b) Which device should be bought and what limits it? (c) The NV device cooled to cryogenic temperature has a coherence time of 1 s: how does that change the window, and at what circuit depth does the room-temperature window become the binding constraint?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) A: ε = 1.0×10^-3, P = 6.7×10^-3 (about 1 clean run in 149), window 5.0×10^4 gates; B: ε = 7.0×10^-4, P = 0.030 (about 1 in 33), window 1.0×10^4 gates. (b) Buy B: its higher two-qubit fidelity gives both the higher success probability (0.030 vs 0.0067) and the higher 99%-success depth ceiling (about 6.6×10^3 vs 4.6×10^3 layers), and it is limited by gate error, not by coherence. (c) Cryogenic: 1 s / 100 ns = 1.0×10^7 gates, 1,000 times the room-temperature window; the room-temperature window caps this device at D = 10,000 layers, although the 99%-success fidelity ceiling of about 6,600 layers is reached first, so gate error binds before the window does.",
+      "solutionSteps": [
+        {
+          "text": "Convert each two-qubit fidelity into the per-layer error rate that compounds.",
+          "math": "\\varepsilon_A = 1 - 0.999 = 1.0 \\times 10^{-3}, \\qquad \\varepsilon_B = 1 - 0.9993 = 7.0 \\times 10^{-4}"
+        },
+        {
+          "text": "Raise the per-gate success factor to the depth; the exponential form e^(-εD) agrees to the digits quoted.",
+          "math": "P_A = 0.999^{5000} = e^{5000 \\ln 0.999} = e^{-5.0025} = 6.7 \\times 10^{-3}, \\qquad P_B = 0.9993^{5000} = e^{5000 \\ln 0.9993} = e^{-3.5012} = 0.030"
+        },
+        {
+          "text": "Convert both times to seconds before dividing, to get the gates per coherence window.",
+          "math": "N_A = \\frac{500 \\times 10^{-6}\\,\\mathrm{s}}{10 \\times 10^{-9}\\,\\mathrm{s}} = 5.0 \\times 10^{4}, \\qquad N_B = \\frac{1 \\times 10^{-3}\\,\\mathrm{s}}{100 \\times 10^{-9}\\,\\mathrm{s}} = 1.0 \\times 10^{4}"
+        },
+        {
+          "text": "Rank the devices by the depth each can carry at 99% success.",
+          "math": "D_{99,A} = \\frac{\\ln(1/0.99)}{\\varepsilon_A} = \\frac{4.605}{1.0 \\times 10^{-3}} = 4.6 \\times 10^{3}, \\qquad D_{99,B} = \\frac{4.605}{7.0 \\times 10^{-4}} = 6.6 \\times 10^{3}"
+        },
+        {
+          "text": "Recompute the NV window at cryogenic temperature and read off the depth where the room-temperature window binds.",
+          "math": "N_{B,\\text{cryo}} = \\frac{1\\,\\mathrm{s}}{100 \\times 10^{-9}\\,\\mathrm{s}} = 1.0 \\times 10^{7}, \\qquad N_{B,\\text{RT}} = 1.0 \\times 10^{4} \\Rightarrow D_{\\max,\\text{RT}} = 10{,}000"
+        }
+      ],
+      "note": "Trap: using a single-qubit fidelity (99.99% transmon, 99.999% NV) instead of the two-qubit value, and cancelling prefixes before converting (500 µs / 10 ns is 5.0×10^4, not 50). Exam skill: choosing a platform by ε and the coherence window rather than by qubit count.",
+      "topicIds": [
+        "quantum-computing-ethics-and-outlook"
+      ],
+      "formulaIds": [
+        "bio6-f-quantum-computing-ethics-and-outlook-circuit-success-probability"
+      ]
+    },
+    {
+      "id": "bio6-q-quantum-computing-ethics-and-outlook-3",
+      "question": "A chemistry kernel of depth D = 12,000 two-qubit gate layers must give at least one error-free result per 1,000 repetitions. (a) Derive, from the per-gate error ε = 1 - f₂ and independent gate errors, the probability that a depth-D circuit runs without a two-qubit error, and give its small-εD exponential limit. (b) Two chips are shortlisted with two-qubit fidelities 99.95% and 99.94%: compute the error-free probability at D = 12,000 for each (exact product form) and decide which meets the requirement; also state the minimum fidelity the exponential approximation demands. (c) The trapped-ion platform in the module's comparison table has f₂ = 99.97%, coherence time above 10 min and gate times of 1–100 µs: give its error-free probability at D = 12,000, the expected number of repetitions for one clean result, and the number of gates that fit in one coherence window; state which limit binds. (d) In one sentence, explain why a platform with more physical qubits can still be the wrong choice here.",
+      "type": "Derivation",
+      "difficulty": "hard",
+      "answer": "(a) P = (1-ε)^D = f₂^D ≈ e^(-εD) for small εD. (b) f₂ = 99.95% gives P = 2.48×10^-3 (about 1 clean run in 400) and passes; f₂ = 99.94% gives P = 7.45×10^-4 (about 1 in 1,342) and fails; the exponential approximation requires ε ≤ ln(1000)/12,000 = 5.76×10^-4, i.e. f₂ ≥ 99.9424%. (c) The trapped-ion chip gives P = 2.73×10^-2, one clean result every ≈37 runs, and its coherence window holds 6.0×10^6 gates at the slowest gate and 6.0×10^8 at the fastest, so 12,000 layers fit easily and gate error, not coherence, is the binding limit. (d) Qubit count only says how many amplitudes exist at once; the usable depth is set by ε and by the coherence window.",
+      "solutionSteps": [
+        {
+          "text": "Derive the success probability: D independent gates each succeed with probability f₂ = 1-ε, so multiply; then take logs to get the exponential limit.",
+          "math": "P_{\\text{circuit}} = \\prod_{i=1}^{D}(1-\\varepsilon) = (1-\\varepsilon)^{D} = f_2^{D}, \\qquad \\ln P = D \\ln(1-\\varepsilon) \\approx -\\varepsilon D \\;\\Rightarrow\\; P \\approx e^{-\\varepsilon D}"
+        },
+        {
+          "text": "Apply the requirement P ≥ 1/1000 through the exponential form to get the fidelity threshold.",
+          "math": "e^{-\\varepsilon D} \\ge 10^{-3} \\Rightarrow \\varepsilon \\le \\frac{\\ln(1000)}{12000} = 5.76 \\times 10^{-4} \\Rightarrow f_2 \\ge 0.999424 \\;\\;(99.9424\\%)"
+        },
+        {
+          "text": "Test the two shortlisted fidelities with the exact product form.",
+          "math": "P_{99.95} = 0.9995^{12000} = e^{12000 \\ln 0.9995} = e^{-6.0015} = 2.48 \\times 10^{-3}, \\qquad P_{99.94} = 0.9994^{12000} = e^{12000 \\ln 0.9994} = e^{-7.2022} = 7.45 \\times 10^{-4}"
+        },
+        {
+          "text": "Convert the trapped-ion figures into a success probability, a repetition budget and a window; 10 min = 600 s.",
+          "math": "P_{\\text{ion}} = 0.9997^{12000} = e^{-3.6005} = 2.73 \\times 10^{-2}, \\quad N_{\\text{runs}} = \\frac{1}{2.73 \\times 10^{-2}} \\approx 37, \\quad N_{\\text{gates}} = \\frac{600\\,\\mathrm{s}}{100 \\times 10^{-6}\\,\\mathrm{s}} = 6.0 \\times 10^{6} \\;\\text{(slowest gate)} \\;\\to\\; \\frac{600\\,\\mathrm{s}}{1 \\times 10^{-6}\\,\\mathrm{s}} = 6.0 \\times 10^{8}"
+        }
+      ],
+      "note": "Trap: the exponential form is only accurate for small εD, so at D = 12,000 check with (1-ε)^D; and only two-qubit errors enter the per-layer product. Exam skill: deriving a depth ceiling from ε and checking it against the coherence window.",
+      "topicIds": [
+        "quantum-computing-ethics-and-outlook"
+      ],
+      "formulaIds": [
+        "bio6-f-quantum-computing-ethics-and-outlook-circuit-success-probability"
+      ]
+    },
+    {
+      "id": "bio6-q-quantum-computing-ethics-and-outlook-4",
+      "question": "Describe the module's hybrid quantum–classical MHC peptide-design pipeline end to end: the size of the curated training set, the number of HLA class-I molecules it spans, the peptide length and its encoding, what the quantum interferometer part contributes relative to the classical Gaussian/Bernoulli baseline, the role of the TENT-VAE, how many peptides are generated, and the two validation steps that follow, naming the tool used in each. Then give the mechanism: why can the quantum sampler alone not show that a proposed peptide binds its HLA molecule, and which parts of the chain stay classical? Finally, name the four ethical/societal challenges presented and give one concrete measure that would reduce the harm of the accessibility tile.",
+      "type": "Explanation",
+      "difficulty": "medium",
+      "answer": "Pipeline: 106,970 curated ligands spanning 126 HLA class-I molecules, 9-mer peptides one-hot encoded (9 × 20 = 180 binary features per peptide); a quantum interferometer simulation (phase plates θ1–θ4, nodes O2–O4) supplies a sample distribution that is contrasted with a classical Gaussian/Bernoulli baseline; that distribution conditions the TENT-VAE, used as generator and discriminator, which proposes 1,000 candidate peptides; NetMHCpan 4.2 scores binding strength in silico and the top 20 go to ELISA for in vitro testing, so only 2% of proposals reach the bench. Mechanism: the quantum part only shapes the probability distribution the generator samples from — a qubit holds amplitudes, not values, and its readout is a random classical bit — so the sampler measures no binding affinity at all; every claim about binding is made by the classical scorer NetMHCpan 4.2 and by the classical wet lab ELISA. Ethics: AI-designed pathogens, data privacy, bias in medical AI, accessibility; one concrete measure for accessibility is to publish the pipeline as open source and serve it through a public quantum cloud with tiered academic pricing, so a small health system need not buy hardware and the fixed cost of the service is shared rather than concentrated.",
+      "solutionSteps": [
+        {
+          "text": "State the training data and its encoding: curated ligands, HLA class-I coverage, 9-mers one-hot encoded over 20 amino acids.",
+          "math": "9 \\times 20 = 180\\ \\text{binary features per peptide}"
+        },
+        {
+          "text": "Trace the chain from the two samplers through the VAE to the bench, keeping the classical validation steps in order.",
+          "math": "\\text{quantum sampler } (\\theta_1 \\ldots \\theta_4, O_2 O_3 O_4) \\;\\text{vs}\\; \\text{Gaussian/Bernoulli} \\;\\to\\; \\text{TENT-VAE} \\;\\to\\; 1000\\ \\text{peptides} \\;\\to\\; \\text{NetMHCpan 4.2} \\;\\to\\; \\text{top-20} \\;\\to\\; \\text{ELISA}"
+        },
+        {
+          "text": "Quantify the funnel: 1,000 peptides are generated and only the top 20 reach the bench.",
+          "math": "\\frac{20}{1000} = 0.02 = 2\\%"
+        },
+        {
+          "text": "Give the mechanism: the sampler outputs a probability distribution, not a measured affinity, because measurement collapses the qubit to a random classical bit.",
+          "math": "\\lvert\\psi\\rangle = \\alpha\\lvert 0\\rangle + \\beta\\lvert 1\\rangle, \\qquad P(0) = \\lvert\\alpha\\rvert^{2}, \\quad P(1) = \\lvert\\beta\\rvert^{2} \\;\\Rightarrow\\; \\text{a distribution, not a binding affinity}"
+        },
+        {
+          "text": "Close with the four ethical tiles and the mechanism behind the accessibility harm: a large fixed cost per service is diluted over few runs, so small users pay more per peptide.",
+          "math": "\\frac{C_{\\text{fixed}}}{N_{\\text{runs}}\\,C_{\\text{var}}} \\;\\propto\\; \\frac{1}{N_{\\text{runs}}}, \\qquad \\text{fewer runs per year} \\Rightarrow \\text{higher cost per peptide for small health systems}"
+        }
+      ],
+      "note": "Trap: the interferometer panel is a simulation of a quantum sampler used as a generator, not a quantum computer doing biology, and every candidate is still checked classically. The four ethics tiles are peers with no ranking, and the poll slide rendered no tallies, so the four risks come from the answer slide, not from the audience vote.",
+      "topicIds": [
+        "quantum-computing-ethics-and-outlook"
+      ],
+      "formulaIds": [
+        "bio6-f-quantum-computing-ethics-and-outlook-qubit-state-and-measurement"
+      ]
+    }
+  ]
+}

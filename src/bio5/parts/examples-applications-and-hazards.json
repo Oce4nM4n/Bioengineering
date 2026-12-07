@@ -1,0 +1,181 @@
+{
+  "examples": [
+    {
+      "id": "bio5-e-applications-and-hazards-1",
+      "category": "Cell factory: growth kinetics and product titre",
+      "title": "Harvesting an engineered E. coli cell factory",
+      "difficulty": "medium",
+      "prompt": "An engineered E. coli fermenter (working volume 5.0 L) is inoculated with N_0 = 5.0 x 10^6 cells at t_0 = 0 h and grown at 37 degC with a doubling time g = 0.50 h. The broth is harvested at t = 10 h, when the product-to-biomass yield coefficient is Y_{P/X} = 4.0 x 10^-12 g of product per cell. (a) How many doublings has the culture gone through and how many cells are present at harvest? (b) How much product is in the broth at harvest, and what titre concentration does that correspond to?",
+      "given": [
+        "Inoculum at t_0 = 0 h: N_0 = 5.0 x 10^6 cells",
+        "Doubling time g = 0.50 h",
+        "Harvest time t = 10 h",
+        "Yield coefficient Y_{P/X} = 4.0 x 10^-12 g of product per cell",
+        "Fermenter working volume V = 5.0 L"
+      ],
+      "recognise": "A doubling time is given together with a harvest time and a yield coefficient: that is a batch-growth problem asking for cell number, then product titre, then concentration.",
+      "concepts": [
+        "Exponential (balanced) growth of a cell factory",
+        "Specific growth rate mu = ln 2 / g",
+        "Doubling count n = (t - t_0)/g and the doubling form N = N_0 2^n",
+        "Titre P = Y_{P/X} x N, then concentration P/V"
+      ],
+      "steps": [
+        {
+          "text": "Convert the doubling time into a specific growth rate; every later step needs mu or the doubling count.",
+          "math": "\\mu = \\frac{\\ln 2}{g} = \\frac{0.693}{0.50\\ \\mathrm{h}} = 1.386\\ \\mathrm{h}^{-1}"
+        },
+        {
+          "text": "Count how many doublings fit into the 10 h of exponential growth.",
+          "math": "n = \\frac{t-t_0}{g} = \\frac{10\\ \\mathrm{h}-0\\ \\mathrm{h}}{0.50\\ \\mathrm{h}} = 20\\ \\text{doublings}"
+        },
+        {
+          "text": "Multiply the inoculum by the doubling factor (exact powers of two, no rounding of e).",
+          "math": "N = N_0\\,2^{n} = (5.0\\times10^{6})(2^{20}) = (5.0\\times10^{6})(1\\,048\\,576) = 5.24\\times10^{12}\\ \\mathrm{cells}"
+        },
+        {
+          "text": "Convert biomass into product mass with the yield coefficient.",
+          "math": "P = Y_{P/X}\\,N = (4.0\\times10^{-12}\\ \\mathrm{g\\,cell^{-1}})(5.2429\\times10^{12}\\ \\mathrm{cells}) = 20.97\\ \\mathrm{g}"
+        },
+        {
+          "text": "Divide the product mass by the broth volume to obtain the titre concentration.",
+          "math": "c_P = \\frac{P}{V} = \\frac{20.97\\ \\mathrm{g}}{5.0\\ \\mathrm{L}} = 4.19\\ \\mathrm{g\\,L^{-1}}"
+        }
+      ],
+      "answer": "(a) 20 doublings, giving N = 5.24 x 10^12 cells at harvest (1.05 x 10^9 cells/mL). (b) P = 21.0 g of product in the broth, i.e. a titre of 4.19 g/L.",
+      "units": "cells and g of product (g/L for the concentration)",
+      "verification": [
+        "Substitute back with the exponential form: N_0 e^{mu(t-t_0)} = 5.0 x 10^6 x e^{1.386 x 10} = 5.0 x 10^6 x 1.05 x 10^6 = 5.24 x 10^12 cells, the same as the 2^20 route, so mu = ln 2/g was applied consistently.",
+        "Density check: 5.24 x 10^12 cells / 5000 mL = 1.05 x 10^9 cells/mL, a realistic late-log density for an E. coli broth (10^8-10^9 cells/mL).",
+        "Unit check: (g per cell) x (cells) = g, and g / L is a concentration; the answer is therefore not a mass per mL."
+      ],
+      "commonMistakes": [
+        "Using mu = 1/g = 2.0 h^-1 instead of 0.693/g = 1.386 h^-1; this over-predicts the culture by a factor of about 4 at t = 10 h.",
+        "Writing 2^20 as 20 (the number of doublings is not the multiplication factor), which would give 10^8 cells.",
+        "Reporting 20.97 g as the titre without dividing by the 5.0 L working volume."
+      ],
+      "alternatives": [
+        "Work in log space: ln(N/N_0) = mu(t-t_0) = 13.86, so N = N_0 e^{13.86} = N_0 x 1.05 x 10^6.",
+        "Compute the titre per mL first (yield per cell x cells per mL) and multiply by the 5000 mL volume."
+      ],
+      "topicIds": ["applications-and-hazards"],
+      "formulaIds": ["bio5-f-applications-and-hazards-batch-growth-kinetics"]
+    },
+    {
+      "id": "bio5-e-applications-and-hazards-2",
+      "category": "Scale-up: generations and time to a target density",
+      "title": "Growing a yeast starter up to induction density",
+      "difficulty": "medium",
+      "prompt": "A strain of engineered yeast is grown from a frozen-thawed starter of N_0 = 2.0 x 10^7 cells at t_0 = 0 h with a doubling time g = 0.80 h. Before the recombinant protein is induced the culture must reach a working density of N = 1.0 x 10^10 cells. (a) How many generations (doublings) does that take, and how many hours of exponential growth? (b) After induction the culture grows for a further 2.5 h at the same doubling time. How many extra doublings is that and what is the cell number at the end of the window?",
+      "given": [
+        "Starter at t_0 = 0 h: N_0 = 2.0 x 10^7 cells",
+        "Doubling time g = 0.80 h",
+        "Target working density before induction: N = 1.0 x 10^10 cells",
+        "Post-induction growth window: 2.5 h at the same doubling time"
+      ],
+      "recognise": "Two densities (starter and target) are given: that asks for the number of generations n = log2(N/N_0) and then the run time t = t_0 + g n.",
+      "concepts": [
+        "Generation number n = ln(N/N_0)/ln 2",
+        "Run time to a target density t = t_0 + g n",
+        "Cross-check of g n against ln(N/N_0)/mu",
+        "Post-induction growth adds further doublings on top of the target"
+      ],
+      "steps": [
+        {
+          "text": "Count the doublings from the ratio of the two densities, using the natural log divided by ln 2 (a log2, not a log10).",
+          "math": "n = \\frac{\\ln(N/N_0)}{\\ln 2} = \\frac{\\ln(1.0\\times10^{10}/2.0\\times10^{7})}{0.693} = \\frac{\\ln 500}{0.693} = \\frac{6.215}{0.693} = 8.96\\ \\text{doublings}"
+        },
+        {
+          "text": "Multiply the doublings by the doubling time to get the length of the exponential phase.",
+          "math": "t = t_0 + g\\,n = 0\\ \\mathrm{h} + (0.80\\ \\mathrm{h})(8.96) = 7.17\\ \\mathrm{h}"
+        },
+        {
+          "text": "Treat the induction window as a second interval on the same growth curve.",
+          "math": "n_{extra} = \\frac{2.5\\ \\mathrm{h}}{0.80\\ \\mathrm{h}} = 3.13\\ \\text{doublings}"
+        },
+        {
+          "text": "Grow the target density by that many doublings to get the cell number at the end of the window.",
+          "math": "N_{end} = N\\,2^{n_{extra}} = (1.0\\times10^{10})(2^{3.125}) = (1.0\\times10^{10})(8.72) = 8.72\\times10^{10}\\ \\mathrm{cells}"
+        }
+      ],
+      "answer": "(a) 8.96 doublings (about 9 generations), which takes 7.17 h of exponential growth. (b) 3.13 extra doublings, giving N_end = 8.72 x 10^10 cells at the end of the induction window.",
+      "units": "h and cells",
+      "verification": [
+        "Cross-check the time with the specific growth rate: mu = 0.693/0.80 = 0.866 h^-1, so t = ln 500 / 0.866 = 6.215/0.866 = 7.17 h, the same as g n.",
+        "Log-base check: 500-fold = 2.70 log10 units but 8.96 log2 units; the ratio ln10/ln2 = 3.32 shows why log10 would undercount the doublings.",
+        "End-point check: N_end/N = 8.72 = 2^3.125, so the 2.5 h window at g = 0.80 h adds slightly more than three doublings."
+      ],
+      "commonMistakes": [
+        "Using log10 instead of log2: log10(500) = 2.70 gives 2.70 instead of 8.96 doublings, understating the run time by a factor of 3.32.",
+        "Swapping the doubling time g with the growth rate mu (1/0.80 = 1.25 h^-1 instead of 0.866 h^-1), which gives 5.0 h instead of 7.17 h.",
+        "Ignoring the lag phase: the real batch is lag time plus the 7.17 h computed here."
+      ],
+      "alternatives": [
+        "Count the doublings first and multiply: 8.96 x 0.80 h = 7.17 h.",
+        "Solve t = ln(N/N_0)/mu directly with mu = 0.866 h^-1."
+      ],
+      "topicIds": ["applications-and-hazards"],
+      "formulaIds": ["bio5-f-applications-and-hazards-generations-and-target-time", "bio5-f-applications-and-hazards-batch-growth-kinetics"]
+    },
+    {
+      "id": "bio5-e-applications-and-hazards-3",
+      "category": "Post-harvest food loss and countermeasure sizing",
+      "title": "Quantifying post-harvest loss and sizing a cold chain",
+      "difficulty": "easy",
+      "prompt": "A growers' cooperative brings in a harvest of m_0 = 4.0 x 10^5 kg of oranges. Post-harvest microbial spoilage destroys more than 25 % of the harvest (UN FAO estimate). A buyer contracts for m_kept = 3.2 x 10^5 kg of delivered fruit. (a) How much of the harvest is lost and how much reaches the consumer? (b) What harvest is needed to fill the contract at the current loss rate, and how much extra fruit must be grown? (c) If a refrigerated cold chain cuts the loss to 5 %, what happens to the loss and to the contract?",
+      "given": [
+        "Harvested mass m_0 = 4.0 x 10^5 kg of oranges",
+        "Post-harvest loss: more than 25 % of the harvest, to microbial growth (UN FAO)",
+        "Contracted delivered mass m_kept = 3.2 x 10^5 kg",
+        "With a cold chain the post-harvest loss falls to 5 %"
+      ],
+      "recognise": "The FAO phrase 'more than 25 % of food production is lost post harvest' plus a harvested mass means: convert the percentage to a fraction, multiply by the harvest, and compare the kept mass with a target.",
+      "concepts": [
+        "Loss fraction f_loss = L/100 and mass lost m_lost = f_loss x m_0",
+        "Kept mass m_kept = m_0 (1 - f_loss)",
+        "Back-calculation of the harvest m_0 = m_kept/(1 - f_loss)",
+        "Countermeasure: a non-biological cold chain, or biological control, reduces the loss"
+      ],
+      "steps": [
+        {
+          "text": "Turn the quoted percentage into a fraction and apply it to the harvested mass to get the mass the microbes take.",
+          "math": "f_{loss} = \\frac{25}{100} = 0.25, \\qquad m_{lost} = f_{loss}\\,m_0 = 0.25\\,(4.0\\times10^{5}\\ \\mathrm{kg}) = 1.0\\times10^{5}\\ \\mathrm{kg}"
+        },
+        {
+          "text": "Subtract the loss from the harvest to get what actually reaches the consumer.",
+          "math": "m_{kept} = m_0(1-f_{loss}) = (4.0\\times10^{5}\\ \\mathrm{kg})(0.75) = 3.0\\times10^{5}\\ \\mathrm{kg}"
+        },
+        {
+          "text": "The contract is for 3.2 x 10^5 kg, so back-calculate the harvest that must be brought in to survive the same 25 % loss.",
+          "math": "m_0 = \\frac{m_{kept}}{1-f_{loss}} = \\frac{3.2\\times10^{5}\\ \\mathrm{kg}}{0.75} = 4.27\\times10^{5}\\ \\mathrm{kg}"
+        },
+        {
+          "text": "Compare with the harvest already available to get the extra fruit that must be grown.",
+          "math": "\\Delta m_0 = 4.27\\times10^{5}\\ \\mathrm{kg} - 4.0\\times10^{5}\\ \\mathrm{kg} = 2.70\\times10^{4}\\ \\mathrm{kg}"
+        },
+        {
+          "text": "Quantify the cold chain: less fruit is lost, and the existing harvest alone already covers the contract.",
+          "math": "m_{lost}^{cold} = 0.05(4.0\\times10^{5}\\ \\mathrm{kg}) = 2.0\\times10^{4}\\ \\mathrm{kg}, \\qquad m_{kept}^{cold} = (4.0\\times10^{5})(0.95) = 3.8\\times10^{5}\\ \\mathrm{kg} > 3.2\\times10^{5}\\ \\mathrm{kg}"
+        }
+      ],
+      "answer": "(a) 1.0 x 10^5 kg is lost (a loss of 25 %, more in reality) and 3.0 x 10^5 kg reaches the consumer, 2.0 x 10^4 kg short of the contract. (b) A harvest of 4.27 x 10^5 kg is needed, i.e. 2.70 x 10^4 kg (6.8 %) more than the current harvest. (c) A cold chain cuts the loss to 2.0 x 10^4 kg, saving 8.0 x 10^4 kg, and the existing harvest then delivers 3.8 x 10^5 kg, so the contract is filled without extra fruit.",
+      "units": "kg",
+      "verification": [
+        "Mass balance: 1.0 x 10^5 + 3.0 x 10^5 = 4.0 x 10^5 kg, so the loss and the kept mass partition the harvest without double counting.",
+        "Back-substitution of (b): a harvest of 4.27 x 10^5 kg loses 0.25 x 4.27 x 10^5 = 1.07 x 10^5 kg and delivers 3.20 x 10^5 kg, exactly the contracted mass.",
+        "Order of magnitude: the harvest is 400 t and 25 % of 400 t is 100 t; the FAO figure is a share of production, so the arithmetic scales with tonnage."
+      ],
+      "commonMistakes": [
+        "Reporting 0.25 % instead of 25 % by forgetting the factor 100 when converting a fraction to a percentage.",
+        "Adding the lost mass to the kept mass instead of subtracting it, which double counts the harvest.",
+        "Applying the loss to the delivered mass instead of the harvested mass: the harvest must satisfy m_0 = m_kept/(1 - f_loss), not m_kept/(1 + f_loss)."
+      ],
+      "alternatives": [
+        "Work in tonnes: 400 t harvested, 100 t lost, 300 t kept, 427 t needed, 26.7 t extra.",
+        "Size the extra harvest from the shortfall: each extra kg of harvest yields 0.75 kg delivered, so 2.0 x 10^4/0.75 = 2.67 x 10^4 kg extra."
+      ],
+      "topicIds": ["applications-and-hazards"],
+      "formulaIds": ["bio5-f-applications-and-hazards-post-harvest-food-loss"]
+    }
+  ]
+}

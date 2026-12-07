@@ -1,0 +1,153 @@
+{
+  "formulas": [
+    {
+      "id": "bio4-f-darwinian-framework-hardy-weinberg",
+      "name": "Hardy-Weinberg: genotype frequencies from allele frequencies",
+      "priority": "high",
+      "latex": "p^{2} + 2pq + q^{2} = (p+q)^{2} = 1, \\qquad p + q = 1",
+      "summary": "Turns two allele frequencies p and q into the expected frequencies of the three genotypes (AA, Aa, aa) and is the reference state against which any change of allele frequency is measured.",
+      "variables": [
+        {"symbol": "p", "name": "Frequency of allele A", "unit": "1", "description": "The share of A copies among all copies of the locus in the population."},
+        {"symbol": "q", "name": "Frequency of allele a", "unit": "1", "description": "The share of a copies; q = 1 - p."},
+        {"symbol": "p^{2}", "name": "Frequency of homozygote AA", "unit": "1", "description": "Each individual draws two gene copies independently from the population."},
+        {"symbol": "2pq", "name": "Frequency of heterozygote Aa", "unit": "1", "description": "Two orders (A then a, a then A), hence the factor 2."},
+        {"symbol": "q^{2}", "name": "Frequency of homozygote aa", "unit": "1", "description": "Both copies are the recessive allele."},
+        {"symbol": "N", "name": "Population or sample size", "unit": "1", "description": "Number of individuals counted; frequencies become counts by multiplying by N."}
+      ],
+      "whenToUse": "When a question gives allele frequencies, genotype counts or a population sample and asks for the expected genotype frequencies, for whether a population sits in Hardy-Weinberg equilibrium, or for what the gene pool of a population is (exam questions on the gene pool and on the conditions for evolution).",
+      "recognise": [
+        "'What is the gene pool' or 'what fraction of the population is heterozygous' - the 2pq term.",
+        "'Under what conditions do allele frequencies stay constant' - the assumptions below are the answer.",
+        "A sample typed at one locus with genotype counts and no change over generations - an equilibrium test."
+      ],
+      "rearrangements": [
+        {"for": "p", "latex": "p = 1 - q", "note": "The two allele frequencies must sum to 1."},
+        {"for": "q", "latex": "q = \\sqrt{f(aa)}", "note": "Recessive allele frequency implied by a Hardy-Weinberg population, from the frequency of homozygotes."},
+        {"for": "p (from allele counts)", "latex": "p = \\frac{2 N_{AA} + N_{Aa}}{2 N}", "note": "Allele frequency obtained by counting gene copies in a sample; the starting point of any H-W calculation."},
+        {"for": "expected genotype counts", "latex": "N_{AA} = N p^{2}, \\quad N_{Aa} = 2 N p q, \\quad N_{aa} = N q^{2}", "note": "Expected counts for a Hardy-Weinberg population of size N."}
+      ],
+      "assumptions": [
+        "Random mating (panmixia): the two gene copies an individual receives are independent draws from the population.",
+        "Very large population, so genetic drift is negligible.",
+        "No mutation, no migration (gene flow) and no selection: nothing adds, removes or moves alleles.",
+        "The locus is diploid and autosomal and the genotypes can be distinguished.",
+        "Frequencies are counted over gene copies (two per individual), not over individuals."
+      ],
+      "workedExample": {
+        "question": "A sample of 600 individuals is typed at one locus: 240 are AA, 280 are Aa and 80 are aa. What are the allele frequencies, and what genotype frequencies and counts does Hardy-Weinberg predict?",
+        "steps": [
+          "Total gene copies = 2 x 600 = 1200.",
+          "A copies = 2 x 240 + 280 = 760, so p = 760/1200 = 0.6333; a copies = 280 + 2 x 80 = 440, so q = 440/1200 = 0.3667. Check p + q = 1.0000.",
+          "Expected frequencies: p^2 = 0.6333^2 = 0.4011 (AA), 2pq = 2 x 0.6333 x 0.3667 = 0.4644 (Aa), q^2 = 0.3667^2 = 0.1344 (aa). Sum = 1.0000.",
+          "Expected counts in 600: 240.7 AA, 278.7 Aa, 80.7 aa - the same as the observed 240, 280 and 80, so the population is in Hardy-Weinberg equilibrium at this locus."
+        ],
+        "answer": "p = 0.633 and q = 0.367; expected genotype frequencies 40.1 % AA, 46.4 % Aa, 13.4 % aa, i.e. about 241, 279 and 81 individuals in a sample of 600 - the population is in equilibrium."
+      },
+      "commonMistakes": [
+        "Forgetting the factor 2 on pq - a heterozygote can be formed in two orders, so heterozygotes are 2pq, not pq.",
+        "Using the number of individuals instead of gene copies when computing p and q - the denominator is 2N.",
+        "Treating Hardy-Weinberg as a claim that genotypes never change: it predicts the genotype frequencies of the next generation from the allele frequencies, and it is the null hypothesis against which selection is measured.",
+        "Reading dominance into the equation - dominance changes the phenotype, not the genotype frequencies."
+      ],
+      "topicIds": ["darwinian-framework"]
+    },
+    {
+      "id": "bio4-f-darwinian-framework-selection-change",
+      "name": "One generation of selection against a deleterious allele",
+      "priority": "high",
+      "latex": "\\Delta p = \\frac{s p q^{2}}{1 - s q^{2}} \\quad (\\text{recessive}), \\qquad \\Delta p = -\\frac{s p q^{2}}{1 - s + s q^{2}} \\quad (\\text{dominant})",
+      "summary": "Gives the change in allele frequency in one generation when selection acts against an allele whose relative fitness is 1 - s.",
+      "variables": [
+        {"symbol": "p", "name": "Frequency of the tracked allele", "unit": "1", "description": "In the recessive case the favoured allele A (Delta p > 0); in the dominant case the deleterious allele, which is then the allele that falls (Delta p < 0)."},
+        {"symbol": "q", "name": "Frequency of the other allele", "unit": "1", "description": "The deleterious recessive allele a in the recessive case, the benign recessive allele in the dominant case; q = 1 - p."},
+        {"symbol": "s", "name": "Selection coefficient", "unit": "1", "description": "The fitness deficit of the deleterious genotype, so its relative fitness is 1 - s."},
+        {"symbol": "\\Delta p", "name": "Change in allele frequency in one generation", "unit": "1", "description": "p' - p; negative means the allele is being removed."},
+        {"symbol": "p'", "name": "Allele frequency after selection", "unit": "1", "description": "The frequency carried into the next generation."},
+        {"symbol": "\\bar{w}", "name": "Mean fitness of the population", "unit": "1", "description": "The fitness-weighted average over the three genotypes; it normalises the surviving gene copies."}
+      ],
+      "whenToUse": "When a question gives allele frequencies and a fitness difference and asks how fast a deleterious allele rises or falls, or asks why a recessive disease allele persists: the recessive case is sheltered in heterozygotes, the dominant case is exposed in every carrier.",
+      "recognise": [
+        "'How fast does the allele frequency change' or 'what happens to the deleterious allele in one generation' - the Delta p formulas.",
+        "'Why do recessive disease alleles persist' - the recessive case, where Delta p scales with q^2 and is tiny for a rare allele.",
+        "'Dominant versus recessive' selection - compare the sign and the denominator of the two forms."
+      ],
+      "rearrangements": [
+        {"for": "p' (recessive)", "latex": "p' = \\frac{p}{1 - s q^{2}}", "note": "Frequency of the favoured allele after one generation against a recessive deleterious allele."},
+        {"for": "p' (dominant)", "latex": "p' = \\frac{p (1 - s)}{1 - s + s q^{2}}", "note": "Frequency of the deleterious dominant allele after one generation."},
+        {"for": "Delta p (rare allele)", "latex": "\\Delta p \\approx s p q^{2} \\quad (\\text{recessive}), \\qquad \\Delta p \\approx -s p q^{2} \\quad (\\text{dominant})", "note": "First-order approximation for a rare allele; valid while s q^2 stays far below 1."},
+        {"for": "the mean fitness", "latex": "\\bar{w} = p^{2} w_{AA} + 2 p q w_{Aa} + q^{2} w_{aa}", "note": "The weighted mean fitness that appears in the denominators."}
+      ],
+      "assumptions": [
+        "Selection is the only force: no mutation, no migration, no drift (large population), and random mating after selection.",
+        "Fitnesses are relative and constant: the favoured genotype has w = 1 and the deleterious one w = 1 - s.",
+        "Recessive case: the deleterious allele is recessive, so heterozygotes have fitness 1; dominant case: heterozygotes also carry the deleterious effect, w = 1 - s.",
+        "The rare-allele approximation Delta p = s p q^2 needs q small; use the exact form for a common allele.",
+        "Single locus, diploid population, no epistasis and no frequency-dependent fitness."
+      ],
+      "workedExample": {
+        "question": "A deleterious allele costs its carriers s = 0.05 in fitness. Compare one generation of selection when it is recessive at frequency q = 0.10 with the case where it is dominant at frequency p = 0.10.",
+        "steps": [
+          "Recessive: w-bar = 1 - s q^2 = 1 - 0.05 x 0.10^2 = 1 - 0.0005 = 0.9995.",
+          "Recessive continued: p' = p / (1 - s q^2) = 0.90 / 0.9995 = 0.90045, so Delta p = +0.00045 and q' = 1 - p' = 0.09955. Check: Delta p = (0.05 x 0.90 x 0.0100) / 0.9995 = 0.00045 / 0.9995 = 0.00045.",
+          "Dominant: the deleterious allele is at p = 0.10, so q = 0.90 and w-bar = 1 - s + s q^2 = 0.95 + 0.05 x 0.81 = 0.9905.",
+          "Dominant continued: Delta p = -(0.05 x 0.10 x 0.81) / 0.9905 = -0.00405 / 0.9905 = -0.00409, so p' = 0.10 - 0.00409 = 0.0959.",
+          "Relative loss per generation: recessive 0.00045 / 0.10 = 0.45 %, dominant 0.00409 / 0.10 = 4.1 % - the dominant allele is removed about nine times faster because it is exposed in every carrier."
+        ],
+        "answer": "Recessive: the allele falls from 0.100 to 0.0996 (change -0.00045 per generation). Dominant: it falls from 0.100 to 0.0959 (change -0.0041). Selection against a dominant allele is roughly nine times faster here."
+      },
+      "commonMistakes": [
+        "Applying the recessive formula to a dominant allele (or mixing the two conventions for p): the two cases track different alleles and have different signs.",
+        "Dropping the denominator when q is not small: 1 - s q^2 and 1 - s + s q^2 keep the arithmetic exact.",
+        "Concluding that a recessive allele is 'not selected against' - it is selected against, but it is hidden in heterozygotes, so its frequency falls slowly and it persists.",
+        "Reading selection as acting on genotypes: it acts on phenotypes, and the genotype frequencies come out of the fitnesses."
+      ],
+      "topicIds": ["darwinian-framework"]
+    },
+    {
+      "id": "bio4-f-darwinian-framework-fluctuation-test",
+      "name": "Luria-Delbruck fluctuation test: variance against mean",
+      "priority": "low",
+      "latex": "\\mathrm{Var}(N) = \\langle N \\rangle \\quad (\\text{constant variance}), \\qquad \\mathrm{Var}(N) \\approx \\langle N \\rangle^{2} \\quad (\\text{mutation during growth})",
+      "summary": "Tells mutations that arise randomly during growth from mutations that appear only when the plate is spread, by comparing the variance of resistant-colony counts across identical cultures with their mean.",
+      "variables": [
+        {"symbol": "N", "name": "Number of resistant colonies in one culture", "unit": "1", "description": "The count read off one plate of a single culture."},
+        {"symbol": "\\langle N \\rangle", "name": "Mean colony count", "unit": "1", "description": "Average over the identical cultures of one condition."},
+        {"symbol": "\\mathrm{Var}(N)", "name": "Variance of the colony counts", "unit": "1", "description": "Spread of the counts across cultures; the slide plots it on a log scale."},
+        {"symbol": "m", "name": "Number of identical cultures", "unit": "1", "description": "At least ten per condition, so that the variance can be estimated at all."}
+      ],
+      "whenToUse": "When a question asks whether a mutation is induced by the environment (adaptive) or arises before it (random), and gives a scatter of colony counts with a mean and a variance.",
+      "recognise": [
+        "'Is mutation random with respect to need' - the fluctuation test.",
+        "A scatter of colony number against mean with a log-scale variance axis, or the statement that the variance lies orders of magnitude above the mean.",
+        "The 'constant variance' line on the slide - the Poisson expectation to compare the data against."
+      ],
+      "rearrangements": [
+        {"for": "the variance-to-mean ratio", "latex": "\\frac{\\mathrm{Var}(N)}{\\langle N \\rangle} = 1", "note": "The constant-variance (Poisson) expectation: the ratio the data are tested against."},
+        {"for": "the variance-to-mean ratio (random mutation)", "latex": "\\frac{\\mathrm{Var}(N)}{\\langle N \\rangle} \\approx \\langle N \\rangle", "note": "Under random mutation during growth the ratio itself grows with the mean."},
+        {"for": "the variance", "latex": "\\mathrm{Var}(N) \\approx \\langle N \\rangle^{2}", "note": "The spread to expect when mutations occur during growth: one early mutation seeds a whole clone."}
+      ],
+      "assumptions": [
+        "All cultures start from the same small inoculum, so they are identical before treatment.",
+        "Mutations are rare and each resistant cell descends from one mutation event, so counts are counts of independent events.",
+        "Plating conditions are identical across cultures; only the timing of mutations differs between the two models.",
+        "The variance is computed over whole cultures, not over plates or wells."
+      ],
+      "workedExample": {
+        "question": "Ten identical cultures of a bacterium are plated for rifampicin-resistant cells. The mean colony count is 10 and the variance of the counts is 10 000. Which model of mutation does this support?",
+        "steps": [
+          "Constant-variance model (mutations appear only at plating): Var(N) = mean = 10, so the variance-to-mean ratio would be 1.",
+          "Observed ratio: 10 000 / 10 = 1000, i.e. a thousand times the constant-variance expectation.",
+          "Random-mutation-during-growth model predicts Var(N) = mean^2 = 10^2 = 100, so the ratio should be about 10.",
+          "The observed ratio (1000) is ten times even the square-law expectation and a thousand times the constant-variance line: one early mutation seeded a large clone and one late mutation seeded almost nothing, so the spread is far too wide for mutations arising at the moment of plating."
+        ],
+        "answer": "Variance-to-mean ratio 1000 instead of 1: mutations must have arisen randomly during growth, before the plate was spread - they are random with respect to need."
+      },
+      "commonMistakes": [
+        "Comparing the variance with the mean instead of the variance-to-mean ratio: the two models differ by orders of magnitude, not by a factor of two.",
+        "Reading a high variance as 'more mutation' - it means the mutations were early and were amplified into clones.",
+        "Forgetting that the log-scale variance axis on the slide means the spread spans several decades, so a linear plot hides the effect."
+      ],
+      "topicIds": ["darwinian-framework"]
+    }
+  ]
+}

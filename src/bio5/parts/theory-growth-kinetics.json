@@ -1,0 +1,99 @@
+{
+  "theory": [
+    {
+      "topicId": "growth-kinetics",
+      "title": "Microbial growth: binary fission, growth curves and growth maths",
+      "blocks": [
+        {
+          "type": "p",
+          "html": "Microbes multiply by binary fission: one cell duplicates its chromosome, elongates, and divides into two daughters, each a copy of the parent. Because every cell is a factory that makes two, the population doubles every generation — 1 → 2 → 4 → 8 → 16 → 32 → … → 10⁹ cells/ml. <b>Generation time</b> is the time for 1 cell to become 2, set by species and environment: 10–20 min for vibrios, 20–50 h for <i>Pelagibacter</i>. Each generation adds a fixed fraction of the population, so growth is multiplicative (N = N₀·2ⁿ) and 10⁹ cells/ml is only 30 doublings away."
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox=\"0 0 320 62\" width=\"100%\" role=\"img\" aria-label=\"Binary fission in three steps\"><g stroke=\"#c2410c\" stroke-width=\"2.5\" fill=\"#fed7aa\"><ellipse cx=\"40\" cy=\"24\" rx=\"30\" ry=\"14\"/><ellipse cx=\"150\" cy=\"24\" rx=\"30\" ry=\"14\"/><ellipse cx=\"240\" cy=\"24\" rx=\"14\" ry=\"14\"/><ellipse cx=\"272\" cy=\"24\" rx=\"14\" ry=\"14\"/></g><g stroke=\"#7e22ce\" stroke-width=\"3\" fill=\"none\"><path d=\"M25 24q7-9 14 0q7 9 14 0\"/><path d=\"M135 18q7-9 14 0q7 9 14 0\"/><path d=\"M135 30q7-9 14 0q7 9 14 0\"/><path d=\"M233 24q7-9 14 0\"/><path d=\"M265 24q7-9 14 0\"/></g><g font-size=\"9\" text-anchor=\"middle\" fill=\"#0f172a\"><text x=\"40\" y=\"52\">1. Chromosome duplicated</text><text x=\"150\" y=\"52\">2. Elongation, copies separate</text><text x=\"256\" y=\"52\">3. Two daughters</text></g></svg>",
+          "caption": "Binary fission of a bacterium (slide p-32): the prokaryotic chromosome duplicates and the copies separate, the cell elongates and moves the copies apart, and it divides into two daughter cells."
+        },
+        {
+          "type": "list",
+          "title": "The four phases of the growth curve",
+          "items": [
+            "<b>Lag phase</b> — flat at a non-zero baseline: cells adapt to the new medium and build enzymes and ribosomes before dividing.",
+            "<b>Exponential phase (excess resources)</b> — the rise; N(t) = N₀e^{μ(t−t₀)} holds exactly here.",
+            "<b>Stationary phase (maximum growth)</b> — the plateau: nutrient depletion and waste accumulation cancel further division.",
+            "<b>Death phase (nutrient depletion, waste accumulation)</b> — the decline: cells die faster than they are replaced."
+          ]
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox=\"0 0 400 160\" width=\"100%\" role=\"img\" aria-label=\"Growth curve: lag, exponential, stationary, death\"><rect x=\"44\" y=\"6\" width=\"40\" height=\"114\" fill=\"#dbeafe\"/><rect x=\"84\" y=\"6\" width=\"118\" height=\"114\" fill=\"#93c5fd\"/><rect x=\"202\" y=\"6\" width=\"76\" height=\"114\" fill=\"#67e8f9\"/><rect x=\"278\" y=\"6\" width=\"108\" height=\"114\" fill=\"#0e7490\"/><path d=\"M44 100C66 100 74 98 84 90L202 36H278C308 40 348 74 386 106\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\"/><circle cx=\"278\" cy=\"36\" r=\"4\" fill=\"#dc2626\"/><path d=\"M278 36 262 22\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"228\" y=\"18\" font-size=\"9\" fill=\"#dc2626\">Harvest here</text><g font-size=\"9\" text-anchor=\"middle\" fill=\"#0f172a\"><text x=\"64\" y=\"136\">Lag</text><text x=\"143\" y=\"136\">Exponential</text><text x=\"240\" y=\"136\">Stationary</text><text x=\"332\" y=\"136\">Death</text></g><text x=\"200\" y=\"152\" font-size=\"9\" fill=\"#0f172a\">Time</text></svg>",
+          "caption": "Bacterial growth curve (slide p-33): y-axis 'Log of numbers of bacteria', x-axis Time, four colour bands — lag, exponential, stationary, death — with a red arrow at the knick point where 'harvesting of product likely at this stage', because after that point the cost of maintenance exceeds the potential return of product. No numeric axis values are printed, only phase labels."
+        },
+        {
+          "type": "equation",
+          "latex": "N(t) = N_0 \\cdot e^{\\mu(t-t_0)}",
+          "caption": "Exponential-phase cell number: N = cells at time t, N₀ = cells at t₀, μ = specific growth rate in h⁻¹."
+        },
+        {
+          "type": "p",
+          "html": "The model says one thing: the rate of growth is proportional to how many cells are present, \\( \\mathrm{d}N/\\mathrm{d}t = \\mu N \\). Separate variables, integrate from \\(t_0\\) to \\(t\\), and \\( \\ln N - \\ln N_0 = \\mu(t-t_0) \\); exponentiate for the equation above. Every assumption sits in that first line: μ constant (resources in excess, no inhibitor accumulating), all cells alike, nobody dies, one population in a closed vessel. Break one and the curve bends — which is what the four phases describe."
+        },
+        {
+          "type": "equation",
+          "latex": "\\mu = \\frac{\\ln N - \\ln N_0}{t - t_0} \\quad \\text{or} \\quad \\mu = \\frac{(\\log N - \\log N_0)\\cdot 2.303}{t - t_0}",
+          "caption": "Solving μ from two cell counts and the elapsed time; the second form uses base-10 logs."
+        },
+        {
+          "type": "p",
+          "html": "Why 2.303? \\( \\log_{10} N = \\ln N / \\ln 10 \\) and \\( \\ln 10 = 2.303 \\), so \\( \\ln N = 2.303\\log_{10} N \\). On a log₁₀ plot the exponential phase is therefore a straight line with slope \\( \\mu/2.303 \\), and \\( \\log N = \\log N_0 + \\mu t/2.303 \\) can be rearranged for the inoculum \\( N_0 \\)."
+        },
+        {
+          "type": "equation",
+          "latex": "\\mu = \\frac{\\ln 2 - \\ln 1}{g} = \\frac{0.693}{g}\\ \\mathrm{h}^{-1}",
+          "caption": "One doubling (1 cell → 2 cells) raises ln N by ln 2 = 0.693, so over one generation time g: μ = 0.693/g, with g in hours."
+        },
+        {
+          "type": "note",
+          "title": "Takeaway",
+          "variant": "key",
+          "html": "Microbial growth is exponential — N(t) = N₀·e^{μ(t−t₀)} — and for a dividing cell μ = 0.693/g. The generation time is the only biological number you need to size a culture; the growth curve tells you which phase you are actually in."
+        },
+        {
+          "type": "note",
+          "title": "Classic mistakes",
+          "variant": "mistake",
+          "html": "Units: μ = 0.693/g is in h⁻¹ only if g is in hours — with g = 20 min, 0.693/20 = 0.0347 min⁻¹ = 2.08 h⁻¹, a factor of 60 adrift. Constants: 0.693 is ln 2 (one doubling), 2.303 is ln 10 (the log conversion) and it divides μt. Scope: the exponential equation holds only in the exponential phase — using it in lag, stationary or death phase is wrong."
+        },
+        {
+          "type": "note",
+          "title": "What the examiner asks",
+          "variant": "exam",
+          "html": "Exercise 5 turns the slide into a calculation. Given: Bacterium A has a generation time of 60 min, B 30 min, C 20 min; μ = ln 2/g = 0.693/g; ln N = ln N₀ + μt, or log N = log N₀ + μt/2.303. 5a) 'What is the specific growth rate of each of the three bacteria, in h⁻¹?' 5b) Bacterium C is inoculated at 1 cell/ml — 'When does it reach 10⁸ cells/ml?' 5c) 'At what cell densities should A and B be inoculated so that all three cultures reach 10⁸ cells/ml at the same time as C, i.e. after about 9.9 hours?'"
+        },
+        {
+          "type": "table",
+          "head": ["Bacterium", "Generation time g", "μ = 0.693/g (h⁻¹)", "Inoculum for 10⁸ cells/ml"],
+          "rows": [
+            ["A", "60 min = 1 h", "0.693", "≈2.2 × 10⁵ cells/ml"],
+            ["B", "30 min = 0.5 h", "1.386", "≈4.7 × 10² cells/ml"],
+            ["C", "20 min = 1/3 h", "2.079", "1 cell/ml (given)"]
+          ],
+          "caption": "Exercise 5 solved with the endpoint t ≈ 8.9 h; the inoculum follows from log N₀ = 8 − μt/2.303."
+        },
+        {
+          "type": "details",
+          "title": "Worked example: why the inocula differ",
+          "html": "C is fastest (2.079 h⁻¹): inoculated at 1 cell/ml, it reaches 10⁸ cells/ml in log₂(10⁸) = 26.6 doublings × 20 min ≈ 531 min ≈ 8.9 h. A and B are slower, so they need a higher inoculum to arrive at 10⁸ cells/ml at the same moment: N₀ = 10⁸·e^{−μt}. The sheet prints the endpoint as 'about 9.9 hours'; with 9.9 h the inocula become ≈1.0 × 10⁵ (A) and ≈1.1 × 10² (B) cells/ml. Show the method, then quote the endpoint you can defend."
+        },
+        {
+          "type": "details",
+          "title": "Deeper: reading μ off a plot, and where the model breaks",
+          "html": "Fitting: on a log₁₀ plot the exponential phase is straight with slope μ/2.303 (μ = 2.303 × slope); on a ln plot the slope is μ. Breaking: the model assumes one homogeneous population with one constant μ, but the next slides show a culture started from one cell splitting into motile, extracellular-matrix (biofilm), spore-forming and competency sub-populations, and 250 trajectories sampled every 15 min whose mean peaks at ≈4.2 at t ≈ 13 h while individuals spread from about −3 to above +8. The curve describes the bulk, not any cell."
+        },
+        {
+          "type": "p",
+          "html": "Placement: this follows the structural introduction (bacteria and archaea, the sub-1 µm size class) and the 'grow one invisible cell until a billion are visible' story, where the same doubling series explains the great plate count anomaly (total counts 10–100× colony counts). It leads into heterogeneity, then biofilms and antibiotic resistance, where an attached community is no longer one well-mixed population with a single μ."
+        }
+      ]
+    }
+  ]
+}

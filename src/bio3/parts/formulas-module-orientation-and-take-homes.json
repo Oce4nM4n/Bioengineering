@@ -1,0 +1,147 @@
+{
+  "formulas": [
+    {
+      "id": "bio3-f-protein-engineering-sequence-space",
+      "name": "Sequence-space expansion: amino acids versus nucleotides",
+      "priority": "medium",
+      "latex": "N_{\\mathrm{aa}}(n)=20^{n},\\qquad N_{\\mathrm{DNA}}(n)=4^{n},\\qquad \\frac{N_{\\mathrm{aa}}}{N_{\\mathrm{DNA}}}=5^{n}",
+      "summary": "Counts the distinct sequences available to a protein of length n and how many times more there are than for a DNA sequence of the same length.",
+      "variables": [
+        {"symbol": "N_{\\mathrm{aa}}", "name": "number of possible polypeptide sequences", "unit": "1", "description": "All sequences of n residues drawn from the 20 natural amino acids."},
+        {"symbol": "N_{\\mathrm{DNA}}", "name": "number of possible DNA sequences", "unit": "1", "description": "All sequences of n bases drawn from A, T, C and G."},
+        {"symbol": "n", "name": "sequence length", "unit": "1", "description": "Number of residues (protein) or bases (DNA) compared side by side."},
+        {"symbol": "20", "name": "size of the natural amino-acid alphabet", "unit": "1", "description": "The 20 genetically encoded amino acids available at each position."},
+        {"symbol": "4", "name": "size of the nucleotide alphabet", "unit": "1", "description": "The four bases A, T, C and G available at each position."},
+        {"symbol": "5", "name": "ratio base 20/4", "unit": "1", "description": "Extra freedom per position gained by moving from DNA sequence to protein sequence."}
+      ],
+      "whenToUse": "Whenever you must argue how the 'analog' functional diversity of proteins can arise from 'digital' DNA information (slide 66), or estimate how many different proteins are possible for a given length.",
+      "recognise": ["how many different proteins are possible", "amino-acid diversity versus nucleotide diversity", "how much bigger is the protein sequence space than DNA", "20^n against 4^n", "digital DNA becoming analog function"],
+      "rearrangements": [
+        {"for": "n", "latex": "n=\\frac{\\ln\\left(N_{\\mathrm{aa}}/N_{\\mathrm{DNA}}\\right)}{\\ln 5}", "note": "Sequence length needed to reach a given complexity ratio."},
+        {"for": "N_{\\mathrm{aa}}", "latex": "N_{\\mathrm{aa}}=N_{\\mathrm{DNA}}\\left(\\frac{20}{4}\\right)^{n}=5^{n}N_{\\mathrm{DNA}}", "note": "Protein sequence space obtained from a known DNA space."},
+        {"for": "N_{\\mathrm{DNA}}", "latex": "N_{\\mathrm{DNA}}=4^{n}=\\frac{N_{\\mathrm{aa}}}{5^{n}}", "note": "DNA sequence space implied by a given protein space."}
+      ],
+      "assumptions": [
+        "Only the 20 natural amino acids and the four bases A, T, C, G are counted; no unnatural or modified residues.",
+        "Each position is chosen independently and every sequence is counted, whether or not it folds or has any function.",
+        "DNA and protein are compared position by position (one base per residue); codon degeneracy and stop codons are not included.",
+        "The count is combinatorial only: it says nothing about folding, stability or function."
+      ],
+      "workedExample": {
+        "question": "How many more possible sequences does a 100-residue protein have than a 100-base DNA sequence?",
+        "steps": [
+          "Ratio: N_aa/N_DNA = 20^100/4^100 = (20/4)^100 = 5^100.",
+          "log10(5^100) = 100 x 0.6990 = 69.90, so 5^100 = 10^69.90 = 7.9 x 10^69.",
+          "Individually: N_aa = 20^100 = 2^100 x 10^100 = 1.27 x 10^130; N_DNA = 4^100 = 2^200 = 1.61 x 10^60.",
+          "Check: 1.27 x 10^130 / 1.61 x 10^60 = 0.79 x 10^70 = 7.9 x 10^69."
+        ],
+        "answer": "5^100 = 7.9 x 10^69 times more protein sequences (1.3 x 10^130 versus 1.6 x 10^60)."
+      },
+      "commonMistakes": [
+        "Writing 5^100 as 7.9 x 10^70: the exponent is 69.9, so the value is 7.9 x 10^69.",
+        "Using 64 (4^3) on the DNA side while keeping 20 for the protein side, mixing a codon count with a base count.",
+        "Claiming the protein is '5^100 times more complex': the ratio counts possible sequences only, and almost none of them fold or function.",
+        "Comparing a 100-base DNA with a 33-residue protein by dividing the DNA side by 3, which breaks the equal-length comparison."
+      ],
+      "topicIds": ["protein-engineering"]
+    },
+    {
+      "id": "bio3-f-enzyme-catalysis-michaelis-menten",
+      "name": "Michaelis-Menten steady-state rate law for E + S reversible ES, then E + P",
+      "priority": "high",
+      "latex": "v=k_{2}[ES]=\\frac{k_{2}[E]_{T}[S]}{K_{M}+[S]},\\qquad K_{M}=\\frac{k_{-2}+k_{2}}{k_{1}}",
+      "summary": "Gives the steady-state rate of the mechanism E + S reversible ES, then E + P, as a function of substrate and total enzyme concentration and the three rate constants.",
+      "variables": [
+        {"symbol": "v", "name": "initial reaction rate", "unit": "mol/L/s", "description": "Rate of product formation measured before substrate depletion or product accumulation."},
+        {"symbol": "k_{2}", "name": "chemistry rate constant", "unit": "1/s", "description": "Unimolecular conversion of the ES complex to product, ES to EP."},
+        {"symbol": "[ES]", "name": "enzyme-substrate complex concentration", "unit": "mol/L", "description": "Concentration of the catalytically active complex at steady state."},
+        {"symbol": "[E]_{T}", "name": "total enzyme concentration", "unit": "mol/L", "description": "Free enzyme plus ES complex, constant because the enzyme is a catalyst."},
+        {"symbol": "[S]", "name": "free substrate concentration", "unit": "mol/L", "description": "Substrate not bound to enzyme; equal to total substrate at initial rates."},
+        {"symbol": "K_{M}", "name": "Michaelis constant", "unit": "mol/L", "description": "Substrate concentration at which v is half of V_max; also the apparent dissociation constant of ES."},
+        {"symbol": "k_{1}", "name": "association rate constant", "unit": "L/mol/s", "description": "Bimolecular binding step, E + S to ES."},
+        {"symbol": "k_{-2}", "name": "dissociation rate constant", "unit": "1/s", "description": "Unimolecular breakdown of ES back to free E and S."}
+      ],
+      "whenToUse": "When you need the rate of the exercise-sheet mechanism E + S reversible ES, then E + P at given substrate and enzyme concentrations, or need to show that protein function depends on solution conditions and not on the sequence alone.",
+      "recognise": ["initial rate as a function of substrate concentration", "Michaelis-Menten", "K_M and V_max", "the scheme E + S reversible ES", "does protein function depend on concentration", "rate of catalysis in the exercise sheet"],
+      "rearrangements": [
+        {"for": "V_{\\max}", "latex": "V_{\\max}=k_{2}[E]_{T},\\qquad v=V_{\\max}\\frac{[S]}{K_{M}+[S]}", "note": "Standard saturation form; V_max is the rate at saturating substrate."},
+        {"for": "[S]", "latex": "[S]=\\frac{k_{2}[E]_{T}-vK_{M}}{v}=\\frac{V_{\\max}}{v}K_{M}-K_{M}", "note": "Substrate concentration giving a specified rate; gives [S] = K_M at v = V_max/2."},
+        {"for": "[E]_{T}", "latex": "[E]_{T}=\\frac{v\\left(K_{M}+[S]\\right)}{k_{2}[S]}", "note": "How much enzyme is needed to sustain a given rate."},
+        {"for": "1/v", "latex": "\\frac{1}{v}=\\frac{K_{M}}{V_{\\max}}\\frac{1}{[S]}+\\frac{1}{V_{\\max}}", "note": "Lineweaver-Burk linearisation for reading K_M and V_max off a plot."}
+      ],
+      "assumptions": [
+        "Steady state on the complex: d[ES]/dt = 0 after the short initial transient.",
+        "Initial-rate conditions: [S] is much greater than [E]_T so substrate is not depleted, and product accumulation is negligible.",
+        "Single substrate with no cooperativity: the law is Michaelis-Menten, not Hill, and pH and temperature are fixed.",
+        "Only E + S reversible ES, then E + P operates; the reverse chemistry E + P to EP (k-1 in Fig. 1) is neglected.",
+        "The enzyme is a catalyst, so [E]_T is constant and E is regenerated."
+      ],
+      "workedExample": {
+        "question": "For E + S reversible ES, then E + P with k1 = 5.0 x 10^5 L/(mol s), k-2 = 1.0 x 10^2 s^-1, k2 = 2.5 x 10^2 s^-1, total enzyme 1.0 umol/L and substrate 0.50 mmol/L, what is the rate?",
+        "steps": [
+          "K_M = (k_-2 + k_2)/k_1 = (1.0 x 10^2 + 2.5 x 10^2)/(5.0 x 10^5) = 3.5 x 10^2/5.0 x 10^5 = 7.0 x 10^-4 mol/L = 0.70 mmol/L.",
+          "V_max = k_2[E]_T = 2.5 x 10^2 s^-1 x 1.0 x 10^-6 mol/L = 2.5 x 10^-4 mol/(L s).",
+          "v = V_max[S]/(K_M + [S]) = 2.5 x 10^-4 x (5.0 x 10^-4)/(7.0 x 10^-4 + 5.0 x 10^-4) = 2.5 x 10^-4 x 0.417 = 1.04 x 10^-4 mol/(L s).",
+          "Sanity check: [S] = 0.50 mmol/L is below K_M = 0.70 mmol/L, so v must be under V_max/2 = 1.25 x 10^-4 mol/(L s); it is.",
+          "Cross-check: [ES] = [E]_T[S]/(K_M + [S]) = 4.2 x 10^-7 mol/L, so v = k_2[ES] = 250 x 4.2 x 10^-7 = 1.04 x 10^-4 mol/(L s)."
+        ],
+        "answer": "v = 1.0 x 10^-4 mol/(L s) = 0.10 mmol/(L s) (about 100 umol per L per s), with K_M = 0.70 mmol/L and V_max = 2.5 x 10^-4 mol/(L s)."
+      },
+      "commonMistakes": [
+        "Writing K_M = k_-2/k_1: that is the pure dissociation constant; the Michaelis constant also contains the chemistry step, (k_-2 + k_2)/k_1.",
+        "Unit mixing, e.g. [E]_T in umol/L with K_M in mol/L, which shifts the rate by a factor of 10^6.",
+        "Treating k_2 as a binding constant: in this scheme k_1 is bimolecular (L/(mol s)) while k_2 and k_-2 are unimolecular (1/s).",
+        "Assuming v = V_max always: the enzyme is only saturated when [S] is much larger than K_M, and at [S] = K_M, v = V_max/2.",
+        "Believing the rate is fixed by the protein alone: v depends on [S] and [E]_T, which is the slide-66 point that function is concentration-dependent while sequence is not."
+      ],
+      "topicIds": ["enzyme-catalysis"]
+    },
+    {
+      "id": "bio3-f-enzyme-catalysis-barrier-rate-ratio",
+      "name": "Rate-constant ratio from the difference in activation barriers",
+      "priority": "medium",
+      "latex": "\\frac{k_{\\mathrm{fwd}}}{k_{\\mathrm{rev}}}=\\exp\\!\\left(\\frac{\\Delta G^{\\ddagger}_{\\mathrm{rev}}-\\Delta G^{\\ddagger}_{\\mathrm{fwd}}}{RT}\\right)",
+      "summary": "Gives the ratio of two rate constants from the difference between their activation barriers, because the prefactors cancel in the ratio.",
+      "variables": [
+        {"symbol": "k_{\\mathrm{fwd}}", "name": "rate constant of the forward step", "unit": "1/s", "description": "Rate constant for the step that climbs the smaller barrier."},
+        {"symbol": "k_{\\mathrm{rev}}", "name": "rate constant of the reverse step", "unit": "1/s", "description": "Rate constant for the step that climbs the larger barrier."},
+        {"symbol": "\\Delta G^{\\ddagger}_{\\mathrm{fwd}}", "name": "forward activation free energy", "unit": "kJ/mol", "description": "Barrier of the forward step measured from the starting valley."},
+        {"symbol": "\\Delta G^{\\ddagger}_{\\mathrm{rev}}", "name": "reverse activation free energy", "unit": "kJ/mol", "description": "Barrier of the reverse step measured from the same starting valley."},
+        {"symbol": "R", "name": "gas constant", "unit": "J/mol/K", "description": "Molar gas constant, 8.314 J/(mol K), so that R times T is in J/mol."},
+        {"symbol": "T", "name": "absolute temperature", "unit": "K", "description": "298 K at room temperature, where R times T equals 2.5 kJ/mol."}
+      ],
+      "whenToUse": "When the exercise sheet asks which direction of the enzyme reaction is faster and by how much (questions 1b and 1c), or whenever you must compare two rate constants from barriers read off an energy diagram.",
+      "recognise": ["which direction is faster", "how many times larger is the rate constant", "activation barrier read from Fig. 1", "rate constant depends exponentially on the barrier", "estimate, one or two significant figures"],
+      "rearrangements": [
+        {"for": "k_{\\mathrm{rev}}", "latex": "k_{\\mathrm{rev}}=k_{\\mathrm{fwd}}\\exp\\!\\left(-\\frac{\\Delta G^{\\ddagger}_{\\mathrm{rev}}-\\Delta G^{\\ddagger}_{\\mathrm{fwd}}}{RT}\\right)", "note": "Backward constant once the forward one and the barrier difference are known."},
+        {"for": "\\Delta\\Delta G^{\\ddagger}", "latex": "\\Delta\\Delta G^{\\ddagger}=\\Delta G^{\\ddagger}_{\\mathrm{rev}}-\\Delta G^{\\ddagger}_{\\mathrm{fwd}}=RT\\ln\\!\\left(\\frac{k_{\\mathrm{fwd}}}{k_{\\mathrm{rev}}}\\right)", "note": "Barrier difference that a given rate ratio corresponds to."},
+        {"for": "RT", "latex": "RT=\\frac{\\Delta G^{\\ddagger}_{\\mathrm{rev}}-\\Delta G^{\\ddagger}_{\\mathrm{fwd}}}{\\ln\\!\\left(k_{\\mathrm{fwd}}/k_{\\mathrm{rev}}\\right)}", "note": "Thermal energy implied by an observed rate ratio."}
+      ],
+      "assumptions": [
+        "k is proportional to exp(-Delta G barrier over R T) with the same prefactor in both directions, so the prefactors cancel.",
+        "Both barriers are measured from the same reference valley, so their difference is meaningful.",
+        "Molar quantities: barriers in kJ/mol are combined with R T = 2.5 kJ/mol at room temperature, not with the per-molecule k B T = 4.1 x 10^-21 J.",
+        "Both steps occur at the same temperature in the same enzyme, so T cancels from the ratio.",
+        "Only the barrier difference enters; the free energies of the states themselves do not set the rate ratio."
+      ],
+      "workedExample": {
+        "question": "The forward barrier of the chemical step is 10 kJ/mol and the reverse barrier read from Fig. 1 is about 25 kJ/mol. With R T = 2.5 kJ/mol, how many times larger is the faster rate constant?",
+        "steps": [
+          "Barrier difference: 25 - 10 = 15 kJ/mol.",
+          "Divide by R T: 15/2.5 = 6, so k_fwd/k_rev = exp(6) = 403.",
+          "In thermal units: 10/2.5 = 4 k B T forward and 25/2.5 = 10 k B T reverse.",
+          "The ratio of barriers (25/10 = 2.5) is nothing like the ratio of rates (about 400), because rates depend exponentially."
+        ],
+        "answer": "k_fwd/k_rev = e^6 = 403, so the forward rate constant is about 400 times the reverse one (4 x 10^2)."
+      },
+      "commonMistakes": [
+        "Swapping the two barriers in the exponent, which inverts the answer to 1/403 and picks the wrong direction as fast.",
+        "Thinking the higher barrier gives the faster step: the lower barrier gives the faster step.",
+        "Using the ratio of barriers (2.5) instead of the exponential of the barrier difference divided by R T.",
+        "Mixing per-molecule and per-mole units, e.g. k B T = 4.1 x 10^-21 J with barriers given in kJ/mol.",
+        "Comparing a barrier measured from the E + S level with one measured from the ES valley; both must start from the same state."
+      ],
+      "topicIds": ["enzyme-catalysis"]
+    }
+  ]
+}

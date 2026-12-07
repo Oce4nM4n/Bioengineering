@@ -1,0 +1,147 @@
+{
+  "practice": [
+    {
+      "id": "bio2-q-dna-editing-tools-1",
+      "question": "A cloning vector carries AmpR, an origin of replication (ori), an MCS inside lacZ, and lacI. (a) Give the job of each feature. (b) Vector and insert are cut with the same restriction enzyme, ligated, and plated on ampicillin with X-gal: explain step by step why a white colony is recombinant and a blue colony is empty vector. (c) A white colony grows on ampicillin: does that prove your insert is present and correct? (d) Name the enzyme that seals the nicks after the sticky ends anneal, the bond it forms, and one cellular process that needs it.",
+      "type": "Explanation",
+      "difficulty": "easy",
+      "answer": "(a) AmpR = selectable marker; ori = plasmid replication; MCS = engineered restriction site for the insert; lacZ = reporter disrupted by the insert; lacI = repressor of the vector's own lac operator. (b) The insert disrupts lacZ, so no beta-galactosidase and no cleavage of X-gal: white; the empty vector keeps lacZ intact, beta-galactosidase cleaves X-gal: blue; both grow on ampicillin via AmpR. (c) No - resistance shows only that a plasmid is present, white only that lacZ is disrupted (a deletion or frameshift can do that too); verify by sequencing or colony PCR. (d) DNA ligase, forming phosphodiester bonds between a 3'-OH and a 5'-phosphate; the same enzyme joins Okazaki fragments on the lagging strand in replication.",
+      "solutionSteps": [
+        {
+          "text": "Match each feature to its job.",
+          "math": "\\mathrm{AmpR}\\to\\text{select},\\;\\mathrm{ori}\\to\\text{replicate},\\;\\mathrm{MCS}\\subset\\mathrm{lacZ}\\to\\text{insert},\\;\\mathrm{lacI}\\to\\text{repress}\\mathrm{lacZ}"
+        },
+        {
+          "text": "Insert breaks lacZ: no enzyme, no cleaved chromogen, white.",
+          "math": "\\mathrm{insert}\\to\\mathrm{lacZ}\\ \\text{disrupted}\\to\\neg\\beta\\text{-gal}\\to\\text{white}"
+        },
+        {
+          "text": "Empty vector keeps lacZ: enzyme cleaves X-gal, blue.",
+          "math": "\\mathrm{empty\\ vector}\\to\\mathrm{lacZ}\\ \\text{intact}\\to\\beta\\text{-gal}\\to X\\text{-gal}\\to\\text{blue}"
+        },
+        {
+          "text": "Ligase seals the backbone; colour and resistance are screens, not verification.",
+          "math": "\\text{3'-OH} + \\text{5'-phosphate} \\to \\text{phosphodiester bond}"
+        }
+      ],
+      "note": "Traps: blue = empty vector (intact lacZ), white = recombinant (lacZ disrupted); AmpR/tetR are the vector's markers, not the insert; the slide's 'lipases' is wrong - ligases form phosphodiester bonds.",
+      "topicIds": [
+        "dna-editing-tools"
+      ]
+    },
+    {
+      "id": "bio2-q-dna-editing-tools-2",
+      "question": "A 900 bp gene is excised from a 1 800 000 bp bacterial chromosome and cloned into a 5 200 bp plasmid with one engineered HindIII site (AAGCTT, n = 6 bases). DNA is random, each base A, T, G or C with p = 1/4. (a) Expected HindIII sites in the chromosome? (b) Expected sites inside the 900 bp gene, and what does that imply for excising it as one piece? (c) Shortest recognition length n, in bases, giving at most 0.05 expected sites inside the 900 bp gene? (d) The gene is excised with HindIII and ligated into the HindIII-cut plasmid: size of the recombinant plasmid, number of HindIII sites in it, and the fragments you get when you cut it again with HindIII?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) 1 800 000/4096 = 439.5, about 439 sites; (b) 900/4096 = 0.22 sites, i.e. about a 20% chance of at least one internal HindIII site, so in one clone in five the gene is cut internally and cannot be excised as one fragment; (c) n = 8 bases (900/4^7 = 0.055 > 0.05, 900/4^8 = 0.0137 <= 0.05); (d) recombinant plasmid 6 100 bp carrying 2 HindIII sites (one restored at each junction); re-cutting gives 2 fragments, 5 200 bp backbone and 900 bp insert.",
+      "solutionSteps": [
+        {
+          "text": "Expected sites = N/4^n; a 6-cutter cuts once per 4^6 bp.",
+          "math": "N_{\\mathrm{sites}} \\approx \\frac{N}{4^{n}},\\quad 4^{6} = 4096\\;\\text{bp per site}"
+        },
+        {
+          "text": "(a) Divide the chromosome length by the bp per site.",
+          "math": "N_{\\mathrm{sites}} = \\frac{1{,}800{,}000}{4096} = 439.5 \\approx 439\\;\\text{sites}"
+        },
+        {
+          "text": "(b) Search only the gene; a fraction of a site is a probability of one internal cut.",
+          "math": "N_{\\mathrm{int}} = \\frac{900}{4096} = 0.22;\\; P(\\geq 1) = 1 - \\left(1 - \\tfrac{1}{4096}\\right)^{900} \\approx 1 - e^{-900/4096} = 0.20"
+        },
+        {
+          "text": "(c) Solve 900/4^n <= 0.05, round up, check both neighbours.",
+          "math": "n \\geq \\frac{\\ln 18{,}000}{\\ln 4} = 7.07 \\Rightarrow n = 8:\\; \\frac{900}{65{,}536} = 0.0137 \\le 0.05\\;\\left(\\frac{900}{16{,}384} = 0.055 > 0.05\\right)"
+        },
+        {
+          "text": "(d) Each ligated junction restores a HindIII site, so the circle carries two.",
+          "math": "L = 5200 + 900 = 6100\\;\\text{bp};\\; N_{\\mathrm{HindIII}} = 2 \\Rightarrow 5200\\;\\text{bp} + 900\\;\\text{bp}"
+        }
+      ],
+      "note": "Traps: 4^6 = 4096 is bp per site, not the number of sites; n = 7.07 must be rounded UP because the constraint is an upper bound; and ligation regenerates the recognition site at each junction, so the recombinant plasmid has two HindIII sites.",
+      "topicIds": [
+        "dna-editing-tools"
+      ],
+      "formulaIds": [
+        "bio2-f-dna-editing-tools-restriction-site-frequency"
+      ]
+    },
+    {
+      "id": "bio2-q-dna-editing-tools-3",
+      "question": "2 x 10^8 competent E. coli are transformed with a ligation mix of empty vector and recombinant vector and plated on ampicillin with X-gal. 4% of the cells take up any plasmid and 25% of the plasmid-containing cells carry a recombinant plasmid. (a) Colonies growing on ampicillin? (b) How many are white? (c) Fraction of all plated cells that become white colonies, i.e. white colonies per 10^4 cells plated? (d) The culture is at 1 x 10^8 cells/mL and you want about 100 white colonies: which dilution and what volume do you plate? (e) A white colony carries no insert: give two explanations.",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "(a) 2 x 10^8 x 0.04 = 8 x 10^6 colonies; (b) 8 x 10^6 x 0.25 = 2 x 10^6 white colonies; (c) 0.04 x 0.25 = 0.01, i.e. 1% of plated cells, so 100 white per 10^4 cells plated; (d) plate 100 uL of a 1:1000 dilution (1 x 10^5 cells/mL): that is 10^4 cells on the plate, giving about 100 white colonies; (e) (i) white reports only that lacZ is non-functional - the vector ligated without your insert and lacZ was disrupted some other way (deletion, frameshift or empty stuffer), or the wrong plasmid was ligated; (ii) the picked colony mixes two genotypes, an empty-vector cell and a recombinant cell picked as siblings, so the DNA you sequenced was the empty vector.",
+      "solutionSteps": [
+        {
+          "text": "Funnel: cells times uptake, times recombinant fraction.",
+          "math": "N_{\\mathrm{colonies}} = N_{\\mathrm{cells}}\\cdot p_{\\mathrm{uptake}}\\cdot p_{\\mathrm{recombinant}}"
+        },
+        {
+          "text": "(a) Ampicillin keeps only cells that took up a plasmid.",
+          "math": "N_{\\mathrm{amp}} = 2\\times10^{8}\\times0.04 = 8\\times10^{6}\\;\\text{colonies}"
+        },
+        {
+          "text": "(b) An insert in the MCS disrupts lacZ, so recombinants are white.",
+          "math": "N_{\\mathrm{white}} = 8\\times10^{6}\\times0.25 = 2\\times10^{6}\\;\\text{white colonies}"
+        },
+        {
+          "text": "(c) The per-cell probability is the product, not the sum.",
+          "math": "p_{\\mathrm{white/cell}} = 0.04\\times0.25 = 0.01 = 1\\% \\Rightarrow 100\\;\\text{white per }10^{4}\\text{ cells plated}"
+        },
+        {
+          "text": "(d) 100 white need 10^4 cells plated; 100 uL of 1 x 10^5 cells/mL delivers them.",
+          "math": "N_{\\mathrm{plate}} = \\frac{100}{0.01} = 1.0\\times10^{4};\\; c = 10^{8}\\times10^{-3} = 10^{5}\\;\\text{cells mL}^{-1};\\; V = \\frac{10^{4}}{10^{5}} = 0.100\\;\\text{mL} = 100\\;\\mu\\text{L}"
+        },
+        {
+          "text": "(e) White reports the state of lacZ, not the identity of the insert.",
+          "math": "\\mathrm{white}\\Rightarrow\\mathrm{lacZ}\\ \\text{disrupted},\\;\\text{not insert present}"
+        }
+      ],
+      "note": "Traps: multiply the two fractions (0.01, not 0.29); the plate must deliver 10^4 cells to give 100 white colonies; and resistance plus white colour never proves the insert is correct - only sequencing or colony PCR does.",
+      "topicIds": [
+        "dna-editing-tools"
+      ],
+      "formulaIds": []
+    },
+    {
+      "id": "bio2-q-dna-editing-tools-4",
+      "question": "A researcher claims a 20 nt guide RNA with an NGG PAM is 'perfectly specific'. Test the claim in a 5.4 x 10^9 bp human genome. (a) How many positions must be specified for Cas9 to cut a site, and what is the probability that one genome position is a perfect target, counting all PAM bases as free? (b) How many perfect-match sites per haploid genome? (c) In NGG only the first PAM base is random (p = 4^{-(n_g+1)}): recompute the number of perfect-match sites and give the factor by which it exceeds (b). (d) The lab wants at most 1 x 10^{-10} expected perfect-match sites per genome: derive the shortest protospacer length n_g and state how the answer changes with the two PAM counts. (e) In two sentences, why is the real off-target risk higher than these numbers suggest?",
+      "type": "Derivation",
+      "difficulty": "hard",
+      "answer": "(a) 22 positions (20 + 2) and p_match = 4^-22 = 2^-44 = 5.68 x 10^-14; (b) 3.1 x 10^-4 perfect-match sites per haploid genome, i.e. effectively one unique target; (c) p = 4^-21 = 2.27 x 10^-13 gives 1.2 x 10^-3 sites, exactly 4 times the answer in (b); (d) 33 positions are needed, so n_g = 31 nt if the PAM is counted as 2 free bases and 32 nt if only 1 PAM base is free: 4^-33 = 1.36 x 10^-20, i.e. 7.3 x 10^-11 sites per genome (32 positions would give 2.9 x 10^-10 and fail); (e) Cas9 tolerates mismatches, above all in the PAM-distal half, since only the PAM-proximal seed region must match exactly, and real genomes contain repeats and duplications, so many near-matches are cut; non-canonical PAMs such as NAG are also accepted.",
+      "solutionSteps": [
+        {
+          "text": "Cas9 needs the protospacer AND the adjacent PAM, so count all specified positions.",
+          "math": "n_{\\mathrm{total}} = n_{\\mathrm{g}} + n_{\\mathrm{PAM}} = 20 + 2 = 22,\\quad p_{\\mathrm{match}} = \\left(\\frac{1}{4}\\right)^{22} = 2^{-44} = 5.68\\times10^{-14}"
+        },
+        {
+          "text": "(b) Multiply by the number of positions in a haploid genome.",
+          "math": "N_{\\mathrm{match}} = 5.4\\times10^{9}\\times5.68\\times10^{-14} = 3.1\\times10^{-4}\\;\\text{sites per genome}"
+        },
+        {
+          "text": "(c) One random PAM base makes the probability 4x larger, so the site count is 4x larger.",
+          "math": "p = 4^{-21} = 2.27\\times10^{-13};\\; N = 5.4\\times10^{9}\\times2.27\\times10^{-13} = 1.2\\times10^{-3}\\;\\text{sites};\\; \\text{factor} = 4"
+        },
+        {
+          "text": "(d) Turn the target site count into a bound on p and take log base 4.",
+          "math": "p_{\\max} = \\frac{10^{-10}}{5.4\\times10^{9}} = 1.85\\times10^{-20};\\; 4^{-n_{\\mathrm{total}}} \\le p_{\\max} \\Rightarrow n_{\\mathrm{total}} \\ge \\frac{\\ln(1/p_{\\max})}{\\ln 4} = 32.78 \\Rightarrow n_{\\mathrm{total}} = 33"
+        },
+        {
+          "text": "(d) Convert positions back to guide length; 33 positions pass, 32 fail.",
+          "math": "n_{\\mathrm{g}} = 31\\;\\text{(2 PAM bases) or }32\\;\\text{(1 PAM base)};\\; 4^{-33} = 1.36\\times10^{-20} \\Rightarrow 7.3\\times10^{-11} \\le 10^{-10}\\;\\left(4^{-32} \\Rightarrow 2.9\\times10^{-10} > 10^{-10}\\right)"
+        },
+        {
+          "text": "(e) The calculation assumes every specified position must match exactly.",
+          "math": "\\text{tolerated mismatches} \\Rightarrow p_{\\mathrm{off}} \\gg 4^{-33}"
+        }
+      ],
+      "note": "Traps: forgetting the PAM inflates p by 4^2 = 16; n_total = 32.78 must be rounded UP; and the perfect-match probability is only an ideal lower bound on the risk, because real off-target cuts come from tolerated mismatches, not from perfect matches.",
+      "topicIds": [
+        "dna-editing-tools"
+      ],
+      "formulaIds": [
+        "bio2-f-dna-editing-tools-crispr-guide-specificity"
+      ]
+    }
+  ]
+}

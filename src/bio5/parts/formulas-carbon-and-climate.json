@@ -1,0 +1,159 @@
+{
+  "formulas": [
+    {
+      "id": "bio5-f-carbon-and-climate-ocean-acidification",
+      "name": "Ocean acidification: hydrogen-ion factor and free Ca2+ demand",
+      "priority": "high",
+      "latex": "\\frac{\\left[\\mathrm{H}^{+}\\right]_{2}}{\\left[\\mathrm{H}^{+}\\right]_{1}} = 10^{\\mathrm{pH}_{1} - \\mathrm{pH}_{2}} \\qquad \\frac{\\left[\\mathrm{Ca}^{2+}\\right]_{2}}{\\left[\\mathrm{Ca}^{2+}\\right]_{1}} = \\frac{c_{2}}{c_{1}} \\approx 6.3",
+      "summary": "Gives how many times the hydrogen-ion concentration, and hence the free calcium the coccolithophore must take up, change when seawater pH falls between two states.",
+      "variables": [
+        {"symbol": "\\left[\\mathrm{H}^{+}\\right]_{1}", "name": "Initial hydrogen-ion concentration", "unit": "mol/L", "description": "Free hydrogen ions at the reference pH: 10^-8.179 = 6.6e-9 mol/L for 1751."},
+        {"symbol": "\\left[\\mathrm{H}^{+}\\right]_{2}", "name": "Final hydrogen-ion concentration", "unit": "mol/L", "description": "Free hydrogen ions at the later pH: 10^-7.8 = 1.6e-8 mol/L for the 2100 projection."},
+        {"symbol": "\\mathrm{pH}_{1}", "name": "Initial seawater pH", "unit": "1", "description": "8.179 in 1751 and 8.104 in 1994 on slide BIO5 p-12."},
+        {"symbol": "\\mathrm{pH}_{2}", "name": "Final seawater pH", "unit": "1", "description": "The later pH compared against, about 7.8 for the 2100 projection."},
+        {"symbol": "\\left[\\mathrm{Ca}^{2+}\\right]_{1}", "name": "Free calcium at pH 8.2", "unit": "µM", "description": "0.717 µM free (uncomplexed) Ca2+ in seawater at pH 8.2."},
+        {"symbol": "\\left[\\mathrm{Ca}^{2+}\\right]_{2}", "name": "Free calcium at pH 7.8", "unit": "µM", "description": "4.52 µM free Ca2+ at pH 7.8, the extra Ca2+ needed to make the same CaCO3 plate."},
+        {"symbol": "c_{1}", "name": "Free Ca2+ concentration at the higher pH", "unit": "µM", "description": "Reference value 0.717 µM (pH 8.2)."},
+        {"symbol": "c_{2}", "name": "Free Ca2+ concentration at the lower pH", "unit": "µM", "description": "Final value 4.52 µM (pH 7.8)."}
+      ],
+      "whenToUse": "When the question asks how far ocean acidification has gone since 1751, how many times [H+] has risen, or why calcification gets harder as carbonate becomes scarce.",
+      "recognise": [
+        "\"pH of the ocean 1751: 8.179, 1994: 8.104, 2100: approx 7.8\"",
+        "\"[Ca2+] pH 8.2 = 0.717 µM, pH 7.8 = 4.52 µM\"",
+        "\"carbonate is VERY pH dependent\"",
+        "\"by what factor does the hydrogen ion concentration increase\"",
+        "coccolith, calcification, free calcium"
+      ],
+      "rearrangements": [
+        {"for": "\\left[\\mathrm{H}^{+}\\right]", "latex": "\\left[\\mathrm{H}^{+}\\right] = 10^{-\\mathrm{pH}}", "note": "Turns any pH value into a hydrogen-ion concentration in mol/L."},
+        {"for": "\\mathrm{pH}", "latex": "\\mathrm{pH} = -\\log_{10}\\left[\\mathrm{H}^{+}\\right]", "note": "Recovers the pH from a measured concentration."},
+        {"for": "c_{2}", "latex": "c_{2} = \\left(\\frac{4.52}{0.717}\\right)c_{1} \\approx 6.3\\,c_{1}", "note": "The slide's calibration: a 0.4-unit pH fall needs about 6.3x more free Ca2+."}
+      ],
+      "assumptions": [
+        "pH is -log10[H+] and activities are approximated by concentrations (ionic strength neglected).",
+        "The 0.717 µM and 4.52 µM values are FREE calcium, not total seawater calcium (about 10 mM).",
+        "Temperature and salinity are the same in both states, so only pH changes the carbonate speciation.",
+        "Seawater is in equilibrium with the atmosphere, so dissolved CO2 tracks the pH change."
+      ],
+      "workedExample": {
+        "question": "By 2100 the ocean pH is predicted to fall from 8.179 (1751) to about 7.8. By what factor does the hydrogen-ion concentration rise, and what free calcium concentration does the slide's 6.3x calibration give at pH 7.8?",
+        "steps": [
+          "Hydrogen-ion factor: [H+]2/[H+]1 = 10^(pH1 - pH2) = 10^(8.179 - 7.8) = 10^0.379 = 2.39, so about 2.4-fold more H+.",
+          "As concentrations: [H+]1 = 10^-8.179 = 6.6e-9 mol/L, [H+]2 = 10^-7.8 = 1.6e-8 mol/L; ratio 1.6e-8 / 6.6e-9 = 2.4.",
+          "Free calcium: c2/c1 = 4.52 / 0.717 = 6.30, i.e. the cell must take up about 6.3 times more free Ca2+ for the same coccolith."
+        ],
+        "answer": "[H+] rises about 2.4-fold (6.6e-9 to 1.6e-8 mol/L); free Ca2+ must rise about 6.3-fold (0.717 to 4.52 µM)."
+      },
+      "commonMistakes": [
+        "Treating 0.4 pH units as a 0.4 % change: pH is logarithmic, so 0.379 units = 10^0.379 = 2.4-fold, not 1.004-fold.",
+        "Using total seawater calcium (about 10 mM) instead of the slide's FREE [Ca2+] values.",
+        "Saying acidification means less dissolved CO2: dissolution raises dissolved CO2 and lowers pH, and coccolithophores still fix CO2 by photosynthesis and calcify separately.",
+        "Expecting free Ca2+ to fall with pH: the slide's numbers rise because CO3(2-) becomes scarce."
+      ],
+      "topicIds": ["carbon-and-climate"]
+    },
+    {
+      "id": "bio5-f-carbon-and-climate-acrylic-acid-pka",
+      "name": "DMSP lyase product: acrylic acid / acrylate dissociation (pKa 4.4)",
+      "priority": "medium",
+      "latex": "\\mathrm{DMSP} \\xrightarrow{\\text{DMSP lyase}} \\mathrm{DMS} + \\mathrm{CH_2{=}CHCOOH} \\rightleftharpoons \\mathrm{CH_2{=}CHCOO}^{-} + \\mathrm{H}^{+}, \\qquad \\frac{[\\mathrm{CH_2{=}CHCOO}^{-}]}{[\\mathrm{CH_2{=}CHCOOH}]} = 10^{\\mathrm{pH} - pK_a}",
+      "summary": "Tracks the DMSP lyase cleavage that releases DMS and shows how much of the acrylic acid produced is present as acrylate at seawater pH.",
+      "variables": [
+        {"symbol": "\\mathrm{DMSP}", "name": "Dimethylsulfoniopropionate", "unit": "mol/L", "description": "Osmoprotectant stored by marine algae in salty sunlit surface water."},
+        {"symbol": "\\mathrm{DMS}", "name": "Dimethylsulfide", "unit": "mol/L", "description": "Volatile sulfur gas that leaves the ocean and becomes sulfate aerosol and CCN."},
+        {"symbol": "\\mathrm{CH_2{=}CHCOOH}", "name": "Acrylic acid", "unit": "mol/L", "description": "Protonated co-product of the DMSP lyase cleavage."},
+        {"symbol": "\\mathrm{CH_2{=}CHCOO}^{-}", "name": "Acrylate", "unit": "mol/L", "description": "Dephrotonated form of the acrylic acid; dominates at ocean pH because pKa is only 4.4."},
+        {"symbol": "\\mathrm{H}^{+}", "name": "Hydrogen ion", "unit": "mol/L", "description": "Released when acrylic acid dissociates to acrylate."},
+        {"symbol": "\\mathrm{pH}", "name": "Seawater pH", "unit": "1", "description": "About 8.1 to 8.2 in surface seawater, far above the pKa."},
+        {"symbol": "pK_a", "name": "Acid dissociation constant of acrylic acid", "unit": "1", "description": "Printed on slide BIO5 p-13 as 4.4."}
+      ],
+      "whenToUse": "When the question asks what DMSP lyase releases, why the product is drawn as acrylate plus H+, or how much of the acrylic acid is deprotonated at ocean pH.",
+      "recognise": [
+        "\"pKa = 4.4\" printed beside the acid/base equilibrium",
+        "\"DMSP / Lyase\" arrow from DMSP to DMS + acrylic acid",
+        "acrylate, acrylic acid, osmoprotectant",
+        "which form dominates at seawater pH"
+      ],
+      "rearrangements": [
+        {"for": "\\mathrm{pH}", "latex": "\\mathrm{pH} = pK_a + \\log_{10}\\left(\\frac{[\\mathrm{CH_2{=}CHCOO}^{-}]}{[\\mathrm{CH_2{=}CHCOOH}]}\\right)", "note": "Henderson-Hasselbalch form: gives the pH at which the two forms are equally abundant (pH = pKa)."},
+        {"for": "pK_a", "latex": "pK_a = \\mathrm{pH} - \\log_{10}\\left(\\frac{[\\mathrm{CH_2{=}CHCOO}^{-}]}{[\\mathrm{CH_2{=}CHCOOH}]}\\right)", "note": "Reads the acid strength from a measured ratio."},
+        {"for": "\\mathrm{DMS}", "latex": "n_{\\mathrm{DMS}} = n_{\\mathrm{DMSP\\ cleaved}}", "note": "One mole of DMSP cleaved by the lyase gives one mole of DMS."}
+      ],
+      "assumptions": [
+        "The pKa 4.4 belongs to the acrylic acid / acrylate pair produced by the lyase, not to DMSP itself.",
+        "Activity coefficients are ignored, so the ratio of concentrations is used.",
+        "The local pH at the cell surface is taken as the seawater pH; no micro-environmental pH is assumed.",
+        "The lyase cleavage is treated as an enzymatic step, while only the acid/base dissociation is an equilibrium."
+      ],
+      "workedExample": {
+        "question": "Surface seawater has pH 8.1. DMSP lyase releases acrylic acid into it, and the slide gives pKa = 4.4 for the acrylic acid / acrylate pair. What is the acrylate : acrylic acid ratio and what fraction of the released acid is acrylate?",
+        "steps": [
+          "Ratio = 10^(pH - pKa) = 10^(8.1 - 4.4) = 10^3.7 = 5.0e3.",
+          "Fraction as acrylate = 5.0e3 / (5.0e3 + 1) = 0.9998, i.e. about 99.98 %.",
+          "The two forms are equal only at pH = pKa = 4.4; at ocean pH the product is effectively all acrylate."
+        ],
+        "answer": "Acrylate : acrylic acid = 5.0e3, so about 99.98 % of the released acrylic acid is acrylate at pH 8.1."
+      },
+      "commonMistakes": [
+        "Applying pKa 4.4 to DMSP itself: 4.4 belongs to the acrylic acid / acrylate pair the lyase produces.",
+        "Inverting the ratio: at pH much above pKa the deprotonated acrylate dominates, so 10^(pKa - pH) = 5e-4 would give the physically wrong answer.",
+        "Treating the DMSP lyase cleavage as an equilibrium: the slide's arrow is one-way, only the acid/base step equilibrates.",
+        "Confusing DMS (the cloud-active sulfur gas) with DMSP (the algal osmoprotectant)."
+      ],
+      "topicIds": ["carbon-and-climate"]
+    },
+    {
+      "id": "bio5-f-carbon-and-climate-methanisation-stoichiometry",
+      "name": "Power-to-X methanisation: CO2 + 4 H2 to CH4, with electron balance",
+      "priority": "high",
+      "latex": "\\mathrm{CO_2} + 4\\,\\mathrm{H_2} \\longrightarrow \\mathrm{CH_4} + 2\\,\\mathrm{H_2O}, \\quad \\mathrm{CO_2} + 2\\,\\mathrm{H_2O} \\longrightarrow \\mathrm{CH_4} + 2\\,\\mathrm{O_2}, \\quad n_{e^-} = 2\\,n_{\\mathrm{H_2}} = 8\\,n_{\\mathrm{CO_2}}",
+      "summary": "Computes how much hydrogen, methane, oxygen and electron transfer the methanisation of CO2 with wind-made H2 gives, mole for mole.",
+      "variables": [
+        {"symbol": "\\mathrm{CO_2}", "name": "Carbon dioxide", "unit": "mol", "description": "Waste CO2 from burning or biogas upgrading; the electron acceptor whose carbon is reduced to -4."},
+        {"symbol": "\\mathrm{H_2}", "name": "Hydrogen", "unit": "mol", "description": "Green hydrogen from wind-powered electrolysis of water; the electron donor."},
+        {"symbol": "\\mathrm{CH_4}", "name": "Methane (biomethane)", "unit": "mol", "description": "Product of methanogenesis, injected into the natural gas grid."},
+        {"symbol": "\\mathrm{H_2O}", "name": "Water", "unit": "mol", "description": "Made by the methanisation step and consumed in bulk by the electrolyser."},
+        {"symbol": "\\mathrm{O_2}", "name": "Oxygen", "unit": "mol", "description": "By-product of electrolysis; also the oxidant if the biomethane is burned."},
+        {"symbol": "n_{e^-}", "name": "Moles of electrons transferred", "unit": "mol", "description": "Electrons donated by H2 and taken up by the CO2 carbon."},
+        {"symbol": "n_{\\mathrm{H_2}}", "name": "Moles of hydrogen fed to the reactor", "unit": "mol", "description": "Each H2 donates 2 electrons."},
+        {"symbol": "n_{\\mathrm{CO_2}}", "name": "Moles of CO2 fed to the reactor", "unit": "mol", "description": "Each CO2 carbon accepts 8 electrons on the way to CH4."}
+      ],
+      "whenToUse": "When the question asks you to write the Power-to-X methanisation reaction, name the electron donor and acceptor, or work out H2, CH4 or O2 amounts from a CO2 flow.",
+      "recognise": [
+        "\"CO2 reduced by microbes using H2 as e-donor and CO2 as e-acceptor\"",
+        "\"CO2 + 4 H2 -> CH4 + 2 H2O\" and \"2 H2O -> 2 H2 + O2\"",
+        "Power-to-X, methanisation, biomethane for the gas grid",
+        "TBR1 biofilm reactor fed CO2, syngas (CO2, H2, CO) and H2"
+      ],
+      "rearrangements": [
+        {"for": "n_{\\mathrm{H_2}}", "latex": "n_{\\mathrm{H_2}} = 4\\,n_{\\mathrm{CO_2}}", "note": "Hydrogen demand of the reactor: 4 mol H2 per mol CO2 converted."},
+        {"for": "\\mathrm{H_2O}", "latex": "2\\,\\mathrm{H_2O} \\longrightarrow 2\\,\\mathrm{H_2} + \\mathrm{O_2}", "note": "The electrolysis half that supplies the H2 and the O2 by-product."},
+        {"for": "n_{e^-}", "latex": "n_{e^-} = 8\\,n_{\\mathrm{CO_2}} = 2\\,n_{\\mathrm{H_2}}", "note": "Electron balance: carbon goes +4 to -4, so 8 electrons per CO2, matching 2 per H2."}
+      ],
+      "assumptions": [
+        "CO2 conversion is complete (100 %) and the stoichiometry is the only thing that fixes the mole ratios.",
+        "H2 comes from electrolysis of water, so the net equation CO2 + 2 H2O -> CH4 + 2 O2 holds.",
+        "Methanogens act as strict CO2 reducers with H2 as the sole electron donor.",
+        "No side products (acetate, biomass, higher hydrocarbons) are formed."
+      ],
+      "workedExample": {
+        "question": "A wind-powered electrolyser feeds hydrogen to a methanisation reactor that converts 100 mol of CO2 per hour from a biogas plant. How much H2 is needed, how much CH4 and O2 come out, and how many moles of electrons are transferred?",
+        "steps": [
+          "Hydrogen demand: n(H2) = 4 x n(CO2) = 4 x 100 = 400 mol/h (0.81 kg/h at M = 2.0 g/mol).",
+          "Methanisation products: n(CH4) = n(CO2) = 100 mol/h (1.60 kg/h at M = 16 g/mol) and n(H2O) = 2 x 100 = 200 mol/h of water formed.",
+          "Electrolysis: 2 H2O -> 2 H2 + O2, so making 400 mol H2 needs 400 mol H2O and gives 200 mol O2 (6.4 kg/h).",
+          "Net over the plant: CO2 + 2 H2O -> CH4 + 2 O2, i.e. 200 mol H2O consumed (3.6 kg/h) and 200 mol O2 out; mass check 4.4 + 3.6 = 8.0 kg/h in against 1.60 + 6.4 = 8.0 kg/h out.",
+          "Electrons: n(e-) = 2 x n(H2) = 800 mol/h, equal to 8 x n(CO2) = 800 mol/h, since carbon falls from +4 to -4."
+        ],
+        "answer": "400 mol H2 in; 100 mol CH4 (1.60 kg/h) and 200 mol O2 (6.4 kg/h) out; 800 mol electrons per hour transferred."
+      },
+      "commonMistakes": [
+        "Writing CO2 + 2 H2 -> CH4 + O2: the balanced methanisation needs 4 H2 per CO2, because carbon is reduced by 8 electrons (4 H2 x 2 e-).",
+        "Calling H2 the electron acceptor: H2 is the electron donor and CO2 (its carbon) is the acceptor.",
+        "Forgetting that oxygen is produced, not consumed, in the net Power-to-X route.",
+        "Adding the DMSP/DMS chemistry to the methanisation reaction; methanogens here are CO2-reducing archaea."
+      ],
+      "topicIds": ["carbon-and-climate"]
+    }
+  ]
+}

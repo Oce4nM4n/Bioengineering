@@ -1,0 +1,412 @@
+[
+  {
+    "id": "growth-kinetics",
+    "title": "Microbial growth: binary fission, growth curves and growth maths",
+    "priority": "high",
+    "summary": "Binary fission, growth-curve phases, and N(t) = N0*exp(mu(t-t0)) with mu = 0.693/g and the log10 form (2.303).",
+    "prerequisites": [],
+    "sources": [
+      "s-06.md",
+      "s-14.md"
+    ],
+    "absorbs": [
+      "Microbial growth: binary fission and the growth curve",
+      "Modelling exponential growth"
+    ],
+    "evidence": "E4 plus 6 of 20 quiz items (B01-B06, exercise Q5) need mu = 0.693/g and ln N = ln N0 + mu t; the only calculation block, rated high. Target 10^9 cells/ml at ~9.9-10 h.",
+    "formulaIds": [
+      "bio5-f-growth-kinetics-exponential-growth",
+      "bio5-f-growth-kinetics-generation-time",
+      "bio5-f-growth-kinetics-two-point-growth-rate"
+    ],
+    "exampleIds": [
+      "bio5-e-growth-kinetics-1",
+      "bio5-e-growth-kinetics-2",
+      "bio5-e-growth-kinetics-3"
+    ],
+    "calculatorIds": [
+      "calc-batch-growth"
+    ],
+    "simIds": [],
+    "examIds": [
+      "bio5-q-growth-kinetics-1",
+      "bio5-q-growth-kinetics-2",
+      "bio5-q-growth-kinetics-3",
+      "bio5-q-growth-kinetics-4"
+    ]
+  },
+  {
+    "id": "microbial-taxonomy",
+    "title": "What is a microbe: cell structure, taxonomy, Tree of Life, rRNA clocks",
+    "priority": "medium",
+    "summary": "Prokaryote vs eukaryote ultrastructure, 1 um threshold, major groups, phylogeny vs taxonomy vs nomenclature, molecular clocks, Woese's rRNA.",
+    "prerequisites": [],
+    "sources": [
+      "s-02.md",
+      "s-03.md",
+      "s-08.md"
+    ],
+    "absorbs": [
+      "What counts as a microbe: taxonomy and the Tree of Life",
+      "The microbial size spectrum and cell ultrastructure",
+      "Microbial systematics: phylogeny, taxonomy, nomenclature",
+      "Molecular clocks: measuring evolutionary distance",
+      "rRNA as a clock; Woese's three primary kingdoms"
+    ],
+    "evidence": "E2, E5, E14 name it (three groups; bacteria vs archaea vs eukaryotes; rRNA as a marker of all life); 2 + 1 + 1 concept items, no quiz item, so medium.",
+    "formulaIds": [
+      "bio5-f-microbial-taxonomy-molecular-clock",
+      "bio5-f-microbial-taxonomy-sab-association",
+      "bio5-f-microbial-taxonomy-sequence-divergence"
+    ],
+    "exampleIds": [
+      "bio5-e-microbial-taxonomy-1",
+      "bio5-e-microbial-taxonomy-2",
+      "bio5-e-microbial-taxonomy-3"
+    ],
+    "calculatorIds": [
+      "calc-molecular-clock"
+    ],
+    "simIds": [],
+    "examIds": [
+      "bio5-q-microbial-taxonomy-1",
+      "bio5-q-microbial-taxonomy-2",
+      "bio5-q-microbial-taxonomy-3",
+      "bio5-q-microbial-taxonomy-4"
+    ]
+  },
+  {
+    "id": "microbial-metabolism",
+    "title": "How microbes get energy and carbon, and the carbon cycle",
+    "priority": "medium",
+    "summary": "Energy source (photosynthesis, fermentation, aerobic/anaerobic respiration, >20 acceptors) vs carbon source (CO2 autotrophy vs heterotrophy), and the carbon cycle.",
+    "prerequisites": [
+      "microbial-taxonomy"
+    ],
+    "sources": [
+      "s-04.md",
+      "s-08.md",
+      "s-14.md"
+    ],
+    "absorbs": [
+      "How microbes obtain energy and carbon",
+      "Biogeochemical cycles: the carbon cycle"
+    ],
+    "evidence": "2 quiz items (B13 energy-providing processes, B12 first cells' energy/carbon source); no exam bullet names it; energy & carbon metabolism rated medium.",
+    "formulaIds": [
+      "bio5-f-microbial-metabolism-redox-free-energy",
+      "bio5-f-microbial-metabolism-atp-yield",
+      "bio5-f-microbial-metabolism-overall-reactions"
+    ],
+    "exampleIds": [
+      "bio5-e-microbial-metabolism-1",
+      "bio5-e-microbial-metabolism-2",
+      "bio5-e-microbial-metabolism-3"
+    ],
+    "calculatorIds": [],
+    "simIds": [
+      "sim-methane-budget"
+    ],
+    "examIds": [
+      "bio5-q-microbial-metabolism-1",
+      "bio5-q-microbial-metabolism-2",
+      "bio5-q-microbial-metabolism-3"
+    ]
+  },
+  {
+    "id": "carbon-and-climate",
+    "title": "Microbes and the climate: ocean carbon capture, DMS clouds, methane",
+    "priority": "high",
+    "summary": "Coccolithophore carbon capture and acidification (pH 8.179 to ~7.8; [Ca2+] 0.717 to 4.52 uM), DMSP-to-DMS cloud/albedo feedback, iron fertilisation, Power-to-X methane.",
+    "prerequisites": [
+      "microbial-metabolism"
+    ],
+    "sources": [
+      "s-02.md",
+      "s-03.md",
+      "s-08.md",
+      "s-09.md"
+    ],
+    "absorbs": [
+      "Marine carbon capture by coccolithophores",
+      "Climate feedback: DMS, clouds and albedo",
+      "Enhancing ocean carbon capture: iron fertilization and glacial rock flour",
+      "Industrial microbial redox chemistry: CO2 to methane"
+    ],
+    "evidence": "E6 plus 3 of 20 quiz items (B07, B08, B09) are the methane-and-climate set rated high; B09 (mitigation) alone is listed low.",
+    "formulaIds": [
+      "bio5-f-carbon-and-climate-ocean-acidification",
+      "bio5-f-carbon-and-climate-acrylic-acid-pka",
+      "bio5-f-carbon-and-climate-methanisation-stoichiometry"
+    ],
+    "exampleIds": [
+      "bio5-e-carbon-and-climate-1",
+      "bio5-e-carbon-and-climate-2",
+      "bio5-e-carbon-and-climate-3"
+    ],
+    "calculatorIds": [],
+    "simIds": [
+      "sim-methane-budget"
+    ],
+    "examIds": [
+      "bio5-q-carbon-and-climate-1",
+      "bio5-q-carbon-and-climate-2",
+      "bio5-q-carbon-and-climate-3",
+      "bio5-q-carbon-and-climate-4"
+    ]
+  },
+  {
+    "id": "microbial-planet",
+    "title": "A microbial planet: ubiquity, diversity and why conserve it",
+    "priority": "medium",
+    "summary": "Microbes in environment, organisms and technology; plate count anomaly (10-100x); diversity as richness plus proportions; microbial-only first ~3.8 Gyr of Earth.",
+    "prerequisites": [
+      "microbial-taxonomy"
+    ],
+    "sources": [
+      "s-01.md",
+      "s-05.md",
+      "s-09.md",
+      "s-13.md"
+    ],
+    "absorbs": [
+      "Module framing: microbes and engineering (BIO5 p-01 → p-06)",
+      "Microbial biodiversity: why it matters and how we study it",
+      "Earth as a microbial planet; DTU contacts and closing message"
+    ],
+    "evidence": "3 quiz items (B10 biodiversity, B11 microbial planet, B12 early Earth) plus E1 on all niches; biodiversity/early Earth medium, niche ubiquity low.",
+    "formulaIds": [
+      "bio5-f-microbial-planet-shannon-diversity",
+      "bio5-f-microbial-planet-binary-fission-doublings",
+      "bio5-f-microbial-planet-chao1-richness"
+    ],
+    "exampleIds": [
+      "bio5-e-microbial-planet-1",
+      "bio5-e-microbial-planet-2",
+      "bio5-e-microbial-planet-3"
+    ],
+    "calculatorIds": [],
+    "simIds": [
+      "sim-community-diversity"
+    ],
+    "examIds": [
+      "bio5-q-microbial-planet-1",
+      "bio5-q-microbial-planet-2",
+      "bio5-q-microbial-planet-3",
+      "bio5-q-microbial-planet-4"
+    ]
+  },
+  {
+    "id": "omics-and-microbiomes",
+    "title": "Omics, microbiomes and metagenomics: counting and reading communities",
+    "priority": "medium",
+    "summary": "Microflora vs microbiota vs microbiome vs holobiome (Whipps 1988), human and plant microbiomes, genomics to metagenomics/MAGs, nanopore of a ~5 mio bp genome with 4000-5000 genes, FMT.",
+    "prerequisites": [
+      "microbial-taxonomy"
+    ],
+    "sources": [
+      "s-04.md",
+      "s-05.md",
+      "s-06.md"
+    ],
+    "absorbs": [
+      "The omics era and the sequencing technology behind it",
+      "Microbiomes, host health and the microbiome vocabulary",
+      "Fecal microbiome transplant as a metagenomics-driven therapy"
+    ],
+    "evidence": "E10 (abundance: plate-count anomaly) and E11 (function: metagenomics, MAGs) name it with no quiz counterpart, so abundance & function determination is medium.",
+    "formulaIds": [
+      "bio5-f-omics-and-microbiomes-average-gene-length",
+      "bio5-f-omics-and-microbiomes-number-of-doublings",
+      "bio5-f-omics-and-microbiomes-plate-count-anomaly"
+    ],
+    "exampleIds": [
+      "bio5-e-omics-and-microbiomes-1",
+      "bio5-e-omics-and-microbiomes-2",
+      "bio5-e-omics-and-microbiomes-3"
+    ],
+    "calculatorIds": [],
+    "simIds": [
+      "sim-community-diversity"
+    ],
+    "examIds": [
+      "bio5-q-omics-and-microbiomes-1",
+      "bio5-q-omics-and-microbiomes-2",
+      "bio5-q-omics-and-microbiomes-3",
+      "bio5-q-omics-and-microbiomes-4"
+    ]
+  },
+  {
+    "id": "biofilms",
+    "title": "Biofilms: what they are, the problems they cause and how to control them",
+    "priority": "high",
+    "summary": "Attachment and EPS matrix, diffusion gradients (t ~ L^2/D), antibiotic tolerance, fouling and MIC of iron; anti-adhesion PEG control; water treatment, PGPR, biocontrol, MICC.",
+    "prerequisites": [
+      "microbial-metabolism"
+    ],
+    "sources": [
+      "s-07.md",
+      "s-09.md",
+      "s-10.md",
+      "s-11.md"
+    ],
+    "absorbs": [
+      "Biofilms, gradients and microfluidics",
+      "Planktonic vs attached life, and why attached life is a problem",
+      "Microbially influenced corrosion",
+      "Preventing and controlling biofilms",
+      "Biofilms as solutions: water, gut, plant, industry",
+      "Plant growth-promoting biofilm bacteria (PGPR)",
+      "Biofilm quantity drives biocontrol efficacy",
+      "Self-healing bio-concrete (MICC)"
+    ],
+    "evidence": "4 of 20 quiz items (B14 what/how, B15 EPS chemistry, B16 field problems incl. MIC, B17 solutions incl. MICC) plus E15 and E7; rated high.",
+    "formulaIds": [
+      "bio5-f-biofilms-diffusion-time",
+      "bio5-f-biofilms-log-reduction",
+      "bio5-f-biofilms-mic-corrosion-cell"
+    ],
+    "exampleIds": [
+      "bio5-e-biofilms-1",
+      "bio5-e-biofilms-2",
+      "bio5-e-biofilms-3"
+    ],
+    "calculatorIds": [],
+    "simIds": [
+      "sim-biofilm-limits"
+    ],
+    "examIds": [
+      "bio5-q-biofilms-1",
+      "bio5-q-biofilms-2",
+      "bio5-q-biofilms-3",
+      "bio5-q-biofilms-4"
+    ]
+  },
+  {
+    "id": "evolution-and-gene-transfer",
+    "title": "How microbes evolve fast: mutation, gene flow, selection, heterogeneity",
+    "priority": "medium",
+    "summary": "Mutation rates 1e-6 to 1e-9 per generation, horizontal gene transfer (conjugation, transformation, transduction, GTAs), selection on space (mega-plate), persisters beating the average.",
+    "prerequisites": [
+      "microbial-taxonomy"
+    ],
+    "sources": [
+      "s-06.md",
+      "s-07.md"
+    ],
+    "absorbs": [
+      "Microbial success as an adaptive system",
+      "Gene transfer: vertical, horizontal and the four mechanisms",
+      "Heterogeneity, persisters and why averages hide behaviour"
+    ],
+    "evidence": "E12 (mutation, selection, mega-plate), E13 (heterogeneity) and B18 (lineage vs acquired resistance); HGT is in 3 items, evolution/gene transfer medium.",
+    "formulaIds": [
+      "bio5-f-evolution-and-gene-transfer-mutation-supply",
+      "bio5-f-evolution-and-gene-transfer-selection-on-resistance",
+      "bio5-f-evolution-and-gene-transfer-kill-curve-and-persisters"
+    ],
+    "exampleIds": [
+      "bio5-e-evolution-and-gene-transfer-1",
+      "bio5-e-evolution-and-gene-transfer-2",
+      "bio5-e-evolution-and-gene-transfer-3"
+    ],
+    "calculatorIds": [
+      "calc-molecular-clock"
+    ],
+    "simIds": [
+      "sim-resistance-kill"
+    ],
+    "examIds": [
+      "bio5-q-evolution-and-gene-transfer-1",
+      "bio5-q-evolution-and-gene-transfer-2",
+      "bio5-q-evolution-and-gene-transfer-3",
+      "bio5-q-evolution-and-gene-transfer-4"
+    ]
+  },
+  {
+    "id": "antibiotics-and-resistance",
+    "title": "Antibiotic resistance and the search for new antibiotics",
+    "priority": "high",
+    "summary": "Resistance timeline over 13 antibiotic classes, molecular mechanisms, natural-product origins (penicillin, nystatin, vancomycin), modular PKS/NRPS clusters, ancient permafrost resistance, genome-driven BGC mining via GNPS and sediments.",
+    "prerequisites": [
+      "microbial-taxonomy",
+      "evolution-and-gene-transfer"
+    ],
+    "sources": [
+      "s-11.md",
+      "s-12.md",
+      "s-13.md"
+    ],
+    "absorbs": [
+      "The antibiotic resistance crisis",
+      "Antibiotics are natural products of other microbes",
+      "Antibiotic biosynthesis: modular enzyme assemblies",
+      "Ancient resistance in the permafrost record",
+      "Strategies against resistance; genome-driven discovery",
+      "Searching for novel antibiotics: marine sediments, GALATHEA 3, GNPS"
+    ],
+    "evidence": "3 quiz items (B18 origin, B19 mechanisms, B20 non-antibiotic control) plus E16 make it the second-largest graded block after growth kinetics; E17 (discovery) is medium alone.",
+    "formulaIds": [
+      "bio5-f-antibiotics-and-resistance-log-reduction",
+      "bio5-f-antibiotics-and-resistance-resistance-lag",
+      "bio5-f-antibiotics-and-resistance-ks-condensation"
+    ],
+    "exampleIds": [
+      "bio5-e-antibiotics-and-resistance-1",
+      "bio5-e-antibiotics-and-resistance-2",
+      "bio5-e-antibiotics-and-resistance-3"
+    ],
+    "calculatorIds": [],
+    "simIds": [
+      "sim-resistance-kill"
+    ],
+    "examIds": [
+      "bio5-q-antibiotics-and-resistance-1",
+      "bio5-q-antibiotics-and-resistance-2",
+      "bio5-q-antibiotics-and-resistance-3",
+      "bio5-q-antibiotics-and-resistance-4"
+    ]
+  },
+  {
+    "id": "applications-and-hazards",
+    "title": "Microbes for us and against us: cell factories, drugs, pathogens, food loss",
+    "priority": "medium",
+    "summary": "Cell factories, synthetic-biology pipelines, yeast-made vinblastine, bioremediation and biocontrol; against us: pathogens and Koch's postulates, domoic acid blooms, >25% post-harvest food loss.",
+    "prerequisites": [
+      "microbial-taxonomy",
+      "microbial-metabolism"
+    ],
+    "sources": [
+      "s-03.md",
+      "s-04.md"
+    ],
+    "absorbs": [
+      "Harmful microbes: pathogens, Koch's postulates and food loss",
+      "Risks of fertilization: harmful blooms and domoic acid",
+      "Beneficial microbes across food, medicine and bioremediation",
+      "Cell factories and synthetic biology pipelines",
+      "Drugs made in yeast: the vinblastine supply chain"
+    ],
+    "evidence": "E8 (uses of microbes), E9 (synthetic biology), E7 (adverse effects); synthetic-biology definition and named adverse effects are listed low, but E8 is one of only 2 recall items, so medium.",
+    "formulaIds": [
+      "bio5-f-applications-and-hazards-batch-growth-kinetics",
+      "bio5-f-applications-and-hazards-generations-and-target-time",
+      "bio5-f-applications-and-hazards-post-harvest-food-loss"
+    ],
+    "exampleIds": [
+      "bio5-e-applications-and-hazards-1",
+      "bio5-e-applications-and-hazards-2",
+      "bio5-e-applications-and-hazards-3"
+    ],
+    "calculatorIds": [
+      "calc-batch-growth"
+    ],
+    "simIds": [],
+    "examIds": [
+      "bio5-q-applications-and-hazards-1",
+      "bio5-q-applications-and-hazards-2",
+      "bio5-q-applications-and-hazards-3",
+      "bio5-q-applications-and-hazards-4"
+    ]
+  }
+]

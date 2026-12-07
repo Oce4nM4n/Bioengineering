@@ -1,0 +1,127 @@
+{
+  "formulas": [
+    {
+      "id": "bio4-f-laboratory-evolution-generations-per-transfer",
+      "name": "Generations per transfer and transfers needed (LTEE)",
+      "priority": "high",
+      "latex": "d = \\log_{2}\\!\\left(\\frac{1}{f}\\right), \\qquad N = \\frac{G}{d}",
+      "summary": "Turns the fraction of the population transferred into the generations that elapse per transfer, and that into the number of transfers needed to reach a target generation.",
+      "variables": [
+        {"symbol": "d", "name": "Generations per transfer", "unit": "1", "description": "Cell doublings the population goes through between one transfer and the next."},
+        {"symbol": "f", "name": "Transferred fraction", "unit": "1", "description": "Fraction of the population moved into fresh medium at each transfer (0.01 in the LTEE)."},
+        {"symbol": "2", "name": "Logarithm base", "unit": "1", "description": "Base 2 because each generation exactly doubles the cell number."},
+        {"symbol": "N", "name": "Number of transfers", "unit": "1", "description": "Number of daily transfer events needed to accumulate G generations."},
+        {"symbol": "G", "name": "Number of generations", "unit": "1", "description": "Total population doublings since the start of the experiment."}
+      ],
+      "whenToUse": "Any LTEE or serial-dilution question: how many generations per transfer, or how many transfers are needed to reach a given generation.",
+      "recognise": ["\"1 % of the population is transferred\" / daily transfer (LTEE)", "\"generations per transfer\" or \"6.64 generations\"", "\"how many transfers are needed to reach 50,000 generations\"", "\"how many doublings to regrow the culture\""],
+      "rearrangements": [
+        {"for": "f", "latex": "f = 2^{-d}", "note": "Transfer fraction that gives d generations per transfer (f = 0.01 gives d = 6.64)."},
+        {"for": "G", "latex": "G = N\\,d", "note": "Generations accumulated after N transfers at d generations per transfer."},
+        {"for": "d", "latex": "d = \\frac{G}{N}", "note": "Average generations per transfer from a known number of transfers."}
+      ],
+      "assumptions": [
+        "The population grows exponentially between transfers, so every generation exactly doubles the cell number.",
+        "Fresh medium of the same working volume is used, so the transferred cells must regrow by the factor 1/f to fill the flask again.",
+        "The transferred fraction f is the same at every transfer."
+      ],
+      "workedExample": {
+        "question": "The LTEE transfers 1 % of each population into fresh DM25 medium every day. How many generations occur per transfer, and how many transfers are needed to reach generation 50,000?",
+        "steps": [
+          "Regrowth factor: 1/f = 1/0.01 = 100, so the population must grow 100-fold after each transfer.",
+          "d = log2(100) = ln(100)/ln(2) = 4.6052/0.6931 = 6.64 generations per transfer.",
+          "N = G/d = 50,000/6.64 = 7,530 transfers (7,526 if d = 6.6439 is used).",
+          "Check: 7,530 transfers x 6.64 generations per transfer = 50,000 generations."
+        ],
+        "answer": "d = log2(100) = 6.64 generations per transfer; N = 50,000/6.64 = about 7.5 x 10^3 transfers (7,530)."
+      },
+      "commonMistakes": [
+        "Using log10 instead of log2: log10(100) = 2 would mean only two doublings per transfer.",
+        "Taking the regrowth factor 100 as the number of generations; a generation is a doubling, so it is log2(100) = 6.64.",
+        "Multiplying instead of dividing for the number of transfers: transfers = generations / (generations per transfer).",
+        "Using 1/(1 - f) as the regrowth factor; the factor is 1/f = 100 because only the transferred fraction is carried over."
+      ],
+      "topicIds": ["laboratory-evolution"]
+    },
+    {
+      "id": "bio4-f-laboratory-evolution-mutation-accumulation-rate",
+      "name": "Mutation accumulation rate per lineage",
+      "priority": "medium",
+      "latex": "\\mu = \\frac{M}{G}",
+      "summary": "Gives the number of mutations that one evolving lineage accumulates per generation.",
+      "variables": [
+        {"symbol": "\\mu", "name": "Mutation accumulation rate", "unit": "1", "description": "Mutations fixed per generation in one lineage (2.3 x 10^-3 in the LTEE)."},
+        {"symbol": "M", "name": "Accumulated mutations", "unit": "1", "description": "Cumulative number of mutations scored in the sequenced lineage."},
+        {"symbol": "G", "name": "Number of generations", "unit": "1", "description": "Generations of evolution elapsed since the ancestral strain."}
+      ],
+      "whenToUse": "Questions about the LTEE mutation-accumulation line (45 mutations in 20,000 generations), the per-generation mutation rate, or how many mutations to expect after N generations.",
+      "recognise": ["\"mutation accumulation rate\" or \"mutations per generation\"", "\"45 mutations in 20,000 generations\"", "\"is the mutation rate constant over time\"", "\"how many mutations after 50,000 generations\""],
+      "rearrangements": [
+        {"for": "M", "latex": "M = \\mu\\,G", "note": "Mutations expected after G generations at rate mu."},
+        {"for": "G", "latex": "G = \\frac{M}{\\mu}", "note": "Generations needed to accumulate M mutations at rate mu."}
+      ],
+      "assumptions": [
+        "The rate is constant over the period considered (the LTEE line is straight, with a 95 % CI band for a constant rate).",
+        "The count is for a single lineage, not pooled over the 12 LTEE populations.",
+        "Mutations are effectively irreversible over the counting window, so counts accumulate.",
+        "The transfer bottleneck does not remove mutations already fixed in the lineage."
+      ],
+      "workedExample": {
+        "question": "One LTEE lineage has accumulated 45 mutations after 20,000 generations. What is the mutation accumulation rate per generation, and how many mutations does that predict after 50,000 generations?",
+        "steps": [
+          "mu = M/G = 45 / 20,000 = 2.25 x 10^-3 mutations per generation per lineage.",
+          "Rounded as quoted on the slide: mu = 2.3 x 10^-3 mutations per generation per lineage.",
+          "Expected at 50,000 generations: M = mu G = 2.25 x 10^-3 x 50,000 = 112.5, i.e. about 113 mutations."
+        ],
+        "answer": "mu = 2.25 x 10^-3 (about 2.3 x 10^-3) mutations per generation per lineage; about 113 mutations after 50,000 generations."
+      },
+      "commonMistakes": [
+        "Quoting the rate per population; 45 mutations come from one sequenced lineage, so the denominator is one lineage.",
+        "Multiplying by the 12 LTEE populations to turn a per-lineage rate into a population rate.",
+        "Using the number of transfers (20,000/6.64 = about 3,010) in the denominator instead of the number of generations.",
+        "Expecting the mutation count to stop when fitness saturates; the fitness curve saturates while the mutation curve is still climbing at 5,000 generations."
+      ],
+      "topicIds": ["laboratory-evolution"]
+    },
+    {
+      "id": "bio4-f-laboratory-evolution-folding-free-energy-shift",
+      "name": "Folding free energy of a mutant protein",
+      "priority": "high",
+      "latex": "\\Delta G_{\\text{mut}} = \\Delta G_{\\text{parent}} + \\Delta G_f",
+      "summary": "Adds the free-energy change caused by a mutation to the parent's folding free energy to get the stability of the mutant protein.",
+      "variables": [
+        {"symbol": "\\Delta G_{\\text{mut}}", "name": "Mutant folding free energy", "unit": "kcal/mol", "description": "Folding free energy of the protein carrying the mutation; more negative means more stable."},
+        {"symbol": "\\Delta G_{\\text{parent}}", "name": "Parent folding free energy", "unit": "kcal/mol", "description": "Folding free energy of the unmutated parent protein (-11 or -7 kcal/mol on the slides)."},
+        {"symbol": "\\Delta G_f", "name": "Free-energy change of the mutation", "unit": "kcal/mol", "description": "Change in folding free energy caused by the mutation; negative destabilises, positive stabilises."}
+      ],
+      "whenToUse": "Any question asking whether a mutant protein still folds or stays functional, or how much destabilisation a parent can absorb before losing function.",
+      "recognise": ["\"folding free energy\" or \"Delta G_f\"", "\"destabilising mutation\" of -3 or -4 kcal/mol", "\"does the mutant still fold / is it still functional\"", "parent stability given as -11 or -7 kcal/mol"],
+      "rearrangements": [
+        {"for": "\\Delta G_{\\text{parent}}", "latex": "\\Delta G_{\\text{parent}} = \\Delta G_{\\text{mut}} - \\Delta G_f", "note": "Recovers the parent stability when the mutant's value is known."},
+        {"for": "\\Delta G_f", "latex": "\\Delta G_f = \\Delta G_{\\text{mut}} - \\Delta G_{\\text{parent}}", "note": "The change a mutation must supply to push a parent past the folding threshold."}
+      ],
+      "assumptions": [
+        "Delta G_f is the change in folding free energy caused by the mutation, not the stability of the mutant.",
+        "Parent and mutant are compared at the same temperature, pH and buffer conditions.",
+        "Free-energy contributions are additive, so the mutation's effect is simply added to the parent value.",
+        "Folding is judged against the protein's own threshold, so the parent's headroom (how negative its value is) decides whether the mutant folds."
+      ],
+      "workedExample": {
+        "question": "A parent protein has Delta G_parent = -11 kcal/mol and a destabilising mutation with Delta G_f = -3 kcal/mol. What is the mutant's folding free energy and is the protein still functional?",
+        "steps": [
+          "Delta G_mut = Delta G_parent + Delta G_f = (-11) + (-3) = -14 kcal/mol.",
+          "-14 kcal/mol is more stable than the -11 kcal/mol parent and stays on the stable side of the folding threshold, so the mutant still folds and is functional.",
+          "Contrast: a -7 kcal/mol parent with Delta G_f = -4 kcal/mol gives Delta G_mut = -7 + (-4) = -11 kcal/mol, which falls below the threshold; its core unfolds and it is nonfunctional."
+        ],
+        "answer": "Delta G_mut = -14 kcal/mol; the mutant still folds and is functional (the -7 kcal/mol parent with a -4 kcal/mol mutation gives -11 kcal/mol and unfolds)."
+      },
+      "commonMistakes": [
+        "Reading Delta G_f = -3 kcal/mol as the stability of the mutant instead of the change it causes; the two slide examples then come out backwards.",
+        "Comparing -3 with -4 as if the signs were irrelevant; both are destabilising and the tolerated one is the smaller magnitude.",
+        "Subtracting instead of adding: Delta G_parent - Delta G_f would give -8 and -3 kcal/mol and reverse the outcome.",
+        "Ignoring the parent's headroom: a -4 kcal/mol change can be tolerated by a very stable parent but not by a weakly stable one."
+      ],
+      "topicIds": ["laboratory-evolution"]
+    }
+  ]
+}

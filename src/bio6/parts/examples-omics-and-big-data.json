@@ -1,0 +1,178 @@
+{
+  "examples": [
+    {
+      "id": "bio6-e-omics-and-big-data-1",
+      "category": "Information content of a DNA collection: entropy per base and storage",
+      "title": "Entropy and storage of a two-species metagenomic run",
+      "difficulty": "medium",
+      "prompt": "A shotgun metagenomic run produced 1,500,000 reads of 150 bp from species P and 3,000,000 reads of 150 bp from species Q. Species P has base frequencies A 0.18, C 0.32, G 0.32, T 0.18; species Q has A 0.30, C 0.20, G 0.20, T 0.30. (a) What are the base frequencies of the pooled run? (b) What is the Shannon entropy per base of the pool, and the total information in bits? (c) How many MB does the pooled sequence need? (d) How does the pooled entropy compare with each species on its own?",
+      "given": [
+        "1,500,000 reads of species P, each 150 bp",
+        "3,000,000 reads of species Q, each 150 bp",
+        "Species P composition: A 0.18, C 0.32, G 0.32, T 0.18",
+        "Species Q composition: A 0.30, C 0.20, G 0.20, T 0.30",
+        "Log base b = 2 (bits); 1 MB = 10^6 bytes; 1 byte = 8 bits"
+      ],
+      "recognise": "Asks how much information a DNA collection holds, in bits or in storage: entropy H per base, then I = N H, then bits to bytes. A pool of species (metagenome) is the cue to weight the compositions before taking the entropy.",
+      "concepts": [
+        "Shannon entropy of a 4-letter alphabet",
+        "Read-weighted mixture composition",
+        "I = N H, and bits/8 = bytes",
+        "Flatter composition needs more bits per base"
+      ],
+      "steps": [
+        {
+          "text": "Weight each composition by its share of reads: the pool is what was sequenced, so the weighting is by reads, not by genome length.",
+          "math": "p_A=\\tfrac{1}{3}(0.18)+\\tfrac{2}{3}(0.30)=0.26,\\quad p_C=p_G=\\tfrac{1}{3}(0.32)+\\tfrac{2}{3}(0.20)=0.24,\\quad p_T=0.26"
+        },
+        {
+          "text": "Entropy of the pooled alphabet: two bases at 0.26 and two at 0.24.",
+          "math": "H=-2(0.26\\log_2 0.26)-2(0.24\\log_2 0.24)=1.01058+0.98827=1.99885\\ \\text{bits/base}"
+        },
+        {
+          "text": "Total information = number of bases sequenced times entropy per base.",
+          "math": "N=(4.5\\times10^{6})(150)=6.75\\times10^{8}\\ \\text{bases},\\quad I=NH=6.75\\times10^{8}\\times1.99885=1.3492\\times10^{9}\\ \\text{bits}"
+        },
+        {
+          "text": "Convert to storage: 8 bits per byte, 10^6 bytes per MB.",
+          "math": "I/8=1.6865\\times10^{8}\\ \\text{bytes}=168.7\\ \\text{MB}"
+        },
+        {
+          "text": "Compare with each species on its own: the same calculation on each single composition.",
+          "math": "H_P=-2(0.18\\log_2 0.18)-2(0.32\\log_2 0.32)=1.9427,\\quad H_Q=-2(0.30\\log_2 0.30)-2(0.20\\log_2 0.20)=1.9710"
+        }
+      ],
+      "answer": "(a) A 0.26, C 0.24, G 0.24, T 0.26 (pooled GC 48%). (b) H = 1.99885 bits/base and I = 1.3492 × 10^9 bits. (c) 168.7 MB (about 169 MB). (d) H_pool = 1.9989 > H_Q = 1.9710 > H_P = 1.9427 bits/base.",
+      "units": "bits per base, bits, and MB of sequence",
+      "verification": [
+        "Ceiling check: 6.75 × 10^8 bases at the maximum 2 bits/base give 1.35 × 10^9 bits = 168.75 MB, so 168.7 MB with H just below 2 bits/base is the right size.",
+        "Back-substitution: 1.3492 × 10^9 bits / 6.75 × 10^8 bases = 1.9988 bits/base, the H used in step 3.",
+        "Mixture check: pooled GC 48% lies between species P (64%) and species Q (40%), and the pooled alphabet 26/24/24/26 is flatter than either species' alphabet, so it must need more bits per base: 1.9989 > 1.9710 and 1.9427."
+      ],
+      "commonMistakes": [
+        "Averaging the two species entropies: (1/3)H_P + (2/3)H_Q = 1.962 bits/base is the entropy conditional on already knowing which species a base came from, not the pool's 1.9989.",
+        "Using log10, or dropping the minus sign: the entropy must come out positive and close to 2 bits/base for a four-letter alphabet."
+      ],
+      "alternatives": [
+        "Expand the sum over all four bases instead of pairing equal terms: H = -(0.26 log2 0.26 + 0.24 log2 0.24 + 0.24 log2 0.24 + 0.26 log2 0.26) gives the same 1.99885 bits/base."
+      ],
+      "topicIds": ["omics-and-big-data"],
+      "formulaIds": ["bio6-f-omics-and-big-data-shannon-entropy"]
+    },
+    {
+      "id": "bio6-e-omics-and-big-data-2",
+      "category": "Precision of an omics measurement: replicates versus instrument noise",
+      "title": "Replicates or a quieter assay? Standard error of a proteomics mean",
+      "difficulty": "easy",
+      "prompt": "A quantitative proteomics assay reports a candidate protein at 40 nM with a per-measurement standard deviation of 6 nM. (a) What is the standard error of the mean for n = 9 replicate measurements? (b) How many replicates are needed to reach a standard error of 1 nM? (c) A more stable internal standard halves the per-measurement standard deviation to 3 nM; with the same n = 9 replicates what standard error does that give, and which change buys more precision: quadrupling n or halving sigma?",
+      "given": [
+        "Protein concentration: 40 nM",
+        "Per-measurement standard deviation sigma = 6 nM",
+        "Replicate count n = 9",
+        "Target standard error = 1 nM",
+        "Upgraded internal standard: sigma = 3 nM at the same n = 9"
+      ],
+      "recognise": "Asks how precise a measured mean is: 'how many replicates do I need', 'how much does a quieter instrument help'. Standard error of the mean SE = sigma/sqrt(n); noise enters linearly, sample size only as the square root.",
+      "concepts": [
+        "SE = sigma/sqrt(n)",
+        "Rearrangement n = (sigma/SE)^2",
+        "Noise reduction is linear, replicate count is square-root",
+        "Averaging removes random noise, not systematic bias"
+      ],
+      "steps": [
+        {
+          "text": "Standard error of the mean from the measured noise and the current replicate count.",
+          "math": "\\mathrm{SE}=\\frac{\\sigma}{\\sqrt{n}}=\\frac{6\\ \\mathrm{nM}}{\\sqrt{9}}=\\frac{6}{3}\\ \\mathrm{nM}=2\\ \\mathrm{nM}"
+        },
+        {
+          "text": "Rearrange the standard error for n: squaring gives n = (sigma/SE)^2, so the required replicate count grows as the square of the precision demanded.",
+          "math": "n=\\left(\\frac{\\sigma}{\\mathrm{SE}}\\right)^{2}=\\left(\\frac{6\\ \\mathrm{nM}}{1\\ \\mathrm{nM}}\\right)^{2}=36\\ \\text{replicates}"
+        },
+        {
+          "text": "Check by back-substitution: 36 replicates give SE = 6/sqrt(36) = 1 nM, i.e. four times the replicates for half the error.",
+          "math": "\\frac{6\\ \\mathrm{nM}}{\\sqrt{36}}=\\frac{6}{6}\\ \\mathrm{nM}=1\\ \\mathrm{nM}"
+        },
+        {
+          "text": "With the quieter internal standard, sigma enters the standard error linearly, so halving sigma halves the error at unchanged n; compare the two levers of precision.",
+          "math": "\\mathrm{SE}'=\\frac{3\\ \\mathrm{nM}}{\\sqrt{9}}=\\frac{3}{3}\\ \\mathrm{nM}=1\\ \\mathrm{nM},\\qquad \\frac{\\mathrm{SE}(4n)}{\\mathrm{SE}(n)}=\\frac{1}{\\sqrt{4}}=0.5,\\quad \\frac{\\mathrm{SE}(\\sigma/2)}{\\mathrm{SE}(\\sigma)}=0.5,\\quad \\frac{\\mathrm{SE}(10n)}{\\mathrm{SE}(n)}=\\frac{1}{\\sqrt{10}}=0.316"
+        }
+      ],
+      "answer": "(a) SE = 2 nM. (b) n = 36 replicates. (c) sigma = 3 nM at n = 9 gives SE = 1 nM; the quieter assay reaches the target SE with 9 wells instead of 36, so reducing noise is the cheaper lever, and every further halving of sigma keeps halving the error whereas replicates only help as the square root.",
+      "units": "nM",
+      "verification": [
+        "Unit check: SE carries the same unit as the measured quantity (nM), and n is dimensionless because it counts replicates.",
+        "Back-substitution: 6 nM / sqrt(36) = 1 nM reproduces the target SE in (b), and 3 nM / sqrt(9) = 1 nM reproduces the value quoted in (c).",
+        "Relative check: the per-measurement CV is 6/40 = 15%, so the mean at n = 9 has CV 15%/sqrt(9) = 5% (2 nM on 40 nM), and the 1 nM target is a 2.5% CV, which needs (15/2.5)^2 = 36 replicates."
+      ],
+      "commonMistakes": [
+        "Expecting 4x the replicates to give a 4x better error: n enters as sqrt(n), so the error falls only 2x (and 10x replicates give only 0.32x).",
+        "Treating a 2x noise reduction as a square-root effect: sigma enters linearly, so halving sigma halves the SE.",
+        "Using sigma/sqrt(n) as the spread of the individual measurements (6 nM) rather than the uncertainty of the mean."
+      ],
+      "alternatives": [
+        "Solve (b) by scaling instead of algebra: SE goes as 1/sqrt(n), so to go from 2 nM at n = 9 to 1 nM the count must quadruple to 36 - the same answer with no rearrangement."
+      ],
+      "topicIds": ["omics-and-big-data"],
+      "formulaIds": ["bio6-f-omics-and-big-data-standard-error-scaling"]
+    },
+    {
+      "id": "bio6-e-omics-and-big-data-3",
+      "category": "Multiomics integration: joint distribution of layers and posterior prediction",
+      "title": "Joint likelihood of two omics readouts for a disease classifier",
+      "difficulty": "hard",
+      "prompt": "A liver-disease classifier integrates two omics layers measured on 20,000 patients: a risk allele G (present/absent) and a liver enzyme P (elevated/normal). 1,000 of the 20,000 patients have the disease D. Among diseased patients 60% carry G and 40% have elevated P; among healthy patients 10% carry G and 5% have elevated P. (a) Use the chain rule to factorise the joint distribution of the two layers and the disease label. (b) How many patients are positive on both layers, and how many of them are diseased? (c) What is the posterior probability of disease for a patient positive on both layers, and how does it compare with the gene layer alone, the protein layer alone and the 5% prior? (d) Explain why combining the layers helps here, and when the same calculation would over-count.",
+      "given": [
+        "Cohort: 20,000 patients, all measured on both layers",
+        "Disease prevalence: 1,000 patients (5%)",
+        "p(G | D) = 0.60 and p(G | not D) = 0.10",
+        "p(P | D) = 0.40 and p(P | not D) = 0.05"
+      ],
+      "recognise": "'Combining genomics and proteomics improves disease modelling' and 'joint distribution of the layers' asks for the chain-rule factorisation (a marginal times conditionals) and then a Bayes posterior from the joint - never a product of marginals.",
+      "concepts": [
+        "Chain-rule factorisation p(D) p(G | D) p(P | D)",
+        "Conditional independence of the two readouts given the latent phenotype",
+        "Likelihood ratios multiply across complementary modalities",
+        "Posterior from joint counts, p(D | G+, P+)"
+      ],
+      "steps": [
+        {
+          "text": "Factorise the joint with the chain rule, rooting at the latent phenotype and treating the two readouts as conditionally independent given it.",
+          "math": "p(D,G,P)=p(D)\\,p(G\\mid D)\\,p(P\\mid D)"
+        },
+        {
+          "text": "Count the joint-positive group in both branches of the cohort: 1,000 diseased, 19,000 healthy.",
+          "math": "n(D,G+,P+)=1000\\times0.60\\times0.40=240,\\quad n(\\neg D,G+,P+)=19000\\times0.10\\times0.05=95"
+        },
+        {
+          "text": "Total joint positives, then the posterior: diseased joint positives divided by all joint positives.",
+          "math": "n(G+,P+)=240+95=335,\\quad p(D\\mid G+,P+)=\\frac{240}{335}=0.7164"
+        },
+        {
+          "text": "Single-layer posteriors from the same counts, for comparison.",
+          "math": "p(D\\mid G+)=\\frac{1000\\times0.60}{1000\\times0.60+19000\\times0.10}=\\frac{600}{2500}=0.240,\\quad p(D\\mid P+)=\\frac{400}{400+950}=0.296"
+        },
+        {
+          "text": "Express the gain as likelihood ratios: each modality's likelihood ratio multiplies in the joint - the quantitative form of 'complementary processes at different scales'. The multiplication relies on the readouts being conditionally independent given D; if they share one upstream driver their errors correlate and the product over-counts.",
+          "math": "\\mathrm{LR}_{G}=\\frac{0.60}{0.10}=6,\\quad \\mathrm{LR}_{P}=\\frac{0.40}{0.05}=8,\\quad \\mathrm{LR}_{G,P}=\\frac{0.60\\times0.40}{0.10\\times0.05}=\\frac{0.24}{0.005}=48=6\\times8,\\quad p(G+,P+)=0.01675\\neq p(G+)\\,p(P+)=0.125\\times0.0675=0.00844"
+        }
+      ],
+      "answer": "(a) p(D,G,P) = p(D) p(G | D) p(P | D). (b) 335 patients are positive on both layers, 240 of them diseased and 95 healthy. (c) p(D | G+, P+) = 240/335 = 0.716, versus 0.240 from the gene layer alone, 0.296 from the protein layer alone and the 0.05 prior. (d) The joint likelihood ratio is 48 = 6 × 8, so complementary modalities multiply their evidence; the product is only valid while they are conditionally independent given D.",
+      "units": "probability (dimensionless) and patient counts",
+      "verification": [
+        "Count check: p(G+) = (600 + 1900)/20000 = 0.125 and p(P+) = (400 + 950)/20000 = 0.0675, and the correct joint 0.01675 × 20000 = 335 recovers the 240 + 95 group.",
+        "Bayes check: p(D | G+, P+) = (0.24 × 0.05)/(0.24 × 0.05 + 0.005 × 0.95) = 0.012/0.01675 = 0.7164, equal to 240/335.",
+        "Sanity check: the joint LR 48 is exactly the product 6 × 8, as conditional independence requires; the posterior 0.716 lies above both single-layer posteriors and above the 5% prior, and stays below 1 as a probability must."
+      ],
+      "commonMistakes": [
+        "Multiplying the marginals p(G+) p(P+) = 0.00844, i.e. 169 joint positives instead of 335: the layers are correlated through the disease label, so the product of marginals under-counts.",
+        "Dividing the diseased joint positives by the whole cohort (240/20000 = 0.012) and calling that the posterior: the posterior is conditioned on both layers being positive.",
+        "Reading the improved posterior as 'the modalities cancel noise' (the rejected poll option): the gain comes from complementary biological processes at different scales."
+      ],
+      "alternatives": [
+        "Work with likelihood ratios and prior odds instead of counts: prior odds 0.05/0.95 = 0.0526, posterior odds = 0.0526 × 48 = 2.526, and p = 2.526/(1 + 2.526) = 0.7164."
+      ],
+      "topicIds": ["omics-and-big-data"],
+      "formulaIds": ["bio6-f-omics-and-big-data-multiomics-factorisation"]
+    }
+  ]
+}

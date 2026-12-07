@@ -1,0 +1,217 @@
+{
+  "theory": [
+    {
+      "topicId": "protein-structure-prediction",
+      "title": "From sequence to structure: AlphaFold and the CASP benchmark",
+      "blocks": [
+        {
+          "type": "p",
+          "html": "Proteins are the cell's workhorses: one amino-acid chain folds into a compact, globular macromolecule that does one job well. The slides show a four-lobed space-filling surface, then three very different architectures — haemoglobin's compact tetramer, the Y-shaped antibody, collagen's long triple helix — carrying seven body functions from digestion to hormonal coordination. Structure is what makes function possible: the 'WHO WOULD WIN?' comparison sets one misfolded protein (the prion, PrP<sup>Sc</sup>) against the entire human body, and the body loses."
+        },
+        {
+          "type": "list",
+          "title": "The four levels of protein organisation",
+          "items": [
+            "Primary — the linear amino-acid sequence, running from the amine terminus (–NH2) to the carboxyl terminus (HO–C(=O)); the only level you can read straight off the genome.",
+            "Secondary — local regular motifs: the alpha helix and the beta pleated sheet, held by hydrogen bonds between backbone groups.",
+            "Tertiary — the three-dimensional fold of a single chain; this is where a binding pocket or active site appears.",
+            "Quaternary — several folded chains assembled together: haemoglobin's tetramer, the antibody's Y of multiple chains.",
+            "The prediction problem lives at levels 3 and 4: given only level 1, recover the fold, and then the assembly."
+          ]
+        },
+        {
+          "type": "p",
+          "html": "The sequence is a code you can read. The genetic-code slide is a 4 × 4 grid: the first base picks the row, the second the column, the third runs down inside each cell, so every cell stacks four codons. Counting gives 64 codons — 61 sense codons for 20 amino acids (most amino acids are degenerate: several codons specify the same one) and 3 stop codons printed in bold red, UAA and UAG in the (U, A) cell and UGA in the (U, G) cell. AUG is the only codon printed in blue: methionine, and the start codon. This is where the module's spine begins — sequence in, structure out."
+        },
+        {
+          "type": "equation",
+          "latex": "4\\times 4\\times 4 = 64 = 61\\ \\text{sense} + 3\\ \\text{STOP},\\qquad 61\\ \\text{sense codons}\\rightarrow 20\\ \\text{amino acids}",
+          "caption": "Counting the genetic code: 64 codons, of which 3 terminate translation and 61 encode the 20 amino acids."
+        },
+        {
+          "type": "p",
+          "html": "Folding is a search problem with an astronomical number of answers. The native fold minimises a total energy whose important terms are <em>non-local</em>: residues far apart in the sequence can touch in the folded state, and every such contact contributes. So the space to be searched grows exponentially with chain length, while experimentally determined structures existed for only a tiny fraction of known sequences. The lecture's poll confirms the mechanism: the right answer is that folding is governed by complex non-local atomic interactions that create a vast conformational search space."
+        },
+        {
+          "type": "details",
+          "title": "The exponential search, made explicit",
+          "html": "Intuition, not a slide number: each residue's backbone has roughly three accessible conformations in the (φ, ψ) Ramachandran map, so a chain of N residues already offers about 3<sup>N</sup> local combinations, each in contact with many others. Exhaustive search is hopeless — the intuition behind Levinthal's paradox, where folding by brute force would outlast the age of the universe. Classical methods therefore pruned the space with heuristics (template matching, energy funnels, Monte Carlo); deep learning abandons the enumeration entirely and learns a map from sequence to structure."
+        },
+        {
+          "type": "p",
+          "html": "How do you measure progress on a problem with no answer key? CASP — the Critical Assessment of Structure Prediction — runs blind experiments: groups submit models for withheld target sequences before the experimental structure is released, and are then scored against it. The lecture tracks one quantity: median free-modelling accuracy on the GDT (Global Distance Test) scale, 0 to 100. 'Free modelling' scores only targets with no usable template, i.e. genuine prediction rather than copying a known fold; 'median' is the middle target's score, so one lucky structure cannot carry a weak method."
+        },
+        {
+          "type": "equation",
+          "latex": "\\mathrm{GDT}=\\frac{1}{4}\\sum_{d\\in\\{1,2,4,8\\}\\,\\text{Å}}\\frac{1}{N}\\sum_{i=1}^{N}\\mathbb{1}\\!\\left[\\,\\lVert\\mathbf{x}^{\\text{model}}_i-\\mathbf{x}^{\\text{exp}}_i\\rVert \\le d\\,\\right]\\times 100",
+          "caption": "GDT = average over the thresholds d = 1, 2, 4, 8 Å of the percentage of the N residues placed within d of their true position."
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox='0 0 700 270' role='img' aria-label='Median free-modelling accuracy on the GDT scale for CASP7 to CASP14'><g stroke='#d7dde2' stroke-width='1'><line x1='60' y1='240' x2='680' y2='240'/><line x1='60' y1='196' x2='680' y2='196'/><line x1='60' y1='152' x2='680' y2='152'/><line x1='60' y1='108' x2='680' y2='108'/><line x1='60' y1='64' x2='680' y2='64'/><line x1='60' y1='20' x2='680' y2='20'/></g><g font-size='11' fill='#5b6a72' text-anchor='end'><text x='54' y='244'>0</text><text x='54' y='200'>20</text><text x='54' y='156'>40</text><text x='54' y='112'>60</text><text x='54' y='68'>80</text><text x='54' y='24'>100</text></g><text x='60' y='12' font-size='11' fill='#12303f'>Median free-modelling accuracy (GDT)</text><g><rect x='70' y='165' width='50' height='75' fill='#b9c6cf'/><rect x='148' y='150' width='50' height='90' fill='#b9c6cf'/><rect x='226' y='165' width='50' height='75' fill='#b9c6cf'/><rect x='304' y='174' width='50' height='66' fill='#b9c6cf'/><rect x='382' y='174' width='50' height='66' fill='#b9c6cf'/><rect x='460' y='150' width='50' height='90' fill='#b9c6cf'/><rect x='538' y='115' width='50' height='125' fill='#7b3fa4'/><rect x='616' y='49' width='50' height='191' fill='#1f3f9e'/></g><g font-size='9' fill='#5b6a72' text-anchor='middle'><text x='95' y='258'>CASP7 2006</text><text x='173' y='258'>CASP8 2008</text><text x='251' y='258'>CASP9 2010</text><text x='329' y='258'>CASP10 2012</text><text x='407' y='258'>CASP11 2014</text><text x='485' y='258'>CASP12 2016</text><text x='563' y='258'>CASP13 2018</text><text x='641' y='258'>CASP14 2020</text></g><g font-size='11' text-anchor='middle'><text x='563' y='108' fill='#7b3fa4'>≈57 ALPHAFOLD</text><text x='641' y='42' fill='#1f3f9e'>≈87 ALPHAFOLD 2</text></g></svg>",
+          "caption": "The slide's 'Median Free-Modelling Accuracy' chart, built up in three steps: grey for the six pre-deep-learning rounds, purple for AlphaFold at CASP13, dark blue for AlphaFold2 at CASP14. No value is printed on any bar, so the heights below are read off the gridlines."
+        },
+        {
+          "type": "table",
+          "head": [
+            "CASP round",
+            "Year",
+            "Median free-modelling accuracy (GDT)",
+            "How to read it"
+          ],
+          "rows": [
+            [
+              "CASP7",
+              "2006",
+              "≈ 34",
+              "physics-based and template methods"
+            ],
+            [
+              "CASP8",
+              "2008",
+              "≈ 41",
+              "local high of the flat band"
+            ],
+            [
+              "CASP9",
+              "2010",
+              "≈ 34",
+              "back down"
+            ],
+            [
+              "CASP10",
+              "2012",
+              "≈ 30",
+              "band floor"
+            ],
+            [
+              "CASP11",
+              "2014",
+              "≈ 30",
+              "band floor again"
+            ],
+            [
+              "CASP12",
+              "2016",
+              "≈ 41",
+              "band high — no net gain in ten years"
+            ],
+            [
+              "CASP13",
+              "2018",
+              "≈ 57",
+              "AlphaFold (deep learning): ≈ 16 above the previous best"
+            ],
+            [
+              "CASP14",
+              "2020",
+              "≈ 87",
+              "AlphaFold2 (attention-based): ≈ 30 above AlphaFold, ≈ 13 below the 100 ceiling"
+            ]
+          ],
+          "caption": "GDT values read off the gridlines of the slide chart — none of them is printed on the slides."
+        },
+        {
+          "type": "p",
+          "html": "Two step changes, not a trend. From CASP7 (2006) to CASP12 (2016) the median oscillates inside a flat 30–41 band — up to ≈ 41 at CASP8, down through ≈ 34, ≈ 30, ≈ 30 at CASP9–CASP11, back to ≈ 41 at CASP12. A decade of physics-based search, template matching and human modelling buys no sustained improvement. Then AlphaFold enters CASP13 (2018) at ≈ 57, ≈ 16 points above the previous best, and AlphaFold2 enters CASP14 (2020) at ≈ 87 — ≈ 30 above AlphaFold and only ≈ 13 short of the ceiling. The change is a new method class, not a better curve: statistical learning on large structural datasets captures implicit physical constraints that nobody ever wrote down."
+        },
+        {
+          "type": "details",
+          "title": "Why transformers, and what attention buys",
+          "html": "The 'Attention Is All You Need' paper (shown as a page-1 screenshot plus Figure 1) gives the encoder–decoder stack: input embedding plus positional encoding, then N× repeated Multi-Head Attention → Add & Norm → Feed Forward blocks in the encoder, a matching decoder with a second attention sub-layer fed keys and values from the encoder, and Linear → Softmax on top. Its abstract reports training time cut from 12 hours on 8 GPUs to 0.5 hours on 8 GPUs, 28.4 BLEU and 41.8 BLEU on WMT 2014 English-to-German (over 2 BLEU above the best before it, ensembles included) and 41.8 BLEU on English-to-French after 3.5 days on eight GPUs. For proteins the same operation carries a different meaning: folding depends on contacts between residues far apart in the sequence, and self-attention is exactly the operation that lets each position read every other position — the lecture's answer to why transformer architectures suit protein sequences."
+        },
+        {
+          "type": "p",
+          "html": "At biological scale, one slide is titled 'AlphaFold predicted structures for ~200 million proteins'. You do not need the paper: the predictions are served from the AlphaFold Protein Structure Database and cross-linked from UniProt, and every entry ships with a 3D viewer coloured by confidence plus a predicted aligned error matrix."
+        },
+        {
+          "type": "table",
+          "head": [
+            "pLDDT band",
+            "Colour in the 3D viewer",
+            "How to read it"
+          ],
+          "rows": [
+            [
+              "above 90",
+              "dark blue",
+              "Very high — treat the fold as reliable"
+            ],
+            [
+              "70 to 90",
+              "cyan / light blue",
+              "Confident — backbone position well determined"
+            ],
+            [
+              "50 to 70",
+              "yellow",
+              "Low — local geometry plausible, position uncertain"
+            ],
+            [
+              "below 50",
+              "orange",
+              "Very low — often a flexible or disordered region; not a fixed conformation"
+            ]
+          ],
+          "caption": "The 'Model Confidence' legend of an AlphaFold DB entry; pLDDT is a unitless per-residue score in 0 to 100."
+        },
+        {
+          "type": "p",
+          "html": "The PAE matrix is the subtler check. It is an N × N matrix indexed by residue number on both axes — 'Target residue' vertically, 'Expected position-wise (Aligned) error' horizontally, 1 to N — and each cell says how far apart that pair of residues would end up if the prediction were used to place them relative to one another. Green throughout: a dark green main diagonal, paler green off it. The diagonal says the fold is internally consistent; the pale off-diagonal says how much distant parts drift apart relative to each other. On the entry shown the diagonal dominates and the off-diagonal is uniformly pale: one coherent domain, with lower confidence between residues far apart."
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox='0 0 640 200' role='img' aria-label='AlphaFold DB output: pLDDT confidence bands and a predicted aligned error matrix'><defs><clipPath id='paeclip'><rect x='400' y='20' width='160' height='160'/></clipPath></defs><text x='0' y='12' font-size='12' font-weight='bold' fill='#12303f'>Model confidence (pLDDT)</text><rect x='0' y='22' width='100' height='18' fill='#0053d6'/><rect x='0' y='46' width='100' height='18' fill='#65cbf3'/><rect x='0' y='70' width='100' height='18' fill='#ffdb13'/><rect x='0' y='94' width='100' height='18' fill='#ff7d45'/><g font-size='10' fill='#12303f'><text x='110' y='35'>above 90 — dark blue</text><text x='110' y='59'>70 to 90 — cyan</text><text x='110' y='83'>50 to 70 — yellow</text><text x='110' y='107'>below 50 — orange</text></g><text x='480' y='14' font-size='12' font-weight='bold' text-anchor='middle' fill='#12303f'>Predicted aligned error</text><g clip-path='url(#paeclip)'><rect x='400' y='20' width='160' height='160' fill='#cfe8cf'/><rect x='340' y='90' width='280' height='20' fill='#1b5e20' transform='rotate(-45 480 100)'/></g><rect x='400' y='20' width='160' height='160' fill='none' stroke='#6f7f6f'/><g font-size='10' fill='#12303f'><text x='480' y='196' text-anchor='middle'>PAE matrix, residues 1 to N on both axes</text></g></svg>",
+          "caption": "Left: the AlphaFold DB confidence legend that colours the 3D viewer. Right: the PAE heat map of the same entry — dark green on the diagonal, pale green off it; the diagonal band is what tells you the domains are placed consistently relative to one another."
+        },
+        {
+          "type": "note",
+          "title": "What the examiner asks",
+          "variant": "exam",
+          "html": "Four live polls (Vevox session 118-309-615) run through this stretch, and the right letter is not always the same — read the stem. (1) 'Protein structure prediction was historically challenging primarily because:' → <strong>B</strong>, folding is governed by complex non-local atomic interactions that create a vast conformational search space. (2) 'AlphaFold's success suggests that:' → <strong>B</strong>, statistical learning from large structural datasets can capture implicit physical constraints. (3) 'Knowing a protein's 3D structure most directly enables:' → <strong>A</strong>, rational design of molecules targeting specific binding interfaces. (4) 'Transformer architectures are well-suited to protein sequences because they:' → <strong>B</strong>, self-attention learns contextual relationships between distant sequence positions. The vote percentages never rendered on the slides, so be ready to justify the intended answers yourself."
+        },
+        {
+          "type": "note",
+          "title": "Classic errors",
+          "variant": "mistake",
+          "html": "Do not say that amino-acid sequences lack the information needed to fix the fold — the sequence does determine the native structure, which is exactly why learning from sequence–structure pairs works. Do not say AlphaFold's success shows physics-based simulation is obsolete — the physics is learned implicitly from data, which is a different claim. Do not say folding turned out to be simple — the search space is as huge as ever; only the search was replaced by learning. Do not say the 34, 41, 30, 57 and 87 GDT values were printed on the slides — they were read off gridlines and are approximate. And do not read an orange (below-50 pLDDT) stretch as a real conformation."
+        },
+        {
+          "type": "note",
+          "title": "Takeaway",
+          "variant": "key",
+          "html": "Sequence in, structure out: after a decade stuck at 30–41 GDT on the same blind CASP benchmark, AlphaFold (2018) jumped to ≈ 57 and AlphaFold2 (2020) to ≈ 87 — and every prediction now ships with its own per-residue confidence (pLDDT) and its own pairwise error map (PAE), so the structure comes with a statement of how far to trust it."
+        },
+        {
+          "type": "p",
+          "html": "What a structure buys you. Knowing the 3D shape most directly enables the rational design of molecules that target specific binding interfaces: you can see the pocket, dock a candidate and propose a binder on paper instead of screening blindly. Structure does not by itself give the function, and it does not remove the need for experiments — it replaces a blind search with an informed one. The next section of the lecture turns the same structural knowledge around: instead of predicting a structure from a sequence, a generative model proposes a new sequence and structure that was never in the database."
+        },
+        {
+          "type": "p",
+          "html": "<strong>Transfer learning in protein prediction.</strong> E9 asks for the main advantage of transfer learning as it has been adapted for protein prediction. The application is the one the exam list points at: a model pre-trained on a large collection of known structures is fine-tuned for a particular protein and its evolutionary relatives, and the fine-tuned model then predicts the structure. The advantage is the same as in the method — the expensive part, learning what a protein looks like from a large structural database, is paid once and reused for every target, so the per-target problem is a small local correction rather than a fit from scratch."
+        },
+        {
+          "type": "list",
+          "title": "What the pre-trained model brings to a target",
+          "items": [
+            "A representation of the regularities of protein sequence and structure, learned from the whole database rather than from one family.",
+            "The target’s own data — for a structure predictor, the target sequence together with its evolutionary relatives, which is what makes a target-specific signal available at all.",
+            "A starting point that already predicts plausible local structure, so the fine-tune corrects rather than discovers.",
+            "One set of weights serving every target, which is what makes the per-target cost small enough to be practical."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "The one-line takeaway",
+          "variant": "key",
+          "html": "The advantage E9 asks for is that the pre-trained model is reused instead of relearned: a target needs far less data and far less compute than it would from scratch, and the fine-tune starts from a solution that already knows what proteins look like."
+        },
+        {
+          "type": "details",
+          "title": "Deeper: what the slides do not claim, and what the exam still asks",
+          "html": "Note carefully what is not claimed here. The slides present AlphaFold2 through its <em>result</em> — the CASP14 free-modelling score of ≈87 GDT against ≈57 for AlphaFold at CASP13 2018, two successive step changes rather than a smooth trend — and they do not describe AlphaFold2’s training procedure, so this site does not attribute that improvement to transfer learning as a design choice. The lecture never introduces transfer learning at all, which is why the method is taught from the exam list’s own definition: E9 tests it, and a student who had only the slides would have no way to answer."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "theory": [
+    {
+      "topicId": "agriculture-and-planetary-cycles",
+      "title": "Agriculture and the planetary cycles: nitrogen and methane",
+      "blocks": [
+        {
+          "type": "p",
+          "html": "Two slides earlier agriculture appears as a ladder of bioengineering technologies; here it is a planetary force. Humans have become the dominant driver of the modern nitrogen cycle, and through livestock, rice and manure they now set the size of the anthropogenic methane budget. That is the direct link to the biomass and biodiversity topics that came before: the same farming system that has to feed a projected 10 billion people by 2050 is rewiring the element cycles that keep the biosphere habitable."
+        },
+        {
+          "type": "p",
+          "html": "Nitrogen is the most abundant gas in the atmosphere (N₂, about 78 % by volume), but its triple bond makes it chemically inert, so no organism can use it directly. The cycle therefore runs on two opposing fluxes: fixation, which breaks N₂ into reactive ammonia, and denitrification, which converts reactive nitrate back to N₂. The microbial pathways for both are roughly 2.5 billion years old. The biology is ancient; what is new is the scale at which humans now force extra N into the reactive pool, bypassing the slow biological rate limits that normally hold the system in balance."
+        },
+        {
+          "type": "equation",
+          "latex": "\\mathrm{N_2 + 3H_2 \\rightarrow 2NH_3}",
+          "caption": "Haber-Bosch fixation, the industrial step behind the 3.3 × 10⁹ mol yr⁻¹ arrow. Breaking the N≡N triple bond needs an iron catalyst at high pressure and temperature, so the process is energy-intensive — the smallest industrial flux on the diagram comes from the most energy-hungry chemistry."
+        },
+        {
+          "type": "table",
+          "head": ["Flux", "Reservoir exchange", "×10⁹ mol yr⁻¹"],
+          "rows": [
+            ["Terrestrial N-fixation", "land ↔ atmosphere", "7.9"],
+            ["Terrestrial denitrification", "land ↔ atmosphere", "11.1"],
+            ["Human-facilitated input", "land ↔ atmosphere", "9.7"],
+            ["Haber-Bosch", "land ↔ atmosphere", "3.3"],
+            ["N-fixation by terrestrial/crop plants", "land ↔ atmosphere", "1.8"],
+            ["Fossil fuel combustion", "atmosphere → land", "4.9"],
+            ["Marine N-fixation", "sea ↔ atmosphere", "10.0"],
+            ["Marine denitrification", "sea ↔ atmosphere", "17.0"],
+            ["Land-to-sea transfer (rivers + atmosphere)", "land → sea", "4.0"]
+          ],
+          "caption": "Rates of nitrogen flux in the modern nitrogen cycle (adapted from Canfield et al., Science 2010, Fig. 4). In the original figure the arrow widths are proportional to these fluxes."
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox='0 0 700 300' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Schematic of the modern nitrogen cycle: terrestrial and marine blocks exchanging fluxes with the atmosphere'><defs><marker id='arr' markerWidth='9' markerHeight='9' refX='7' refY='3' orient='auto-start-reverse'><path d='M0,0 L6,3 L0,6 z' fill='#1b1b1b'/></marker></defs><rect width='700' height='300' fill='#fbfbf9'/><text x='350' y='24' text-anchor='middle' font-size='13' font-family='sans-serif' fill='#222'>Atmosphere</text><rect x='10' y='45' width='320' height='235' fill='#e8d9b5' stroke='#9a7b45' stroke-width='1.5'/><text x='170' y='70' text-anchor='middle' font-size='13' font-family='sans-serif' fill='#222'>Terrestrial</text><rect x='380' y='45' width='310' height='235' fill='#a9cce9' stroke='#3f6f9f' stroke-width='1.5'/><text x='535' y='70' text-anchor='middle' font-size='13' font-family='sans-serif' fill='#222'>Marine</text><g stroke='#1b1b1b' fill='none' marker-start='url(#arr)' marker-end='url(#arr)'><path d='M45 45 V26' stroke-width='2.4'/><path d='M95 45 V26' stroke-width='3.0'/><path d='M145 45 V26' stroke-width='2.7'/><path d='M195 45 V26' stroke-width='1.7'/><path d='M245 45 V26' stroke-width='1.4'/><path d='M295 45 V26' stroke-width='2.0'/><path d='M440 45 V26' stroke-width='2.8'/><path d='M640 45 V26' stroke-width='3.6'/></g><path d='M330 190 H380' stroke='#1b7a72' stroke-width='2.2' fill='none' marker-end='url(#arr)'/><g font-size='10' font-family='sans-serif' fill='#222'><text x='45' y='100' text-anchor='middle'>N-fix</text><text x='45' y='113' text-anchor='middle'>7.9</text><text x='95' y='100' text-anchor='middle'>Denit</text><text x='95' y='113' text-anchor='middle'>11.1</text><text x='145' y='100' text-anchor='middle'>Human</text><text x='145' y='113' text-anchor='middle'>9.7</text><text x='195' y='100' text-anchor='middle'>Haber-B.</text><text x='195' y='113' text-anchor='middle'>3.3</text><text x='245' y='100' text-anchor='middle'>Crop</text><text x='245' y='113' text-anchor='middle'>1.8</text><text x='295' y='100' text-anchor='middle'>Fossil</text><text x='295' y='113' text-anchor='middle'>4.9</text><text x='440' y='100' text-anchor='middle'>Marine N-fix</text><text x='440' y='113' text-anchor='middle'>10.0</text><text x='640' y='100' text-anchor='middle'>Marine denit</text><text x='640' y='113' text-anchor='middle'>17.0</text><text x='355' y='182' text-anchor='middle'>land→sea 4.0</text></g></svg>",
+          "caption": "Schematic redraw of the slide's 3-D block diagram of the modern nitrogen cycle (adapted from Canfield et al., Science 2010, Fig. 4). Arrow thickness is proportional to the flux: marine denitrification (17.0) is the heaviest arrow, crop-plant N-fixation (1.8) the lightest. The slide's caption gives the total fluxes into and out of the atmosphere as 125, 85, 45, 35, 57 and 69 TgN, but on the rendered slide those six numbers are not mapped one-to-one onto the arrows."
+        },
+        {
+          "type": "p",
+          "html": "Fertiliser use rose about 800 % between 1960 and 2000, and wheat, rice and maize alone account for roughly half of the fertiliser used today. The flux table says what that means for the cycle: human-facilitated input (9.7 × 10⁹ mol yr⁻¹) now exceeds natural terrestrial N-fixation (7.9) and is over five times the crop-plant contribution (1.8), while marine denitrification (17.0) is the single largest flux in the whole diagram. Haber-Bosch itself (3.3) is one of the smallest arrows — its importance comes from what it enables downstream, not from its own size."
+        },
+        {
+          "type": "p",
+          "html": "The surplus nitrogen does not stay in the field. Nitrate is highly mobile, so it leaches into groundwater and rivers and is carried to lakes and coastal shelves, where it fertilises algae. The NASA Earth Observatory image of Lake Atitlán in Guatemala shows the result: a deep algal bloom in a high-altitude mountain lake. When the bloom dies, its decomposition consumes dissolved oxygen, so eutrophication is ultimately an oxygen problem caused by a nutrient surplus. The same surplus also makes N₂O: where soils become partly anoxic, denitrification stalls at nitrous oxide, which is a greenhouse gas in its own right."
+        },
+        {
+          "type": "list",
+          "title": "Where surplus nitrogen ends up",
+          "items": [
+            "Leaching — NO₃⁻ moves with water into groundwater, rivers, lakes and coastal shelves; this is the eutrophication route.",
+            "Volatilisation — NH₃ from fresh manure and surface-applied urea returns to the atmosphere as a gas.",
+            "Denitrification — NO₃⁻ → N₂ returns reactive N to the atmosphere and closes the cycle; these are the largest fluxes in the diagram.",
+            "Incomplete denitrification — in partly anoxic soil the pathway stalls at N₂O, a potent greenhouse gas.",
+            "Combustion return — fossil-fuel burning converts atmospheric N₂ to NOₓ, which deposits back on land (4.9 × 10⁹ mol yr⁻¹)."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Classic errors on the nitrogen slide",
+          "variant": "mistake",
+          "html": "Do not say that Haber-Bosch is the biggest flux: at 3.3 × 10⁹ mol yr⁻¹ it is among the smallest arrows (crop-plant fixation, 1.8, is smaller still) — the biggest is marine denitrification at 17.0. Do not read the six atmospheric totals (125, 85, 45, 35, 57, 69 TgN) as labels for six individual arrows; the slide's rendering does not map them. And do not call eutrophication purely a nitrogen problem — phosphorus supply and oxygen depletion are part of the same chain."
+        },
+        {
+          "type": "note",
+          "title": "Takeaway (nitrogen)",
+          "variant": "key",
+          "html": "Agriculture has taken over the nitrogen cycle: human-facilitated input (9.7 × 10⁹ mol yr⁻¹) now exceeds natural terrestrial fixation (7.9), and the surplus leaks into water (eutrophication) and into the atmosphere as N₂O."
+        },
+        {
+          "type": "p",
+          "html": "Methane (CH₄) is the second most important human-driven greenhouse gas after CO₂, contributing 23 % of the global warming produced by CO₂, CH₄ and N₂O together. Its decisive property is its atmospheric lifetime of 9 ± 2 years — a molecule emitted now is chemically oxidised within about a decade — whereas CO₂ persists for hundreds of years. Short-lived means responsive: cutting agricultural CH₄ changes the atmospheric concentration within years, whereas an equivalent cut in CO₂ barely moves the concentration on any policy-relevant timescale."
+        },
+        {
+          "type": "table",
+          "head": ["Source or sink (Global Methane Budget 2017)", "TgCH₄ (range)"],
+          "rows": [
+            ["Agriculture and waste", "227 (200–246)"],
+            ["Wetlands", "194 (183–217)"],
+            ["Fossil fuel production and use", "108 (83–121)"],
+            ["Other natural emissions", "39 (31–50)"],
+            ["Biomass and biofuel burning", "28 (23–33)"],
+            ["Total emissions", "592 (572–614)"],
+            ["Sink: atmospheric chemical reactions", "531 (502–549)"],
+            ["Sink: soils", "40 (39–47)"],
+            ["Total sinks", "571 (540–583)"],
+            ["Atmospheric growth in 2017", "+56 TgCH₄"]
+          ],
+          "caption": "Global Methane Budget 2017 (Global Methane Project), as printed on the slide infographic; sources and sinks are annual fluxes in TgCH₄."
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox='0 0 700 280' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Atmospheric methane over two millennia: a flat ice-core record until about 1800 followed by a steep rise to 2020'><rect width='700' height='280' fill='#fbfbf9'/><g stroke='#b9b9b9' stroke-width='1'><line x1='70' y1='40' x2='70' y2='225'/><line x1='70' y1='225' x2='660' y2='225'/></g><g font-size='10' font-family='sans-serif' fill='#555'><text x='62' y='229' text-anchor='end'>600</text><text x='62' y='197' text-anchor='end'>800</text><text x='62' y='165' text-anchor='end'>1000</text><text x='62' y='133' text-anchor='end'>1200</text><text x='62' y='101' text-anchor='end'>1400</text><text x='62' y='69' text-anchor='end'>1600</text><text x='62' y='37' text-anchor='end'>1800</text><text x='70' y='241' text-anchor='middle'>0</text><text x='310' y='241' text-anchor='middle'>1000</text><text x='550' y='241' text-anchor='middle'>1800</text><text x='660' y='241' text-anchor='middle'>2020</text><text x='365' y='262' text-anchor='middle'>Year</text><text x='20' y='132' transform='rotate(-90 20 132)' text-anchor='middle'>CH₄</text></g><path d='M70 212 C 180 208, 280 220, 380 210 S 490 206, 530 196' fill='none' stroke='#3f6f9f' stroke-width='2.5'/><path d='M530 196 C 560 170, 585 120, 605 78 S 640 40, 655 28' fill='none' stroke='#d97a2b' stroke-width='2.5'/><g font-size='11' font-family='sans-serif' fill='#222'><text x='86' y='200'>ice core (Antarctica)</text><text x='520' y='118'>Cape Grim</text><text x='520' y='132'>baseline air</text></g></svg>",
+          "caption": "Atmospheric CH₄ over two millennia: ice-core record (blue) flat at roughly 600–700 until about 1800, then the modern rise (orange) reaching ~1850–1900 by 2020. The unit on the CH₄ axis is too small to read in the slide image, and the two series overlap after ~1900."
+        },
+        {
+          "type": "equation",
+          "latex": "\\frac{dC}{dt} = E - \\frac{C}{\\tau}, \\qquad C_{ss} = E\\tau",
+          "caption": "One-box model of the CH₄ burden C (TgCH₄) with emissions E and first-order loss through the sink, τ = 9 ± 2 yr. Emissions minus sinks is the observed growth; because τ is short, a cut in E relaxes the burden within about a decade."
+        },
+        {
+          "type": "note",
+          "title": "Classic errors on the methane slide",
+          "variant": "mistake",
+          "html": "Do not try to make the printed budget balance: 592 − 571 = 21 TgCH₄, not the +56 TgCH₄ atmospheric growth quoted in the red box. These are independently rounded headline figures from the infographic, so quote them separately. Do not call wetlands (194 TgCH₄) an anthropogenic source — the anthropogenic sources are agriculture and waste (227) and fossil fuel production and use (108). And do not say methane is the largest greenhouse gas: it supplies 23 % of the warming from the CO₂ + CH₄ + N₂O trio, behind CO₂."
+        },
+        {
+          "type": "note",
+          "title": "What the examiner asks",
+          "variant": "exam",
+          "html": "<ul><li><b>“Which flux dominates the modern nitrogen cycle, and why does Haber-Bosch matter although it is small?”</b> Answer: marine denitrification, 17.0 × 10⁹ mol yr⁻¹, is the largest flux in the diagram; Haber-Bosch (3.3) is the entry point that feeds the 9.7 human-facilitated input, so it sits upstream of the largest anthropogenic flux.</li><li><b>“Why is a short atmospheric lifetime an advantage for mitigation?”</b> Answer with the box model \\(\\tfrac{dC}{dt} = E - C/\\tau\\) and \\(\\tau = 9 \\pm 2\\) yr: a reduction in E lowers C within a decade, whereas CO₂, with a lifetime of hundreds of years, keeps accumulating.</li><li><b>“How does the same farming system drive eutrophication and N₂O?”</b> Answer: surplus N leaches into water, feeding algal blooms whose decomposition strips oxygen, and under partly anoxic soils denitrification stalls at N₂O.</li></ul>"
+        },
+        {
+          "type": "details",
+          "title": "Going deeper",
+          "html": "<p><b>Converting the flux units.</b> The diagram is in mol, the caption's atmospheric totals in Tg N. Since 1 Tg N = 10¹² g ÷ 14 g mol⁻¹ ≈ 7.1 × 10¹⁰ mol N, the largest atmospheric total of 125 TgN corresponds to about 8.9 × 10¹² mol N yr⁻¹ — bigger than any single labelled arrow, because each TgN total bundles several fluxes. On the rendered slide the six numbers are not individually mapped to arrows, so treat them as totals.</p><p><b>Reading the methane figure honestly.</b> The ice-core series (Antarctic/Law Dome, updated 2020 from Etheridge et al. 1998, MacFarling Meure et al. 2006 and Rubino et al. 2019) is essentially flat at ~600–700 until roughly 1800 and then climbs to ~1850–1900 by 2020; the y-axis unit is illegible at slide resolution and the two series overlap after ~1900, so their right-hand values cannot be separated. Flat-then-rising is the physical signature of a reservoir that was in balance for millennia and is now being loaded faster than it can remove the gas.</p><p><b>What the budget implies.</b> Because CH₄ is short-lived, a real reduction in agricultural and waste emissions (ruminant diet and husbandry, rice water management, manure handling, landfill gas capture) lowers the atmospheric concentration within the lifetime of a policy term — which is exactly why methane is the fastest available climate lever.</p>"
+        },
+        {
+          "type": "p",
+          "html": "The next slide asks how to feed 10 billion people by 2050 with drought-, flood- and salinity-tolerant crops, gene editing and precision agriculture. Every technology on that maturity map sits downstream of this one: it only helps if the nitrogen and methane budgets are part of the design specification rather than an afterthought. That is why the module closes with a governance question — whether we want these technologies — instead of a purely technical one."
+        }
+      ]
+    }
+  ]
+}

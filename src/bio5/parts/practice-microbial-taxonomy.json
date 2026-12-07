@@ -1,0 +1,71 @@
+{
+  "practice": [
+    {
+      "id": "bio5-q-microbial-taxonomy-1",
+      "question": "Two archaeal strains carry 16S rRNA genes aligned over 1,480 nucleotides with no gaps; the two sequences differ at 37 sites. (a) What is the normalised divergence d of the pair, expressed as differences per site and as a percentage, and what is the percent identity? (b) A sequencing group reports 99.5 % identity for the same pair after comparing a 200-nucleotide window in which only 1 site differs. Explain why the two identity figures disagree, and say which comparison may be combined with a clock rate measured on the whole 16S rRNA gene.",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "(a) d = 37/1,480 = 0.025 differences per site = 2.5 % difference, so the identity is 97.5 %. (b) The window gives d = 1/200 = 0.005 = 0.5 % difference, i.e. 99.5 % identity; the figures differ because divergence is region-dependent (this window is the more conserved one), so only the full-gene distance d = 0.025 may be dated with a whole-gene rate, and the clock takes the difference d, never the identity.",
+      "solutionSteps": [
+        {"text": "Normalise the differing sites by the aligned length that was actually compared.", "math": "d = \\frac{D}{L} = \\frac{37}{1480} = 0.025\\ \\text{differences per site}"},
+        {"text": "Turn the distance into a percentage difference and then into percent identity.", "math": "d(\\%) = 100 \\times 0.025 = 2.5\\%\\qquad \\text{identity} = 100 - 2.5 = 97.5\\%"},
+        {"text": "Repeat for the 200-nucleotide window used by the sequencing group.", "math": "d_{window} = \\frac{1}{200} = 0.005 = 0.5\\%\\qquad \\text{identity} = 100 - 0.5 = 99.5\\%"},
+        {"text": "Compare the two distances: divergence depends on the region, so the window understates whole-gene divergence and must be dated with its own rate.", "math": "d_{window} = 0.005 < d_{full} = 0.025\\qquad \\text{clock input} = d = 0.025"}
+      ],
+      "note": "Trap: the clock needs the difference d = 0.025, not the 97.5 % identity, and a whole-gene rate must not be applied to a 200-nt window.",
+      "topicIds": ["microbial-taxonomy"],
+      "formulaIds": ["bio5-f-microbial-taxonomy-sequence-divergence", "bio5-f-microbial-taxonomy-molecular-clock"]
+    },
+    {
+      "id": "bio5-q-microbial-taxonomy-2",
+      "question": "A pair of bacteria has 16S rRNA genes aligned over 1,200 nucleotides with no gaps that differ at 36 sites. The published clock rate for this gene in this lineage is 1.2 x 10^-9 substitutions per site per year. (a) Date the split of the two lineages. (b) How much change has accumulated on each side of the split? (c) A student omits the factor 2 and reports t = d/r; what age does the student get, and is that pair dated too old or too young? (d) A third strain differs from the first at 60 sites over the same 1,200-nucleotide alignment, and a volcanic ash layer dates that split at 20 million years. Calibrate the clock rate on that pair and re-date the pair from (a) with the calibrated rate.",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) d = 36/1,200 = 0.030 per site and t = d/(2r) = 0.030/(2 x 1.2 x 10^-9) = 1.25 x 10^7 years = 12.5 million years. (b) Each side accumulated d/2 = 0.015 substitutions per site, i.e. 0.015/(1.2 x 10^-9) = 12.5 million years. (c) The student gets 0.030/(1.2 x 10^-9) = 2.5 x 10^7 years = 25 million years, twice the true age, so the pair is dated too old by a factor of 2. (d) d = 60/1,200 = 0.050 per site gives r = 0.050/(2 x 20 x 10^6) = 1.25 x 10^-9 substitutions per site per year, and the calibrated date of the first pair is t = 0.030/(2 x 1.25 x 10^-9) = 1.2 x 10^7 years = 12.0 million years.",
+      "solutionSteps": [
+        {"text": "Normalise the differences to a distance per site before using the clock.", "math": "d = \\frac{D}{L} = \\frac{36}{1200} = 0.030\\ \\text{substitutions per site}"},
+        {"text": "Both lineages keep changing after the split, so the pairwise distance is d = 2rt and the age is t = d/(2r).", "math": "t = \\frac{d}{2r} = \\frac{0.030}{2\\times 1.2\\times 10^{-9}} = 1.25\\times 10^{7}\\ \\text{years} = 12.5\\ \\text{million years}"},
+        {"text": "Split the accumulated change between the two branches; this is where the factor 2 comes from.", "math": "\\frac{d}{2} = 0.015\\ \\text{per side}\\qquad t = \\frac{0.015}{1.2\\times 10^{-9}} = 1.25\\times 10^{7}\\ \\text{years}"},
+        {"text": "Repeat with the student's formula to size the error.", "math": "t_{\\text{no factor 2}} = \\frac{0.030}{1.2\\times 10^{-9}} = 2.5\\times 10^{7}\\ \\text{years} = 2\\times t"},
+        {"text": "Calibrate the rate on the ash-layer-dated pair, then re-date the first pair with it.", "math": "d = \\frac{60}{1200} = 0.050\\qquad r = \\frac{0.050}{2\\times 20\\times 10^{6}} = 1.25\\times 10^{-9}\\qquad t = \\frac{0.030}{2\\times 1.25\\times 10^{-9}} = 1.2\\times 10^{7}\\ \\text{years} = 12.0\\ \\text{million years}"}
+      ],
+      "note": "Trap: dropping the factor 2 makes the split twice as old as it is, and a published rate should be calibrated on a pair with an independent date before it is trusted.",
+      "topicIds": ["microbial-taxonomy"],
+      "formulaIds": ["bio5-f-microbial-taxonomy-molecular-clock", "bio5-f-microbial-taxonomy-sequence-divergence"]
+    },
+    {
+      "id": "bio5-q-microbial-taxonomy-3",
+      "question": "rRNA oligonucleotide fingerprinting is repeated on four organisms: B1 and B2 (both bacteria), A (an archaeon) and E (a eukaryote). For each pair, per labelled oligonucleotide, the observed number of coincidences N_ij and the chance expectation N'_ij are: B1-B2 (48, 16), (30, 12), (10, 8); B1-A (8, 10), (5, 7); B1-E (5, 9), (3, 5); A-E (14, 10), (9, 7). (a) Compute S_AB for each of the four pairs. (b) Compute each pair's chance baseline, the score it would get if the two organisms shared no more sequence than chance, and the ratio of the score to that baseline. (c) Use the ratios to rank the four pairs and say which organisms belong to the same group and which two groups are most closely related. (d) How many additional observed coincidences of the first B1-A fragment type (chance expectation 10) would be needed to push B1-A above chance, and what does that tell you about how much weight the B1-A comparison can carry?",
+      "type": "Interpretation",
+      "difficulty": "hard",
+      "answer": "(a) S_B1B2 = 1208, S_B1A = 115, S_B1E = 60, S_AE = 203. (b) Baselines 464, 149, 106, 149; ratios R = 2.60, 0.77, 0.57, 1.36. (c) Ranking B1-B2 (2.60) > A-E (1.36) > B1-A (0.77) > B1-E (0.57): B1 and B2 form one group (bacteria); A-E is above chance but far below B1-B2, so archaea and eukaryotes share a more recent common ancestor with each other than either shares with bacteria; both bacteria-off-diagonal pairs are at or below chance, so bacteria, archaea and eukaryotes are separate lines of descent. (d) B1-A needs 115 + n x 10 > 149, i.e. n >= 4 (three more gives 145, still below 149), so a comparison resting on a handful of fragments can flip its own conclusion.",
+      "solutionSteps": [
+        {"text": "Score each pair: sum the observed count times the chance expectation over every fragment pair.", "math": "S_{B1B2} = 48(16) + 30(12) + 10(8) = 1208\\quad S_{B1A} = 8(10) + 5(7) = 115\\quad S_{B1E} = 5(9) + 3(5) = 60\\quad S_{AE} = 14(10) + 9(7) = 203"},
+        {"text": "The pairs were built from different numbers of fragment types, so each score must be divided by its own chance baseline.", "math": "S_{B1B2}(0) = 16^2 + 12^2 + 8^2 = 464\\quad S_{B1A}(0) = 10^2 + 7^2 = 149\\quad S_{B1E}(0) = 9^2 + 5^2 = 106\\quad S_{AE}(0) = 10^2 + 7^2 = 149"},
+        {"text": "Form the ratio of score to chance baseline for every pair; a value above 1 means more shared sequence than chance.", "math": "R_{B1B2} = \\frac{1208}{464} = 2.60\\quad R_{B1A} = \\frac{115}{149} = 0.77\\quad R_{B1E} = \\frac{60}{106} = 0.57\\quad R_{AE} = \\frac{203}{149} = 1.36"},
+        {"text": "Rank the pairs and read the grouping off the ratios.", "math": "R_{B1B2} = 2.60 > R_{AE} = 1.36 > R_{B1A} = 0.77 > R_{B1E} = 0.57\\qquad R > 1 \\iff \\text{more sequence shared than chance}"},
+        {"text": "Test how fragile the weakest comparison is by asking how many extra coincidences it would take to pass chance.", "math": "115 + n(10) > 149 \\implies n \\ge 4\\qquad 115 + 3(10) = 145 < 149"}
+      ],
+      "note": "Trap: raw S_AB values from pairs built on different numbers of fragment types are not comparable, so normalise by each pair's own chance baseline; and S_AB is a similarity coefficient, not a date.",
+      "topicIds": ["microbial-taxonomy"],
+      "formulaIds": ["bio5-f-microbial-taxonomy-sab-association"]
+    },
+    {
+      "id": "bio5-q-microbial-taxonomy-4",
+      "question": "Explain why ribosomal RNA can serve as a molecular clock for the whole Tree of Life, and state what the 1977 rRNA phylogeny changed in the classification of life. Cover: (a) the properties that make 16S/18S rRNA the right molecule for the job; (b) the two assumptions of the clock and the need for an independent calibration; (c) why the pairwise distance between two lineages is d = 2rt and what breaks the clock when the assumptions fail; (d) what the rRNA fingerprints did to the classification (the three aboriginal lines of descent) and why 'prokaryote' must not be read as 'primitive'; (e) why the branch lengths on the radial Tree of Life drawing cannot be turned into years by measuring the drawing.",
+      "type": "Explanation",
+      "difficulty": "medium",
+      "answer": "(a) rRNA is present in every cell and homologous across all life, so almost no other sequence has to be shared; it is functionally constrained enough to change slowly (so distant relatives stay comparable) yet variable enough to separate close relatives, and it is long enough to carry many independent sites. (b) The assumptions are that substitutions are approximately neutral, so rate tracks time rather than selection, and that the compared lineages have accumulated change at the same average rate since they diverged; the rate must also be calibrated against an independent timescale such as fossils or the geological record. (c) Both lineages keep changing after the split, so the pairwise distance is d = 2rt and t = d/(2r); a strongly selected gene evolves slower than the calibration implies, lineages with unequal rates turn branch lengths into wrong dates, and saturation hides two changes at one site. (d) Woese and Fox's fingerprints of 16S rRNA (prokaryotes) and 18S rRNA (eukaryotes) pulled Archaea out of the bacteria, overturning the pragmatic shape/staining classification and giving three aboriginal lines of descent (eubacteria, archaebacteria, eukaryotes); within-group S_AB values sit far above the between-group 0.05-0.13. 'Prokaryote' only means 'no nucleus', not 'less evolved'. (e) The Tree of Life has no scale bar and no numeric axis: branch length is evolutionary distance, so dates come only from a calibrated clock, never from the drawing.",
+      "solutionSteps": [
+        {"text": "Identify why rRNA is the right molecule: universal, homologous across all life, slowly but detectably evolving.", "math": "16S\\ \\text{(prokaryotes)}\\qquad 18S\\ \\text{(eukaryotes)}\\qquad \\text{present in every cell}"},
+        {"text": "State the clock logic and the two-lineage equation, including where the factor 2 comes from.", "math": "d = 2rt\\quad\\Rightarrow\\quad t = \\frac{d}{2r}\\qquad \\text{(both branches accumulate change after the split)}"},
+        {"text": "State the two assumptions and the calibration requirement, and what breaks when they fail.", "math": "\\text{neutral substitutions}\\qquad \\text{equal rates in both lineages}\\qquad r\\ \\text{calibrated against fossils or geology}"},
+        {"text": "Explain what the fingerprints showed: the matrix falls into diagonal blocks, i.e. three separate lines of descent.", "math": "S_{AB} = \\sum_{ij} N_{ij} N'_{ij}\\qquad \\text{within-group} \\gg \\text{between-group}\\ (0.05\\text{--}0.13)"},
+        {"text": "Explain why the drawing itself dates nothing: branch length is distance, not elapsed time.", "math": "\\text{branch length} = \\text{evolutionary distance}\\ \\neq\\ \\text{time}\\quad (\\text{no scale bar on the Tree of Life})"}
+      ],
+      "note": "Trap: 'prokaryote' means 'no nucleus', not 'primitive', and branch length on the Tree of Life is evolutionary distance, not time. Exam skill: give the mechanism and the assumptions, not just the formula.",
+      "topicIds": ["microbial-taxonomy"],
+      "formulaIds": ["bio5-f-microbial-taxonomy-molecular-clock", "bio5-f-microbial-taxonomy-sequence-divergence", "bio5-f-microbial-taxonomy-sab-association"]
+    }
+  ]
+}

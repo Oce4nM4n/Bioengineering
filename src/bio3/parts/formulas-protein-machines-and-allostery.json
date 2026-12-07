@@ -1,0 +1,138 @@
+{
+  "formulas": [
+    {
+      "id": "bio3-f-protein-machines-and-allostery-nernst-reversal-potential",
+      "name": "Nernst equation: reversal potential of a selective channel",
+      "priority": "high",
+      "latex": "E_{\\mathrm{ion}} = \\Delta\\psi = \\frac{RT}{zF}\\ln\\frac{[\\mathrm{ion}]_{\\mathrm{out}}}{[\\mathrm{ion}]_{\\mathrm{in}}}",
+      "summary": "Computes the membrane potential at which a perfectly selective channel carries zero net current, i.e. the reversal potential of that ion.",
+      "variables": [
+        {"symbol": "E_{\\mathrm{ion}}", "name": "reversal potential", "unit": "mV", "description": "Membrane potential at which the driving force on the permeant ion vanishes and the channel current changes sign."},
+        {"symbol": "\\Delta\\psi", "name": "membrane potential", "unit": "mV", "description": "Potential difference across the membrane, taken as inside minus outside."},
+        {"symbol": "R", "name": "molar gas constant", "unit": "J/mol/K", "description": "8.314 J per mol per kelvin."},
+        {"symbol": "T", "name": "absolute temperature", "unit": "K", "description": "298 K at 25 °C, so RT is about 2.5 kJ/mol."},
+        {"symbol": "z", "name": "valence of the permeant ion", "unit": "1", "description": "Plus 1 for K+, Na+ or H+, plus 2 for Ca2+, minus 1 for Cl-."},
+        {"symbol": "F", "name": "Faraday constant", "unit": "C/mol", "description": "96485 C per mole of electrons, which converts charge into molar free energy."},
+        {"symbol": "[\\mathrm{ion}]_{\\mathrm{out}}", "name": "outside concentration of the permeant ion", "unit": "M", "description": "Concentration in the extracellular or outer compartment."},
+        {"symbol": "[\\mathrm{ion}]_{\\mathrm{in}}", "name": "inside concentration of the permeant ion", "unit": "M", "description": "Concentration in the intracellular or inner compartment."}
+      ],
+      "whenToUse": "Whenever you need the voltage at which an ion channel stops conducting (reversal potential), the driving force on an ion, or the voltage shift produced by changing a concentration gradient.",
+      "recognise": ["reversal potential or equilibrium potential", "Nernst", "at what voltage does the current reverse", "given a concentration ratio, find the potential", "flip the gradient and the driving force flips sign"],
+      "rearrangements": [
+        {"for": "the concentration ratio", "latex": "\\frac{[\\mathrm{ion}]_{\\mathrm{out}}}{[\\mathrm{ion}]_{\\mathrm{in}}} = e^{zF\\Delta\\psi/RT}", "note": "Given a membrane voltage, find the concentration ratio that exactly balances the chemical and electrical driving forces."},
+        {"for": "the reversal potential in base-10 form", "latex": "\\Delta\\psi = \\frac{2.303\\,RT}{zF}\\log_{10}\\frac{[\\mathrm{ion}]_{\\mathrm{out}}}{[\\mathrm{ion}]_{\\mathrm{in}}} = 59\\,\\mathrm{mV}\\,\\log_{10}\\frac{[\\mathrm{ion}]_{\\mathrm{out}}}{[\\mathrm{ion}]_{\\mathrm{in}}}\\;(z = \\pm 1)", "note": "The 59 mV per decade shortcut for monovalent ions at 25 °C; a tenfold change of the ratio moves the potential by about 60 mV."}
+      ],
+      "assumptions": [
+        "The channel is perfectly selective, so only one ion species permeates and the reversal potential is a single number.",
+        "Equilibrium for that ion: the net flux is zero at E_ion.",
+        "Dilute ideal solutions, so concentrations can be used in place of activities.",
+        "Uniform constant temperature and no other forces (pressure, mechanical work) acting on the ion."
+      ],
+      "workedExample": {
+        "question": "What is the reversal potential of a K+-selective channel at 25 °C when [K+]out = 5 mM and [K+]in = 140 mM?",
+        "steps": [
+          "Thermal voltage: RT/F = (2.5 kJ/mol)/(96485 C/mol) = 2500/96485 V = 0.0259 V = 25.9 mV.",
+          "Concentration ratio: ln(5/140) = ln(0.0357) = -3.33.",
+          "E_K = (RT/zF) x ln(out/in) = 25.9 mV x (-3.33) = -86.3 mV."
+        ],
+        "answer": "E_K = -86 mV, i.e. the inside must be about 86 mV negative to cancel the K+ gradient."
+      },
+      "commonMistakes": [
+        "Treating E_ion as the resting potential: it belongs to one perfectly selective ion, while a real cell permeates several ions (use Goldman-Hodgkin-Katz) and leaks.",
+        "Sign errors: with [K+]out below [K+]in the ratio is below 1, the log is negative and E_K is about -90 mV.",
+        "Putting the ratio in as in/out instead of out/in, which flips the sign of the result.",
+        "Forgetting z: the voltage scales as 1/z, and for an anion z is negative, which flips the sign."
+      ],
+      "topicIds": ["protein-machines-and-allostery"]
+    },
+    {
+      "id": "bio3-f-protein-machines-and-allostery-pump-free-energy",
+      "name": "Free energy of transporting an ion across the membrane",
+      "priority": "medium",
+      "latex": "\\Delta G_{\\mathrm{pump}} = RT\\ln\\frac{[\\mathrm{ion}]_{\\mathrm{in}}}{[\\mathrm{ion}]_{\\mathrm{out}}} + zF\\Delta\\psi",
+      "summary": "Computes the molar free energy change of moving one mole of ions across the membrane, i.e. the price a pump pays or the energy ATP synthase can harvest.",
+      "variables": [
+        {"symbol": "\\Delta G_{\\mathrm{pump}}", "name": "free energy of transport", "unit": "J/mol", "description": "Free energy change per mole of ions moved from the outside to the inside."},
+        {"symbol": "R", "name": "molar gas constant", "unit": "J/mol/K", "description": "8.314 J per mol per kelvin."},
+        {"symbol": "T", "name": "absolute temperature", "unit": "K", "description": "298 K at 25 °C, so RT is about 2.5 kJ/mol."},
+        {"symbol": "[\\mathrm{ion}]_{\\mathrm{in}}", "name": "inside concentration of the permeant ion", "unit": "M", "description": "Concentration in the inner compartment."},
+        {"symbol": "[\\mathrm{ion}]_{\\mathrm{out}}", "name": "outside concentration of the permeant ion", "unit": "M", "description": "Concentration in the outer compartment."},
+        {"symbol": "z", "name": "valence of the permeant ion", "unit": "1", "description": "Plus 1 for H+ or K+, plus 2 for Ca2+, minus 1 for Cl-."},
+        {"symbol": "F", "name": "Faraday constant", "unit": "C/mol", "description": "96485 C per mole of electrons."},
+        {"symbol": "\\Delta\\psi", "name": "membrane potential", "unit": "mV", "description": "Potential difference across the membrane, taken as inside minus outside."}
+      ],
+      "whenToUse": "When a gradient has to be turned into an energy budget: the cost per ion for a pump, or the energy delivered per proton by ATP synthase.",
+      "recognise": ["how much energy does the pump need", "cost of transporting an ion", "proton motive force", "energy per proton for ATP synthase", "chemical term plus electrical term"],
+      "rearrangements": [
+        {"for": "the concentration ratio a pump can sustain", "latex": "\\frac{[\\mathrm{ion}]_{\\mathrm{in}}}{[\\mathrm{ion}]_{\\mathrm{out}}} = e^{(\\Delta G_{\\mathrm{pump}} - zF\\Delta\\psi)/RT}", "note": "Given the free energy a pump supplies and the membrane voltage, the ratio it can hold against the gradient."},
+        {"for": "the membrane potential", "latex": "\\Delta\\psi = \\frac{\\Delta G_{\\mathrm{pump}} - RT\\ln\\frac{[\\mathrm{ion}]_{\\mathrm{in}}}{[\\mathrm{ion}]_{\\mathrm{out}}}}{zF}", "note": "The voltage corresponding to a stated transport energy; setting the free energy to zero recovers the Nernst reversal potential."}
+      ],
+      "assumptions": [
+        "Only one ion species is transported; no coupled symport or antiport.",
+        "The ion moves from outside to inside, as written; the ratio inverts for the other direction.",
+        "Ideal dilute solutions and the same temperature in both compartments.",
+        "Only electrochemical forces count; leakage, kinetics and mechanical work are ignored."
+      ],
+      "workedExample": {
+        "question": "A bacterium has [H+]out = 100 nM, [H+]in = 10 nM and a membrane potential of -70 mV (inside negative). What free energy per mole of H+ is released when protons flow from outside to inside at 25 °C, and what would a pump have to supply?",
+        "steps": [
+          "Chemical part: RT x ln(in/out) = 2.5 kJ/mol x ln(10/100) = 2.5 x (-2.303) = -5.76 kJ/mol.",
+          "Electrical part: zF x Δψ = (+1)(96485 C/mol)(-0.070 V) = -6754 J/mol = -6.75 kJ/mol.",
+          "Total: ΔG_pump = -5.76 - 6.75 = -12.5 kJ/mol, so the reverse direction costs +12.5 kJ/mol."
+        ],
+        "answer": "12.5 kJ/mol is released per mole of H+ moving inward; a pump must supply 12.5 kJ/mol to move H+ in against the gradient."
+      },
+      "commonMistakes": [
+        "Sign convention on Δψ: it is inside minus outside here; using the opposite convention flips the electrical term.",
+        "Writing the ratio as out/in, which flips the chemical term.",
+        "Mixing kJ/mol with C/mol x V, which is J/mol, without converting.",
+        "Reading ΔG_pump as the rate of transport: it is the thermodynamic cost, the flux comes from kinetics.",
+        "Comparing the energy per proton with the free energy of ATP without dividing by the number of protons per ATP, which is set by the c-ring stoichiometry."
+      ],
+      "topicIds": ["protein-machines-and-allostery"]
+    },
+    {
+      "id": "bio3-f-protein-machines-and-allostery-hill-cooperative-binding",
+      "name": "Hill equation: cooperative ligand binding",
+      "priority": "high",
+      "latex": "\\theta = \\frac{p_{\\mathrm{O}_{2}}^{n}}{P_{50}^{n} + p_{\\mathrm{O}_{2}}^{n}}",
+      "summary": "Computes the fraction of binding sites occupied by ligand (the saturation) from the ligand partial pressure for a cooperative binding curve, with n = 1 giving the non-cooperative hyperbola.",
+      "variables": [
+        {"symbol": "\\theta", "name": "fractional saturation", "unit": "1", "description": "Fraction of binding sites that carry the ligand."},
+        {"symbol": "p_{\\mathrm{O}_{2}}", "name": "oxygen partial pressure", "unit": "kPa", "description": "Partial pressure of the ligand, the concentration variable of the curve."},
+        {"symbol": "P_{50}", "name": "half-saturation pressure", "unit": "kPa", "description": "Ligand pressure at which theta = 0.5; the Bohr effect moves this number."},
+        {"symbol": "n", "name": "Hill coefficient", "unit": "1", "description": "Empirical measure of cooperativity, about 2.8 for haemoglobin and 1 for myoglobin."}
+      ],
+      "whenToUse": "For any cooperative binding curve: haemoglobin oxygenation, ligand binding to an oligomer, and reading a Bohr shift as a change in P50.",
+      "recognise": ["Hill equation or Hill coefficient", "fractional saturation, what fraction is bound", "cooperative or sigmoidal binding curve", "P50 or half saturation", "Bohr effect: low pH shifts the curve right, so P50 rises"],
+      "rearrangements": [
+        {"for": "p_{\\mathrm{O}_{2}}", "latex": "p_{\\mathrm{O}_{2}} = P_{50}\\left(\\frac{\\theta}{1-\\theta}\\right)^{1/n}", "note": "The ligand pressure needed for a stated saturation, the standard way to report a dissociation curve (P50, P90, P95)."},
+        {"for": "P_{50}", "latex": "P_{50} = p_{\\mathrm{O}_{2}}\\left(\\frac{1-\\theta}{\\theta}\\right)^{1/n}", "note": "The half-saturation pressure read off a curve; the Bohr effect is a change in P50, not in n."},
+        {"for": "the straight-line form", "latex": "\\ln\\frac{\\theta}{1-\\theta} = n\\ln\\frac{p_{\\mathrm{O}_{2}}}{P_{50}}", "note": "Log-log line whose slope is n and whose intercept gives P50; this is how the Hill coefficient is fitted."}
+      ],
+      "assumptions": [
+        "Equilibrium binding: the curve is a steady-state description and says nothing about the kinetics of the T to R transition.",
+        "n and P50 are constant over the range described; the Bohr effect shifts P50 and leaves n unchanged.",
+        "n is an empirical fit, not a structural count: it equals the number of sites only for perfectly independent, fully cooperative sites, so haemoglobin with 4 sites has n near 2.8.",
+        "The ligand is dilute, so free ligand equals total ligand."
+      ],
+      "workedExample": {
+        "question": "Human haemoglobin has P50 = 3.5 kPa and a Hill coefficient n = 2.8. What fraction of the O2 sites is saturated at pO2 = 7.0 kPa, and what pO2 gives 90% saturation?",
+        "steps": [
+          "Ratio: pO2/P50 = 7.0/3.5 = 2.0, and 2.0^2.8 = e^(2.8 x 0.693) = e^1.94 = 6.96.",
+          "Saturation: theta = 6.96/(6.96 + 1) = 0.874, so about 87% of the sites carry O2.",
+          "Inverted form for 90%: pO2 = P50 x (theta/(1-theta))^(1/n) = 3.5 x (0.90/0.10)^(1/2.8) = 3.5 x 9^0.357 = 3.5 x 2.19 = 7.67 kPa."
+        ],
+        "answer": "theta = 0.87 (87% saturated) at pO2 = 7.0 kPa; 90% saturation requires pO2 = 7.7 kPa."
+      },
+      "commonMistakes": [
+        "Reading n as the number of binding sites: haemoglobin has 4 sites but the fitted n is about 2.8, since the subunits are not independent.",
+        "Claiming myoglobin is cooperative: it is a single chain with n = 1 and a plain hyperbola.",
+        "Thinking the Bohr effect changes n or the number of haems: low pH stabilises the T state and raises P50.",
+        "Confusing P50 with the current partial pressure, or putting P50 into the place of pO2.",
+        "Explaining the low-pH shift as denaturation or as HbO+ competing for the site; neither is the mechanism."
+      ],
+      "topicIds": ["protein-machines-and-allostery"]
+    }
+  ]
+}

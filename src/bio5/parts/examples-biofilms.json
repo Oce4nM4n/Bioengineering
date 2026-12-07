@@ -1,0 +1,224 @@
+{
+  "examples": [
+    {
+      "id": "bio5-e-biofilms-1",
+      "category": "Diffusion-limited transport (depth versus time in a biofilm)",
+      "title": "How long a disinfectant takes to cross a 250 µm biofilm",
+      "difficulty": "medium",
+      "prompt": "A 250 µm thick Pseudomonas biofilm covers a silicone catheter. A small-molecule disinfectant has an effective diffusivity inside the EPS matrix of D = 4.0 × 10⁻¹⁰ m²/s. (a) How long does the disinfectant need to diffuse all the way through the biofilm? (b) How far into the biofilm has it diffused after 60 s? (c) By day 3 the biofilm is 500 µm thick: what is the diffusion time then? (d) The same layer in plain water has D = 1.0 × 10⁻⁹ m²/s: how much slower is diffusion in the biofilm, and what does that mean for the inside of the layer?",
+      "given": [
+        "Biofilm thickness L = 250 µm = 2.5 × 10⁻⁴ m",
+        "Diffusivity in the biofilm matrix D = 4.0 × 10⁻¹⁰ m²/s",
+        "Diffusivity in plain water D_water = 1.0 × 10⁻⁹ m²/s",
+        "Applied time t = 60 s",
+        "Thicker biofilm L = 500 µm = 5.0 × 10⁻⁴ m"
+      ],
+      "recognise": "The question gives a layer thickness and a diffusivity and asks 'how long', 'how deep' or 'how far' a solute gets. That is the random-walk scaling t ~ L²/D, not a reaction rate or a first-order decay.",
+      "concepts": [
+        "Diffusion is a random walk, so the crossing time scales with the square of the distance",
+        "The EPS matrix lowers the effective diffusivity below the value in water",
+        "Transport limitation explains slow inner growth and anoxic cores",
+        "The relation gives an order of magnitude, not an exact kinetic law"
+      ],
+      "steps": [
+        {
+          "text": "Put the thickness into SI units so it matches D in m²/s.",
+          "math": "L = 250\\,\\mu\\mathrm{m} = 2.5\\times10^{-4}\\,\\mathrm{m}"
+        },
+        {
+          "text": "Crossing time of a random walk over distance L: t ~ L²/D. This is the step that makes the answer quadratic, not linear, in thickness.",
+          "math": "t \\sim \\frac{L^{2}}{D} = \\frac{(2.5\\times10^{-4}\\,\\mathrm{m})^{2}}{4.0\\times10^{-10}\\,\\mathrm{m^{2}\\,s^{-1}}} = \\frac{6.25\\times10^{-8}\\,\\mathrm{m^{2}}}{4.0\\times10^{-10}\\,\\mathrm{m^{2}\\,s^{-1}}} \\approx 1.6\\times10^{2}\\,\\mathrm{s}"
+        },
+        {
+          "text": "Invert the relation to get the depth reached in a fixed time: L ~ √(Dt).",
+          "math": "L_{60} \\sim \\sqrt{Dt} = \\sqrt{4.0\\times10^{-10}\\times60}\\,\\mathrm{m} = \\sqrt{2.4\\times10^{-8}}\\,\\mathrm{m} \\approx 1.55\\times10^{-4}\\,\\mathrm{m} = 155\\,\\mu\\mathrm{m}"
+        },
+        {
+          "text": "For the thicker day-3 biofilm, square the new thickness and divide by the same D.",
+          "math": "t_{500} \\sim \\frac{(5.0\\times10^{-4}\\,\\mathrm{m})^{2}}{4.0\\times10^{-10}\\,\\mathrm{m^{2}\\,s^{-1}}} = \\frac{2.5\\times10^{-7}}{4.0\\times10^{-10}}\\,\\mathrm{s} = 6.25\\times10^{2}\\,\\mathrm{s}"
+        },
+        {
+          "text": "Repeat for plain water: the matrix penalty is the ratio of the two times, which is also the inverse ratio of the diffusivities.",
+          "math": "t_{\\mathrm{water}} \\sim \\frac{6.25\\times10^{-8}}{1.0\\times10^{-9}}\\,\\mathrm{s} = 62.5\\,\\mathrm{s};\\quad \\frac{t_{250}}{t_{\\mathrm{water}}} = \\frac{D_{\\mathrm{water}}}{D} = \\frac{1.0\\times10^{-9}}{4.0\\times10^{-10}} = 2.5"
+        },
+        {
+          "text": "Report: the disinfectant needs minutes, not seconds, to reach the base of the layer, and in 60 s it has reached only part of the way in.",
+          "math": "t_{250} \\approx 1.6\\times10^{2}\\,\\mathrm{s}\\;(2.6\\,\\mathrm{min}),\\quad L_{60} \\approx 155\\,\\mu\\mathrm{m} < 250\\,\\mu\\mathrm{m},\\quad t_{500} \\approx 6.3\\times10^{2}\\,\\mathrm{s},\\quad \\text{matrix penalty} = 2.5"
+        }
+      ],
+      "answer": "t ≈ 1.6 × 10² s (≈2.6 min) to cross 250 µm; ≈155 µm penetrated in 60 s, i.e. not the full thickness; ≈6.3 × 10² s (≈10 min) for a 500 µm layer; diffusion in the biofilm is 2.5× slower than in plain water.",
+      "units": "s for the diffusion times, µm for the penetration depth, dimensionless for the ratio",
+      "verification": [
+        "Units multiply out: L²/D = m²/(m² s⁻¹) = s.",
+        "Back-substitution: √(D·t) = √(4.0 × 10⁻¹⁰ × 156.25) m = 2.5 × 10⁻⁴ m = 250 µm, the stated thickness.",
+        "Quadratic check: doubling the thickness from 250 to 500 µm multiplies the time by exactly 4 (156 s → 625 s), as L² requires.",
+        "Order of magnitude: 156 s in the matrix against 63 s in water is the expected penalty for a hydrated EPS gel, and the 60 s depth (155 µm) is smaller than the layer, so the base is not reached."
+      ],
+      "commonMistakes": [
+        "Writing t ~ L/D instead of L²/D; that underestimates the crossing time by a factor of 250 and loses the quadratic scaling.",
+        "Mixing units: leaving L in µm while D is in m²/s is wrong by 10⁶.",
+        "Presenting the scaling as an exact number; it ignores uptake along the path.",
+        "Using the diffusivity of water for the matrix, or reading the matrix effect as killing cells rather than slowing transport."
+      ],
+      "alternatives": [
+        "Solve for the diffusivity instead of the time: D ~ L²/t = (2.5 × 10⁻⁴)²/156.25 = 4.0 × 10⁻¹⁰ m²/s, which reproduces the given value.",
+        "For (b) set L = 250 µm and ask what time gives that depth; it is the same expression t ~ L²/D with L and t swapped."
+      ],
+      "topicIds": ["biofilms"],
+      "formulaIds": ["bio5-f-biofilms-diffusion-time"]
+    },
+    {
+      "id": "bio5-e-biofilms-2",
+      "category": "Kill-curve and log-reduction analysis",
+      "title": "Log reduction, survivor numbers and regrowth on an antibiotic kill curve",
+      "difficulty": "medium",
+      "prompt": "A biofilm of one bacterial species is exposed to an antibiotic and the viable count is followed as log₁₀(CFU/mL). It starts at 7.6 at t = 0, falls to 6.4 after 30 min and reaches a minimum of 5.10 at t = 4 h, when the antibiotic is removed; the bulk count then recovers to 6.90 by t = 12 h. Single-cell imaging of 48 lineages shows that 11 regrow after the drug is removed. (a) What is the largest log reduction achieved, and what fold reduction in viable cells is that? (b) How many viable cells per mL are present at the start and at the minimum? (c) How large a fraction of the survivors regrew, and by what fold did the bulk count increase after removal? (d) Is this population resistant or tolerant, and why does the bulk curve hide the difference?",
+      "given": [
+        "log₁₀(CFU/mL) = 7.6 at t = 0",
+        "log₁₀(CFU/mL) = 6.4 at t = 30 min",
+        "log₁₀(CFU/mL) = 5.10 at t = 4 h, when the antibiotic is removed",
+        "log₁₀(CFU/mL) = 6.90 at t = 12 h",
+        "48 individual lineages imaged, 11 of them regrew after removal",
+        "Sample volume 1 mL"
+      ],
+      "recognise": "Two readings on a log₁₀(CFU) axis plus a question about 'orders of magnitude', 'log reduction' or 'fold reduction'. The answer is a difference of logs, never a difference of counts.",
+      "concepts": [
+        "Log reduction = difference of two log₁₀ readings; fold reduction = 10^Δ",
+        "A log-axis value is a power of ten, not a count",
+        "Biphasic killing leaves a persister plateau at the minimum",
+        "Regrowth after drug removal indicates tolerance (physiological), not genetic resistance"
+      ],
+      "steps": [
+        {
+          "text": "Find the largest drop: compare the drop at 30 min with the drop at the 4 h minimum.",
+          "math": "\\Delta_{30} = 7.6 - 6.4 = 1.20;\\quad \\Delta_{4h} = 7.6 - 5.10 = 2.50 \\Rightarrow \\Delta_{\\max} = 2.50"
+        },
+        {
+          "text": "Convert log units into a fold reduction with 10^Δ.",
+          "math": "\\frac{N_0}{N_{\\min}} = 10^{\\Delta_{\\max}} = 10^{2.50} \\approx 3.16\\times10^{2} \\approx 316"
+        },
+        {
+          "text": "Turn the two log readings into actual counts (1 mL samples, so CFU/mL is the count).",
+          "math": "N_0 = 10^{7.6} = 3.98\\times10^{7}\\,\\mathrm{CFU/mL};\\quad N_{\\min} = 10^{5.10} = 1.26\\times10^{5}\\,\\mathrm{CFU/mL}"
+        },
+        {
+          "text": "Fraction of the survivors that regrew, from the single-cell data.",
+          "math": "f_{\\mathrm{regrow}} = \\frac{11}{48} = 0.229 \\approx 23\\%"
+        },
+        {
+          "text": "Bulk recovery after the antibiotic is removed, again as a difference of logs and then a fold.",
+          "math": "\\Delta_{\\mathrm{rec}} = 6.90 - 5.10 = 1.80;\\quad 10^{1.80} \\approx 63\\text{-fold}"
+        },
+        {
+          "text": "Interpretation: only a minority of the persisters regrew, so the recovery is growth of surviving cells rather than a resistant sub-population, and the bulk average flattens over them.",
+          "math": "N_{\\mathrm{regrow}} = 0.229\\times1.26\\times10^{5} = 2.9\\times10^{4}\\,\\mathrm{CFU/mL}"
+        },
+        {
+          "text": "Collect the results.",
+          "math": "\\Delta_{\\max} = 2.50\\;(\\approx316\\text{-fold}),\\quad N_0 = 3.98\\times10^{7},\\quad N_{\\min} = 1.26\\times10^{5}\\,\\mathrm{CFU/mL},\\quad f_{\\mathrm{regrow}} \\approx 23\\%,\\quad \\text{bulk recovery} \\approx 63\\text{-fold}"
+        }
+      ],
+      "answer": "Largest log reduction 2.50 log units ≈ 3.2 × 10²-fold (≈316-fold); the count falls from 3.98 × 10⁷ to 1.26 × 10⁵ CFU/mL; 23% (11 of 48) of the lineages regrew and the bulk count rose 1.80 log (≈63-fold) after removal; the population is tolerant, not resistant.",
+      "units": "log₁₀ units and CFU/mL; fold reductions are dimensionless",
+      "verification": [
+        "Back-substitution: 3.98 × 10⁷ × 10⁻²·⁵⁰ = 1.26 × 10⁵ CFU/mL, which reproduces 10⁵·¹⁰.",
+        "Ratio check: 3.98 × 10⁷ / 1.26 × 10⁵ = 316 = 10²·⁵⁰, the same number as the fold reduction.",
+        "Order of magnitude: 1.26 × 10⁵ CFU/mL is far above a plating detection limit (~10 CFU/mL) but 300-fold below the start, i.e. a persister plateau rather than sterility.",
+        "Growth-rate check: with only 23% of lineages regrowing, a 63-fold bulk recovery in 8 h means each regrowing lineage multiplied by ≈ 63/0.23 ≈ 270-fold, about 8 doublings (doubling time ≈ 1 h), a plausible bacterial rate.",
+        "Units: 10^log multiplied by the 1 mL sample volume gives CFU/mL directly."
+      ],
+      "commonMistakes": [
+        "Subtracting counts instead of logs: 7.6 − 5.10 is only allowed because both are already log values, and 7.6 does not mean 7.6 cells.",
+        "Reading the 30-min point as the maximum reduction; the minimum at 4 h gives the larger Δ.",
+        "Calling the 2.5-log drop 'antibiotic resistance'; regrowth of a minority after drug removal shows tolerance.",
+        "Assuming the whole population died because the bulk curve fell; 1.26 × 10⁵ CFU/mL of persisters remain.",
+        "Quoting the fold reduction as 2.5-fold instead of 10²·⁵ ≈ 316-fold."
+      ],
+      "alternatives": [
+        "Convert to counts first and take the ratio: 10⁷·⁶/10⁵·¹⁰ = 10²·⁵⁰, the same answer without subtracting logs.",
+        "Work forward from the minimum with N = N_min × 10^Δ instead of backward from N_0."
+      ],
+      "topicIds": ["biofilms"],
+      "formulaIds": ["bio5-f-biofilms-log-reduction"]
+    },
+    {
+      "id": "bio5-e-biofilms-3",
+      "category": "MIC corrosion-cell stoichiometry",
+      "title": "How much iron a sulphate-reducing biofilm dissolves",
+      "difficulty": "hard",
+      "prompt": "A steel pipeline coupon with 10 cm² of exposed area is colonised by a sulphate-reducing biofilm. Over 24 h the biofilm reduces 0.100 mmol of sulphate at the metal interface, and the protons needed at the cathode are supplied by water dissociation in the biofilm. (a) How many electrons pass through the metal per hour? (b) How much iron dissolves at the anode over the 24 h, in mmol and in mg? (c) How much H₂S and how much FeS are formed, and how much Fe²⁺ is left in solution? (d) How much H₂ would the cathode make in 24 h if all the electrons went to proton reduction instead of to sulphate reduction? (e) Convert the iron loss into an average thickness of metal lost per year and judge whether it is a plausible MIC pit rate.",
+      "given": [
+        "Sulphate reduced by the SRB biofilm: 0.100 mmol SO₄²⁻ per 24 h",
+        "Exposed area of the coupon: 10 cm²",
+        "M(Fe) = 55.85 g/mol and M(FeS) = 55.85 + 32.07 = 87.92 g/mol",
+        "Density of iron: 7.87 g/cm³",
+        "24 h = 1 day"
+      ],
+      "recognise": "Microbially influenced corrosion of iron: an SRB biofilm on a metal surface, an anode and a cathode on the same piece of metal, an FeS layer behind the pits. The bookkeeping is done with electrons: how many the anode releases and the cathode consumes.",
+      "concepts": [
+        "The corrosion cell splits anodic Fe dissolution from cathodic proton reduction on the same surface",
+        "Electron balance: 8 e⁻ per sulphate reduced and 8 e⁻ per 4 Fe dissolved",
+        "SRB-made H₂S precipitates Fe²⁺ as the FeS layer",
+        "Protons for the cathode come from water dissociation inside the biofilm",
+        "A coupon-averaged loss understates the depth of individual pits"
+      ],
+      "steps": [
+        {
+          "text": "Balance the SRB half-reaction and count the electrons: reducing one sulphate consumes 8 electrons.",
+          "math": "\\mathrm{SO_4^{2-}} + 10\\mathrm{H^+} + 8e^- \\rightarrow \\mathrm{H_2S} + 4\\mathrm{H_2O};\\quad n_{e^-} = 8\\times0.100 = 0.800\\,\\mathrm{mmol}\\ e^-\\text{ in}\\ 24\\,\\mathrm{h}"
+        },
+        {
+          "text": "The anode supplies those electrons: 4 Fe release 8 electrons, i.e. 2 electrons per Fe.",
+          "math": "4\\mathrm{Fe} \\rightarrow 4\\mathrm{Fe^{2+}} + 8e^-;\\quad n_{\\mathrm{Fe}} = \\frac{4}{8}\\times0.800 = 0.400\\,\\mathrm{mmol}"
+        },
+        {
+          "text": "Convert to mass with M(Fe) = 55.85 g/mol, remembering that mmol × g/mol = mg.",
+          "math": "m_{\\mathrm{Fe}} = 0.400\\,\\mathrm{mmol}\\times55.85\\,\\mathrm{mg\\,mmol^{-1}} = 22.3\\,\\mathrm{mg}"
+        },
+        {
+          "text": "Each reduced sulphate gives one H₂S, and one H₂S precipitates one Fe²⁺ as FeS; H₂S is the limiting partner because Fe²⁺ is in excess.",
+          "math": "n_{\\mathrm{H_2S}} = 0.100\\,\\mathrm{mmol};\\quad \\mathrm{Fe^{2+}} + \\mathrm{H_2S} \\rightarrow \\mathrm{FeS} + 2\\mathrm{H^+};\\quad n_{\\mathrm{FeS}} = 0.100\\,\\mathrm{mmol}"
+        },
+        {
+          "text": "Mass of the sulfide layer and the iron left behind in solution.",
+          "math": "m_{\\mathrm{FeS}} = 0.100\\times87.92 = 8.79\\,\\mathrm{mg};\\quad n_{\\mathrm{Fe^{2+}\\text{ left}}} = 0.400 - 0.100 = 0.300\\,\\mathrm{mmol}"
+        },
+        {
+          "text": "If the electrons went to protons instead: 8 H⁺ + 8 e⁻ gives 4 H₂, i.e. 2 electrons per H₂, and the protons come from water dissociation.",
+          "math": "n_{\\mathrm{H_2}} = \\frac{4}{8}\\times0.800 = 0.400\\,\\mathrm{mmol};\\quad n_{\\mathrm{H^+}} = 8\\times0.100 = 0.800\\,\\mathrm{mmol}\\text{ (from }8\\mathrm{H_2O} \\rightarrow 8\\mathrm{OH^-} + 8\\mathrm{H^+}\\text{)}"
+        },
+        {
+          "text": "Convert the mass loss into a depth of metal: divide by the area, by the time and by the density.",
+          "math": "\\frac{22.34\\,\\mathrm{mg}}{10\\,\\mathrm{cm^{2}}} = 2.234\\,\\mathrm{mg\\,cm^{-2}\\,day^{-1}} = 0.815\\,\\mathrm{g\\,cm^{-2}\\,yr^{-1}};\\quad \\delta = \\frac{0.815\\,\\mathrm{g\\,cm^{-2}}}{7.87\\,\\mathrm{g\\,cm^{-3}}} = 0.104\\,\\mathrm{cm\\,yr^{-1}} = 1.0\\,\\mathrm{mm\\,yr^{-1}}"
+        },
+        {
+          "text": "Collect the results.",
+          "math": "n_{e^-} = 0.800\\,\\mathrm{mmol}\\text{ per}\\ 24\\,\\mathrm{h},\\quad n_{\\mathrm{Fe}} = 0.400\\,\\mathrm{mmol} = 22.3\\,\\mathrm{mg},\\quad n_{\\mathrm{H_2S}} = n_{\\mathrm{FeS}} = 0.100\\,\\mathrm{mmol}\\;(8.79\\,\\mathrm{mg}),\\quad n_{\\mathrm{Fe^{2+}\\text{ left}}} = 0.300\\,\\mathrm{mmol},\\quad n_{\\mathrm{H_2}} = 0.400\\,\\mathrm{mmol},\\quad \\delta \\approx 1.0\\,\\mathrm{mm\\,yr^{-1}}"
+        }
+      ],
+      "answer": "0.800 mmol e⁻ per 24 h (0.033 mmol h⁻¹); 0.400 mmol Fe dissolves = 22.3 mg; 0.100 mmol H₂S and 0.100 mmol FeS (8.79 mg) form and 0.300 mmol Fe²⁺ stays in solution; 0.400 mmol H₂ would form if all electrons went to proton reduction; the loss equals ≈1.0 mm of metal per year averaged over the 10 cm² coupon, a realistic MIC pit rate.",
+      "units": "mmol and mg of substance; mm per year for the metal thickness",
+      "verification": [
+        "Electron balance: the anode releases 0.400 mmol Fe × 2 e⁻ per Fe = 0.800 mmol e⁻, exactly what the sulphate-reducing cathode consumes.",
+        "Charge balance on the corrosion cell 4Fe + 8H⁺ → 4Fe²⁺ + 4H₂: 0.400 mmol Fe needs 0.800 mmol H⁺ and yields 0.400 mmol H₂, matching (d).",
+        "Iron mass balance: 0.400 mmol Fe²⁺ made = 0.100 mmol in FeS + 0.300 mmol in solution.",
+        "Independent mass route: Fe in the FeS = 0.100 × 55.85 = 5.59 mg and Fe left in solution = 0.300 × 55.85 = 16.8 mg; total 22.3 mg, the same as step 3.",
+        "Order of magnitude: 1.0 mm/yr of coupon-averaged metal loss is realistic for actively pitting MIC, and the average hides the fact that individual pits are deeper.",
+        "Units multiply out: mmol × mg/mmol = mg, and g/cm² ÷ g/cm³ = cm."
+      ],
+      "commonMistakes": [
+        "Counting 1 electron per Fe instead of 2 (Fe → Fe²⁺ + 2e⁻), which halves the iron dissolved.",
+        "Assuming all the Fe²⁺ becomes FeS; only one H₂S is available per sulphate, so most Fe²⁺ stays in solution.",
+        "Writing oxygen reduction at the cathode; under an anaerobic SRB biofilm the cathodic reactions are proton reduction and sulphate reduction.",
+        "Forgetting the H₂S link: without SRB-made H₂S no sulfide layer forms on the metal.",
+        "Reporting a mass without converting it to a rate or a depth: mmol per 24 h is not a corrosion rate."
+      ],
+      "alternatives": [
+        "Work from the sulfur balance: each FeS carries one S and all the reduced sulphate ends up as FeS (0.100 mmol S → 0.100 mmol FeS), closing the calculation independently of the electron balance.",
+        "Use the overall corrosion-cell reaction 4Fe + 8H⁺ → 4Fe²⁺ + 4H₂ for the anode/cathode part and add the SRB and precipitation steps separately."
+      ],
+      "topicIds": ["biofilms"],
+      "formulaIds": ["bio5-f-biofilms-mic-corrosion-cell"]
+    }
+  ]
+}

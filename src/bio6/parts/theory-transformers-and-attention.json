@@ -1,0 +1,107 @@
+{
+  "theory": [
+    {
+      "topicId": "transformers-and-attention",
+      "title": "Transformers and the role of attention",
+      "blocks": [
+        {
+          "type": "p",
+          "html": "The paper on the slide is Vaswani et al. (2017), <em>Attention Is All You Need</em> — the origin of the Transformer, and the architecture behind essentially every large protein model since. It arrives in this module straight after AlphaFold2's ≈87 GDT at CASP14 (p-058): the CASP slides explain why we want a machine-learning model of sequences at all, and the Transformer is that model. Where the recurrent network on the architecture slide (p-034) read DNA one base at a time, the Transformer drops recurrence entirely — every position of the sequence is processed in parallel, and the only thing that preserves the order of the sequence is a positional vector added to each embedding."
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox=\"0 0 640 470\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Transformer encoder-decoder flowchart\" style=\"max-width:100%;height:auto\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"#777\"/></marker></defs><style>.b{stroke-width:1.2}.mha{fill:#f7d774;stroke:#c9a227}.an{fill:#cfe9c6;stroke:#4e9b52}.ff{fill:#bcd7f0;stroke:#4b8fc4}.em{fill:#f3c9d6;stroke:#c4628a}.hd{fill:#ded0ee;stroke:#7b5aa6}.ou{fill:#fff;stroke:#666}.t{font-family:system-ui,sans-serif;font-size:11px;fill:#111}.sm{font-size:10px}.xs{font-size:9px}.a{fill:none;stroke:#777;stroke-width:1.1}</style><g class=\"a\" marker-end=\"url(#ar)\"><path d=\"M150,456V206\"/><path d=\"M480,456V8\"/><path d=\"M250,223H320V263H376\"/></g><g class=\"a\" marker-end=\"url(#ar)\"><path d=\"M46,356C22,356 22,303 46,303\"/><path d=\"M46,276C22,276 22,223 46,223\"/><path d=\"M584,356C612,356 612,303 584,303\"/><path d=\"M584,276C612,276 612,223 584,223\"/><path d=\"M584,196C612,196 612,143 584,143\"/></g><g class=\"b\"><rect class=\"em\" x=\"50\" y=\"430\" width=\"200\" height=\"26\" rx=\"4\"/><rect class=\"em\" x=\"50\" y=\"390\" width=\"200\" height=\"26\" rx=\"4\"/><rect class=\"mha\" x=\"50\" y=\"330\" width=\"200\" height=\"26\" rx=\"4\"/><rect class=\"an\" x=\"50\" y=\"290\" width=\"200\" height=\"26\" rx=\"4\"/><rect class=\"ff\" x=\"50\" y=\"250\" width=\"200\" height=\"26\" rx=\"4\"/><rect class=\"an\" x=\"50\" y=\"210\" width=\"200\" height=\"26\" rx=\"4\"/><rect class=\"em\" x=\"380\" y=\"430\" width=\"200\" height=\"26\" rx=\"4\"/><rect class=\"em\" x=\"380\" y=\"390\" width=\"200\" height=\"26\" rx=\"4\"/><rect class=\"mha\" x=\"380\" y=\"330\" width=\"200\" height=\"26\" rx=\"4\"/><rect class=\"an\" x=\"380\" y=\"290\" width=\"200\" height=\"26\" rx=\"4\"/><rect class=\"mha\" x=\"380\" y=\"250\" width=\"200\" height=\"26\" rx=\"4\"/><rect class=\"an\" x=\"380\" y=\"210\" width=\"200\" height=\"26\" rx=\"4\"/><rect class=\"ff\" x=\"380\" y=\"170\" width=\"200\" height=\"26\" rx=\"4\"/><rect class=\"an\" x=\"380\" y=\"130\" width=\"200\" height=\"26\" rx=\"4\"/><rect class=\"hd\" x=\"380\" y=\"90\" width=\"200\" height=\"26\" rx=\"4\"/><rect class=\"hd\" x=\"380\" y=\"50\" width=\"200\" height=\"26\" rx=\"4\"/><rect class=\"ou\" x=\"380\" y=\"10\" width=\"200\" height=\"26\" rx=\"4\"/></g><g class=\"t\" text-anchor=\"middle\"><text x=\"150\" y=\"447\">Input Embedding</text><text class=\"sm\" x=\"112\" y=\"407\" text-anchor=\"start\">Positional Encoding</text><text x=\"150\" y=\"347\">Multi-Head Attention</text><text x=\"150\" y=\"307\">Add & Norm</text><text x=\"150\" y=\"267\">Feed Forward</text><text x=\"150\" y=\"227\">Add & Norm</text><text class=\"sm\" x=\"480\" y=\"447\">Output Embedding (shifted right)</text><text class=\"sm\" x=\"442\" y=\"407\" text-anchor=\"start\">Positional Encoding</text><text class=\"sm\" x=\"480\" y=\"341\">Multi-Head Attention</text><text class=\"xs\" x=\"480\" y=\"352\">(masked)</text><text x=\"480\" y=\"307\">Add & Norm</text><text x=\"480\" y=\"267\">Multi-Head Attention</text><text x=\"480\" y=\"227\">Add & Norm</text><text x=\"480\" y=\"187\">Feed Forward</text><text x=\"480\" y=\"147\">Add & Norm</text><text x=\"480\" y=\"107\">Linear</text><text x=\"480\" y=\"67\">Softmax</text><text x=\"480\" y=\"27\">Output Probabilities</text></g><g class=\"a\"><path d=\"M64,403q7,-8 14,0t14,0t14,0\"/><path d=\"M394,403q7,-8 14,0t14,0t14,0\"/></g><g class=\"t sm\" text-anchor=\"middle\"><text x=\"262\" y=\"280\">N×</text><text x=\"366\" y=\"240\">N×</text><text x=\"256\" y=\"216\" text-anchor=\"start\">K, V</text></g></svg>",
+          "caption": "Figure 1 from Attention Is All You Need as shown on p-060: bottom-to-top encoder (left) and decoder (right) stacks, colour-coded yellow = Multi-Head Attention, blue = Feed Forward, green = Add & Norm, pink = Input/Output Embedding, purple = Linear and Softmax. The horizontal arrow carries the encoder output into the decoder's second attention sub-layer as keys and values; the curved arcs are the residual skips; N× marks the repeated stack."
+        },
+        {
+          "type": "p",
+          "html": "Attention is a learned soft lookup. Every position turns its own embedding into three vectors: a <strong>query</strong> q (what am I looking for), a <strong>key</strong> k (what do I offer) and a <strong>value</strong> v (what do I pass on). A query is compared with every key by a dot product; those comparison scores are turned into weights by a softmax, so the weights are positive and sum to 1 over all keys; each value is scaled by its weight, and the weighted sum of the values is returned. The output at a position is therefore a convex combination of the values at every position, with the mixing pattern decided by how well the query matched each key — and because every step is differentiable, that pattern is learned from data instead of being programmed."
+        },
+        {
+          "type": "equation",
+          "latex": "\\mathrm{Attention}(Q,K,V)=\\mathrm{softmax}\\!\\left(\\frac{QK^{\\top}}{\\sqrt{d_k}}\\right)V",
+          "caption": "Scaled dot-product attention: the softmax turns query-key compatibility into weights summing to one over the keys, and those weights mix the values."
+        },
+        {
+          "type": "p",
+          "html": "Two details in that formula are there for a reason. The dot product of two d_k-dimensional vectors whose entries have mean 0 and variance 1 has mean 0 and variance d_k, so its typical size grows like √d_k; dividing by √d_k puts the logits back at unit scale, which stops the softmax from saturating (one key taking all the mass) and keeps the gradients alive. The softmax is what turns a score into a soft selection: it is the differentiable stand-in for an argmax, and because the weights sum to 1 the result is a weighted average — the same kind of object as the pooling operation on the CNN slide (p-034), except that the pooling pattern is learned per position rather than fixed."
+        },
+        {
+          "type": "equation",
+          "latex": "\\mathrm{MultiHead}(Q,K,V)=\\mathrm{Concat}(\\mathrm{head}_1,\\ldots,\\mathrm{head}_h)W^O,\\qquad \\mathrm{head}_i=\\mathrm{Attention}(QW_i^Q,KW_i^K,VW_i^V)",
+          "caption": "Each head is a separate scaled dot-product attention on a d_model/h projection; the heads are concatenated and mixed by W^O."
+        },
+        {
+          "type": "list",
+          "title": "Inside one encoder layer (repeated N×)",
+          "items": [
+            "Multi-Head Attention (yellow): every position attends to every other position of the same sequence — the only sub-layer that moves information between positions.",
+            "Add & Norm (green): LayerNorm(x + Sublayer(x)); the residual skip (the curved arc in Figure 1) gives the gradient a short path back to the embedding, and layer normalisation re-centres and rescales the sum.",
+            "Feed Forward (blue): FFN(x) = max(0, xW₁ + b₁)W₂ + b₂, applied independently at each position — it mixes features within a position, never between positions.",
+            "Add & Norm (green) again, and then the whole layer is stacked N× (the N× marker on both stacks in Figure 1)."
+          ]
+        },
+        {
+          "type": "p",
+          "html": "Attention has no idea where it is: the operation is permutation-equivariant, so a sequence and a shuffled copy of it give the same output up to the same shuffle. That is fatal for sequences whose meaning depends on order. The fix is to <em>add</em>, not to learn, a positional vector: PE(pos) is added element-wise to the embedding of the token at that position. The paper uses a fixed sinusoid whose wavelength grows by a factor of 10000 for each pair of dimensions, so the encoding is unique for every position and lets the model see position differences as well as absolute positions."
+        },
+        {
+          "type": "equation",
+          "latex": "\\mathrm{PE}(pos,2i)=\\sin\\!\\left(pos\\,/\\,10000^{\\,2i/d_{model}}\\right),\\qquad \\mathrm{PE}(pos,2i+1)=\\cos\\!\\left(pos\\,/\\,10000^{\\,2i/d_{model}}\\right)",
+          "caption": "Sinusoidal positional encoding, added element-wise to the token embedding; the wavelengths form a geometric progression, so every position has a unique signature."
+        },
+        {
+          "type": "p",
+          "html": "The decoder (right column, Figure 1) receives <em>Outputs (shifted right)</em>: the target sequence with one position inserted at the front, so every position is predicted from the ones before it. Its first attention sub-layer is the encoder's self-attention, but with a causal mask — the logits of every future position are set to −∞ before the softmax, so position j sees only positions ≤ j and the model can never peek at the answer it is asked to produce. Its second attention sub-layer is the cross-attention: queries from the decoder, keys and values from the encoder output — the horizontal arrow in Figure 1 — so the decoder can look up in the encoded input sequence. At the top of the stack, Linear → Softmax is a fixed projection to vocabulary size followed by a softmax, giving output probabilities; cross-entropy against those probabilities is the training loss. Because the targets are shifted, the whole decoder is trained in parallel over all positions rather than one token at a time."
+        },
+        {
+          "type": "table",
+          "head": ["Sub-layer", "Queries from", "Keys & values from", "What it does"],
+          "rows": [
+            ["Encoder self-attention", "input embeddings + positions", "the same input sequence", "every residue sees every residue of the input"],
+            ["Decoder self-attention", "shifted-right output embeddings", "the same output sequence, positions > j masked", "no peeking at the answer"],
+            ["Decoder cross-attention", "the decoder states", "the encoder output (the horizontal arrow)", "conditions the output on the input sequence"],
+            ["Linear → Softmax", "the top decoder state", "a fixed projection", "probability distribution over the vocabulary"]
+          ],
+          "caption": "The three attention operations of Figure 1 and the output head."
+        },
+        {
+          "type": "quote",
+          "html": "The Transformer allows for significantly more parallelization, and can reach a new state of the art in translation quality after being trained for as little as twelve hours on eight P100 GPUs.",
+          "cite": "Vaswani et al. (2017), abstract — as printed on slide p-060"
+        },
+        {
+          "type": "p",
+          "html": "<strong>Why this suits protein sequences.</strong> A residue's meaning depends on residues far away in the chain — a disulfide bridge to a cysteine 40 positions back, a motif borrowed from another domain — and self-attention is exactly a learned, content-dependent way to connect distant positions, which is the lecture's stated answer to the poll question Transformer architectures are well-suited to protein sequences because they …. What attention does not do is encode the physics of folding: it learns statistical regularities of the training set. The payoff in the paper's own terms, printed in the abstract on the slide: training time cut from 12 hours on 8 GPUs to 0.5 hours on 8 GPUs; 28.4 BLEU and 41.8 BLEU on WMT 2014 English-to-German; more than 2 BLEU better than the previous best results, including ensembles; and 41.8 BLEU on English-to-French after 3.5 days of training on eight GPUs."
+        },
+        {
+          "type": "p",
+          "html": "The next stretch of the module turns that ability into biology: the codon lookup table turns a nucleotide string into a protein string (sequence in, structure out), the AlphaFold database holds predictions for ~200 million proteins, and the poll slides in the next batch (p-070/p-071) ask again why transformer architectures suit protein sequences. The Transformer is the shared engine underneath that story — an encoder turns a sequence into learned representations, and a representation is what every structure-prediction and design model downstream consumes."
+        },
+        {
+          "type": "note",
+          "title": "Takeaway",
+          "variant": "key",
+          "html": "Attention is a learned soft lookup: each position asks a query, scores every key, and returns the softmax-weighted average of the values. The Transformer stacks that lookup N times and adds a positional vector so that order survives; in the encoder-decoder version the decoder's second attention layer is where the encoder's output is injected."
+        },
+        {
+          "type": "note",
+          "title": "Classic errors",
+          "variant": "mistake",
+          "html": "(1) Calling the decoder's second attention layer self-attention — its queries come from the decoder but its keys and values come from the encoder. (2) Forgetting that the decoder's first attention layer is causally masked, so position j sees only positions ≤ j. (3) Thinking the attention weights are trained parameters — they are recomputed from the data by the softmax and never stored. (4) Leaving out the positional encoding and assuming the model can infer order — it cannot, attention is permutation-equivariant. (5) Reading the softmax as normalising over the values rather than over the keys."
+        },
+        {
+          "type": "note",
+          "title": "What the examiner asks",
+          "variant": "exam",
+          "html": "Expect: (a) the poll Transformer architectures are well-suited to protein sequences because they: with intended answer B, learn contextual relationships between distant sequence positions — not A (they do not shorten sequences), not C (they do not encode thermodynamic folding rules), not D (they need more parameters than recurrent networks, not fewer); (b) a traced path through Figure 1: token → embedding + positional encoding → encoder self-attention → encoder output → decoder cross-attention → Linear → Softmax; (c) why the dot product is divided by √d_k and what breaks without it; (d) the abstract's numbers: 12 h on 8 GPUs cut to 0.5 h, 28.4 and 41.8 BLEU on WMT 2014 En→De, over 2 BLEU above the previous best including ensembles, 41.8 BLEU on En→Fr after 3.5 days on eight GPUs."
+        },
+        {
+          "type": "details",
+          "title": "Deeper: the assumptions behind the equations, and what attention costs",
+          "html": "<p><strong>What the equations assume.</strong> (1) <em>Independent positions.</em> Self-attention makes no use of the order of the sequence; the order information lives entirely in the added positional vector, which is why the same machinery serves nucleotides, amino acids and words alike. (2) <em>Fixed-width vectors.</em> Every token is embedded as d_model numbers, d_model must divide by h (the number of heads), and each head works in d_k = d_model/h dimensions, so the √d_k correction is the same size for every head. (3) <em>Unit-scale inputs.</em> Layer normalisation after every residual sum keeps the activations in the range where the softmax logits do not saturate; dropout is applied to the attention weights and to the feed-forward output. (4) <em>A mask is −∞ before the softmax</em>, not a zero weight afterwards: setting a masked logit to −∞ sends its weight to exactly 0 while leaving the remaining weights normalised.</p><p><strong>Cost and scaling.</strong> One attention layer on a sequence of length n costs O(n²d_model) in time and memory, against O(nd_model²) for a recurrent layer — quadratic in sequence length instead of linear, but with no sequential dependency between positions, so the whole sequence becomes one batched matrix multiplication on the GPU. For sentences (tens of tokens) that is free; for a whole protein (hundreds of residues) the quadratic term starts to bite, which is why protein models that scale to long chains combine attention with local windows and pairwise representations. The paper's proof of concept is translation; the same architecture, encoder-only, becomes the basis of protein language models.</p>"
+        }
+      ]
+    }
+  ]
+}

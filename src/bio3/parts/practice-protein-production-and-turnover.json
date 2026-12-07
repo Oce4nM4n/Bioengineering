@@ -1,0 +1,142 @@
+{
+  "practice": [
+    {
+      "id": "bio3-q-protein-production-and-turnover-1",
+      "question": "In solid-phase chemical peptide synthesis every amino-acid coupling step succeeds 99.5% of the time, independently of the other steps. You want at least 90% of the crude material to be the correct full-length peptide. (a) How many couplings, and therefore how many residues, can the longest acceptable peptide have? (b) How many distinct peptide species can in principle be present in the final mixture?",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "(a) 21 couplings, i.e. a 22-residue peptide, of which 90.01% is correct full-length product (0.995^21 = 0.9001). (b) 2^21 = 2 097 152, about 2.1 x 10^6 distinct peptide species.",
+      "solutionSteps": [
+        {
+          "text": "Independent step yields multiply, so the fraction of correct full-length product after n couplings is Y = (0.995)^n; take logarithms and keep the strict inequality.",
+          "math": "Y = (0.995)^{\\,n}, \\qquad n < \\frac{\\ln 0.90}{\\ln 0.995} = \\frac{-0.10536}{-0.0050125} = 21.02"
+        },
+        {
+          "text": "n must be an integer, so take the largest n below 21.02 and check that 21 passes while 22 fails.",
+          "math": "0.995^{21} = 0.9001 > 0.90, \\qquad 0.995^{22} = 0.8956 < 0.90 \\;\\Rightarrow\\; n_{\\max} = 21"
+        },
+        {
+          "text": "Each coupling forms one peptide bond, so n couplings give n + 1 residues in the chain.",
+          "math": "n_{\\mathrm{residues}} = n + 1 = 22"
+        },
+        {
+          "text": "At every coupling a growing chain either takes up the amino acid or does not, so distinct chains double per step and the flask holds 2^n species.",
+          "math": "N_{\\mathrm{species}} = 2^{21} = 2\\,097\\,152 \\approx 2.1 \\times 10^{6}"
+        }
+      ],
+      "note": "The trap is adding the per-step losses (21 x 0.5% = 10.5% lost, i.e. 89.5% correct) instead of multiplying them: the true loss is 1 - 0.9001 = 9.99%. Second trap: 21 couplings give a 22-residue peptide, and the species count uses couplings, not residues.",
+      "topicIds": [
+        "protein-production-and-turnover"
+      ],
+      "formulaIds": [
+        "bio3-f-protein-production-and-turnover-sp-peptide-yield"
+      ]
+    },
+    {
+      "id": "bio3-q-protein-production-and-turnover-2",
+      "question": "A peptide ion with neutral molar mass M carries z protons, so its mass-to-charge ratio is m/z = (M + z x m_p)/z with m_p = 1.007 g/mol. (a) Show that the spacing between the peaks of two neighbouring charge states z and z+1 of the same peptide is Delta(m/z) = M/(z(z+1)). (b) One purified protein gives three peaks of the same species at m/z = 662.72, 331.86 and 221.58. Use the spacing rule to assign a charge state to each peak and deduce the molar mass of the neutral protein. (c) Check your value against the sequence W A T E R, for which the free-amino-acid molar masses are W = 204.227, A = 89.094, T = 119.119, E = 147.130 and R = 174.201 g/mol, and water is 18.015 g/mol.",
+      "type": "Derivation",
+      "difficulty": "medium",
+      "answer": "(a) Delta(m/z) = (M + z m_p)/z - (M + (z+1) m_p)/(z+1) = M/(z(z+1)); the proton terms cancel. (b) The spacings are 330.86 and 110.28 m/z units, ratio 3.00 = (M/2)/(M/6), so the peaks are the 1+, 2+ and 3+ ions of one protein with M = 2 x 330.86 = 661.7 g/mol (6 x 110.28 gives the same to one decimal). (c) M = 733.771 - 4 x 18.015 = 661.711 g/mol, the same protein.",
+      "solutionSteps": [
+        {
+          "text": "Write the two neighbouring charge states and subtract; each ion carries exactly z protons, so the proton terms cancel and only the mass term survives.",
+          "math": "\\Delta(m/z) = \\frac{M + z\\,m_p}{z} - \\frac{M + (z+1)\\,m_p}{z+1} = M\\left(\\frac{1}{z} - \\frac{1}{z+1}\\right) + m_p\\left(\\frac{z}{z} - \\frac{z+1}{z+1}\\right) = \\frac{M}{z(z+1)}"
+        },
+        {
+          "text": "Measure the two spacings in the observed spectrum.",
+          "math": "\\Delta_1 = 662.72 - 331.86 = 330.86, \\qquad \\Delta_2 = 331.86 - 221.58 = 110.28"
+        },
+        {
+          "text": "The ratio of the spacings identifies the charge states: for the 1+, 2+ and 3+ ions the rule gives M/2 and M/6, a ratio of 3, and no other charge assignment gives that ratio.",
+          "math": "\\frac{\\Delta_1}{\\Delta_2} = \\frac{330.86}{110.28} = 3.00 = \\frac{M/2}{M/6} \\;\\Rightarrow\\; z = 1,\\ 2,\\ 3"
+        },
+        {
+          "text": "Take the mass from either spacing; both give 661.7 g/mol to one decimal, the small difference being only the rounding of the peak positions.",
+          "math": "M = 2\\,\\Delta_1 = 661.72\\ \\mathrm{g\\,mol^{-1}}, \\qquad M = 6\\,\\Delta_2 = 661.68\\ \\mathrm{g\\,mol^{-1}} \\Rightarrow M \\approx 661.7\\ \\mathrm{g\\,mol^{-1}}"
+        },
+        {
+          "text": "Check against the sequence: 5 residues are joined by 4 peptide bonds, so 4 waters come off the sum of the free amino acids.",
+          "math": "M_{\\Sigma} = 204.227 + 89.094 + 119.119 + 147.130 + 174.201 = 733.771, \\qquad M = 733.771 - 4(18.015) = 661.711\\ \\mathrm{g\\,mol^{-1}}"
+        }
+      ],
+      "note": "The trap is reading the three peaks as three different peptides: they are one protein at three charge states, and m/z falls as the charge rises. Second trap: 5 residues make only 4 peptide bonds, so 4 waters come off, not 5.",
+      "topicIds": [
+        "protein-production-and-turnover"
+      ],
+      "formulaIds": [
+        "bio3-f-protein-production-and-turnover-peptide-mass-to-charge"
+      ]
+    },
+    {
+      "id": "bio3-q-protein-production-and-turnover-3",
+      "question": "A purified sample contains two isoforms of one 45 000 g/mol protein. They differ at a single position: isoform A carries a serine, isoform B a leucine, and there is no other difference. Free-amino-acid molar masses: S = 105.093 g/mol, L = 131.175 g/mol. (a) How much do the molar masses of the two intact isoforms differ, and how far apart are their peaks in a top-down run in which the intact protein is measured as the +1 ion and as the +20 ion? (b) In a bottom-up run of the same sample every peptide except one is found in both isoforms: what can bottom-up establish about the isoforms, what can it not, and why is this a decision about sample preparation rather than about the instrument? (c) Which workflow would you choose for a low-abundance protein, and why?",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "(a) Delta M = 131.175 - 105.093 = 26.082 g/mol (a residue swap changes no water); the separation is Delta M / z = 26.082 at z = 1 (peaks at 45 001.0 and 45 027.1) and 1.304 at z = 20. (b) Bottom-up confirms the protein and locates its peptides and modifications, but a peptide shared by both isoforms carries no isoform information: only the total amount is measured, not the split between A and B, so the differing residue cannot be assigned to an isoform. Top-down injects the intact protein, so the 26.082 g/mol offset appears as two resolved peaks and each isoform is quantified on its own intact mass. The instrument records fragment spectra, so it is the digest-or-not choice in the sample preparation that resolves the isoforms. (c) Bottom-up for a low-abundance protein: peptides separate cleanly and coverage is better, while top-down is the right choice for similar isoforms.",
+      "solutionSteps": [
+        {
+          "text": "A single-residue swap changes the mass by the difference of the two free amino acids; both occupy one internal position, so no water is gained or lost.",
+          "math": "\\Delta M = M_{\\mathrm{L}} - M_{\\mathrm{S}} = 131.175 - 105.093 = 26.082\\ \\mathrm{g\\,mol^{-1}}"
+        },
+        {
+          "text": "In a top-down run the intact protein is measured directly; at charge z the separation shrinks as 1/z, and the added protons cancel out of the difference.",
+          "math": "(m/z)_{\\mathrm{A}} = 45\\,000 + 1.007 = 45\\,001.0, \\quad (m/z)_{\\mathrm{B}} = 45\\,026.082 + 1.007 = 45\\,027.1, \\quad \\Delta(m/z) = \\Delta M / z = 26.082\\ (z=1),\\; 1.304\\ (z=20)"
+        },
+        {
+          "text": "Bottom-up digests the protein, so the shared peptide is measured once and its signal is the sum of the contributions of both isoforms; nothing in that sum assigns the peptide to A or to B.",
+          "math": "n_{\\mathrm{total}}(P) = n_A(P) + n_B(P), \\qquad n_A(P),\\ n_B(P) \\ \\text{not separable from bottom-up data}"
+        },
+        {
+          "text": "Top-down keeps the protein intact, so the isoform offset appears as two resolved peaks; the instrument itself only reports fragments, so the sample-preparation choice (digest or not) is what resolves the isoforms.",
+          "math": "\\text{intact protein: two peaks, } \\Delta(m/z) = 26.082; \\quad \\text{shared peptide: one peak, no isoform information}"
+        }
+      ],
+      "note": "The trap is expecting the mass spectrometer alone to tell the isoforms apart from a bottom-up run: it cannot, because a shared peptide cannot carry isoform identity. Second trap: bottom-up is the better workflow for small and low-abundance proteins, top-down for similar isoforms.",
+      "topicIds": [
+        "protein-production-and-turnover"
+      ],
+      "formulaIds": [
+        "bio3-f-protein-production-and-turnover-peptide-mass-to-charge"
+      ]
+    },
+    {
+      "id": "bio3-q-protein-production-and-turnover-4",
+      "question": "A target protein sits at 3 uM in a cultured cell line. You want to remove it with a PROTAC, a bifunctional molecule with one end that binds the target and one that binds an E3 ubiquitin ligase. (a) Describe what happens between adding the PROTAC and the loss of the target protein, and explain why the drug is called event-driven. (b) Each PROTAC molecule is released after tagging and destroys 400 target molecules before it is lost: how much target can 25 nM of PROTAC remove, and what is the smallest PROTAC concentration that would clear the whole 3 uM pool? (c) A stoichiometric inhibitor has to bind every target molecule: by what factor does the PROTAC save, and what is that factor equal to? (d) You also want the protein to carry a non-natural amino acid before you destroy it. Which codon do you reassign and why, what must the orthogonal tRNA/synthetase pair satisfy in both directions, and how is the synthetase made to charge an amino acid it has never seen?",
+      "type": "Explanation",
+      "difficulty": "hard",
+      "answer": "(a) The PROTAC binds the target with one end and the E3 ligase with the other, forming a ternary complex; the ligase polyubiquitinates the target, the polyubiquitin chain is the address label the proteasome reads, the proteasome unfolds and degrades the tagged protein to peptides and then amino acids, and the PROTAC is released and reused. It is event-driven because the drug is a catalyst: one molecule destroys many targets instead of being consumed one-to-one. (b) 25 nM x 400 = 10 000 nM = 10 uM of target can be removed, more than the 3 uM present, so the whole pool goes; the smallest concentration that clears it is 3 uM / 400 = 7.5 nM. (c) A stoichiometric inhibitor needs 3 uM = 3000 nM, so the PROTAC saves 3000 / 7.5 = 400-fold, a factor equal to the turnover number. (d) Reassign the amber stop codon UAG, the rarest stop codon (0.03% of codons in E. coli, about 300 per genome), so that only a few hundred genuine stop codons are read through; orthogonality must hold in both directions, i.e. the orthogonal synthetase must not charge host tRNAs and host synthetases must not charge the orthogonal tRNA, and the native amber suppressor tRNA must be blocked or deleted so it cannot compete for UAG; the synthetase is engineered by directed evolution (random mutagenesis of the synthetase gene plus selection for charging the new non-natural amino acid), because a natural synthetase will not charge an amino acid it has never seen.",
+      "solutionSteps": [
+        {
+          "text": "The PROTAC is a warhead plus a linker plus an E3-ligase binder; it bridges the target and the ligase into a ternary complex, and the ligase adds the polyubiquitin chain.",
+          "math": "\\mathrm{PROTAC} = \\mathrm{warhead} - \\mathrm{linker} - \\mathrm{E3\\ binder}; \\quad \\mathrm{target} \\xrightarrow{\\mathrm{E3,\\ polyubiquitination}} \\mathrm{target{-}(Ub)_{n}}"
+        },
+        {
+          "text": "The polyubiquitin chain is the address label: the proteasome threads it in, unfolds the substrate and releases peptides that are hydrolysed to amino acids and recycled, while the PROTAC leaves intact.",
+          "math": "\\mathrm{target{-}(Ub)_{n}} \\xrightarrow{\\mathrm{proteasome}} \\mathrm{peptides} \\to \\mathrm{amino\\ acids}, \\qquad \\mathrm{PROTAC\\ regenerated}"
+        },
+        {
+          "text": "Because the PROTAC is regenerated, the amount of target destroyed is drug concentration times turnover number, not drug concentration.",
+          "math": "c_{\\mathrm{degraded}} = c_{\\mathrm{PROTAC}} \\times \\mathrm{TON} = 25\\ \\mathrm{nM} \\times 400 = 10\\,000\\ \\mathrm{nM} = 10\\ \\mu\\mathrm{M}"
+        },
+        {
+          "text": "Compare with the pool: the capacity exceeds what is present, so the target is fully cleared; the minimum dose is the pool divided by the turnover number.",
+          "math": "10\\ \\mu\\mathrm{M} > 3\\ \\mu\\mathrm{M} \\Rightarrow 100\\% \\ \\mathrm{degraded}; \\quad c_{\\min} = \\frac{3\\ \\mu\\mathrm{M}}{400} = 0.0075\\ \\mu\\mathrm{M} = 7.5\\ \\mathrm{nM}"
+        },
+        {
+          "text": "Compare with a stoichiometric inhibitor, which needs one molecule per target molecule: the saving equals the turnover number.",
+          "math": "\\mathrm{saving} = \\frac{3000\\ \\mathrm{nM}}{7.5\\ \\mathrm{nM}} = 400 = \\mathrm{TON}"
+        },
+        {
+          "text": "Code expansion: reassign the rare amber stop codon UAG (0.03% of codons in E. coli, about 300 per genome) so that reassignment causes only a few hundred read-through events; require orthogonality in both directions, block the native suppressor tRNA, and evolve the synthetase.",
+          "math": "\\text{amber: } 0.03\\% \\ \\text{of codons}, \\approx 300 \\ \\text{per genome}; \\quad \\text{orthogonal aaRS does not charge host tRNAs, and host aaRS does not charge the orthogonal tRNA}"
+        }
+      ],
+      "note": "The trap is calling the PROTAC an inhibitor: it occupies no active site, it recruits the E3 ligase so the proteasome destroys the protein, and it is released and reused, which is what makes it event-driven. Second trap: orthogonality must hold in both directions, and the native suppressor tRNA competes for UAG unless it is blocked.",
+      "topicIds": [
+        "protein-production-and-turnover"
+      ],
+      "formulaIds": []
+    }
+  ]
+}

@@ -28,7 +28,11 @@
     examitem: 'Published exam question',
     exercise: 'Published exercise',
     calc: 'Calculator',
-    sim: 'Simulation'
+    sim: 'Simulation',
+    glossary: 'Glossary term',
+    table: 'Reference table',
+    examnotes: 'Exam notes',
+    exampaper: 'Past exam paper'
   };
 
   /* The HTML entities are assembled from character codes so that no
@@ -318,6 +322,19 @@
     input.addEventListener('input', schedule);
     if (moduleSelect) moduleSelect.addEventListener('change', run);
     kindBoxes.forEach(function (b) { b.addEventListener('change', run); });
+
+    /* Double-click a kind button to switch off every other kind and keep
+     * only this one on — a quick way to search within a single kind. */
+    kindBoxes.forEach(function (b) {
+      b.addEventListener('dblclick', function () {
+        var thisKind = b.getAttribute('data-search-kind') || b.value;
+        kindBoxes.forEach(function (other) {
+          var otherKind = other.getAttribute('data-search-kind') || other.value;
+          other.checked = (otherKind === thisKind);
+        });
+        run();
+      });
+    });
 
     /* "Reset filters" puts every kind back and clears the module. */
     var reset = document.querySelector('[data-search-reset]');

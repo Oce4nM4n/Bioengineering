@@ -1,0 +1,169 @@
+{
+  "practice": [
+    {
+      "id": "bio3-q-protein-machines-and-allostery-1",
+      "question": "A Cl⁻-selective channel protein sits in a cell membrane at 25 °C. The cytosol has [Cl⁻]in = 15 mM and the extracellular fluid [Cl⁻]out = 120 mM. The membrane potential Δψ is defined as inside minus outside; use RT = 2500 J/mol and F = 96 485 C/mol. (a) What is the reversal potential E_Cl of the channel? (b) At Δψ = -40 mV (inside negative), in which direction do Cl⁻ ions flow through the open channel, and what is the net driving force for inward movement? (c) The extracellular Cl⁻ concentration then falls to 60 mM. What is the new reversal potential, and how far and in which direction has it moved?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) E_Cl = -53.9 mV. (b) Cl⁻ flows inward; the driving force for inward movement is -1.34 kJ/mol, so inward flow is spontaneous. (c) E'_Cl = -35.9 mV, a shift of +18.0 mV, i.e. 18 mV toward zero (less negative).",
+      "solutionSteps": [
+        {
+          "text": "Write the Nernst equation for an anion: z = -1 for Cl⁻, and the ratio must be out/in.",
+          "math": "E_{\\mathrm{Cl}} = \\frac{RT}{zF}\\ln\\frac{[\\mathrm{Cl}^{-}]_{\\mathrm{out}}}{[\\mathrm{Cl}^{-}]_{\\mathrm{in}}},\\quad z=-1"
+        },
+        {
+          "text": "Evaluate the thermal voltage once and reuse it.",
+          "math": "\\frac{RT}{F} = \\frac{2500\\ \\mathrm{J\\,mol^{-1}}}{96485\\ \\mathrm{C\\,mol^{-1}}} = 0.02591\\ \\mathrm{V} = 25.91\\ \\mathrm{mV}"
+        },
+        {
+          "text": "Take the ratio out/in and its logarithm.",
+          "math": "\\ln\\frac{120}{15} = \\ln 8 = 2.0794"
+        },
+        {
+          "text": "Divide by z = -1: the sign flips, but the magnitude is that of a monovalent cation.",
+          "math": "E_{\\mathrm{Cl}} = \\frac{25.91\\ \\mathrm{mV}}{-1}\\times 2.0794 = -53.9\\ \\mathrm{mV}"
+        },
+        {
+          "text": "Driving force for inward movement: the concentration gradient (15 vs 120 mM) pushes Cl⁻ outwards, the negative interior pulls it inwards.",
+          "math": "\\Delta G_{\\mathrm{in}} = RT\\ln\\frac{[\\mathrm{Cl}^{-}]_{\\mathrm{in}}}{[\\mathrm{Cl}^{-}]_{\\mathrm{out}}} + zF\\Delta\\psi = 2500(-2.0794) + (-1)(96485)(-0.040) = -5.20\\times10^{3} + 3.86\\times10^{3} = -1.34\\times10^{3}\\ \\mathrm{J\\,mol^{-1}}"
+        },
+        {
+          "text": "A negative driving force means inward flow is spontaneous; the electrical term outweighs the chemical term.",
+          "math": "\\Delta G_{\\mathrm{in}} = -1.34\\ \\mathrm{kJ\\,mol^{-1}} < 0"
+        },
+        {
+          "text": "Halving the outside concentration drops the ratio to 4 (ln 4 = 1.3863), so the reversal potential moves toward zero.",
+          "math": "E'_{\\mathrm{Cl}} = -25.91\\ \\mathrm{mV}\\times 1.3863 = -35.9\\ \\mathrm{mV},\\quad \\Delta E = -35.9 + 53.9 = +18.0\\ \\mathrm{mV}"
+        }
+      ],
+      "note": "Traps: z = -1 flips the sign of the reversal potential, and the ratio must be out/in. E_Cl is the reversal potential of a perfectly selective channel, not the resting potential of the cell.",
+      "topicIds": [
+        "protein-machines-and-allostery"
+      ],
+      "formulaIds": [
+        "bio3-f-protein-machines-and-allostery-nernst-reversal-potential",
+        "bio3-f-protein-machines-and-allostery-pump-free-energy"
+      ]
+    },
+    {
+      "id": "bio3-q-protein-machines-and-allostery-2",
+      "question": "Human haemoglobin binds oxygen cooperatively with P50 = 2.6 kPa and a Hill coefficient n = 2.7 at pH 7.4. (a) What fraction of the O2-binding sites is saturated at an oxygen partial pressure of 5.2 kPa? (b) In a working muscle the pH falls from 7.4 to 6.8 and the Bohr effect raises P50 to 3.9 kPa, while n stays 2.7. What is the saturation at the same 5.2 kPa now, and how many extra O2 molecules does one haemoglobin tetramer (4 haem groups) release? (c) Using your two numbers, state whether the oxygen affinity rose or fell, which of the two Hill parameters changed, and give the one-sentence physiological reason why this helps the muscle.",
+      "type": "Interpretation",
+      "difficulty": "easy",
+      "answer": "(a) θ = 0.87, i.e. 87 % of the sites saturated. (b) θ = 0.69 (69 %) at the same pO2; the saturation falls by 0.18, so one tetramer releases 4 x 0.18 = 0.73 O2 molecules. (c) The affinity fell: P50 rose from 2.6 to 3.9 kPa (n = 2.7 and the number of haems unchanged), so the curve shifted right. Acidic metabolites accumulate in working muscle, so the lower pH lowers the affinity and releases oxygen exactly where it is needed.",
+      "solutionSteps": [
+        {
+          "text": "Write the Hill equation with the dimensionless ratio pO2/P50, so the pressure unit cancels.",
+          "math": "\\theta = \\frac{(p_{\\mathrm{O}_2}/P_{50})^{n}}{1+(p_{\\mathrm{O}_2}/P_{50})^{n}}"
+        },
+        {
+          "text": "At pH 7.4 the ratio is 5.2/2.6 = 2.0; raise it to n = 2.7.",
+          "math": "\\left(\\frac{5.2}{2.6}\\right)^{2.7} = e^{2.7\\times 0.6931} = e^{1.8715} = 6.50"
+        },
+        {
+          "text": "Insert into the Hill equation to get the first saturation.",
+          "math": "\\theta_{7.4} = \\frac{6.50}{1+6.50} = 0.867"
+        },
+        {
+          "text": "At pH 6.8 the same oxygen pressure now lies below the new P50, so the ratio falls to 1.333 and its 2.7-power shrinks sharply.",
+          "math": "\\left(\\frac{5.2}{3.9}\\right)^{2.7} = e^{2.7\\times 0.2877} = e^{0.7767} = 2.174,\\quad \\theta_{6.8} = \\frac{2.174}{1+2.174} = 0.685"
+        },
+        {
+          "text": "The saturation drop is the oxygen unloaded; multiply by the four haem groups of the tetramer.",
+          "math": "\\Delta\\theta = 0.867 - 0.685 = 0.182,\\quad 4\\times 0.182 = 0.73\\ \\mathrm{O_2}\\ \\mathrm{per\\ tetramer}"
+        },
+        {
+          "text": "Interpret: only P50 moved, so the curve is shifted horizontally to the right and the affinity has fallen.",
+          "math": "P_{50}: 2.6 \\rightarrow 3.9\\ \\mathrm{kPa},\\quad n = 2.7\\ \\mathrm{(unchanged)}"
+        }
+      ],
+      "note": "The Bohr effect moves P50, not n, and the number of haems is fixed; O2 released per tetramer is 4 x Δθ, not Δθ.",
+      "topicIds": [
+        "protein-machines-and-allostery"
+      ],
+      "formulaIds": [
+        "bio3-f-protein-machines-and-allostery-hill-cooperative-binding"
+      ]
+    },
+    {
+      "id": "bio3-q-protein-machines-and-allostery-3",
+      "question": "In a respiring bacterium at 25 °C the plasma membrane has [H+]out = 20 nM and [H+]in = 100 nM, and the membrane potential is Δψ = -180 mV (inside negative, Δψ = ψin - ψout). The F0 c-ring has 10 c-subunits and the F1 head has 3 catalytic sites, so one full rotation translocates 10 protons and forms 3 ATP. ATP synthase can run in reverse: F1 hydrolyses ATP to ADP + Pi (ΔG = -50 kJ/mol in this cell) and F0 then pumps protons out of the cell. Use RT = 2500 J/mol and F = 96 485 C/mol. (a) What free energy must be supplied to pump one mole of H+ from the inside to the outside? (b) How many moles of H+ must be pumped per mole of ATP formed, and how much free energy does that cost? (c) Is the ATP-hydrolysis free energy enough to pay this bill, and what is the margin?",
+      "type": "Estimation",
+      "difficulty": "hard",
+      "answer": "(a) +13.3 kJ/mol per mole of H+ pumped out. (b) 10/3 = 3.33 mol H+ per mol ATP, costing 13.34 x 3.33 = 44.5 kJ/mol of ATP. (c) Yes: hydrolysis releases 50 kJ/mol against a cost of 44.5 kJ/mol, a margin of about 5.5 kJ/mol per ATP (11 %).",
+      "solutionSteps": [
+        {
+          "text": "Set up the transport free energy for a proton moving from the inside to the outside: the chemical term uses the out/in ratio and the electrical term is zF(ψout - ψin).",
+          "math": "\\Delta G_{\\mathrm{out}} = RT\\ln\\frac{[\\mathrm{H}^{+}]_{\\mathrm{out}}}{[\\mathrm{H}^{+}]_{\\mathrm{in}}} + zF(\\psi_{\\mathrm{out}}-\\psi_{\\mathrm{in}}),\\quad z=+1"
+        },
+        {
+          "text": "Chemical term: protons are fivefold more concentrated inside, so this term is negative and favours outward flow.",
+          "math": "2500\\times\\ln\\frac{20}{100} = 2500\\times(-1.6094) = -4.02\\times10^{3}\\ \\mathrm{J\\,mol^{-1}}"
+        },
+        {
+          "text": "Electrical term: moving a positive charge from the negative interior out to the outside costs F x 180 mV.",
+          "math": "(+1)(96485\\ \\mathrm{C\\,mol^{-1}})(0.180\\ \\mathrm{V}) = +1.737\\times10^{4}\\ \\mathrm{J\\,mol^{-1}}"
+        },
+        {
+          "text": "Total cost per mole of protons pumped out.",
+          "math": "\\Delta G_{\\mathrm{out}} = -4.02\\times10^{3} + 1.737\\times10^{4} = +1.334\\times10^{4}\\ \\mathrm{J\\,mol^{-1}} = +13.3\\ \\mathrm{kJ\\,mol^{-1}}"
+        },
+        {
+          "text": "Convert protons to ATP with the ring stoichiometry: one rotation = 10 protons = 3 ATP.",
+          "math": "\\frac{10}{3} = 3.33\\ \\mathrm{H}^{+}\\mathrm{/ATP};\\quad 13.34\\ \\mathrm{kJ\\,mol^{-1}}\\times\\frac{10}{3} = 44.5\\ \\mathrm{kJ\\,mol^{-1}}\\ \\mathrm{per\\ mol\\ ATP}"
+        },
+        {
+          "text": "Compare with the energy ATP hydrolysis supplies, and state the margin left over.",
+          "math": "\\Delta G_{\\mathrm{hyd}} = -50\\ \\mathrm{kJ\\,mol^{-1}},\\quad 50 - 44.5 = +5.5\\ \\mathrm{kJ\\,mol^{-1}}\\ \\mathrm{surplus}"
+        },
+        {
+          "text": "Cross-check in volts: the proton motive force is the energy per proton divided by F.",
+          "math": "\\Delta\\psi_{\\mathrm{pmf}} = \\frac{1.334\\times10^{4}}{96485} = 0.138\\ \\mathrm{V} = 138\\ \\mathrm{mV}"
+        }
+      ],
+      "note": "Traps: not converting 180 mV to 0.180 V, using the wrong ratio for the outward term, and comparing 13.3 kJ/mol per proton with 50 kJ/mol per ATP without the 10/3 stoichiometry.",
+      "topicIds": [
+        "protein-machines-and-allostery"
+      ],
+      "formulaIds": [
+        "bio3-f-protein-machines-and-allostery-pump-free-energy"
+      ]
+    },
+    {
+      "id": "bio3-q-protein-machines-and-allostery-4",
+      "question": "A student claims: 'At low pH haemoglobin denatures and dumps its oxygen, and since it has four haem groups its Hill coefficient must be four.' Using the allosteric T <-> R mechanism, explain (a) why the oxygen affinity of haemoglobin falls when the pH of the blood falls and how this serves a working muscle, (b) why the number of bound O2 molecules per tetramer changes even though the number of haem groups does not, and (c) why the Hill coefficient of haemoglobin is about 2.8 rather than 4, and what curve myoglobin gives instead.",
+      "type": "Explanation",
+      "difficulty": "medium",
+      "answer": "(a) Low pH means more H+; protons bind at the subunit interface (classically His146 of the beta chain) and stabilise the tense (T) state, so a higher O2 partial pressure is needed for the same saturation: P50 rises and the curve shifts right. In working muscle acidic metabolites accumulate and pH falls, so haemoglobin unloads O2 exactly where it is demanded - more oxygen is delivered, not less. This is neither denaturation nor competition by HbO+ at the haem site. (b) The four haem sites always exist; what changes is the affinity of each, because the T/R equilibrium shifts towards T. At the same pO2 the saturation drops (e.g. from 0.87 to 0.69), which is about 0.73 O2 released per tetramer. (c) The Hill coefficient is an empirical fit, not a structural count: the subunits are not independent, so the fitted n = 2.8 is below the four sites. Myoglobin is a single chain with one site, n = 1, and gives a plain hyperbola instead of a sigmoid.",
+      "solutionSteps": [
+        {
+          "text": "The Bohr effect is a horizontal shift of the binding curve: it changes P50 and leaves n untouched.",
+          "math": "\\theta = \\frac{(p_{\\mathrm{O}_2}/P_{50})^{n}}{1+(p_{\\mathrm{O}_2}/P_{50})^{n}},\\quad P_{50}\\uparrow \\mathrm{(low\\ pH)},\\ n\\ \\mathrm{unchanged}"
+        },
+        {
+          "text": "At a fixed oxygen pressure a larger P50 therefore means less saturation, i.e. oxygen is unloaded.",
+          "math": "\\frac{\\partial\\theta}{\\partial P_{50}} < 0"
+        },
+        {
+          "text": "Mechanistically, protons bind the subunit interface and shift the tetramer equilibrium towards the tense state, which has the lower oxygen affinity.",
+          "math": "\\mathrm{T} + n\\,\\mathrm{H}^{+} \\rightleftharpoons \\mathrm{T}\\cdot n\\,\\mathrm{H}^{+}"
+        },
+        {
+          "text": "The Hill coefficient is an empirical fit and equals the number of sites only for perfectly independent, fully cooperative subunits.",
+          "math": "n_{\\mathrm{fit}} = 2.8 < 4\\ \\mathrm{sites}"
+        },
+        {
+          "text": "Myoglobin is a single chain with one haem, so n = 1 and the curve is a hyperbola.",
+          "math": "\\theta_{\\mathrm{Mb}} = \\frac{p_{\\mathrm{O}_2}}{P_{50}+p_{\\mathrm{O}_2}}"
+        }
+      ],
+      "note": "This practises the three classic errors of the Bohr effect: denaturation, HbO+ competing at the haem site, and reading n as the number of binding sites.",
+      "topicIds": [
+        "protein-machines-and-allostery"
+      ],
+      "formulaIds": [
+        "bio3-f-protein-machines-and-allostery-hill-cooperative-binding"
+      ]
+    }
+  ]
+}

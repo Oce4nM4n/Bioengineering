@@ -1,0 +1,91 @@
+{
+  "examples": [
+    {
+      "id": "bio5-e-growth-kinetics-1",
+      "category": "Specific growth rate from generation time",
+      "title": "Starter culture: growth rate, time to target, density at 4.5 h",
+      "difficulty": "easy",
+      "prompt": "A Lactobacillus starter is inoculated at 2.0 × 10⁵ cells/mL at t₀ = 0 h. At 30 °C the strain has a generation time of 45 min. (a) Give the specific growth rate μ in h⁻¹. (b) How long until the culture reaches 2.0 × 10⁸ cells/mL? (c) What is the cell density at t = 4.5 h?",
+      "given": ["g = 45 min at 30 °C", "N₀ = 2.0 × 10⁵ cells/mL at t₀ = 0 h", "Target N = 2.0 × 10⁸ cells/mL"],
+      "recognise": "A generation time is named → μ = 0.693/g; the rest is the exponential law.",
+      "concepts": ["g = time for one cell to become two", "μ = 0.693/g needs g in hours for μ in h⁻¹", "n doublings multiply the population by 2ⁿ"],
+      "steps": [
+        {"text": "Convert g to hours first; 0.693/45 would be per minute.", "math": "g = 45\\,\\mathrm{min} = 0.75\\,\\mathrm{h}, \\quad \\mu = \\frac{\\ln 2}{g} = \\frac{0.69315}{0.75\\,\\mathrm{h}} = 0.9242\\,\\mathrm{h}^{-1}"},
+        {"text": "Invert the growth law for the time to the target density.", "math": "\\Delta t = \\frac{\\ln(N/N_0)}{\\mu} = \\frac{\\ln(1000)}{0.9242} = \\frac{6.9078}{0.9242} = 7.474\\,\\mathrm{h}"},
+        {"text": "Check by counting doublings: log₂(1000) generations of 0.75 h.", "math": "n = \\frac{\\ln(1000)}{\\ln 2} = 9.9658\\,\\text{doublings}, \\quad \\Delta t = n\\,g = 9.9658 \\times 0.75\\,\\mathrm{h} = 7.474\\,\\mathrm{h}"},
+        {"text": "At 4.5 h exactly six generations have passed: multiply by 2⁶.", "math": "N(4.5\\,\\mathrm{h}) = 2.0\\times 10^{5} \\times 2^{4.5/0.75} = 2.0\\times 10^{5} \\times 64 = 1.28\\times 10^{7}\\,\\mathrm{cells/mL}"}
+      ],
+      "answer": "(a) μ ≈ 0.924 h⁻¹; (b) Δt ≈ 7.47 h (≈ 7 h 28 min) to reach 2.0 × 10⁸ cells/mL; (c) N(4.5 h) = 1.28 × 10⁷ cells/mL.",
+      "units": "h⁻¹ for μ; h for the time; cells/mL for densities",
+      "verification": [
+        "Back-substitute: N(7.474 h) = 2.0 × 10⁵ e^{0.9242 × 7.474} = 2.0 × 10⁵ × 10^{3.00} ≈ 2.0 × 10⁸ cells/mL.",
+        "μ [h⁻¹] × Δt [h] is dimensionless; 45 min per doubling is typical for mesophilic lactobacilli at 30 °C."
+      ],
+      "commonMistakes": [
+        "0.693 ÷ 45 = 0.0154 labelled h⁻¹, 60× too small — convert 45 min to 0.75 h first.",
+        "Using 2.303 instead of 0.693: 0.693 is ln 2 (one doubling)."
+      ],
+      "alternatives": ["Count doublings throughout: 4.5 h / 0.75 h = 6 doublings gives the same 1.28 × 10⁷ cells/mL."],
+      "topicIds": ["growth-kinetics"],
+      "formulaIds": ["bio5-f-growth-kinetics-generation-time", "bio5-f-growth-kinetics-exponential-growth"]
+    },
+    {
+      "id": "bio5-e-growth-kinetics-2",
+      "category": "Specific growth rate from two cell counts",
+      "title": "Two-point growth rate of a yogurt starter and the log₁₀ slope",
+      "difficulty": "medium",
+      "prompt": "A yogurt starter of Streptococcus thermophilus is counted twice during exponential growth: 3.0 × 10⁶ cells/mL at t = 1.5 h and 4.8 × 10⁸ cells/mL at t = 4.5 h. (a) What is the specific growth rate μ in h⁻¹, and what is the slope of the log₁₀ cell-density plot over this interval? (b) What is the generation time g in minutes? (c) What is the density at t = 6.0 h?",
+      "given": ["N = 4.8 × 10⁸ cells/mL at t = 4.5 h (exponential phase)", "N₀ = 3.0 × 10⁶ cells/mL at t₀ = 1.5 h (exponential phase)", "Δt = 3.0 h; ln 10 = 2.303, ln 2 = 0.693"],
+      "recognise": "Two densities plus the time between them give μ; the pair also fixes the log₁₀ slope.",
+      "concepts": ["μ = (ln N − ln N₀)/Δt is the slope of ln N against time", "On a log₁₀ plot the exponential phase is straight with slope μ/2.303", "A base-10 log difference must be multiplied by 2.303"],
+      "steps": [
+        {"text": "Form the natural-log ratio and divide by the elapsed time, not the cell number.", "math": "\\mu = \\frac{\\ln N - \\ln N_0}{\\Delta t} = \\frac{\\ln(160)}{3.0\\,\\mathrm{h}} = \\frac{5.0752}{3.0} = 1.6917\\,\\mathrm{h}^{-1}"},
+        {"text": "Base-10 route: multiply the log difference by 2.303; the same numbers give the plot slope.", "math": "\\mu = \\frac{2.303 \\times 2.2041}{3.0} = 1.6920\\,\\mathrm{h}^{-1}, \\quad \\text{slope} = \\frac{2.2041}{3.0} = 0.7347\\,\\mathrm{log_{10}\\ units\\,h^{-1}}"},
+        {"text": "One doubling raises ln N by ln 2, so μ = 0.693/g gives the generation time.", "math": "g = \\frac{0.693}{1.6917} = 0.4097\\,\\mathrm{h} = 24.6\\,\\mathrm{min}"},
+        {"text": "Extrapolate 1.5 h past the second count with the growth law.", "math": "N(6.0\\,\\mathrm{h}) = 4.8\\times 10^{8} e^{1.6917 \\times 1.5} = 4.8\\times 10^{8} \\times 12.65 = 6.07\\times 10^{9}\\,\\mathrm{cells/mL}"}
+      ],
+      "answer": "(a) μ ≈ 1.69 h⁻¹, log₁₀ plot slope ≈ 0.735 log₁₀ units per hour; (b) g ≈ 24.6 min; (c) N(6.0 h) ≈ 6.07 × 10⁹ cells/mL.",
+      "units": "h⁻¹ for μ; min for g; cells/mL for densities",
+      "verification": [
+        "Independent route to (c) from the first count: N(6.0 h) = 3.0 × 10⁶ e^{1.6917 × 4.5} = 3.0 × 10⁶ × 2024 = 6.07 × 10⁹ cells/mL.",
+        "e^{1.6917 × 3.0} = e^{5.0752} = 160 = N/N₀; and g ≈ 25 min is typical for S. thermophilus at 42 °C."
+      ],
+      "commonMistakes": [
+        "Putting 2.303 in the wrong place: a base-10 log difference must be multiplied by 2.303, not divided.",
+        "Dividing the log difference by the cell number instead of Δt, which leaves no units of h⁻¹."
+      ],
+      "alternatives": ["Doublings route: n = ln(160)/ln 2 = 7.32 → g = 3.0 h / 7.32 = 0.410 h = 24.6 min; 1.5 h later adds 3.66 doublings (factor 12.65)."],
+      "topicIds": ["growth-kinetics"],
+      "formulaIds": ["bio5-f-growth-kinetics-two-point-growth-rate", "bio5-f-growth-kinetics-generation-time"]
+    },
+    {
+      "id": "bio5-e-growth-kinetics-3",
+      "category": "Choosing the inoculum so a culture hits a target density on time",
+      "title": "Seed density and cell count needed to inoculate a production fermenter",
+      "difficulty": "hard",
+      "prompt": "A 2.0 L (2000 mL) fermenter is charged with 1800 mL sterile medium and inoculated with 200 mL of seed culture. The operator wants 5.0 × 10⁸ cells/mL in the fermenter 3.0 h after inoculation. In a previous run the log₁₀ cell-density plot had a straight exponential-phase section of slope 0.55 per hour. (a) What is the specific growth rate μ? (b) What cell density must the fermenter hold immediately after inoculation? (c) What density must the 200 mL seed have? (d) How many viable cells does that seed aliquot contain? Assume exponential growth from inoculation and no cells in the medium.",
+      "given": ["Fermenter 2000 mL = 1800 mL sterile medium + 200 mL seed", "Target at Δt = 3.0 h: N = 5.0 × 10⁸ cells/mL", "Log₁₀ plot slope in the exponential phase = 0.55 per hour; ln 10 = 2.303, ln 2 = 0.693"],
+      "recognise": "Target density at a stated time plus a growth rate → run the law backwards, then undo the seed dilution.",
+      "concepts": ["N₀ = N e^{−μΔt} gives the density needed at inoculation", "A log₁₀ plot is straight with slope μ/2.303", "Inoculum density is not the post-mixing density: 200 mL seed into 2000 mL", "Density × volume = total cells"],
+      "steps": [
+        {"text": "The log₁₀ slope equals μ/2.303, so multiply the slope by 2.303.", "math": "\\mu = 2.303 \\times 0.55 = 1.267\\,\\mathrm{h}^{-1}"},
+        {"text": "Run the growth law backwards over the 3.0 h to the density wanted at t = 0.", "math": "N_0 = N\\,e^{-\\mu\\Delta t} = 5.0\\times 10^{8} e^{-1.267 \\times 3.0} = \\frac{5.0\\times 10^{8}}{44.7} = 1.12\\times 10^{7}\\,\\mathrm{cells/mL}"},
+        {"text": "The seed is diluted tenfold into the 2000 mL vessel, so it must be ten times denser.", "math": "N_{\\mathrm{seed}} = \\frac{2000}{200} \\times 1.12\\times 10^{7} = 1.12\\times 10^{8}\\,\\mathrm{cells/mL}"},
+        {"text": "Turn the seed density into the number of cells the operator must deliver.", "math": "n_{\\mathrm{cells}} = 1.12\\times 10^{8}\\,\\mathrm{cells/mL} \\times 200\\,\\mathrm{mL} = 2.24\\times 10^{10}\\,\\mathrm{cells}"}
+      ],
+      "answer": "(a) μ ≈ 1.27 h⁻¹; (b) 1.12 × 10⁷ cells/mL in the fermenter right after inoculation; (c) 1.12 × 10⁸ cells/mL in the seed; (d) 2.24 × 10¹⁰ viable cells in the 200 mL seed aliquot.",
+      "units": "h⁻¹ for μ; cells/mL for densities; cells for the seed total",
+      "verification": [
+        "Total-cell route: 5.0 × 10⁸ cells/mL × 2000 mL = 1.0 × 10¹² cells needed at 3.0 h, so at inoculation the vessel held 1.0 × 10¹² e^{−3.801} = 2.24 × 10¹⁰ cells — the 200 mL × 1.12 × 10⁸ cells/mL aliquot.",
+        "Dimension check: cells/mL × mL = cells; and the seed is exactly ten times denser than the post-mixing density (200 mL into 2000 mL) — ignoring that leaves only 5.0 × 10⁷ cells/mL at harvest."
+      ],
+      "commonMistakes": [
+        "Using the seed density as the density in the fermenter and ignoring the tenfold dilution: the culture then stops at 5.0 × 10⁷ cells/mL, ten times short.",
+        "Dividing the log-plot slope by 2.303 instead of multiplying, making the exponent 30 times too small."
+      ],
+      "alternatives": ["Base-10 form: log N₀ = log N − μΔt/2.303 = 8.6990 − 3.801/2.303 = 7.0481, so N₀ = 1.12 × 10⁷ cells/mL."],
+      "topicIds": ["growth-kinetics"],
+      "formulaIds": ["bio5-f-growth-kinetics-exponential-growth", "bio5-f-growth-kinetics-two-point-growth-rate"]
+    }
+  ]
+}

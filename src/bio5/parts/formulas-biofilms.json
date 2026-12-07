@@ -1,0 +1,138 @@
+{
+  "formulas": [
+    {
+      "id": "bio5-f-biofilms-diffusion-time",
+      "name": "Diffusion time across a biofilm layer",
+      "priority": "high",
+      "latex": "t \\sim \\frac{L^{2}}{D}",
+      "summary": "Gives the order-of-magnitude time a solute needs to diffuse through a biofilm layer of thickness L, which is why the interior lives on whatever diffuses in.",
+      "variables": [
+        {"symbol": "t", "name": "Diffusion time", "unit": "s", "description": "Time for the solute to traverse the layer by random-walk diffusion."},
+        {"symbol": "L", "name": "Diffusion distance (layer thickness)", "unit": "µm", "description": "Thickness of the biofilm or depth of the anoxic zone; the distance the solute must cross."},
+        {"symbol": "D", "name": "Diffusion coefficient", "unit": "m²/s", "description": "Effective diffusivity of the solute in the biofilm; of order 10⁻⁹ m²/s for a small solute in water, lower in the EPS matrix."}
+      ],
+      "whenToUse": "Whenever you must justify 'diffusion-limited' biofilm behaviour: how fast oxygen, nutrient or drug reaches a depth, why the core is anoxic, or why inner layers grow slowly.",
+      "recognise": ["'diffusion-limited' or 'transport-limited' biofilm", "time for a solute to reach the inside of the biofilm", "penetration depth of oxygen or antibiotic", "why the inner layers grow slowly", "compare two thicknesses or two diffusivities"],
+      "rearrangements": [
+        {"for": "L", "latex": "L \\sim \\sqrt{Dt}", "note": "Depth reached in time t - the random-walk diffusion distance (square root of the mean-square displacement)."},
+        {"for": "D", "latex": "D \\sim \\frac{L^{2}}{t}", "note": "Effective diffusivity back-calculated from the time needed to reach a known depth."}
+      ],
+      "assumptions": [
+        "Diffusion is the only transport inside the biofilm (no convection or pumping).",
+        "The layer has uniform thickness and transport is essentially one-dimensional.",
+        "D is an effective constant that already accounts for retardation by the EPS matrix.",
+        "The relation is an order-of-magnitude scaling: it ignores uptake along the path."
+      ],
+      "workedExample": {
+        "question": "A biofilm layer is 100 µm thick and a small solute has D = 1.0 × 10⁻⁹ m²/s in water. How long does the solute take to cross the layer, and how does that change for a 50 µm layer?",
+        "steps": [
+          "L = 100 µm = 1.0 × 10⁻⁴ m, so L² = 1.0 × 10⁻⁸ m².",
+          "t ~ L²/D = (1.0 × 10⁻⁸ m²)/(1.0 × 10⁻⁹ m²/s) = 10 s.",
+          "For L = 50 µm = 5.0 × 10⁻⁵ m: L² = 2.5 × 10⁻⁹ m², so t ~ (2.5 × 10⁻⁹ m²)/(1.0 × 10⁻⁹ m²/s) = 2.5 s.",
+          "Halving the thickness cuts the time four-fold (10 s → 2.5 s), not two-fold, because t is quadratic in L."
+        ],
+        "answer": "≈10 s through 100 µm and ≈2.5 s through 50 µm (four-fold faster)."
+      },
+      "commonMistakes": [
+        "Writing t ~ L/D or t ~ L: diffusion time is quadratic in distance, so doubling depth quadruples it.",
+        "Plugging L in µm into a D given in m²/s without converting L to metres.",
+        "Presenting the scaling as an exact number; it is only an order of magnitude.",
+        "Using t ~ L²/D to explain the EPS barrier: it explains slow interior growth, while matrix shielding is a separate effect."
+      ],
+      "topicIds": ["biofilms"]
+    },
+    {
+      "id": "bio5-f-biofilms-log-reduction",
+      "name": "Log reduction of a viable count (kill curve, PEG surface)",
+      "priority": "high",
+      "latex": "\\Delta = \\log_{10}\\left(\\frac{N_0}{N_t}\\right) = \\log_{10} N_0 - \\log_{10} N_t",
+      "summary": "Converts two measured viable-count readings into the number of log units killed and the equivalent fold reduction in surviving cells.",
+      "variables": [
+        {"symbol": "\\Delta", "name": "Log reduction", "unit": "1", "description": "Number of base-10 log units by which the viable count fell between t = 0 and t."},
+        {"symbol": "N_0", "name": "Initial viable count", "unit": "cells", "description": "CFU (or log CFU) of the population at t = 0, e.g. log₁₀(CFU) = 8.0 at the start of the antibiotic killing curve."},
+        {"symbol": "N_t", "name": "Viable count after time t", "unit": "cells", "description": "CFU (or log CFU) surviving at time t, e.g. log₁₀(CFU) ≈ 5.35 at t = 5 h when the antibiotic is removed."},
+        {"symbol": "t", "name": "Exposure time", "unit": "h", "description": "Time the antibiotic was present, or the time the surface was incubated (0.5-5 h in the PEG experiment)."},
+        {"symbol": "10", "name": "Logarithm base", "unit": "1", "description": "Base of the logarithm, fixed by the plotted log₁₀(CFU) axis."}
+      ],
+      "whenToUse": "Whenever a question gives two log-count values and asks how many orders of magnitude or fold reduction occurred: antibiotic killing curves, PEG-grafted surface versus untreated steel, or biocontrol efficacy.",
+      "recognise": ["'how many orders of magnitude' or 'log reduction'", "log₁₀(CFU) values given at two times", "compare PEG-coated with untreated steel", "'approximately 3 orders of magnitude fewer cells'", "fold reduction in surviving cells"],
+      "rearrangements": [
+        {"for": "N_t", "latex": "N_t = N_0 \\cdot 10^{-\\Delta}", "note": "Survivors left after a measured log reduction."},
+        {"for": "N_0", "latex": "N_0 = N_t \\cdot 10^{\\Delta}", "note": "Back-calculate the starting count from a measured final count and a known reduction."}
+      ],
+      "assumptions": [
+        "Both readings are base-10 logs of comparable counts (same medium, area or volume).",
+        "The difference is a true reduction, not a shift in detection limit or plating efficiency.",
+        "A log reduction describes the population average; it says nothing about the mechanism (tolerance vs resistance)."
+      ],
+      "workedExample": {
+        "question": "In the antibiotic killing curve log₁₀(CFU) falls from 8.0 at t = 0 to a minimum of 5.35 at t = 5 h, when the antibiotic is removed. How many log units were killed and what fold reduction is that?",
+        "steps": [
+          "Δ = log₁₀ N_0 - log₁₀ N_t = 8.0 - 5.35 = 2.65 log units (quoted as ≈ 2.7 log).",
+          "Fold reduction = 10^Δ = 10^2.65 ≈ 4.5 × 10², i.e. roughly a 450-fold reduction in viable cells.",
+          "Check by ratio: N_0/N_t = 10^8.0/10^5.35 = 10^2.65 ≈ 447.",
+          "Same arithmetic for the PEG slide: 8.3 - 5.5 = 2.8 log units, 10^2.8 ≈ 630-fold - the quoted 'about 3 orders of magnitude'."
+        ],
+        "answer": "≈ 2.65 log units killed, i.e. 10^2.65 ≈ 4.5 × 10² ≈ 450-fold fewer viable cells."
+      },
+      "commonMistakes": [
+        "Reading a log-axis value as a cell count: 8.0 means 10⁸ CFU, not 8 cells.",
+        "Subtracting counts instead of logs - you may only subtract 8.0 - 5.35 because both are already log values.",
+        "Quoting 'about 3 orders of magnitude' for PEG without the 0.5-5 h time course and the untreated steel value of 8.3 log cfu/cm².",
+        "Reading the 2.7-log bulk decline as killing of every cell: the curve plateaus at ≈ 5.4-5.5 (persisters) and ≈ 10-15 of 40+ single cells regrow to ≈ 8.0."
+      ],
+      "topicIds": ["biofilms"]
+    },
+    {
+      "id": "bio5-f-biofilms-mic-corrosion-cell",
+      "name": "MIC of iron: corrosion-cell half-reactions with SRB-driven sulphate reduction",
+      "priority": "medium",
+      "latex": "4\\mathrm{Fe} \\rightarrow 4\\mathrm{Fe^{2+}} + 8e^{-} \\quad 8\\mathrm{H^+} + 8e^{-} \\rightarrow 4\\mathrm{H_2} \\quad \\mathrm{SO_4^{2-}} + 10\\mathrm{H^+} + 8e^{-} \\rightarrow \\mathrm{H_2S} + 4\\mathrm{H_2O} \\quad \\mathrm{Fe^{2+}} + \\mathrm{H_2S} \\rightarrow \\mathrm{FeS} + 2\\mathrm{H^+}",
+      "summary": "Gives the balanced half-reactions of the MIC corrosion cell - anodic iron dissolution, cathodic proton reduction, SRB sulphate reduction and FeS precipitation - so the electron, proton and mole balances can be worked out.",
+      "variables": [
+        {"symbol": "\\mathrm{Fe}", "name": "Metallic iron", "unit": "mol", "description": "Iron of the coupon or pipe carrying the SRB biofilm; the substrate that is consumed."},
+        {"symbol": "\\mathrm{Fe^{2+}}", "name": "Ferrous ion", "unit": "mol", "description": "Dissolved iron released by anodic dissolution; it precipitates as FeS where SRB H₂S reaches the metal."},
+        {"symbol": "e^{-}", "name": "Electron", "unit": "mol", "description": "Electron transferred through the metal from the anodic to the cathodic sites."},
+        {"symbol": "\\mathrm{H^+}", "name": "Proton", "unit": "mol", "description": "Proton reduced at the cathode; supplied by water dissociation in the biofilm."},
+        {"symbol": "\\mathrm{H_2}", "name": "Molecular hydrogen", "unit": "mol", "description": "Hydrogen formed at the cathodic sites."},
+        {"symbol": "\\mathrm{SO_4^{2-}}", "name": "Sulphate", "unit": "mol", "description": "Terminal electron acceptor used by the sulphate-reducing bacteria in the anaerobic biofilm."},
+        {"symbol": "\\mathrm{H_2S}", "name": "Hydrogen sulphide", "unit": "mol", "description": "Product of SRB sulphate reduction; it reacts with Fe²⁺ to form the sulfide layer."},
+        {"symbol": "\\mathrm{H_2O}", "name": "Water", "unit": "mol", "description": "Water that dissociates to supply the protons consumed at the cathode."},
+        {"symbol": "\\mathrm{FeS}", "name": "Iron sulfide", "unit": "mol", "description": "Sulfide precipitate forming the layer behind the pits on the coupon."}
+      ],
+      "whenToUse": "To answer the MIC-of-iron part of the biofilm problem: how SRB activity splits anodic iron dissolution from cathodic proton reduction on the same surface, and how the sulfide layer forms.",
+      "recognise": ["microbially influenced corrosion (MIC) of iron", "SRB in a biofilm on a metal surface", "anode and cathode on the same piece of metal", "iron sulfide layer behind the pits", "why iron dissolves once bacteria attach", "water dissociation supplies the protons"],
+      "rearrangements": [
+        {"for": "\\mathrm{Fe}", "latex": "4\\mathrm{Fe} \\rightarrow 4\\mathrm{Fe^{2+}} + 8e^{-}", "note": "Anodic half-reaction: 4 Fe release 8 electrons, since each Fe²⁺ carries 2 electrons."},
+        {"for": "\\mathrm{H_2}", "latex": "8\\mathrm{H^+} + 8e^{-} \\rightarrow 4\\mathrm{H_2}", "note": "Cathodic half-reaction: electrons arriving through the metal reduce protons to hydrogen."},
+        {"for": "e^{-}", "latex": "4\\mathrm{Fe} + 8\\mathrm{H^+} \\rightarrow 4\\mathrm{Fe^{2+}} + 4\\mathrm{H_2}", "note": "Overall corrosion-cell reaction (anode + cathode, electrons cancel); the metal is only the electron conductor."},
+        {"for": "\\mathrm{H_2S}", "latex": "\\mathrm{SO_4^{2-}} + 10\\mathrm{H^+} + 8e^{-} \\rightarrow \\mathrm{H_2S} + 4\\mathrm{H_2O}", "note": "Balanced form of the slide step SO₄²⁻ → H₂S: 8 electrons per sulphate reduced."},
+        {"for": "\\mathrm{FeS}", "latex": "\\mathrm{Fe^{2+}} + \\mathrm{H_2S} \\rightarrow \\mathrm{FeS} + 2\\mathrm{H^+}", "note": "Precipitation: SRB-made H₂S turns dissolved Fe²⁺ into the sulfide layer."}
+      ],
+      "assumptions": [
+        "The surface is anaerobic, so the cathodic reactions are proton reduction and sulphate reduction, not oxygen reduction.",
+        "The metal conducts the electrons between spatially separated anodic and cathodic sites.",
+        "All reactions are written balanced; use the balanced forms for any calculation.",
+        "Fe²⁺ and H₂S meet in the same biofilm layer at the metal interface, so the sulfide forms there."
+      ],
+      "workedExample": {
+        "question": "In an MIC cell 1.00 mmol of sulphate is reduced by SRB. How much iron dissolves at the anode, how much H₂S and FeS are formed, and how much H₂ could the cathode make from the same electrons?",
+        "steps": [
+          "SRB: 1.00 mmol SO₄²⁻ needs 8.00 mmol e⁻ and gives 1.00 mmol H₂S.",
+          "Anode: 8.00 mmol e⁻ come from (8.00/8) × 4 = 4.00 mmol Fe, releasing 4.00 mmol Fe²⁺.",
+          "Cathode: the same 8.00 mmol e⁻ would give 8.00/2 = 4.00 mmol H₂ if all went to proton reduction.",
+          "Precipitation: 1.00 mmol H₂S traps 1.00 mmol Fe²⁺ as FeS; M(FeS) = 55.85 + 32.07 = 87.92 g/mol, so m = 1.00 × 10⁻³ mol × 87.92 g/mol = 0.088 g ≈ 88 mg FeS.",
+          "Iron lost: 4.00 × 10⁻³ mol × 55.85 g/mol = 0.223 g; the remaining 3.00 mmol Fe²⁺ stays in solution."
+        ],
+        "answer": "4.00 mmol Fe (≈ 0.22 g) dissolves, giving 1.00 mmol H₂S and ≈ 88 mg FeS; the same 8.00 mmol electrons could give 4.00 mmol H₂."
+      },
+      "commonMistakes": [
+        "Getting the electron count wrong: 4 Fe → 4 Fe²⁺ releases 8 electrons, matching the cathodic 8H⁺ + 8e⁻ → 4H₂.",
+        "Treating the cell as one homogeneous reactor: dissolution and reduction are separated on the surface and linked only by the metal.",
+        "Forgetting the H₂S link: without SRB-made H₂S the Fe²⁺ stays soluble and no sulfide layer forms.",
+        "Putting oxygen reduction at the cathode: under an anaerobic SRB biofilm the cathodic reactions are proton reduction and sulphate reduction."
+      ],
+      "topicIds": ["biofilms"]
+    }
+  ]
+}

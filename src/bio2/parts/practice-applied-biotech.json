@@ -1,0 +1,80 @@
+{
+  "practice": [
+    {
+      "id": "bio2-q-applied-biotech-1",
+      "question": "A random DNA sequence is read in one reading frame. (a) What is the probability that a given base position starts an open reading frame (ORF) of 60 nucleotides, i.e. 20 amino-acid residues? Use 64 codons, 3 stop codons (TAA, TAG, TGA) and ATG as the only start codon. (b) A 4,800-base-pair cloning plasmid is circular and double stranded, every base position on both strands is a candidate start, edge effects ignored: how many such chance 20-residue ORFs per plasmid? (c) The construct is only 63 base pairs long including its stop codon. Why is a 20-residue ORF no evidence that a gene was designed?",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "(a) P(ORF_20) = (1/64)(61/64)^19 (3/64) = 2.94 x 10^-4 per base position (dimensionless). (b) 2 x 4,800 = 9,600 candidate starts, N = 9,600 x 2.9418 x 10^-4 = 2.82, about 3 chance ORFs per plasmid. (c) Short ORFs occur by chance several times per plasmid, so length proves nothing; and a chance ORF has no promoter, so it is not expressed.",
+      "solutionSteps": [
+        {
+          "text": "Three factors: start (1 of 64), 19 internal non-stop codons (61 of 64 each), terminating stop (3 of 64).",
+          "math": "P(\\mathrm{ORF}_{20}) = \\frac{1}{64}\\left(\\frac{61}{64}\\right)^{19}\\frac{3}{64} = \\frac{3}{4096}\\left(\\frac{61}{64}\\right)^{19}"
+        },
+        {
+          "text": "Evaluate the internal factor with ln(61/64) = -0.0480092.",
+          "math": "\\left(\\frac{61}{64}\\right)^{19} = e^{-19\\times0.0480092} = 0.40165,\\quad \\frac{3}{4096} = 7.32422\\times10^{-4},\\quad P = 2.9418\\times10^{-4}"
+        },
+        {
+          "text": "Scale to the plasmid: both strands, every base a candidate start.",
+          "math": "N = 2L\\,P = 2\\times4800\\times2.9418\\times10^{-4} = 2.82,\\quad L_{\\mathrm{gene}} = 3\\times20+3 = 63\\,\\mathrm{bp}"
+        }
+      ],
+      "note": "Traps: 60 nt is 20 residues with the stop as codon 21 (63 bp with it), and the internal factor is 61/64 to the power n-1 = 19, not 20.",
+      "topicIds": [
+        "applied-biotech"
+      ],
+      "formulaIds": [
+        "bio2-f-applied-biotech-orf-probability",
+        "bio2-f-applied-biotech-chance-orfs-in-genome"
+      ]
+    },
+    {
+      "id": "bio2-q-applied-biotech-2",
+      "question": "Three slides carry numbers that look like data. (i) On the GMO poll results slide each of the three options is labelled 86.00% although the drawn red vote bars differ in length; (ii) on the gene-editing poll all four options are labelled 89.89% although the bar fills are unequal (one about 90% of the bar, one about half, two a few percent); (iii) on the transgenic-plants slide a '40%' label with an arrow points at the shorter, sparser rice plant. For each: what does the number tell you, what does it not tell you, and what would you need for a quantitative claim?",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "(i) and (ii) The identical percentages are a Vevox rendering artefact, not vote shares: three times 86.00% is 258.00% and four times 89.89% is 359.56%, far above 100%, and every option prints the same string while the bar fills differ, so no percentage of class opinion can be read off either slide; 280138 is the participant count and 167-685-738 the session ID, i.e. metadata. (iii) The 40% is an unlabelled annotation on a photograph: no baseline, no measured quantity, so not a yield figure. A quantitative claim needs raw per-option counts, or a stated measurement such as biomass relative to wild type over a stated time.",
+      "solutionSteps": [
+        {
+          "text": "Check internal consistency: shares of one vote must sum to 100%.",
+          "math": "3\\times86.00\\% = 258.00\\%,\\quad 4\\times89.89\\% = 359.56\\%"
+        },
+        {
+          "text": "Separate results from metadata; judge the 40% arrow (no axis, no scale bar, no stated quantity); a claim needs a stated denominator and measured quantity.",
+          "math": "\\text{280138 participants; session ID 167-685-738; labels, not results};\\quad \\text{annotation }40\\%\\text{ : no baseline, no stated quantity};\\quad \\text{claim} \\rightarrow \\text{raw per-option counts}"
+        }
+      ],
+      "note": "Exam skill: judging slide evidence. Check that printed numbers are internally consistent before you use them.",
+      "topicIds": [
+        "applied-biotech"
+      ]
+    },
+    {
+      "id": "bio2-q-applied-biotech-3",
+      "question": "A firm must pick production hosts for three products and defend its synthetic-biology strategy to an investor. (a) Name the host from Table X.1 for each and give the deciding mechanism: (i) a 51-residue hormone with two disulfide bridges and no glycosylation, made cheaply at scale; (ii) a hepatitis B surface antigen for a vaccine, which must fold and be secreted by the host; (iii) a plasma glycoprotein such as Factor VIII, whose activity depends on human-like sugar chains. (b) What can each host do that the others cannot, and why is the answer not that one host is newer or better? (c) Give the four foundations of synthetic biology and what standards and abstraction buy. (d) How does the vinblastine work (Zhang et al., Nature 2022) go beyond moving one gene at a time?",
+      "type": "Explanation",
+      "difficulty": "hard",
+      "answer": "(a) (i) E. coli; (ii) S. cerevisiae; (iii) CHO cells. (b) Host follows what the product needs: E. coli has no endoplasmic reticulum or Golgi, so no glycosylation and no eukaryotic secretion, but it is cheap and fast and a non-glycosylated 51-residue hormone needs neither; yeast has ER and Golgi, so it folds, glycosylates and secretes, but with yeast-type not human-like glycans; CHO is mammalian, so its secretory machinery puts human-like chains on plasma proteins. (c) Foundations: legacy genetic engineering, automated construction, standards, abstraction (iGEM BioBricks); standards and abstraction make parts reusable and swappable, so pathways are assembled, not rebuilt. (d) Vinblastine was rebuilt enzyme by enzyme in yeast, turning the plant into a microbial supply chain: many enzymes must be expressed and balanced in one host.",
+      "solutionSteps": [
+        {
+          "text": "Read the host off the product: folding, glycosylation and secretion; Table X.1 splits 9 proteins 3 per host.",
+          "math": "\\text{9 approved proteins: }3\\times\\text{E. coli},\\quad 3\\times\\text{S. cerevisiae},\\quad 3\\times\\text{CHO}"
+        },
+        {
+          "text": "Give the mechanism per host, so the argument is from product needs, not a ranking of hosts.",
+          "math": "\\text{E. coli}: \\text{no ER, no Golgi};\\quad \\text{yeast}: \\text{ER + Golgi, yeast-type glycans};\\quad \\text{CHO}: \\text{human-like glycans}"
+        },
+        {
+          "text": "Standards and abstraction turn parts into reusable, swappable modules; rebuilding a whole pathway needs every step expressed and balanced in one host.",
+          "math": "\\{\\text{genetic engineering},\\quad\\text{automated construction},\\quad\\text{standards},\\quad\\text{abstraction}\\};\\quad \\text{plant pathway} \\rightarrow \\text{yeast cell factory}"
+        }
+      ],
+      "note": "Traps: never argue that CHO is the better or newer host; argue from folding, glycosylation and secretion.",
+      "topicIds": [
+        "applied-biotech"
+      ],
+      "formulaIds": []
+    }
+  ]
+}

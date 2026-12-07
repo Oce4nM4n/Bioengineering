@@ -1,0 +1,217 @@
+{
+  "exam": {
+    "lede": "BIO4's exam is 24 questions, and only one of them (Q1, the applied item) is computational - the board calls the other 23 'qualitative', so marks come from explaining mechanisms, comparing systems and reading figures. This page ranks the content by how many of those 24 questions touch it, then breaks the exam into its recurring question shapes with matching worked examples.",
+    "focus": [
+      {
+        "title": "Point mutation to codon to protein; mutation to gene expression",
+        "priority": "high",
+        "detail": "Translate a base change at a given DNA position, name the class (silent/missense/nonsense/loss-of-stop/frameshift), classify transitions vs transversions, name mutagens and the three repair pathways, and explain promoter/transcription-factor mutations. Bring a codon table; the slides print none.",
+        "evidence": "4 of 24 questions list 'mutation / nucleotide change' (Q1, Q6, Q7, Q8); Q1 is the only computational item ('calculate | 1 | Q1').",
+        "topicIds": ["mutation-and-genetic-code"]
+      },
+      {
+        "title": "Sources of genetic variability: mutation, recombination, HGT, duplication, GWAS",
+        "priority": "high",
+        "detail": "Compare the three within-species generators (mutation, crossing-over, HGT via transposons and viruses); explain why duplication is useful (pseudogenes, gene families, globin); run the GWAS workflow (SNP, allele frequencies, Manhattan plot) and the missing-heritability problem.",
+        "evidence": "4 of 24 questions: Q6, Q9, Q10, Q11; recombination 2 (Q6, Q10), HGT 2 (Q6, Q10), duplication 2 (Q6, Q9), GWAS 1 (Q11).",
+        "topicIds": ["sources-of-genetic-variability"]
+      },
+      {
+        "title": "Viruses: information flow, life cycles, immune escape",
+        "priority": "high",
+        "detail": "Extend the central dogma with reverse transcriptase and RdRp, place a virus in Baltimore groups I-VII, contrast lytic and lysogenic cycles, trace the HIV retrovirus cycle, and explain Omicron escape as RBD/RBM spike substitutions.",
+        "evidence": "3 of 24 questions (Q14, Q15, Q16); 'central dogma extensions (RT, RdRp)' 2 (Q14, Q16); lytic vs lysogenic 1 (Q15).",
+        "topicIds": ["viruses"]
+      },
+      {
+        "title": "Darwin's framework: variation, inheritance, selection, gene pool",
+        "priority": "high",
+        "detail": "State the conditions for evolution, define allele and gene pool with the diploid constraint (two copies per individual), reason about dominant/recessive alleles, and distinguish convergence from homology.",
+        "evidence": "4 of 24 questions (Q4, Q5, Q8, Q13); conditions for evolution 1 (Q4) and allele/gene pool 1 (Q5) - both in the pure-recall band (Q3, Q5, Q7) - plus mutation reaching gene expression (Q8) and convergent evolution (Q13).",
+        "topicIds": ["darwinian-framework"]
+      },
+      {
+        "title": "Engineering ecosystems: gene drives, de-extinction, breeding vs genetic engineering",
+        "priority": "high",
+        "detail": "Explain how a gene drive beats the Mendelian 50 % baseline by cut-and-repair; argue de-extinction as ecological engineering (four ecosystem processes, surrogate carriers) and why DNA alone cannot recreate an extinct animal; contrast genetic engineering with selective breeding.",
+        "evidence": "4 of 24 questions (Q18, Q20, Q21, Q24); de-extinction as ecological engineering 2 (Q20, Q21); ecosystem processes and surrogate carriers 2 (Q20, Q21); genetic engineering against breeding 1 (Q24).",
+        "topicIds": ["ecosystem-engineering"]
+      },
+      {
+        "title": "Tree of life, rRNA alignments, molecular clocks, LUCA",
+        "priority": "medium",
+        "detail": "Turn an alignment into a distance tree (Needleman-Wunsch, match +1 / mismatch -1 / gap -1); read a per-protein clock (fibrinopeptides 1.8, Hb 3.4, cytochrome c 20.0 MY); give the evidence for LUCA as a common ancestor.",
+        "evidence": "2 of 24 questions (Q2, Q3) plus 1 of the 3 'derive' questions (Q2); LUCA / tree of life / homology 1 (Q3).",
+        "topicIds": ["molecular-phylogenetics"]
+      },
+      {
+        "title": "Biodiversity, biomass distribution and the sixth mass extinction",
+        "priority": "medium",
+        "detail": "Read the biomass partition (450/70/12/7/4/2/0.2 Gt C) and humans vs wild mammals; compare cumulative extinction since 1500 with the background rate 2 species/(1 Myr x yr); explain leakage with the Brazil/UK restoration numbers.",
+        "evidence": "2 of 24 questions (Q17, Q19); Q17 is in the 5-question 'interpret a graph' band; biomass numbers and background rate 1 each (Q17).",
+        "topicIds": ["biodiversity-and-mass-extinction"]
+      },
+      {
+        "title": "Agriculture and the planetary cycles: nitrogen and methane",
+        "priority": "medium",
+        "detail": "Identify what Haber-Bosch added to the nitrogen cycle and the eutrophication consequence; read the methane budget (592 vs 571 TgCH4, 9 +/- 2 yr lifetime) and explain why cutting CH4 is a fast lever; keep mol/yr, TgN and TgCH4 apart.",
+        "evidence": "2 of 24 questions (Q22, Q23), both in the 5-question 'interpret a graph' band; nitrogen cycle 1 (Q22); methane 592/571 TgCH4, 9 +/- 2 yr, 23 % 1 (Q23).",
+        "topicIds": ["agriculture-and-planetary-cycles"]
+      },
+      {
+        "title": "Laboratory evolution: Dallinger, Lenski LTEE, directed evolution, ALE",
+        "priority": "medium",
+        "detail": "Describe Dallinger's 15 to 70 C ramp; give the LTEE regime (12 populations, 1 %/day, ~2,500 generations/yr) and read its mutation-accumulation and cell-size graphs; explain the directed-evolution cycle with the stability thresholds and the ALE fitness/mutation divergence.",
+        "evidence": "1 of 24 questions (Q12), which alone bundles ALE, directed evolution, fitness landscapes and LTEE; ALE/directed evolution/\\(\\Delta G_f\\) -3/-4 kcal/mol 1 (Q12); LTEE 12 pops, 1 %/day 1 (Q12); exercise-sheet items = 0.",
+        "topicIds": ["laboratory-evolution"]
+      },
+      {
+        "title": "Designing biology: computation, synthetic life, governance",
+        "priority": "low",
+        "detail": "Explain genetic algorithms (representation, fitness function, one-point, two-point and uniform crossover), the synthetic minimal genome (107 kb to 531 kb / 475 genes), and the governance framing: understanding first, decide as a society.",
+        "evidence": "0 of the 24 numbered questions; only the two unnumbered prompts E1 and E7 reach this topic. Q24 does mention genetic engineering, but it is counted against ecosystem engineering (genetic engineering against breeding), so this topic carries no exam-list question of its own. The analysis calls it the thinnest topic - 'Q24 genetic engineering rests on one Feb-2024 EU news clipping (no mechanism slides)'.",
+        "topicIds": ["designing-biology-and-governance"]
+      }
+    ],
+    "questionTypes": [
+      {
+        "title": "Applied genetic-code calculation (the only computational item)",
+        "priority": "high",
+        "type": "Calculation",
+        "detail": "Q1 asks you to 'work with the genetic code to determine the effects of changes in nucleotide sequence on protein sequence and properties'. The slides work only six cases (DNA positions 12, 14, 1, 18, and an insertion between bases 6 and 7) and print no codon table.",
+        "approach": [
+          "Mark the changed base on the coding DNA strand: positions are given in DNA, the codon table is read on mRNA.",
+          "Transcribe (T to U), split into triplets from the start codon, translate, and compare with the wild-type peptide.",
+          "Classify the outcome - silent, missense, nonsense, loss-of-stop or frameshift - and for an insertion or deletion of one base re-read the whole downstream frame.",
+          "State the consequence for protein length and function."
+        ],
+        "exampleIds": ["bio4-e-mutation-and-genetic-code-1", "bio4-e-mutation-and-genetic-code-2", "bio4-e-mutation-and-genetic-code-3"]
+      },
+      {
+        "title": "Explain a mechanism",
+        "priority": "high",
+        "type": "Conceptual",
+        "detail": "17 of the 24 questions ask for a chain of events and its purpose (Q4, Q6, Q8-Q10, Q12-Q16, Q18-Q24). Marks come from named steps, not from a summary.",
+        "approach": [
+          "Define the key term in one line.",
+          "Give the ordered chain - substrate, enzyme, product - using the slides' own vocabulary.",
+          "Say why the step exists and what changes downstream of it."
+        ],
+        "exampleIds": ["bio4-e-viruses-1", "bio4-e-sources-of-genetic-variability-1", "bio4-e-ecosystem-engineering-1", "bio4-e-laboratory-evolution-1", "bio4-e-darwinian-framework-1", "bio4-e-agriculture-and-planetary-cycles-1"]
+      },
+      {
+        "title": "Compare two systems",
+        "priority": "medium",
+        "type": "Conceptual",
+        "detail": "3 questions (Q13 convergent lineages, Q15 lytic vs lysogenic, Q24 genetic engineering vs selective breeding) want one shared axis of comparison, not two separate essays.",
+        "approach": [
+          "Pick one axis: information flow, host relationship, or mode of change.",
+          "Say what is the same and what differs on that axis only.",
+          "Close with the one-line contrast the question asks for."
+        ],
+        "exampleIds": ["bio4-e-viruses-2", "bio4-e-darwinian-framework-3", "bio4-e-designing-biology-and-governance-1"]
+      },
+      {
+        "title": "Reconstruct a method or inference chain",
+        "priority": "medium",
+        "type": "Derivation",
+        "detail": "3 questions (Q2 alignment to tree, Q11 GWAS, Q14 Baltimore classes and viral genome economy) want the reasoning behind a result rebuilt from a figure or a data set.",
+        "approach": [
+          "Name the input: sequences, a SNP list, a genome type.",
+          "Name the rule: Needleman-Wunsch scoring, allele-frequency comparison, or Baltimore class from genome chemistry.",
+          "Name the inference the method licenses: branch lengths, an associated locus, or an information-flow route."
+        ],
+        "exampleIds": ["bio4-e-molecular-phylogenetics-1", "bio4-e-sources-of-genetic-variability-2", "bio4-e-viruses-3"]
+      },
+      {
+        "title": "Read a graph or quantitative data set",
+        "priority": "high",
+        "type": "Interpretation",
+        "detail": "5 questions (Q11, Q17, Q18, Q22, Q23) hand you a Manhattan plot, biomass panels, a gene-drive frequency bar, the nitrogen block diagram or the methane budget. Read axis, unit and sign before concluding.",
+        "approach": [
+          "Fix the axis and its unit: Gt C, TgCH4, TgN, x10^9 mol per year, or allele frequency 0-1; note log vs linear.",
+          "Read the quantity, noting sign and whether it is a total, a rate or a ratio.",
+          "Give the biological reading in one sentence."
+        ],
+        "exampleIds": ["bio4-e-sources-of-genetic-variability-2", "bio4-e-biodiversity-and-mass-extinction-1", "bio4-e-ecosystem-engineering-2", "bio4-e-agriculture-and-planetary-cycles-1"]
+      },
+      {
+        "title": "Definition and pure recall",
+        "priority": "medium",
+        "type": "Conceptual",
+        "detail": "3 questions (Q3 evidence for LUCA, Q5 allele and gene pool, Q7 examples of mutagens) want the right noun plus one supporting fact or number.",
+        "approach": [
+          "Answer with the term the slides use.",
+          "Add one concrete anchor: LUCA 4.2 Gyr, three alleles at locus X with two copies per individual, UV below 280 nm, proofreading plus mismatch and excision repair."
+        ],
+        "exampleIds": ["bio4-e-molecular-phylogenetics-3", "bio4-e-darwinian-framework-2", "bio4-e-mutation-and-genetic-code-2"]
+      },
+      {
+        "title": "Open-ended discussion and argument",
+        "priority": "medium",
+        "type": "Combination",
+        "detail": "2 exam questions are flagged 'discussion' (Q20 ecological justification for de-extinction, Q21 why DNA alone cannot recreate an extinct animal). The 7 unnumbered slide prompts (E1-E7: gain of function, mass extinction, biodiversity value, de-extinction, governance) are argument questions with no printed answers.",
+        "approach": [
+          "Take a position, then support it with a mechanism or a number from the slides.",
+          "If the question is negative (Q21: why is it NOT possible), answer the negative asked.",
+          "Close with the condition that would change your answer."
+        ],
+        "exampleIds": ["bio4-e-ecosystem-engineering-2", "bio4-e-ecosystem-engineering-3", "bio4-e-designing-biology-and-governance-2", "bio4-e-designing-biology-and-governance-3", "bio4-e-biodiversity-and-mass-extinction-3"]
+      }
+    ],
+    "traps": [
+      {
+        "title": "Over-preparing calculation",
+        "detail": "Only 1 of 24 questions is computational (Q1); 23 are declared 'qualitative' and 17 demand 'explain a mechanism'. No BIO4 exercise sheet exists (0 numbered exercise items), so drill explanations, not sums."
+      },
+      {
+        "title": "A gene drive is above 50 %, not 50 %",
+        "detail": "The drive's whole point is transmission above the Mendelian 50 % baseline, achieved by site-specific cleavage and homology-directed repair of the wild-type allele. Writing '50 %' for Q18 restates what the drive beats."
+      },
+      {
+        "title": "The Manhattan plot runs upside down",
+        "detail": "The P-value axis puts \\(10^{-4}\\) at the top and 1 at the bottom, so the tallest peak is the smallest P. Only the chr15 IGF1 peak crosses the threshold (Q11)."
+      },
+      {
+        "title": "23 % is not CH4's share of all warming",
+        "detail": "23 % is CH4's share of the warming produced by CO2 + CH4 + N2O. The budget is in TgCH4 (592 emitted vs 571 sunk, growth +56) and the lifetime is 9 +/- 2 years against centuries for CO2 (Q23)."
+      },
+      {
+        "title": "Nitrogen: mol per year is not TgN",
+        "detail": "Block-diagram arrows are in x10^9 mol per year; the six atmospheric totals (125/85/45/35/57/69 TgN) are a different unit and are not mapped to individual arrows (Q22). The largest single flux is marine denitrification (17.0), not Haber-Bosch (3.3)."
+      },
+      {
+        "title": "Percent changes are factors",
+        "detail": "Fertilizer use rose ~800 % from 1960 to 2000, i.e. about nine times the 1960 level, not eight. Same trap elsewhere: EC50 fold shifts (4.4x to 30.5x) are ratios of titres read on a log axis, not absolute titres."
+      },
+      {
+        "title": "Viruses are small and gene-poor",
+        "detail": "Viral genomes sit below the bacterial diagonal at ~10^3-10^5 bp with only ~10^0-10^1 protein-coding genes; Mimivirus (~1,000-1,100 genes, 3-3.5 Mb) is the exception to the rule (Q14)."
+      },
+      {
+        "title": "Needleman-Wunsch: read the right cell",
+        "detail": "Match +1, mismatch -1, gap -1. The alignment score is the final cell (0 for GCATGCG vs GATACA), not the best cell in the matrix (3), and alignment is not unique without a scoring system (Q2)."
+      },
+      {
+        "title": "Clocks run at different rates",
+        "detail": "Fibrinopeptides 1.8 MY, haemoglobin 3.4 MY, cytochrome c 20.0 MY: the more functionally constrained protein accumulates change more slowly, so never quote one clock rate for all proteins (Q2)."
+      },
+      {
+        "title": "LTEE generation numbers",
+        "detail": "1 % daily transfers give ~2,500 generations per year, and the slides disagree on cit+ (~31,500 generations in the bullets, ~50,000 on the timeline). Quote one figure and say which source it came from (Q12)."
+      },
+      {
+        "title": "Q4 wants two answers",
+        "detail": "'What are the conditions for evolution?' fits both Darwin's three pillars (variation, inheritance, selection) and the Luria-Delbruck random-vs-adaptive test. A Luria-Delbruck-only answer loses the pillar marks."
+      },
+      {
+        "title": "Q21 is a negative question",
+        "detail": "It asks why it is NOT possible to re-create an extinct animal from its DNA alone - ancient-DNA degradation, cloning, editing, surrogate carriers (dunnart for the thylacine, Nicobar pigeon for the dodo). Argue the opposite and you lose the mark."
+      },
+      {
+        "title": "Polls carry no answers",
+        "detail": "Every Vevox readout is '0 %' or the masked '##.##%' and the fourth gain-of-function option is an empty slot. Present the polls as questions asked, never as data."
+      }
+    ]
+  }
+}

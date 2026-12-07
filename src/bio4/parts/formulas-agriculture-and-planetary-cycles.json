@@ -1,0 +1,82 @@
+{
+  "formulas": [
+    {
+      "id": "bio4-f-agriculture-and-planetary-cycles-methane-one-box-budget",
+      "name": "Methane one-box model and budget balance",
+      "priority": "high",
+      "latex": "\\frac{dC}{dt} = E - S = E - \\frac{C}{\\tau}, \\quad C_{ss} = E\\tau, \\quad C(t) = C_{ss} + (C_0 - C_{ss})e^{-t/\\tau}",
+      "summary": "Budget balance plus one-box atmosphere: the steady-state CH4 burden from emissions and lifetime, and the relaxation after emissions change.",
+      "variables": [
+        {"symbol": "C", "name": "Atmospheric CH4 burden", "unit": "TgCH4", "description": "Total methane mass in the atmosphere."},
+        {"symbol": "t", "name": "Time", "unit": "yr", "description": "Time from the start of the scenario."},
+        {"symbol": "E", "name": "Total emissions", "unit": "TgCH4/yr", "description": "All sources summed, 592 (572-614) TgCH4/yr in 2017."},
+        {"symbol": "S", "name": "Total sinks", "unit": "TgCH4/yr", "description": "Chemical oxidation 531 plus soil uptake 40 TgCH4/yr."},
+        {"symbol": "\\tau", "name": "CH4 atmospheric lifetime", "unit": "yr", "description": "First-order loss time constant, 9 +/- 2 yr."},
+        {"symbol": "C_{ss}", "name": "Steady-state burden", "unit": "TgCH4", "description": "Burden reached if E stays constant."},
+        {"symbol": "C_0", "name": "Initial burden", "unit": "TgCH4", "description": "Burden at t = 0."},
+        {"symbol": "e", "name": "Base of natural logarithm", "unit": "1", "description": "Constant in the exponential term."}
+      ],
+      "whenToUse": "How atmospheric methane responds to emissions: the burden it settles at, the net budget growth, the cut that stops growth, or why methane is the fast climate lever.",
+      "recognise": ["mentions CH4 lifetime, steady state or relaxation", "quotes emissions and sinks in TgCH4/yr, e.g. 592 and 571", "asks why cutting CH4 beats cutting CO2"],
+      "rearrangements": [
+        {"for": "E", "latex": "E = \\frac{C}{\\tau} = \\frac{C_{ss}}{\\tau} = S + \\frac{dC}{dt}", "note": "Emissions needed to hold burden C in balance with the sink."},
+        {"for": "C(t)", "latex": "C(t) = C_{ss} + (C_0 - C_{ss})e^{-t/\\tau}", "note": "Transient after a step change in E; the gap closes as e^{-t/tau}."},
+        {"for": "\\tau", "latex": "\\tau = \\frac{C_{ss}}{E} = \\frac{t_{1/2}}{\\ln 2}", "note": "Lifetime from an observed burden, or from a halving time."}
+      ],
+      "assumptions": ["One well-mixed box: the sink removes C/tau per year, tau = 9 +/- 2 yr.", "tau is the same for natural and anthropogenic CH4; sinks do not change when emissions change.", "Printed budget figures are separately rounded, so the imbalance holds to about +/- 10 TgCH4/yr."],
+      "workedExample": {
+        "question": "Budget 2017: emissions 592 TgCH4/yr, sinks 571 TgCH4/yr, lifetime 9 yr. (a) Steady-state burden? (b) Net growth and the cut that halts it? (c) What if emissions are halved?",
+        "steps": [
+          "Steady state: 0 = E - C/tau, so C_ss = E*tau = 592 x 9 = 5328 TgCH4 (observed burden about 5000 TgCH4, so the budget is nearly balanced).",
+          "Net growth: dC/dt = E - S = 592 - 571 = +21 TgCH4/yr; the +56 TgCH4 on the infographic is a separately rounded figure.",
+          "Cut that halts growth: 592 - 571 = 21 TgCH4/yr = 21/592 = 3.5 % of emissions; from agriculture and waste (227 TgCH4/yr = 38 % of emissions) alone it is 21/227 = 9.3 % of that source.",
+          "Halved emissions: C_ss' = 296 x 9 = 2664 TgCH4 and C(t) = 2664 + (C_0 - 2664)e^{-t/9}, so 63 % of the fall happens within one lifetime, half within tau*ln2 = 6.2 yr."
+        ],
+        "answer": "C_ss = 5.33 x 10^3 TgCH4; the budget implies +21 TgCH4/yr, so a 21 TgCH4/yr cut (3.5 % of emissions, or 9.3 % of the 227 TgCH4/yr agriculture-and-waste source, which is 38 % of emissions) halts growth; halving emissions relaxes the burden from 5328 to 2664 TgCH4 in about a decade."
+      },
+      "commonMistakes": [
+        "Forcing the budget to give the +56 TgCH4 growth on the infographic: 592 - 571 = 21 TgCH4/yr, and the two headline numbers are separately rounded, so quote them separately.",
+        "tau = 9 yr is the e-folding time, not the halving time (halving takes tau*ln2 = 6.2 yr), and it does not transfer to CO2, which persists for hundreds of years.",
+        "Calling wetlands (194 TgCH4/yr) anthropogenic or methane the biggest greenhouse gas: anthropogenic sources are agriculture and waste (227) and fossil fuel production and use (108), and CH4 gives 23 % of the warming from the CO2 + CH4 + N2O trio, behind CO2."
+      ],
+      "topicIds": ["agriculture-and-planetary-cycles"]
+    },
+    {
+      "id": "bio4-f-agriculture-and-planetary-cycles-n-flux-unit-conversion",
+      "name": "Nitrogen flux conversion and comparison (Tg N vs mol/yr)",
+      "priority": "medium",
+      "latex": "n_N = \\frac{m_N}{M_N}, \\quad m_N = m_{\\mathrm{TgN}} \\times 10^{12}\\ \\mathrm{g/TgN}, \\quad M_N = 14.0\\ \\mathrm{g/mol}",
+      "summary": "Converts a nitrogen flux between the slide's mass units (Tg N per year) and molar units (mol N per year) so arrows and atmospheric totals can be compared.",
+      "variables": [
+        {"symbol": "n_N", "name": "Nitrogen flux in moles", "unit": "mol/yr", "description": "Nitrogen atoms moved per year."},
+        {"symbol": "m_N", "name": "Nitrogen mass flux", "unit": "g/yr", "description": "Mass of nitrogen moved per year."},
+        {"symbol": "m_{\\mathrm{TgN}}", "name": "Flux as printed on the slide", "unit": "TgN/yr", "description": "The same flux in teragrammes of nitrogen per year."},
+        {"symbol": "M_N", "name": "Molar mass of nitrogen", "unit": "g/mol", "description": "14.0 g/mol for N atoms, 28.0 g/mol for N2."},
+        {"symbol": "10^{12}\\ \\mathrm{g/TgN}", "name": "Tg to g factor", "unit": "g/TgN", "description": "1 Tg = 10^12 g."}
+      ],
+      "whenToUse": "A question mixes the diagram's mol/yr arrows with the caption's TgN totals, or asks how much nitrogen a process moves per year or how two arrows compare.",
+      "recognise": ["quotes TgN and asks for mol per year, or the reverse", "asks which nitrogen flux is biggest or how many times bigger one is", "asks how much nitrogen Haber-Bosch, fixation or denitrification moves each year"],
+      "rearrangements": [
+        {"for": "m_N", "latex": "m_N = n_N M_N", "note": "Mass behind a mol/yr arrow: 17.0 x 10^9 mol N/yr x 14 g/mol = 2.38 x 10^11 g N/yr = 0.238 TgN/yr."},
+        {"for": "m_{\\mathrm{TgN}}", "latex": "m_{\\mathrm{TgN}} = \\frac{n_N M_N}{10^{12}\\ \\mathrm{g/TgN}}", "note": "Turns a mol/yr arrow into the slide's TgN/yr so the two number sets can be compared."},
+        {"for": "M_N", "latex": "M_{N_2} = 2M_N = 28.0\\ \\mathrm{g/mol}", "note": "Use 28 g/mol when a flux is counted in N2 molecules (Haber-Bosch) not N atoms."}
+      ],
+      "assumptions": ["The TgN figures are annual global totals, comparable directly with the diagram's mol/yr arrows.", "The flux is counted as nitrogen atoms; if a source counts N2 molecules, use 28 g/mol and double the mole count."],
+      "workedExample": {
+        "question": "The largest atmospheric nitrogen total is 125 TgN/yr; marine denitrification is 17.0 x 10^9 mol N/yr and Haber-Bosch 3.3 x 10^9 mol/yr. Convert 125 TgN/yr to mol N/yr and compare with the arrows.",
+        "steps": [
+          "Mass: 125 TgN/yr x 10^12 g/TgN = 1.25 x 10^14 g N/yr.",
+          "Moles: 1.25 x 10^14 g/yr / 14.0 g/mol = 8.93 x 10^12 mol N/yr.",
+          "Versus the largest arrow: 8.93 x 10^12 / 17.0 x 10^9 = 5.3 x 10^2, so the 125 TgN figure bundles several fluxes, it is not one arrow; the Haber-Bosch share of the human-facilitated input (9.7 x 10^9 mol/yr) is 3.3/9.7 = 34 %."
+        ],
+        "answer": "125 TgN/yr = 8.9 x 10^12 mol N/yr (1.25 x 10^14 g N/yr), about 530 times the marine denitrification arrow and 2700 times Haber-Bosch; Haber-Bosch supplies 34 % of the human-facilitated input."
+      },
+      "commonMistakes": [
+        "Reading 125, 85, 45, 35, 57 and 69 TgN as labels for six individual arrows: on the rendered slide they are bundled atmospheric totals, each larger than any single arrow.",
+        "Calling Haber-Bosch (3.3 x 10^9 mol/yr) the biggest nitrogen flux: marine denitrification (17.0) is the largest; crop-plant fixation (1.8) is smaller than Haber-Bosch.",
+        "Dropping the 10^12 factor, or using 28 g/mol of N2 when the flux is counted in N atoms: wrong by 12 orders of magnitude, or by a factor of two."
+      ],
+      "topicIds": ["agriculture-and-planetary-cycles"]
+    }
+  ]
+}

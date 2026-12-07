@@ -1,0 +1,264 @@
+{
+  "examList": {
+    "sourceFile": "List of possible exam questions from microbiology on 27020.docx",
+    "title": "List of possible exam problems",
+    "date": "",
+    "note": "",
+    "groups": [
+      {
+        "title": "Possible exam problems",
+        "items": [
+          {
+            "id": "ex-i01",
+            "label": "1.",
+            "text": "Do all niches on the planet harbour microorganisms?"
+          },
+          {
+            "id": "ex-i02",
+            "label": "2.",
+            "text": "Name three groups of microorganisms"
+          },
+          {
+            "id": "ex-i03",
+            "label": "3.",
+            "text": "How do bacteria proliferate?"
+          },
+          {
+            "id": "ex-i04",
+            "label": "4.",
+            "text": "How is bacterial growth rate calculated"
+          },
+          {
+            "id": "ex-i05",
+            "label": "5.",
+            "text": "What do bacteria and archae have in common (as opposed to eukaryotes)"
+          },
+          {
+            "id": "ex-i06",
+            "label": "6.",
+            "text": "How can CO2 absorption of the ocean be facilitated?"
+          },
+          {
+            "id": "ex-i07",
+            "label": "7.",
+            "text": "What are (som of the) adverse effects of microorganisms?"
+          },
+          {
+            "id": "ex-i08",
+            "label": "8.",
+            "text": "Name some (biotechnological) uses of microorganisms"
+          },
+          {
+            "id": "ex-i09",
+            "label": "9.",
+            "text": "What is meant by synthetic biology?"
+          },
+          {
+            "id": "ex-i10",
+            "label": "10.",
+            "text": "How can one determine the abundance of microorganisms in a niche?"
+          },
+          {
+            "id": "ex-i11",
+            "label": "11.",
+            "text": "How can one determine the functions of microorganisms in a niche?’"
+          },
+          {
+            "id": "ex-i12",
+            "label": "12.",
+            "text": "How do bacteria evolve (so rapidly)?"
+          },
+          {
+            "id": "ex-i13",
+            "label": "13.",
+            "text": "What is the advantage of heterogeneity in a microbial population?"
+          },
+          {
+            "id": "ex-i14",
+            "label": "14.",
+            "text": "Why can rRNA gene be used as a phylogenetic marker of all life?"
+          },
+          {
+            "id": "ex-i15",
+            "label": "15.",
+            "text": "Name one disadvantage and one advantage of bacterial biofilms"
+          },
+          {
+            "id": "ex-i16",
+            "label": "16.",
+            "text": "Why do bacteria become antibiotic resistant?"
+          },
+          {
+            "id": "ex-i17",
+            "label": "17.",
+            "text": "How and where can new antibiotics be discovered?"
+          }
+        ]
+      }
+    ]
+  },
+  "exercises": {
+    "sourceFile": "Exercises_BIO5_Microbiology_Autumn2026.pdf",
+    "header": "BIO5 – Microbiology 27020 Interdisciplinary Bioengineering · Exercises · Autumn 2026 How to work with these exercises • Most of this module is qualitative. For those parts, the quiz asks you to pick the best explanation, so the point is to be able to say why, not just what. • Every part marked with an arrow has a matching question in the DTU Learn quiz. • Parts without an arrow are open discussion questions to work through in your group. They have no single right answer, and several of them ask you to bring in your own field of study. • For the calculations in Question 5, one or two significant figures is enough.",
+    "questions": [
+      {
+        "number": 1,
+        "title": "Methane and the climate",
+        "intro": "",
+        "parts": [
+          {
+            "label": "1a",
+            "title": "Where does the methane come from?",
+            "text": "Wetlands, rice paddies, termites, cows and other ruminants are all major sources of methane, CH₄. What do these very different environments have in common, and why does that lead to methane? Hint: think about what methane is, chemically, i.e. carbon in its most reduced form, and about which conditions allow such a reduced compound to accumulate.",
+            "quiz": [
+              "BIO5-07"
+            ],
+            "id": "ex-1-a"
+          },
+          {
+            "label": "1b",
+            "title": "Does methane matter for the climate?",
+            "text": "Energy from the sun arrives at the planet mainly as visible light, but leaves mainly as infrared radiation. A climate gas is therefore a molecule that can trap infrared light and keep the Earth warmer than it would otherwise be. Look at Fig. 1 and decide whether methane contributes to climate change. Base your answer on where it absorbs relative to the other gases and to water vapour, not only on how strongly it absorbs. Fig. 1: Near-IR spectra of methane (green), carbon dioxide (blue) and nitrous oxide (black), at their globally averaged concentrations, at atmospheric pressure and temperature with 50% relative humidity. From Douglass et al., Proceedings of SPIE, 2011.",
+            "quiz": [
+              "BIO5-08"
+            ],
+            "id": "ex-1-b"
+          },
+          {
+            "label": "1c",
+            "title": "Can microorganisms help?",
+            "text": "Suggest a microbiological process that could limit methane emissions.",
+            "quiz": [
+              "BIO5-09"
+            ],
+            "id": "ex-1-c"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title": "Microbial biodiversity",
+        "intro": "Does it matter whether we conserve microbial biodiversity? If so, why? Think about it from two angles: what microorganisms do for the planet, and what we get out of them. → Quiz question BIO5-10",
+        "parts": []
+      },
+      {
+        "number": 3,
+        "title": "A microbial planet",
+        "intro": "Earth is often called a microbial planet. Work through three related questions: • In what sense do all other forms of life depend on microorganisms? • What did the Earth look like in the early days of cellular life? • What characterised the first living, multiplying cells, in terms of what environmental conditions they tolerated, and where they got their carbon and energy from? → Quiz question BIO5-11 and BIO5-12",
+        "parts": []
+      },
+      {
+        "number": 4,
+        "title": "How microorganisms get their energy",
+        "intro": "All microorganisms need both energy and carbon. Describe the main energy-providing processes that microorganisms can use. Hint: there are three broad routes, and one of them splits into two depending on which molecule accepts the electrons at the end. → Quiz question BIO5-13",
+        "parts": []
+      },
+      {
+        "number": 5,
+        "title": "Timing a mixed-culture fermentation",
+        "intro": "The pharma and biotech industries have long used bacteria as production hosts for enzymes and drugs, usually as monocultures. But mixed cultures can sometimes be more efficient, for example when two organisms have complementary metabolic pathways. A company wants three bacteria to reach the maximum cell density of 10⁹ cells/ml at the same moment during a fermentation. The problem is that they grow at different speeds, so they cannot all be inoculated at the same density. Given: • Bacterium A has a generation time of 60 min. • Bacterium B has a generation time of 30 min. • Bacterium C has a generation time of 20 min. • Growth rate and generation time are related by µ = ln2 / g = 0.693 / g. • Exponential growth: ln N = ln N₀ + µt, or equivalently log N = log N₀ + µt/2.303.",
+        "parts": [
+          {
+            "label": "5a",
+            "title": "Growth rates",
+            "text": "What is the specific growth rate of each of the three bacteria, in h⁻¹?",
+            "quiz": [
+              "BIO5-01",
+              "BIO5-02"
+            ],
+            "id": "ex-5-a"
+          },
+          {
+            "label": "5b",
+            "title": "How long does the fastest one take?",
+            "text": "Bacterium C is inoculated at 1 cell/ml. When does it reach 10⁹ cells/ml? Hint: you can do this two ways. Back of the envelope, ask how many doublings it takes to get from 1 cell to 10⁹ cells, and multiply by the generation time. Or use the exponential growth equation directly. The two should agree.",
+            "quiz": [
+              "BIO5-03",
+              "BIO5-04"
+            ],
+            "id": "ex-5-b"
+          },
+          {
+            "label": "5c",
+            "title": "What inoculum do A and B need?",
+            "text": "At what cell densities should A and B be inoculated so that all three cultures reach 10⁹ cells/ml at the same time as C, i.e. after about 9.9 hours? Hint: rearrange the growth equation for log N₀, knowing the final density, the growth rate and the time available.",
+            "quiz": [
+              "BIO5-05",
+              "BIO5-06"
+            ],
+            "id": "ex-5-c"
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "title": "Biofilms",
+        "intro": "",
+        "parts": [
+          {
+            "label": "6a",
+            "title": "What is a biofilm?",
+            "text": "Answer three things: what a microbial biofilm is, how it develops step by step, and what it consists of chemically.",
+            "quiz": [
+              "BIO5-14",
+              "BIO5-15"
+            ],
+            "id": "ex-6-a"
+          },
+          {
+            "label": "6b",
+            "title": "Where do biofilms cause problems in your field?",
+            "text": "For your own area of education or interest, describe one or more areas where microbial biofilms are, or are becoming, a problem. Discuss in the group. With several study lines represented you should get several quite different answers.",
+            "quiz": [
+              "BIO5-16"
+            ],
+            "id": "ex-6-b"
+          },
+          {
+            "label": "6c",
+            "title": "What would you do about it?",
+            "text": "Suggest solutions to the biofilm problem you identified in 6b.",
+            "quiz": [
+              "BIO5-17"
+            ],
+            "id": "ex-6-c"
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "title": "Antibiotic resistance",
+        "intro": "",
+        "parts": [
+          {
+            "label": "7a",
+            "title": "How does resistance arise?",
+            "text": "How can bacteria develop or acquire antibiotic resistance? Distinguish between resistance that arises within a lineage and resistance that is picked up from elsewhere.",
+            "quiz": [
+              "BIO5-18"
+            ],
+            "id": "ex-7-a"
+          },
+          {
+            "label": "7b",
+            "title": "By what molecular mechanisms?",
+            "text": "Describe some of the molecular mechanisms by which bacteria are, or become, resistant.",
+            "quiz": [
+              "BIO5-19"
+            ],
+            "id": "ex-7-b"
+          },
+          {
+            "label": "7c",
+            "title": "What else could we do?",
+            "text": "Give at least two suggestions for non-antibiotic approaches to controlling bacteria, i.e. killing or inhibiting them. Hint: an approach that does not threaten the survival of the bacterium exerts much weaker selection for resistance.",
+            "quiz": [
+              "BIO5-20"
+            ],
+            "id": "ex-7-c"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "practice": [
+    {
+      "id": "bio5-q-growth-kinetics-1",
+      "question": "A recombinant Escherichia coli strain grows in a 500 mL flask with a generation time of 35 min. It is inoculated at t0 = 0 h at 1.5 × 10⁶ cells/mL and then grows exponentially. (a) What is the specific growth rate μ in h⁻¹? (b) How long does it take to reach 3.0 × 10⁸ cells/mL? (c) What is the cell density at t = 2.5 h?",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "(a) μ ≈ 1.19 h⁻¹; (b) Δt ≈ 4.46 h (about 4 h 28 min); (c) N(2.5 h) ≈ 2.9 × 10⁷ cells/mL.",
+      "solutionSteps": [
+        {"text": "Convert the generation time to hours before dividing, so that μ comes out in h⁻¹.", "math": "g = 35\\,\\mathrm{min} = \\frac{35}{60}\\,\\mathrm{h} = 0.5833\\,\\mathrm{h}, \\quad \\mu = \\frac{\\ln 2}{g} = \\frac{0.6931}{0.5833\\,\\mathrm{h}} = 1.188\\,\\mathrm{h}^{-1}"},
+        {"text": "Invert the growth law for the time needed to reach the target density (ratio = 200).", "math": "\\Delta t = \\frac{\\ln(N/N_0)}{\\mu} = \\frac{\\ln(3.0\\times 10^{8}/1.5\\times 10^{6})}{1.188\\,\\mathrm{h}^{-1}} = \\frac{\\ln 200}{1.188} = \\frac{5.2983}{1.188} = 4.46\\,\\mathrm{h}"},
+        {"text": "Cross-check by counting doublings: 200 = 2ⁿ, so n = 7.64 generations of 35 min.", "math": "n = \\frac{\\ln 200}{\\ln 2} = 7.644\\ \\text{doublings}, \\quad \\Delta t = 7.644 \\times 35\\,\\mathrm{min} = 268\\,\\mathrm{min} = 4.46\\,\\mathrm{h}"},
+        {"text": "At 2.5 h the culture has completed 2.5/0.5833 = 4.29 doublings, so multiply the inoculum by 2⁴·²⁹.", "math": "N(2.5\\,\\mathrm{h}) = 1.5\\times 10^{6}\\, e^{1.188 \\times 2.5} = 1.5\\times 10^{6} \\times 19.5 = 2.9\\times 10^{7}\\,\\mathrm{cells/mL}"}
+      ],
+      "note": "Trap: 0.693/35 = 0.0198 labelled h⁻¹ is 60× too small — convert 35 min to 0.583 h first. And 0.693 (ln 2, one doubling) is not 2.303 (ln 10, the log conversion).",
+      "topicIds": ["growth-kinetics"],
+      "formulaIds": ["bio5-f-growth-kinetics-generation-time", "bio5-f-growth-kinetics-exponential-growth"]
+    },
+    {
+      "id": "bio5-q-growth-kinetics-2",
+      "question": "A Bacillus strain in a shaken flask is counted twice during exponential growth: 6.0 × 10⁵ cells/mL at t = 0.5 h and 7.5 × 10⁸ cells/mL at t = 4.0 h. (a) What is the specific growth rate μ in h⁻¹, and what is the slope of the log₁₀ cell-density plot over this interval? (b) What is the generation time g in minutes? (c) What is the cell density at t = 5.5 h?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) μ ≈ 2.04 h⁻¹, log₁₀ slope ≈ 0.885 log₁₀ units per hour; (b) g ≈ 20.4 min; (c) N(5.5 h) ≈ 1.59 × 10¹⁰ cells/mL.",
+      "solutionSteps": [
+        {"text": "Take the ratio of the two densities and divide by the elapsed time, 4.0 − 0.5 = 3.5 h.", "math": "\\mu = \\frac{\\ln N - \\ln N_0}{\\Delta t} = \\frac{\\ln(7.5\\times 10^{8}/6.0\\times 10^{5})}{3.5\\,\\mathrm{h}} = \\frac{\\ln 1250}{3.5} = \\frac{7.1309}{3.5} = 2.037\\,\\mathrm{h}^{-1}"},
+        {"text": "On a log₁₀ plot the exponential phase is a straight line whose slope is μ/2.303, so the slope is the base-10 log difference over the time.", "math": "\\text{slope} = \\frac{\\log_{10}(7.5\\times 10^{8}) - \\log_{10}(6.0\\times 10^{5})}{3.5\\,\\mathrm{h}} = \\frac{8.8751 - 5.7782}{3.5} = 0.8848\\ \\log_{10}\\ \\text{units}\\,\\mathrm{h}^{-1}"},
+        {"text": "Multiply that slope by 2.303 to recover μ — the same number as the natural-log route.", "math": "\\mu = 2.3026 \\times 0.8848 = 2.037\\,\\mathrm{h}^{-1}"},
+        {"text": "One doubling raises ln N by ln 2, so invert μ = 0.693/g.", "math": "g = \\frac{0.6931}{\\mu} = \\frac{0.6931}{2.037\\,\\mathrm{h}^{-1}} = 0.340\\,\\mathrm{h} = 20.4\\,\\mathrm{min}"},
+        {"text": "Extrapolate 1.5 h past the second count.", "math": "N(5.5\\,\\mathrm{h}) = 7.5\\times 10^{8}\\, e^{2.037 \\times 1.5} = 7.5\\times 10^{8} \\times 21.2 = 1.59\\times 10^{10}\\,\\mathrm{cells/mL}"},
+        {"text": "Verify from the earlier count instead of the later one.", "math": "N(5.5\\,\\mathrm{h}) = 6.0\\times 10^{5}\\, e^{2.037 \\times 5.0} = 6.0\\times 10^{5} \\times 2.65\\times 10^{4} = 1.59\\times 10^{10}\\,\\mathrm{cells/mL}"}
+      ],
+      "note": "The 2.303 factor multiplies a base-10 log difference; dividing the slope by 2.303 instead of multiplying is the classic slip. Dividing by the cell number instead of Δt leaves no h⁻¹.",
+      "topicIds": ["growth-kinetics"],
+      "formulaIds": ["bio5-f-growth-kinetics-two-point-growth-rate", "bio5-f-growth-kinetics-generation-time"]
+    },
+    {
+      "id": "bio5-q-growth-kinetics-3",
+      "question": "Three isolates must be inoculated so that they all reach 6.0 × 10⁸ cells/mL at the same moment, 5.0 h after inoculation. Isolate 1 has a generation time of 25 min, isolate 2 40 min and isolate 3 90 min. (a) Give the specific growth rate μ of each isolate in h⁻¹. (b) Give the inoculum density each isolate needs, in cells/mL, to reach the target at 5.0 h. (c) Check your answer for isolate 1 with the base-10 form of the growth equation. (d) How many doublings does isolate 3 make in those 5.0 h, and how many times larger must its inoculum be than isolate 1's?",
+      "type": "Calculation",
+      "difficulty": "hard",
+      "answer": "(a) isolate 1: μ = 1.66 h⁻¹; isolate 2: μ = 1.04 h⁻¹; isolate 3: μ = 0.462 h⁻¹. (b) N₀ = 1.46 × 10⁵ cells/mL (isolate 1), 3.31 × 10⁶ cells/mL (isolate 2), 5.95 × 10⁷ cells/mL (isolate 3). (c) log₁₀N₀ = 8.778 − 8.318/2.303 = 5.166, so N₀ = 1.46 × 10⁵ cells/mL. (d) 3.33 doublings; isolate 3 needs about 400 times more cells than isolate 1.",
+      "solutionSteps": [
+        {"text": "Convert each generation time to hours, then apply μ = 0.693/g.", "math": "\\mu_1 = \\frac{0.6931}{25/60\\,\\mathrm{h}} = 1.664\\,\\mathrm{h}^{-1}, \\quad \\mu_2 = \\frac{0.6931}{40/60\\,\\mathrm{h}} = 1.040\\,\\mathrm{h}^{-1}, \\quad \\mu_3 = \\frac{0.6931}{90/60\\,\\mathrm{h}} = 0.462\\,\\mathrm{h}^{-1}"},
+        {"text": "Run the growth law backwards over the 5.0 h for isolate 1: N₀ = N·e^(−μt).", "math": "N_{0,1} = 6.0\\times 10^{8}\\, e^{-1.6636 \\times 5.0} = \\frac{6.0\\times 10^{8}}{4.10\\times 10^{3}} = 1.46\\times 10^{5}\\,\\mathrm{cells/mL}"},
+        {"text": "Same rearrangement for isolates 2 and 3 — the slower the isolate, the bigger its inoculum must be.", "math": "N_{0,2} = 6.0\\times 10^{8}\\, e^{-1.0397 \\times 5.0} = \\frac{6.0\\times 10^{8}}{1.81\\times 10^{2}} = 3.31\\times 10^{6}\\,\\mathrm{cells/mL}, \\quad N_{0,3} = 6.0\\times 10^{8}\\, e^{-0.4621 \\times 5.0} = \\frac{6.0\\times 10^{8}}{10.08} = 5.95\\times 10^{7}\\,\\mathrm{cells/mL}"},
+        {"text": "Check isolate 1 in the base-10 form, where 2.303 divides μt.", "math": "\\log_{10} N_{0,1} = \\log_{10}(6.0\\times 10^{8}) - \\frac{\\mu_1 t}{2.303} = 8.7782 - \\frac{8.318}{2.303} = 8.7782 - 3.612 = 5.166, \\quad N_{0,1} = 10^{5.166} = 1.46\\times 10^{5}\\,\\mathrm{cells/mL}"},
+        {"text": "Doublings in 5.0 h for the slowest isolate, and the ratio of the two inocula.", "math": "n_3 = \\frac{\\mu_3 t}{\\ln 2} = \\frac{0.4621 \\times 5.0}{0.6931} = 3.33\\ \\text{doublings}, \\quad \\frac{N_{0,3}}{N_{0,1}} = \\frac{5.95\\times 10^{7}}{1.46\\times 10^{5}} \\approx 408"}
+      ],
+      "note": "Skill: rearranging for the inoculum, log₁₀N₀ = log₁₀N − μt/2.303 — here 2.303 divides μt. The slower isolate needs a far larger inoculum to arrive at the same moment.",
+      "topicIds": ["growth-kinetics"],
+      "formulaIds": ["bio5-f-growth-kinetics-exponential-growth", "bio5-f-growth-kinetics-two-point-growth-rate", "bio5-f-growth-kinetics-generation-time"]
+    },
+    {
+      "id": "bio5-q-growth-kinetics-4",
+      "question": "The log₁₀ cell-density plot of an actinomycete culture is a straight line of slope 0.42 per hour between t = 4 h and t = 7 h; it then flattens at 4.0 × 10⁸ cells/mL from 8 h to 20 h and declines slowly after 20 h. (a) What is the specific growth rate μ during the straight section, and what generation time g does it correspond to? (b) Which phase of the growth curve is the culture in at t = 5 h, at t = 15 h and at t = 22 h, and what limits growth in each case? (c) A metabolite is harvested at the knick point at t = 20 h. Why that point and not earlier or later? (d) Why can the equation N = N₀·e^(μ(t−t₀)) not be used to predict the density at t = 15 h or t = 25 h?",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "(a) μ = 2.303 × 0.42 = 0.967 h⁻¹ and g = 0.693/0.967 = 0.717 h ≈ 43 min. (b) t = 5 h: exponential phase, resources in excess and μ constant; t = 15 h: stationary phase, nutrient depletion and waste accumulation cancel further division (μ ≈ 0); t = 22 h: death phase, cells die faster than they are replaced (μ < 0). (c) At the knick point the population is at its maximum and the product has accumulated, while after it the cost of maintenance exceeds the potential return of product and the culture only declines; earlier the culture is still growing and has not yet made the maximum amount of product. (d) The equation assumes a constant μ, resources in excess and no cell loss; in stationary phase division is balanced by death and in death phase cells are lost, so the curve bends and extrapolating the straight line would give a wrong density.",
+      "solutionSteps": [
+        {"text": "On a log₁₀ plot the exponential phase is straight with slope μ/2.303, so multiply the slope by 2.303 (do not divide).", "math": "\\mu = 2.303 \\times 0.42 = 0.967\\,\\mathrm{h}^{-1}"},
+        {"text": "Invert μ = 0.693/g for the generation time.", "math": "g = \\frac{0.6931}{0.967\\,\\mathrm{h}^{-1}} = 0.717\\,\\mathrm{h} = 43\\,\\mathrm{min}"},
+        {"text": "Check the number of doublings inside the straight section (3 h from t = 4 h to 7 h).", "math": "n = \\frac{\\mu \\Delta t}{\\ln 2} = \\frac{0.967 \\times 3.0}{0.6931} = 4.19\\ \\text{doublings}, \\quad \\frac{3.0\\,\\mathrm{h}}{0.717\\,\\mathrm{h}} = 4.19"},
+        {"text": "Read the phases off the shape of the curve and name what limits each phase.", "math": "t = 5\\,\\mathrm{h}:\\ \\text{exponential phase (resources in excess)}; \\quad t = 15\\,\\mathrm{h}:\\ \\text{stationary phase (nutrient depletion balances waste accumulation)}; \\quad t = 22\\,\\mathrm{h}:\\ \\text{death phase (death exceeds division)}"},
+        {"text": "Harvest: the knick point is the end of the plateau, where the population is maximal; past it maintenance cost exceeds return and the culture declines.", "math": "t_{\\text{harvest}} = 20\\,\\mathrm{h}, \\quad N_{\\max} = 4.0\\times 10^{8}\\,\\mathrm{cells/mL}, \\quad \\frac{dN}{dt} < 0 \\ \\text{for } t > 20\\,\\mathrm{h}"},
+        {"text": "The exponential law rests on dN/dt = μN with μ constant; that assumption fails off the straight section.", "math": "\\frac{dN}{dt} = \\mu N \\ \\text{holds only while } \\mu \\ \\text{is constant}; \\quad \\mu \\approx 0 \\ \\text{at } t = 15\\,\\mathrm{h}, \\quad \\mu < 0 \\ \\text{at } t = 22\\,\\mathrm{h}"}
+      ],
+      "note": "Trap: the slope of a log₁₀ plot is μ/2.303, so μ = 2.303 × slope; dividing gives a μ about 5.5× too small. The exponential law may only be used inside the straight section.",
+      "topicIds": ["growth-kinetics"],
+      "formulaIds": ["bio5-f-growth-kinetics-two-point-growth-rate", "bio5-f-growth-kinetics-generation-time"]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+"practice": [
+{
+"id": "bio1-q-electrostatics-1",
+"question": "A spherical cell of diameter 20 µm has a lipid bilayer membrane of thickness d = 4 nm and relative permittivity ε_r = 5, and holds a membrane potential of −60 mV. Using ε₀ = 8.85 × 10⁻¹² F/m, N_A = 6.02 × 10²³ mol⁻¹ and an ATP synthesis cost ΔG = 30 kJ/mol, find (a) the capacitance of the membrane, (b) the energy stored in it, and (c) how many ATP molecules that stored energy could pay for.",
+"type": "Calculation",
+"difficulty": "easy",
+"answer": "(a) C = 1.4 × 10⁻¹¹ F ≈ 14 pF; (b) E = 2.5 × 10⁻¹⁴ J; (c) ≈ 5.0 × 10⁵ ATP molecules.",
+"solutionSteps": [
+{"text": "Membrane area of the sphere (radius 10 µm).", "math": "A=4\\pi r^2=4\\pi(1.0\\times10^{-5}\\,\\mathrm{m})^2=1.26\\times10^{-9}\\,\\mathrm{m^2}"},
+{"text": "Capacitance: bigger area and thinner membrane raise C; ε_r = 5 means five times more charge for the same voltage.", "math": "C=\\frac{\\varepsilon_0\\varepsilon_r A}{d}=\\frac{(8.85\\times10^{-12})(5)(1.26\\times10^{-9})}{4\\times10^{-9}}=1.4\\times10^{-11}\\,\\mathrm{F}\\approx14\\,\\mathrm{pF}"},
+{"text": "Stored energy (½CV², with V in volts).", "math": "E=\\frac{1}{2}CV^2=\\frac{1}{2}(1.39\\times10^{-11}\\,\\mathrm{F})(0.060\\,\\mathrm{V})^2=2.5\\times10^{-14}\\,\\mathrm{J}"},
+{"text": "Joules → moles of ATP → molecules.", "math": "n=\\frac{E}{\\Delta G}=\\frac{2.5\\times10^{-14}\\,\\mathrm{J}}{3.0\\times10^{4}\\,\\mathrm{J/mol}}=8.3\\times10^{-19}\\,\\mathrm{mol},\\quad N=nN_A=(8.3\\times10^{-19})(6.02\\times10^{23})=5.0\\times10^{5}"}
+],
+"note": "Trap: d = 4 nm is the bilayer thickness, not the cell radius; the potential is 0.060 V, not 60 V (E goes as V²); do not drop ε_r = 5 or the ½.",
+"topicIds": ["electrostatics"],
+"formulaIds": ["bio1-capacitor", "bio1-f-electrostatics-atp-budget"]
+},
+{
+"id": "bio1-q-electrostatics-2",
+"question": "A spherical cell of radius 6 µm has a 4 nm membrane with relative permittivity ε_r = 5 and a membrane potential of −80 mV; its cytoplasm contains KCl at 120 mM. (a) How many excess negative charges must sit on the inner membrane surface? (b) How many K⁺ ions are inside the cell, and how rare is the excess charge compared with them? (c) What does that ratio tell you about how the cell builds an 80 mV difference: by moving a large number of ions, or by a tiny imbalance on the two surfaces? (d) The cell doubles its radius with membrane potential and KCl concentration unchanged. How do the excess charges, the K⁺ ions and their ratio change? (e) How much energy is stored, and how many ATP molecules could it pay for?",
+"type": "Interpretation",
+"difficulty": "medium",
+"answer": "(a) 2.5 × 10⁶ excess charges; (b) 6.5 × 10¹⁰ K⁺ ions, so about 1 excess charge per 2.6 × 10⁴ K⁺ ions; (c) a surface imbalance of a few parts in 10⁴ — bulk ion concentrations barely change, the voltage lives on the membrane surfaces; (d) excess charges ×4 (1.0 × 10⁷), K⁺ ions ×8 (5.2 × 10¹¹), so the excess becomes twice as rare, 1 in 5.2 × 10⁴; (e) E = 1.6 × 10⁻¹⁴ J, enough for ≈ 3.2 × 10⁵ ATP molecules.",
+"solutionSteps": [
+{"text": "Membrane area and capacitance of the spherical cell.", "math": "A=4\\pi r^2=4\\pi(6\\times10^{-6}\\,\\mathrm{m})^2=4.52\\times10^{-10}\\,\\mathrm{m^2},\\quad C=\\frac{\\varepsilon_0\\varepsilon_r A}{d}=\\frac{(8.85\\times10^{-12})(5)(4.52\\times10^{-10})}{4\\times10^{-9}}=5.0\\times10^{-12}\\,\\mathrm{F}"},
+{"text": "Charge separated, then excess charges (e = 1.60 × 10⁻¹⁹ C).", "math": "Q=CV=(5.0\\times10^{-12}\\,\\mathrm{F})(0.080\\,\\mathrm{V})=4.0\\times10^{-13}\\,\\mathrm{C},\\quad N_{\\mathrm{excess}}=\\frac{Q}{e}=\\frac{4.0\\times10^{-13}}{1.60\\times10^{-19}}=2.5\\times10^{6}"},
+{"text": "Bulk ions: volume → moles → K⁺ count (one K⁺ per KCl).", "math": "V=\\frac{4}{3}\\pi r^3=\\frac{4}{3}\\pi(6\\times10^{-6}\\,\\mathrm{m})^3=9.05\\times10^{-16}\\,\\mathrm{m^3}=9.05\\times10^{-13}\\,\\mathrm{L},\\quad n=cV=(0.120\\,\\mathrm{mol/L})(9.05\\times10^{-13}\\,\\mathrm{L})=1.086\\times10^{-13}\\,\\mathrm{mol},\\quad N_{\\mathrm{K^+}}=nN_A=(1.086\\times10^{-13})(6.02\\times10^{23})=6.5\\times10^{10}"},
+{"text": "Rarity of the excess charge.", "math": "\\frac{N_{\\mathrm{K^+}}}{N_{\\mathrm{excess}}}=\\frac{6.5\\times10^{10}}{2.5\\times10^{6}}=2.6\\times10^{4}"},
+{"text": "Growth: area ∝ r² so charge ×4, volume ∝ r³ so ions ×8; the ratio therefore doubles.", "math": "N'_{\\mathrm{excess}}=4N_{\\mathrm{excess}}=1.0\\times10^{7},\\quad N'_{\\mathrm{K^+}}=8N_{\\mathrm{K^+}}=5.2\\times10^{11},\\quad \\frac{N'_{\\mathrm{K^+}}}{N'_{\\mathrm{excess}}}=2\\times2.6\\times10^{4}=5.2\\times10^{4}"},
+{"text": "Stored energy and the ATP it buys (30 kJ/mol).", "math": "E=\\frac{1}{2}CV^2=\\frac{1}{2}(5.0\\times10^{-12})(0.080)^2=1.6\\times10^{-14}\\,\\mathrm{J},\\quad N_{\\mathrm{ATP}}=\\frac{E N_A}{\\Delta G}=\\frac{(1.6\\times10^{-14})(6.02\\times10^{23})}{3.0\\times10^{4}}=3.2\\times10^{5}"}
+],
+"note": "Trap: the membrane potential is a surface effect — a few parts in 10⁴ of the ions suffice; and the ratio is not scale-free, since area grows as r² but the ion count as r³.",
+"topicIds": ["electrostatics"],
+"formulaIds": ["bio1-f-electrostatics-excess-charge", "bio1-f-electrostatics-ion-count", "bio1-f-electrostatics-atp-budget"]
+},
+{
+"id": "bio1-q-electrostatics-3",
+"question": "Derive the two formulas the BIO1 slides use for a charge-separated cell membrane, starting from the physics of two charged sheets, and say what each factor means for a lipid bilayer. (a) The two membrane faces carry surface charge density σ = Q/A. Show that the field between the faces is σ/(ε_r ε₀), hence V = σd/(ε_r ε₀) and C = ε_r ε₀ A/d. (b) Show that charging the membrane to voltage V stores E = ½QV = ½CV², and explain where the ½ comes from. (c) A spherical cell of radius 5 µm has a 5 nm bilayer: justify treating the two faces as flat parallel plates, and explain why non-polar hydrocarbon tails give ε_r ≈ 5 rather than the value a polar solvent would give. (d) Show that the energy stored per unit membrane area depends only on ε_r, d and V, and evaluate it for ε_r = 5, d = 5 nm, V = −70 mV.",
+"type": "Derivation",
+"difficulty": "hard",
+"answer": "(a) E_between = σ/(ε_r ε₀), V = Qd/(ε_r ε₀ A), C = ε_r ε₀ A/d; (b) E = ∫₀^Q V dQ = Q²/(2C) = ½QV = ½CV², the ½ being the mean voltage V/2 during charging; (c) inner radius 4.995 µm and inner area 0.998 × outer area, so the faces are flat to 0.2 %; non-polar tails cannot orient a dipole, so the bilayer is a poor dielectric (ε_r ≈ 5, against ≈ 80 for water); (d) E/A = ½ ε_r ε₀ V²/d = 2.2 × 10⁻⁵ J/m², independent of cell size.",
+"solutionSteps": [
+{"text": "One sheet gives σ/(2ε) on each side; between two sheets the fields add, outside they cancel.", "math": "E_{\\mathrm{sheet}}=\\frac{\\sigma}{2\\varepsilon_0\\varepsilon_r},\\quad E_{\\mathrm{between}}=2E_{\\mathrm{sheet}}=\\frac{\\sigma}{\\varepsilon_0\\varepsilon_r}"},
+{"text": "Integrate the uniform field across the gap, then rearrange for capacitance.", "math": "V=\\int_0^d E\\,\\mathrm{d}x=\\frac{\\sigma d}{\\varepsilon_0\\varepsilon_r}=\\frac{Qd}{\\varepsilon_0\\varepsilon_r A},\\quad C=\\frac{Q}{V}=\\frac{\\varepsilon_0\\varepsilon_r A}{d}"},
+{"text": "Charging work: V climbs 0 → V while Q climbs 0 → Q, so the mean voltage is V/2 — this is where the ½ comes from.", "math": "E=\\int_0^Q V'(Q')\\,\\mathrm{d}Q'=\\int_0^Q\\frac{Q'}{C}\\,\\mathrm{d}Q'=\\frac{Q^2}{2C}=\\frac{1}{2}QV=\\frac{1}{2}CV^2"},
+{"text": "Flat-slab check for a 5 µm cell with a 5 nm bilayer.", "math": "r_{\\mathrm{in}}=5\\,\\mu\\mathrm{m}-5\\,\\mathrm{nm}=4.995\\,\\mu\\mathrm{m},\\quad \\frac{A_{\\mathrm{in}}}{A_{\\mathrm{out}}}=\\left(\\frac{4.995}{5}\\right)^2=0.998"},
+{"text": "Divide ½CV² by A and substitute C = ε_r ε₀ A/d: the cell size cancels.", "math": "\\frac{E}{A}=\\frac{1}{2}\\frac{\\varepsilon_0\\varepsilon_r V^2}{d}=\\frac{1}{2}\\frac{(8.85\\times10^{-12})(5)(0.070)^2}{5\\times10^{-9}}=2.2\\times10^{-5}\\,\\mathrm{J/m^2}"}
+],
+"note": "Trap: the field between the plates is σ/ε, not σ/(2ε) — both faces contribute; and the ½ belongs to the charging process (mean voltage V/2), so it is missing from E = QV but must be present in E = CV².",
+"topicIds": ["electrostatics"],
+"formulaIds": ["bio1-capacitor", "bio1-f-electrostatics-excess-charge"]
+},
+{
+"id": "bio1-q-electrostatics-4",
+"question": "Explain the mechanism by which a cell turns a proton gradient into ATP, why a charge-separated membrane is a maintained steady state rather than an equilibrium, and why a cell keeps both an ion gradient and a pool of ATP. (a) Describe the chain of events from proton pumping to ATP formation, naming what the energy becomes at each step. (b) Why is the separation not a thermodynamic equilibrium, and what does detailed balance have to do with it? (c) Give at least two reasons a cell benefits from the membrane-capacitor store that ATP cannot provide, and one reason ATP is nevertheless the better store for delivery. (d) Explain how running ATP synthase backwards recharges the cell.",
+"type": "Explanation",
+"difficulty": "medium",
+"answer": "(a) Pumps export H⁺ (cost: ATP), so the outside is more acidic and positive; the bilayer blocks protons so the separation persists; returning H⁺ does electrical work on the synthase, driving rotation of the stalk and then a conformational change of the catalytic head, which in its tight state phosphorylates ADP to ATP. (b) Not an equilibrium: restoring the separated charge costs work, so the cell must keep spending energy; at equilibrium detailed balance makes every microscopic process cancel exactly, whereas the cell runs a continuous flux with no detailed balance, paid for by energy from the environment. (c) The capacitor is fast (microseconds, versus milliseconds per ATP turnover), couples directly to electrical and mechanical work, and recharges by moving ions back with no new molecules; ATP has far higher energy density and can be transported, so it is the delivery currency while the membrane potential is the fast local store — ATP synthase is the exchange rate. (d) Run backwards, the synthase hydrolyses ATP and the freed energy pumps protons out, recharging the membrane.",
+"solutionSteps": [
+{"text": "Pumps export protons at ATP cost, so the outside is more acidic and positive; the bilayer blocks protons, so the difference persists.", "math": "V=\\frac{Q}{C},\\quad E_{\\mathrm{stored}}=\\frac{1}{2}CV^2"},
+{"text": "A returning proton does electrical work on the synthase: gradient energy → rotation of the stalk → conformational change of the catalytic head (open, loose, tight) → phosphate transferred onto ADP.", "math": "\\mathrm{ADP}+\\mathrm{P}_i\\longrightarrow\\mathrm{ATP}"},
+{"text": "Not an equilibrium: pushing charge back against the field costs work, so the cell keeps spending energy; at equilibrium detailed balance cancels every microscopic process, while the cell runs a continuous flux.", "math": "\\Delta G_{\\mathrm{pump}}>0,\\qquad \\Delta G_{\\mathrm{synthase}}<0"},
+{"text": "Both stores earn their place: the capacitor is fast and couples directly to work; ATP is dense and transportable; the synthase is the exchanger.", "math": "E_{\\mathrm{ATP}}=\\Delta G\\approx30\\,\\mathrm{kJ/mol},\\qquad E_{\\mathrm{gradient}}=\\frac{1}{2}CV^2"},
+{"text": "Run backwards, the synthase hydrolyses ATP and the freed energy pumps protons out, recharging the membrane.", "math": "\\mathrm{ATP}+\\mathrm{H}_2\\mathrm{O}\\longrightarrow\\mathrm{ADP}+\\mathrm{P}_i+\\mathrm{energy}"}
+],
+"note": "Skill: keep the direction of energy flow straight (gradient → mechanical → chemical, reversed when recharging); for equilibrium vs steady state, give the flux plus the absence of detailed balance.",
+"topicIds": ["electrostatics"],
+"formulaIds": ["bio1-capacitor", "bio1-f-electrostatics-atp-budget"]
+}
+]
+}

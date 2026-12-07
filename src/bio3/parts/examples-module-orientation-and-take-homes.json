@@ -1,0 +1,179 @@
+{
+  "examples": [
+    {
+      "id": "bio3-e-protein-engineering-4",
+      "category": "Sequence-space estimation",
+      "title": "How much more room is there in a protein sequence than in DNA?",
+      "difficulty": "medium",
+      "prompt": "A group designs a polypeptide of 250 residues from the 20 natural amino acids and compares its design freedom with a 250-base stretch of DNA (4 bases per position). (a) By what factor is the number of possible protein sequences larger than the number of possible DNA sequences of the same length? (b) The design is extended to 260 residues, and the DNA segment to 260 bases. By what factor does the factor from (a) grow?",
+      "given": [
+        "Natural amino acids: 20 choices per residue position",
+        "DNA bases: 4 choices per position (A, T, C, G)",
+        "Protein length: 250 residues",
+        "Extended protein length: 260 residues"
+      ],
+      "recognise": "How many times more sequences can a protein have than DNA at equal length - the slide-66 amino-acid-versus-nucleotide argument: 20^n against 4^n.",
+      "concepts": [
+        "Combinatorial counting of sequences: 20^n versus 4^n",
+        "Per-position freedom ratio 20/4 = 5, raised to the chain length",
+        "Possibilities are counted, not functions: almost none of the sequences fold"
+      ],
+      "steps": [
+        {
+          "text": "Each position is chosen independently, so a chain of length n has 20^n sequences and a DNA segment of length n has 4^n; the ratio factorises per position.",
+          "math": "\\frac{N_{\\mathrm{aa}}}{N_{\\mathrm{DNA}}}=\\frac{20^{n}}{4^{n}}=\\left(\\frac{20}{4}\\right)^{n}=5^{n}"
+        },
+        {
+          "text": "Insert n = 250 and take base-10 logs, the number being too large to write out: log10(5^250) = 250 x 0.69897 = 174.74, and 10^0.74 = 5.5.",
+          "math": "5^{250}=10^{250\\times 0.69897}=10^{174.74}=5.5\\times 10^{174}"
+        },
+        {
+          "text": "The ratio is exponential in n, so each extra residue multiplies it by 5 and ten extra residues multiply it by 5^10 = 9 765 625, about 9.8 million.",
+          "math": "\\frac{5^{260}}{5^{250}}=5^{10}=9\\,765\\,625"
+        }
+      ],
+      "answer": "(a) 5.5 × 10^174 times more protein sequences than DNA sequences of the same length (1.8 × 10^325 versus 3.3 × 10^150); (b) extending to 260 residues multiplies that factor by 9 765 625, about 9.8 million.",
+      "units": "dimensionless factor",
+      "verification": [
+        "Independent route: 20^250 = 2^250 × 10^250 = 1.81 × 10^325 and 4^250 = 2^500 = 3.27 × 10^150; 1.81 × 10^325 / 3.27 × 10^150 = 5.5 × 10^174.",
+        "Exponent check: 250 × log10 5 = 174.74, so the power of ten is 174 (not 175); and 5^10 = 9 765 625 exactly.",
+        "Benchmark: the observable universe holds of order 10^80 atoms against a 250-residue protein space of 1.8 × 10^325, so the design space is astronomically under-sampled."
+      ],
+      "commonMistakes": [
+        "Writing 5.5 × 10^175: log10(5^250) = 174.74, so the exponent is 174.",
+        "Comparing with a 750-base coding DNA (3 bases per codon); that mixes a codon count with a base count.",
+        "Treating ten extra residues as a factor of 5 instead of 5^10."
+      ],
+      "alternatives": [
+        "Log both counts: log10 N_aa = 250 × 1.30103 = 325.26 and log10 N_DNA = 250 × 0.60206 = 150.52; the difference 174.74 gives the same factor.",
+        "Count the extra freedom per position directly: five amino-acid choices per base position, so a 260-residue chain has 5^260 possibilities relative to a 260-base segment."
+      ],
+      "topicIds": ["protein-engineering"],
+      "formulaIds": ["bio3-f-protein-engineering-sequence-space"]
+    },
+    {
+      "id": "bio3-e-enzyme-catalysis-4",
+      "category": "Enzyme kinetics - steady-state rate law",
+      "title": "Rate of an enzyme-catalysed step, and how it moves when conditions change",
+      "difficulty": "medium",
+      "prompt": "An enzyme acts by the mechanism E + S ⇌ ES → E + P with k1 = 4.0 × 10^5 L/(mol·s), k_-2 = 5.0 × 10^1 s^-1 and k2 = 1.5 × 10^2 s^-1. Initial-rate measurements are made at 25 °C with total enzyme 0.20 µmol/L and free substrate 0.80 mmol/L. (a) Determine K_M and V_max. (b) Compute the initial rate. (c) The enzyme is then used at a different pH where the chemistry step is slower: k2 falls to 1.0 × 10^2 s^-1 while k1 and k_-2 are unchanged, and the same enzyme and substrate concentrations are used. Recompute K_M, V_max and the rate, and state the factor by which the rate has changed.",
+      "given": [
+        "k1 (association, E + S → ES): 4.0 × 10^5 L/(mol·s)",
+        "k_-2 (dissociation, ES → E + S): 5.0 × 10^1 s^-1",
+        "k2 (chemistry, ES → E + P): 1.5 × 10^2 s^-1, later 1.0 × 10^2 s^-1",
+        "Total enzyme concentration [E]_T: 0.20 µmol/L = 2.0 × 10^-7 mol/L",
+        "Free substrate concentration [S]: 0.80 mmol/L = 8.0 × 10^-4 mol/L",
+        "Temperature: 25 °C (all rate constants as given)"
+      ],
+      "recognise": "Gives the scheme E + S ⇌ ES → E + P with rate constants, [E]_T and [S] and asks for a rate: the steady-state Michaelis-Menten law, with K_M = (k_-2 + k_2)/k_1 for this scheme.",
+      "concepts": [
+        "Steady-state rate law v = k2[E]_T[S]/(K_M + [S])",
+        "K_M = (k_-2 + k_2)/k_1 contains the chemistry step, not only dissociation",
+        "Function depends on solution conditions (concentration, pH), not on sequence alone"
+      ],
+      "steps": [
+        {
+          "text": "Put both concentrations in mol/L so everything below carries one unit system.",
+          "math": "[E]_T=2.0\\times 10^{-7}\\,\\mathrm{mol\\,L^{-1}},\\qquad [S]=8.0\\times 10^{-4}\\,\\mathrm{mol\\,L^{-1}}"
+        },
+        {
+          "text": "Form the Michaelis constant. The two unimolecular constants (1/s) sit on top and the bimolecular k1 (L/(mol·s)) underneath, so K_M comes out as a concentration.",
+          "math": "K_M=\\frac{k_{-2}+k_2}{k_1}=\\frac{5.0\\times 10^{1}+1.5\\times 10^{2}}{4.0\\times 10^{5}}=\\frac{2.0\\times 10^{2}}{4.0\\times 10^{5}}=5.0\\times 10^{-4}\\,\\mathrm{mol\\,L^{-1}}=0.50\\,\\mathrm{mmol\\,L^{-1}}"
+        },
+        {
+          "text": "Get V_max, the rate at saturating substrate: k2 times the total enzyme, since the enzyme is regenerated and its total concentration stays fixed.",
+          "math": "V_{\\max}=k_2[E]_T=1.5\\times 10^{2}\\,\\mathrm{s^{-1}}\\times 2.0\\times 10^{-7}\\,\\mathrm{mol\\,L^{-1}}=3.0\\times 10^{-5}\\,\\mathrm{mol\\,L^{-1}\\,s^{-1}}"
+        },
+        {
+          "text": "Insert the measured substrate into the rate law. [S] = 0.80 mmol/L is above K_M = 0.50 mmol/L, so the rate must land between V_max/2 and V_max.",
+          "math": "v=\\frac{k_2[E]_T[S]}{K_M+[S]}=3.0\\times 10^{-5}\\times\\frac{8.0\\times 10^{-4}}{5.0\\times 10^{-4}+8.0\\times 10^{-4}}=3.0\\times 10^{-5}\\times 0.615=1.8\\times 10^{-5}\\,\\mathrm{mol\\,L^{-1}\\,s^{-1}}"
+        },
+        {
+          "text": "Repeat for the slower chemistry step. Both K_M and V_max change because k2 appears in each, although not one residue of the protein has changed - only the solution conditions have.",
+          "math": "K_M^{\\prime}=\\frac{5.0\\times 10^{1}+1.0\\times 10^{2}}{4.0\\times 10^{5}}=3.75\\times 10^{-4}\\,\\mathrm{mol\\,L^{-1}},\\qquad V_{\\max}^{\\prime}=1.0\\times 10^{2}\\,\\mathrm{s^{-1}}\\times 2.0\\times 10^{-7}\\,\\mathrm{mol\\,L^{-1}}=2.0\\times 10^{-5}\\,\\mathrm{mol\\,L^{-1}\\,s^{-1}}"
+        },
+        {
+          "text": "Evaluate the new rate and divide by the original to get the factor by which the rate has changed.",
+          "math": "v^{\\prime}=2.0\\times 10^{-5}\\times\\frac{8.0\\times 10^{-4}}{3.75\\times 10^{-4}+8.0\\times 10^{-4}}=2.0\\times 10^{-5}\\times 0.681=1.4\\times 10^{-5}\\,\\mathrm{mol\\,L^{-1}\\,s^{-1}},\\qquad \\frac{v^{\\prime}}{v}=\\frac{1.36\\times 10^{-5}}{1.85\\times 10^{-5}}=0.74"
+        }
+      ],
+      "answer": "K_M = 0.50 mmol/L, V_max = 3.0 × 10^-5 mol/(L·s) and v = 1.8 × 10^-5 mol/(L·s) = 18 µmol/(L·s); with k2 = 1.0 × 10^2 s^-1, K_M = 0.375 mmol/L, V_max = 2.0 × 10^-5 mol/(L·s) and v = 1.4 × 10^-5 mol/(L·s), i.e. 0.74 times the original rate (about 26 % slower).",
+      "units": "mol/(L·s)",
+      "verification": [
+        "Occupancy route: [ES] = [E]_T[S]/(K_M+[S]) = 2.0 × 10^-7 × (8.0 × 10^-4)/(1.3 × 10^-3) = 1.23 × 10^-7 mol/L, so v = k2[ES] = 150 × 1.23 × 10^-7 = 1.85 × 10^-5 mol/(L·s), the same value as the V_max route.",
+        "Saturation bound: [S] = 0.80 mmol/L > K_M = 0.50 mmol/L, so V_max/2 = 1.5 × 10^-5 < v = 1.8 × 10^-5 < V_max = 3.0 × 10^-5 mol/(L·s); 18 µmol per litre per second is typical for a single enzyme at micromolar concentration.",
+        "Unit check: K_M = (1/s)/(L/(mol·s)) = mol/L and v = (1/s)(mol/L) = mol/(L·s). Why the drop is only 26 %: k2 fell by a factor 1.5, but K_M fell too, so the enzyme is more saturated at the same [S] (fractional saturation 0.615 → 0.681), partly compensating."
+      ],
+      "commonMistakes": [
+        "Writing K_M = k_-2/k_1 = 1.25 × 10^-4 mol/L: that is only the dissociation constant; the Michaelis constant must include the chemistry step, (k_-2 + k_2)/k_1.",
+        "Mixing units, e.g. [E]_T = 0.20 µmol/L with K_M = 5.0 × 10^-4 mol/L, which shifts the rate by a factor of 10^6.",
+        "Treating k1 as a first-order constant and adding it to k2 and k_-2; k1 is bimolecular (L/(mol·s)) while the other two are unimolecular (1/s)."
+      ],
+      "alternatives": [
+        "Work from the complex concentration instead of V_max: [ES] = [E]_T[S]/(K_M + [S]) and v = k2[ES] give the same rate.",
+        "Convert everything to µmol and mmol (K_M = 500 µmol/L, V_max = 30 µmol/(L·s), v = 18 µmol/(L·s)); the 10^-6 factors cancel exactly."
+      ],
+      "topicIds": ["enzyme-catalysis"],
+      "formulaIds": ["bio3-f-enzyme-catalysis-michaelis-menten"]
+    },
+    {
+      "id": "bio3-e-enzyme-catalysis-5",
+      "category": "Energetics of catalysis - rate constants from barriers",
+      "title": "Turning a barrier difference into a rate ratio",
+      "difficulty": "hard",
+      "prompt": "An engineered enzyme variant performs a chemical step with a forward activation barrier of 16 kJ/mol and a reverse activation barrier of 19 kJ/mol, both measured from the same ES valley, at 25 °C where RT = 2.5 kJ/mol. (a) Which rate constant is larger, and by what factor? (b) How much must the forward barrier be lowered to make the forward rate constant exactly 10 times the reverse one? (c) At what forward barrier would the two rate constants be equal, and what would that mean for the step?",
+      "given": [
+        "Forward activation barrier ΔG‡_fwd: 16 kJ/mol (from the ES valley)",
+        "Reverse activation barrier ΔG‡_rev: 19 kJ/mol (from the same ES valley)",
+        "RT at 25 °C: 2.5 kJ/mol",
+        "Target ratio in (b): k_fwd = 10 k_rev"
+      ],
+      "recognise": "Gives two activation barriers measured from the same reference state and asks which direction is faster, by how much, or what barrier would deliver a target rate ratio - the barrier-to-rate-constant comparison in which the prefactors cancel.",
+      "concepts": [
+        "k ∝ exp(-ΔG‡/RT); the prefactor cancels in a ratio of two rate constants",
+        "Only the barrier difference matters, not the absolute barriers",
+        "One decade of rate corresponds to a barrier difference of RT ln 10 ≈ 5.8 kJ/mol"
+      ],
+      "steps": [
+        {
+          "text": "Write the ratio from the two barriers measured from the same valley. Both steps share a prefactor, so it cancels and only the difference in barriers survives.",
+          "math": "\\frac{k_{\\mathrm{fwd}}}{k_{\\mathrm{rev}}}=\\exp\\!\\left(\\frac{\\Delta G^{\\ddagger}_{\\mathrm{rev}}-\\Delta G^{\\ddagger}_{\\mathrm{fwd}}}{RT}\\right)=\\exp\\!\\left(\\frac{19-16}{2.5}\\right)=e^{1.2}"
+        },
+        {
+          "text": "Evaluate the exponential: e^1.2 = 3.32, so the forward rate constant is about 3.3 times the reverse one and the forward step is the faster one.",
+          "math": "\\frac{k_{\\mathrm{fwd}}}{k_{\\mathrm{rev}}}=3.3"
+        },
+        {
+          "text": "For the tenfold target in (b), work backwards from the same relation with the reverse barrier fixed at 19 kJ/mol. Tenfold is e^{ln 10}, so the required barrier difference is RT ln 10.",
+          "math": "\\Delta G^{\\ddagger}_{\\mathrm{rev}}-\\Delta G^{\\ddagger}_{\\mathrm{fwd,new}}=RT\\ln 10=2.5\\times 2.303=5.76\\,\\mathrm{kJ\\,mol^{-1}}"
+        },
+        {
+          "text": "Subtract that required difference from the fixed reverse barrier to get the new forward barrier, then compare with the original 16 kJ/mol to get the lowering needed.",
+          "math": "\\Delta G^{\\ddagger}_{\\mathrm{fwd,new}}=19-5.76=13.24\\,\\mathrm{kJ\\,mol^{-1}},\\qquad 16-13.24=2.8\\,\\mathrm{kJ\\,mol^{-1}}"
+        },
+        {
+          "text": "For (c), equal rate constants require equal barriers measured from the same state, so the forward barrier must be 19 kJ/mol; then forward and reverse fluxes balance and the step sits at equilibrium.",
+          "math": "\\frac{k_{\\mathrm{fwd}}}{k_{\\mathrm{rev}}}=1\\Rightarrow\\Delta G^{\\ddagger}_{\\mathrm{fwd}}=\\Delta G^{\\ddagger}_{\\mathrm{rev}}=19\\,\\mathrm{kJ\\,mol^{-1}}"
+        }
+      ],
+      "answer": "(a) The forward rate constant is the larger one, by e^1.2 = 3.3; (b) the forward barrier must be lowered by 2.8 kJ/mol, from 16 to 13.2 kJ/mol, to give a tenfold ratio; (c) the two rate constants are equal when the forward barrier is 19 kJ/mol, i.e. when the step is at equilibrium.",
+      "units": "dimensionless rate ratio (barriers in kJ/mol)",
+      "verification": [
+        "Back-substitution of (b): exp((19 - 13.24)/2.5) = exp(2.30) = 10.0, so the forward rate constant is exactly ten times the reverse one.",
+        "Order-of-magnitude check: the 3 kJ/mol difference is 1.2 RT and buys only a factor of 3.3, whereas 10 RT would buy e^10 ≈ 2 × 10^4 - rates respond exponentially, so barrier differences must be handled in units of RT.",
+        "Cross-check in thermal units: ΔG‡_fwd = 16/2.5 = 6.4 kBT and ΔG‡_rev = 19/2.5 = 7.6 kBT, so k_fwd/k_rev = e^{7.6 - 6.4} = e^{1.2} = 3.3, the same as the molar route."
+      ],
+      "commonMistakes": [
+        "Swapping the two barriers in the exponent, which inverts the ratio to 1/3.3 = 0.30 and names the wrong direction as the fast one.",
+        "Dividing the barriers (19/16 = 1.19) instead of exponentiating their difference over RT.",
+        "Mixing per-molecule and per-mole units, e.g. using kBT = 4.1 × 10^-21 J with barriers given in kJ/mol."
+      ],
+      "alternatives": [
+        "Convert to thermal units first (6.4 kBT versus 7.6 kBT) and take e^{7.6 - 6.4}.",
+        "Use the rearranged form ΔΔG‡ = RT ln(k_fwd/k_rev): a tenfold ratio needs ΔΔG‡ = RT ln 10 = 5.8 kJ/mol, so the forward barrier must sit 5.8 kJ/mol below the reverse one."
+      ],
+      "topicIds": ["enzyme-catalysis"],
+      "formulaIds": ["bio3-f-enzyme-catalysis-barrier-rate-ratio"]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "formulas": [
+    {
+      "id": "bio2-f-central-dogma-codon-count",
+      "name": "Information counting: codons (4^n) and DNA sequence space (2 bits per base)",
+      "priority": "high",
+      "latex": "N = 4^{n} = 4^{3} = 64, \\qquad I = 2n \\ \\text{bits}",
+      "summary": "Counts the sequences a triplet code or a DNA stretch of n symbols can spell: 64 codons for the standard code, and 2n bits of information.",
+      "variables": [
+        {"symbol": "N", "name": "Number of distinct sequences", "unit": "1", "description": "Codons, or DNA sequences of n symbols, the alphabet allows."},
+        {"symbol": "4", "name": "Base alphabet size", "unit": "1", "description": "A, C, G, U in RNA; T in DNA."},
+        {"symbol": "n", "name": "Number of symbols", "unit": "1", "description": "Codon length (3) or segment length in base pairs."},
+        {"symbol": "L", "name": "Length of a DNA segment", "unit": "1", "description": "Base pairs (one strand); each is an independent position."},
+        {"symbol": "I", "name": "Information content", "unit": "bits", "description": "Bits needed to name one specific sequence out of the 4^n."},
+        {"symbol": "2", "name": "Bits per symbol", "unit": "bits", "description": "log2 4 = 2 bits per base."},
+        {"symbol": "N_{\\text{sense}}", "name": "Amino-acid codons", "unit": "1", "description": "61 of the 64 codons code for the 20 amino acids."},
+        {"symbol": "N_{\\text{stop}}", "name": "Stop codons", "unit": "1", "description": "3 codons (UAA, UAG, UGA), no amino acid."}
+      ],
+      "whenToUse": "When asked how many codons or sequences a code or genome allows, how many codons are left for amino acids, or how much information a stretch of DNA holds.",
+      "recognise": [
+        "'How many possible codons' or 'combinations of three nucleotides' - the triplet count, 64.",
+        "'How much information is stored in this genome or region' - 2 bits per base pair.",
+        "A quoted '4^3 = 16' - the slide body prints 4^3 = 64 = 4 x 4 x 4."
+      ],
+      "rearrangements": [
+        {"for": "n", "latex": "n = \\log_{4} N", "note": "Codon or segment length needed for N distinct signals (64 gives n = 3)."},
+        {"for": "N_{\\text{sense}}", "latex": "N_{\\text{sense}} = 4^{n} - N_{\\text{stop}}", "note": "Codons assigned to amino acids: 61 of 64; 3 are stop codons."},
+        {"for": "L", "latex": "L = \\frac{I}{2}", "note": "DNA length needed to hold I bits (1 Mbit needs 500 000 bp)."}
+      ],
+      "assumptions": [
+        "Codons are non-overlapping triplets from a four-letter alphabet; positions are independent and equiprobable.",
+        "The count is of sequences, not amino acids: the code is degenerate (61 codons for 20 amino acids).",
+        "Only one strand carries independent information: a duplex of L base pairs has L positions, not 2L."
+      ],
+      "workedExample": {
+        "question": "A coding region of 1500 base pairs is read in triplets. How many distinct codons does the code allow, how many code for amino acids, and how much information does the region carry?",
+        "steps": [
+          "N = 4^n = 4^3 = 4 x 4 x 4 = 64 distinct triplets.",
+          "N_sense = N - N_stop = 64 - 3 = 61, i.e. 61/20 = 3.05 codons per amino acid on average.",
+          "1500 bp = 500 codons, and I = 2 x 1500 = 3000 bits = 3000/8 = 375 bytes."
+        ],
+        "answer": "64 codons (61 for amino acids, 3 stop); the 1500 bp region carries 3000 bits (375 bytes) of information."
+      },
+      "commonMistakes": [
+        "Writing 4^3 = 16 - the exponent covers the whole triplet: 4 x 4 x 4 = 64.",
+        "Equating 64 codons with 64 amino acids - only 20 amino acids exist, so the code is redundant.",
+        "Counting both strands when sizing information - 2L bits, not 4L."
+      ],
+      "topicIds": ["central-dogma"]
+    },
+    {
+      "id": "bio2-f-central-dogma-duplex-base-composition",
+      "name": "Complementarity, GC content and H-bonds of duplex DNA",
+      "priority": "medium",
+      "latex": "A = T, \\quad G = C, \\quad N = A + T + G + C, \\quad \\%GC = \\frac{G + C}{N} \\times 100, \\quad N_{\\mathrm{H}} = 2 N_{\\mathrm{AT}} + 3 N_{\\mathrm{GC}}",
+      "summary": "Gives the base counts any double-stranded DNA must have (A = T, G = C), its GC content and the hydrogen bonds formed.",
+      "variables": [
+        {"symbol": "A", "name": "Adenine nucleotides", "unit": "1", "description": "Over both strands; each pairs a T."},
+        {"symbol": "T", "name": "Thymine nucleotides", "unit": "1", "description": "Over both strands; each pairs an A."},
+        {"symbol": "G", "name": "Guanine nucleotides", "unit": "1", "description": "Over both strands; each pairs a C."},
+        {"symbol": "C", "name": "Cytosine nucleotides", "unit": "1", "description": "Over both strands; each pairs a G."},
+        {"symbol": "N", "name": "Nucleotides in the duplex", "unit": "1", "description": "Twice the base-pair count."},
+        {"symbol": "\\%GC", "name": "GC content", "unit": "%", "description": "Fraction of nucleotides that are G or C; higher GC, more stable duplex."},
+        {"symbol": "N_{\\mathrm{H}}", "name": "Hydrogen bonds", "unit": "1", "description": "3 per G-C pair, 2 per A-T pair."},
+        {"symbol": "N_{\\mathrm{AT}}", "name": "A-T base pairs", "unit": "1", "description": "Two hydrogen bonds each."},
+        {"symbol": "N_{\\mathrm{GC}}", "name": "G-C base pairs", "unit": "1", "description": "Three hydrogen bonds each."}
+      ],
+      "whenToUse": "When given base counts or a GC percentage for a DNA duplex and asked for the missing counts, or asked why A = T and G = C and what that means for stability (Q3, Q8).",
+      "recognise": [
+        "'Chargaff's rules' or 'why must A equal T and G equal C' - complementary strands.",
+        "'How many hydrogen bonds does this duplex have' - G-C pairs give 3, A-T pairs give 2."
+      ],
+      "rearrangements": [
+        {"for": "G and C", "latex": "G = C = \\frac{N - (A + T)}{2}", "note": "Recover GC counts from AT counts and the total."},
+        {"for": "\\%A and \\%T", "latex": "\\%A = \\%T = \\frac{100 - \\%GC}{2}", "note": "AT percentages follow from GC content."},
+        {"for": "N", "latex": "N = A + T + G + C = 2 \\times \\text{bp}", "note": "Nucleotides are twice the base-pair count."}
+      ],
+      "assumptions": [
+        "Double-stranded DNA with perfectly complementary strands: every A pairs with T, every G with C.",
+        "No uracil, mismatches, single-stranded regions or non-canonical pairs."
+      ],
+      "workedExample": {
+        "question": "A double-stranded DNA fragment of 500 base pairs contains 140 G and 140 C nucleotides over both strands. What is its GC content, and how many A, T nucleotides and hydrogen bonds does it hold?",
+        "steps": [
+          "N = 2 x 500 bp = 1000 nucleotides.",
+          "%GC = (G + C)/N x 100 = (140 + 140)/1000 x 100 = 28%.",
+          "A + T = 1000 - 280 = 720, so A = T = 360 each: 360 A-T pairs and 140 G-C pairs.",
+          "H-bonds: 2 x 360 + 3 x 140 = 720 + 420 = 1140."
+        ],
+        "answer": "GC content 28%; 360 A and 360 T nucleotides, 140 G-C and 360 A-T pairs, 1140 hydrogen bonds in 500 bp."
+      },
+      "commonMistakes": [
+        "Applying A = T to RNA or single-stranded DNA - RNA has U, and the equality holds only for a duplex.",
+        "Dividing by the base-pair count - A + T + G + C is twice the bp count (1000, not 500)."
+      ],
+      "topicIds": ["central-dogma"]
+    }
+  ]
+}

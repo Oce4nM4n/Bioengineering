@@ -1,0 +1,108 @@
+{
+  "formulas": [
+    {
+      "id": "bio1-f-diffusion-fick-law",
+      "name": "Fick's law",
+      "priority": "high",
+      "latex": "j = -D\\,\\frac{\\partial c}{\\partial x}",
+      "summary": "Computes the diffusive flux of particles running down a concentration gradient.",
+      "variables": [
+        {"symbol": "j", "name": "diffusive flux", "unit": "mol/(m²·s)", "description": "Moles crossing a unit area per unit time, positive along +x."},
+        {"symbol": "D", "name": "diffusion coefficient", "unit": "m²/s", "description": "How fast the concentration profile spreads; set by Stokes–Einstein."},
+        {"symbol": "c", "name": "concentration", "unit": "mol/m³", "description": "Particles per unit volume; 1 mM = 1 mol/m³."},
+        {"symbol": "x", "name": "distance coordinate", "unit": "m", "description": "Position along the direction of transport."},
+        {"symbol": "\\partial c/\\partial x", "name": "concentration gradient", "unit": "mol/m⁴", "description": "Rate of change of c with distance; negative when c falls along +x."}
+      ],
+      "whenToUse": "You need the flux, the direction of transport, or the rate at which substance crosses a membrane.",
+      "recognise": ["'flux', 'how fast does it diffuse', 'rate of transport'", "'concentration gradient' together with 'per unit area per unit time'", "'which way does it diffuse' — the sign of the flux"],
+      "rearrangements": [
+        {"for": "j", "latex": "j = -D\\,\\frac{\\Delta c}{\\Delta x}", "note": "Uniform gradient across a slab of thickness Δx."},
+        {"for": "D", "latex": "D = -\\frac{j}{\\frac{\\partial c}{\\partial x}}", "note": "Get D from a measured flux and gradient."},
+        {"for": "j across a membrane", "latex": "j = D\\,\\frac{c_1 - c_2}{d}", "note": "Through a permeable membrane of thickness d, c1 inside and c2 outside."}
+      ],
+      "assumptions": ["Dilute, non-interacting particles (ideal solution).", "Unbounded uniform medium: no walls, no convection, no flow.", "No external force (gravity, electric field); the gradient is the only driver.", "Continuum: the particle is much smaller than the scale over which c varies.", "Steady state, so the flux is the same along x."],
+      "workedExample": {
+        "question": "A neurotransmitter with D = 10⁻⁹ m²/s diffuses from 10 mM to 2 mM across a 20 nm gap. What is the flux, and which way does it run?",
+        "steps": [
+          "Units: 10 mM = 10 mol/m³, 2 mM = 2 mol/m³, Δx = 20 nm = 2 × 10⁻⁸ m.",
+          "Gradient: (2 − 10) mol/m³ ÷ (2 × 10⁻⁸ m) = −4 × 10⁸ mol/m⁴.",
+          "Flux: j = −(10⁻⁹ m²/s)(−4 × 10⁸ mol/m⁴) = +0.4 mol/(m²·s).",
+          "Sign: j > 0 means flux in +x, i.e. from high to low concentration."
+        ],
+        "answer": "j ≈ 0.4 mol/(m²·s) (≈ 2.4 × 10²³ molecules/m²/s), directed toward the low-concentration side."
+      },
+      "commonMistakes": ["Dropping the minus sign: the flux runs down the gradient, so a falling c gives positive j.", "Mixing mol/L with metres: convert 1 mM = 1 mol/m³ or the flux is off by 10³.", "Using c instead of the gradient: Fick's law needs ∂c/∂x, not c."],
+      "topicIds": ["diffusion"]
+    },
+    {
+      "id": "bio1-f-diffusion-stokes-einstein",
+      "name": "Stokes–Einstein relation",
+      "priority": "high",
+      "latex": "D = \\frac{k_B T}{6\\pi\\eta r}",
+      "summary": "Computes the diffusion coefficient of a spherical particle in a fluid from thermal energy divided by viscous drag.",
+      "variables": [
+        {"symbol": "D", "name": "diffusion coefficient", "unit": "m²/s", "description": "How fast the particle spreads."},
+        {"symbol": "k_B", "name": "Boltzmann constant", "unit": "J/K", "description": "1.38 × 10⁻²³ J/K; converts temperature into thermal energy."},
+        {"symbol": "T", "name": "absolute temperature", "unit": "K", "description": "298 K at 25 °C."},
+        {"symbol": "\\eta", "name": "dynamic viscosity of the fluid", "unit": "Pa·s", "description": "Water ≈ 1.0 × 10⁻³ Pa·s; larger η slows diffusion."},
+        {"symbol": "r", "name": "radius of the particle", "unit": "m", "description": "Radius, not diameter; D ∝ 1/r."},
+        {"symbol": "\\pi", "name": "circle constant", "unit": "1", "description": "The number 3.1416 in Stokes' drag formula."}
+      ],
+      "whenToUse": "You need D for a molecule, protein or cell in a fluid, or the effect of size, temperature or viscosity on diffusion.",
+      "recognise": ["'use Stokes–Einstein', 'diffusion coefficient of a protein or sphere'", "'how do temperature or viscosity affect diffusion?'", "'how much slower is a bigger molecule?'"],
+      "rearrangements": [
+        {"for": "f (friction coefficient)", "latex": "f = 6\\pi\\eta r", "note": "Stokes drag; with D = k_BT/f this is the same formula."},
+        {"for": "D", "latex": "D = \\frac{k_B T}{f}", "note": "Einstein's form: thermal energy divided by friction."},
+        {"for": "r", "latex": "r = \\frac{k_B T}{6\\pi\\eta D}", "note": "Invert to get a particle's size from its measured D."}
+      ],
+      "assumptions": ["Rigid sphere in a continuum fluid with no slip, much larger than the solvent molecules (Stokes regime).", "Dilute, non-interacting particles (ideal dilute solution).", "Thermal equilibrium at temperature T, no external force or flow.", "Isotropic: the same D in every direction."],
+      "workedExample": {
+        "question": "A protein of radius 2 nm diffuses in water at 25 °C. Find D (k_B = 1.38 × 10⁻²³ J/K, T = 298 K, η = 1.0 × 10⁻³ Pa·s), then the times to cross a 20 nm cleft and a 100 µm cell.",
+        "steps": [
+          "Thermal energy: k_B T = 1.38 × 10⁻²³ × 298 = 4.11 × 10⁻²¹ J.",
+          "Drag: 6πηr = 6 × 3.1416 × 1.0 × 10⁻³ × 2 × 10⁻⁹ = 3.77 × 10⁻¹¹ N·s/m.",
+          "D = 4.11 × 10⁻²¹ ÷ 3.77 × 10⁻¹¹ = 1.1 × 10⁻¹⁰ m²/s.",
+          "Cleft: t ≈ x²/(2D) = (2 × 10⁻⁸ m)² ÷ (2 × 10⁻¹⁰ m²/s) = 1.8 × 10⁻⁶ s.",
+          "Cell: t ≈ (1 × 10⁻⁴ m)² ÷ (2 × 10⁻¹⁰ m²/s) = 46 s."
+        ],
+        "answer": "D ≈ 1.1 × 10⁻¹⁰ m²/s; t ≈ 1.8 × 10⁻⁶ s (≈ 2 µs) across the 20 nm cleft and ≈ 46 s across a 100 µm cell."
+      },
+      "commonMistakes": ["Expecting D ∝ 1/r²: D ∝ 1/r, so a protein 10× bigger is 10× slower and takes 10× longer.", "Using °C in place of K: 25 °C means T = 298 K, not 25.", "Confusing radius and diameter: halve the diameter before using it as r.", "Expecting D to rise with viscosity: D ∝ 1/η, so a thicker fluid slows diffusion."],
+      "topicIds": ["diffusion"]
+    },
+    {
+      "id": "bio1-f-diffusion-swim-vs-wait",
+      "name": "Swimming versus waiting (crossover distance)",
+      "priority": "high",
+      "latex": "t^* = \\frac{2D}{v^2}, \\qquad x^* = \\frac{2D}{v}",
+      "summary": "Gives the distance and time beyond which swimming to a food source beats waiting for it to diffuse.",
+      "variables": [
+        {"symbol": "t^*", "name": "crossover time", "unit": "s", "description": "Time at which swimmer and diffusing food have covered the same distance."},
+        {"symbol": "x^*", "name": "crossover distance", "unit": "m", "description": "Distance beyond which swimming beats diffusion."},
+        {"symbol": "D", "name": "diffusion coefficient of the food", "unit": "m²/s", "description": "500 µm²/s for the food molecules in the exercise."},
+        {"symbol": "v", "name": "swimming speed", "unit": "m/s", "description": "30 µm/s for the bacterium in the exercise."},
+        {"symbol": "2", "name": "numerical factor", "unit": "1", "description": "Comes from the 2Dt inside x ≈ √(2Dt)."}
+      ],
+      "whenToUse": "Any 'swim or wait', 'active versus passive transport', or 'straight line versus square root' comparison of motion against diffusion.",
+      "recognise": ["'should it swim or wait', 'active versus passive transport'", "'where do the curves cross', 'above which distance does swimming pay off'", "'x = vt versus x ≈ √(2Dt)' plotted on one graph"],
+      "rearrangements": [
+        {"for": "x^* from t^*", "latex": "x^* = v\\,t^*", "note": "At the crossover the swimmer has covered exactly the diffusion spread."},
+        {"for": "D from the crossover", "latex": "D = \\frac{v\\,x^*}{2}", "note": "Diffusion coefficient that makes swimming break even at distance x^*."},
+        {"for": "F (drag force, bonus)", "latex": "F = 6\\pi\\eta R v", "note": "Bonus balance: power P = Fv, energy E = P(x/v) = Fx = 6πηRx, then 38 ATP per glucose at 20 k_BT each."}
+      ],
+      "assumptions": ["Food diffuses freely in a uniform medium and is not consumed before the swimmer arrives.", "The swimmer moves at constant speed v in a straight line.", "Both start from the same point at the same time; the comparison is per unit distance.", "For the bonus: the bacterium is a rigid sphere of radius R and spends all its energy overcoming drag."],
+      "workedExample": {
+        "question": "A bacterium swims at v = 30 µm/s towards food that diffuses with D = 500 µm²/s. Above what distance does swimming beat waiting?",
+        "steps": [
+          "Set the two distances equal: vt = √(2Dt) → v²t² = 2Dt → t* = 2D/v².",
+          "t* = 2 × 500 µm²/s ÷ (30 µm/s)² = 1000 ÷ 900 = 1.1 s.",
+          "x* = 2D/v = 1000 µm²/s ÷ 30 µm/s = 33 µm.",
+          "Check: swimming covers 30 × 1.1 ≈ 33 µm; the food spreads √(2 × 500 × 1.1) = √1110 ≈ 33 µm."
+        ],
+        "answer": "Swimming pays off beyond x* ≈ 33 µm (t* ≈ 1.1 s); closer than that the bacterium should wait."
+      },
+      "commonMistakes": ["Using √(Dt) instead of √(2Dt): that shifts x* by √2 and t* by a factor of 2.", "Mixing units for D and v: use µm²/s with µm/s so x* comes out in µm.", "Thinking swimming always wins: below roughly 30 µm the diffusing food arrives first.", "Treating the graph's crossover (≈25–30 µm, 0.8–0.9 s) as exact; the computed values are 33 µm and 1.1 s."],
+      "topicIds": ["diffusion"]
+    }
+  ]
+}

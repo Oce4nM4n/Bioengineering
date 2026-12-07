@@ -1,0 +1,172 @@
+{
+  "practice": [
+    {
+      "id": "bio6-q-model-training-and-validation-1",
+      "question": "A sequence model predicts a dimensionless CRISPR-Cas9 editing efficiency in [0,1] for six guide RNAs. Measured efficiencies: 0.62, 0.88, 0.35, 0.74, 0.51, 0.93 (dimensionless); the model's predictions on the same six training guides: 0.55, 0.81, 0.44, 0.70, 0.47, 0.90 (dimensionless). (a) Compute the training loss (mean squared error) and the RMSE. (b) Take one gradient-descent step on the two output-layer weights: the gradient of the loss with respect to the weights is (0.0400, -0.0250) per unit weight, the learning rate eta = 0.25 (dimensionless) and the current weights are (0.45, 0.15) (dimensionless). (c) What changes if eta is 2.5 instead of 0.25?",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "(a) Training loss L = 0.0037 (MSE, dimensionless) and RMSE = 0.061 in efficiency units. (b) The weights move from (0.45, 0.15) to (0.4400, 0.15625); the second weight increases because its gradient component is negative. (c) With eta = 2.5 the weights become (0.35, 0.2125): the first weight moves by 0.10 instead of 0.010, a ten-fold longer step that can overshoot the minimum and settle on a higher loss plateau.",
+      "solutionSteps": [
+        {
+          "text": "Take the residuals, measured minus predicted.",
+          "math": "0.62-0.55=0.07,\\; 0.88-0.81=0.07,\\; 0.35-0.44=-0.09,\\; 0.74-0.70=0.04,\\; 0.51-0.47=0.04,\\; 0.93-0.90=0.03"
+        },
+        {
+          "text": "Square and add them.",
+          "math": "0.0049+0.0049+0.0081+0.0016+0.0016+0.0009=0.0220"
+        },
+        {
+          "text": "Average over N = 6: the objective being minimised.",
+          "math": "\\mathcal{L}(\\theta)=\\frac{1}{6}\\sum_{i=1}^{6}\\left(y_i-f_{\\theta}(x_i)\\right)^{2}=\\frac{0.0220}{6}=0.003667"
+        },
+        {
+          "text": "Square root restores the units of the score.",
+          "math": "\\mathrm{RMSE}=\\sqrt{0.003667}=0.0606"
+        },
+        {
+          "text": "One step: subtract eta times the gradient.",
+          "math": "\\theta_{t+1}=(0.45,0.15)-0.25\\,(0.0400,-0.0250)=(0.4400,\\;0.15625)"
+        },
+        {
+          "text": "With eta = 2.5 the first weight moves 0.10, ten times further.",
+          "math": "\\theta_1=(0.45-2.5\\times0.0400,\\;0.15+2.5\\times0.0250)=(0.35,\\;0.2125)"
+        }
+      ],
+      "note": "Trap: quoting the training loss as the model's performance - it only shows the optimiser worked; the honest estimate comes from held-out test data. Also watch the sign: a negative gradient component means that weight increases.",
+      "topicIds": [
+        "model-training-and-validation"
+      ],
+      "formulaIds": [
+        "bio6-f-model-training-and-validation-training-loss"
+      ]
+    },
+    {
+      "id": "bio6-q-model-training-and-validation-2",
+      "question": "A group has 360 measured DNA duplexes whose melting temperature Tm is reported in degrees Celsius. They hold out 60 duplexes as a test set and cut the remaining 300 into 5 equal folds for cross-validation. A k-mer count model gives per-fold validation MSEs of 6.40, 6.85, 6.10, 7.05 and 6.55 (°C)^2; a model built on nearest-neighbour thermodynamic parameters gives 7.20, 7.55, 6.95, 7.80 and 7.35 (°C)^2. (a) How many duplexes does each fold's model train on? (b) Compute the mean cross-validation error of both models and the fold-to-fold standard deviation of the better one. (c) Which model do you ship, and what does its cross-validation error mean as an error in degrees Celsius? (d) The assay itself reproduces Tm to within 0.5 °C; for a duplex with predicted Tm = 68.4 °C what accuracy should you expect, and which is the limiting factor? (e) Which data set gives the final, honest performance estimate, and why is the cross-validation error not that estimate?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) Each fold holds 60 duplexes and its model trains on the other four, 240 duplexes. (b) k-mer model: mean CV error 6.59 (°C)^2, fold-to-fold standard deviation 0.37 (°C)^2; thermodynamic model: 7.37 (°C)^2. (c) Ship the k-mer model - it wins in all five folds and its mean is lower by 0.78 (°C)^2, more than twice its fold spread; its CV error is an RMSE of sqrt(6.59) = 2.57 °C. (d) Expect Tm = 68.4 ± 2.57 °C, i.e. about 65.8 to 71.0 °C, roughly five times the assay's own ±0.5 °C reproducibility, so the model limits the accuracy. (e) The 60 held-out test duplexes, scored once after every choice is frozen; the CV error estimates model-selection performance inside the same data distribution, not performance on new data.",
+      "solutionSteps": [
+        {
+          "text": "Each fold validates one model trained on the other four.",
+          "math": "N_{\\mathrm{fold}}=\\frac{300}{5}=60,\\; N_{\\mathrm{train},k}=4\\times60=240"
+        },
+        {
+          "text": "Average the five fold errors of the k-mer model.",
+          "math": "\\bar{E}_{\\mathrm{CV}}=\\frac{6.40+6.85+6.10+7.05+6.55}{5}=\\frac{32.95}{5}=6.59\\;(^{\\circ}\\mathrm{C})^{2}"
+        },
+        {
+          "text": "Average the thermodynamic model's fold errors.",
+          "math": "\\bar{E}_{\\mathrm{CV}}=\\frac{7.20+7.55+6.95+7.80+7.35}{5}=\\frac{36.85}{5}=7.37\\;(^{\\circ}\\mathrm{C})^{2}"
+        },
+        {
+          "text": "Fold spread of the better model (sum of squares over K - 1 = 4).",
+          "math": "s=\\sqrt{\\frac{(-0.19)^{2}+0.26^{2}+(-0.49)^{2}+0.46^{2}+(-0.04)^{2}}{4}}=\\sqrt{\\frac{0.5570}{4}}=0.37"
+        },
+        {
+          "text": "The gap between the means exceeds the fold spread.",
+          "math": "\\Delta=7.37-6.59=0.78> s=0.37"
+        },
+        {
+          "text": "Convert the MSE to the target's own units and compare with the assay.",
+          "math": "\\mathrm{RMSE}=\\sqrt{6.59}=2.57^{\\circ}\\mathrm{C},\\; 68.4-2.57=65.83,\\; 68.4+2.57=70.97^{\\circ}\\mathrm{C},\\; \\frac{2.57}{0.5}\\approx5"
+        },
+        {
+          "text": "Only the untouched test block gives the final estimate.",
+          "math": "\\mathrm{RMSE}_{\\mathrm{test}}\\text{ from the 60 held-out duplexes}"
+        }
+      ],
+      "note": "Traps: folding the test block into the cross-validation, and quoting a single fold (say 6.85) as the CV error. Fold errors are divided by K = 5, the standard deviation by K - 1 = 4.",
+      "topicIds": [
+        "model-training-and-validation"
+      ],
+      "formulaIds": [
+        "bio6-f-model-training-and-validation-cross-validation-error"
+      ]
+    },
+    {
+      "id": "bio6-q-model-training-and-validation-3",
+      "question": "A neural network predicts the final dry-cell-weight titre of a microbial fermentation in grams per litre (g/L) from online process sensors, so the mean squared error carries units of (g/L)^2. Training and validation losses per epoch: epoch 6: train 41.5, val 44.8; epoch 12: train 24.2, val 27.9; epoch 18: train 14.6, val 18.3; epoch 24: train 9.1, val 15.6; epoch 30: train 5.4, val 17.2; epoch 36: train 3.1, val 21.9 (all in (g/L)^2). (a) At which epoch should training stop, and what is the generalisation gap there? (b) Convert the validation loss at that epoch and at epoch 36 into RMS errors in g/L. (c) A colleague claims the model should be trained until the training loss stops improving, because 'lower training loss always means a better model'. Give the numbers from the table that refute this. (d) The model is deployed on a 200 L pilot fermenter in another laboratory, run with a different impeller and a different strain of the production organism, and does much worse than the internal validation numbers suggest. Explain why the held-out test set from the original campaign would not have revealed this.",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "(a) Stop at epoch 24 (t* = 24): the validation loss is 15.6 (g/L)^2 and the generalisation gap there is 15.6 - 9.1 = 6.5 (g/L)^2. (b) RMS error 3.95 g/L at epoch 24 and 4.68 g/L at epoch 36. (c) From epoch 24 onwards the training loss keeps falling, 9.1 -> 5.4 -> 3.1 (g/L)^2, while the validation loss rises, 15.6 -> 17.2 -> 21.9 (g/L)^2, and the gap grows from 6.5 to 18.8 (g/L)^2: the model is memorising dataset-specific noise, so extra epochs make the shipped model worse on new data. (d) The test splits come from the same laboratory, protocol, instrument and strain as the training data, so the test set samples the same distribution and can only expose noise fitting, not a shift between training and deployment. The pilot runs differ in lab, impeller and strain, so the sensor-to-titre mapping differs from the one learned; this distribution shift can be larger than the noise the model fitted, and detecting it requires test data from the deployment setting (plus retraining or physics-based constraints).",
+      "solutionSteps": [
+        {
+          "text": "The stopping epoch is the minimum of the validation curve.",
+          "math": "t^{*}=\\arg\\min_{t}\\mathcal{L}_{\\mathrm{val}}(t)=24,\\; \\mathcal{L}_{\\mathrm{val}}(24)=15.6\\;(g/L)^{2}"
+        },
+        {
+          "text": "Gap = validation loss minus training loss.",
+          "math": "\\mathrm{Gap}(24)=15.6-9.1=6.5\\;(g/L)^{2}"
+        },
+        {
+          "text": "The gap widens while training loss still falls.",
+          "math": "\\mathrm{Gap}(30)=17.2-5.4=11.8,\\; \\mathrm{Gap}(36)=21.9-3.1=18.8\\;(g/L)^{2}"
+        },
+        {
+          "text": "Square root gives the error in g/L.",
+          "math": "\\mathrm{RMSE}(24)=\\sqrt{15.6}=3.95\\;g/L,\\; \\mathrm{RMSE}(36)=\\sqrt{21.9}=4.68\\;g/L"
+        },
+        {
+          "text": "Quote the two diverging curves that refute the colleague.",
+          "math": "\\mathcal{L}_{\\mathrm{train}}:9.1\\to5.4\\to3.1,\\; \\mathcal{L}_{\\mathrm{val}}:15.6\\to17.2\\to21.9\\;(g/L)^{2}"
+        },
+        {
+          "text": "A change of setting is a distribution shift, not noise fitting, so the deployment error exceeds the validation error.",
+          "math": "\\mathrm{RMSE}(24)=3.95\\;g/L,\\; \\mathrm{RMSE}(36)=4.68\\;g/L"
+        }
+      ],
+      "note": "Traps: stopping when the training loss flattens (it flattens in every run), and reading a loss-vs-time curve as if it were the validation-loss curve. A validation set from the same campaign cannot reveal a cross-lab shift.",
+      "topicIds": [
+        "model-training-and-validation"
+      ],
+      "formulaIds": [
+        "bio6-f-model-training-and-validation-early-stopping-gap"
+      ]
+    },
+    {
+      "id": "bio6-q-model-training-and-validation-4",
+      "question": "A linear model predicts a protein's normalised aggregation propensity (dimensionless) from a single normalised sequence feature x (dimensionless, in [0,1]): f_theta(x) = theta * x. Two training points are available: (x1, y1) = (0.25, 1.20) and (x2, y2) = (0.75, 3.30). (a) Write the training loss for these two points and derive its gradient with respect to theta. (b) Find the theta that minimises the loss, the minimum loss and the corresponding RMSE. (c) Starting from theta = 4.00 with learning rate eta = 0.10, take one gradient-descent step and compute the loss before and after it. (d) What happens if eta is 2.0 instead of 0.10?",
+      "type": "Derivation",
+      "difficulty": "hard",
+      "answer": "(a) L(theta) = (1/2)[(y1 - theta x1)^2 + (y2 - theta x2)^2] and dL/dtheta = -(2/2)[x1(y1 - theta x1) + x2(y2 - theta x2)], the factor 1/N cancelling the factor 2 from the chain rule. (b) theta* = 4.44, minimum loss L = 0.0045 (dimensionless), RMSE = 0.067. (c) The gradient at theta = 4.00 is -0.275, so with eta = 0.10 the weight moves to 4.0275 and the loss falls from 0.065 to 0.0577. (d) With eta = 2.0 the step is 0.55 instead of 0.0275, twenty times longer; it overshoots the minimum (theta* = 4.44) and ends at 4.55, where the loss 0.0083 is almost twice the minimum 0.0045, so the step oscillates around the minimum instead of settling - the 'too high' learning rate.",
+      "solutionSteps": [
+        {
+          "text": "Write the MSE and differentiate with respect to theta.",
+          "math": "\\mathcal{L}(\\theta)=\\frac{1}{2}\\left[(y_1-\\theta x_1)^{2}+(y_2-\\theta x_2)^{2}\\right],\\; \\frac{\\partial\\mathcal{L}}{\\partial\\theta}=-\\frac{2}{2}\\left[x_1(y_1-\\theta x_1)+x_2(y_2-\\theta x_2)\\right]"
+        },
+        {
+          "text": "Set the gradient to zero: the least-squares solution.",
+          "math": "\\theta^{*}=\\frac{x_1y_1+x_2y_2}{x_1^{2}+x_2^{2}}=\\frac{0.25(1.20)+0.75(3.30)}{0.0625+0.5625}=\\frac{2.775}{0.625}=4.44"
+        },
+        {
+          "text": "Residuals, minimum loss and RMSE at theta*.",
+          "math": "y_1-\\theta^{*}x_1=0.09,\\; y_2-\\theta^{*}x_2=-0.03,\\; \\mathcal{L}_{\\min}=\\frac{0.0081+0.0009}{2}=0.0045,\\; \\mathrm{RMSE}=\\sqrt{0.0045}=0.0671"
+        },
+        {
+          "text": "Gradient and loss at the starting weight theta = 4.00.",
+          "math": "\\nabla_{\\theta}\\mathcal{L}(4.00)=-\\left[0.25(0.20)+0.75(0.30)\\right]=-0.275,\\; \\mathcal{L}(4.00)=\\frac{0.20^{2}+0.30^{2}}{2}=0.065"
+        },
+        {
+          "text": "Take the step: subtract eta times the gradient.",
+          "math": "\\theta_1=4.00-0.10(-0.275)=4.0275"
+        },
+        {
+          "text": "Check that the loss actually fell.",
+          "math": "\\mathcal{L}(4.0275)=\\frac{0.193125^{2}+0.279375^{2}}{2}=0.0577<0.065"
+        },
+        {
+          "text": "With eta = 2.0 the step overshoots the minimum.",
+          "math": "\\theta_1=4.00-2.0(-0.275)=4.55>\\theta^{*}=4.44,\\; \\mathcal{L}(4.55)=\\frac{0.0625^{2}+(-0.1125)^{2}}{2}=0.0083>0.0045"
+        }
+      ],
+      "note": "Trap: the 1/N factor and the factor 2 from the chain rule. They cancel for N = 2, but for larger N the gradient carries 2/N, so a step size tuned for one normalisation behaves like a different learning rate in the next.",
+      "topicIds": [
+        "model-training-and-validation"
+      ],
+      "formulaIds": [
+        "bio6-f-model-training-and-validation-training-loss"
+      ]
+    }
+  ]
+}

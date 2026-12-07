@@ -1,0 +1,143 @@
+{
+  "practice": [
+    {
+      "id": "bio2-q-chromatin-epigenetics-1",
+      "question": "A cultured human cell holds 2.2 m of DNA when the molecules are fully stretched; its nucleus is a sphere of diameter 4.0 µm and the cell itself is a sphere of diameter 25 µm. (a) By what factor must the DNA be shortened so that it fits along the nuclear diameter? (b) By what factor does concentrating the DNA in the nucleus, instead of spreading it through the whole cell, raise the information density (bits per unit volume)?",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "(a) C = 5.5 x 10^5, a 550 000-fold shortening of the 2.2 m of DNA. (b) F = 244 (about 2.4 x 10^2), a 244-fold rise in information density.",
+      "solutionSteps": [
+        {
+          "text": "Put the DNA length into the same unit as the nuclear diameter (1 m = 10^6 µm).",
+          "math": "L_{\\mathrm{DNA}} = 2.2\\ \\mathrm{m} = 2.2 \\times 10^{6}\\ \\mu\\mathrm{m}"
+        },
+        {
+          "text": "Compaction ratio: stretched length divided by the diameter of the compartment that must hold it.",
+          "math": "C = \\frac{L_{\\mathrm{DNA}}}{d_{\\mathrm{nucleus}}} = \\frac{2.2 \\times 10^{6}\\ \\mu\\mathrm{m}}{4.0\\ \\mu\\mathrm{m}} = 5.5 \\times 10^{5}"
+        },
+        {
+          "text": "Check by back-substitution: the factor times the nuclear diameter returns the original length.",
+          "math": "5.5 \\times 10^{5} \\times 4.0\\ \\mu\\mathrm{m} = 2.2 \\times 10^{6}\\ \\mu\\mathrm{m} = 2.2\\ \\mathrm{m}"
+        },
+        {
+          "text": "Density gain: for spheres the volume scales with the cube of the diameter, so the same DNA is denser by the cube of the diameter ratio.",
+          "math": "F = \\left(\\frac{d_{\\mathrm{cell}}}{d_{\\mathrm{nucleus}}}\\right)^{3} = \\left(\\frac{25\\ \\mu\\mathrm{m}}{4.0\\ \\mu\\mathrm{m}}\\right)^{3} = 6.25^{3} = 244.1 \\approx 244"
+        }
+      ],
+      "note": "C compares lengths, F compares volumes: 5.5 x 10^5 is the folding factor, 244 the density gain. Forgetting the cube gives 6.25; inverting the ratio gives 1.8 x 10^-6 instead of 5.5 x 10^5.",
+      "topicIds": [
+        "chromatin-epigenetics"
+      ],
+      "formulaIds": [
+        "bio2-f-chromatin-epigenetics-compaction-ratio",
+        "bio2-f-chromatin-epigenetics-density-gain"
+      ]
+    },
+    {
+      "id": "bio2-q-chromatin-epigenetics-2",
+      "question": "Explain, in terms of charge and structure: (i) how a cell packs its long, negatively charged DNA molecule into a compact structure inside the nucleus, and (ii) how chemical marks on chromatin switch a gene on or off without changing the DNA sequence. Name the packing unit, the two chromatin states, the enzymes that add and remove the acetyl group, and the two histone marks that decide whether a tail is read as activating or repressive.",
+      "type": "Explanation",
+      "difficulty": "medium",
+      "answer": "(i) Each nucleotide contributes a negatively charged phosphate, so duplex DNA is a polyelectrolyte with a large net negative charge; in dilute salt the strands repel and the chain swells. Histones are strongly positively charged (lysine, arginine), are attracted electrostatically to the backbone, partly neutralize it and tie the DNA into an ordered structure. The packing unit is the nucleosome: a histone octamer with about 1.7 turns of DNA around it and a flexible tail; fibre, loops, domains and the condensed chromosome supply the rest of the shortening. The two states are euchromatin (pale, dispersed, accessible to polymerase and transcription factors, transcribed, H3K4me3) and heterochromatin (very dark condensed clumps, buried and inaccessible, largely silenced, H3K27me3). (ii) HAT transfers an acetyl group from acetyl-CoA onto a lysine tail, replacing the positive -NH3+ group with a neutral amide; the tail loses its positive charge, its pull on the negative backbone weakens, the nucleosome loosens and DNA becomes accessible to RNA polymerase, so the gene is on. HDAC removes the acetyl group again (NAD+ and acetyl-CoA leave the step), restores the positive charge and re-compacts the region, silencing the gene. DNA methylation by DNA methylase is generally repressive, blocking base-pair recognition and recruiting silencing proteins. All of this is epigenetic: a change in expression with no change in sequence.",
+      "solutionSteps": [
+        {
+          "text": "Give the sign of each partner and the consequence: DNA is a polyelectrolyte with one negative phosphate per nucleotide; positive histones attract it and partly cancel the charge, and that attraction (not salt screening, not the hydrophobic effect) is what holds the ordered structure together.",
+          "math": "q_{\\mathrm{DNA}} = -e\\ \\text{per nucleotide}, \\qquad q_{\\mathrm{tail}} = +e\\ \\text{per lysine}"
+        },
+        {
+          "text": "Name the packing unit and the levels above it; the nucleosome buys only a modest factor, the higher levels do most of the compaction.",
+          "math": "\\text{nucleosome} = \\text{histone octamer} + 1.7\\ \\text{turns of DNA} + \\text{flexible tail}, \\qquad \\text{fibre} \\to \\text{loops} \\to \\text{domains} \\to \\text{chromosome}"
+        },
+        {
+          "text": "State the two chromatin states with the marks that read them: which tail is exposed decides what the mark does.",
+          "math": "\\mathrm{H3K4me3} = \\text{activating (euchromatin)}, \\quad \\mathrm{H3K27me3} = \\text{repressive (heterochromatin)}"
+        },
+        {
+          "text": "Show the reversible acetyl cycle; the charge change it causes is the mechanical step that opens or closes the region.",
+          "math": "\\text{Histone} + \\text{Acetyl-CoA} \\xrightarrow{\\mathrm{HAT}} \\text{Acetylated histone} \\xrightarrow{\\mathrm{HDAC}} \\text{Deacetylated histone} + \\mathrm{NAD}^{+} + \\text{Acetyl-CoA}, \\qquad +e \\to 0"
+        },
+        {
+          "text": "Close with the mechanism chain and the definition of epigenetics: the mark changes expression, not sequence; methylation by DNA methylase is the third, generally repressive mark.",
+          "math": "\\Delta q_{\\mathrm{tail}} = 0 - (+e) < 0 \\ \\Rightarrow\\ \\text{weaker grip on the negative backbone} \\ \\Rightarrow\\ \\text{open chromatin} \\ \\Rightarrow\\ \\text{gene on}"
+        }
+      ],
+      "note": "Traps: the sign swap (DNA negative, histones positive), the wrong driver (hydrophobic effect or salt screening), the wrong direction (acetylation loosens chromatin; heterochromatin is the dense, silent form) and the wrong level (marks change expression, not sequence).",
+      "topicIds": [
+        "chromatin-epigenetics"
+      ],
+      "formulaIds": [
+        "bio2-f-chromatin-epigenetics-compaction-ratio"
+      ]
+    },
+    {
+      "id": "bio2-q-chromatin-epigenetics-3",
+      "question": "A drug inhibits histone deacetylase (HDAC) in cultured cells; it does not inhibit histone acetyltransferase (HAT) and it does not change the DNA sequence. Predict the effect of the drug on each of the following and justify it: (i) the number of acetylated lysines on the histone tails of a nucleosome; (ii) the net positive charge carried by those tails; (iii) the strength of the electrostatic attraction between the tail and the negatively charged DNA backbone; (iv) the transcription rate of a gene whose promoter lies in a region that was heterochromatin before the drug was added.",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "(i) Increases: HAT keeps adding acetyl groups and the enzyme that removes them is blocked, so acetylated lysines accumulate (one acetyl-CoA consumed per acetylated lysine). (ii) Decreases: each acetylation converts one lysine from +e to a neutral amide, so every acetylated lysine removes one positive charge, Δq = -1.602 x 10^-19 C. (iii) Weakens: with less positive charge on the tail, the electrostatic pull on the negative phosphate backbone falls, the nucleosome loosens and the DNA becomes accessible. (iv) Increases: the formerly silent, condensed heterochromatin opens, so RNA polymerase and transcription factors can reach the promoter and the gene is transcribed. The drug changes expression and chromatin charge, not sequence, so the effect is epigenetic.",
+      "solutionSteps": [
+        {
+          "text": "Start from the direction of the cycle: HAT adds acetyl groups to lysine tails, HDAC removes them. Blocking HDAC removes the brake, so acetylated lysines accumulate.",
+          "math": "\\frac{dN_{\\mathrm{Ac}}}{dt} = v_{\\mathrm{HAT}} - v_{\\mathrm{HDAC}}, \\qquad v_{\\mathrm{HDAC}} = 0 \\ \\Rightarrow\\ \\frac{dN_{\\mathrm{Ac}}}{dt} = v_{\\mathrm{HAT}} > 0"
+        },
+        {
+          "text": "Charge bookkeeping: each acetylation replaces a +e ammonium with a neutral amide, so the tail loses one positive charge per acetylated lysine.",
+          "math": "\\Delta q_{\\mathrm{tail}} = 0 - (+e) = -1.602 \\times 10^{-19}\\ \\mathrm{C}\\ \\text{ per acetylated lysine}"
+        },
+        {
+          "text": "Since DNA is negative, weaker positive charge on the tail means weaker attraction and a looser nucleosome.",
+          "math": "F_{\\mathrm{attr}} \\propto q_{\\mathrm{tail}}\\,|q_{\\mathrm{DNA}}| \\ \\Rightarrow\\ F_{\\mathrm{attr}} \\downarrow \\ \\text{as acetylation rises}"
+        },
+        {
+          "text": "A loosened region is accessible, so a previously silenced promoter becomes readable by RNA polymerase; the marks on the region are then re-set, with activating marks such as H3K4me3 replacing H3K27me3.",
+          "math": "\\text{heterochromatin (condensed, silent)} \\xrightarrow{\\ \\text{HDAC inhibitor}\\ } \\text{loosened, accessible chromatin} \\ \\Rightarrow\\ \\text{transcription on}"
+        }
+      ],
+      "note": "The trap is direction and level: HDAC inhibition raises acetylation and opens chromatin, so it activates the gene, and it changes expression and charge rather than the DNA sequence. Also, the tail carries only a few per cent of the backbone charge, so acetylation loosens chromatin locally - it does not neutralize the DNA polyelectrolyte.",
+      "topicIds": [
+        "chromatin-epigenetics"
+      ],
+      "formulaIds": []
+    },
+    {
+      "id": "bio2-q-chromatin-epigenetics-4",
+      "question": "A chromatin region of 3.0 x 10^5 base pairs of duplex DNA is built from nucleosomes with a 200 base-pair repeat (147 base pairs wrapped around the core, 53 base pairs of linker). Each base pair of duplex DNA carries one backbone phosphate charge of -e, with e = 1.602 x 10^-19 C, and B-DNA rises 0.34 nm per base pair. Each histone octamer carries 12 acetylation-capable lysines on its tails, each bearing a positive charge of +e before acetylation; each acetylation converts one lysine from +e to a neutral amide and consumes one acetyl-CoA. (a) How many nucleosomes and how many acetylation-capable lysines does the region contain? (b) What is the total negative charge on the region's DNA, and what is its linear charge density? (c) What positive charge do the histone tails carry, and what fraction of the DNA's backbone charge do they offset? (d) If HAT acetylates every lysine in the region, how many acetyl-CoA molecules are consumed, how much positive charge is removed from the tails, and what fraction of the DNA's negative charge is left unopposed afterwards? (e) A colleague claims that acetylation opens chromatin because it neutralizes the negative charge of the DNA. Use your numbers to evaluate that claim.",
+      "type": "Calculation",
+      "difficulty": "hard",
+      "answer": "(a) 1500 nucleosomes and 1.8 x 10^4 lysines. (b) Q_DNA = -4.81 x 10^-14 C at a linear density of 4.71 x 10^-10 C per metre. (c) The tails carry +2.88 x 10^-15 C, offsetting 6.0 % of the backbone charge. (d) 1.8 x 10^4 acetyl-CoA molecules are consumed and 2.88 x 10^-15 C of positive charge is removed; after full acetylation the tails are neutral, so 100 % of the DNA's negative charge is unopposed (94 % was unopposed before). (e) The claim is wrong: the tails never carried more than 6 % of the backbone charge, so acetylation only removes that small offset and makes the region slightly more negative overall. Acetylation must therefore work as a local loosening switch that weakens the tail-backbone attraction and makes the promoter reachable, not as bulk neutralization of the polyelectrolyte.",
+      "solutionSteps": [
+        {
+          "text": "Count the repeating units: the repeat length is the wrapped DNA plus the linker, so 200 bp of DNA are packaged per nucleosome.",
+          "math": "N_{\\mathrm{nuc}} = \\frac{3.0 \\times 10^{5}\\ \\mathrm{bp}}{200\\ \\mathrm{bp}} = 1.5 \\times 10^{3}, \\qquad N_{\\mathrm{Lys}} = 1.5 \\times 10^{3} \\times 12 = 1.8 \\times 10^{4}"
+        },
+        {
+          "text": "Total negative charge: one -e per base pair.",
+          "math": "Q_{\\mathrm{DNA}} = -3.0 \\times 10^{5} \\times 1.602 \\times 10^{-19}\\ \\mathrm{C} = -4.806 \\times 10^{-14}\\ \\mathrm{C}"
+        },
+        {
+          "text": "Length of the region's DNA, then the linear charge density (charge per metre of DNA).",
+          "math": "L = 3.0 \\times 10^{5}\\ \\mathrm{bp} \\times 0.34\\ \\mathrm{nm}\\,\\mathrm{bp}^{-1} = 1.02 \\times 10^{5}\\ \\mathrm{nm} = 1.02 \\times 10^{-4}\\ \\mathrm{m}, \\qquad \\sigma = \\frac{4.806 \\times 10^{-14}\\ \\mathrm{C}}{1.02 \\times 10^{-4}\\ \\mathrm{m}} = 4.71 \\times 10^{-10}\\ \\mathrm{C\\,m^{-1}}"
+        },
+        {
+          "text": "Positive charge on the tails and the fraction of backbone charge it offsets; check it per nucleosome (200 bp of DNA against 12 lysines).",
+          "math": "Q_{\\mathrm{tail}} = 1.8 \\times 10^{4} \\times 1.602 \\times 10^{-19}\\ \\mathrm{C} = 2.884 \\times 10^{-15}\\ \\mathrm{C}, \\qquad \\frac{|Q_{\\mathrm{tail}}|}{|Q_{\\mathrm{DNA}}|} = \\frac{2.884 \\times 10^{-15}}{4.806 \\times 10^{-14}} = 0.060 \\; (= \\frac{12e}{200e})"
+        },
+        {
+          "text": "Full acetylation: one acetyl-CoA per lysine and one +e removed per acetylated lysine.",
+          "math": "N_{\\mathrm{AcCoA}} = 1.8 \\times 10^{4}, \\qquad \\Delta Q_{\\mathrm{tail}} = -2.884 \\times 10^{-15}\\ \\mathrm{C}"
+        },
+        {
+          "text": "Charge left unopposed: before acetylation the tails cancel 6 %, afterwards they cancel nothing, so the region is net more negative than it was.",
+          "math": "Q_{\\mathrm{before}} = -4.806 \\times 10^{-14}\\ \\mathrm{C} + 2.884 \\times 10^{-15}\\ \\mathrm{C} = -4.518 \\times 10^{-14}\\ \\mathrm{C}\\ (94\\ \\% \\text{ unopposed}), \\qquad Q_{\\mathrm{after}} = -4.806 \\times 10^{-14}\\ \\mathrm{C}\\ (100\\ \\% \\text{ unopposed})"
+        }
+      ],
+      "note": "Traps: using one acetyl-CoA per nucleosome instead of per acetylated lysine (1500 versus 1.8 x 10^4); forgetting the linker in the 200 bp repeat; claiming acetylation neutralizes the DNA when the tails only ever carried 6 % of the backbone charge; dropping the 10^-19 factor of e.",
+      "topicIds": [
+        "chromatin-epigenetics"
+      ],
+      "formulaIds": [
+        "bio2-f-chromatin-epigenetics-compaction-ratio"
+      ]
+    }
+  ]
+}

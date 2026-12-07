@@ -1,0 +1,130 @@
+{
+  "practice": [
+    {
+      "id": "bio2-q-gene-regulation-1",
+      "question": "Genes can be regulated positively or negatively. (a) In negative regulation, what does a repressor do at the operator, and what is the transcription output? (b) In positive regulation, what does an activator do at its activator binding site, and what is the transcription output? (c) In each case, what happens to the transcription arrow when the regulatory protein is removed from the DNA? (d) State the single condition that must be satisfied before a gene can be transcribed from DNA to mRNA, and name the DNA element where it is tested.",
+      "type": "Explanation",
+      "difficulty": "easy",
+      "answer": "(a) The repressor occupies the operator in the promoter/operator region and physically blocks RNA polymerase from attaching to the promoter: no mRNA is made, output Off. (b) The activator binds its activator binding site and recruits RNA polymerase to the promoter so that transcription occurs, giving mRNA. (c) Negative case: the repressor leaves the operator, the promoter is clear, the arrow opens and transcription happens. Positive case: with no activator the polymerase is not recruited, so in the lecture schematic the arrow stays blocked (red X, no transcription). (d) RNA polymerase must be able to bind the promoter; only if it binds can the gene be transcribed from DNA to mRNA.",
+      "solutionSteps": [
+        {
+          "text": "Identify the negative arm: the repressor occupies the operator and blocks polymerase.",
+          "math": "\\text{Repressor on operator} \\Rightarrow \\text{RNA polymerase blocked} \\Rightarrow \\text{Output} = \\text{Off}"
+        },
+        {
+          "text": "Identify the positive arm: the activator recruits polymerase to the promoter.",
+          "math": "\\text{Activator on binding site} \\Rightarrow \\text{RNA polymerase recruited} \\Rightarrow \\text{mRNA made}"
+        },
+        {
+          "text": "Remove the regulatory protein in each case and read the arrow.",
+          "math": "\\text{No repressor} \\Rightarrow \\text{arrow open};\\quad \\text{No activator} \\Rightarrow \\text{arrow blocked}"
+        },
+        {
+          "text": "Both arms share one requirement: polymerase must reach the promoter.",
+          "math": "\\text{Transcription} \\iff \\text{RNA polymerase bound at the promoter}"
+        }
+      ],
+      "note": "Trap: positive and negative describe whether the regulatory protein recruits or blocks polymerase, not whether the gene is on or off. Exam skill: name the DNA element (operator, activator binding site) and the step each protein changes.",
+      "topicIds": [
+        "gene-regulation"
+      ]
+    },
+    {
+      "id": "bio2-q-gene-regulation-2",
+      "question": "Wild-type E. coli grows in minimal medium. Media: M-A = 4 mM lactose + 9 mM glucose; M-B = 4 mM lactose + 0 mM glucose; M-C = 0 mM lactose + 9 mM glucose; M-D = 0 mM lactose + 0 mM glucose. (a) Give the lac operon output (Off, Low or High) in each medium and name the regulatory element that decides it. (b) Write the high-expression rule as a product of two indicator terms and evaluate it for all four media. (c) A strain that cannot make CRP (crp-negative) is grown in M-B: Off, Low or High? Justify each arm separately. (d) A culture is transferred from M-A to M-B. Which single molecular change raises the output, and by what mechanism does that change work?",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "(a) M-A Low: the CAP site is empty because glucose keeps cAMP low and CRP inactive, so polymerase binds the lac promoter only weakly. M-B High: allolactose releases the repressor and cAMP-CRP binds the CAP site. M-C Off: the active repressor dimer sits on the operator. M-D Off: the repressor still blocks the operator, and the CAP site arm alone cannot overcome it. (b) High = (lactose present, 1 or 0) x (glucose absent, 1 or 0): M-A 1 x 0 = 0, M-B 1 x 1 = 1, M-C 0 x 0 = 0, M-D 0 x 1 = 0. (c) Low. The activator arm is dead: without CRP no cAMP-CRP complex forms, so the CAP site stays empty and polymerase binds only weakly. The lactose arm still works, so allolactose holds the repressor off the operator: repressor open with no activator gives Low, never High. (d) Glucose falls from 9 mM to 0 mM, so cAMP, the second messenger, rises and binds CRP; the cAMP-CRP complex binds the CAP site upstream of the promoter and recruits RNA polymerase. The repressor arm was already open in both media because lactose was present.",
+      "solutionSteps": [
+        {
+          "text": "Score the two independent gates: lactose present releases the repressor, glucose absent installs cAMP-CRP; high needs both.",
+          "math": "\\mathbf{1}_{\\text{High}} = \\mathbf{1}_{L>0}\\cdot\\mathbf{1}_{G=0}"
+        },
+        {
+          "text": "Evaluate the product in each medium and read the output state.",
+          "math": "\\text{M-A}: 1\\cdot 0 = 0 \\Rightarrow \\text{Low};\\quad \\text{M-B}: 1\\cdot 1 = 1 \\Rightarrow \\text{High};\\quad \\text{M-C}: 0\\cdot 0 = 0 \\Rightarrow \\text{Off};\\quad \\text{M-D}: 0\\cdot 1 = 0 \\Rightarrow \\text{Off}"
+        },
+        {
+          "text": "Without CRP the activator arm can never switch on, so the product is 0 for High whatever the medium.",
+          "math": "\\text{crp}^{-}: \\mathbf{1}_{\\text{High}} = 0;\\quad \\text{repressor open} \\Rightarrow \\text{Low}"
+        },
+        {
+          "text": "In the M-A to M-B shift only the glucose term changes, so the raise comes from the cAMP-CRP activator.",
+          "math": "G: 9\\,\\mathrm{mM} \\to 0\\,\\mathrm{mM} \\Rightarrow cAMP \\uparrow \\Rightarrow \\text{cAMP-CRP} \\Rightarrow \\text{CAP site occupied}"
+        }
+      ],
+      "note": "Trap: lactose plus glucose is Low, not Off and not High, and with lactose present the operon can never be Off. Allolactose, not lactose, is the inducer.",
+      "topicIds": [
+        "gene-regulation"
+      ],
+      "formulaIds": [
+        "bio2-f-gene-regulation-lac-operon-and-gate",
+        "bio2-f-gene-regulation-lac-operon-output"
+      ]
+    },
+    {
+      "id": "bio2-q-gene-regulation-3",
+      "question": "The three structural genes of the lac operon have coding lengths lacZ = 3,102 bp (beta-galactosidase), lacY = 1,191 bp (lac permease) and lacA = 783 bp (transacetylase). All three are transcribed from the single lac promoter as one polycistronic mRNA by an RNA polymerase elongating at 45 nucleotides per second. The operator, the CAP site and the lacI gene lie upstream of the promoter and are not transcribed. (a) How many nucleotides long is the mRNA carrying the three structural genes? (b) How many seconds does the polymerase need to transcribe it? (c) How many complete transcripts can one polymerase finish in 10 minutes (600 s)? (d) 1,200 complete transcripts are translated, each giving exactly one copy of each protein: how many copies of each enzyme, and in what molar ratio?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) 5,076 nucleotides. (b) 112.8 s. (c) 5 complete transcripts (600 s / 112.8 s = 5.32, so the sixth is not finished). (d) 1,200 copies of beta-galactosidase, 1,200 of lac permease and 1,200 of transacetylase; molar ratio 1 : 1 : 1.",
+      "solutionSteps": [
+        {
+          "text": "Add the coding lengths; the upstream regulatory sites are not in the message because the transcript starts at the promoter.",
+          "math": "\\ell = 3{,}102 + 1{,}191 + 783 = 5{,}076\\ \\mathrm{nt}"
+        },
+        {
+          "text": "Convert length into time with the elongation rate of 45 nt per second.",
+          "math": "t = \\frac{5{,}076\\ \\mathrm{nt}}{45\\ \\mathrm{nt\\,s^{-1}}} = 112.8\\ \\mathrm{s}"
+        },
+        {
+          "text": "Turn the time into a transcript count for 600 s and round down to whole transcripts.",
+          "math": "r = \\frac{600\\ \\mathrm{s}}{112.8\\ \\mathrm{s}} = 5.32 \\Rightarrow 5\\ \\text{complete transcripts}"
+        },
+        {
+          "text": "One transcript carries one copy of each coding sequence, so every product count is equal.",
+          "math": "N_z = N_y = N_a = 1{,}200;\\quad N_z : N_y : N_a = 1 : 1 : 1"
+        }
+      ],
+      "note": "Trap: the message is single-stranded, so bp of coding DNA gives nt of mRNA, not twice as many; and the enzyme ratio is equimolar, not proportional to the gene lengths.",
+      "topicIds": [
+        "gene-regulation"
+      ],
+      "formulaIds": []
+    },
+    {
+      "id": "bio2-q-gene-regulation-4",
+      "question": "A salt-stress signal switches on one transcription-factor (TF) gene in a plant cell. Each TF mRNA carries 12 ribosomes that translate it at the same time, so one mRNA yields 12 TF protein molecules. At the moment of measurement the nucleus contains 1,250 TF mRNA molecules and 60% of them are being translated. Each TF protein binds the regulatory protein binding site of up to 4 target promoters, and the regulon comprises 40,000 target promoters in this tissue. (a) How many TF protein molecules are being made at that instant? (b) How many target promoter binding events do they produce, and how many distinct promoters is that? (c) What fraction of the regulon's promoters is occupied, and what would it be if all 1,250 TF mRNAs were translated instead? (d) Explain how RNA polymerase II at a target promoter knows that a TF is bound at the enhancer far away on the DNA, and why an operon and a regulon are the same idea at two different scales.",
+      "type": "Calculation",
+      "difficulty": "hard",
+      "answer": "(a) 750 mRNAs are being translated, giving 750 x 12 = 9,000 TF protein molecules. (b) 9,000 x 4 = 36,000 binding events; since only 40,000 promoters exist and 36,000 < 40,000, these land on 36,000 distinct promoters. (c) 36,000 / 40,000 = 0.90, so 90% of the regulon is occupied. With all 1,250 mRNAs translated there would be 1,250 x 12 = 15,000 TF proteins and 15,000 x 4 = 60,000 binding events, but only 40,000 promoters exist, so occupancy saturates at 40,000 / 40,000 = 100%. (d) The enhancer-bound TF is a DNA-binding protein that physically touches the general transcription factors, through mediator and with DNA looping, and those general transcription factors recruit RNA polymerase II to the promoter, so the information travels as protein-protein contact and not as polymerase searching the DNA. An operon co-regulates several related genes from one promoter into one polycistronic mRNA; a regulon co-regulates many otherwise unrelated genes from one transcription factor, and the factor itself is made upstream of the promoters it controls: the same switch logic at bacterial and eukaryotic scale.",
+      "solutionSteps": [
+        {
+          "text": "First count the mRNAs actually being translated, not the mRNAs present.",
+          "math": "N_{\\mathrm{mRNA}} = 1{,}250 \\times 0.60 = 750"
+        },
+        {
+          "text": "Each translating mRNA carries 12 ribosomes and each ribosome makes one TF protein.",
+          "math": "N_{\\mathrm{TF}} = 750 \\times 12 = 9.0\\times10^{3}\\ \\text{TF proteins}"
+        },
+        {
+          "text": "Multiply by the target promoters each TF can occupy, then compare with the promoters available.",
+          "math": "N_{\\mathrm{events}} = 9{,}000 \\times 4 = 36{,}000;\\quad 36{,}000 < 40{,}000 \\Rightarrow 36{,}000\\ \\text{promoters occupied}"
+        },
+        {
+          "text": "Occupancy fraction now, and with every mRNA translated, where the binding events exceed the promoters.",
+          "math": "f = \\frac{36{,}000}{40{,}000} = 0.90;\\quad f_{\\mathrm{all}} = \\frac{\\min(1{,}250 \\times 12 \\times 4,\\; 40{,}000)}{40{,}000} = \\frac{40{,}000}{40{,}000} = 1.00"
+        },
+        {
+          "text": "Mechanism of the eukaryotic switch: the TF is recruited by protein-protein contact, and the same logic appears at two scales.",
+          "math": "\\text{TF} \\to \\text{mediator} \\to \\text{general TFs} \\to \\text{RNA polymerase II}"
+        }
+      ],
+      "note": "Trap: one TF molecule occupies one binding site at a time, so the fan-out comes from making many TF molecules; and binding events are not the same as distinct promoters, so the count must be capped at the 40,000 promoters that exist.",
+      "topicIds": [
+        "gene-regulation"
+      ],
+      "formulaIds": []
+    }
+  ]
+}

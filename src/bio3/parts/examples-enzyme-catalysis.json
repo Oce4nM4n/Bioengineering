@@ -1,0 +1,158 @@
+{
+  "examples": [
+    {
+      "id": "bio3-e-enzyme-catalysis-1",
+      "category": "activation-barrier-and-rate",
+      "title": "Rate-limiting step on a numbered energy landscape",
+      "difficulty": "hard",
+      "prompt": "An enzyme converts a substrate in two chemical steps, ES -> EP -> E + P. Energy levels of its diagram in kJ/mol relative to the ES valley: E + S at +4, ES at 0, the ES->EP transition state at +14, the EP valley at -6, the EP->E+P transition state at +24, and the E + P plateau at -12. RT = 2.5 kJ/mol at 298 K and k = A exp(-Delta G^ddagger/RT). (a) Which step is rate-limiting and why? (b) How many times larger is k(ES->EP) than k(EP->E+P)? (c) A mutation lowers the EP valley by 4 kJ/mol; both transition states and both end levels stay put. How much slower is the slow step, and what happens to the overall rate of S -> P? (d) Does the mutation change Delta G or K_eq?",
+      "given": [
+        "Levels relative to the ES valley: E + S +4, ES 0, TS1 +14, EP -6, TS2 +24, E + P -12 kJ/mol",
+        "Mutation: EP -6 -> -10 kJ/mol; TS1, TS2 and both end levels unchanged",
+        "RT = 2.5 kJ/mol at 298 K; k = A exp(-Delta G^ddagger/RT)"
+      ],
+      "recognise": "A landscape given as numbers: turn each level into a valley-to-peak barrier, then use the exponential barrier law for rate ratios.",
+      "concepts": [
+        "Barriers measured from the preceding valley",
+        "Rate ratios are exponentials of barrier differences"
+      ],
+      "steps": [
+        {
+          "text": "(a) A barrier is a climb from one valley to the next peak: ES -> TS1 = 14 kJ/mol, EP -> TS2 = 24 - (-6) = 30 kJ/mol. The bigger climb sets the pace, so EP -> E + P is rate-limiting. Write k1 for ES->EP and k2 for EP->E+P.",
+          "math": "\\Delta G^{\\ddagger}_{1}=14\\ \\mathrm{kJ\\,mol^{-1}},\\qquad \\Delta G^{\\ddagger}_{2}=24-(-6)=30\\ \\mathrm{kJ\\,mol^{-1}}"
+        },
+        {
+          "text": "(b) Take the ratio of the two rate constants; the prefactors cancel and only the barrier difference survives.",
+          "math": "\\frac{k_1}{k_2}=\\exp\\!\\left(\\frac{30-14}{2.5}\\right)=e^{6.4}=6.0\\times10^{2}"
+        },
+        {
+          "text": "(c) Deepening EP by 4 kJ/mol leaves TS2 fixed, so the barrier out of EP rises 30 -> 34 kJ/mol, while ES -> EP is untouched. The slow step slows by the exponential of that 4 kJ/mol, and it is still rate-limiting, so the overall rate falls by the same factor.",
+          "math": "\\frac{k_2'}{k_2}=e^{-4/2.5}=e^{-1.6}=0.20,\\qquad \\frac{k_2}{k_2'}=e^{1.6}=5.0"
+        },
+        {
+          "text": "(d) The end levels are untouched, so Delta G and hence K_eq are unchanged; only barriers and rates move.",
+          "math": "\\Delta G=(-12)-(+4)=-16\\ \\mathrm{kJ\\,mol^{-1}}\\ \\text{before and after}"
+        }
+      ],
+      "answer": "(a) EP -> E + P is rate-limiting (30 kJ/mol against 14 kJ/mol). (b) k(ES->EP) is about 6 x 10^2 (600) times larger. (c) The slow step is 5 times slower (barrier 30 -> 34 kJ/mol) and the overall rate of S -> P drops about 5-fold. (d) No: Delta G = -16 kJ/mol and K_eq are unchanged.",
+      "units": "dimensionless rate factors; barriers and Delta G in kJ/mol",
+      "verification": [
+        "exp(-14/2.5)/exp(-30/2.5) = exp(16/2.5) = e^6.4 = 601, reproducing (b); 16 kJ/mol = 6.4 kBT, so a few hundred-fold speed difference is the expected size.",
+        "The end levels (+4 and -12 kJ/mol) are the same before and after the mutation, so Delta G = -16 kJ/mol cannot have changed and neither can K_eq."
+      ],
+      "commonMistakes": [
+        "Measuring the EP -> E + P barrier from the ES level (24 kJ/mol) instead of from the EP valley (30 kJ/mol).",
+        "Reading the rate law backwards: a 4 kJ/mol higher barrier makes the step 5 times slower, not faster."
+      ],
+      "alternatives": [
+        "Draw the levels as a free-energy diagram and measure each arrow from valley to peak; the same barriers come out."
+      ],
+      "topicIds": ["enzyme-catalysis"],
+      "formulaIds": ["bio3-f-enzyme-catalysis-barrier-rate"]
+    },
+    {
+      "id": "bio3-e-enzyme-catalysis-2",
+      "category": "energy-cost-per-mole-of-ammonia",
+      "title": "What the fertiliser plant pays versus what the enzyme pays",
+      "difficulty": "medium",
+      "prompt": "A Haber-Bosch plant consumes 29 GJ for every tonne of ammonia it makes. Nitrogenase fixes the same ammonia with 16 ATP per 2 mol NH3, each ATP releasing about 12 kBT, and kBT = 2.5 kJ/mol at 298 K; the molar mass of NH3 is 17 g/mol. (a) What is the energy cost per mole of NH3 in each of the two routes? (b) Using the same 29 GJ that the plant spends on one tonne, how many moles, and how many tonnes, of ammonia could nitrogenase make? (c) By what factor must the plant cut its energy per tonne to reach the same cost per mole as the biological route?",
+      "given": [
+        "Haber-Bosch: 29 GJ = 2.9 x 10^10 J per tonne of NH3; 1 tonne = 1.0 x 10^6 g",
+        "Nitrogenase: 16 ATP per 2 mol NH3 (8 per NH3); 12 kBT per ATP; kBT = 2.5 kJ/mol",
+        "Molar mass of NH3 = 17 g/mol"
+      ],
+      "recognise": "One route priced per tonne and the other per ATP: convert both to energy per mole of NH3, or invert to moles made per unit of energy.",
+      "concepts": [
+        "A per-tonne figure must be divided by the moles in a tonne to give a per-mole figure",
+        "ATP hydrolysis pays for nitrogenase's barrier; the plant pays in heat and pressure"
+      ],
+      "steps": [
+        {
+          "text": "(a) One tonne of NH3 is 10^6 g / 17 g/mol; divide the plant energy by those moles to get a per-mole cost.",
+          "math": "n=\\frac{1.0\\times10^{6}\\ \\mathrm{g}}{17\\ \\mathrm{g\\,mol^{-1}}}=5.88\\times10^{4}\\ \\mathrm{mol},\\qquad E_{\\mathrm{HB}}=\\frac{2.9\\times10^{10}\\ \\mathrm{J}}{5.88\\times10^{4}\\ \\mathrm{mol}}=4.93\\times10^{5}\\ \\mathrm{J\\,mol^{-1}}=493\\ \\mathrm{kJ\\,mol^{-1}}"
+        },
+        {
+          "text": "(a) Biological route: 16 ATP per 2 NH3 is 8 ATP per ammonia, and one ATP gives 12 kBT x 2.5 kJ/mol = 30 kJ/mol.",
+          "math": "E_{\\mathrm{Nase}}=8\\times12\\times2.5\\ \\mathrm{kJ\\,mol^{-1}}=240\\ \\mathrm{kJ\\,mol^{-1}}"
+        },
+        {
+          "text": "(b) The same 29 GJ buys moles = energy / cost per mole; multiply by 17 g/mol for tonnes.",
+          "math": "n=\\frac{2.9\\times10^{10}\\ \\mathrm{J}}{2.40\\times10^{5}\\ \\mathrm{J\\,mol^{-1}}}=1.208\\times10^{5}\\ \\mathrm{mol}\\approx1.21\\times10^{5}\\ \\mathrm{mol},\\qquad m=1.208\\times10^{5}\\times17=2.05\\times10^{6}\\ \\mathrm{g}=2.05\\ \\mathrm{t}"
+        },
+        {
+          "text": "(c) Multiply the biological cost per mole by the moles in a tonne to get the energy a tonne would then cost, and compare with 29 GJ.",
+          "math": "E_{\\mathrm{t}}=2.40\\times10^{5}\\ \\mathrm{J\\,mol^{-1}}\\times5.88\\times10^{4}\\ \\mathrm{mol}=1.4112\\times10^{10}\\ \\mathrm{J}=14.112\\ \\mathrm{GJ}\\approx14.1\\ \\mathrm{GJ},\\qquad \\frac{29}{14.112}=2.05"
+        }
+      ],
+      "answer": "(a) Haber-Bosch 493 kJ per mol NH3, nitrogenase 240 kJ per mol NH3, so the biological route costs about half as much. (b) 1.21 x 10^5 mol, i.e. 2.05 tonnes of ammonia. (c) The plant would have to cut its energy from 29 GJ to 14.1 GJ per tonne, a factor of 2.05 improvement.",
+      "units": "kJ/mol NH3; mol and tonnes of NH3; GJ per tonne; dimensionless factor",
+      "verification": [
+        "Power-of-ten check: 29 GJ = 2.9 x 10^10 J and 10^6 g / 17 g/mol = 5.88 x 10^4 mol, so 2.9 x 10^10 / 5.88 x 10^4 = 4.93 x 10^5 J/mol = 493 kJ/mol.",
+        "Cross-check of (b): the plant turns 29 GJ into 1.0 tonne and nitrogenase turns 29 GJ into 2.05 tonnes; 2.05 is exactly the per-mole ratio 493/240 from (a), and 240 kJ/mol = 8 x 12 = 96 kBT per NH3, the textbook nitrogenase cost."
+      ],
+      "commonMistakes": [
+        "Using 16 ATP per NH3 instead of 8, which doubles the biological cost to 480 kJ/mol: that is still just below the plant's 493 kJ/mol, so the comparison narrows to a near-tie (493/480 = 1.03) instead of reversing.",
+        "Comparing 29 GJ per tonne directly with 240 kJ per mole, i.e. skipping the per-mole conversion."
+      ],
+      "alternatives": [
+        "Part (b) is the inverse of the ratio in (a): 1.0 tonne x 493/240 = 2.05 tonnes."
+      ],
+      "topicIds": ["enzyme-catalysis"],
+      "formulaIds": ["bio3-f-enzyme-catalysis-energy-per-mole-ammonia"]
+    },
+    {
+      "id": "bio3-e-enzyme-catalysis-3",
+      "category": "catalyst-mass-and-production-rate",
+      "title": "Sizing a nitrogenase reactor for a daily ammonia target",
+      "difficulty": "medium",
+      "prompt": "A pilot reactor fixes nitrogen with a recombinant MoFe nitrogenase whose measured activity is 1.8 x 10^4 umol of NH3 per gram of enzyme per hour. (a) The reactor is charged with 450 g of enzyme: what mass of NH3 does it fix per hour, and per day? (b) The farm needs 5.0 kg of NH3 per day: how much enzyme is required? (c) If the enzyme is redesigned so that each gram is 4 times more active, how much enzyme is needed for the same 5.0 kg per day? (d) How many ATP molecules does the biological route consume for those 5.0 kg of ammonia? Use M(NH3) = 17 g/mol, 16 ATP per 2 mol NH3, and N_A = 6.02 x 10^23 per mol.",
+      "given": [
+        "Activity a = 1.8 x 10^4 umol NH3 per g enzyme per hour",
+        "Enzyme charge 450 g; required output 5.0 kg NH3 per day",
+        "M(NH3) = 17 g/mol; 16 ATP per 2 mol NH3; N_A = 6.02 x 10^23 per mol"
+      ],
+      "recognise": "Catalyst sizing: turn the target into moles per hour and divide by the activity per gram per hour, keeping umol and mol straight.",
+      "concepts": [
+        "Activity per unit mass sizes a reactor, because only surface sites work",
+        "Specific productivity links catalyst mass to product throughput"
+      ],
+      "steps": [
+        {
+          "text": "(a) Moles of NH3 per hour is activity times enzyme mass, with 10^6 umol = 1 mol.",
+          "math": "n=1.8\\times10^{4}\\ \\frac{\\mu\\mathrm{mol}}{\\mathrm{g\\,h}}\\times450\\ \\mathrm{g}=8.1\\times10^{6}\\ \\mu\\mathrm{mol\\,h^{-1}}=8.1\\ \\mathrm{mol\\,h^{-1}}"
+        },
+        {
+          "text": "(a) Convert to grams per hour and then to the daily output.",
+          "math": "\\dot m=8.1\\ \\mathrm{mol\\,h^{-1}}\\times17\\ \\mathrm{g\\,mol^{-1}}=138\\ \\mathrm{g\\,h^{-1}},\\qquad m_{\\mathrm{day}}=138\\times24=3.3\\times10^{3}\\ \\mathrm{g\\,day^{-1}}"
+        },
+        {
+          "text": "(b) Put the target on the same per-hour footing, then divide by the activity.",
+          "math": "\\dot n=\\frac{5000\\ \\mathrm{g\\,day^{-1}}}{24\\ \\mathrm{h}}\\times\\frac{1\\ \\mathrm{mol}}{17\\ \\mathrm{g}}=12.25\\ \\mathrm{mol\\,h^{-1}}=1.23\\times10^{7}\\ \\mu\\mathrm{mol\\,h^{-1}},\\qquad m_{\\mathrm{cat}}=\\frac{1.23\\times10^{7}\\ \\mu\\mathrm{mol\\,h^{-1}}}{1.8\\times10^{4}\\ \\mu\\mathrm{mol\\,g^{-1}\\,h^{-1}}}=6.8\\times10^{2}\\ \\mathrm{g}"
+        },
+        {
+          "text": "(c) Four times the activity per gram needs a quarter of the enzyme.",
+          "math": "m'_{\\mathrm{cat}}=\\frac{6.8\\times10^{2}}{4}=1.7\\times10^{2}\\ \\mathrm{g}"
+        },
+        {
+          "text": "(d) Eight ATP per NH3, then molecules per day.",
+          "math": "n_{\\mathrm{ATP}}=8\\times\\frac{5000}{17}=2.35\\times10^{3}\\ \\mathrm{mol\\,day^{-1}},\\qquad N=2.35\\times10^{3}\\times6.02\\times10^{23}=1.4\\times10^{27}\\ \\text{molecules per day}"
+        }
+      ],
+      "answer": "(a) 138 g of NH3 per hour, i.e. 3.3 kg per day. (b) 6.8 x 10^2 g (about 0.68 kg) of enzyme. (c) 1.7 x 10^2 g (about 0.17 kg) of the four-times-more-active enzyme. (d) 1.4 x 10^27 ATP molecules per day.",
+      "units": "g of enzyme; g of NH3 per hour and kg of NH3 per day; ATP molecules per day",
+      "verification": [
+        "Cross-check of (b): 450 g of enzyme gives 3.3 kg per day, so 5.0 kg per day needs 450 g x (5.0/3.3) = 682 g, matching the 6.8 x 10^2 g from the direct route.",
+        "Benchmark: 1.8 x 10^4 umol/(g h) x 10^-6 mol/umol x 17 g/mol = 0.31 g NH3 per g catalyst per hour, about 7 g per g per day; the course value of 3.0 x 10^4 umol/g/h gives 12 g per g per day, the same order of magnitude."
+      ],
+      "commonMistakes": [
+        "Using mol instead of umol in the division, which understates the enzyme mass by a factor of 10^6.",
+        "Forgetting that the activity is per hour while the target is per day, losing the factor 24."
+      ],
+      "alternatives": [
+        "Part (b) by scaling from (a): 450 g x (5.0 kg/day divided by 3.3 kg/day) = 682 g."
+      ],
+      "topicIds": ["enzyme-catalysis"],
+      "formulaIds": ["bio3-f-enzyme-catalysis-catalyst-mass", "bio3-f-enzyme-catalysis-energy-per-mole-ammonia"]
+    }
+  ]
+}

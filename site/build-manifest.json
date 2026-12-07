@@ -18,7 +18,7 @@
       "topics": 10,
       "formulas": 29,
       "examples": 31,
-      "calculators": 7,
+      "calculators": 14,
       "simulations": 5,
       "practice": 41,
       "pages": [
@@ -28,6 +28,8 @@
         "examples.html",
         "calculators.html",
         "simulations.html",
+        "glossary.html",
+        "tables.html",
         "exam.html"
       ]
     },
@@ -38,7 +40,7 @@
       "topics": 10,
       "formulas": 22,
       "examples": 30,
-      "calculators": 4,
+      "calculators": 8,
       "simulations": 4,
       "practice": 39,
       "pages": [
@@ -48,6 +50,8 @@
         "examples.html",
         "calculators.html",
         "simulations.html",
+        "glossary.html",
+        "tables.html",
         "exam.html"
       ]
     },
@@ -68,6 +72,8 @@
         "examples.html",
         "calculators.html",
         "simulations.html",
+        "glossary.html",
+        "tables.html",
         "exam.html"
       ]
     },
@@ -78,7 +84,7 @@
       "topics": 10,
       "formulas": 26,
       "examples": 30,
-      "calculators": 5,
+      "calculators": 14,
       "simulations": 4,
       "practice": 39,
       "pages": [
@@ -88,6 +94,8 @@
         "examples.html",
         "calculators.html",
         "simulations.html",
+        "glossary.html",
+        "tables.html",
         "exam.html"
       ]
     },
@@ -98,7 +106,7 @@
       "topics": 10,
       "formulas": 30,
       "examples": 30,
-      "calculators": 2,
+      "calculators": 14,
       "simulations": 4,
       "practice": 39,
       "pages": [
@@ -108,6 +116,8 @@
         "examples.html",
         "calculators.html",
         "simulations.html",
+        "glossary.html",
+        "tables.html",
         "exam.html"
       ]
     },
@@ -118,7 +128,7 @@
       "topics": 10,
       "formulas": 25,
       "examples": 30,
-      "calculators": 4,
+      "calculators": 14,
       "simulations": 4,
       "practice": 39,
       "pages": [
@@ -128,6 +138,8 @@
         "examples.html",
         "calculators.html",
         "simulations.html",
+        "glossary.html",
+        "tables.html",
         "exam.html"
       ]
     }

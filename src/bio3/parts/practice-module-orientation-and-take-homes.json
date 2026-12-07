@@ -1,0 +1,150 @@
+{
+  "practice": [
+    {
+      "id": "bio3-q-module-orientation-and-take-homes-1",
+      "question": "BIO3 opens by recapping the three take-home messages of BIO2 and then states three take-home messages of its own. (a) List BIO2's three take-home messages. (b) List BIO3's three take-home messages and give one concrete example for each from the module. (c) Which of BIO2's three messages does BIO3 take as raw material, and what does BIO3 then ask about it?",
+      "type": "Explanation",
+      "difficulty": "easy",
+      "answer": "(a) The central dogma fixes the principal direction of information flow DNA → RNA → protein, with transcription and translation both consuming energy because both proofread; gene expression is tightly regulated, since only a subset of genes is needed at any time; whole genomes can now be sequenced and precisely edited, so genetic diseases can be cured and novel organisms generated. (b) (i) Proteins are the most versatile and functionally diverse molecules we know: we understand them as machines, catalysts, interaction partners and selective channels, and we can increasingly improve existing proteins and generate completely novel ones (example: a potassium channel whose gate opens to give a conducting state, or an enzyme improved by directed evolution). (ii) Proteins are important nutrients and will need to be sourced increasingly from non-animal sources for sustainability (example: pea protein self-assembled into films, or optimised plant protein as food). (iii) Proteins can also play an important role in materials, because their mechanical properties and chemical functionality give them advantages over other biomaterials (example: amyloid fibrils, bone, or recombinant spider silk). (c) The third BIO2 message, that whole genomes can be sequenced and precisely edited: BIO3 takes that as raw material and asks what a sequence becomes, i.e. how the digital information in DNA is converted into the analog complexity of protein function.",
+      "solutionSteps": [
+        {
+          "text": "Keep the two sets of three apart. BIO2's are about information flow, regulation and genome technology; BIO3's are about what proteins do, where they come from, and how they work as materials.",
+          "math": "\\mathrm{BIO2}:\\;\\mathrm{DNA}\\to\\mathrm{RNA}\\to\\mathrm{protein},\\;\\mathrm{regulation},\\;\\mathrm{sequencing\\ and\\ editing}"
+        },
+        {
+          "text": "BIO3 message 1, mechanism example: charge separation across a bilayer becomes induced dipoles, the conformational change is measured by voltage clamp, and a conducting state follows; channels are selective and passive or active, pumps are ATP-driven.",
+          "math": "\\mathrm{charge\\ separation}\\to\\mathrm{induced\\ dipoles}\\to\\mathrm{conformational\\ change}\\to\\mathrm{conduction}"
+        },
+        {
+          "text": "BIO3 message 2, sourcing example: protein-fibre filters bind lead, mercury and cadmium through amines and thiols, but plant proteins are the sustainable route; pea protein under heat and acidic pH self-assembles into filaments that are processed into films.",
+          "math": "\\mathrm{plant\\ protein}+\\mathrm{heat}+\\mathrm{acid}\\to\\mathrm{filaments}\\to\\mathrm{films}"
+        },
+        {
+          "text": "BIO3 message 3, materials example: self-assembly is molecules adopting a defined arrangement without outside guidance; amyloid fibrils are supermolecular homopolymers with about 10 to 14 filaments per twisted bundle, and spider silk must be made recombinantly because spiders cannot be farmed.",
+          "math": "\\mathrm{monomers}\\to\\mathrm{ordered\\ fibril}\\to\\mathrm{mechanical\\ properties}"
+        },
+        {
+          "text": "The link back to BIO2 is the third message: sequencing and editing hand BIO3 the sequence, and BIO3 asks what that sequence becomes inside a working cell.",
+          "math": "\\mathrm{sequence}\\to\\mathrm{folded\\ protein}\\to\\mathrm{function}"
+        }
+      ],
+      "note": "The classic mistake is swapping the two sets of three (central dogma, tight regulation, sequencing/editing are BIO2's; versatility and engineering, non-animal sourcing, materials are BIO3's). The examiner wants an example with each BIO3 message, not the message alone.",
+      "topicIds": [
+        "module-orientation-and-take-homes"
+      ]
+    },
+    {
+      "id": "bio3-q-module-orientation-and-take-homes-2",
+      "question": "Slide 66 asks how the digital information stored in DNA is converted into the analog complexity of protein function. (a) Give the mechanism behind that increase in complexity and quantify the extra freedom: for a chain of 120 residues, how many times more possible protein sequences are there than possible DNA sequences of the same length of 120 bases? (b) The slide claims that the 'information' in DNA does not depend on concentration or solution conditions, while protein 'function' does. Explain the difference using the steady-state rate law for E + S ⇌ ES → E + P, v = k2[E]T[S]/(KM + [S]), with k2 = 1.0 × 10^2 s^-1, [E]T = 1.0 µmol/L and KM = 0.50 mmol/L: how much does the rate change between [S] = 0.10 mmol/L and [S] = 10 mmol/L? (c) Why can an organism not be reconstructed from DNA alone, and what else is needed to make a new organism?",
+      "type": "Explanation",
+      "difficulty": "medium",
+      "answer": "(a) The 20 natural amino acids are chemically far more diverse than the 4 nucleotides, so chemical complexity is implicitly encoded in the sequence: 5^120 = 7.5 × 10^83 times more possible protein sequences than DNA sequences of the same length (1.3 × 10^156 versus 1.8 × 10^72). Sequence information, combined with the interactions and modifications the residues undergo, then generates the functional complexity. (b) The sequence fixes the rate constants, but the rate itself depends explicitly on the solution: V_max = k2[E]T = 1.0 × 10^-4 mol/(L·s), so v = 1.7 × 10^-5 mol/(L·s) at [S] = 0.10 mmol/L and v = 9.5 × 10^-5 mol/(L·s) at [S] = 10 mmol/L, a factor of 5.7; doubling [E]T doubles v. The information (the sequence) is concentration-independent, the function (the rate) is not. (c) DNA carries no concentration, no folding environment and no machinery; the cell (ribosome, chaperones, partners, modifications) is the hardware in which the DNA software is executed, so a new organism starts from DNA plus a fully functional cell (egg), and an organism cannot be reconstructed from DNA alone.",
+      "solutionSteps": [
+        {
+          "text": "Count the sequence spaces position by position: 20 choices per residue against 4 choices per base, so the ratio of protein sequences to DNA sequences factorises as 5 per position.",
+          "math": "\\frac{N_{\\mathrm{aa}}}{N_{\\mathrm{DNA}}}=\\frac{20^{120}}{4^{120}}=\\left(\\frac{20}{4}\\right)^{120}=5^{120}"
+        },
+        {
+          "text": "Evaluate the factor by base-10 logs, since the number cannot be written out.",
+          "math": "5^{120}=10^{120\\times 0.69897}=10^{83.876}=7.5\\times 10^{83}"
+        },
+        {
+          "text": "Check with the two counts separately: log10 N_aa = 120 × 1.30103 = 156.12 and log10 N_DNA = 120 × 0.60206 = 72.25.",
+          "math": "N_{\\mathrm{aa}}=1.3\\times 10^{156},\\qquad N_{\\mathrm{DNA}}=1.8\\times 10^{72}"
+        },
+        {
+          "text": "Now make the concentration point quantitative. The saturation rate is set by k2 and the total enzyme; at the two substrate levels the substrate enters the rate law explicitly.",
+          "math": "V_{\\max}=k_2[E]_T=1.0\\times 10^{2}\\,\\mathrm{s^{-1}}\\times 1.0\\times 10^{-6}\\,\\mathrm{mol\\,L^{-1}}=1.0\\times 10^{-4}\\,\\mathrm{mol\\,L^{-1}\\,s^{-1}}"
+        },
+        {
+          "text": "Evaluate the two rates and their ratio: the same sequence and the same rate constants give very different rates because the solution conditions differ.",
+          "math": "v_{0.10}=1.0\\times 10^{-4}\\times\\frac{1.0\\times 10^{-4}}{5.0\\times 10^{-4}+1.0\\times 10^{-4}}=1.7\\times 10^{-5},\\qquad v_{10}=1.0\\times 10^{-4}\\times\\frac{1.0\\times 10^{-2}}{5.0\\times 10^{-4}+1.0\\times 10^{-2}}=9.5\\times 10^{-5}\\,\\mathrm{mol\\,L^{-1}\\,s^{-1}}"
+        },
+        {
+          "text": "Close with the hardware argument: the rest of the cell supplies the machinery in which the DNA is executed, and a new organism needs that machinery, not just the sequence.",
+          "math": "\\mathrm{DNA}+\\mathrm{functional\\ cell}\\to\\mathrm{organism}"
+        }
+      ],
+      "note": "Traps: calling the 5^120 ratio a factor of functional complexity (it counts sequences, and almost none fold); mixing 64 codons with 4 bases; and answering (c) as 'DNA is enough' - an organism cannot be rebuilt from sequence alone, so DNA plus a working egg cell is the starting point.",
+      "topicIds": [
+        "module-orientation-and-take-homes"
+      ],
+      "formulaIds": [
+        "bio3-f-protein-engineering-sequence-space",
+        "bio3-f-enzyme-catalysis-michaelis-menten"
+      ]
+    },
+    {
+      "id": "bio3-q-enzyme-catalysis-5",
+      "question": "A single-substrate enzyme works by E + S ⇌ ES → E + P with k1 = 8.0 × 10^5 L/(mol·s), k-2 = 1.6 × 10^2 s^-1 and k2 = 4.0 × 10^2 s^-1. Initial-rate measurements are made at 25 °C with total enzyme concentration [E]T = 0.50 µmol/L and free substrate concentration [S] = 2.0 mmol/L. (a) Determine KM and Vmax. (b) Compute the initial rate v in mol/(L·s). (c) At what free substrate concentration is the rate exactly 90 % of Vmax? (d) The substrate concentration is raised from 2.0 mmol/L to 6.0 mmol/L at the same enzyme concentration. By what factor does the rate increase?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) KM = 0.70 mmol/L and Vmax = 2.0 × 10^-4 mol/(L·s). (b) v = 1.5 × 10^-4 mol/(L·s) = 0.15 mmol/(L·s). (c) [S] = 6.3 mmol/L. (d) The rate increases by a factor of 1.2, from 1.5 × 10^-4 to 1.8 × 10^-4 mol/(L·s).",
+      "solutionSteps": [
+        {
+          "text": "Put both concentrations in mol/L so the whole calculation carries one unit system: [E]T = 5.0 × 10^-7 mol/L and [S] = 2.0 × 10^-3 mol/L.",
+          "math": "[E]_T=5.0\\times 10^{-7}\\,\\mathrm{mol\\,L^{-1}},\\qquad [S]=2.0\\times 10^{-3}\\,\\mathrm{mol\\,L^{-1}}"
+        },
+        {
+          "text": "Form the Michaelis constant. Both unimolecular constants (1/s) sit on top and the bimolecular k1 (L/(mol·s)) underneath, so KM comes out as a concentration and includes the chemistry step, not only dissociation.",
+          "math": "K_M=\\frac{k_{-2}+k_2}{k_1}=\\frac{1.6\\times 10^{2}+4.0\\times 10^{2}}{8.0\\times 10^{5}}=7.0\\times 10^{-4}\\,\\mathrm{mol\\,L^{-1}}=0.70\\,\\mathrm{mmol\\,L^{-1}}"
+        },
+        {
+          "text": "Get the saturation rate; the enzyme is a catalyst, so its total concentration stays fixed and Vmax = k2[E]T.",
+          "math": "V_{\\max}=k_2[E]_T=4.0\\times 10^{2}\\,\\mathrm{s^{-1}}\\times 5.0\\times 10^{-7}\\,\\mathrm{mol\\,L^{-1}}=2.0\\times 10^{-4}\\,\\mathrm{mol\\,L^{-1}\\,s^{-1}}"
+        },
+        {
+          "text": "Insert the substrate into the rate law. Since [S] = 2.0 mmol/L is above KM = 0.70 mmol/L, the rate must land between Vmax/2 and Vmax.",
+          "math": "v=\\frac{k_2[E]_T[S]}{K_M+[S]}=2.0\\times 10^{-4}\\times\\frac{2.0\\times 10^{-3}}{7.0\\times 10^{-4}+2.0\\times 10^{-3}}=1.5\\times 10^{-4}\\,\\mathrm{mol\\,L^{-1}\\,s^{-1}}"
+        },
+        {
+          "text": "For (c) use the saturation fraction: v/Vmax = [S]/(KM + [S]) = 0.90, which means the substrate sits nine times KM.",
+          "math": "0.90=\\frac{[S]}{K_M+[S]}\\Rightarrow[S]=9K_M=6.3\\,\\mathrm{mmol\\,L^{-1}}"
+        },
+        {
+          "text": "For (d) repeat the rate at the higher substrate and divide. The gain is small because the enzyme is already 74 % saturated.",
+          "math": "v(6.0\\,\\mathrm{mM})=2.0\\times 10^{-4}\\times\\frac{6.0\\times 10^{-3}}{7.0\\times 10^{-4}+6.0\\times 10^{-3}}=1.8\\times 10^{-4},\\qquad \\frac{v(6.0\\,\\mathrm{mM})}{v(2.0\\,\\mathrm{mM})}=\\frac{1.79\\times 10^{-4}}{1.48\\times 10^{-4}}=1.21\\approx 1.2"
+        }
+      ],
+      "note": "Traps: KM = k-2/k1 (that is only the dissociation constant; KM must also contain k2), mixing µmol/L with mol/L, and assuming that more substrate always gives a proportional gain. Above KM the curve saturates, so three times the substrate gives only about 1.2 times the rate.",
+      "topicIds": ["enzyme-catalysis"],
+      "formulaIds": [
+        "bio3-f-enzyme-catalysis-michaelis-menten"
+      ]
+    },
+    {
+      "id": "bio3-q-enzyme-catalysis-6",
+      "question": "An engineered enzyme variant performs a chemical step with a forward activation barrier of 12 kJ/mol and a reverse activation barrier of 20 kJ/mol, both measured from the same ES valley, at 25 °C where RT = 2.5 kJ/mol. (a) Which rate constant is larger, and by what factor? (b) The forward barrier is lowered by protein engineering until the forward rate constant is 1000 times the reverse one. By how much must the barrier be lowered, and to what value? (c) If instead the forward barrier is lowered by exactly one RT, i.e. 2.5 kJ/mol, by what factor does the forward rate constant increase, and why does the barrier matter more than the energies of the states themselves? (d) Does lowering this activation barrier change the equilibrium constant of the step, and what does the enzyme actually change?",
+      "type": "Interpretation",
+      "difficulty": "hard",
+      "answer": "(a) The forward rate constant is larger, by exp(3.2) = 24.5, i.e. about 25 times. (b) The barrier difference needed is RT ln 1000 = 17.3 kJ/mol, so the forward barrier must be lowered from 12 kJ/mol to 2.7 kJ/mol, a lowering of 9.3 kJ/mol. (c) The rate constant increases by exp(1) = e = 2.7 times. Only the barrier to the transition state enters the ratio of two rate constants, because the prefactors cancel and shifts in the energies of the states shift both barriers equally. (d) No: lowering the transition state raises both the forward and the reverse rate constant by the same factor exp(δ/RT), so k_rev/k_fwd and hence the equilibrium constant are unchanged. The enzyme changes only how fast equilibrium is reached, and it accelerates both directions, which is what the double arrows in the exercise scheme mean.",
+      "solutionSteps": [
+        {
+          "text": "Write the ratio from the two barriers measured from the same valley; the prefactors cancel, so only the difference in barriers survives and the lower barrier gives the faster step.",
+          "math": "\\frac{k_{\\mathrm{fwd}}}{k_{\\mathrm{rev}}}=\\exp\\!\\left(\\frac{\\Delta G^{\\ddagger}_{\\mathrm{rev}}-\\Delta G^{\\ddagger}_{\\mathrm{fwd}}}{RT}\\right)=\\exp\\!\\left(\\frac{20-12}{2.5}\\right)=e^{3.2}=24.5\\approx 25"
+        },
+        {
+          "text": "For (b) work backwards from the same relation with the reverse barrier fixed at 20 kJ/mol; a factor of 1000 is e^{ln 1000}, so the required barrier difference is RT ln 1000.",
+          "math": "\\Delta G^{\\ddagger}_{\\mathrm{rev}}-\\Delta G^{\\ddagger}_{\\mathrm{fwd,new}}=RT\\ln 1000=2.5\\times 6.91=17.3\\,\\mathrm{kJ\\,mol^{-1}}"
+        },
+        {
+          "text": "Subtract that difference from the fixed reverse barrier to get the new forward barrier, then compare with the original 12 kJ/mol to get the lowering needed.",
+          "math": "\\Delta G^{\\ddagger}_{\\mathrm{fwd,new}}=20-17.3=2.7\\,\\mathrm{kJ\\,mol^{-1}},\\qquad 12-2.7=9.3\\,\\mathrm{kJ\\,mol^{-1}}"
+        },
+        {
+          "text": "For (c) use the same exponential: a lowering of one RT multiplies the rate constant by e. Rates respond exponentially to barriers, so a small barrier change is a large rate change, and the state energies cancel because they shift both barriers equally.",
+          "math": "\\frac{k_{\\mathrm{fwd,new}}}{k_{\\mathrm{fwd,old}}}=\\exp\\!\\left(\\frac{2.5}{2.5}\\right)=e=2.7"
+        },
+        {
+          "text": "For (d) note that the equilibrium constant is a ratio of forward and reverse rate constants. Lowering the transition state by δ multiplies both by the same factor, so the ratio is untouched; only the speed of approach to equilibrium changes, and catalysis accelerates both directions.",
+          "math": "k_{\\mathrm{fwd}}\\to e^{\\delta/RT}k_{\\mathrm{fwd}},\\quad k_{\\mathrm{rev}}\\to e^{\\delta/RT}k_{\\mathrm{rev}},\\quad K_{\\mathrm{eq}}=\\frac{k_{\\mathrm{rev}}}{k_{\\mathrm{fwd}}}=\\mathrm{constant}"
+        }
+      ],
+      "note": "Traps: swapping the two barriers in the exponent (which inverts the answer and names the wrong fast direction), dividing the barriers instead of exponentiating their difference over RT, mixing per-molecule kBT with molar RT, and assuming that lowering a barrier shifts the equilibrium. A catalyst changes the kinetics, never the equilibrium constant.",
+      "topicIds": ["enzyme-catalysis"],
+      "formulaIds": [
+        "bio3-f-enzyme-catalysis-barrier-rate-ratio"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "practice": [
+    {
+      "id": "bio3-q-proteins-as-materials-and-food-1",
+      "question": "A pea-protein solution self-assembles into cross-beta filaments through a two-state equilibrium (free monomer <-> filament). Forming one mole of filament releases 52.0 kJ/mol of enthalpy and costs 150 J/(mol K) of entropy; both are taken as temperature independent. (a) Find the standard Gibbs free energy of assembly at 25 C (298 K). (b) Find the equilibrium constant K_eq at 298 K and the percentage of protein sitting in filaments at equilibrium. (c) Find the temperature above which the filament is no longer thermodynamically favoured. (d) In two or three sentences, explain why weak, constantly forming and breaking non-covalent contacts are enough to build an ordered filament.",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) dG = -7.30 kJ/mol. (b) K_eq = 1.9 x 10^1, so about 95 % of the protein is assembled into filaments. (c) T_c = 347 K (74 C). (d) The drive is thermodynamic: the ensemble relaxes to the state of lowest Gibbs free energy. The interactions are weak and numerous and constantly form and break, so the system explores many arrangements on its own instead of being built by an external builder; a margin of a few kJ/mol suffices because RT is only about 2.5 kJ/mol at room temperature.",
+      "solutionSteps": [
+        {
+          "text": "Convert the entropy to kJ/(mol K) so it can be subtracted from the enthalpy, and find the thermal scale RT at 298 K.",
+          "math": "\\Delta S = -0.150\\ \\mathrm{kJ/(mol\\cdot K)},\\quad RT = 8.314 \\times 298 = 2478\\ \\mathrm{J/mol} = 2.478\\ \\mathrm{kJ/mol}"
+        },
+        {
+          "text": "(a) Evaluate the assembly free energy: ordering costs T dS, and the released enthalpy has to pay for it.",
+          "math": "\\Delta G^{\\circ} = \\Delta H - T\\Delta S = -52.0 - (298)(-0.150) = -52.0 + 44.70 = -7.30\\ \\mathrm{kJ/mol}"
+        },
+        {
+          "text": "(b) Convert the standard free energy into an equilibrium constant with the Boltzmann factor; dG must be in J/mol inside the exponential.",
+          "math": "K_{\\mathrm{eq}} = \\exp\\left(-\\frac{\\Delta G^{\\circ}}{RT}\\right) = \\exp\\left(\\frac{7300}{2478}\\right) = \\exp(2.95) = 1.9 \\times 10^{1}"
+        },
+        {
+          "text": "In a two-state equilibrium the ratio of filament to free protein equals K_eq, so the assembled fraction is K_eq/(1+K_eq).",
+          "math": "f_{\\mathrm{ass}} = \\frac{K_{\\mathrm{eq}}}{1+K_{\\mathrm{eq}}} = \\frac{19.0}{20.0} = 0.950 \\Rightarrow 95\\ \\%"
+        },
+        {
+          "text": "(c) The filament stops being favoured when assembled and free states have equal free energy, so set dG = 0 and solve for T.",
+          "math": "T_{\\mathrm{c}} = \\frac{\\Delta H}{\\Delta S} = \\frac{-52.0\\ \\mathrm{kJ/mol}}{-0.150\\ \\mathrm{kJ/(mol\\cdot K)}} = 346.7\\ \\mathrm{K} \\approx 347\\ \\mathrm{K}"
+        },
+        {
+          "text": "(d) The drive is the relaxation to the lowest-Gibbs-free-energy state; the numerous, weak, transient contacts let the ensemble sample many arrangements unaided, and only a few kJ/mol of margin is needed because RT is about 2.5 kJ/mol.",
+          "math": "\\frac{\\Delta G^{\\circ}}{RT} = \\frac{-7.30\\ \\mathrm{kJ/mol}}{2.478\\ \\mathrm{kJ/mol}} = -2.95,\\quad K_{\\mathrm{eq}} = e^{2.95} \\approx 19"
+        }
+      ],
+      "note": "Trap: dG = 0 at T_c does not mean 'assembly stops', it means the two states are equally populated; and mixing kJ/mol with J/mol inside exp(-dG/RT) shifts K_eq by a factor of 1000.",
+      "topicIds": [
+        "proteins-as-materials-and-food"
+      ],
+      "formulaIds": [
+        "bio3-f-proteins-as-materials-and-food-self-assembly-equilibrium"
+      ]
+    },
+    {
+      "id": "bio3-q-proteins-as-materials-and-food-2",
+      "question": "A recombinant spider-silk monofilament has a circular cross-section of diameter 20 micrometres. Its engineering stress-strain curve is linear up to 400 MPa at a strain of 2.5 %, then rises linearly to failure at 600 MPa at a strain of 24 %. (a) Find the elastic modulus of the filament from the linear branch of the curve. (b) Find the toughness U, the work per unit volume absorbed up to failure. (c) Find the tensile load the filament carries at failure. (d) In two or three sentences, explain how a hierarchical fibre can be strong and tough at the same time. (e) Explain why the lecture says that the solid properties of spider silk are set by the spinning process rather than by the sequence alone.",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) E = 16.0 GPa. (b) U = 112.5 MPa = 112.5 MJ/m3. (c) F_max = 0.189 N (189 mN). (d) Each level of the hierarchy transfers the load to fewer, stiffer elements while the weak non-covalent interfaces between them slip and redistribute the load, so the fibre carries a large stress and absorbs a large amount of energy before failing. (e) Silk is stored as a liquid dope; the spinning duct exposes it to a range of changing chemical environments and the path locks in the solid structure, so the fibre is a kinetic product of the process and replicating the duct conditions (microfluidics) matters as much as replicating the chemistry.",
+      "solutionSteps": [
+        {
+          "text": "(a) The modulus is the slope of the linear branch, stress divided by strain, not the stress at failure.",
+          "math": "E = \\frac{\\sigma}{\\varepsilon} = \\frac{400\\ \\mathrm{MPa}}{0.025} = 16000\\ \\mathrm{MPa} = 16.0\\ \\mathrm{GPa}"
+        },
+        {
+          "text": "(b) Toughness is the area under the curve up to failure, so split it into the triangle under the linear branch and the trapezium under the rising branch.",
+          "math": "U_1 = \\frac{1}{2} \\times 400\\ \\mathrm{MPa} \\times 0.025 = 5.00\\ \\mathrm{MPa}"
+        },
+        {
+          "text": "Add the trapezium between 2.5 % and 24 % strain, where the stress climbs from 400 to 600 MPa.",
+          "math": "U_2 = \\frac{1}{2}(400 + 600)\\ \\mathrm{MPa} \\times (0.24 - 0.025) = 500 \\times 0.215 = 107.5\\ \\mathrm{MPa}"
+        },
+        {
+          "text": "Total toughness; because 1 Pa = 1 J/m3 the same number is an energy density.",
+          "math": "U = U_1 + U_2 = 5.00 + 107.5 = 112.5\\ \\mathrm{MPa} = 112.5\\ \\mathrm{MJ/m^{3}}"
+        },
+        {
+          "text": "(c) Convert the failure stress into the load with the original (engineering) cross-section of a circular filament.",
+          "math": "A = \\frac{\\pi d^{2}}{4} = \\frac{\\pi (20 \\times 10^{-6}\\ \\mathrm{m})^{2}}{4} = 3.142 \\times 10^{-10}\\ \\mathrm{m^{2}}"
+        },
+        {
+          "text": "Multiply by the failure stress to get the load carried just before breaking.",
+          "math": "F_{\\max} = \\sigma_{\\max} A = 600 \\times 10^{6}\\ \\mathrm{Pa} \\times 3.142 \\times 10^{-10}\\ \\mathrm{m^{2}} = 0.1885\\ \\mathrm{N} \\approx 189\\ \\mathrm{mN}"
+        },
+        {
+          "text": "(d) Load transfer to stiffer elements plus slip at the weak interfaces is what lets a hierarchical fibre be strong and tough at once.",
+          "math": "\\sigma = \\frac{F_{\\max}}{A},\\quad U = \\int_0^{\\varepsilon_{\\mathrm{f}}} \\sigma(\\varepsilon)\\,\\mathrm{d}\\varepsilon"
+        },
+        {
+          "text": "(e) The fibre is a kinetic product of the path through the spinning duct, not an equilibrium structure.",
+          "math": "\\text{properties}_{\\mathrm{solid}} = f(\\text{sequence},\\ \\text{duct conditions})"
+        }
+      ],
+      "note": "Trap: toughness is not stress x strain - it is the whole area under the curve, here a triangle plus a trapezium; and do not confuse the modulus (slope of the linear branch, 16 GPa) with the strength (stress at failure, 600 MPa).",
+      "topicIds": [
+        "proteins-as-materials-and-food"
+      ],
+      "formulaIds": [
+        "bio3-f-proteins-as-materials-and-food-strength-toughness"
+      ]
+    },
+    {
+      "id": "bio3-q-proteins-as-materials-and-food-3",
+      "question": "A wastewater filter fibre is made from an engineered pea protein. Each protein molecule carries 8 metal-coordinating groups (4 amine groups and 4 thiol groups), each of which binds exactly one Pb2+ ion, and the protein has a molar mass of 50 000 g/mol. The dry fibre is 35 % protein by mass. (a) Find the theoretical lead-binding capacity of the dry fibre in mg Pb per g of dry fibre. (b) The fibre actually removes 9.0 mg Pb per g of dry fibre; what fraction of the binding sites is that? (c) How much dry fibre is needed to bring 4.0 L of water from 0.20 mg/L Pb2+ down to 0.020 mg/L Pb2+? (d) Give one physical reason why not every site is occupied.",
+      "type": "Estimation",
+      "difficulty": "hard",
+      "answer": "(a) 33.2 mg Pb per g of protein, i.e. 11.6 mg Pb per g of dry fibre. (b) 9.0/11.6 = 0.78, so about 78 % of the sites are occupied. (c) 0.080 g = 80 mg of dry fibre. (d) Sites buried inside the fibre interior or sterically blocked are never accessible to the metal ion; accessible sites also compete with other ions and with irreversible fouling.",
+      "solutionSteps": [
+        {
+          "text": "Count the sites in one gram of protein: one gram of protein is 1/50 000 mol of protein, each molecule carrying 8 sites.",
+          "math": "n_{\\mathrm{sites}} = \\frac{8}{50000} = 1.60 \\times 10^{-4}\\ \\mathrm{mol}\\ \\mathrm{per}\\ \\mathrm{g}\\ \\mathrm{protein}"
+        },
+        {
+          "text": "Convert the sites to mass of lead with M(Pb) = 207.2 g/mol.",
+          "math": "m_{\\mathrm{Pb}} = 1.60 \\times 10^{-4}\\ \\mathrm{mol} \\times 207.2\\ \\mathrm{g/mol} = 0.03315\\ \\mathrm{g} = 33.2\\ \\mathrm{mg}\\ \\mathrm{per}\\ \\mathrm{g}\\ \\mathrm{protein}"
+        },
+        {
+          "text": "The fibre is only 35 % protein, so scale the capacity down to one gram of dry fibre.",
+          "math": "C_{\\mathrm{fibre}} = 0.35 \\times 33.2 = 11.6\\ \\mathrm{mg}\\ \\mathrm{Pb}\\ \\mathrm{per}\\ \\mathrm{g}\\ \\mathrm{dry}\\ \\mathrm{fibre}"
+        },
+        {
+          "text": "(b) The measured loading divided by the stoichiometric maximum is the fraction of sites actually occupied.",
+          "math": "f_{\\mathrm{used}} = \\frac{9.0}{11.6} = 0.78 \\Rightarrow 78\\ \\%"
+        },
+        {
+          "text": "(c) Mass balance on the batch: the lead to remove is the concentration drop times the volume.",
+          "math": "m_{\\mathrm{Pb,removed}} = 4.0\\ \\mathrm{L} \\times (0.20 - 0.020)\\ \\mathrm{mg/L} = 0.72\\ \\mathrm{mg}"
+        },
+        {
+          "text": "Divide by the measured working capacity per gram of fibre, not by the theoretical one.",
+          "math": "m_{\\mathrm{fibre}} = \\frac{0.72\\ \\mathrm{mg}}{9.0\\ \\mathrm{mg/g}} = 0.080\\ \\mathrm{g} = 80\\ \\mathrm{mg}"
+        },
+        {
+          "text": "(d) The gap between theoretical and measured capacity comes from sites that the metal ion cannot reach.",
+          "math": "C_{\\mathrm{used}} = 9.0\\ \\mathrm{mg/g} < C_{\\mathrm{theoretical}} = 11.6\\ \\mathrm{mg/g}"
+        }
+      ],
+      "note": "Two traps: the capacity must be quoted per gram of dry fibre, not per gram of protein (the fibre is only 35 % protein), and the batch calculation must use the measured 9.0 mg/g, not the theoretical 11.6 mg/g, or the filter is under-dosed.",
+      "topicIds": [
+        "proteins-as-materials-and-food"
+      ],
+      "formulaIds": [
+        "bio3-f-proteins-as-materials-and-food-metal-binding-capacity"
+      ]
+    },
+    {
+      "id": "bio3-q-proteins-as-materials-and-food-4",
+      "question": "Two lecture slides show a live Vevox poll: the question screen asks 'Do you take sustainability considerations into account in your consumption of food products?' with four mutually exclusive answers, every option reading 0 %, and the results screen shows the same four options each with 80 responses and 80 %. (a) Explain why the results screen cannot be real audience data and say what it actually is. (b) State what can and cannot legitimately be read off the two poll screens. (c) Using the biomass argument from the 'proteins as food' slide, explain what happens to the primary biomass needed per gram of dietary protein if the demand shifts from animal to plant protein. (d) Name the four alternative protein sources (other than simply eating plant protein) and say what each does to the plant-to-protein conversion step. (e) Why can a disease-associated amyloid fibril still be a candidate engineering material?",
+      "type": "Interpretation",
+      "difficulty": "easy",
+      "answer": "(a) Each of four mutually exclusive answers reads 80 responses and 80 %, which would need 320 responses and 320 % of a single-vote room; the panel is an illustrative mock, not audience data. (b) One can read the poll ID 144-181-108, that the poll was open with zero responses, and the design of the options (two Yes ordered by degree of sustainability-driven behaviour, two No ordered from 'not yet' to 'not influenced'); nothing can be read about the actual distribution of attitudes in the room. (c) A huge plant biomass sustains only a much smaller animal biomass, so the conversion from plant to animal protein loses most of the biomass, and shifting demand onto plant protein removes that loss: far less primary biomass is needed per gram of dietary protein. (d) Meat cell cultures (animal cells grown in vitro, so no animal is raised), recombinantly produced animal protein from microorganisms (engineered microbes make the animal protein), fungal proteins (mycoproteins) from filamentous fungi grown as biomass, and insect protein (insects bred for food turn low-grade plant biomass into protein); all avoid raising a whole animal for its protein, and all still run on plant-derived carbon or feed. (e) The evidence shows remarkable order, not disorder: a cross-beta architecture of parallel beta-strands with an inter-strand hydrogen-bond ladder, a twisted bundle of roughly 10 to 14 parallel filaments, and a dense crossing network in the micrograph, so the same chemistry that makes a pathology makes a strong, tough fibre.",
+      "solutionSteps": [
+        {
+          "text": "(a) Add up the counts on the results screen: four mutually exclusive answers at 80 responses each cannot come from a room where each person votes once.",
+          "math": "N = 4 \\times 80 = 320\\ \\mathrm{responses},\\quad 4 \\times 80\\ \\% = 320\\ \\% > 100\\ \\%"
+        },
+        {
+          "text": "(b) A real poll gives one response per person, so the four percentages must sum to 100 %; the readable items are the identifier and the option design, not any attitude data.",
+          "math": "\\mathrm{N}_{\\mathrm{responses}} = 1,\\quad \\sum = 100\\ \\%,\\quad \\mathrm{ID} = 144-181-108"
+        },
+        {
+          "text": "(c) Interpret the biomass scheme: the animal biomass is only a small fraction of the plant biomass that feeds it, so the plant-to-animal step loses most of the primary production.",
+          "math": "m_{\\mathrm{animal}} = \\eta\\, m_{\\mathrm{plant}},\\quad \\eta \\ll 1"
+        },
+        {
+          "text": "(d) The four routes all bypass raising a whole animal, but each still needs plant-derived carbon or feed as input.",
+          "math": "\\text{animal} \\to \\text{cell culture},\\ \\text{microorganisms},\\ \\text{fungal},\\ \\text{insect}"
+        },
+        {
+          "text": "(e) The amyloid evidence is about order and hydrogen-bonded cross-beta packing, so the fibre is a candidate material on the same chemistry as a pathology.",
+          "math": "n_{\\mathrm{filaments}} \\approx 10 \\text{ to } 14\\ \\mathrm{parallel}\\ \\mathrm{filaments}\\ \\mathrm{per}\\ \\mathrm{bundle}"
+        }
+      ],
+      "note": "The trap is reading the mock Vevox panel as data (every option at 80 / 80 %), and reading 'protein film' as 'plastic with protein added' - the p-63 film is a mat of self-assembled pea-protein filaments, made by heat plus acidic pH.",
+      "topicIds": [
+        "proteins-as-materials-and-food"
+      ],
+      "formulaIds": [
+        "bio3-f-proteins-as-materials-and-food-self-assembly-equilibrium"
+      ]
+    }
+  ]
+}

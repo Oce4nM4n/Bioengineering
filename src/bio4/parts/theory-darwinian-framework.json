@@ -1,0 +1,108 @@
+{
+  "theory": [
+    {
+      "topicId": "darwinian-framework",
+      "title": "Darwin's framework: variation, inheritance, selection, gene pool",
+      "blocks": [
+        {
+          "type": "p",
+          "html": "Darwin enters BIO4 phenomenologically: three pillars, no mechanism for inheritance — the slide's sentence ends in an ellipsis. The gene-pool slide supplies the genetic vocabulary; the mutation, mutagen and repair slides later supply the mechanism Darwin lacked. It is also the mechanism behind the module's opening facts: 8.7 million eukaryotic species estimated, ca. 1.2 million known, 99 % of all species that ever lived extinct."
+        },
+        {
+          "type": "list",
+          "title": "The three pillars, and what each one needs",
+          "items": [
+            "1 Natural variation — individuals differ in traits that affect survival and reproduction; without variation there is nothing to select.",
+            "2 Inheritance — differences must pass from parents to offspring, or a favoured trait cannot accumulate.",
+            "3 Selection — carriers of a heritable trait that leaves more offspring become more common; the population changes, not the individuals.",
+            "\"Survival of the fittest\" — shorthand for differential reproductive success, not a fight to the death: fitness is measured in offspring contributed."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "One-line takeaway",
+          "variant": "key",
+          "html": "Evolution is a change in allele frequencies in a population. The population, not the individual, is the unit of evolution, and the <i>gene pool</i> is where that change is recorded."
+        },
+        {
+          "type": "p",
+          "html": "Three natural processes generate variability within a species: <b>mutation</b>, base changes and larger changes including replication \"mistakes\"; <b>recombination</b>, DNA exchanged in sexual reproduction; <b>horizontal transfer</b>, DNA taken up and integrated, with viruses good at transferring it and transposons \"designed to jump around on the chromosome\". Selection acts on phenotype: finch beak size is controlled by the expression level of bone morphogenetic protein 4, BMP4, and the four species drawn run from 1. <i>Geospiza magnirostris</i>, large and deep, to 4. <i>Certhidea olivacea</i>, small and thin. Point mutations are mostly neutral or deleterious in folded proteins, but in promoters they change gene regulation — and there they are selectable."
+        },
+        {
+          "type": "p",
+          "html": "An <b>allele</b> is a variant of a gene. At locus X this population has three: X₁, X₂ and X₃, and a diploid genotype is written X<sub>i</sub>X<sub>j</sub>. Each individual carries two copies of gene X, the same — X₁X₁, X₂X₂, X₃X₃ — or different — X₁X₂, X₂X₃, X₁X₃; no individual can carry more than two of the three alleles. Dominance converts genotype into phenotype, and recessive alleles explain recessive disease, since an unaffected heterozygote still carries and transmits them. Variation lives in the gene pool, and selection changes allele frequencies within it."
+        },
+        {
+          "type": "figure",
+          "html": "<figure><svg viewBox=\"0 0 300 190\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Gene pool of a population\"><defs><linearGradient id=\"gpx\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0.5\" stop-color=\"#e8836f\"/><stop offset=\"0.5\" stop-color=\"#5bb8d6\"/></linearGradient></defs><circle cx=\"150\" cy=\"88\" r=\"82\" fill=\"#edf2f7\" stroke=\"#cbd5e0\"/><g fill=\"url(#gpx)\"><ellipse cx=\"95\" cy=\"55\" rx=\"22\" ry=\"8\" stroke=\"#f6e05e\" stroke-width=\"3\"/><ellipse cx=\"150\" cy=\"55\" rx=\"22\" ry=\"8\"/><ellipse cx=\"205\" cy=\"55\" rx=\"22\" ry=\"8\"/><ellipse cx=\"95\" cy=\"108\" rx=\"22\" ry=\"8\" stroke=\"#f6e05e\" stroke-width=\"3\"/><ellipse cx=\"150\" cy=\"108\" rx=\"22\" ry=\"8\"/><ellipse cx=\"205\" cy=\"108\" rx=\"22\" ry=\"8\" stroke=\"#f6e05e\" stroke-width=\"3\"/></g><g font-size=\"9\" text-anchor=\"middle\" fill=\"#1a202c\"><text x=\"95\" y=\"58\">X₁X₁</text><text x=\"150\" y=\"58\">X₁X₃</text><text x=\"205\" y=\"58\">X₁X₂</text><text x=\"95\" y=\"111\">X₂X₂</text><text x=\"150\" y=\"111\">X₂X₃</text><text x=\"205\" y=\"111\">X₃X₃</text></g></svg></figure>",
+          "caption": "Schematic of the slide's \"Gene pool of population\": each oval is one individual, each half-oval one allele copy. The slide draws ~24 individuals in 8 rows of 3 with five highlighted in yellow; here the three homozygotes are. Callout: \"Three alleles — X₁, X₂, and X₃ — exist at locus X … no diploid individual can have more than two.\""
+        },
+        {
+          "type": "equation",
+          "latex": "p^{2} + 2pq + q^{2} = (p+q)^{2} = 1",
+          "caption": "Hardy–Weinberg: with allele A at frequency p and allele a at frequency q, the genotype frequencies are p², 2pq and q² — the binomial expansion of (p+q)², because each of the two gene copies is an independent draw from the population. Under this model p and q never change."
+        },
+        {
+          "type": "details",
+          "title": "Deeper: the assumptions behind the equation",
+          "html": "Every term is an assumption. Random mating gives 2pq rather than pq, because a heterozygote forms in two orders; a very large population removes drift; no mutation, no migration, and equal fitness of all genotypes keep p and q fixed. Real populations break the last one at once — that is pillar 3. Dominance changes the same arithmetic: a recessive allele hides in heterozygotes, so its frequency falls slowly and it persists, which is why recessive disease alleles are so hard to eliminate."
+        },
+        {
+          "type": "equation",
+          "latex": "\\Delta p = \\frac{s p q^{2}}{1-s q^{2}} \\quad (\\text{recessive}) \\qquad \\Delta p = -\\frac{s p q^{2}}{1-s+s q^{2}} \\quad (\\text{dominant})",
+          "caption": "One round of selection against a deleterious allele of fitness 1−s. For the recessive case the mean fitness is w̄ = 1 − sq², so p′ = (p² + pq)/w̄ = p/(1 − sq²); for rare q, Δp ≈ s p q² is tiny because the allele is sheltered in heterozygotes. A dominant deleterious allele is exposed in every carrier and removed faster."
+        },
+        {
+          "type": "p",
+          "html": "Selection needs three things: variation, heritability, and more offspring left by carriers. The peppered moth, <i>Biston betularia</i>, shows all three. Industrial soot blackened the trees around Birmingham, England, between 1953 and 1956, and the population shifted from the white-bodied form f. <i>typica</i> to the black-bodied form f. <i>carbonaria</i>, both specimens shown male. The third slide panel is the evidence: a mottled moth on pale grey-brown bark, its marbled wings matching the trunk. Birds eat the conspicuous form, so the camouflaged form leaves more offspring and the allele frequency shifts — no moth chose to change colour."
+        },
+        {
+          "type": "p",
+          "html": "Convergence answers the objection that evolution is random. On one engineering problem — flight, or at least gliding — evolution independently produced three solutions: the bat's wing, with elongated finger bones radiating separately from the wrist along a membrane; the bird's wing, a feathered surface with short fused non-radiating finger bones; and the sugar glider, a membrane stretched between fore- and hindlimbs. The slide's caption: evolution has found many efficient solutions to typical engineering problems, and the sugar glider panel is annotated \"In progress\". Each lineage optimised for its own materials: selection is not goal-directed."
+        },
+        {
+          "type": "note",
+          "title": "Classic mistakes",
+          "variant": "mistake",
+          "html": "<b>Selection does not create variation</b> — it sorts variation that mutation, recombination and horizontal transfer produce. <b>Selection acts on phenotypes</b>, not directly on genes: a gene changes frequency because the phenotype it causes affects survival and reproduction. <b>Individuals do not evolve</b> — populations do. <b>Mutation is random with respect to need, selection is not</b> — the Luria–Delbrück result is the experimental proof. <b>Fitness means reproductive success</b>, not strength or size."
+        },
+        {
+          "type": "p",
+          "html": "Is mutation random, or does the bacterium mutate because it needs to? Luria and Delbrück's fluctuation experiment answers this. Identical cultures were plated for resistant bacteria: in the adaptive-mutation model a mutation appears only after plating, in the last step; in the random-mutation model mutations also arise during growth, at intermediate steps, so an early mutation seeds a whole clone and a late one seeds few. On the slide's scatter plot the mean number of resistant colonies runs 0–70 while the variance is on a log scale from 10⁰ to 10⁵, and the ~9 observed points lie orders of magnitude above the fitted constant-variance line, which runs from ~10⁰ at zero to ~10¹·⁵ by a mean of ~10 and ~10¹·⁷ at a mean of 70."
+        },
+        {
+          "type": "equation",
+          "latex": "\\mathrm{Var}(N) = \\langle N \\rangle \\quad (\\text{constant variance}) \\qquad\\qquad \\mathrm{Var}(N) \\approx \\langle N \\rangle^{2} \\quad (\\text{random mutation during growth})",
+          "caption": "The fluctuation test: if resistant cells arise by a Poisson process at the moment of plating, the variance equals the mean; if mutations arise at random during growth, one early mutation seeds a whole clone and the variance is of order the square of the mean. The observed spread is orders of magnitude larger than the constant-variance line."
+        },
+        {
+          "type": "table",
+          "head": ["Isolate", "Vancomycin", "Rifampin", "Oxacillin", "Daptomycin"],
+          "rows": [
+            ["JH1", "1.0", "0.012", "0.75", "0.01"],
+            ["JH2", "4.0", "16", "25", "0.5"],
+            ["JH5", "6.0", "16", "0.75", "0.05"],
+            ["JH6", "8.0", "16", "1.5", "1.0"],
+            ["JH9", "8.0", "16", "0.75", "1.0"]
+          ],
+          "caption": "Minimum inhibitory concentration, MIC in μg/ml, for five <i>Staphylococcus aureus</i> isolates from one infection; a higher MIC means less susceptible."
+        },
+        {
+          "type": "p",
+          "html": "Read the table as the framework running in real time. Nine dates run from 7/20 to 10/29 with the events JH1, JH2, JH5, JH6, JH9 and the patient's death, rifampin, imipenem and vancomycin treatment bars above, and heart-valve replacement surgery bracketed under JH5–JH9. Vancomycin MIC climbs 1.0 → 4.0 → 6.0 → 8.0 → 8.0 μg/ml and rifampin goes 0.012 → 16 and then stays there, so each drug selects for the resistance mutation it cannot stop and the isolate series reads out allele-frequency change in a population of bacteria. The mutation-dot matrix beside the table records which specific mutations each isolate carries, accumulating row by row."
+        },
+        {
+          "type": "note",
+          "title": "What the examiner asks",
+          "variant": "exam",
+          "html": "State Darwin's three pillars and say what each contributes. Define allele, genotype and gene pool, and explain why no diploid individual can carry more than two of the three alleles at locus X. Explain the peppered-moth shift using the three pillars, and say which of the three panels is the actual evidence. Explain why a variance orders of magnitude above the mean rules out adaptive mutation. Use the MIC table to show that antibiotic resistance is evolved by selection, not acquired by contact."
+        },
+        {
+          "type": "details",
+          "title": "Skip on a first pass: the artificial twin of the framework",
+          "html": "The slides show Darwin's framework with humans doing the selecting, immediately after the moth: maize domesticated from teosinte, a wild grass, over 10,000 years of selective breeding, seven ears ordered by increasing size; and one wild species, <i>Brassica oleracea</i>, \"a common wild mustard\", selected along six trait axes into six crops — terminal buds → Cabbage, flower clusters → Cauliflower, lateral buds → Brussels sprouts, stems and flowers → Broccoli, stem → Kohlrabi, leaves → Kale. The Darwinian machinery is unchanged; only the agent choosing the survivors changes. The same logic returns later as directed evolution, adaptive laboratory evolution, and genetic algorithms."
+        }
+      ]
+    }
+  ]
+}

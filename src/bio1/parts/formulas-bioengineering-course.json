@@ -1,0 +1,132 @@
+{
+  "formulas": [
+    {
+      "id": "bio1-f-bioengineering-course-grade-weights",
+      "name": "Final grade from the exam and project components",
+      "priority": "medium",
+      "latex": "G = w_{\\mathrm{exam}}\\,g_{\\mathrm{exam}} + w_{\\mathrm{project}}\\,g_{\\mathrm{project}},\\quad w_{\\mathrm{exam}} = 80\\,\\% = 0.80,\\; w_{\\mathrm{project}} = 40\\,\\% = 0.40",
+      "summary": "Computes the final 27020 grade as the weighted sum of the 2 h exam grade and the poster-and-presentation grade, using the printed weights 80 % and 40 %.",
+      "variables": [
+        {"symbol": "G", "name": "Final grade", "unit": "1", "description": "The final grade reported for 27020, built from the two separately assessed components."},
+        {"symbol": "w_{\\mathrm{exam}}", "name": "Exam weight", "unit": "%", "description": "Weight of the 2 h multiple-choice final exam in the final grade, printed as 80 %."},
+        {"symbol": "g_{\\mathrm{exam}}", "name": "Exam grade", "unit": "1", "description": "Grade awarded for the 2 h multiple-choice final exam, all aids allowed, closed internet."},
+        {"symbol": "w_{\\mathrm{project}}", "name": "Project weight", "unit": "%", "description": "Weight of the poster plus performance at the presentation, printed as 40 %."},
+        {"symbol": "g_{\\mathrm{project}}", "name": "Project grade", "unit": "1", "description": "Grade awarded for the group project presented as a scientific poster."}
+      ],
+      "whenToUse": "When the question asks how the final grade of 27020 is built, or gives an exam grade and a project grade and asks for the final grade.",
+      "recognise": ["'How is the final grade built?'", "'counts 80 % of the final grade'", "'40 % of the final grade'", "two component grades given and a final grade asked for"],
+      "rearrangements": [
+        {"for": "g_{\\mathrm{exam}}", "latex": "g_{\\mathrm{exam}} = \\frac{G - w_{\\mathrm{project}}\\,g_{\\mathrm{project}}}{w_{\\mathrm{exam}}}", "note": "Finds the exam grade needed for a given final grade and project grade."},
+        {"for": "g_{\\mathrm{project}}", "latex": "g_{\\mathrm{project}} = \\frac{G - w_{\\mathrm{exam}}\\,g_{\\mathrm{exam}}}{w_{\\mathrm{project}}}", "note": "Finds the project grade needed for a given final grade and exam grade."},
+        {"for": "w_{\\mathrm{exam}}", "latex": "w_{\\mathrm{exam}} = \\frac{G - w_{\\mathrm{project}}\\,g_{\\mathrm{project}}}{g_{\\mathrm{exam}}}", "note": "Recovers the exam weight if both grades and the final grade are known."}
+      ],
+      "assumptions": [
+        "The weights are used exactly as printed (80 % exam, 40 % poster with presentation) and both component grades are on the same reporting scale.",
+        "The weights belong to two separately reported components, so they sum to 120 % and are not slices of one 100 % pie.",
+        "Mandatory assignments carry no grade weight of their own; they only gate whether you may sit the exam."
+      ],
+      "workedExample": {
+        "question": "A student gets 10 on the 2 h final exam and 8 on the poster with the presentation. What final grade does 27020 award?",
+        "steps": [
+          "Convert the printed weights to fractions: w_exam = 80 % = 0.80 and w_project = 40 % = 0.40.",
+          "Exam contribution: 0.80 × 10 = 8.0.",
+          "Project contribution: 0.40 × 8 = 3.2.",
+          "Final grade: G = 8.0 + 3.2 = 11.2."
+        ],
+        "answer": "G = 11.2 on the scale used for the two components (the weights add to 120 %, so this is not a percentage)."
+      },
+      "commonMistakes": [
+        "Adding the weights to make a pie: 80 % + 40 % = 120 %, and the project is not the remaining 20 %.",
+        "Renormalising the weights to 80/120 and 40/120 unless a weighted average is explicitly requested.",
+        "Adding the component grades unweighted: 10 + 8 = 18 is not the final grade.",
+        "Forgetting that the project grade covers the presentation performance as well as the poster itself."
+      ],
+      "topicIds": ["bioengineering-course"]
+    },
+    {
+      "id": "bio1-f-bioengineering-course-pass-rule",
+      "name": "Pass rule: exam AND project",
+      "priority": "medium",
+      "latex": "P = E \\cdot R,\\qquad E, R \\in \\{0, 1\\},\\qquad P = 1 \\iff \\text{exam passed AND project passed}",
+      "summary": "Decides whether the course is passed: the exam and the project are assessed separately, so each of them must be passed.",
+      "variables": [
+        {"symbol": "P", "name": "Course pass indicator", "unit": "1", "description": "1 if 27020 is passed, 0 if it is not."},
+        {"symbol": "E", "name": "Exam pass indicator", "unit": "1", "description": "1 if the 2 h multiple-choice final exam is passed, 0 otherwise."},
+        {"symbol": "R", "name": "Project pass indicator", "unit": "1", "description": "1 if the project poster and presentation are passed, 0 otherwise."}
+      ],
+      "whenToUse": "When the question asks what exactly must be passed to get the 27020 grade, or whether a student with a failed project (or no project at all) still passes.",
+      "recognise": ["'must be passed independently'", "'passed on its own'", "'what exactly must be passed?'", "'no track enrolment means no final project'"],
+      "rearrangements": [
+        {"for": "E", "latex": "E = \\frac{P}{R}", "note": "Reads off the exam flag from the course flag and the project flag; only defined when R = 1."},
+        {"for": "R", "latex": "R = \\frac{P}{E}", "note": "Reads off the project flag from the course flag and the exam flag; only defined when E = 1."},
+        {"for": "P", "latex": "P = 1 \\iff E = 1 \\text{ and } R = 1", "note": "The verbal form of the pass rule, for a written answer."}
+      ],
+      "assumptions": [
+        "The exam and the project are each given their own pass/fail decision and are reported separately.",
+        "The only two graded outputs of 27020 counted here are the final exam and the poster with the presentation.",
+        "Missing the enrolment window leaves the student with no project, so R = 0 and the course cannot be passed."
+      ],
+      "workedExample": {
+        "question": "A student passes the 2 h final exam but the group project is graded a fail. Does the student pass 27020?",
+        "steps": [
+          "Exam flag: E = 1 (exam passed).",
+          "Project flag: R = 0 (project failed).",
+          "Course flag: P = E · R = 1 × 0 = 0.",
+          "All four cases: (E, R) = (1, 1) gives P = 1, while (1, 0), (0, 1) and (0, 0) all give P = 0, so 1 of the 2 × 2 = 4 combinations passes."
+        ],
+        "answer": "P = 0 - the student does not pass; the exam and the project must each be passed on their own."
+      },
+      "commonMistakes": [
+        "Treating the project as the remaining 20 % of a 100 % pie, so a failed project would still leave a pass.",
+        "Thinking a strong exam grade compensates for a failed project: the rule is a logical AND, not a weighted sum.",
+        "Forgetting that the project must also be passed in the group of six, with the poster scored on four criteria.",
+        "Believing the mandatory assignments carry grade weight: they only gate whether you may sit the exam."
+      ],
+      "topicIds": ["bioengineering-course"]
+    },
+    {
+      "id": "bio1-f-bioengineering-course-menu-counts",
+      "name": "Project topics and capped seats across the four tracks",
+      "priority": "low",
+      "latex": "N_{\\mathrm{topics}} = n_{\\mathrm{tracks}} \\cdot n_{\\mathrm{topics/track}} = 4 \\cdot 5 = 20,\\qquad N_{\\mathrm{capped}} = n_{\\mathrm{capped}} \\cdot c = 3 \\cdot 80 = 240",
+      "summary": "Computes how many distinct project topics the four track menus offer in total and how many students the tracks with a printed cap can seat.",
+      "variables": [
+        {"symbol": "N_{\\mathrm{topics}}", "name": "Total project topics", "unit": "1", "description": "Number of distinct project topics across all four menus, 20 in total."},
+        {"symbol": "n_{\\mathrm{tracks}}", "name": "Number of tracks", "unit": "1", "description": "The four parallel tracks BED, MIM, NEURO and ENV chosen after the six shared weeks."},
+        {"symbol": "n_{\\mathrm{topics/track}}", "name": "Topics per menu", "unit": "1", "description": "Number of numbered project topics in one menu; each of the four menus lists 5."},
+        {"symbol": "N_{\\mathrm{capped}}", "name": "Seats in capped tracks", "unit": "1", "description": "Total number of students the tracks with a printed cap can take."},
+        {"symbol": "n_{\\mathrm{capped}}", "name": "Tracks with a printed cap", "unit": "1", "description": "Number of tracks whose cap is printed: ENV, MIM and BED (3); NEURO's cap is not printed."},
+        {"symbol": "c", "name": "Cap per track", "unit": "1", "description": "Printed enrolment limit of 80 students for ENV, MIM and BED, first come first served."}
+      ],
+      "whenToUse": "When the exam asks how many project topics each menu contains, how many topics exist across the four menus, or how many students the capped tracks can take.",
+      "recognise": ["'how many project topics each menu contains'", "'five topics'", "'80 students' or 'first come first served'", "'four tracks'"],
+      "rearrangements": [
+        {"for": "n_{\\mathrm{topics/track}}", "latex": "n_{\\mathrm{topics/track}} = \\frac{N_{\\mathrm{topics}}}{n_{\\mathrm{tracks}}}", "note": "Topics per menu when the total and the number of tracks are known."},
+        {"for": "c", "latex": "c = \\frac{N_{\\mathrm{capped}}}{n_{\\mathrm{capped}}}", "note": "Average seats per capped track if the total seats were given."},
+        {"for": "N_{\\mathrm{capped}}", "latex": "N_{\\mathrm{capped}} = n_{\\mathrm{capped}} \\cdot c", "note": "Seats in the tracks that print a cap, leaving NEURO out."}
+      ],
+      "assumptions": [
+        "All four menus list the same number of topics, five each on slides 19, 22, 26 and 29.",
+        "The cap of 80 applies to ENV, MIM and BED separately, and the tracks take disjoint groups of students.",
+        "The NEURO cap is not printed, so any total including NEURO is a lower bound and 4 × 80 = 320 is not supported."
+      ],
+      "workedExample": {
+        "question": "How many distinct project topics are on offer across the four track menus, and how many students can the tracks that print a cap seat between them?",
+        "steps": [
+          "Topics per menu: n_topics/track = 5, since each of the four menus numbers its topics 1 to 5.",
+          "Total topics: N_topics = n_tracks × n_topics/track = 4 × 5 = 20.",
+          "Tracks with a printed cap: n_capped = 3 (ENV, MIM, BED); the slide prints nothing for NEURO.",
+          "Seats: N_capped = n_capped × c = 3 × 80 = 240 students."
+        ],
+        "answer": "20 project topics in total; 240 students in the three capped tracks (the NEURO capacity is not printed and must not be added)."
+      },
+      "commonMistakes": [
+        "Adding a NEURO cap of 80 and quoting 320 seats: 80 is printed for ENV, MIM and BED only.",
+        "Reading the six shared lecture weeks (BIO 1 to BIO 6) as six tracks: there are six blocks and four tracks.",
+        "Confusing the four sub-courses inside a track with the five project topics in its menu.",
+        "Saying twelve departments contribute to 27020: twelve work with the Technical University Hospital, but nine contribute to the course."
+      ],
+      "topicIds": ["bioengineering-course"]
+    }
+  ]
+}

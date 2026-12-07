@@ -1,0 +1,28 @@
+{
+  "practice": [
+    {
+      "id": "bio1-q-diffusion-neurotransmitter",
+      "question": "A neurotransmitter has D = 10⁻⁹ m²/s. How long does it take to diffuse across (a) a 20 nm synaptic cleft and (b) a whole 100 µm nerve cell?",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "(a) ≈ 2 × 10⁻⁷ s (0.2 µs); (b) ≈ 5 s.",
+      "solutionSteps": [
+        {
+          "text": "Use t ≈ x²/(2D) for each distance, with x in metres.",
+          "math": "(a) t = (20 × 10⁻⁹)²/(2 × 10⁻⁹) = 2 × 10⁻⁷ s"
+        },
+        {
+          "text": "For the nerve cell the distance is 5000× larger, so the time is 5000² = 2.5 × 10⁷ times longer.",
+          "math": "(b) t = (100 × 10⁻⁶)²/(2 × 10⁻⁹) = 5 s"
+        }
+      ],
+      "note": "This is exercise 2a (quiz items BIO1-06 and BIO1-07). The enormous ratio is the point: diffusion cannot be the mechanism for long-range signalling in animals.",
+      "topicIds": [
+        "diffusion"
+      ],
+      "formulaIds": [
+        "bio1-diffusion-time"
+      ]
+    }
+  ]
+}

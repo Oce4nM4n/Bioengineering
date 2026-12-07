@@ -1,0 +1,113 @@
+{
+  "theory": [
+    {
+      "topicId": "antibiotics-and-resistance",
+      "title": "Antibiotic resistance and the search for new antibiotics",
+      "blocks": [
+        {
+          "type": "p",
+          "html": "An antibiotic is a molecule evolved by one microbe to kill another, so resistance is selection, not drug failure. Bacteria generate variation (mutation rates 10⁻⁶–10⁻⁹ per generation; ~10⁻⁵ in hypermutators) and move genes between cells (conjugation, transformation, transduction, gene-transfer agents); an antibiotic removes the susceptible cells and the rare resistant ones expand. Biofilms are the workshop: the EPS matrix shields cells and the inner layers grow slowly, so agents that need active growth kill less of it."
+        },
+        {
+          "type": "table",
+          "head": ["Antibiotic class (example)", "Commercialised", "First resistance reported"],
+          "rows": [
+            ["Sulfonamides (prontosil)", "1936", "1942"],
+            ["β-lactams (penicillin)", "1942", "1943"],
+            ["Aminoglycosides (streptomycin)", "1946", "1945"],
+            ["Phenolics (chloramphenicol)", "1949", "1948"],
+            ["Tetracyclines (chlortetracycline)", "1952", "1950"],
+            ["Macrolides (erythromycin)", "1952", "1955"],
+            ["Glycopeptides (vancomycin)", "1958", "1958"],
+            ["Rifamycin (rifampicin)", "1958", "1962"],
+            ["Carbapenems (imipenem)", "1985", "1993"],
+            ["Fluoroquinolones (ciprofloxacin)", "1987", "1985"],
+            ["3rd-generation cephalosporins (ceftazidime)", "1987", "1987"],
+            ["Oxazolidinones (linezolid)", "2000", "2001"],
+            ["Lipopeptides (daptomycin)", "2003", "2005"]
+          ],
+          "caption": "p-63, Stephens et al. 2020: commercialisation above the axis, first reported resistance below. Bands on the slide: golden age of discovery ≈1945–1970, antibiotic resistance observed ≈1943–2010, post-antibiotic era? ≈2025–2050. The petri-dish insets are disk-diffusion assays — resistant growth closes in the inhibition zone."
+        },
+        {
+          "type": "note",
+          "title": "Key takeaway",
+          "variant": "key",
+          "html": "Resistance is selection acting on variation that already existed: every class commercialised since 1936 met resistance within 0–12 years, and the molecular machinery is millions of years old."
+        },
+        {
+          "type": "note",
+          "title": "Classic mistakes",
+          "variant": "mistake",
+          "html": "Two errors to avoid. (1) Resistance does not always follow launch: aminoglycosides (1945 vs 1946), phenolics (1948 vs 1949) and fluoroquinolones (1985 vs 1987) were first reported resistant at or before commercialisation, because resistant bacteria were already present. (2) Resistance ≠ tolerance: persisters survive without being resistant — bulk killing fell only ≈2.7 log (log₁₀ CFU 8.0 → ≈5.35 by t = 5 h) and then plateaued at ≈5.4–5.5, with ~10–15 of 40-plus single-cell trajectories regrowing (p-39)."
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox='0 0 620 160' xmlns='http://www.w3.org/2000/svg'><text x='6' y='16' font-size='12' font-weight='bold'>Penicillin (fungus, 1928)</text><rect x='46' y='38' width='62' height='62' fill='none' stroke='#333'/><text x='56' y='34' font-size='10'>C=O</text><text x='90' y='74' font-size='10'>N</text><text x='8' y='118' font-size='10'>COOH</text><line x1='108' y1='70' x2='186' y2='70' stroke='#333'/><text x='190' y='74' font-size='10'>R-C(=O)-NH- , side chain -C(=O)-S-CH(CH3)2</text><text x='6' y='150' font-size='10'>4-membered beta-lactam ring, free COOH, wedge/dash stereocentre</text><text x='330' y='16' font-size='12' font-weight='bold'>Nystatin (bacterium, 1950)</text><circle cx='385' cy='76' r='40' fill='none' stroke='#333'/><text x='360' y='80' font-size='10'>polyene</text><text x='340' y='142' font-size='10'>macrolide lactone, OH and CH3</text><circle cx='520' cy='76' r='22' fill='none' stroke='#333'/><text x='478' y='126' font-size='10'>amido-sugar, H2N</text></svg>",
+          "caption": "Schematic of the two structures on p-64: a fungus makes penicillin that kills bacteria (Fleming, 1928); a bacterium makes nystatin that kills fungi/yeasts (Hazen & Brown, 1950)."
+        },
+        {
+          "type": "p",
+          "html": "Antibiotic structure is written by a gene cluster acting as an assembly line: three gene banners (ermAI, ermAII, ermAIII) encode six modules, each carrying four conserved domains — AT loads the extender, KS condenses it, ACP carries the thioester, TE releases the product. Module 1 takes the starter propionyl-CoA; extender (2S)-MeMal-CoA feeds Modules 3–6; Module 6 yields 6-deoxyerythronolide B (ring carbons 10, 8, 12, 6, 4, 2) and post-cluster enzymes convert 6-dEB into erythromycin A."
+        },
+        {
+          "type": "equation",
+          "latex": "\\mathrm{CH_3CH_2C(=O){-}SCoA}\\quad\\text{(starter, Module 1)}\\qquad \\mathrm{HOOC{-}CH(CH_3){-}C(=O){-}SCoA}\\quad\\text{(extender, Modules 3–6)}",
+          "caption": "Starter unit CH₃CH₂C(=O)-SCoA (propionyl-CoA) and extender unit (2S)-MeMal-CoA as drawn on p-65."
+        },
+        {
+          "type": "equation",
+          "latex": "\\mathrm{Chain}_n{-}\\mathrm{SCoA} + \\mathrm{HOOC{-}CH(CH_3){-}C(=O){-}SCoA} \\xrightarrow{\\mathrm{KS}} \\mathrm{Chain}_{n+2}{-}\\mathrm{SCoA} + \\mathrm{CO_2} + \\mathrm{CoA{-}SH}",
+          "caption": "The KS-catalysed decarboxylative Claisen condensation: each module adds two carbons (the third carbon leaves as CO₂), so six modules convert the three-carbon starter into the polyketide backbone of 6-dEB, which TE then closes and releases."
+        },
+        {
+          "type": "equation",
+          "latex": "\\text{D-Ala-D-Ala} \\xrightarrow{\\mathrm{VanA}} \\text{D-Ala-D-Lac}",
+          "caption": "VanA rebuilds the peptidoglycan precursor so that vancomycin can no longer bind the D-Ala-D-Ala terminus (p-70)."
+        },
+        {
+          "type": "details",
+          "title": "Vancomycin: the NRPS version of the same logic",
+          "html": "Seven non-ribosomal peptide synthetase modules sit on three enzymes: VpsA = Modules 1–3, VpsB = 4–6, VpsC = 7; the domains are A (activation), C (condensation), E (epimerisation), PCP (carrier) and TE. Three cross-links define the mature drug: C–O–D via OxyB, D–E via OxyA, A–B via OxyC, with X = H or Cl controlling chlorination. Modern VanA is a homodimer; the ancient VanA_A2 (~60 My) lacks the modern LE-loop adaptation — both share S313, but modern carries D316 where ancient carries N31 and D308 — and its active site holds 1 Na⁺, 2 Mg²⁺ and 1 ATP (residues P158, K166, S175, K130, V297, N301, N204, E211, N304, S250). Vancomycin blocks peptidoglycan cross-linking in Gram-positive bacteria; the producer's filaments are shown with a 5 µm SEM bar."
+        },
+        {
+          "type": "p",
+          "html": "Antibiotic capacity and resistance predate antibiotics. On the Yukon core (p-66) two ancient-DNA samples sit at ≈4 m in a 0–4.6 m column, dated by the Dawson tephra at 25,300 ¹⁴C yr BP (30,430–30,030 calendar yr BP), with six animal taxa recovered (Equus, Lagopus, Microtus & Ellobius, Mammuthus, Ovis, Bison). Amplifying the van/vanHAX operon (0.1 kb scale bar) from these and from modern isolates gave ancient HA variants on a tree of distant hosts (branch supports 1.0 and 0.99). Permafrost metagenomes (p-67) also show large, depth-dependent BGC richness: ≈175 BGCs at 3.4 m in M3 (Siberia), ≈70 at 0.14 m in M1 (Svalbard), ≈5 at 14.1 m in M2."
+        },
+        {
+          "type": "p",
+          "html": "70–90% of BGC-derived chemistry remains unknown, which is why the genome-driven pipeline (p-72) needs four steps: sequence data → BGC identification → chemical-structure prediction → candidate prioritisation. An inset table tracks BGC, chemotype, chemical structure and antibiotic activity across three stages — Explored, In the pipeline, Approved — so a cluster can be followed from a predicted structure to a compound in the clinic."
+        },
+        {
+          "type": "table",
+          "head": ["Environment", "Chao estimate, KS domains", "Chao estimate, AD domains"],
+          "rows": [
+            ["Sediment", "≈9,500–9,800", "≈5,700"],
+            ["Soil", "≈6,900", "≈1,700"],
+            ["Seawater", "≈6,000", "≈3,200"]
+          ],
+          "caption": "p-73 (Bech et al. 2020): sediment is richest in both domain types; values are read off the bars, not printed. In the MDS ordination (MDS1/MDS2, −1.0 to 1.0) sediment and seawater lie at opposite ends of MDS1, soil strains near the origin."
+        },
+        {
+          "type": "p",
+          "html": "So marine sediment is where to sample, and the campaign was the GALATHEA 3 cruise (p-74): CTD rosette casts and sediment coring from Nuuk and Tórshavn through the Galapagos and Cape Town to Sydney, Hobart, Christchurch and the Antarctic coast. GNPS (p-75) makes the search crowdsourced: 18,163 compounds and 221,083 spectra in the GMPS libraries, 272 public data sets (GMPS, MassIVE, MetaboLights) with 54 million MS/MS spectra, 55 contributors with 963 annotation revisions, and usage from 100 countries with 9,927 users, 42,486 analysis sessions, 257,975 LCMS runs analysed and 92 million spectra searched."
+        },
+        {
+          "type": "list",
+          "title": "Three strategies against resistance, and the non-antibiotic route",
+          "items": [
+            "Reduce selection pressure: fewer and narrower-spectrum courses, correct dosing, agriculture and husbandry changes — every unnecessary dose selects.",
+            "Discover or design new antimicrobials: mine BGCs, redesign known scaffolds, search new chemical space — the four-step pipeline feeds exactly this.",
+            "Move beyond classical antibiotics: anti-virulence agents, quorum-sensing inhibitors, phage therapy, vaccines, biofilm disruption.",
+            "Why non-antibiotic approaches select weakly: an agent that blocks virulence or communication instead of killing gives no fitness advantage to a resistant cell, so resistance does not spread."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "What the examiner asks (exercise Question 7)",
+          "variant": "exam",
+          "html": "7a) How can bacteria develop or acquire antibiotic resistance? Distinguish resistance arising within a lineage (mutation plus selection) from resistance picked up from elsewhere (horizontal transfer by conjugation, transformation or transduction). 7b) Describe some of the molecular mechanisms by which bacteria are, or become, resistant — target modification as in VanA replacing D-Ala-D-Ala with D-Ala-D-Lac, enzymatic inactivation, efflux, reduced permeability. 7c) Give at least two non-antibiotic approaches to controlling bacteria; hint: an approach that does not threaten the bacterium's survival exerts weaker selection for resistance."
+        }
+      ]
+    }
+  ]
+}

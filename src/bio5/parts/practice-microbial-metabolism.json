@@ -1,0 +1,92 @@
+{
+  "practice": [
+    {
+      "id": "bio5-q-microbial-metabolism-1",
+      "question": "Microbes choose an energy source and a carbon source independently. Classify each as phototrophic or chemotrophic and as autotrophic (carbon from CO2) or heterotrophic (carbon from ready-made organic compounds), and name the route by which it gets its energy: (i) a cyanobacterium in a lake; (ii) a purple non-sulfur bacterium growing on light but using acetate as its carbon source; (iii) a soil bacterium that oxidises NH3 to nitrite and fixes CO2; (iv) brewer's yeast in a tank with no oxygen. For (iv) also give the balanced overall reaction of its energy route and the ATP yield per glucose.",
+      "type": "Explanation",
+      "difficulty": "easy",
+      "answer": "(i) photoautotroph, oxygenic photosynthesis. (ii) photoheterotroph: light for energy, acetate for carbon. (iii) chemoautotroph: energy from the chemical oxidation of NH3, carbon from CO2, electrons passed to a terminal acceptor (O2 in the aerobic case). (iv) chemoheterotroph fermenting glucose: C6H12O6 -> 2 C2H5OH + 2 CO2, giving 2 ATP per glucose.",
+      "solutionSteps": [
+        {
+          "text": "State the rule: energy source and carbon source are independent, so phototrophic and heterotrophic can hold at once.",
+          "math": "\\text{energy} \\in \\{\\text{light}, \\text{chemical}\\};\\quad \\text{carbon} \\in \\{\\mathrm{CO_2}, \\text{organic}\\}"
+        },
+        {
+          "text": "(i) and (ii) both use light. The cyanobacterium fixes CO2 and releases O2; the purple bacterium cannot fix CO2 and grows on acetate.",
+          "math": "6\\,\\mathrm{CO_2} + 6\\,\\mathrm{H_2O} \\xrightarrow{h\\nu} \\mathrm{C_6H_{12}O_6} + 6\\,\\mathrm{O_2}"
+        },
+        {
+          "text": "(iii) No light: the energy comes from oxidising NH3, so chemotrophic, and carbon from CO2 makes it autotrophic. The balanced oxidation shows it is respiration-type, with a terminal acceptor.",
+          "math": "\\mathrm{2\\,NH_3 + 3\\,O_2 \\rightarrow 2\\,NO_2^- + 2\\,H^+ + 2\\,H_2O}"
+        },
+        {
+          "text": "(iv) Yeast takes sugar carbon and chemical energy. With no O2 there is no acceptor, so it ferments, reducing its own pyruvate to ethanol and paying only 2 ATP by substrate-level phosphorylation.",
+          "math": "\\mathrm{C_6H_{12}O_6 \\rightarrow 2\\,C_2H_5OH + 2\\,CO_2};\\qquad N_{\\mathrm{ATP}} = 2"
+        }
+      ],
+      "note": "The trap: photosynthesis is an energy source and autotrophy is a carbon source - mixing them up makes the photoheterotroph look impossible and hides that a chemolithoautotroph needs no light.",
+      "topicIds": ["microbial-metabolism"],
+      "formulaIds": ["bio5-f-microbial-metabolism-overall-reactions", "bio5-f-microbial-metabolism-atp-yield"]
+    },
+    {
+      "id": "bio5-q-microbial-metabolism-2",
+      "question": "A bacterium in anoxic, iron-rich sediment grows by oxidising hydrogen gas and can use either Fe3+ or S0 as its terminal electron acceptor. Standard biochemical potentials at pH 7: donor H2, E°′(2H+/H2) = -0.41 V; acceptor Fe3+/Fe2+, E°′ = +0.77 V; acceptor S0/H2S, E°′ = -0.27 V. F = 96 485 C/mol = 96.485 kJ per volt per mole of electrons. (a) Write the balanced overall reaction for each acceptor with H2 as the donor and state n, the moles of electrons moved per mole of reaction. (b) Calculate the standard free-energy change ΔG°′ of each reaction in kJ/mol. (c) Which acceptor does the bacterium prefer, how many times larger is the energy yield, and where would it use S0 instead?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "With Fe3+: H2 + 2 Fe3+ -> 2 H+ + 2 Fe2+, n = 2, ΔG°′ = -227.7 kJ/mol. With S0: H2 + S0 -> H2S, n = 2, ΔG°′ = -27.0 kJ/mol (both per mol H2). The Fe3+ route releases 227.7/27.0 = 8.4 times more energy, so the bacterium prefers Fe3+ and uses S0 only where Fe3+ has been depleted and sulphide has accumulated.",
+      "solutionSteps": [
+        {
+          "text": "Oxidise the donor and write the two acceptor half-reactions; each acceptor takes 2 electrons from one H2.",
+          "math": "\\mathrm{H_2 \\rightarrow 2H^+ + 2e^-};\\quad \\mathrm{Fe^{3+} + e^- \\rightarrow Fe^{2+}};\\quad \\mathrm{S^0 + 2H^+ + 2e^- \\rightarrow H_2S}"
+        },
+        {
+          "text": "Add the half-reactions and cancel electrons and protons, so each overall equation consumes 1 mol H2 and has n = 2.",
+          "math": "\\mathrm{H_2 + 2Fe^{3+} \\rightarrow 2H^+ + 2Fe^{2+}};\\quad \\mathrm{H_2 + S^0 \\rightarrow H_2S};\\quad n = 2"
+        },
+        {
+          "text": "Take the gap as acceptor minus donor, so a spontaneous reaction gives a positive gap and a negative ΔG°′.",
+          "math": "\\Delta E^{\\circ\\prime}(\\mathrm{Fe^{3+}}) = 0.77 - (-0.41) = +1.18\\,\\mathrm{V};\\quad \\Delta E^{\\circ\\prime}(\\mathrm{S^0}) = -0.27 - (-0.41) = +0.14\\,\\mathrm{V}"
+        },
+        {
+          "text": "Apply ΔG°′ = -nFΔE°′ with F = 96.485 kJ per volt per mole of electrons. Both equations use 1 mol H2, so the yields compare directly.",
+          "math": "\\Delta G^{\\circ\\prime}(\\mathrm{Fe^{3+}}) = -(2)(96.485)(1.18) = -227.7\\,\\mathrm{kJ\\,mol^{-1}};\\quad \\Delta G^{\\circ\\prime}(\\mathrm{S^0}) = -(2)(96.485)(0.14) = -27.0\\,\\mathrm{kJ\\,mol^{-1}};\\quad \\frac{227.7}{27.0} = 8.4"
+        }
+      ],
+      "note": "The trap: subtracting donor minus acceptor flips the sign of ΔG, and assuming n = 2 for every acceptor hides that sulphate would need n = 8 - the yield is set by the product n·ΔE°, not by the acceptor's name.",
+      "topicIds": ["microbial-metabolism"],
+      "formulaIds": ["bio5-f-microbial-metabolism-redox-free-energy"]
+    },
+    {
+      "id": "bio5-q-microbial-metabolism-3",
+      "question": "A lake sediment receives 100 mol of plant detritus per year, modelled as CH2O (1 mol CH2O = 1 mol C). In the anoxic layer fermenters and methanogens degrade it; 40% of the methane produced is oxidised by methanotrophs in the oxic water above, the rest escapes as CH4. Aerobic mineralisation of the same detritus is complete, CH2O + O2 -> CO2 + H2O, and methane is oxidised by CH4 + 2 O2 -> CO2 + 2 H2O. Molar masses: CH4 16.0 g/mol, O2 32.0 g/mol, CO2 44.0 g/mol. (a) Per year, how many mol CO2 and mol CH4 does the anaerobic route give, how much O2 do the methanotrophs consume, and how many mol CO2 return to the atmosphere? (b) Compare with the aerobic route in mol CO2 returned and mol O2 consumed. (c) Interpret: which route returns more carbon as CO2, why does the methane route hold carbon back, which microbial process would you suggest to limit the emissions, and where must it happen?",
+      "type": "Interpretation",
+      "difficulty": "hard",
+      "answer": "(a) The anaerobic route splits the carbon in half: 50 mol CO2 + 50 mol CH4 per year. The methanotrophs oxidise 0.40 × 50 = 20 mol CH4, consuming 40 mol O2 and giving 20 mol CO2, so 50 + 20 = 70 mol CO2 (3.08 kg) and 30 mol CH4 (0.48 kg) leave the sediment per year. (b) Aerobic mineralisation returns 100 mol CO2 (4.40 kg) while consuming 100 mol O2 (3.20 kg), against 40 mol O2 (1.28 kg) in the methane route. (c) The aerobic route returns more carbon as CO2 (100 against 70 mol); the methane route holds 30 mol of carbon in CH4 because methanogenesis reduces CO2, and CH4 is a far stronger greenhouse gas than CO2, so the warming effect is worse and less ATP is made per mol detritus. Methanotrophy is the process to encourage; it needs O2, so it acts where CH4 meets oxygen, at the oxic-anoxic interface of the sediment and the water column above it, and it is limited by how far O2 diffuses into the sediment.",
+      "solutionSteps": [
+        {
+          "text": "Balance the anaerobic route: with no external electron donor the carbon splits 50:50 between CO2 and CH4.",
+          "math": "\\mathrm{2\\,CH_2O \\rightarrow CO_2 + CH_4};\\quad 50\\,\\mathrm{mol\\ CO_2} + 50\\,\\mathrm{mol\\ CH_4}"
+        },
+        {
+          "text": "Oxidise 40% of the methane: 20 mol CH4 costs 2 O2 each and yields 1 CO2 each.",
+          "math": "\\mathrm{CH_4 + 2\\,O_2 \\rightarrow CO_2 + 2\\,H_2O};\\quad n_{\\mathrm{CH_4,ox}} = 0.40(50) = 20\\,\\mathrm{mol};\\quad n_{\\mathrm{O_2}} = 40\\,\\mathrm{mol};\\quad n_{\\mathrm{CO_2}} = 20\\,\\mathrm{mol}"
+        },
+        {
+          "text": "Add up what returns to the atmosphere: CO2 from methanogenesis plus CO2 from methanotrophy, the rest of the carbon leaving as CH4.",
+          "math": "\\mathrm{CO_2\\ returned} = 50 + 20 = 70\\,\\mathrm{mol}\\,(3.08\\,\\mathrm{kg});\\quad \\mathrm{CH_4\\ escaped} = 30\\,\\mathrm{mol}\\,(0.48\\,\\mathrm{kg})"
+        },
+        {
+          "text": "Do the aerobic route for comparison: all carbon as CO2, one O2 per CH2O.",
+          "math": "\\mathrm{CH_2O + O_2 \\rightarrow CO_2 + H_2O};\\quad n_{\\mathrm{CO_2}} = 100\\,\\mathrm{mol}\\,(4.40\\,\\mathrm{kg});\\quad n_{\\mathrm{O_2}} = 100\\,\\mathrm{mol}\\,(3.20\\,\\mathrm{kg})"
+        },
+        {
+          "text": "Interpret in electron terms: methanogenesis stores 8 electrons per carbon in CH4, so that carbon is not released as CO2, is a stronger greenhouse gas and yields less ATP; methanotrophy needs O2, so it acts only at the oxic-anoxic interface.",
+          "math": "\\mathrm{C}:\\, +4\\,(\\mathrm{CO_2}) \\rightarrow -4\\,(\\mathrm{CH_4})\\,(8\\,e^-\\,\\text{stored});\\quad \\text{methanotrophy needs } \\mathrm{O_2}"
+        }
+      ],
+      "note": "The trap: methanogenesis does not release all the carbon as CH4 - with no external H2 the carbon splits 50:50 - and methanotrophy still costs 2 O2 per CH4, so it is not free.",
+      "topicIds": ["microbial-metabolism"],
+      "formulaIds": ["bio5-f-microbial-metabolism-overall-reactions", "bio5-f-microbial-metabolism-atp-yield"]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "examples": [
+    {
+      "id": "bio4-e-designing-biology-and-governance-1",
+      "category": "Genetic algorithm: fitness-proportional selection and mutation rate",
+      "title": "Roulette-wheel selection and mutation budget for a promoter GA",
+      "difficulty": "medium",
+      "prompt": "A genetic algorithm designs synthetic promoters, each encoded as a chromosome of 10 binary genes. The population holds six candidate promoters with fitnesses 45, 30, 20, 12, 8 and 5 (fitness units). Each generation the GA fills 600 parent slots by fitness-proportional (roulette-wheel) selection, then applies crossover and mutation; on average 2 of the 10 genes are mutated in every offspring. (a) What is the selection probability of each candidate, and how many times more likely is the fittest than the weakest? (b) How many copies of the fittest candidate are expected among the 600 parent slots? (c) What is the per-gene mutation probability? (d) What fraction of the 600 offspring carries at least one mutated gene?",
+      "given": [
+        "Six candidate promoters with fitnesses 45, 30, 20, 12, 8, 5 (fitness units)",
+        "Chromosome length N_genes = 10 binary genes per candidate",
+        "Mean mutated genes per offspring n_mut = 2 genes",
+        "600 parent slots and 600 offspring per generation"
+      ],
+      "recognise": "Fitness values for a set of candidates plus 'roulette-wheel' or 'proportional to fitness', a chromosome length and a number of genes mutated per offspring: that is selection probability and per-gene mutation rate.",
+      "concepts": [
+        "Roulette-wheel selection: P(x_i) = f(x_i)/sum_j f(x_j), denominator = total fitness",
+        "Relative selection probability equals the ratio of fitnesses",
+        "Per-gene mutation rate p_mut = n_mut/N_genes",
+        "Probability of at least one mutation: P_any = 1-(1-p_mut)^N_genes",
+        "Expected counts = probability x number of independent draws"
+      ],
+      "steps": [
+        {"text": "Add the fitnesses; this total is the denominator of roulette-wheel selection.", "math": "\\sum_j f(x_j) = 45+30+20+12+8+5 = 120"},
+        {"text": "Divide each fitness by the total to get the probability that a candidate is copied.", "math": "P(x_i) = f(x_i)/120 = 45/120, 30/120, 20/120, 12/120, 8/120, 5/120 = 0.375, 0.250, 0.167, 0.100, 0.067, 0.042"},
+        {"text": "Compare fittest with weakest: the normalisation cancels, so the ratio of probabilities is the ratio of fitnesses.", "math": "P(x_1)/P(x_6) = f(x_1)/f(x_6) = 45/5 = 9"},
+        {"text": "Selection draws with replacement, so the expected number of copies is the probability times the number of slots.", "math": "600\\,P(x_1) = 600 \\times 0.375 = 225"},
+        {"text": "Convert the mean number of mutated genes into a per-gene rate.", "math": "p_{\\mathrm{mut}} = n_{\\mathrm{mut}}/N_{\\mathrm{genes}} = 2/10 = 0.20"},
+        {"text": "An offspring is unmutated only if all ten genes escape mutation, so take the complement.", "math": "P_{\\mathrm{any}} = 1-(1-p_{\\mathrm{mut}})^{10} = 1-0.8^{10} = 1-0.107374 = 0.892626"},
+        {"text": "Multiply by the number of offspring produced per generation.", "math": "600 \\times 0.892626 = 535.6 \\approx 536"}
+      ],
+      "answer": "Selection probabilities 0.375, 0.250, 0.167, 0.100, 0.067, 0.042, with the fittest 9 times as likely as the weakest; 225 copies of the fittest per generation; p_mut = 0.20 per gene; 0.893 (89.3 %) of offspring are mutated, i.e. about 536 of the 600.",
+      "units": "selection probabilities and mutation rate are dimensionless (1); counts in candidates (offspring) per generation",
+      "verification": [
+        "The six probabilities must sum to 1: (45+30+20+12+8+5)/120 = 120/120 = 1.00.",
+        "Back-substitute the mutation rate: p_mut x N_genes = 0.20 x 10 = 2 genes mutated per offspring, the value given.",
+        "Order of magnitude: with 0.2 per gene only 0.8^10 = 0.107 of offspring are clean recombinants, so about 89 % carry new variation - the mutation-dominated regime a GA needs to escape a local optimum."
+      ],
+      "commonMistakes": [
+        "Normalising by the population size (6) instead of the total fitness (120): P(x_1) would come out as 7.5, which is not a probability.",
+        "Reading p_mut = 0.20 as the fraction of offspring that are mutated; the per-offspring fraction is 1-0.8^10 = 0.893.",
+        "Treating 225 as an exact count: selection is with replacement, so the realised count is binomial with SD sqrt(600 x 0.375 x 0.625) = 11.9."
+      ],
+      "alternatives": [
+        "The number of mutated offspring can be found by subtraction: 600 - 600 x 0.8^10 = 600 - 64.4 = 536.",
+        "Rank the candidates without any normalisation by using the ratio P(x_i)/P(x_j) = f(x_i)/f(x_j)."
+      ],
+      "topicIds": ["designing-biology-and-governance"],
+      "formulaIds": ["bio4-f-designing-biology-and-governance-ga-selection-mutation", "bio4-f-designing-biology-and-governance-crossover-design-space"]
+    },
+    {
+      "id": "bio4-e-designing-biology-and-governance-2",
+      "category": "Design space, crossover and the origin of new alleles",
+      "title": "How many designs a GA can reach, and why crossover adds no alleles",
+      "difficulty": "medium",
+      "prompt": "A GA builds a library of synthetic promoter cassettes; each candidate is a chromosome of 12 binary genes (each gene 0 or 1). (a) How many distinct cassettes can this GA ever produce? (b) The library must be able to hold at least 5,000 distinct cassettes. What is the minimum number of binary genes per chromosome? (c) Each gene is mutated with probability 0.05. What fraction of the offspring differs from its parents (carries at least one mutated gene)? (d) Two parents are 0 1 1 0 1 1 0 0 1 0 0 0 and 1 0 1 0 0 1 1 1 0 1 1 1. One-point crossover after gene 6 produces two offspring: write them and explain why this step adds no new allele to the population.",
+      "given": [
+        "Chromosome length N_genes = 12 binary genes per candidate (allele 0 or 1 per gene)",
+        "Required library size: at least 5,000 distinct cassettes",
+        "Per-gene mutation probability p_mut = 0.05",
+        "Parent 1 = 0 1 1 0 1 1 0 0 1 0 0 0; Parent 2 = 1 0 1 0 0 1 1 1 0 1 1 1; crossover after gene 6"
+      ],
+      "recognise": "A binary chromosome of stated length, a required number of distinct solutions, and a per-gene mutation rate: that is design-space sizing, how many genes cover a library, and how often offspring are mutated.",
+      "concepts": [
+        "Design space of N binary genes: N_space = 2^N",
+        "Genes needed for a target library: N_genes = log2(N_space), rounded up",
+        "P_any = 1-(1-p_mut)^N_genes: only mutation changes a gene value",
+        "Crossover recombines existing gene values; it cannot create new alleles",
+        "A novel genotype combination is not the same as a novel allele"
+      ],
+      "steps": [
+        {"text": "Every binary chromosome is one of 2^N strings, and the GA can only ever visit those strings.", "math": "N_{\\mathrm{space}} = 2^{N_{\\mathrm{genes}}} = 2^{12} = 4096"},
+        {"text": "Bracket the required library size between powers of two to get the minimum gene count.", "math": "2^{12} = 4096 < 5000 \\leq 8192 = 2^{13} \\Rightarrow N_{\\mathrm{genes}} = 13"},
+        {"text": "A gene survives mutation with probability 0.95; all twelve must survive for the offspring to be a pure crossover recombinant, so take the complement.", "math": "P_{\\mathrm{any}} = 1-(1-0.05)^{12} = 1-0.95^{12} = 1-0.540360 = 0.459640"},
+        {"text": "One-point crossover after gene 6: the first six genes come from one parent, the last six from the other.", "math": "x_1 = (0\\,1\\,1\\,0\\,1\\,1)(1\\,1\\,0\\,1\\,1\\,1), \\; x_2 = (1\\,0\\,1\\,0\\,0\\,1)(0\\,0\\,1\\,0\\,0\\,0)"},
+        {"text": "Every gene of every offspring is copied verbatim from one of the two parents, so no new allele (no new gene value) appears and both offspring remain members of the same 4,096-string space; only mutation flips a gene to its other allele.", "math": "N_{\\mathrm{alleles}} = 2, \\; N_{\\mathrm{space}} = 2^{12} = 4096"}
+      ],
+      "answer": "4,096 distinct cassettes; 13 genes minimum for a 5,000-cassette library; 0.4596 (46.0 %) of offspring carry a mutation; the two offspring are 0 1 1 0 1 1 1 1 0 1 1 1 and 1 0 1 0 0 1 0 0 1 0 0 0, built only from gene values already present in the parents, so crossover enlarges neither the allele pool nor the 4,096-string design space.",
+      "units": "design space in distinct genotypes (1); probabilities dimensionless (1); gene counts in genes",
+      "verification": [
+        "Bracketing check: 2^12 = 4,096 < 5,000 <= 8,192 = 2^13, and log2(5,000) = 12.29 also rounds up to 13 genes.",
+        "Poisson cross-check on (c): the mean number of mutated genes per offspring is 12 x 0.05 = 0.6, so P_any is about 1 - e^(-0.6) = 0.451, within 2 % of the exact 0.4596 from 0.95^12.",
+        "Each offspring string has 12 genes, each 0 or 1, so both are members of the 4,096-string space: the crossover step did not enlarge it."
+      ],
+      "commonMistakes": [
+        "Sizing the design space as N^2 or N!: for N binary genes it is 2^N = 4,096.",
+        "Claiming crossover creates new alleles: it only recombines gene values already present, so the allele pool per locus stays at 2 and only mutation changes a gene value.",
+        "Using 0.05 as the fraction of offspring that are mutated; it is the per-gene rate, so only 46 % of offspring are mutated at all."
+      ],
+      "alternatives": [
+        "For (b): N_genes = log2(5,000) = 12.29, rounded up, instead of bracketing between 2^12 and 2^13.",
+        "For (d): uniform crossover (each gene independently taken from one parent) also yields offspring made only of gene values already present; the operator changes which combinations are tried, never the allele pool."
+      ],
+      "topicIds": ["designing-biology-and-governance"],
+      "formulaIds": ["bio4-f-designing-biology-and-governance-crossover-design-space"]
+    },
+    {
+      "id": "bio4-e-designing-biology-and-governance-3",
+      "category": "Synthetic life: the design-build-test cycle",
+      "title": "Budgeting a minimal-genome design-build-test cycle",
+      "difficulty": "hard",
+      "prompt": "A team starts from a chemically synthesised bacterial genome of 1,200 kb carrying 1,000 protein-coding genes. Repeated design-build-test rounds of genome deletions leave a minimal genome of 640 kb with 500 genes, of which 90 have unknown function. Each round synthesises 8 candidate genomes; on average 3 of the 8 pass the transplantation growth test, and each passing candidate deletes 10 genes. (a) What fraction of the starting base pairs and of the starting genes is removed? (b) What fraction of the retained genes has unknown function, and how does that compare with JCVI-syn3.0 (475 genes, 149 of unknown function)? (c) What is the average number of genome base pairs per gene before and after the cycle, and what does that imply about the genes that were deleted? (d) How many rounds, and how many candidate genomes, does the search need? (e) Treating each of the 500 remaining genes as a delete-or-keep decision, how large is the space the cycle searches, and what fraction of it is examined? (f) Why can the 90 genes of unknown function not simply be deleted?",
+      "given": [
+        "Starting synthetic genome: 1,200 kb with 1,000 protein-coding genes",
+        "Minimal genome after the cycle: 640 kb with 500 genes, 90 of them of unknown function",
+        "Benchmark: JCVI-syn3.0 has 475 genes, 149 of unknown function",
+        "8 candidate genomes synthesised per round; on average 3 pass the growth test; each passing candidate deletes 10 genes"
+      ],
+      "recognise": "A starting genome and a minimal genome given in kb and gene count, plus a number of candidate genomes tested per round: that is a design-build-test budget calculation (what was removed, at what cost, and how big the searched space is).",
+      "concepts": [
+        "Design-build-test cycle: propose deletion, synthesise, transplant, keep only if the cell still grows",
+        "Base-pair reduction and gene reduction are different fractions (46.7 % vs 50 %)",
+        "Average kb per gene is a gene-density proxy; the deleted set is shorter than the retained set",
+        "Cost of the search = rounds x candidates built and tested per round",
+        "Delete-or-keep design space 2^N: the cycle tests an infinitesimal fraction of it"
+      ],
+      "steps": [
+        {"text": "Base pairs removed and the fraction of the starting genome they represent.", "math": "\\Delta L = 1200-640 = 560\\ \\mathrm{kb}, \\; \\Delta L/1200 = 0.4667"},
+        {"text": "Genes removed and their fraction of the starting gene set.", "math": "\\Delta G = 1000-500 = 500, \\; \\Delta G/1000 = 0.500"},
+        {"text": "Unknown-function fraction of the final genome, and the same fraction for JCVI-syn3.0 as a benchmark.", "math": "90/500 = 0.180, \\; 149/475 = 0.3137"},
+        {"text": "Average genome base pairs per gene (a gene-density proxy, the remainder being non-coding) before and after the cycle.", "math": "L_0/N_0 = 1200/1000 = 1.20\\ \\mathrm{kb/gene}, \\; L_f/N_f = 640/500 = 1.28\\ \\mathrm{kb/gene}"},
+        {"text": "Same figure for the deleted genes, obtained by closing the budget of removed base pairs and genes.", "math": "\\Delta L/\\Delta G = 560/500 = 1.12\\ \\mathrm{kb/gene}"},
+        {"text": "Genes removed per round and the number of rounds needed: 16 full rounds remove 480 genes, so a 17th removes the last 20.", "math": "3 \\times 10 = 30\\ \\mathrm{genes/round}, \\; N_{\\mathrm{rounds}} = 500/30 = 16.7 \\Rightarrow 17"},
+        {"text": "Every round builds all 8 candidates, whether they pass or not, so this is the number of genomes synthesised and transplanted.", "math": "N_{\\mathrm{built}} = 17 \\times 8 = 136"},
+        {"text": "Delete-or-keep design space over the 500 remaining genes, and the fraction of it the cycle actually examines.", "math": "N_{\\mathrm{space}} = 2^{500} = 3.27 \\times 10^{150}, \\; 136/N_{\\mathrm{space}} = 4.2 \\times 10^{-149}"},
+        {"text": "A deletion is accepted only if the transplanted cell still grows, so a gene may be removed only when its absence is demonstrably tolerated; the team cannot show that for genes of unknown function, so they are kept (JCVI-syn3.0 kept 149).", "math": "N_{\\mathrm{unknown}} = 90"}
+      ],
+      "answer": "560 kb (46.7 %) of the genome and 500 of the 1,000 genes (50.0 %) removed; 18.0 % of the retained genes are of unknown function (JCVI-syn3.0: 31.4 %); 1.20 kb per gene before and 1.28 kb per gene after, so the deleted genes averaged 1.12 kb and were shorter than the retained ones; 17 rounds and 136 candidate genomes built and tested; the delete-or-keep design space is 2^500 = 3.27 x 10^150 patterns, of which 4.2 x 10^-149 (136 of them) is examined.",
+      "units": "kb, genes, rounds and candidate genomes are counts; fractions and probabilities dimensionless (1)",
+      "verification": [
+        "Round budget closes: 16 rounds x 30 genes = 480 genes, plus 20 in round 17, gives exactly the 500 genes that take the genome from 1,000 to 500.",
+        "Base-pair budget closes: 1.28 kb/gene x 500 genes = 640 kb retained and 1.12 kb/gene x 500 genes = 560 kb deleted, summing to the 1,200 kb starting genome.",
+        "Benchmark: 90/500 = 18 % unknown function is the same order as, and below, JCVI-syn3.0's 149/475 = 31 %; both leave a substantial unexplained core, which is why prediction alone cannot shrink the genome further.",
+        "Order of magnitude: 136 genomes examined out of 3.3 x 10^150 delete-or-keep patterns shows the cycle must be iterative and test-driven rather than exhaustive."
+      ],
+      "commonMistakes": [
+        "Deleting the 90 unknown-function genes as well (which would leave 410 genes in 640 kb): a deletion is accepted only if the transplanted cell still grows, and no prediction is possible for an unknown gene.",
+        "Rounding 500/30 = 16.7 down to 16 rounds; 16 rounds remove only 480 genes, so a 17th round is needed.",
+        "Assuming the cycle can search the design space: 2^500 = 3.3 x 10^150 delete-or-keep patterns, of which 136 are ever tested."
+      ],
+      "alternatives": [
+        "Round count from genes per passing candidate (3 x 10 = 30 per round); had all 8 candidates passed every round it would be 500/(8 x 10) = 6.25, i.e. 7 rounds and 56 genomes, which overestimates how fast the search can run.",
+        "Design space as 10^(500 x 0.30103) = 10^150.515 = 3.3 x 10^150 instead of evaluating 2^500 directly."
+      ],
+      "topicIds": ["designing-biology-and-governance"],
+      "formulaIds": ["bio4-f-designing-biology-and-governance-crossover-design-space"]
+    }
+  ]
+}

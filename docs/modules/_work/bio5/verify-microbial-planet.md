@@ -1,0 +1,39 @@
+# microbial-planet — verification
+
+## Errors
+
+1. `src/bio5/parts/formulas-microbial-planet.json` → `bio5-f-microbial-planet-shannon-diversity`, `commonMistakes[0]`: "log10 values are larger by a factor ln 10 = 2.303" is backwards. H computed with log10 is **smaller** by a factor 2.303 (H_ln = 2.303 × H_log10): the card's own pond example gives H_ln = 1.0297 but H_log10 = 1.0297/2.3026 = 0.447, not 2.370. Correct statement: "values computed with log10 are smaller by a factor ln 10 = 2.303". (The same point is stated correctly in `examples-microbial-planet.json` → `bio5-e-microbial-planet-1` commonMistakes: 1.2799/2.3026 = 0.556 ✓.)
+
+2. `src/bio5/parts/theory-microbial-planet.json` → theory[0], "Microbial biodiversity has two halves" paragraph: "a hundred cells of one species and one hundred cells of a hundred species have identical richness but completely different behaviour". Richness is 1 vs 100 there — not identical, and it is precisely the conflation the sentence warns against. Correct: identical richness with different proportions, e.g. 100 cells of two species split 50/50 vs the same 100 cells of two species split 95/5 (both S = 2, H = 0.693 vs 0.198).
+
+3. `theory-microbial-planet.json` → "Going deeper" details block: "the richest samples — marine sediment in Bech et al. 2020 — carry the largest error bars" contradicts bio5 p-73 (s-13): the KS sediment bar (≈9,500–9,800) has the **small** error bar, while the KS **soil** bar (≈6,900, error bar ≈6,100–7,600) has the largest. Correct: sediment is the tallest KS bar with a small error bar; soil has the widest. The same claim is echoed in `examples-microbial-planet.json` → `bio5-e-microbial-planet-3` verification ("why the richest samples carry the largest error bars").
+
+4. Claimed of the slides but **not supported by the named survey notes** (which cover only p-01–06, p-25–30, p-49–54, p-73–77 and ex5 p-1; absence is not disproof, but nothing available supports these):
+   - theory intro: "an estimated 5 × 10^30 bacteria on Earth" — no surveyed page prints it (internal arithmetic is fine: 5 million trillion trillion = 5 × 10^30).
+   - theory + `practice-microbial-planet.json` → `bio5-q-microbial-planet-1`: "more than 20 terminal electron acceptors" — not in the notes.
+   - theory + q1: "roughly 70-90% of biosynthetic-gene-cluster chemistry remains unknown" — not in the notes.
+   - theory "What the examiner asks": the quoted Question 2 ("Does it matter whether we conserve microbial biodiversity…") and Question 3 ("A microbial planet") — the notes transcribe only ex5 p-1, which prints Question 1.
+   - theory: "Dental plaque is a four-genus ecosystem" — p-28's caption names five genera in four colour groups (Haemophilus/Aggregatibacter share the orange probe); "four colour groups" is what the slide supports.
+
+## Checks passed
+
+- Shannon, formula card pond: p = 0.50/0.30/0.20; H = 1.02965 → 1.0297 ✓; H_max = ln 3 = 1.09861 ✓; E = 1.02965/1.09861 = 0.9371 ✓.
+- Example 1: core A p = (0.40,0.30,0.20,0.10) → H_A = 1.27985 (1.2799) ✓; core B p = (0.46,0.20,0.20,0.10,0.04) → H_B = 1.35999 (1.3600) ✓; E_A = 0.9231, E_B = 0.8449 ✓; H_B−H_A = 0.0801, E_A−E_B = 0.0782 ✓; H ≤ ln S both ✓; independent count route ln N − Σ n_i ln n_i/N: A 9.21034 − 79304.9/10^4 = 1.27985 ✓, B 9.21034 − 78503.5/10^4 = 1.35999 ✓; log10 trap = 0.556 ✓; effective richness e^H = 3.60 and 3.90 ✓.
+- Binary fission card: log2(10^6) = 6 × 3.32193 = 19.93 ✓; 10^3 × 2^20 = 1.0486 × 10^9 ✓; log2(10^9) = 29.90 ≈ 30 ✓; 2^20 = 1.05 × 10^6 ✓.
+- Example 2: log2(2500) = 7.82405/0.69315 = 11.2877 ✓ (log10 route 3.39794 × 3.32193 = 11.2877 ✓); N(11) = 8.192 × 10^8 < 10^9, N(12) = 1.6384 × 10^9 > 10^9 ✓; N(8) = 4.0 × 10^5 × 256 = 1.024 × 10^8, 8 × 40 = 320 min ✓; N_0 = 10^13/33 554 432 = 2.980 × 10^5 ✓; forward check 2.98 × 10^5 × 2^25 = 9.999 × 10^12 ✓; 11.29 × 40 = 452 min, 12 × 40 = 480 min ✓; μ = 0.693/40 = 0.01733 min^-1, e^(0.01733 × 320) = 256 → 1.024 × 10^8 ✓; wrong-way inversion 10^13 × 2^25 = 3.36 × 10^20 ✓; 2^25 = 3.36 × 10^7 ✓.
+- Chao1 card: 8²/(2 × 4) = 8 → 25 + 8 = 33 ✓; rearrangements and the bias-corrected form f1(f1−1)/[2(f2+1)] algebraically correct ✓.
+- Example 3: 310²/(2 × 95) = 96 100/190 = 505.8 ✓ → 1355.8 ≈ 1356 ✓; missed share 505.8/1355.8 = 0.373 ✓; 9500/1356 = 7.0, 9800/1356 = 7.2 ✓; plate factor 6.0 × 10^5/1.2 × 10^4 = 50 ✓, inside 10–100, culturable 2% ✓; sensitivity 96 100/94 = 1022 ✓; singletons 310/850 = 36% ✓, correction/observed 505.8/850 = 59.5% ≈ 60% ✓; dropped-2 trap 96 100/95 = 1012, total 1862 ✓; bias-corrected 850 + 310 × 309/192 = 1348.9 ≈ 1349 ✓ (0.51% below 1355.8 ✓).
+- Practice q2: p_P = (0.80,0.12,0.08) → H_P = 0.63500 ✓; p_Q = (0.40,0.36,0.24) → H_Q = 1.07682 ✓; H_max = ln 3 = 1.09861; E_P = 0.5780, E_Q = 0.9802 ✓; H_Q − H_P = 0.4418 ✓; answers (0.635, 1.077; 0.578, 0.980) ✓.
+- Practice q3: n = 240/20 = 12 ✓; N = 5.0 × 10^4 × 4096 = 2.048 × 10^8 ✓; log2(10^9) = 29.90 → 30 doublings, 2^29 = 5.369 × 10^8, 2^30 = 1.074 × 10^9, 30 × 20 min = 600 min = 10 h ✓; log2(40960) = 15.32 → 16 doublings, Δt = 80 min (unrounded 15.32 × 20 − 240 = 66 min) ✓; N_0 = 10^9/32 = 3.125 × 10^7 ✓.
+- Practice q4: 2.4 × 10^6/4.0 × 10^4 = 60 ✓ inside 10–100; culturable 1/60 = 1.7%, 98.3% never form a colony ✓; S_Chao1 = 470 + 44 100/140 = 785 ✓; missed 315/785 = 40.1% ✓.
+- Practice q1: 3.8/4.6 = 82.6% ≈ 83% ✓; 20% O₂, H₂O → O₂, >20 acceptors as stated.
+- Units: all Shannon/evenness values carried as dimensionless "1" with p_i as fractions summing to 1; CFU/mL and cells/mL kept distinct so the fold factors (50, 60) carry no 10³/10⁶ slip; times in min with g in min; the 200 L volume is context only and unused in the arithmetic; answered quantities match the units of what was asked.
+- Physics/chemistry: Shannon + Pielou are the right laws for richness+evenness; N = N₀·2ⁿ with base-2 log and n = t/g is correct for binary fission, and μ = ln2/g = 0.693/g with N = N₀e^{μt} is consistent with it; Chao1 and its bias-corrected variant are standard; the plate-count filter mechanism (one medium/temperature/pH/O₂/waiting time, strict anaerobes killed by oxygen) is correct.
+- Against the notes: three settings (p-01), four ways microbes and engineering meet (p-04/05), "every engineered system operates within a microbial world" (p-06), richness + proportions and "loss of microbial diversity destabilizes systems" (p-26), 10 µm bar (p-26), invisible cell → billion, three division steps, generations 0/5/9, 4–6 rods, rosette (p-27), "10 or 100 fold" plate count anomaly (p-28), dental-plaque colour code with Welch et al. 2016 PNAS (p-28), omics ladder with MAGs bolded (p-29), hull/gut/Grand Prismatic/Shark Bay captions (p-54), KS Chao bars 9,500–9,800 / 6,900 / 6,000 and DOI 10.1371/journal.pone.0238135 (p-73), GALATHEA 3 track with Nuuk, Torshavn, Antarctica, CTD casts and coring (p-74), GNPS 18,163 compounds / 221,083 spectra / 54 million MS/MS spectra (p-75), Earth-history infographic (4.6 bya, 1–4 bya, 20% O₂, "Earth is slowly oxygenated", "Microbial life forms only", Pasteur Institute 2008) and the "Messieurs, c'est les microbes…" closing slide (p-77) all match.
+
+## Not verifiable
+
+- The four survey notes cover ~24 of the module's ~77 pages, so slide-level claims resting on unsurveyed pages (5 × 10^30 bacteria, terminal-electron-acceptor count, 70–90% unknown BGC chemistry) can be neither confirmed nor refuted here.
+- The exercise sheet's Questions 2 and 3, quoted verbatim in the theory's exam note, are not transcribed (only ex5 p-1 / Question 1 is).
+- Chao bar heights and the p-26 micrograph are read off figures, not printed. The notes' own attribution for p-73 ("Bech et al. 2020 mSystems") conflicts with the PLOS ONE DOI printed on the slide's screenshot; the theory's "PLOS ONE" follows the DOI.
+- The two redrawn SVGs cannot be compared with the original slide images (image files out of scope); only captions, colours and printed values were checked against the notes.

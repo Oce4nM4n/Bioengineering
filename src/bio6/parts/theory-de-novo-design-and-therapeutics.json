@@ -1,0 +1,105 @@
+{
+  "theory": [
+    {
+      "topicId": "de-novo-design-and-therapeutics",
+      "title": "De novo protein design and its translation to therapeutics",
+      "blocks": [
+        {
+          "type": "p",
+          "html": "<p>De novo protein design means specifying a protein&rsquo;s fold and sequence from scratch instead of finding one in nature, and the goal in this module is therapeutic: design a binder that neutralises a target the way an antibody does, but far faster to make. RFdiffusion runs the logic of AlphaFold backwards: instead of sequence&nbsp;&rarr;&nbsp;structure it goes structure&nbsp;&larr;&nbsp;noise. The model starts from pure random noise, denoises it step by step, and ends with a protein-like backbone &mdash; not because randomness is clever, but because the denoiser was trained on millions of natural structures and has therefore already learnt what a physically plausible fold looks like.</p>"
+        },
+        {
+          "type": "figure",
+          "html": "<figure><svg viewBox='0 0 640 170' width='100%' role='img' aria-label='RFdiffusion workflow: random noise, iterative denoising, final protein structure'><g font-family='sans-serif' font-size='12' fill='#2f3e4e'><text x='95' y='16' text-anchor='middle'>1 random noise</text><text x='320' y='16' text-anchor='middle'>2 iterative denoising</text><text x='545' y='16' text-anchor='middle'>3 final assembly</text></g><g fill='#5b8def'><circle cx='68' cy='58' r='13'/><circle cx='94' cy='46' r='10'/><circle cx='116' cy='60' r='12'/><circle cx='84' cy='80' r='11'/></g><g fill='#e0743f'><circle cx='58' cy='92' r='10'/><circle cx='110' cy='92' r='12'/></g><g fill='#2aa198'><circle cx='80' cy='104' r='10'/><circle cx='122' cy='44' r='8'/></g><path d='M142 74 H170' stroke='#1f2933' stroke-width='2'/><path d='M170 68 L182 74 L170 80 Z' fill='#1f2933'/><g fill='#5b8def'><rect x='250' y='58' width='16' height='16' rx='3'/><rect x='272' y='50' width='16' height='16' rx='3'/><rect x='294' y='62' width='16' height='16' rx='3'/></g><g fill='#2aa198'><circle cx='382' cy='52' r='11'/><circle cx='398' cy='72' r='13'/><circle cx='364' cy='78' r='10'/></g><path d='M316 50 q28 -14 44 4' stroke='#1f2933' stroke-width='1.6' fill='none'/><path d='M356 46 l6 8 -9 2 Z' fill='#1f2933'/><path d='M356 84 q-28 12 -40 -6' stroke='#1f2933' stroke-width='1.6' fill='none'/><path d='M312 86 l-6 -8 9 -2 Z' fill='#1f2933'/><path d='M424 74 H452' stroke='#1f2933' stroke-width='2'/><path d='M452 68 L464 74 L452 80 Z' fill='#1f2933'/><path d='M500 40 q16 -14 30 4 q14 18 30 2 q16 -16 28 6' stroke='#2aa198' stroke-width='6' fill='none' stroke-linecap='round'/><path d='M496 96 l28 -16 v14 l-28 12 Z' fill='#5b8def'/><path d='M534 108 l30 -14 v12 l-30 12 Z' fill='#e0743f'/><path d='M568 44 l22 22' stroke='#c0392b' stroke-width='5' stroke-linecap='round'/></svg></figure>",
+          "caption": "The RoseTTAFold Diffusion Workflow as shown on the slide: a disordered cloud of coloured spheres (stage 1) is refined by repeated round-trip denoising (stage 2, the two curved arrows) into an ordered ribbon protein with beta-sheets, a helix and loops (stage 3)."
+        },
+        {
+          "type": "equation",
+          "latex": "X_T \\sim \\mathcal{N}(0,1) \\;\\longrightarrow\\; X_{T-1} \\longrightarrow \\cdots \\longrightarrow X_0, \\qquad \\hat{X}_0 \\xrightarrow{\\ \\mathrm{RF}\\ } X_0 \\xrightarrow{\\ \\mathrm{inpaint}(X_0, X_0+\\varepsilon)\\ } X_{t-1}",
+          "caption": "Reverse-time generative chain: noise X_T is denoised down to the structure X_0; the RoseTTAFold (RF) prediction is re-noised with fresh noise and fed back, which is the self-conditioning step."
+        },
+        {
+          "type": "p",
+          "html": "<p>The reverse process is not random: at every step the model predicts both the structure and the noise that was added to it, and RoseTTAFold supplies the protein knowledge that biases the trajectory towards a real fold &mdash; RFdiffusion is literally RoseTTAFold wired into a diffusion sampler. Conditioning is what makes it a <em>designer</em> rather than a generator: one noise start point branches into unconditional generation, symmetric oligomers, motif scaffolding and binder design, where a fixed hotspot on the target surface is held in place and the model must build a complementary fold around it.</p>"
+        },
+        {
+          "type": "note",
+          "title": "Key idea",
+          "variant": "key",
+          "html": "<p>De novo design inverts the AlphaFold direction: instead of predicting a fold from a sequence, it denoises pure noise into a fold, guided by a learned protein prior &mdash; and the same machinery designs therapeutic binders in weeks rather than months.</p>"
+        },
+        {
+          "type": "p",
+          "html": "<p>The 2024 Chemistry Nobel Prize was shared by David Baker (computational protein design) with Demis Hassabis and John M. Jumper (protein structure prediction). The proof point for design is the open-access Nature paper <em>&ldquo;De novo design of protein structure and function with RFdiffusion&rdquo;</em>, Nature <strong>620</strong>, 1089&ndash;1100 (2023), published 11 July 2023, with Baker as corresponding author; the article page shows 49k accesses, 7 citations and 206 Altmetric.</p>"
+        },
+        {
+          "type": "p",
+          "html": "<p>The therapeutic case is speed. A traditional antibody starts with animal immunization, then plasma-cell isolation, fusion to myeloma, selection and expansion &mdash; the hybridoma route takes <strong>6 months</strong>. Mimibinder replaces the mouse with the model: antigen sequence or structure in, in-silico design, in-vitro transcription and translation, screening, protein expression &mdash; <strong>1 month</strong>. The 6&times; is not because biology got faster: the two immunological bottlenecks (raising an immune response, then cloning a hybridoma) are deleted, because the binder is designed rather than found.</p>"
+        },
+        {
+          "type": "table",
+          "head": ["Hybridoma antibody discovery &mdash; 6 months", "Mimibinder discovery &mdash; 1 month"],
+          "rows": [
+            ["Animal immunization; antigen protein", "Antigen sequence or structure"],
+            ["Isolation of plasma cells", "In silico design"],
+            ["Fusion with hybridomas (myeloma + plasma cell)", "In vitro transcription and translation"],
+            ["Selection and screening", "Screening"],
+            ["Expansion of hybridomas", "Protein expression"]
+          ],
+          "caption": "The two parallel routes on the slide, drawn as matched-length pipelines that end in the same screening microplate."
+        },
+        {
+          "type": "table",
+          "head": ["Region (per year)", "Envenomings", "Deaths"],
+          "rows": [
+            ["Global", "1.8&ndash;2.7 million", "81,000&ndash;138,000"],
+            ["Asia", "1.2&ndash;2.0 million", "57,000&ndash;100,000"],
+            ["Africa & Middle East", "453,000&ndash;580,000", "20,000&ndash;32,000"],
+            ["Latin America & Caribbean", "137,000&ndash;150,000", "3,400&ndash;5,000"],
+            ["Europe", "8,000&ndash;9,800", "30&ndash;128"],
+            ["United States & Canada", "3,800&ndash;6,500", "7&ndash;15"],
+            ["Oceania", "3,000&ndash;55,000", "260&ndash;520"]
+          ],
+          "caption": "World-map callout values for snakebite envenoming and deaths. The burden is global but very uneven: Asia alone carries the largest share of both."
+        },
+        {
+          "type": "p",
+          "html": "<p>De novo proteins that neutralize lethal snake venom toxins are the first real clinical application of the method. Snake 3-finger toxins are small helical cytotoxins that dock on a lipid bilayer, and the patch that matters overlaps the acetylcholine receptor (AchR) binding site &mdash; so the binder is redesigned against the &alpha;-cysteine of AchR itself. The slide scheme runs scaffold&nbsp;&rarr;&nbsp;toxin zoom, bilayer docking, AchR/scFv-NAR binder design with atomic insets, and an iterative design/refinement cycle ending in a bound complex.</p>"
+        },
+        {
+          "type": "table",
+          "head": ["Mouse group (toxin:binder)", "SHRT binder", "LNG binder"],
+          "rows": [
+            ["C, CT (controls, no binder)", "0 % (no bar drawn)", "0 % (no bar drawn)"],
+            ["+30 min, 1:10", "100 %", "100 %"],
+            ["+15 min, 1:10", "100 %", "100 %"],
+            ["+30 min, 1:5", "100 %", "60 %"],
+            ["+15 min, 1:5", "100 %", "80 %"]
+          ],
+          "caption": "Survival (%) of mice given cobra neurotoxin, read off the grouped bar chart (Torres, Jenkins & Baker, Nature 2023). SHRT rescues in every condition; LNG only survives the early, more concentrated binder doses."
+        },
+        {
+          "type": "p",
+          "html": "<p>The second strand targets cancer. Antibodies do not see inside the cancer cell: surface antigens (CD19, BCMA, HER2) are reachable, but intracellular neoantigens (KRAS, p53, BRCA2 mutations) and shared antigens (NY-ESO-1, MAGE-A4, Gp100, Melan-A) are not. TCRs reach them, but only see a peptide <em>in the context of MHC</em> &mdash; which is why TCRs are hard to engineer. The design answer is to build the binder: the <strong>NY1 library of 44 minibinders</strong> targets the NY-ESO-1 epitope <strong>SLLMWITQC</strong> presented by <strong>HLA-A*02:01</strong>, the complex was solved crystallographically (<strong>PDB 2bnr</strong>), and it is aimed at breast, ovarian, skin and lung cancer. NY1-B04 CAR T cells (CAR construct CD8&alpha; &ndash; CD28 &ndash; CD3&zeta;) then engage NY-ESO&sup3; A375 melanoma cells: with untransduced controls the A375 area confluence climbs to &asymp;375 % (1:1) and &asymp;420 % (0.5:1) of day 0 by &asymp;66 h, while NY1-B04*BIKE cultures fall to &asymp;55&ndash;65 %.</p>"
+        },
+        {
+          "type": "details",
+          "title": "The closed-loop design pipeline, and DTU&rsquo;s industry projects",
+          "html": "<p>The binder pipeline is closed, not a one-shot prediction: pMHC target &rarr; backbone generation (RFdiffusion; knob: hotspots) &rarr; sequence design (ProteinMPNN; knob: temperature) &rarr; computational filtering in AlphaFold2 (metrics IpAE and pLDDT) &rarr; hit designs &rarr; lab testing &rarr; diversification, which splits into sequence diversification (MPNN) and partial diffusion (RFdiffusion; knob: timesteps) and feeds back into the design and filtering columns. At DTU the same design thinking is applied with partners: a migraine treatment with the Danish Headache Centre, de novo bio-weapon defense with Robert Koch Institute, ESPI and Fraunhofer, intracellular delivery of a therapeutic construct, BMP signalling through BMPR-I/BMPR-II with Gremlin-1 inhibition for Novo Nordisk, and detergents and cheese maturation with Novonesis.</p>"
+        },
+        {
+          "type": "note",
+          "title": "What the examiner asks",
+          "variant": "exam",
+          "html": "<p>Compare the two antibody routes and justify the 6&nbsp;months&nbsp;&rarr;&nbsp;1&nbsp;month speed-up; state which binder gave 100 % survival in every treated group and what the LNG binder&rsquo;s 100/100/60/80&nbsp;% means; explain why antibodies cannot reach intracellular antigens and how a de novo pMHC binder plus a CAR (CD8&alpha; &ndash; CD28 &ndash; CD3&zeta;) gets around it; give the NY1 library size, the epitope, the HLA allele and the PDB entry.</p>"
+        },
+        {
+          "type": "note",
+          "title": "Classic errors",
+          "variant": "mistake",
+          "html": "<p>Both binders are not 100&nbsp;%: only SHRT survives at every dose and timing; LNG falls to 60&nbsp;% and 80&nbsp;% at 1:5. The 6&times; speed-up comes from deleting immunization and hybridoma fusion, not from faster screening. RFdiffusion designs the <em>backbone</em>, ProteinMPNN designs the <em>sequence</em>. The red 190&nbsp;&Aring; value on the NY1 slide is clipped and its meaning is not stated. Antibodies do see the cell surface &mdash; it is the intracellular antigens they cannot reach.</p>"
+        }
+      ]
+    }
+  ]
+}

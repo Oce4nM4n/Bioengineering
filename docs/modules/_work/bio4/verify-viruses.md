@@ -1,0 +1,41 @@
+# viruses — verification
+
+## Errors
+
+1. **practice-viruses.json / `bio4-q-viruses-2` — wrong fold shift (arithmetic).** `F = 640/40 = 16`, not 15 (answer (a), solutionSteps 2). Every derived number in the item is then wrong: residual activity `1/16 = 6.25 %` (printed 6.7 %); cohort ratio `20/16 = 1.25` (printed 1.33, answer (c), step 5); `log10 16 = 1.20` (printed `log10 15 = 1.18`, answer (d), step 6). Correct: (a) F = 16, 6.25 % survives; (c) vaccinated keeps 1.25× more activity than convalescent (6.25 % vs 5 %); (d) log10 16 = 1.20 and log10 20 = 1.30. Part (b) (1:150) and log10 4.4 = 0.64, log10 30.5 = 1.48 are correct.
+
+2. **theory-viruses.json, paragraph after the central-dogma figure — wrong necessity claim.** "every virus with an RNA genome must encode an RdRp" is false for Baltimore group VI: retroviruses encode reverse transcriptase (plus integrase), not an RNA-dependent RNA polymerase, and the RNA intermediate is made by host Pol II from the provirus. It also contradicts this file's own Baltimore table (row VI, "Must encode: reverse transcriptase") and the answer to `bio4-q-viruses-1` ("HIV … must encode reverse transcriptase and integrase"). Correct statement: every RNA-genome virus must encode an RNA-dependent polymerase, but in group VI that enzyme is RT (RNA→DNA), not RdRp.
+
+3. **theory-viruses.json, Omicron paragraph — the mutation counts do not reconcile.** The text says 26 legible linear-map substitutions, "more than 20 cluster in the RBD/RBM", and then enumerates 14 RBD/RBM plus 12 elsewhere (NTD 3, S1/S2 3, S2 3, stalk 3) = 26. "More than 20" plus 12 outside cannot both hold. Correct: of the 26 legible Panel-A labels, **14** are RBD/RBM (S371L, S373P, S375F, K417N, N440K, G446S, S477N, T478K, E484A, Q493R, G496S, Q498R, N501Y, Y505H) and **12** are elsewhere; the slide's ">20 in RBD/RBM" is the figure's overall structural claim over the trimer/RBD panels (C/D), whose labels are partly illegible and whose count is printed nowhere (s-08 Gaps), so it must not be stated as a count of the 26.
+
+4. **formulas-viruses.json / `bio4-f-viruses-genome-economy` — unsupported attribution to the slide.** The variable note for rho ("the slide's axis is genes per micrometre") and the rearrangement note ("the slide's own axis is genes per micrometre, for example 1.03 genes per um for Mimivirus") are false: slide 44 (s-07 p-42) plots genome size (bp, and million bp) against protein-coding gene count; there is no genes/µm axis, and 1.03 genes/µm is computed, not read off. Correct: genes per µm is a derived quantity, rho × 10^-6 m/µm.
+
+5. **practice-viruses.json / `bio4-q-viruses-4` stem — wrong neutralisation value.** "Five of six neutralising monoclonal antibodies (S2M11, ab8, ab1, 4-8, 4A6) fall from 100 % … to about 0 % against Omicron" contradicts slide 51 and this module's own theory table: **4A6 is ≈ 15–20 %**, not ≈ 0 %. Correct: four antibodies ≈ 0 %, 4A6 ≈ 15–20 %, S309 ≈ 100 % (error bar to ~120 %).
+
+6. **formulas-viruses.json / `bio4-f-viruses-genome-economy` — unit of rho.** Declared unit "1", but rho = N_genes / L_genome has units genes per metre (m^-1); N_genes is a count and L is in m. Declare rho in m^-1 (or "genes/m").
+
+7. **formulas-viruses.json / `bio4-f-viruses-virion-surface-area` — unit mismatch in the card.** r and d are declared in nm while A is declared in m², with no conversion stated, so A = πd² on the card does not yield m². Add the factor 1 nm = 10^-9 m (the worked examples convert correctly: 50 nm = 5×10^-8 m).
+
+8. **Minor consistency — `bio4-f-viruses-genome-economy` commonMistakes** ("Treating Mimivirus as a contradiction: … which is why its density is higher") needs a referent: Mimivirus is denser than the small 10³–10⁵ bp viruses of the band (1.03 vs 0.29 genes/µm in this card's own example) but **less** dense than T4 (2.6×, in `bio4-e-viruses-2`).
+
+## Checks passed
+
+- **EC50 fold shift, `bio4-f-viruses-ec50-fold-shift` worked example:** (a) 800/182 = 4.396 = 4.40 ✓ (matches slide's 4.4×); (b) 1200/30.5 = 39.34 → 1:39 ✓; back-check 1200/39.3 = 30.5 ✓.
+- **`bio4-e-viruses-1`:** F = 2000/80 = 25 ✓; 1/F = 4 % ✓; log10 25 = 1.40 ✓ (Omicron band 0–1.5 on the slides ✓); d_Omicron = 5000/9.0 = 555.6 → 1:556 ✓; 556×9 = 5004 ✓; cohort ratio 25/9 = 2.78 ✓ (convalescent keeps more ✓).
+- **Slide-51 values re-read against s-09 p-49:** 4.4×/n=29, 3.4×/n=28, 6.3×/n=8, 9.2×/n=8 (Panel C); 3.4/13.2/5.5× at n=28 and 30.5/8.6/4.5× at n=27 (Panel D) — all as printed in the theory table; 1/4.4 = 23 %, 1/30.5 = 3.3 %, 30.5/4.4 = 6.9 ✓ (q-4 step 5).
+- **`bio4-e-viruses-2`:** L = 1.70×10^-6 / 5.75×10^-5 / 1.09×10^-3 m ✓ (3.2 Mb × 0.34 nm = 1.09 mm ✓; 5 000 bp → 1.7 µm ✓); rho = 2.94/2.61/1.01×10^6 gene/m ✓; genes/Mb = 1000 / 887.6 / 343.8 ✓ (two routes agree: 5/0.005 = 1000 ✓); 169 000/5 000 = 33.8 ≈ 34 and 150/5 = 30 ✓; extra 164 000 bp = 145 000 coding + 19 000 non-coding ✓ (19 000/169 000 = 11 % ✓); 887.6/343.8 = 2.58 ✓; 3.2 Mb × 887.6 = 2 840 genes ✓.
+- **`bio4-e-viruses-3`:** A = π(1.2×10^-7)² = 4.524×10^-14 m² ✓; spike lateral π×6e-9×12e-9 = 2.262×10^-16 m² ✓, ×80 = 1.810×10^-14 ✓; A_total = 6.334×10^-14 ✓; spike share 28.6 % ✓; A_naked = π(6e-8)² = 1.131×10^-14 ✓; ratio 5.60 ✓ (4.0 × 1.40 ✓); football π(0.22)² = 0.1521 m² ✓; virion/football = 4.2×10^-13 ✓ (≈ 2×10^12 smaller) ✓; 6.33×10^-14 m² = 6.3×10^4 nm² vs 1.5×10^17 nm² ✓; one spike = 0.5 % of smooth area, 80 spikes = 40 % ✓.
+- **`bio4-f-viruses-virion-surface-area` worked example:** 50 nm → 7.85×10^-15 m²; 100 nm → 3.14×10^-14 m²; ratio 4.0 ✓.
+- **`bio4-q-viruses-3`:** L = 5.1×10^-6 / 2.04×10^-5 / 8.84×10^-4 m ✓; densities 667 / 417 / 365 genes/Mb ✓; 650/0.55 = 1182 ✓; 1182/667 = 1.77 and 1182/365 = 3.24 ✓; extra 45 000 bp = 15×1200 = 18 000 coding + 27 000 non-coding ✓; phage 30 000/60 000 = 50 % non-coding ✓, ssDNA virus 3 000/15 000 = 20 % ✓; 2.6 Mb × 667 = 1733 > 950 ✓.
+- **Source cross-check (s-07/s-08/s-09):** slide numbers used are right — 41 = "Molecular parasites, pirates of cells", 42 = Baltimore types + the six micrographs (a 50, b 60, c 20, d 50, e 100, f 50 nm) + the "larger than a football" caption on panel (a), 43 = central dogma, 44 = genome-size vs gene-count plots (viral band ~10³–10⁵ bp, streaks ~3×10³–2×10⁵ bp at ~10⁰–10¹ genes, eukaryotes ~10⁶–10⁹ bp/~10³–10⁴ genes, bacteria ~600–700 genes/0.55 Mb → 10 000 genes/9–10 Mb, Mimivirus ~1 000–1 100 genes/3–3.5 Mb), 45 = T4 with 8 callouts and ~12 phages on one cell, 48 = 10 callouts with lysogenic 4→5→6 and lytic 9→10→8→7, 49 = HIV with 6 callouts, 50 = BA.1 spike map, 51 = the neutralisation/EC50 panels.
+- **Baltimore content:** all seven rows of the theory table match the slide (group I T4 (e) and adenovirus (f); II ssDNA, no printed example; III ASF (d); IV +ssRNA (b); V −ssRNA (a); VI HIV (c); VII dsDNA-RT, pregenomic RNA → RT); the six scale-bar values and the +/−ssRNA translation logic in the theory, `bio4-q-viruses-1` and `bio4-f-viruses-ec50-fold-shift` are mutually consistent.
+
+## Not verifiable
+
+- Whether S309's epitope lies outside the substituted RBM face (the slide reports neutralisation only; no epitope mapping in s-08/s-09). The claim is stated as fact in `bio4-q-viruses-4`.
+- T4's genome size and gene count used in `bio4-e-viruses-2` (169 000 bp, 150 protein-coding genes) are not on the slides; only Mimivirus (~1 000–1 100 genes, 3–3.5 Mb) is.
+- The exact fold shifts invented for practice (25, 9.0, 15/16, 20) and the invented dilutions cannot be checked against the source, only re-derived arithmetically; the slide's own values were checked separately.
+- The presence of early T4 RNA/DNA polymerases, host-chromosome nucleases and a "lysis enzyme" among the late genes (theory paragraph and q-4): the s-08 transcript of the T4 schematic lists only "Early genes / Late genes / rRNA / Early proteins / Late proteins / Enzyme for beta-lactam…", with callouts 5–8 partly illegible.
+- Whether the slide printed an example organism for Baltimore group VII: s-07 Gaps mention only groups II and III as having none.
+- The precise number of RBD substitutions in the trimer figure: s-08 states the count is not printed and the Panel-A list is not exhaustive.
+- The football comparison remains qualitative on the source (only a 50 nm scale bar on panel (a)); the 22 cm football in `bio4-e-viruses-3` is a supplied assumption, not a slide value.

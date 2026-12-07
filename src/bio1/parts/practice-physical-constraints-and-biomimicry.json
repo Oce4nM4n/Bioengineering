@@ -1,0 +1,67 @@
+{
+  "practice": [
+    {
+      "id": "bio1-q-physical-constraints-and-biomimicry-1",
+      "question": "A small molecule with diffusion coefficient D = 5.0 x 10^-11 m^2/s travels from the membrane to the nucleus of a spherical cell of radius 5.0 um, a distance of 5.0 um, in 0.20 s. (a) The cell grows to radius 20.0 um with the same shape and the same diffusivity: how long does the molecule need to reach the nucleus now? (b) How long for a cell of radius 40.0 um? (c) In one or two sentences: why do cells stay small, and why must a centimetre-sized organ be supplied by pressure-driven flow rather than by diffusion alone?",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "(a) t = 0.20 s x (20.0/5.0)^2 = 3.2 s; (b) t = 0.20 s x (40.0/5.0)^2 = 12.8 s; (c) the diffusion time grows with the square of the distance (t proportional to x^2), so a centimetre-scale body would need minutes to hours for molecules to reach its centre; hence transport over centimetres must be driven by the heart (pressure-driven Poiseuille flow), with diffusion reserved for the last short leg, e.g. across a capillary of inner radius 0.022 mm.",
+      "solutionSteps": [
+        {"text": "Use the diffusion-time scaling: the time is set by the square of the distance to be crossed, not by the distance itself.", "math": "t_{2} = t_{1}\\left(\\frac{x_{2}}{x_{1}}\\right)^{2}"},
+        {"text": "The crossing distance grows with the radius, so a fourfold larger radius costs sixteen times the waiting time.", "math": "\\frac{t_{2}}{t_{1}} = \\left(\\frac{20.0\\ \\mu\\mathrm{m}}{5.0\\ \\mu\\mathrm{m}}\\right)^{2} = 16, \\qquad t_{2} = 0.20\\ \\mathrm{s}\\times16 = 3.2\\ \\mathrm{s}"},
+        {"text": "Repeat for the eightfold larger radius; the penalty is quadratic, so it grows faster than the cell does.", "math": "\\frac{t_{3}}{t_{1}} = \\left(\\frac{40.0\\ \\mu\\mathrm{m}}{5.0\\ \\mu\\mathrm{m}}\\right)^{2} = 64, \\qquad t_{3} = 0.20\\ \\mathrm{s}\\times64 = 12.8\\ \\mathrm{s}"},
+        {"text": "Check the starting time with the rms displacement of a diffusing molecule, x = sqrt(2Dt), and state the consequence: at mm to cm scale the diffusion time is minutes to hours, so pumping is needed and diffusion only serves the last few micrometres.", "math": "t = \\frac{x^{2}}{2D} = \\frac{\\left(5.0\\times10^{-6}\\ \\mathrm{m}\\right)^{2}}{2\\times5.0\\times10^{-11}\\ \\mathrm{m^{2}\\,s^{-1}}} = 0.25\\ \\mathrm{s} \\approx 0.20\\ \\mathrm{s}, \\qquad t \\propto x^{2}"}
+      ],
+      "note": "The trap is writing t proportional to x, or quoting the mean displacement as zero instead of the rms distance sqrt(2Dt). The exam wants the mechanism, not just the number: quadratic time keeps cells small and forces pumping for long-range transport.",
+      "topicIds": ["physical-constraints-and-biomimicry"],
+      "formulaIds": ["bio1-diffusion-time", "bio1-f-physical-constraints-and-biomimicry-poiseuille-flow"]
+    },
+    {
+      "id": "bio1-q-physical-constraints-and-biomimicry-2",
+      "question": "On a log-log plot of mammalian metabolic rate Y (in W) against body mass M (in kg) two points are marked: a 5.0 g shrew with Y = 0.10 W and a 5000 kg elephant with Y = 3160 W. (a) What is the slope of the line through the two points, and which exponent b of Y = Y0 M^b does it correspond to? (b) What metabolic rate should a 25 kg mammal of the same group have? (c) A biologist claims that large animals are more energy-efficient per kilogram than small ones. Does the plot support the claim? (d) Would the same slope apply to total blood volume? Explain.",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "(a) slope b = ln(3160/0.10)/ln(5000/0.005) = 10.36/13.82 = 0.750, the quarter-power law; (b) Y = 0.10 W x (25/0.005)^0.75 = 59.5 W; (c) no, the plot contradicts the claim: the mass-specific rate falls with size, 0.632 W/kg for the elephant against 20 W/kg for the shrew, so the elephant uses 31.6 times less energy per kilogram; (d) no, blood volume is volumetric and comes out isometric with b = 1.0, so it stays proportional to body mass (0.632 L/kg of blood in this example), while the quarter-power exponent applies to flow rates and metabolic rates.",
+      "solutionSteps": [
+        {"text": "Take logarithms so that the prefactor Y0 cancels; on log-log axes the slope of the line is exactly the exponent b.", "math": "\\ln\\frac{Y_{2}}{Y_{1}} = b\\ln\\frac{M_{2}}{M_{1}} \\quad \\Rightarrow \\quad b = \\frac{\\ln\\left(3160/0.10\\right)}{\\ln\\left(5000/0.005\\right)} = \\frac{10.36}{13.82} = 0.750"},
+        {"text": "Apply the comparison form to the 25 kg animal; the prefactor cancels, so no absolute Y0 is needed.", "math": "\\frac{M_{3}}{M_{1}} = \\frac{25\\ \\mathrm{kg}}{0.005\\ \\mathrm{kg}} = 5000, \\qquad Y_{3} = Y_{1}\\left(\\frac{M_{3}}{M_{1}}\\right)^{0.75} = 0.10\\ \\mathrm{W}\\times5000^{0.75} = 0.10\\ \\mathrm{W}\\times594.6 = 59.5\\ \\mathrm{W}"},
+        {"text": "To test the claim, divide each metabolic rate by the animal's own mass.", "math": "\\frac{Y_{1}}{M_{1}} = \\frac{0.10\\ \\mathrm{W}}{0.005\\ \\mathrm{kg}} = 20\\ \\mathrm{W\\,kg^{-1}}, \\qquad \\frac{Y_{2}}{M_{2}} = \\frac{3160\\ \\mathrm{W}}{5000\\ \\mathrm{kg}} = 0.632\\ \\mathrm{W\\,kg^{-1}}"},
+        {"text": "Dividing the power law by the mass leaves the exponent b - 1, so the mass-specific rate falls with body size.", "math": "\\frac{Y_{2}/M_{2}}{Y_{1}/M_{1}} = \\left(\\frac{M_{2}}{M_{1}}\\right)^{b-1} = \\left(10^{6}\\right)^{-0.25} = 0.0316 \\quad \\Rightarrow \\quad 31.6\\ \\text{times lower}"},
+        {"text": "State the two exponents predicted by the network model (space-filling fractal network, invariant final-level unit size, energy minimised): rates scale with the quarter power, volumes are isometric.", "math": "b_{\\mathrm{flow}} = b_{\\mathrm{metabolic}} = 0.75, \\qquad b_{\\mathrm{volume}} = 1.0"}
+      ],
+      "note": "The trap is reading a mass increase as a linear increase in rate (10^0.75 = 5.6 times per decade, not 7.5 or 10 times), and giving volumes the quarter-power exponent. Check that the slope you read comes out near 0.75 for rates and near 1.0 for volumes.",
+      "topicIds": ["physical-constraints-and-biomimicry"],
+      "formulaIds": ["bio1-f-physical-constraints-and-biomimicry-allometric-law"]
+    },
+    {
+      "id": "bio1-q-physical-constraints-and-biomimicry-3",
+      "question": "A large land animal is approximated by a cube of characteristic side l and mean density rho = 1000 kg/m^3, and it is supported by limbs whose total load-bearing cross-section is A = k l^2 with the dimensionless constant k = 0.020. (a) Write the weight F of the animal in terms of l and the compressive stress sigma = F/A in the limbs. (b) Generalise to limbs whose cross-section scales as A proportional to l^alpha: derive how the limb stress scales with l and give the alpha that makes the stress independent of body size. (c) The limb tissue fails in compression above sigma_max = 50 MPa: with k = 0.020 derive and evaluate the maximum length l_max. (d) Explain why an animal with alpha = 2 is size-limited by gravity while one with alpha = 3 is not, and give two real reasons why the idealized l_max over-predicts the size of actual large mammals.",
+      "type": "Derivation",
+      "difficulty": "hard",
+      "answer": "(a) F = rho g l^3 = 9.81 x 10^3 l^3 N with l in metres, A = 0.020 l^2 m^2, and sigma = F/A = rho g l / k = 4.905 x 10^5 l Pa, so sigma is proportional to l; (b) sigma proportional to l^(3-alpha), so the stress is independent of size only for alpha = 3 (any alpha below 3 leaves a size limit); (c) l_max = k sigma_max / (rho g) = 0.020 x 50 x 10^6 Pa / (1000 kg/m^3 x 9.81 m/s^2) = 1.02 x 10^2 m, about 102 m; (d) with alpha = 2 the stress grows linearly with length and eventually crosses sigma_max, whereas alpha = 3 makes the stress size-independent so gravity alone sets no limit; the idealized value over-predicts because slender long limbs buckle and fatigue rather than failing in pure compression, because only a fraction k of the footprint is actually load-bearing and muscle force (also scaling like l) must additionally move a mass that grows like l^3, and because real allowable stresses under repeated loading are far below 50 MPa.",
+      "solutionSteps": [
+        {"text": "Weight = density times volume times g, with the cube volume l^3.", "math": "F = m g = \\rho l^{3} g = 1000\\ \\mathrm{kg\\,m^{-3}}\\times l^{3}\\times 9.81\\ \\mathrm{m\\,s^{-2}}"},
+        {"text": "Divide by the load-bearing area: one power of l cancels between the l^3 mass and the l^2 area, which is exactly why it is the ratio F/A and not F that limits size.", "math": "\\sigma = \\frac{F}{A} = \\frac{\\rho g l^{3}}{k l^{2}} = \\frac{\\rho g}{k}\\,l = \\frac{1000\\times9.81}{0.020}\\,l = 4.905\\times10^{5}\\ l\\ \\mathrm{Pa}"},
+        {"text": "Generalise the area scaling and set the stress equal to the failure stress to obtain the maximum length.", "math": "\\sigma \\propto \\frac{l^{3}}{l^{\\alpha}} = l^{3-\\alpha}, \\qquad 3-\\alpha = 0 \\Rightarrow \\alpha = 3; \\qquad \\sigma_{\\max} = \\frac{\\rho g}{k} l_{\\max} \\Rightarrow l_{\\max} = \\frac{k\\,\\sigma_{\\max}}{\\rho g} = \\frac{0.020\\times5.0\\times10^{7}\\ \\mathrm{Pa}}{1000\\ \\mathrm{kg\\,m^{-3}}\\times9.81\\ \\mathrm{m\\,s^{-2}}} = 1.02\\times10^{2}\\ \\mathrm{m}"},
+        {"text": "Interpret the two cases and the gap to reality.", "math": "\\alpha = 2:\\ \\sigma \\propto l \\Rightarrow \\text{hard limit at}\\ l_{\\max} = 102\\ \\mathrm{m}; \\qquad \\alpha = 3:\\ \\sigma = \\text{const}, \\ \\text{no gravity limit}"}
+      ],
+      "note": "The trap is quoting F proportional to l^3 but forgetting the cross-section grows only as l^2: it is the ratio F/A, which scales as l, that limits size, and a size limit is meaningless without a material strength to compare against.",
+      "topicIds": ["physical-constraints-and-biomimicry"],
+      "formulaIds": ["bio1-f-physical-constraints-and-biomimicry-size-limit-scaling"]
+    },
+    {
+      "id": "bio1-q-physical-constraints-and-biomimicry-4",
+      "question": "A bioengineer is designing a portable field sensor that must detect the physical environment around it. (a) Name the five classes of physical signal that living systems can detect and give one transduction mechanism for each. (b) Explain the difference between top-down and bottom-up engineering, give one example of each, and give the lecture's one-line definition of self-assembly. (c) In two or three sentences, contrast how evolution reaches a new function with how an engineer reaches one.",
+      "type": "Explanation",
+      "difficulty": "medium",
+      "answer": "(a) electromagnetic radiation (light): photoreceptors with a retinal/rhodopsin-like chromophore; pressure variations (sound): hair-cell mechanotransduction in the cochlea; electric fields: ion channels responding to transmembrane voltage; magnetic fields: the radical-pair reaction, alternatively magnetite crystals in a bird's beak; chemical gradients: chemotaxis, a membrane responding to osmolarity and transmembrane voltage; temperature changes: heat-sensitive ion-channel proteins (TRP channels; David Julius, Nobel Prize in Chemistry 2021). (b) Top-down: an external controller specifies the structure, the design lives in the machine and its blueprint, and the inputs are energy, a blueprint and a skilled operator (e.g. a desktop 3D printer). Bottom-up: no external control, the structure emerges from local interactions, the design lives in molecular properties, and the inputs are energy and building blocks (e.g. a self-assembling cell colony or a self-organising cytoskeleton). Self-assembly = no requirement of external control; structures are encoded in molecular properties. (c) Evolution is a blind, tinkering random walk on a fitness landscape: variation plus selection, no foresight and no design brief, improvements appearing as by-products; an engineer first understands the system completely and only then modifies it, so the engineer can predict the outcome.",
+      "solutionSteps": [
+        {"text": "List the five classes of physical signal and pair each with the element that does the transduction.", "math": "5\\ \\text{classes: EM radiation, pressure, E/M fields, chemical gradients, temperature}"},
+        {"text": "For each engineering route give the controller, the place where the design lives, and the inputs.", "math": "\\text{top-down: energy + blueprint + operator} \\qquad \\text{bottom-up: energy + building blocks}"},
+        {"text": "Write the self-assembly sentence, then contrast blind variation plus selection with deliberate design.", "math": "\\text{evolution: random walk on a fitness landscape} \\neq \\text{engineering: full understanding first}"}
+      ],
+      "note": "The trap is naming the five signal classes without a mechanism for each, or describing evolution as goal-directed or designed - it is blind variation plus selection, while engineering is deliberate and predictive. Quote the self-assembly sentence rather than paraphrasing it.",
+      "topicIds": ["physical-constraints-and-biomimicry"]
+    }
+  ]
+}

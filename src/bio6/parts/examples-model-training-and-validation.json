@@ -1,0 +1,200 @@
+{
+  "examples": [
+    {
+      "id": "bio6-e-model-training-and-validation-1",
+      "category": "Computing the training loss and taking a gradient-descent step",
+      "title": "Training loss and one weight update for a DNA-binding model",
+      "difficulty": "easy",
+      "prompt": "A recurrent network predicts a dimensionless transcription-factor binding score in [0,1] for four DNA sequences. The measured ChIP-seq scores are y = 0.80, 0.45, 0.92, 0.61 (dimensionless) and the model's predictions on the same (training) sequences are f(x) = 0.72, 0.55, 0.80, 0.58 (dimensionless). (a) Compute the training loss (mean squared error) and the RMSE. (b) Take one gradient-descent step on the two output-layer weights: the gradient of the loss with respect to the weights is (0.0240, -0.0150) per unit weight, the learning rate is eta = 0.05, and the current weights are (0.80, 0.60). (c) What changes if eta is 5.0 instead of 0.05?",
+      "given": [
+        "Measured binding scores y: 0.80, 0.45, 0.92, 0.61 (dimensionless, in [0,1])",
+        "Model predictions on the same four training sequences: 0.72, 0.55, 0.80, 0.58 (dimensionless)",
+        "Number of training samples N = 4 (count)",
+        "Gradient of the loss with respect to the two weights: (0.0240, -0.0150) (per unit weight, dimensionless)",
+        "Learning rate eta = 0.05 (dimensionless)",
+        "Current weights theta_t = (0.80, 0.60) (dimensionless)"
+      ],
+      "recognise": "The question hands you measured values and model predictions for the same points and asks for a 'loss', 'error', 'MSE' or 'RMSE'; or it gives a gradient and a learning rate and asks for the updated weights.",
+      "concepts": [
+        "Supervised learning minimises prediction error: the loss is the mean squared residual over the training set",
+        "RMSE is the square root of the MSE and carries the units of the target",
+        "Gradient descent moves the weights opposite the gradient, scaled by the learning rate",
+        "A too-large learning rate overshoots the minimum and settles on a higher plateau"
+      ],
+      "steps": [
+        {
+          "text": "Take the residuals, measured minus predicted, for each of the four training points.",
+          "math": "y_i - f_{\\theta}(x_i) = 0.80 - 0.72 = 0.08,\\; 0.45 - 0.55 = -0.10,\\; 0.92 - 0.80 = 0.12,\\; 0.61 - 0.58 = 0.03"
+        },
+        {
+          "text": "Square each residual and add them up (sum of squared errors).",
+          "math": "0.08^{2} + (-0.10)^{2} + 0.12^{2} + 0.03^{2} = 0.0064 + 0.0100 + 0.0144 + 0.0009 = 0.0317"
+        },
+        {
+          "text": "Average over the N = 4 training points: this is the objective the optimiser minimises.",
+          "math": "\\mathcal{L}(\\theta) = \\frac{1}{N}\\sum_{i=1}^{N}\\left(y_i - f_{\\theta}(x_i)\\right)^{2} = \\frac{0.0317}{4} = 0.007925"
+        },
+        {
+          "text": "Take the square root to get an error in the units of the score, so it can be compared with the individual residuals.",
+          "math": "\\mathrm{RMSE} = \\sqrt{0.007925} = 0.0890"
+        },
+        {
+          "text": "One gradient-descent step: subtract the learning-rate-scaled gradient from each weight. The second gradient component is negative, so that weight increases.",
+          "math": "\\theta_{t+1} = \\theta_t - \\eta\\,\\nabla_{\\theta}\\mathcal{L}(\\theta_t) = (0.80, 0.60) - 0.05\\,(0.0240, -0.0150) = (0.7988, 0.60075)"
+        },
+        {
+          "text": "With eta = 5.0 the step is 100 times longer: 0.12 in a weight whose sensible correction is of order 0.0012. The update overshoots the minimum and oscillates around it, the 'Too high' plateau of panel e.",
+          "math": "\\Delta w_1 = 5.0 \\times 0.0240 = 0.12,\\; w_1 = 0.80 - 0.12 = 0.68,\\; \\Delta w_1 = 100 \\times 0.0012"
+        }
+      ],
+      "answer": "Training loss L = 0.0079 (MSE, dimensionless) and RMSE = 0.089 (binding-score units); one gradient step with eta = 0.05 moves the weights from (0.80, 0.60) to (0.7988, 0.60075). With eta = 5.0 the first weight would be driven to 0.68, a 100-fold longer step that overshoots the minimum.",
+      "units": "dimensionless (MSE on a dimensionless score); RMSE in dimensionless binding-score units (in [0,1])",
+      "verification": [
+        "Back-substitution: 0.0064 + 0.0100 + 0.0144 + 0.0009 = 0.0317 and 0.0317/4 = 0.007925, so sqrt(0.007925) = 0.0890 reproduces the reported RMSE; and 0.80 - 0.05 x 0.0240 = 0.7988, 0.60 - 0.05 x (-0.0150) = 0.60075.",
+        "Sanity: the residuals are 0.03 to 0.12, so the RMSE of 0.089 must lie inside that range - it does - and it is about 9 % of the [0,1] score range.",
+        "Dimension check: the loss is a mean of squared dimensionless scores, so it is dimensionless; the square root restores the units of the score."
+      ],
+      "commonMistakes": [
+        "Reporting the training loss as the model's accuracy: it only shows the optimiser worked; the honest estimate comes from held-out test data.",
+        "Forgetting the 1/N factor and reporting 0.0317 as the loss.",
+        "Quoting RMSE where the slide's loss is MSE (0.089 versus 0.0079).",
+        "Adding the gradient instead of subtracting it, or dropping the negative sign on the second weight; or raising eta to 5.0 and believing the loss will fall faster."
+      ],
+      "alternatives": [
+        "Check the MSE with the variance identity instead of the residuals: sum (y_i - y_bar)^2 + sum (f_i - f_bar)^2 - 2 sum (y_i - y_bar)(f_i - f_bar) + N(y_bar - f_bar)^2 = 0.1289 + 0.041675 - 2(0.07155) + 4(0.0325)^2 = 0.0317.",
+        "Read the gradient backwards from the step: grad L = -(theta_t - theta_{t+1})/eta = (0.0240, -0.0150), the same vector."
+      ],
+      "topicIds": ["model-training-and-validation"],
+      "formulaIds": ["bio6-f-model-training-and-validation-training-loss"]
+    },
+    {
+      "id": "bio6-e-model-training-and-validation-2",
+      "category": "Cross-validation for model selection",
+      "title": "Five-fold cross-validation to choose between two solubility models",
+      "difficulty": "medium",
+      "prompt": "A group has 500 measured small molecules with aqueous solubility expressed as log10 S (S in mol/L, so the target is in dimensionless log10 units). They hold out 100 of them (20 %) as a test set and cut the remaining 400 into 5 equal folds for cross-validation. Ridge regression on 20 fingerprint features gives per-fold validation MSEs of 0.52, 0.48, 0.61, 0.55 and 0.49 (log10 units squared); gradient boosting on the same features gives 0.61, 0.58, 0.66, 0.63 and 0.60 (log10 units squared). (a) How many molecules does each fold's model train on? (b) Compute the mean cross-validation error of both models and the fold-to-fold spread of the better one. (c) Which model do you ship, and what does its cross-validation error mean as an error in actual solubility? (d) Which data set gives the final, honest performance estimate of the shipped model, and why is the cross-validation error not that estimate?",
+      "given": [
+        "Total labelled molecules: 500 (count)",
+        "Test set: 20 % = 100 molecules (count); remaining training pool: 400 molecules (count)",
+        "Number of folds K = 5 (count)",
+        "Ridge regression per-fold validation MSEs: 0.52, 0.48, 0.61, 0.55, 0.49 (log10 units squared)",
+        "Gradient-boosting per-fold validation MSEs: 0.61, 0.58, 0.66, 0.63, 0.60 (log10 units squared)",
+        "Target: log10 of solubility in mol/L (dimensionless log10 units)"
+      ],
+      "recognise": "The question mentions folds, a held-out test block, 'average validation error' or 'which setting do I keep', and asks you to choose between models or hyper-parameter settings on that average.",
+      "concepts": [
+        "k-fold cross-validation averages the out-of-fold errors of K models into one comparison number",
+        "The test block stays outside the folds; cross-validation estimates model-selection performance, not final generalisation",
+        "The fold-to-fold spread tells you whether a ranking between two models is real or noise",
+        "With few labels, the more flexible model can lose out of fold: it fits training noise"
+      ],
+      "steps": [
+        {
+          "text": "Split the training pool into equal folds; each fold validates one model trained on the other four.",
+          "math": "N_{\\mathrm{fold}} = \\frac{400}{5} = 80,\\; N_{\\mathrm{train},k} = 4 \\times 80 = 320,\\; 400 + 100 = 500"
+        },
+        {
+          "text": "Average the five fold errors of ridge regression.",
+          "math": "\\bar{E}_{\\mathrm{CV}}^{\\mathrm{ridge}} = \\frac{1}{5}\\sum_{k=1}^{5} E_k = \\frac{0.52 + 0.48 + 0.61 + 0.55 + 0.49}{5} = \\frac{2.65}{5} = 0.530"
+        },
+        {
+          "text": "Average the five fold errors of gradient boosting the same way.",
+          "math": "\\bar{E}_{\\mathrm{CV}}^{\\mathrm{gb}} = \\frac{0.61 + 0.58 + 0.66 + 0.63 + 0.60}{5} = \\frac{3.08}{5} = 0.616"
+        },
+        {
+          "text": "Quantify how stable the better estimate is: the fold-to-fold standard deviation of the ridge errors (divide the sum of squared deviations by K - 1 = 4).",
+          "math": "s_{\\mathrm{ridge}} = \\sqrt{\\frac{(-0.01)^{2} + (-0.05)^{2} + 0.08^{2} + 0.02^{2} + (-0.04)^{2}}{4}} = \\sqrt{\\frac{0.0110}{4}} = 0.052"
+        },
+        {
+          "text": "Compare: the lower mean CV error wins, and the difference must be larger than the fold-to-fold spread for the ranking to be meaningful.",
+          "math": "\\bar{E}_{\\mathrm{CV}}^{\\mathrm{ridge}} = 0.530 < \\bar{E}_{\\mathrm{CV}}^{\\mathrm{gb}} = 0.616,\\; \\Delta = 0.086 > s_{\\mathrm{ridge}} = 0.052"
+        },
+        {
+          "text": "Turn the MSE into an error in the target's own units and then into a multiplicative error in solubility, since the target is a logarithm.",
+          "math": "\\mathrm{RMSE}_{\\mathrm{ridge}} = \\sqrt{0.530} = 0.728\\; \\Rightarrow\\; 10^{0.728} = 5.3,\\; \\mathrm{RMSE}_{\\mathrm{gb}} = \\sqrt{0.616} = 0.785\\; \\Rightarrow\\; 10^{0.785} = 6.1"
+        }
+      ],
+      "answer": "Ship ridge regression: its 5-fold CV error is 0.530 +/- 0.052 (log10 units squared), i.e. an RMSE of 0.728 log10 units, a factor of about 5.3 in solubility; gradient boosting gives 0.616 +/- 0.030 (RMSE 0.785, about 6.1-fold). Each fold's model trains on 320 molecules, and the final honest estimate must come from the 100 held-out test molecules.",
+      "units": "(log10 units)^2 for the MSE and its spread; log10 units for the RMSE (dimensionless, since the target is log10 of a mol/L solubility)",
+      "verification": [
+        "Back-substitution: 0.52 + 0.48 + 0.61 + 0.55 + 0.49 = 2.65 and 2.65/5 = 0.530; the paired per-fold differences (ridge minus boosting) -0.09, -0.10, -0.05, -0.08, -0.11 average to -0.086, the same as 0.530 - 0.616, and ridge wins in all five folds.",
+        "Counting check: 5 folds x 80 = 400 training molecules plus 100 test = 500, so every training molecule is validated exactly once and no test molecule is ever validated.",
+        "Biological benchmark: an RMSE of 0.728 log10 units is a factor of 10^0.728 = 5.3 in solubility; since log10 S spans roughly 6 decades, that is about 12 % of the range, plausible for a fingerprint model with only 500 labels and worse for the more flexible model."
+      ],
+      "commonMistakes": [
+        "Folding the 100 test molecules into the cross-validation: the test block must stay outside the folds or it stops being a test set.",
+        "Dividing the sum of the fold errors by 4 or by 80 instead of by K = 5.",
+        "Quoting a single fold (say 0.61) as the cross-validation error; one fold uses one fifth of the data.",
+        "Assuming the more flexible model must win because it fits the training data better, or reporting the CV error as the final performance estimate."
+      ],
+      "alternatives": [
+        "Paired per-fold comparison as above: the difference of means equals the mean of the differences, and it is negative in all five folds.",
+        "Pooled error instead of per-fold means: because all folds hold 80 molecules, the pooled MSE equals the mean of the fold MSEs, 0.530."
+      ],
+      "topicIds": ["model-training-and-validation"],
+      "formulaIds": ["bio6-f-model-training-and-validation-cross-validation-error"]
+    },
+    {
+      "id": "bio6-e-model-training-and-validation-3",
+      "category": "Early stopping and the generalisation gap",
+      "title": "When to stop training a binding-energy network",
+      "difficulty": "medium",
+      "prompt": "A graph network is trained to predict protein-ligand binding free energies. The target y is the binding free energy in kcal/mol, so the mean squared error has units of (kcal/mol)^2. After each epoch the training and validation losses are recorded: epoch 5: train 1.60, val 1.75; epoch 10: train 0.95, val 1.15; epoch 15: train 0.60, val 0.72; epoch 20: train 0.38, val 0.55; epoch 25: train 0.24, val 0.62; epoch 30: train 0.15, val 0.84 (all losses in (kcal/mol)^2). (a) At which epoch should training stop, and what is the generalisation gap there? (b) Convert the validation loss at that epoch and at epoch 30 into an RMS error in kcal/mol. (c) The code uses a patience rule with tolerance tau = 0.05 (kcal/mol)^2: it stops when the validation loss exceeds the best value seen so far plus tau, keeping the weights of the best epoch. When does it stop, and which weights are kept?",
+      "given": [
+        "Training losses at epochs 5, 10, 15, 20, 25, 30: 1.60, 0.95, 0.60, 0.38, 0.24, 0.15 (kcal/mol)^2",
+        "Validation losses at epochs 5, 10, 15, 20, 25, 30: 1.75, 1.15, 0.72, 0.55, 0.62, 0.84 (kcal/mol)^2",
+        "Target: binding free energy in kcal/mol",
+        "Patience tolerance tau = 0.05 (kcal/mol)^2",
+        "Loss type: mean squared error over the training and validation sets"
+      ],
+      "recognise": "The question gives training and validation losses per epoch and asks when to stop, which epoch the dashed line marks, or whether the model is overfitting - the panel f situation.",
+      "concepts": [
+        "The stopping epoch is the argmin of the validation loss, chosen on the validation set, never on the test set",
+        "The generalisation gap is validation loss minus training loss and widens once the model starts fitting noise",
+        "A falling training loss alone cannot locate the minimum; it falls monotonically in every run",
+        "RMSE is the square root of the loss and restores the units of the target"
+      ],
+      "steps": [
+        {
+          "text": "Scan the validation losses for their minimum: 1.75, 1.15, 0.72, 0.55, 0.62, 0.84 - the smallest is 0.55 at epoch 20, so that is where the dashed line of panel f sits.",
+          "math": "t^{*} = \\arg\\min_{t}\\,\\mathcal{L}_{\\mathrm{val}}(t) = 20,\\; \\mathcal{L}_{\\mathrm{val}}(20) = 0.55\\; (\\mathrm{kcal/mol})^{2}"
+        },
+        {
+          "text": "Compute the generalisation gap at that epoch: validation loss minus training loss.",
+          "math": "\\mathrm{Gap}(20) = \\mathcal{L}_{\\mathrm{val}}(20) - \\mathcal{L}_{\\mathrm{train}}(20) = 0.55 - 0.38 = 0.17\\; (\\mathrm{kcal/mol})^{2}"
+        },
+        {
+          "text": "Show how the gap grows afterwards while the training loss keeps falling: this is the overfitting signature.",
+          "math": "\\mathrm{Gap}(25) = 0.62 - 0.24 = 0.38,\\; \\mathrm{Gap}(30) = 0.84 - 0.15 = 0.69"
+        },
+        {
+          "text": "Square-root the losses to express the error in kcal/mol, the units of the target.",
+          "math": "\\mathrm{RMSE}(20) = \\sqrt{0.55} = 0.742\\,\\mathrm{kcal/mol},\\; \\mathrm{RMSE}(30) = \\sqrt{0.84} = 0.917\\,\\mathrm{kcal/mol}"
+        },
+        {
+          "text": "Apply the patience rule: the threshold is the best validation loss so far plus tau; the first epoch strictly above it ends training, but the best checkpoint is the one that is kept.",
+          "math": "\\mathcal{L}_{\\mathrm{val}}(t_{\\min}) + \\tau = 0.55 + 0.05 = 0.60,\\; \\mathcal{L}_{\\mathrm{val}}(25) = 0.62 > 0.60 \\; \\Rightarrow\\; t_{\\mathrm{stop}} = 25,\\; \\text{keep } t^{*} = 20"
+        }
+      ],
+      "answer": "Stop at epoch 20 (t* = 20): the validation loss is 0.55 (kcal/mol)^2, the generalisation gap there is 0.17 (kcal/mol)^2, and the validation RMSE is 0.74 kcal/mol. By epoch 30 the gap has grown to 0.69 (kcal/mol)^2 (RMSE 0.92 kcal/mol) while the training loss kept falling. With tau = 0.05 the patience rule ends training at epoch 25 but keeps the epoch-20 weights.",
+      "units": "(kcal/mol)^2 for the losses and the generalisation gap; kcal/mol for the RMSE",
+      "verification": [
+        "Back-substitution: 0.55 - 0.38 = 0.17 reproduces the gap at epoch 20, and sqrt(0.55) = 0.7416 rounds to the 0.74 kcal/mol quoted.",
+        "Units multiply out: the loss is a mean of squared kcal/mol values, so it carries (kcal/mol)^2 and its square root carries kcal/mol - the RMS error is in the units of the target.",
+        "Biological benchmark: at 298 K, RT = 0.592 kcal/mol, so a 0.74 kcal/mol error is exp(0.74/0.592) = exp(1.25) = 3.5-fold in binding affinity, a plausible-to-large error for a docking-based model; and the pattern (training loss falling 1.60 to 0.15 while validation loss rises 0.55 to 0.84 after epoch 20) is exactly the panel f overfitting signature."
+      ],
+      "commonMistakes": [
+        "Stopping when the training loss flattens (it flattens in every run) or running to the last epoch because the training loss is still improving.",
+        "Choosing the stopping epoch on the test set, which destroys the honest generalisation estimate.",
+        "Reporting 0.55 or 0.17 as if they were kcal/mol; the loss and the gap are in (kcal/mol)^2 and must be square-rooted.",
+        "Getting the gap sign wrong by computing train minus val, which is negative."
+      ],
+      "alternatives": [
+        "Locate the minimum with RMSE instead of MSE - the square root is monotone so the argmin is unchanged: 0.849 kcal/mol at epoch 15, 0.742 at epoch 20, 0.787 at epoch 25.",
+        "Use the patience rule to decide when to end training (epoch 25) and keep the epoch-20 checkpoint; the moment training stops and the weights that are shipped are different things."
+      ],
+      "topicIds": ["model-training-and-validation"],
+      "formulaIds": ["bio6-f-model-training-and-validation-early-stopping-gap"]
+    }
+  ]
+}

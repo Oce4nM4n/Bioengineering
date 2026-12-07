@@ -1,0 +1,403 @@
+[
+  {
+    "id": "ai-in-biology-framing",
+    "title": "Why AI in biology: from discovery to engineering",
+    "priority": "medium",
+    "summary": "Biology as an extreme-scale information problem (DNA as a 3-billion-character codebase), the thesis that AI turns biology into an engineering discipline, and the AI-in-Biosciences map of 3 capabilities, 4 application domains and 7 PROTEIN embedding tasks.",
+    "prerequisites": [],
+    "sources": [
+      "s-01.md",
+      "s-02.md",
+      "s-08.md"
+    ],
+    "absorbs": [
+      "Module framing: AI turns biology into an engineering discipline",
+      "AI in Biosciences: applications map and the PROTEIN embedding pipeline"
+    ],
+    "evidence": "2 of the 14 live polls (P01, P02 on AI in biology and its relevance) touch it; no exam-list item, so medium.",
+    "formulaIds": [
+      "bio6-f-ai-in-biology-framing-genome-information",
+      "bio6-f-ai-in-biology-framing-sequence-space"
+    ],
+    "exampleIds": [
+      "bio6-e-ai-in-biology-framing-1",
+      "bio6-e-ai-in-biology-framing-2",
+      "bio6-e-ai-in-biology-framing-3"
+    ],
+    "calculatorIds": [
+      "genome-information-calculator",
+      "structure-score-calculator"
+    ],
+    "simIds": [],
+    "examIds": [
+      "bio6-q-ai-in-biology-framing-1",
+      "bio6-q-ai-in-biology-framing-2",
+      "bio6-q-ai-in-biology-framing-3",
+      "bio6-q-ai-in-biology-framing-4"
+    ]
+  },
+  {
+    "id": "omics-and-big-data",
+    "title": "Omics, multiomics and why biology is big data",
+    "priority": "high",
+    "summary": "The omics families (genomics, proteomics, transcriptomics, epigenomics, metabolomics, metagenomics, pharmaco-genomics, multiomics), genomics success stories (human genome, SARS-CoV-2), integration of compound-gene-function-cell-disease data into predictive biology, and why heterogeneity and multimodality matter more than dataset size.",
+    "prerequisites": [
+      "ai-in-biology-framing"
+    ],
+    "sources": [
+      "s-02.md",
+      "s-03.md",
+      "s-04.md",
+      "s-05.md",
+      "s-18.md"
+    ],
+    "absorbs": [
+      "Big data in biology: omics taxonomy and genomics success stories",
+      "Multiomics: from data integration to predictive biology",
+      "Why biology is a big-data science: heterogeneity, multimodality, stochasticity",
+      "DNA as a language: genome scale and the cell",
+      "AlphaGenome: reading regulatory DNA"
+    ],
+    "evidence": "Exam items E2 (proteomics/omics) and E4 (big data for protein-protein interaction studies) plus polls P03, P04 - 4 items; exam-analysis concept frequency: omics n=3, big data in biology n=3.",
+    "formulaIds": [
+      "bio6-f-omics-and-big-data-shannon-entropy",
+      "bio6-f-omics-and-big-data-standard-error-scaling",
+      "bio6-f-omics-and-big-data-multiomics-factorisation"
+    ],
+    "exampleIds": [
+      "bio6-e-omics-and-big-data-1",
+      "bio6-e-omics-and-big-data-2",
+      "bio6-e-omics-and-big-data-3"
+    ],
+    "calculatorIds": [
+      "genome-information-calculator"
+    ],
+    "simIds": [],
+    "examIds": [
+      "bio6-q-omics-and-big-data-1",
+      "bio6-q-omics-and-big-data-2",
+      "bio6-q-omics-and-big-data-3",
+      "bio6-q-omics-and-big-data-4"
+    ]
+  },
+  {
+    "id": "ml-foundations-and-methods",
+    "title": "AI, ML and DL: taxonomy and classical methods",
+    "priority": "high",
+    "summary": "AI, ML and DL as nested sets, the supervised/unsupervised/RL taxonomy, a decision tree for choosing a method, and classical biomedical methods (regression, SVM, gradient boosting, PCA, clustering) plus an 11-algorithm table over 2 paradigms.",
+    "prerequisites": [
+      "ai-in-biology-framing"
+    ],
+    "sources": [
+      "s-05.md",
+      "s-06.md"
+    ],
+    "absorbs": [
+      "AI foundations: definitions, taxonomy, and choosing a method",
+      "Classical ML methods and their biomedical uses"
+    ],
+    "evidence": "Exam items E8 (AI contains ML contains DL), E9 (transfer learning and fine-tuning for protein prediction), E11 (learning paradigms), E12 (neural networks within ML) and poll P08 - 5 items; E8 and E11 ask students to compare two taxonomies, and E9 asks for the advantage of transfer learning, a method the slides never introduce.",
+    "formulaIds": [
+      "bio6-f-ml-foundations-and-methods-ols-least-squares",
+      "bio6-f-ml-foundations-and-methods-soft-margin-svm"
+    ],
+    "exampleIds": [
+      "bio6-e-ml-foundations-and-methods-1",
+      "bio6-e-ml-foundations-and-methods-2",
+      "bio6-e-ml-foundations-and-methods-3"
+    ],
+    "calculatorIds": [
+      "least-squares-fit-calculator"
+    ],
+    "simIds": [
+      "overfitting-lab-sim"
+    ],
+    "examIds": [
+      "bio6-q-ml-foundations-and-methods-1",
+      "bio6-q-ml-foundations-and-methods-2",
+      "bio6-q-ml-foundations-and-methods-3",
+      "bio6-q-ml-foundations-and-methods-4"
+    ]
+  },
+  {
+    "id": "model-training-and-validation",
+    "title": "Training, validation and why biology is hard for AI",
+    "priority": "high",
+    "summary": "Train/validation/test splitting, k-fold cross-validation (5 folds plus 1 held-out test block), one-hot vs continuous encoding, underfit/good-fit/overfit, learning rate, early stopping, plus 5 reasons biology is hard for AI and 10 deep-learning rules.",
+    "prerequisites": [
+      "ml-foundations-and-methods"
+    ],
+    "sources": [
+      "s-06.md",
+      "s-07.md",
+      "s-08.md"
+    ],
+    "absorbs": [
+      "Training and validating ML models",
+      "Why biology is hard for AI, and ten rules for deep learning in biology"
+    ],
+    "evidence": "Exam items E13 (overfitting) and E14 (train/val/test split and cross-validation) plus polls P05, P06, P09 - 5 items; overfitting/generalisation is n=2 in the exam concept-frequency table.",
+    "formulaIds": [
+      "bio6-f-model-training-and-validation-training-loss",
+      "bio6-f-model-training-and-validation-cross-validation-error",
+      "bio6-f-model-training-and-validation-early-stopping-gap"
+    ],
+    "exampleIds": [
+      "bio6-e-model-training-and-validation-1",
+      "bio6-e-model-training-and-validation-2",
+      "bio6-e-model-training-and-validation-3"
+    ],
+    "calculatorIds": [
+      "least-squares-fit-calculator"
+    ],
+    "simIds": [
+      "overfitting-lab-sim"
+    ],
+    "examIds": [
+      "bio6-q-model-training-and-validation-1",
+      "bio6-q-model-training-and-validation-2",
+      "bio6-q-model-training-and-validation-3",
+      "bio6-q-model-training-and-validation-4"
+    ]
+  },
+  {
+    "id": "neural-networks-for-biology",
+    "title": "Neural network architectures for biological data",
+    "priority": "high",
+    "summary": "MLP, CNN, RNN, graph convolutional network and autoencoder, each with input, hidden and output layers and a biological task: toxicity from molecular properties, microscopy, DNA-sequence binding, protein and PPI graphs, sequence compression.",
+    "prerequisites": [
+      "ml-foundations-and-methods",
+      "model-training-and-validation"
+    ],
+    "sources": [
+      "s-06.md"
+    ],
+    "absorbs": [
+      "Neural network architectures used in biology"
+    ],
+    "evidence": "Exam items E3 (neural nets for structure prediction), E7 (sequence pattern recognition), E12 (neural nets in ML) and poll P07 - 4 items; neural networks is n=3 in the concept-frequency table.",
+    "formulaIds": [
+      "bio6-f-neural-networks-for-biology-mlp-forward-pass-softmax",
+      "bio6-f-neural-networks-for-biology-cnn-convolution-weight-sharing",
+      "bio6-f-neural-networks-for-biology-autoencoder-reconstruction-error"
+    ],
+    "exampleIds": [
+      "bio6-e-neural-networks-for-biology-1",
+      "bio6-e-neural-networks-for-biology-2",
+      "bio6-e-neural-networks-for-biology-3"
+    ],
+    "calculatorIds": [
+      "attention-calculator"
+    ],
+    "simIds": [
+      "overfitting-lab-sim"
+    ],
+    "examIds": [
+      "bio6-q-neural-networks-for-biology-1",
+      "bio6-q-neural-networks-for-biology-2",
+      "bio6-q-neural-networks-for-biology-3"
+    ]
+  },
+  {
+    "id": "protein-structure-prediction",
+    "title": "From sequence to structure: AlphaFold and the CASP benchmark",
+    "priority": "high",
+    "summary": "Protein primer (4 levels of organisation, structure determines function), codon table (64 codons, 3 STOP, AUG start), CASP7-CASP14 median free-modelling accuracy on the GDT 0-100 scale, the AlphaFold and AlphaFold2 step changes, and reading AlphaFold DB output via pLDDT and PAE.",
+    "prerequisites": [
+      "neural-networks-for-biology"
+    ],
+    "sources": [
+      "s-09.md",
+      "s-10.md",
+      "s-11.md",
+      "s-12.md"
+    ],
+    "absorbs": [
+      "Protein biology primer: shape, diversity, function, structure levels",
+      "Protein structure prediction: CASP benchmark, AlphaFold, AlphaFold2",
+      "The genetic code as a codon lookup table",
+      "AlphaFold at scale and reading its output",
+      "In-class polls: why folding was hard, what AlphaFold means, what a structure enables, why transformers fit sequences"
+    ],
+    "evidence": "Exam items E1, E3, E5 (structure databases PDB/AFDB), E6 (folding search space) plus polls P10, P11, P12 - 7 items, the largest exam cluster; concept frequency: structure prediction/AlphaFold n=3, folding challenge n=2. E9 (transfer learning) asks for the advantage of the method in protein prediction; the method itself is taught under ML foundations and methods and its application here.",
+    "formulaIds": [
+      "bio6-f-protein-structure-prediction-gdt-score",
+      "bio6-f-protein-structure-prediction-sequence-and-conformation-space"
+    ],
+    "exampleIds": [
+      "bio6-e-protein-structure-prediction-1",
+      "bio6-e-protein-structure-prediction-2",
+      "bio6-e-protein-structure-prediction-3"
+    ],
+    "calculatorIds": [
+      "structure-score-calculator"
+    ],
+    "simIds": [],
+    "examIds": [
+      "bio6-q-protein-structure-prediction-1",
+      "bio6-q-protein-structure-prediction-2",
+      "bio6-q-protein-structure-prediction-3",
+      "bio6-q-protein-structure-prediction-4"
+    ]
+  },
+  {
+    "id": "transformers-and-attention",
+    "title": "Transformers and the role of attention",
+    "priority": "medium",
+    "summary": "The 'Attention Is All You Need' encoder-decoder stack: embedding plus positional encoding, repeated multi-head attention / Add & Norm / feed-forward blocks, decoder cross-attention over encoder keys and values, a linear-softmax head, and why self-attention suits protein sequences.",
+    "prerequisites": [
+      "neural-networks-for-biology"
+    ],
+    "sources": [
+      "s-10.md"
+    ],
+    "absorbs": [
+      "Transformers and attention"
+    ],
+    "evidence": "Exam item E15 (role of attention in Transformers) and poll P13 (why transformers suit protein sequences) - 2 items, both naming attention; attention/Transformers is n=2 in the concept-frequency table.",
+    "formulaIds": [
+      "bio6-f-transformers-and-attention-scaled-dot-product",
+      "bio6-f-transformers-and-attention-multi-head",
+      "bio6-f-transformers-and-attention-positional-encoding"
+    ],
+    "exampleIds": [
+      "bio6-e-transformers-and-attention-1",
+      "bio6-e-transformers-and-attention-2",
+      "bio6-e-transformers-and-attention-3"
+    ],
+    "calculatorIds": [
+      "attention-calculator"
+    ],
+    "simIds": [],
+    "examIds": [
+      "bio6-q-transformers-and-attention-1",
+      "bio6-q-transformers-and-attention-2",
+      "bio6-q-transformers-and-attention-3",
+      "bio6-q-transformers-and-attention-4"
+    ]
+  },
+  {
+    "id": "diffusion-and-generative-models",
+    "title": "Denoising diffusion and generative design",
+    "priority": "medium",
+    "summary": "Generative image AI as a denoising chain from RGB static, then RFdiffusion: forward noising from N(0,1) through X1-X5, reverse generative steps back to X0, RoseTTAFold self-conditioning, and four conditioning regimes (unconditional, oligomers, binders, motif scaffolding).",
+    "prerequisites": [
+      "neural-networks-for-biology",
+      "protein-structure-prediction"
+    ],
+    "sources": [
+      "s-13.md",
+      "s-14.md"
+    ],
+    "absorbs": [
+      "Generative image AI and the denoising-diffusion idea",
+      "RFdiffusion: coupling structure prediction to generative diffusion"
+    ],
+    "evidence": "Named once in the exam list (E16, how a denoising diffusion model operates) and by no poll; exam-analysis lists RFdiffusion and de novo design as zero coverage, so medium.",
+    "formulaIds": [
+      "bio6-f-diffusion-and-generative-models-forward-diffusion",
+      "bio6-f-diffusion-and-generative-models-reverse-step"
+    ],
+    "exampleIds": [
+      "bio6-e-diffusion-and-generative-models-1",
+      "bio6-e-diffusion-and-generative-models-2",
+      "bio6-e-diffusion-and-generative-models-3"
+    ],
+    "calculatorIds": [],
+    "simIds": [],
+    "examIds": [
+      "bio6-q-diffusion-and-generative-models-1",
+      "bio6-q-diffusion-and-generative-models-2",
+      "bio6-q-diffusion-and-generative-models-3",
+      "bio6-q-diffusion-and-generative-models-4"
+    ]
+  },
+  {
+    "id": "de-novo-design-and-therapeutics",
+    "title": "De novo protein design and its translation to therapeutics",
+    "priority": "low",
+    "summary": "The 2024 Chemistry Nobel and the RFdiffusion Nature paper, hybridoma vs Mimibinder (6 months vs 1 month), the global snakebite burden (1.8-2.7 million envenomings per year), venom binders (SHRT 100 %, LNG 100/100/60/80 %), pMHC design and CAR-T against melanoma, the closed-loop pipeline and DTU's industry projects.",
+    "prerequisites": [
+      "protein-structure-prediction",
+      "diffusion-and-generative-models"
+    ],
+    "sources": [
+      "s-14.md",
+      "s-15.md",
+      "s-16.md",
+      "s-17.md",
+      "s-18.md"
+    ],
+    "absorbs": [
+      "The 2024 Nobel Prize in Chemistry and the rise of de novo protein design",
+      "De novo design accelerating therapeutic discovery",
+      "The global snakebite burden",
+      "De novo binders against snake venom toxins",
+      "Why antibodies cannot reach intracellular antigens",
+      "Designing pMHC binders and arming T cells against cancer",
+      "The closed-loop generative pipeline for binder design",
+      "DTU's industry-facing collaboration projects",
+      "From domain structure to sequence: contact maps, trRosetta and design constraints"
+    ],
+    "evidence": "No exam-list item and no poll covers de novo design, snakebite antitoxin, CAR-T, industry projects or trRosetta; the exam-analysis gaps section lists them as zero exam coverage, so low.",
+    "formulaIds": [
+      "bio6-f-de-novo-design-and-therapeutics-discovery-speedup",
+      "bio6-f-de-novo-design-and-therapeutics-binder-excess-ratio",
+      "bio6-f-de-novo-design-and-therapeutics-a375-confluence-growth"
+    ],
+    "exampleIds": [
+      "bio6-e-de-novo-design-and-therapeutics-1",
+      "bio6-e-de-novo-design-and-therapeutics-2",
+      "bio6-e-de-novo-design-and-therapeutics-3"
+    ],
+    "calculatorIds": [],
+    "simIds": [
+      "a375-kinetics-sim"
+    ],
+    "examIds": [
+      "bio6-q-de-novo-design-and-therapeutics-1",
+      "bio6-q-de-novo-design-and-therapeutics-2",
+      "bio6-q-de-novo-design-and-therapeutics-3",
+      "bio6-q-de-novo-design-and-therapeutics-4"
+    ]
+  },
+  {
+    "id": "quantum-computing-ethics-and-outlook",
+    "title": "Quantum computing, ethics and the future of bioengineering",
+    "priority": "medium",
+    "summary": "Quantum platforms for biology (superconducting, photonic, cold-atom, trapped-ion, silicon quantum-dot, NV-centre, topological) and the hybrid quantum-classical TENT-VAE for MHC peptides, then the outlook: AI-designed drugs, personalised medicine, digital cell twins, autonomous labs, 4 ethical risks, 2 learning objectives.",
+    "prerequisites": [
+      "ai-in-biology-framing"
+    ],
+    "sources": [
+      "s-18.md",
+      "s-19.md",
+      "s-20.md"
+    ],
+    "absorbs": [
+      "Quantum computing for biology: platforms, investment and the pharma case",
+      "Hybrid quantum-classical generative design of MHC peptides",
+      "The future of bioengineering, ethics and learning objectives"
+    ],
+    "evidence": "Ethics touches 2 items (exam E10 on dataset bias in training databases, poll P14 on ethical challenges); the quantum half has zero exam-list coverage, so medium on ethics evidence alone.",
+    "formulaIds": [
+      "bio6-f-quantum-computing-ethics-and-outlook-circuit-success-probability",
+      "bio6-f-quantum-computing-ethics-and-outlook-qubit-state-and-measurement"
+    ],
+    "exampleIds": [
+      "bio6-e-quantum-computing-ethics-and-outlook-1",
+      "bio6-e-quantum-computing-ethics-and-outlook-2",
+      "bio6-e-quantum-computing-ethics-and-outlook-3"
+    ],
+    "calculatorIds": [],
+    "simIds": [
+      "quantum-circuit-sim"
+    ],
+    "examIds": [
+      "bio6-q-quantum-computing-ethics-and-outlook-1",
+      "bio6-q-quantum-computing-ethics-and-outlook-2",
+      "bio6-q-quantum-computing-ethics-and-outlook-3",
+      "bio6-q-quantum-computing-ethics-and-outlook-4"
+    ]
+  }
+]

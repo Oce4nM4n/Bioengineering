@@ -1,0 +1,144 @@
+{
+  "formulas": [
+    {
+      "id": "bio5-f-microbial-taxonomy-molecular-clock",
+      "name": "Molecular clock: divergence time from sequence difference",
+      "priority": "high",
+      "latex": "t = \\frac{d}{2r}",
+      "summary": "Gives the time since two lineages split, from the sequence difference between them and the rate at which that sequence changes.",
+      "variables": [
+        {"symbol": "t", "name": "Time since the two lineages diverged", "unit": "years", "description": "Age of the split, read off the molecular clock."},
+        {"symbol": "d", "name": "Sequence difference between the two lineages", "unit": "1", "description": "Pairwise distance accumulated since the split, normally quoted as substitutions per site (a difference fraction)."},
+        {"symbol": "r", "name": "Clock rate", "unit": "substitutions per site per year", "description": "Rate at which one lineage accumulates substitutions in the gene being clocked."},
+        {"symbol": "2", "name": "Lineage factor", "unit": "1", "description": "Number of branches that accumulate changes after a split, one on each side, so the pairwise difference is twice what one side has accumulated."}
+      ],
+      "whenToUse": "When a question gives you the sequence difference between two organisms (or the number of differences in an aligned gene) plus a clock rate and asks how long ago they diverged, or asks for the rate when the age is known from fossils or the geological record.",
+      "recognise": [
+        "the question asks when two lineages diverged, 'how long ago did they split', or gives an age to calculate",
+        "it supplies a rate of change and a number of sequence differences",
+        "it mentions molecular clock, rRNA clock, 'genetic distance approximates evolutionary distance', or Zuckerkandl and Pauling"
+      ],
+      "rearrangements": [
+        {"for": "d", "latex": "d = 2rt", "note": "The distance a pair of lineages must have accumulated in order to be dated t years old."},
+        {"for": "r", "latex": "r = \\frac{d}{2t}", "note": "Calibrates the clock rate from a pair whose divergence time is known independently (fossils, geology)."},
+        {"for": "t", "latex": "t = \\frac{d}{r}", "note": "Age of a single lineage measured against its ancestor (or an outgroup), where only one side has accumulated changes."}
+      ],
+      "assumptions": [
+        "Substitutions are approximately neutral, so the rate tracks time rather than selection.",
+        "The two lineages have evolved at the same average rate since they diverged.",
+        "The rate is constant over the time span and calibrated against an independent timescale (fossils, geological record).",
+        "The compared sequences are homologous and orthologous: one ancestral gene passed down by speciation, not by horizontal transfer.",
+        "The amount of change is measurable but not saturated, i.e. so few changes that two hits at one site are unlikely."
+      ],
+      "workedExample": {
+        "question": "Two bacteria have 16S rRNA genes of 900 aligned nucleotides that differ at 12 sites. The 16S rRNA clock rate is 1.2 x 10^-9 substitutions per site per year. How long ago did the lineages split?",
+        "steps": [
+          "Difference per site: d = 12/900 = 0.0133 substitutions per site.",
+          "Both lineages changed, so d = 2rt and t = d/(2r) = 0.0133/(2 x 1.2 x 10^-9) = 0.0133/(2.4 x 10^-9) = 5.5 x 10^6 years."
+        ],
+        "answer": "t = 5.5 x 10^6 years, i.e. about 5.5 million years since the split."
+      },
+      "commonMistakes": [
+        "Forgetting the factor 2: each side of the split accumulates its own changes, so t = d/r doubles the age (11 million years in the example).",
+        "Reading a high S_AB or a small d as 'recent in time' - a similarity coefficient is not a distance and a low d can also mean a conserved gene.",
+        "Treating branch length on the Tree of Life drawing as time; p-43 has no scale bar, so branch length is only evolutionary distance.",
+        "Using a rate measured for another gene or another lineage: r is specific to the gene and the taxa.",
+        "Ignoring saturation: once several substitutions hit the same site, d underestimates the real change and the clock underestimates the age."
+      ],
+      "topicIds": ["microbial-taxonomy"]
+    },
+    {
+      "id": "bio5-f-microbial-taxonomy-sab-association",
+      "name": "Woese-Fox association coefficient S_AB",
+      "priority": "high",
+      "latex": "S_{AB} = \\sum_{ij} N_{ij} N'_{ij}",
+      "summary": "Scores how much more alike two organisms' rRNA oligonucleotide fingerprints are than chance alone predicts, i.e. their sequence similarity.",
+      "variables": [
+        {"symbol": "S_{AB}", "name": "Association coefficient between organisms A and B", "unit": "1", "description": "Dimensionless similarity measure; larger means the two share more sequence."},
+        {"symbol": "A", "name": "First organism", "unit": "1", "description": "Label for the rRNA sample whose oligonucleotide fragments are being counted."},
+        {"symbol": "B", "name": "Second organism", "unit": "1", "description": "Label for the rRNA sample against which A's fragments are counted."},
+        {"symbol": "N_{ij}", "name": "Observed coincidences", "unit": "1", "description": "Count of how often oligonucleotide i from A appears in B's fingerprint."},
+        {"symbol": "N'_{ij}", "name": "Expected coincidences", "unit": "1", "description": "Count of the same oligonucleotide pair that chance alone would produce from B's base composition."},
+        {"symbol": "i", "name": "Index over A's oligonucleotide fragments", "unit": "1", "description": "Runs over the labelled fragments cut from A's rRNA."},
+        {"symbol": "j", "name": "Index over B's oligonucleotide fragments", "unit": "1", "description": "Runs over the labelled fragments present in B's fingerprint."}
+      ],
+      "whenToUse": "When you must turn counts of shared rRNA oligonucleotide fragments into one similarity number, or read the Woese-Fox matrix to decide which organisms group together.",
+      "recognise": [
+        "the question names Woese and Fox, 1977, or the S_AB matrix",
+        "it gives counts of shared rRNA oligonucleotide fragments and asks for an association coefficient",
+        "it asks you to interpret the three diagonal blocks of the matrix"
+      ],
+      "rearrangements": [
+        {"for": "S_{AB}", "latex": "S_{AB} = \\sum_{i}\\sum_{j} N_{ij} N'_{ij}", "note": "The same coefficient written as two nested sums, the form some textbooks print."},
+        {"for": "S_{AB}", "latex": "S_{AB} = \\sum_{ij} (N'_{ij})^{2}", "note": "Chance baseline: the value the coefficient takes if the organisms share no more sequence than chance predicts, i.e. N_ij = N'_ij for every pair."},
+        {"for": "S_{AB}", "latex": "S_{AB} = S_{BA}", "note": "The coefficient is symmetric, so the printed matrix is mirrored about the diagonal."}
+      ],
+      "assumptions": [
+        "The compared fragments are homologous, i.e. the same oligonucleotide from the same ancestral gene in both organisms.",
+        "Fragments are cut to one fixed length, so a given fragment is equally likely by chance in both organisms.",
+        "The counts are large enough for the chance expectation N'_ij to be a meaningful expectation from B's base composition.",
+        "Both samples are weighted equally; no correction for differing fragment counts is applied."
+      ],
+      "workedExample": {
+        "question": "For two organisms A and B one oligonucleotide pair gives 40 shared fragments (chance expectation 10) and a second pair gives 25 shared fragments (chance expectation 20). What is S_AB?",
+        "steps": [
+          "S_AB = sum_ij N_ij N'_ij = (40 x 10) + (25 x 20) = 400 + 500 = 900.",
+          "Chance baseline: sum_ij (N'_ij)^2 = 10^2 + 20^2 = 100 + 400 = 500, so S_AB = 900 is 900/500 = 1.8 times the chance value."
+        ],
+        "answer": "S_AB = 900 (dimensionless), i.e. 1.8 times the chance baseline, so A and B share clearly more sequence than chance."
+      },
+      "commonMistakes": [
+        "Reading a high S_AB as 'closer in time': it is a similarity coefficient, not a distance and not a date.",
+        "Summing N_ij alone, or multiplying the two counts the wrong way round; the definition needs observed x expected for every pair.",
+        "Treating the low between-kingdom values (0.05-0.13) as evidence that some organisms are 'primitive'; they show separate lines of descent.",
+        "Expecting S_AB to be a percentage or to lie in 0-1 in raw form; the printed matrix values are the normalised version.",
+        "Trusting the archaeal block digits blindly: 0.51 and its neighbours in the bottom-right block are the least certain readings on the slide."
+      ],
+      "topicIds": ["microbial-taxonomy"]
+    },
+    {
+      "id": "bio5-f-microbial-taxonomy-sequence-divergence",
+      "name": "Pairwise sequence divergence from aligned sequences",
+      "priority": "medium",
+      "latex": "d = \\frac{D}{L}",
+      "summary": "Converts the raw count of differing positions between two aligned homologous sequences into the normalised divergence used as the distance in the molecular clock.",
+      "variables": [
+        {"symbol": "d", "name": "Normalised sequence divergence", "unit": "1", "description": "Differences per aligned site, the distance d that goes into t = d/(2r)."},
+        {"symbol": "D", "name": "Number of differing positions", "unit": "1", "description": "Count of aligned positions at which the two sequences are not identical."},
+        {"symbol": "L", "name": "Aligned length compared", "unit": "1", "description": "Number of aligned positions over which the two sequences were compared."}
+      ],
+      "whenToUse": "When you have two aligned sequences and must turn a count of differences into the distance d that the clock equation needs, or quote the difference as a percentage.",
+      "recognise": [
+        "the question gives two sequences and asks how different they are",
+        "it asks for percent difference or identity between rRNA genes",
+        "you need d as the input to the molecular-clock equation t = d/(2r)"
+      ],
+      "rearrangements": [
+        {"for": "D", "latex": "D = dL", "note": "How many differing sites to expect when a known divergence d is spread over an alignment of length L."},
+        {"for": "L", "latex": "L = \\frac{D}{d}", "note": "The alignment length consistent with an observed D and a divergence d, used to check the comparison used enough sites."},
+        {"for": "d", "latex": "d(\\%) = 100\\frac{D}{L}", "note": "The percentage difference usually quoted in sequence tables; identity is 100 - d(%)."}
+      ],
+      "assumptions": [
+        "The two sequences are homologous and aligned position by position over the same region (same gene, same start and end).",
+        "Insertions and deletions are either excluded or counted consistently as events in both D and L.",
+        "No site is masked or removed after the alignment.",
+        "Divergence is small enough that multiple substitutions at one site (saturation) are negligible."
+      ],
+      "workedExample": {
+        "question": "Two aligned 16S rRNA genes of 1500 nucleotides differ at 45 sites. What is the normalised divergence d and the percentage difference?",
+        "steps": [
+          "d = D/L = 45/1500 = 0.03 differences per site.",
+          "d(%) = 100 x 45/1500 = 3.0 % difference, so the sequences are 100 - 3.0 = 97.0 % identical."
+        ],
+        "answer": "d = 0.03 (3.0 % difference, 97.0 % identity)."
+      },
+      "commonMistakes": [
+        "Dividing by the number of gaps or by the shorter sequence instead of the aligned length L.",
+        "Plugging the identity (0.97) into the clock instead of the difference d; the clock needs the distance.",
+        "Comparing regions of different length (full 16S versus a 500 bp fragment) without normalising first.",
+        "Deleting gaps from the numerator but not the denominator, which inflates d."
+      ],
+      "topicIds": ["microbial-taxonomy"]
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "practice": [
+    {
+      "id": "bio4-q-sources-of-genetic-variability-1",
+      "question": "Name the three natural processes that generate genetic variability within a species, giving for each the mechanism and one example. Explain how duplication builds gene families, and why the plastid and mitochondrial lines that leave the bacterial branch of the tree of life are evidence for horizontal gene transfer.",
+      "type": "Explanation",
+      "difficulty": "easy",
+      "answer": "Mutation: replication errors that escape proofreading, mismatch and excision repair; creates new alleles (e.g. a C to T transition by deamination of cytosine to uracil). Recombination: crossing-over between paired homologous chromosomes in meiosis; builds new combinations of existing alleles, and two loci on one chromosome recombine at most half the time. Horizontal gene transfer: DNA taken up by a cell and integrated into its genome; viruses move DNA between individuals and transposons jump along the chromosome. Duplication copies a gene so one copy keeps the original job and the other diverges; unconstrained copies decay into pseudogenes (21,000 functional genes vs 19,000 pseudogenes; one functional RPL21 copy among 23 human chromosomes). The plastid and mitochondrial lines branch out of Bacteria and run to the eukaryotes, so those organelles descend from captured bacteria, i.e. DNA moved between organisms other than parent to offspring.",
+      "solutionSteps": [
+        {
+          "text": "Sort the processes by what each does to the gene pool.",
+          "math": "\\text{mutation (new alleles)},\\ \\text{recombination (reshuffle)},\\ \\text{HGT (move)}"
+        },
+        {
+          "text": "A mutation is inherited only if it reaches the germ line.",
+          "math": "\\text{replication error} \\rightarrow \\text{new allele} \\rightarrow \\text{germ line only}"
+        },
+        {
+          "text": "Duplication copies a gene; unconstrained copies decay into pseudogenes.",
+          "math": "\\text{21{,}000 genes}\\ \\text{vs}\\ \\text{19{,}000 pseudogenes};\\ \\text{1 functional RPL21 copy in 23 genomes}"
+        },
+        {
+          "text": "A lineage leaving Bacteria for the eukaryotes can only have got its genes by transfer.",
+          "math": "\\text{Bacteria} \\rightarrow \\text{plastid, mitochondrion} \\rightarrow \\text{Eukaryotes}"
+        }
+      ],
+      "note": "Trap: mutation makes new alleles, while recombination and HGT only reshuffle or move existing ones, and HGT is by definition not parent-to-offspring transfer.",
+      "topicIds": [
+        "sources-of-genetic-variability"
+      ]
+    },
+    {
+      "id": "bio4-q-sources-of-genetic-variability-2",
+      "question": "Coding strand of a mouse gene: 5'-ATG CCA GGT TCT AAG GCT ATC TGG ACT AAT AAA TGA CCC GGT TAA-3' (45 bases; codon 12 TGA is the normal stop, so the wild-type chain is Met-Pro-Gly-Ser-Lys-Ala-Ile-Trp-Thr-Asn-Lys, 11 residues; codons 13 to 15 lie in the 3' untranslated region). Five separate single-event mutants: (a) base 9, T to C; (b) base 21, C to G; (c) base 24, G to A; (d) base 34, T to C; (e) one extra C inserted between bases 27 and 28. For each state the transition or transversion class, the mutation class, the codon and amino acid change, and the chain length in residues.",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) T to C, transition, GGT to GGC, Gly to Gly, silent, 11 residues. (b) C to G, transversion, ATC to ATG, Ile to Met, missense, 11 residues. (c) G to A, transition, TGG to TAG, Trp to Stop, nonsense, 7 residues (Met-Pro-Gly-Ser-Lys-Ala-Ile). (d) T to C, transition, TGA to CGA, Stop to Arg, loss-of-stop, 14 residues (11 plus Arg, Pro, Gly) before the TAA at bases 43 to 45. (e) frame-shift, new reading ACT CAA TAA: the 9 upstream residues are unchanged and one new residue (Gln) is added, then stop, so 10 residues.",
+      "solutionSteps": [
+        {
+          "text": "Read the wild-type codons from base 1, so every mutant uses the same frame.",
+          "math": "\\text{ATG CCA GGT TCT AAG GCT ATC TGG ACT AAT AAA TGA} \\rightarrow \\text{Met-Pro-Gly-Ser-Lys-Ala-Ile-Trp-Thr-Asn-Lys-Stop}"
+        },
+        {
+          "text": "(a) Base 9 is codon 3 position 3; pyrimidine to pyrimidine.",
+          "math": "\\text{GGT}\\rightarrow\\text{GGC},\\ T\\rightarrow C\\;(\\text{transition}),\\ \\text{Gly}\\rightarrow\\text{Gly}\\;(\\text{silent}),\\ 11\\ \\text{residues}"
+        },
+        {
+          "text": "(b) Base 21 is codon 7 position 3; pyrimidine to purine.",
+          "math": "\\text{ATC}\\rightarrow\\text{ATG},\\ C\\rightarrow G\\;(\\text{transversion}),\\ \\text{Ile}\\rightarrow\\text{Met}\\;(\\text{missense}),\\ 11\\ \\text{residues}"
+        },
+        {
+          "text": "(c) Base 24 is codon 8 position 3; G to A makes the stop TAG.",
+          "math": "\\text{TGG}\\rightarrow\\text{TAG},\\ G\\rightarrow A\\;(\\text{transition}),\\ \\text{Trp}\\rightarrow\\text{Stop}\\;(\\text{nonsense}),\\ 7\\ \\text{residues}"
+        },
+        {
+          "text": "(d) Base 34 starts the stop codon; CGA reads on to the TAA at bases 43 to 45.",
+          "math": "\\text{TGA}\\rightarrow\\text{CGA},\\ T\\rightarrow C\\;(\\text{transition}),\\ \\text{Stop}\\rightarrow\\text{Arg},\\ 11 + 3 = 14\\ \\text{residues}"
+        },
+        {
+          "text": "(e) The inserted C shifts every triplet after it.",
+          "math": "\\text{ACT CAA TAA},\\ \\text{Gln then Stop},\\ 9 + 1 = 10\\ \\text{residues}"
+        }
+      ],
+      "note": "Traps: (d) extends the chain instead of truncating it, a silent mutation still changes the codon, and transition vs transversion is decided by purine or pyrimidine class, not base similarity.",
+      "topicIds": [
+        "sources-of-genetic-variability"
+      ],
+      "formulaIds": []
+    },
+    {
+      "id": "bio4-q-sources-of-genetic-variability-3",
+      "question": "A GWAS of adult height in 1,800 unrelated adults genotyped 800,000 independent SNPs and uses a genome-wide family-wise error rate of 0.05. rs5001: effect estimate 0.90 cm per allele, standard error 0.30 cm; rs9002: effect estimate 0.80 cm per allele, standard error 0.10 cm. (a) What Bonferroni p-value threshold applies, and at what height on a Manhattan plot does that line sit? (b) For each SNP compute the Z statistic, the two-sided p-value and the Manhattan height, and say which is genome-wide significant. (c) With a per-SNP cut-off of 1.0 x 10^-5, how many false positives are expected genome-wide, and how many times looser is that cut-off than the Bonferroni threshold? (d) For a cut-off of 1.0 x 10^-5 to be the Bonferroni line, how many independent SNPs could be tested?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) P_thr = 6.25 x 10^-8, drawn at height 7.20. (b) rs5001: Z = 3.00, P = 2.70 x 10^-3, height 2.57, not genome-wide significant; rs9002: Z = 8.00, P = 1.24 x 10^-15, height 14.91, genome-wide significant. (c) 8 expected false positives genome-wide; the 10^-5 cut-off is 160 times looser than the Bonferroni threshold. (d) 5,000 independent SNPs.",
+      "solutionSteps": [
+        {
+          "text": "(a) Spread the genome-wide error rate over all independent tests.",
+          "math": "P_{\\mathrm{thr}} = \\frac{\\alpha}{m} = \\frac{0.05}{8\\times 10^{5}} = 6.25\\times 10^{-8}"
+        },
+        {
+          "text": "(a) Convert the threshold to the height of the significance line.",
+          "math": "H_{\\mathrm{thr}} = -\\log_{10}\\left(6.25\\times 10^{-8}\\right) = 8 - 0.796 = 7.20"
+        },
+        {
+          "text": "(b) rs5001: effect over standard error, then normal tail, then plot height.",
+          "math": "Z = \\frac{0.90}{0.30} = 3.00,\\quad P = 2\\Phi(-3.00) = 2.70\\times 10^{-3},\\quad H = -\\log_{10}\\left(2.70\\times 10^{-3}\\right) = 2.57"
+        },
+        {
+          "text": "(b) rs9002: a small standard error makes a similar effect far more significant.",
+          "math": "Z = \\frac{0.80}{0.10} = 8.00,\\quad P = 2\\Phi(-8.00) = 1.24\\times 10^{-15},\\quad H = -\\log_{10}\\left(1.24\\times 10^{-15}\\right) = 14.91"
+        },
+        {
+          "text": "(b) Only a peak above the line is genome-wide significant.",
+          "math": "2.57 < 7.20 \\Rightarrow \\text{not significant},\\quad 14.91 > 7.20 \\Rightarrow \\text{genome-wide significant}"
+        },
+        {
+          "text": "(c) and (d) Chance hits at the loose cut-off, its ratio to Bonferroni, and the number of tests it can absorb.",
+          "math": "N_{\\mathrm{FP}} = 10^{-5}\\times 8\\times 10^{5} = 8,\\quad \\frac{10^{-5}}{6.25\\times 10^{-8}} = 1.6\\times 10^{2},\\quad m = \\frac{0.05}{10^{-5}} = 5{,}000"
+        }
+      ],
+      "note": "Traps: the axis is -log10 P, so height 2.57 means P about 2.7 x 10^-3 and not P = 2.57; and the slide's per-SNP line of 10^-4 is not genome-wide significance.",
+      "topicIds": [
+        "sources-of-genetic-variability"
+      ],
+      "formulaIds": [
+        "bio4-f-sources-of-genetic-variability-gwas-z-test",
+        "bio4-f-sources-of-genetic-variability-manhattan-bonferroni"
+      ]
+    },
+    {
+      "id": "bio4-q-sources-of-genetic-variability-4",
+      "question": "In a cohort of adults, height has phenotypic variance V_P = 4.0 cm^2, genetic variance V_G = 2.4 cm^2 and environmental variance V_E = 1.6 cm^2. (a) What is the broad-sense heritability and what does that number describe? (b) The genome-wide significant SNPs together explain 0.40 cm^2: what fraction of V_G and of V_P do they capture, and how much heritability is missing? (c) The slide reports 180 genes for 10% of the variance in height, about 700 common variants, and 83 coding variants with MAF below 1% in 18,731 UK Biobank individuals in about 70 genes. Can the rare variants close the gap, and which two explanations does the slide give?",
+      "type": "Interpretation",
+      "difficulty": "hard",
+      "answer": "(a) h^2 = 0.60: 60% of the population variance in height is genetic; it describes variance across individuals of this population in this environment, not how much of one person's height is genetic. (b) The hits capture 0.40/2.4 = 16.7% of V_G and 0.40/4.0 = 10% of V_P, so 0.60 - 0.10 = 0.50 of V_P, that is 0.50/0.60 = 83% of V_G, is missing. (c) No: 83 rare coding variants in about 70 genes cannot cover a gap of 0.50 cm^2. The slide gives two partial explanations: rare and low-frequency coding variants (MAF below 1%) that a common-SNP chip misses, and many common variants of tiny effect spread polygenically over the genome, as the thousands of small spikes in the intelligence chromosome chart show.",
+      "solutionSteps": [
+        {
+          "text": "(a) Check the variance partition, then divide; the cm^2 cancel.",
+          "math": "2.4 + 1.6 = 4.0 = V_P,\\quad h^{2} = \\frac{V_G}{V_P} = \\frac{2.4}{4.0} = 0.60"
+        },
+        {
+          "text": "(b) Put the explained variance on both denominators: genetic and total.",
+          "math": "\\frac{0.40}{2.4} = 0.167\\ \\text{of } V_G,\\quad \\frac{0.40}{4.0} = 0.10\\ \\text{of } V_P"
+        },
+        {
+          "text": "(b) Subtract from h^2, and express the gap as a share of V_G, the part the GWAS has not found.",
+          "math": "0.60 - 0.10 = 0.50\\ \\text{of } V_P,\\quad \\frac{0.50}{0.60} = 0.83\\ \\text{of } V_G"
+        },
+        {
+          "text": "(c) Judge whether 83 rare variants can fill a gap of 0.50 cm^2, and name the two explanations.",
+          "math": "83\\ \\text{coding variants (MAF} < 0.01\\text{)},\\ \\text{plus many tiny common effects}"
+        }
+      ],
+      "note": "Traps: heritability describes a population in one environment, not an individual; and a share given against V_G must be converted to a share of V_P before it can be subtracted from h^2.",
+      "topicIds": [
+        "sources-of-genetic-variability"
+      ],
+      "formulaIds": [
+        "bio4-f-sources-of-genetic-variability-heritability"
+      ]
+    }
+  ]
+}

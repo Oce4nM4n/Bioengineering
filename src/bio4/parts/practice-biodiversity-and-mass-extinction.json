@@ -1,0 +1,113 @@
+{
+  "practice": [
+    {
+      "id": "bio4-q-biodiversity-and-mass-extinction-1",
+      "question": "A country restores 2400 km2 of intensive grassland to native vegetation. Within the country the local gain is +0.11 vertebrate extinctions avoided per 1000 km2 restored, but because the forgone fodder is replaced by production abroad the market leakage is -0.14 vertebrate extinctions avoided per 1000 km2 restored; leakage scales linearly with the area restored. (a) What is the net effect per 1000 km2 restored? (b) What is the total net effect over the 2400 km2 programme? (c) By what percentage must the magnitude of the leakage be reduced for the programme to break even? (d) Name two levers, other than the land restoration itself, that could reduce this leakage.",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "(a) -0.03 vertebrate extinctions avoided per 1000 km2 restored. (b) -0.072 vertebrate extinctions avoided over the 2400 km2 programme. (c) 21.4 %: the leakage magnitude must fall from 0.14 to 0.11 per 1000 km2, a cut of 0.03, i.e. 0.03 / 0.14 = 21.4 %. (d) Any two of: lower domestic demand for the commodity (diet or feed substitution, efficiency); redirect the forgone imports to lower-biodiversity producing countries; trade, tariff, certification or sourcing rules that stop the displaced production expanding abroad; subsidies or payments that keep the land in use without producing the commodity.",
+      "solutionSteps": [
+        {
+          "text": "Add the signed bars: the leakage bar is negative and both terms act on the same quantity.",
+          "math": "N_{\\mathrm{net}} = N_{\\mathrm{domestic}} + N_{\\mathrm{leakage}} = N_{\\mathrm{domestic}} - |N_{\\mathrm{leakage}}|"
+        },
+        {
+          "text": "Per 1000 km2 the programme is a net loss once the market response is counted.",
+          "math": "N_{\\mathrm{net}} = (+0.11) + (-0.14) = -0.03"
+        },
+        {
+          "text": "Scale by the programme size in units of 1000 km2, which cancels the area unit.",
+          "math": "N = (-0.03) \\times \\frac{2400\\ \\text{km}^{2}}{1000\\ \\text{km}^{2}} = (-0.03) \\times 2.4 = -0.072"
+        },
+        {
+          "text": "Break-even needs the leakage magnitude down to the domestic gain.",
+          "math": "\\frac{0.14 - 0.11}{0.14} \\times 100\\% = 21.4\\ \\%"
+        }
+      ],
+      "note": "Trap: the leakage bar is negative and the axis counts extinctions avoided per 1000 km2, not a percentage; adding 0.11 + 0.14 = 0.25 would hide the loss.",
+      "topicIds": [
+        "biodiversity-and-mass-extinction"
+      ],
+      "formulaIds": [
+        "bio4-f-biodiversity-and-mass-extinction-biodiversity-leakage-net"
+      ]
+    },
+    {
+      "id": "bio4-q-biodiversity-and-mass-extinction-2",
+      "question": "The soil microorganism compartment of a grassland fixes 1.2 Gt C of carbon per year and its living carbon pool turns over at 0.06 per year. The global ocean zooplankton compartment fixes 0.30 Gt C of carbon per year and turns over at 1.5 per year. Assume steady state, so production balances losses. (a) Estimate the standing biomass of each compartment in Gt C. (b) By what factor does the soil compartment's standing stock exceed the zooplankton's, and how does that factor split into a productivity part and a turnover part? (c) Give the mean turnover time of each compartment in years. (d) What turnover rate (per year) would zooplankton need to hold 5.0 Gt C at its own productivity, and what mean turnover time would that correspond to?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) Soil microorganisms 20 Gt C; ocean zooplankton 0.20 Gt C. (b) The soil stock is 100 times larger: a factor 4 from productivity and a factor 25 from the slower turnover (4 x 25 = 100). (c) Mean turnover times 16.7 yr (soil) and 0.67 yr (zooplankton). (d) Zooplankton would need lambda = 0.060 per year, i.e. a mean turnover time of 16.7 yr.",
+      "solutionSteps": [
+        {
+          "text": "A standing stock needs P and the turnover rate.",
+          "math": "B_{\\mathrm{standing}} \\approx \\frac{P}{\\lambda}, \\qquad \\tau = \\frac{1}{\\lambda}"
+        },
+        {
+          "text": "Divide productivity by the turnover rate; units multiply out to a mass.",
+          "math": "B_{\\mathrm{soil}} = \\frac{1.2\\ \\text{Gt C yr}^{-1}}{0.06\\ \\text{yr}^{-1}} = 20\\ \\text{Gt C}, \\qquad B_{\\mathrm{zoo}} = \\frac{0.30\\ \\text{Gt C yr}^{-1}}{1.5\\ \\text{yr}^{-1}} = 0.20\\ \\text{Gt C}"
+        },
+        {
+          "text": "Split the stock ratio: B = P/lambda makes it productivity ratio times turnover ratio.",
+          "math": "\\frac{B_{\\mathrm{soil}}}{B_{\\mathrm{zoo}}} = \\frac{20}{0.20} = 100 = \\frac{1.2}{0.30} \\times \\frac{1.5}{0.06} = 4 \\times 25"
+        },
+        {
+          "text": "Invert the rates for mean turnover times.",
+          "math": "\\tau_{\\mathrm{soil}} = \\frac{1}{0.06\\ \\text{yr}^{-1}} = 16.7\\ \\text{yr}, \\qquad \\tau_{\\mathrm{zoo}} = \\frac{1}{1.5\\ \\text{yr}^{-1}} = 0.67\\ \\text{yr}"
+        },
+        {
+          "text": "Rearrange to lambda = P/B, then invert for the turnover time.",
+          "math": "\\lambda_{\\mathrm{needed}} = \\frac{P_{\\mathrm{zoo}}}{B} = \\frac{0.30\\ \\text{Gt C yr}^{-1}}{5.0\\ \\text{Gt C}} = 0.060\\ \\text{yr}^{-1}, \\qquad \\tau_{\\mathrm{needed}} = \\frac{1}{0.060\\ \\text{yr}^{-1}} = 16.7\\ \\text{yr}"
+        }
+      ],
+      "note": "Trap: a small standing stock can still mean high productivity; a turnover time in years must be inverted before it is used as a rate.",
+      "topicIds": [
+        "biodiversity-and-mass-extinction"
+      ],
+      "formulaIds": [
+        "bio4-f-biodiversity-and-mass-extinction-standing-biomass"
+      ]
+    },
+    {
+      "id": "bio4-q-biodiversity-and-mass-extinction-3",
+      "question": "The IUCN evaluation gives a cumulative loss of about 2.05 % of evaluated mammal species by 1900-2010, against a background extinction rate of 2 species per 10^6 species per year. The fossil record shows family diversity rebounding only long after each of the five past mass extinctions, and the regional extinction curves plot a blue Species-based and an orange Linx-based estimate side by side. (a) Using the 2.05 % lost over the 500 yr since 1500, and assuming that rate continues unchanged, how many further years would it take to lose 50 % of mammal species? Give the answer both for a linear extrapolation of the percentage and for a constant proportional (exponential) loss. Why is the present event called only 'probable' rather than a proven sixth mass extinction? (b) Why does family diversity in the fossil record rebound only long after each of the five past extinctions? (c) In the regional curves the blue Species-based curve drops before the orange Linx-based curve. What does that offset tell you about the two measures, and which should you trust for estimating how much diversity was actually lost? (d) Mammals dominate the fossil record and the extinction statistics, yet all animals together hold only 2 Gt C of the roughly 545 Gt C of Earth's biomass. Reconcile the two pictures. (e) Does 'more than 99 % of all species that ever lived are extinct' mean that 99 % of current biodiversity has already been lost? Quantify the ongoing loss against background.",
+      "type": "Interpretation",
+      "difficulty": "hard",
+      "answer": "(a) Linear: 2.05 % / 500 yr = 0.0041 % per yr, so 50 % needs 50 / 0.0041 = 1.22 x 10^4 yr. Exponential: r = -ln(1 - 0.0205)/500 yr = 4.14 x 10^-5 per year, half-life ln 2 / r = 1.67 x 10^4 yr. Only 'probable' because the criterion (at least half of living species wiped out in a short geological interval) is not met: about 2 % of mammal species has been lost, roughly 25 times short of the threshold, and no single geological event has occurred. (b) Recovery needs the trigger gone first (ice age, oxygen crash, impact, volcanism) and the food webs rebuilt, so origination and diversity lag the extinction pulse. (c) Linx counts only formally described, taxonomically valid taxa, so cryptic or abundant lineages are under-counted and the taxonomic estimate lags the true loss; trust the Species-based curve - the offset shows the real loss is larger. (d) The fossil record and IUCN data count taxa (the fossil record is biased to large-bodied, conspicuous species) whereas biomass is a mass stock; plants hold 450 of about 545 Gt C because long-lived structural carbon has a low turnover rate, while animals turn over fast and keep a small standing stock. (e) No - the 99 % is a background statement over 4 billion years. Ongoing loss: 2.05 % of mammal species since 1500 against a background 2 x 10^-6 per yr x 500 yr = 0.10 %, i.e. about 20x background.",
+      "solutionSteps": [
+        {
+          "text": "Part (a), linear: constant percentage loss per year, divide the threshold by it.",
+          "math": "r_{\\mathrm{lin}} = \\frac{2.05\\ \\%}{500\\ \\text{yr}} = 0.0041\\ \\%\\ \\text{yr}^{-1}, \\qquad t_{50} = \\frac{50\\ \\%}{0.0041\\ \\%\\ \\text{yr}^{-1}} = 1.22 \\times 10^{4}\\ \\text{yr}"
+        },
+        {
+          "text": "Part (a), exponential: loss proportional to what remains, so the pool decays and the half-life follows from ln 2.",
+          "math": "r = -\\frac{\\ln(1 - 0.0205)}{500\\ \\text{yr}} = 4.14 \\times 10^{-5}\\ \\text{yr}^{-1}, \\qquad t_{50} = \\frac{\\ln 2}{r} = 1.67 \\times 10^{4}\\ \\text{yr}"
+        },
+        {
+          "text": "Part (b): recovery requires the causal conditions to be removed.",
+          "math": "\\tau_{\\mathrm{recovery}} \\gg \\tau_{\\mathrm{trigger}} \\;\\Rightarrow\\; \\text{origination lags extinction}"
+        },
+        {
+          "text": "Part (c): the offset is a taxonomic-coverage artefact, not different real timing.",
+          "math": "L_{\\mathrm{Linx}}(t) < L_{\\mathrm{species}}(t) \\;\\text{for the same } t"
+        },
+        {
+          "text": "Part (d): mass stock versus count of taxa; the biomass hierarchy is set by turnover, not by prominence in the fossil record.",
+          "math": "B_{\\mathrm{standing}} = \\frac{P}{\\lambda}: \\quad B_{\\mathrm{plants}} = 450\\ \\text{Gt C} \\gg B_{\\mathrm{animals}} = 2\\ \\text{Gt C}\\ \\text{ because } \\lambda_{\\mathrm{plants}} \\ll \\lambda_{\\mathrm{animals}}"
+        },
+        {
+          "text": "Part (e): quantify the ongoing loss against background over the same window.",
+          "math": "L_{\\mathrm{bg}} = 2 \\times 10^{-6}\\ \\text{yr}^{-1} \\times 500\\ \\text{yr} \\times 100\\ \\% = 0.10\\ \\%, \\qquad F = \\frac{2.05\\ \\%}{0.10\\ \\%} \\approx 20"
+        }
+      ],
+      "note": "Trap: the 99 % figure is deep time, not today's loss; a mass extinction needs about half the species, and the linear extrapolation is the optimistic one.",
+      "topicIds": [
+        "biodiversity-and-mass-extinction"
+      ],
+      "formulaIds": [
+        "bio4-f-biodiversity-and-mass-extinction-standing-biomass",
+        "bio4-f-biodiversity-and-mass-extinction-background-extinction-rate"
+      ]
+    }
+  ]
+}

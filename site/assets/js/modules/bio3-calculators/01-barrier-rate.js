@@ -7,7 +7,7 @@
     id: 'enzyme-barrier-rate',
     name: 'Enzyme barrier and rate calculator',
     topic: 'Enzyme catalysis',
-    topicIds: ['enzyme-catalysis', 'module-orientation-and-take-homes'],
+    topicIds: ['enzyme-catalysis'],
     description:
       'Turns activation free energies into rate constants and back: how many times faster the forward step of an enzyme reaction is than the reverse one, and how much barrier must be removed to buy a given speed-up. Useful for relating a measured rate ratio to a barrier difference in kJ/mol.',
     variables: {

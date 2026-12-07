@@ -1,0 +1,184 @@
+{
+  "examples": [
+    {
+      "id": "bio6-e-de-novo-design-and-therapeutics-1",
+      "category": "Timeline and speed-up comparison",
+      "title": "In-silico binder pipeline versus hybridoma: speed-up, time saved, yearly output",
+      "difficulty": "easy",
+      "prompt": "A biotech replaces its hybridoma antibody route with a fully in-silico mimibinder pipeline (design, in-vitro transcription/translation, screening, expression). The hybridoma route takes 7 months per binder; the mimibinder route takes 3 weeks per binder. One discovery team runs one programme at a time and the working year is 365 days. (a) What is the fold speed-up of the mimibinder route? (b) How much calendar time is saved per binder, and what fraction of the hybridoma timeline is deleted? (c) How many complete binders can the team deliver in one year by each route?",
+      "given": [
+        "Hybridoma route duration: 7 months per binder (1 month = 30 days = 720 h)",
+        "Mimibinder route duration: 3 weeks per binder (1 week = 7 days)",
+        "Working year: 365 days = 8760 h",
+        "Throughput: one programme at a time, so only whole programmes count"
+      ],
+      "recognise": "Two durations are given for the same endpoint, and the question asks how much faster, how much time is saved and how many per year. That is a ratio of elapsed times (not a sum) plus a serial-throughput count.",
+      "concepts": [
+        "Speed-up as a dimensionless ratio of two elapsed times",
+        "Converting months and weeks to hours before dividing",
+        "The saving comes from deleting immunisation and hybridoma fusion",
+        "Serial throughput is floored to whole programmes per year"
+      ],
+      "steps": [
+        {
+          "text": "Put both routes in one unit (hours) so the ratio is clean and the saving can be converted back to days.",
+          "math": "t_{\\mathrm{hybridoma}} = 7 \\times 720 = 5040\\ \\mathrm{h}, \\qquad t_{\\mathrm{mimibinder}} = 3 \\times 7 \\times 24 = 504\\ \\mathrm{h}"
+        },
+        {
+          "text": "Speed-up = hybridoma time divided by mimibinder time; the hours cancel, so S is dimensionless.",
+          "math": "S = \\frac{t_{\\mathrm{hybridoma}}}{t_{\\mathrm{mimibinder}}} = \\frac{5040\\ \\mathrm{h}}{504\\ \\mathrm{h}} = 10"
+        },
+        {
+          "text": "Subtract to get the calendar time removed per binder, then express it as a fraction of the original timeline.",
+          "math": "\\Delta t = t_{\\mathrm{hybridoma}} - t_{\\mathrm{mimibinder}} = 5040 - 504 = 4536\\ \\mathrm{h} = 189\\ \\mathrm{d}, \\qquad \\frac{\\Delta t}{t_{\\mathrm{hybridoma}}} = \\frac{189}{210} = 0.90"
+        },
+        {
+          "text": "With one programme at a time, the yearly count is the whole number of pipelines that fit into 8760 h, i.e. the floor of the ratio.",
+          "math": "N_{\\mathrm{hybridoma}} = \\left\\lfloor \\frac{8760\\ \\mathrm{h}}{5040\\ \\mathrm{h}} \\right\\rfloor = \\left\\lfloor 1.74 \\right\\rfloor = 1, \\qquad N_{\\mathrm{mimibinder}} = \\left\\lfloor \\frac{8760\\ \\mathrm{h}}{504\\ \\mathrm{h}} \\right\\rfloor = \\left\\lfloor 17.38 \\right\\rfloor = 17"
+        }
+      ],
+      "answer": "10-fold speed-up; 4536 h (189 days = 6.3 months) saved per binder, i.e. 90 % of the hybridoma timeline deleted; 17 binders per year instead of 1, so 16 more binders per year.",
+      "units": "h (time saved) and binders per year (throughput); S is dimensionless",
+      "verification": [
+        "Back-substitution: t_mimibinder = t_hybridoma / S = 5040 h / 10 = 504 h = 21 days = 3 weeks, the stated pipeline length.",
+        "Two independent routes to the saving agree: 5040 - 504 = 4536 h and 5040 x (1 - 1/10) = 4536 h.",
+        "Throughput check: 17 x 504 h = 8568 h fits inside 8760 h, whereas 18 x 504 h = 9072 h does not; and 189 days saved is less than the 210-day original, as it must be."
+      ],
+      "commonMistakes": [
+        "Adding the durations (7 months + 3 weeks = 7.7 months): the mimibinder route replaces the hybridoma route; the two timeline bars on the slide are drawn the same length but encode the time difference.",
+        "Reporting 189 days or 6.3 months as the speed-up: the speed-up is the dimensionless ratio 10.",
+        "Crediting faster screening or faster biology: the two immunological bottlenecks (raising an immune response, then cloning a hybridoma) are deleted, not sped up.",
+        "Quoting 1.74 hybridoma programmes per year: only whole programmes are delivered, so 1."
+      ],
+      "alternatives": [
+        "Work in days throughout (210 d versus 21 d): S = 210/21 = 10, and 365 d per year for the throughput.",
+        "Use the speed-up rearrangement alone: Delta t = t_hybridoma (1 - 1/S) = 5040 x 0.9 = 4536 h."
+      ],
+      "topicIds": ["de-novo-design-and-therapeutics"],
+      "formulaIds": ["bio6-f-de-novo-design-and-therapeutics-discovery-speedup"]
+    },
+    {
+      "id": "bio6-e-de-novo-design-and-therapeutics-2",
+      "category": "Dose calculation: binder-to-toxin molar excess",
+      "title": "How much SHRT binder stock to add for a 1:10 toxin:binder dose",
+      "difficulty": "medium",
+      "prompt": "A mouse rescue experiment uses 50 µL of a 3.0 µM cobra neurotoxin solution plus a SHRT binder stock at 0.60 mM, brought to a fixed final injection volume of 100 µL with buffer. The protocol demands a 1:10 toxin:binder molar ratio. (a) How much binder stock must be added? (b) What binder-to-toxin molar excess R does this produce? (c) How much binder mass is that for a 14 kDa binder? (d) What concentrations of binder and toxin are delivered in the 100 µL injection?",
+      "given": [
+        "Toxin solution: 3.0 µM, aliquot of 50 µL",
+        "Binder stock: 0.60 mM SHRT binder",
+        "Target dose label: 1:10 toxin:binder (molar)",
+        "Final injection volume: 100 µL (buffer added to volume)",
+        "Binder molecular weight: 14 kDa"
+      ],
+      "recognise": "The wording names a dose label written toxin:binder, a stock concentration and a volume, and asks how much binder to add. The label is a molar ratio, so the working quantities are amounts (concentration x volume), not masses.",
+      "concepts": [
+        "Toxin:binder label means the binder is in 10-fold molar excess",
+        "Amount = concentration x volume, with 1 µM · 1 µL = 1 pmol",
+        "Stock dilution: 0.60 mM = 600 µM = 600 pmol/µL",
+        "Molar (not mass) excess; ratio is unchanged by diluting to a fixed final volume"
+      ],
+      "steps": [
+        {
+          "text": "Read the dose label as an excess of binder over toxin: ten binder molecules per toxin molecule, so R = 10.",
+          "math": "R = \\frac{n_{\\mathrm{binder}}}{n_{\\mathrm{toxin}}} = 10"
+        },
+        {
+          "text": "Compute the amount of toxin delivered in the 50 µL aliquot (1 µM·µL = 1 pmol).",
+          "math": "n_{\\mathrm{toxin}} = c_{\\mathrm{toxin}} V_{\\mathrm{toxin}} = (3.0\\ \\mu\\mathrm{M})(50\\ \\mu\\mathrm{L}) = 150\\ \\mathrm{pmol}"
+        },
+        {
+          "text": "Amount of binder required, then the volume of the 0.60 mM stock that contains it.",
+          "math": "n_{\\mathrm{binder}} = R\\, n_{\\mathrm{toxin}} = 10 \\times 150 = 1500\\ \\mathrm{pmol}, \\qquad V_{\\mathrm{binder}} = \\frac{n_{\\mathrm{binder}}}{c_{\\mathrm{binder}}} = \\frac{1500\\ \\mathrm{pmol}}{600\\ \\mathrm{pmol}\\,\\mu\\mathrm{L}^{-1}} = 2.5\\ \\mu\\mathrm{L}"
+        },
+        {
+          "text": "Convert the amount of binder to mass for a 14 kDa protein.",
+          "math": "m = n M = (1.5 \\times 10^{-9}\\ \\mathrm{mol})(1.4 \\times 10^{4}\\ \\mathrm{g\\,mol^{-1}}) = 2.1 \\times 10^{-5}\\ \\mathrm{g} = 21\\ \\mu\\mathrm{g}"
+        },
+        {
+          "text": "Top up to the fixed 100 µL injection volume and read the delivered concentrations; because both species share the final volume, their concentration ratio must equal the amount ratio.",
+          "math": "c_{\\mathrm{binder}} = \\frac{1500\\ \\mathrm{pmol}}{100\\ \\mu\\mathrm{L}} = 15\\ \\mu\\mathrm{M}, \\qquad c_{\\mathrm{toxin}} = \\frac{150\\ \\mathrm{pmol}}{100\\ \\mu\\mathrm{L}} = 1.5\\ \\mu\\mathrm{M}, \\qquad \\frac{15}{1.5} = 10 = R"
+        }
+      ],
+      "answer": "Add 2.5 µL of the 0.60 mM SHRT binder stock (1.5 nmol, i.e. 21 µg of protein) to the 50 µL of 3.0 µM toxin and top up to 100 µL with buffer: a 10-fold molar excess of binder over toxin (R = 10), delivering 15 µM binder and 1.5 µM toxin in the injection.",
+      "units": "µL (binder stock volume); R is dimensionless",
+      "verification": [
+        "Back-substitution of the rearranged formula: V_binder = R c_toxin V_toxin / c_binder = 10 x 3.0 µM x 50 µL / 600 µM = 2.5 µL, with µM·µL cancelling on both sides.",
+        "Dilution check: toxin goes 50 -> 100 µL and binder 2.5 -> 100 µL, so the final concentration ratio (15 / 1.5) equals the amount ratio (1500 / 150) = 10; the excess is unchanged.",
+        "Order of magnitude: 21 µg of a 14 kDa protein in 100 µL is 0.21 mg/mL, a normal injectable protein concentration; the 1:5 condition would need half as much binder (1.25 µL), and the slide shows the LNG binder rescues only 60-80 % of mice at that lower excess, so the 10-fold dose is the one to specify."
+      ],
+      "commonMistakes": [
+        "Reading '1:10 toxin:binder' as one binder per ten toxins: toxin is listed first, so the binder is in 10-fold excess; the wrong reading gives 0.25 µL, ten times too little binder.",
+        "Mixing up mM and µM: 0.60 mM = 600 µM, and dividing by 0.60 gives 2500 µL, a factor-1000 error.",
+        "Treating the dose ratio as a mass ratio: it is molar, and no molecular weight of the toxin is needed.",
+        "Comparing 1:10 and 1:5 doses without holding the final injection volume fixed, so extra binder solution silently dilutes the toxin."
+      ],
+      "alternatives": [
+        "Work in pmol/µL throughout: toxin 3.0 pmol/µL x 50 µL = 150 pmol; binder stock 600 pmol/µL; V = 1500 / 600 = 2.5 µL.",
+        "Use the ratio form directly: V_binder = R (c_toxin / c_binder) V_toxin = 10 x (3.0/600) x 50 µL = 2.5 µL."
+      ],
+      "topicIds": ["de-novo-design-and-therapeutics"],
+      "formulaIds": ["bio6-f-de-novo-design-and-therapeutics-binder-excess-ratio"]
+    },
+    {
+      "id": "bio6-e-de-novo-design-and-therapeutics-3",
+      "category": "Exponential growth kinetics from a live-imaging curve",
+      "title": "Net growth constant and e-folding time of A375 confluence under CAR T cells",
+      "difficulty": "hard",
+      "prompt": "Live imaging of A375 melanoma cells in the NY1-B04*BIKE CAR T-cell arm at a 1:1 effector:target ratio shows the area confluence (normalised to day 0) flat at 100 % for the first 10 h and then falling to 60 % by 65 h. The untransduced (UTD) control arm at 1:1 rises from 100 % at 0 h to 375 % at 65 h. Model both arms as A(t) = A_0 e^{k(t - t_0)}, with t_0 = 10 h for the treated arm and t_0 = 0 for the control. (a) What is the net growth constant k of the treated arm's decline phase and its e-folding (cell-loss) time? (b) How long after the decline starts does the confluence fall to 50 % of baseline, and at which imaging time? (c) What are the control arm's growth constant and doubling time, and by what factor (in e-foldings) is the cancer-cell area lower in the CAR T arm at 65 h?",
+      "given": [
+        "Treated arm (NY1-B04*BIKE, 1:1): A = 100 % from 0 to 10 h, A = 60 % at 65 h",
+        "Control arm (UTD, 1:1): A = 100 % at 0 h, A = 375 % at 65 h",
+        "All confluence values are area confluence normalised to day 0, so 100 % is the baseline",
+        "Exponential law A(t) = A_0 e^{k(t - t_0)} with t_0 = 10 h (treated) and t_0 = 0 (control)"
+      ],
+      "recognise": "The wording 'area confluence normalised to D0', a fold change over a time window, and a request for a doubling or e-folding time mark an exponential growth problem; only the ratio A(t)/A_0 enters, because every series starts at 100 %.",
+      "concepts": [
+        "Confluence is proportional to cell number, so normalised confluence follows the same growth law",
+        "k is the net growth constant: proliferation minus death, hence negative under CAR T killing",
+        "Only fold changes A(t)/A_0 are meaningful, not the percentage itself",
+        "e-folding time tau = 1/|k|; halving time = tau ln 2"
+      ],
+      "steps": [
+        {
+          "text": "Fit the treated arm from the two endpoints of the decline phase. The elapsed time is 65 - 10 = 55 h, because the first 10 h are a flat lag, not part of the decay.",
+          "math": "k = \\frac{\\ln\\left(A(t)/A_0\\right)}{t - t_0} = \\frac{\\ln(60/100)}{65 - 10} = \\frac{-0.5108}{55\\ \\mathrm{h}} = -9.29 \\times 10^{-3}\\ \\mathrm{h}^{-1}"
+        },
+        {
+          "text": "Convert the rate constant into an e-folding time; for a negative k this is the time in which the covered area falls by a factor e.",
+          "math": "\\tau = \\frac{1}{|k|} = \\frac{1}{9.29 \\times 10^{-3}\\ \\mathrm{h}^{-1}} = 108\\ \\mathrm{h}"
+        },
+        {
+          "text": "Time for the treated confluence to halve: set A/A_0 = 0.5 and add the lag back on to get the imaging time.",
+          "math": "\\Delta t = \\frac{\\ln(0.5)}{k} = \\frac{-0.6931}{-9.29 \\times 10^{-3}\\ \\mathrm{h}^{-1}} = 74.6\\ \\mathrm{h}, \\qquad t = t_0 + \\Delta t = 84.6\\ \\mathrm{h}"
+        },
+        {
+          "text": "Control arm: with t_0 = 0 the endpoint fold change 3.75 gives its growth constant, and the doubling time follows from ln 2 / k.",
+          "math": "k_{\\mathrm{control}} = \\frac{\\ln(375/100)}{65\\ \\mathrm{h}} = \\frac{1.3218}{65\\ \\mathrm{h}} = 2.03 \\times 10^{-2}\\ \\mathrm{h}^{-1}, \\qquad t_{1/2} = \\frac{\\ln 2}{k_{\\mathrm{control}}} = \\frac{0.6931}{2.03 \\times 10^{-2}\\ \\mathrm{h}^{-1}} = 34.1\\ \\mathrm{h}"
+        },
+        {
+          "text": "Compare the arms at the same imaging time: the CAR T arm holds the cancer-cell area lower by the ratio of the two endpoint confluences, which in e-foldings is its natural logarithm.",
+          "math": "\\frac{A_{\\mathrm{control}}(65\\ \\mathrm{h})}{A_{\\mathrm{treated}}(65\\ \\mathrm{h})} = \\frac{375}{60} = 6.25, \\qquad \\ln 6.25 = 1.83\\ \\text{e-foldings}"
+        }
+      ],
+      "answer": "The CAR T arm's net growth constant is k = -9.29 x 10^-3 h^-1, i.e. an e-folding (cell-loss) time of 108 h; its confluence reaches 50 % of baseline 74.6 h after the decline starts, at 84.6 h of imaging. The untreated control grows with k = 2.03 x 10^-2 h^-1 (doubling time 34 h) and at 65 h holds 6.25-fold, i.e. 1.83 e-foldings, more cancer-cell area than the CAR T arm.",
+      "units": "h (times) and h^-1 (rate constants)",
+      "verification": [
+        "Back-substitution: 100 e^{-9.29e-3 x 55} = 60 % at 65 h and 100 e^{-9.29e-3 x 74.6} = 50 % at 84.6 h.",
+        "Two independent routes to the halving time agree: ln 0.5 / k = 74.6 h and tau ln 2 = 107.7 h x 0.6931 = 74.6 h.",
+        "Benchmark against the curve: the control's 34 h doubling time predicts 65 / 34.1 = 1.91 doublings in 65 h, i.e. 2^1.91 = 3.8-fold, matching the 375 % endpoint; and the negative k in the treated arm is the signature of cells being killed rather than merely arrested."
+      ],
+      "commonMistakes": [
+        "Reading 60 % as a cell number: every series is normalised to 100 % at day 0, so the fold change is 0.60, not 60.",
+        "Ignoring the 10 h lag and fitting t = 65 h: k becomes -0.0079 h^-1 (tau = 127 h) instead of -9.29e-3 h^-1 (tau = 108 h).",
+        "Using log10 instead of ln, or reporting the e-folding time as the halving time: halving is tau ln 2 = 74.6 h, not 108 h.",
+        "Calling the fall to 60 % growth arrest: a falling curve means a negative net constant, i.e. active killing."
+      ],
+      "alternatives": [
+        "Get the halving time from the fitted e-folding time (t_1/2 = tau ln 2) instead of from k.",
+        "Use the 0.5:1 control endpoint (420 % at 65 h): k = ln 4.2 / 65 h = 2.21e-2 h^-1 and t_1/2 = 31.4 h, the same conclusion that the control roughly doubles every 32-34 h."
+      ],
+      "topicIds": ["de-novo-design-and-therapeutics"],
+      "formulaIds": ["bio6-f-de-novo-design-and-therapeutics-a375-confluence-growth"]
+    }
+  ]
+}

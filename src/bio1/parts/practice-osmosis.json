@@ -1,0 +1,73 @@
+{
+  "practice": [
+    {
+      "id": "bio1-q-osmosis-1",
+      "question": "An intravenous saline drip is labelled 0.90 % (m/V) NaCl (0.90 g NaCl per 100 mL of solution) and hangs at 37 °C. The molar mass of NaCl is 58.44 g/mol and each formula unit gives two dissolved ions. (a) Calculate the osmotic pressure of the drip. (b) What is it at 25 °C, and by what percentage is it smaller?",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "(a) Pi = 7.9 × 10^5 Pa ≈ 7.8 atm. (b) Pi = 7.6 × 10^5 Pa, 3.9 % smaller.",
+      "solutionSteps": [
+        {"text": "Convert the mass concentration to moles of NaCl per litre.", "math": "c = \\frac{0.90\\ \\mathrm{g}}{0.100\\ \\mathrm{L}} = 9.0\\ \\mathrm{g/L} = \\frac{9.0\\ \\mathrm{g/L}}{58.44\\ \\mathrm{g/mol}} = 0.154\\ \\mathrm{mol/L} = 154\\ \\mathrm{mol/m^3}"},
+        {"text": "Count the two ions per NaCl unit.", "math": "c_{\\mathrm{part}} = 2 \\times 154 = 308\\ \\mathrm{mol/m^3}"},
+        {"text": "Apply Pi = cRT with 37 °C as 310 K.", "math": "\\Pi = 308 \\times 8.314 \\times 310 = 7.94 \\times 10^{5}\\ \\mathrm{Pa} \\approx 7.8\\ \\mathrm{atm}"},
+        {"text": "Repeat at 25 °C = 298 K for the percentage drop.", "math": "\\Pi_{25} = 308 \\times 8.314 \\times 298 = 7.63 \\times 10^{5}\\ \\mathrm{Pa},\\quad \\frac{\\Pi_{25}-\\Pi_{37}}{\\Pi_{37}} = -0.039"}
+      ],
+      "note": "Traps: 37 °C must enter as 310 K, both Na+ and Cl− must be counted (else halved), and mol/m³ is needed with R in J/(mol·K).",
+      "topicIds": ["osmosis"],
+      "formulaIds": ["bio1-f-osmosis-ideal"]
+    },
+    {
+      "id": "bio1-q-osmosis-2",
+      "question": "A cell whose cytoplasm contains non-permeant solutes at 300 mmol/L of particles is placed at 25 °C in one of two solutions; the membrane passes water in both cases. In solution A the solute is 150 mmol/L NaCl (two ions per unit) and the membrane passes neither Na+ nor Cl−. In solution B the solute is 300 mmol/L urea, which passes freely through the membrane. (a) Is each solution iso-osmotic with the interior? (b) In which solution does the cell hold a constant volume over the long term, and why? (c) In the other solution, say which species crosses the membrane, in which direction, and what happens to the volume.",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "(a) Yes, both: each solution has 300 mmol/L of particles, the same as the interior. (b) The cell in A holds its volume: NaCl cannot cross, so the trapped non-permeant solutes inside balance the outside for good. (c) In B urea crosses into the cell down its own gradient and water follows osmotically, so the volume changes transiently; a permeating solute cannot hold a lasting gradient, so once it has equilibrated the volume settles back. Urea solution is iso-osmotic but not isotonic.",
+      "solutionSteps": [
+        {"text": "Osmolarity counts every particle, permeant or not.", "math": "c_A = 2 \\times 150 = 300,\\quad c_B = 1 \\times 300 = 300,\\quad c_{\\mathrm{cell}} = 300\\ \\mathrm{mmol/L}"},
+        {"text": "Both external solutions match the interior count, so both are iso-osmotic.", "math": "\\text{iso-osmotic:}\\ 300 = 300 = 300\\ \\mathrm{mmol/L}"},
+        {"text": "Tonicity counts only non-permeant particles, so only A holds a lasting gradient.", "math": "\\text{non-permeant:}\\ A:\\ 150\\ \\mathrm{mmol/L}\\ \\mathrm{NaCl},\\quad B:\\ 0\\ \\mathrm{mmol/L}"},
+        {"text": "Water moves towards the higher non-permeant concentration; in B the permeating solute drags water in.", "math": "\\text{A:}\\ \\Pi_{\\mathrm{in}} = \\Pi_{\\mathrm{out}} \\Rightarrow \\Delta V = 0;\\quad \\text{B:}\\ \\text{urea enters, water follows}"},
+        {"text": "Check A with Pi = cRT at 298 K.", "math": "\\Pi = 300 \\times 8.314 \\times 298 = 7.43 \\times 10^{5}\\ \\mathrm{Pa}\\ \\text{on both sides}"}
+      ],
+      "note": "Tonicity cannot be read off the osmolarity alone: osmolarity counts every particle, tonicity only the particles the membrane cannot pass, and only those hold a lasting gradient.",
+      "topicIds": ["osmosis"],
+      "formulaIds": ["bio1-f-osmosis-ideal"]
+    },
+    {
+      "id": "bio1-q-osmosis-3",
+      "question": "Starting from the requirement that the chemical potential of water is the same on both sides of a semipermeable membrane at equilibrium, derive the osmotic pressure of an ideal solution in the form Pi = -(RT n_w/V_w) ln x_w, and then show that for a dilute solution this reduces to Pi = cRT, with c the concentration of dissolved particles. State the assumptions behind each step, say where the dilute approximation fails, and check the result for a 0.50 mol/L solution at 25 °C.",
+      "type": "Derivation",
+      "difficulty": "hard",
+      "answer": "Pi = -(RT n_w/V_w) ln x_w in general; in the dilute limit Pi = cRT with c = n_s/V the particle concentration (1.24 × 10^6 Pa for 0.50 mol/L at 25 °C). The derivation assumes an ideal solution, a rigid membrane passing only the solvent, and V_w ≈ V.",
+      "solutionSteps": [
+        {"text": "Chemical potential of the solvent in a solution at pressure P.", "math": "\\mu_w^{\\mathrm{soln}} = \\mu_w^{\\circ} + RT\\ln x_w + \\bar{V}_w P,\\quad \\bar{V}_w = n_w/V_w,\\quad x_w = \\frac{n_w}{n_w+n_s}"},
+        {"text": "Pure solvent on the other side: x_w = 1, so the logarithm vanishes.", "math": "\\mu_w^{\\mathrm{pure}} = \\mu_w^{\\circ} + \\bar{V}_w P"},
+        {"text": "Equilibrium: equal chemical potentials with the solution side at P + Pi.", "math": "RT\\ln x_w + \\bar{V}_w(P+\\Pi) = \\bar{V}_w P \\Rightarrow \\Pi = -\\frac{RT\\,n_w}{V_w}\\ln x_w"},
+        {"text": "Dilute limit: expand the logarithm to first order.", "math": "\\ln x_w = -\\ln\\left(1+\\frac{n_s}{n_w}\\right) \\approx -\\frac{n_s}{n_w}"},
+        {"text": "Substitute; solvent moles cancel, and V_w ≈ V for a dilute solution.", "math": "\\Pi \\approx \\frac{RT\\,n_w}{V_w}\\frac{n_s}{n_w} = \\frac{RT\\,n_s}{V_w} \\approx \\frac{RT\\,n_s}{V} = cRT"},
+        {"text": "Check: 0.50 mol/L = 500 mol/m³ of particles at 298 K.", "math": "\\Pi = 500 \\times 8.314 \\times 298 = 1.24 \\times 10^{6}\\ \\mathrm{Pa}"},
+        {"text": "Why the ideal-gas form appears: thermal collisions of solute particles on the membrane give the same mean pressure; the approximation fails when n_s/n_w is not small, as in concentrated brine.", "math": "p = \\frac{n}{V}RT \\quad\\leftrightarrow\\quad \\Pi = cRT"}
+      ],
+      "note": "Traps: dropping the pressure term V_bar_w P (it makes the two sides comparable at all) and replacing V_w by V without declaring the solution dilute; ln x_w is negative, so keep the minus sign.",
+      "topicIds": ["osmosis"],
+      "formulaIds": ["bio1-f-osmosis-solute-fraction", "bio1-f-osmosis-ideal"]
+    },
+    {
+      "id": "bio1-q-osmosis-4",
+      "question": "A plant cell and a red blood cell are each placed at 25 °C in the same hypertonic solution of osmolarity 400 mmol/L of particles, while the cytoplasm of both cells is at 300 mmol/L of particles. Explain the mechanism step by step: the direction of water flow and why, what the solute gradient does, what happens to the volume and the internal pressure of each cell, and why the two cells end up differently. Then say what happens to the same red blood cell in a hypotonic solution of osmolarity 100 mmol/L.",
+      "type": "Explanation",
+      "difficulty": "medium",
+      "answer": "Both cells lose water: the medium pulls harder (Pi_out = 9.91 × 10^5 Pa against Pi_in = 7.43 × 10^5 Pa), so water moves out down its own gradient, the contents concentrate and the gradient grows until the shrunken contents balance it; the solute never crosses, so the two sides stay compositionally different. The plant cell: vacuole shrinks, membrane pulls away from the wall (plasmolysis), turgor falls to zero, tissue goes limp; its rigid wall stops it bursting. The red blood cell: with no wall nothing resists the shrinkage, so it shrivels and crenates, but a hypertonic medium never bursts it. In hypotonic medium (100 mmol/L outside against 300 inside) the flow reverses: the cell swells, rounds off and may lyse (haemolysis).",
+      "solutionSteps": [
+        {"text": "Compare the osmotic pressures at 25 °C = 298 K.", "math": "\\Pi_{\\mathrm{out}} = 400 \\times 8.314 \\times 298 = 9.91 \\times 10^{5}\\ \\mathrm{Pa},\\quad \\Pi_{\\mathrm{in}} = 300 \\times 8.314 \\times 298 = 7.43 \\times 10^{5}\\ \\mathrm{Pa}"},
+        {"text": "The medium pulls harder, so water leaves; the shrunken contents concentrate until the pulls match, and the solute never crosses.", "math": "\\Delta\\Pi = \\Pi_{\\mathrm{out}}-\\Pi_{\\mathrm{in}} = 2.48 \\times 10^{5}\\ \\mathrm{Pa} > 0 \\Rightarrow \\text{water leaves}"},
+        {"text": "Plant cell: vacuole shrinks, membrane pulls off the wall (plasmolysis), turgor falls to zero, tissue goes limp; the wall stops it bursting.", "math": "P_{\\mathrm{turgor}} \\to 0,\\quad V_{\\mathrm{vacuole}} \\downarrow"},
+        {"text": "Red blood cell: no wall, so it shrivels and crenates, but cannot burst in a hypertonic medium.", "math": "\\text{hypertonic}:\\ V_{\\mathrm{cell}} \\downarrow"},
+        {"text": "In 100 mmol/L hypotonic medium the flow reverses: the cell swells, rounds off and may lyse.", "math": "\\Pi_{\\mathrm{out}} = 100 \\times 8.314 \\times 298 = 2.48 \\times 10^{5}\\ \\mathrm{Pa} < \\Pi_{\\mathrm{in}} \\Rightarrow \\text{water enters, haemolysis}"}
+      ],
+      "note": "Hypertonic describes the medium relative to the cell: it makes cells shrink, not burst. Bursting is the hypotonic case, and only the walled plant cell survives swelling.",
+      "topicIds": ["osmosis"],
+      "formulaIds": ["bio1-f-osmosis-ideal"]
+    }
+  ]
+}

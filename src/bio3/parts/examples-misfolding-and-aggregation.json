@@ -1,0 +1,209 @@
+{
+  "examples": [
+    {
+      "id": "bio3-e-misfolding-and-aggregation-1",
+      "category": "Free energy of mixing and the demixing criterion (phase separation)",
+      "title": "Does the protein solution mix or demix?",
+      "difficulty": "medium",
+      "prompt": "A protein solution is described by the Flory-Huggins lattice model at T = 310 K in a poor solvent, so the protein-solvent interaction parameter is chi = 3.00 (dimensionless) in both states of the same sample. State A is the dilute bulk solution with protein volume fraction phi_p = 0.04 (dimensionless); state B is the interior of a condensed droplet with phi_p = 0.42 (dimensionless). (i) For each state compute the free energy of mixing per mole of lattice sites, Delta G_mix/(RT) (dimensionless) and Delta G_mix (J/mol of lattice sites), and state whether the solution stays one phase or demixes. (ii) Starting from dilute solution, find approximately the volume fraction at which demixing sets in, by evaluating Delta G_mix/(RT) at phi_p = 0.10, 0.20, 0.24 and 0.25. (iii) Explain in one sentence why the two states differ although chi is the same.",
+      "given": [
+        "Absolute temperature T = 310 K",
+        "Protein volume fraction, state A (dilute bulk), phi_p = 0.04 (dimensionless)",
+        "Protein volume fraction, state B (droplet interior), phi_p = 0.42 (dimensionless)",
+        "Protein-solvent interaction parameter chi = 3.00 (dimensionless, same in both states)",
+        "Gas constant R = 8.314 J/(mol K)"
+      ],
+      "recognise": "The question gives a volume fraction and an interaction parameter chi and asks whether the solution mixes or demixes, i.e. the sign of the free energy of mixing. That is the Flory-Huggins lattice criterion, not a folding-energy calculation.",
+      "concepts": [
+        "free energy of mixing per lattice site",
+        "the two log terms are the ideal entropy of mixing and are always negative",
+        "chi phi_p (1 - phi_p) is the enthalpy of mixing and can outweigh the entropy term",
+        "edge of solvability: solubility depends on concentration, not only on the protein",
+        "local concentration inside a phase-separated droplet"
+      ],
+      "steps": [
+        {
+          "text": "Write the mixing free energy and split it into the two entropy terms and the enthalpy term. Mixing always costs entropy; only the chi term can make the sum positive.",
+          "math": "\\frac{\\Delta G_{\\mathrm{mix}}}{RT} = \\phi_p\\ln\\phi_p + (1-\\phi_p)\\ln(1-\\phi_p) + \\chi\\phi_p(1-\\phi_p)"
+        },
+        {
+          "text": "State A: insert phi_p = 0.04 and chi = 3.00. The enthalpy term is weighted by phi_p(1-phi_p), which is small in dilute solution.",
+          "math": "\\Delta G_{\\mathrm{mix}}/(RT) = 0.04(-3.2189) + 0.96(-0.0408) + 3.00(0.04)(0.96) = -0.12876 - 0.03917 + 0.11520 = -0.05273 \\approx -0.0527"
+        },
+        {
+          "text": "Convert to molar units and read the sign: negative means protein-protein contacts are not yet cheaper than protein-solvent contacts, so the bulk solution stays a single phase.",
+          "math": "\\Delta G_{\\mathrm{mix}} = -0.0527(8.314)(310) = -136\\ \\mathrm{J\\,mol^{-1}} < 0 \\Rightarrow \\text{one phase}"
+        },
+        {
+          "text": "State B: same arithmetic at phi_p = 0.42, where the enthalpy weight phi_p(1-phi_p) is much larger, so the positive chi term now dominates.",
+          "math": "\\Delta G_{\\mathrm{mix}}/(RT) = 0.42(-0.8675) + 0.58(-0.5447) + 3.00(0.42)(0.58) = -0.3644 - 0.3159 + 0.7308 = +0.0505"
+        },
+        {
+          "text": "Convert and interpret: a positive mixing free energy means the demixed state is lower in free energy, so the droplet interior lies inside the two-phase region.",
+          "math": "\\Delta G_{\\mathrm{mix}} = +0.0505(8.314)(310) = +130\\ \\mathrm{J\\,mol^{-1}} > 0 \\Rightarrow \\text{demixes}"
+        },
+        {
+          "text": "Locate the onset of demixing by evaluating the same expression at trial volume fractions and looking for the sign change as phi_p increases from dilute.",
+          "math": "\\phi_p=0.10:\\ -0.3251+0.2700=-0.0551;\\ \\phi_p=0.20:\\ -0.5004+0.4800=-0.0204;\\ \\phi_p=0.24:\\ -0.5511+0.5472=-0.0039;\\ \\phi_p=0.25:\\ -0.5623+0.5625=+0.0002"
+        },
+        {
+          "text": "Bracket the root between 0.24 and 0.25: demixing sets in once a quarter of the volume is protein, so the dense droplet is past the edge of solvability while the bulk solution is not.",
+          "math": "\\phi_p^{\\mathrm{demix}} \\approx 0.25;\\ \\Delta G_{\\mathrm{mix}} = -136\\ \\mathrm{J\\,mol^{-1}}\\ (A),\\ +130\\ \\mathrm{J\\,mol^{-1}}\\ (B)"
+        }
+      ],
+      "answer": "State A: Delta G_mix/(RT) = -0.0527, Delta G_mix = -136 J/mol of lattice sites, single phase. State B: Delta G_mix/(RT) = +0.0505, Delta G_mix = +130 J/mol of lattice sites, demixes. Demixing begins at phi_p = 0.25 for chi = 3.00.",
+      "units": "J/mol of lattice sites for Delta G_mix (Delta G_mix/(RT) dimensionless; phi_p and chi dimensionless)",
+      "verification": [
+        "Substitute back state A: 0.04(-3.2189) + 0.96(-0.0408) + 3.00(0.04)(0.96) = -0.12876 - 0.03917 + 0.11520 = -0.05273, i.e. -0.0527 to four decimals, and -0.0527(8.314)(310) = -136 J/mol, reproducing the value used.",
+        "Dimension check: phi_p, 1 - phi_p and chi are dimensionless, so Delta G_mix/(RT) is dimensionless; multiplying by R (J/(mol K)) and T (K) gives J/mol.",
+        "Independent route: the critical chi at each composition is chi_c(phi_p) = -[phi_p ln phi_p + (1-phi_p) ln(1-phi_p)]/[phi_p(1-phi_p)], which is 4.37 at phi_p = 0.04 and 2.79 at phi_p = 0.42; chi = 3.00 lies between the two, so the dilute state mixes and the droplet demixes.",
+        "Magnitude: 130 J/mol is tiny next to the few kJ/mol per residue that stabilise a fold, so a global concentration change of this size suffices to switch phase behaviour."
+      ],
+      "commonMistakes": [
+        "Treating the log terms as positive: they are the ideal entropy of mixing and are always negative, so only the chi term can overcome them.",
+        "Expecting identical behaviour in the two states because chi is unchanged; it is the weighting phi_p(1-phi_p) of the enthalpy term that makes the dense state demix.",
+        "Reading a positive Delta G_mix as 'the protein unfolds'; it means the solution demixes into two phases, not that the fold is lost.",
+        "Using a mass concentration where a volume fraction is needed, or dropping the (1-phi_p) factor."
+      ],
+      "alternatives": [
+        "Solve for the critical chi at each composition (chi_c = 4.37 at phi_p = 0.04, 2.79 at phi_p = 0.42) and compare with chi = 3.00, instead of computing Delta G_mix directly."
+      ],
+      "topicIds": ["misfolding-and-aggregation"],
+      "formulaIds": ["bio3-f-misfolding-and-aggregation-lattice-mixing-free-energy"]
+    },
+    {
+      "id": "bio3-e-misfolding-and-aggregation-2",
+      "category": "Chain length and the critical interaction parameter",
+      "title": "How long must a disordered chain be to demix?",
+      "difficulty": "easy",
+      "prompt": "Two candidate amyloidogenic disordered segments are compared: segment P, N_P = 180 residues, and segment Q, N_Q = 45 residues. The solvent quality of the buffer is chi = 0.55 (dimensionless). Using chi_c = (1/2)(1 + 1/sqrt(N)): (i) compute chi_c for each segment; (ii) state for each segment whether it demixes at chi = 0.55 and justify with the criterion; (iii) how many residues must segment Q gain, as one continuous disordered stretch, to demix at chi = 0.55; (iv) give chi_c - 1/2 for both segments and comment on what the size dependence says.",
+      "given": [
+        "Length of disordered segment P, N_P = 180 residues (count)",
+        "Length of disordered segment Q, N_Q = 45 residues (count)",
+        "Solvent quality of the buffer, chi = 0.55 (dimensionless)"
+      ],
+      "recognise": "The question compares two disordered segments of different length and asks which one phase-separates, or asks for the length needed to demix. That is the critical-chi-versus-length formula, not the free-energy-of-mixing calculation.",
+      "concepts": [
+        "critical interaction parameter for demixing",
+        "the entropy of mixing per chain is weighted by 1/N",
+        "demixing requires chi greater than chi_c",
+        "long disordered regions demix at chi only just above one half"
+      ],
+      "steps": [
+        {
+          "text": "State the criterion and its direction: an N-residue disordered chain demixes when the solvent quality exceeds the critical value, and chi_c falls towards 1/2 as the chain gets longer.",
+          "math": "\\chi_c \\approx \\frac{1}{2}\\left(1 + \\frac{1}{\\sqrt{N}}\\right),\\qquad \\chi > \\chi_c \\Rightarrow \\text{demixing}"
+        },
+        {
+          "text": "Segment P: sqrt(180) = 13.416, so 1/sqrt(N) = 0.0745 and chi_c = 0.537.",
+          "math": "\\chi_c(P) = \\frac{1}{2}\\left(1 + \\frac{1}{\\sqrt{180}}\\right) = \\frac{1}{2}(1.0745) = 0.537"
+        },
+        {
+          "text": "Segment Q: sqrt(45) = 6.708, so 1/sqrt(N) = 0.1491 and chi_c = 0.575.",
+          "math": "\\chi_c(Q) = \\frac{1}{2}\\left(1 + \\frac{1}{\\sqrt{45}}\\right) = \\frac{1}{2}(1.1491) = 0.575"
+        },
+        {
+          "text": "Compare with the actual solvent quality chi = 0.55: it exceeds chi_c(P) so the long segment demixes, but it is below chi_c(Q) so the short one stays dissolved.",
+          "math": "\\chi_c(P) = 0.537 < 0.55 = \\chi < \\chi_c(Q) = 0.575"
+        },
+        {
+          "text": "Invert the criterion for segment Q: demixing needs 1/sqrt(N) <= 2 chi - 1 = 0.10, so sqrt(N) >= 10 and the segment must reach 100 residues.",
+          "math": "\\frac{1}{\\sqrt{N}} \\le 2(0.55) - 1 = 0.10 \\Rightarrow N \\ge \\frac{1}{(0.10)^2} = 100"
+        },
+        {
+          "text": "Express the size excess over the long-chain limit; it is half of 1/sqrt(N), so it halves whenever the chain is quadrupled.",
+          "math": "\\chi_c - \\frac{1}{2} = \\frac{1}{2\\sqrt{N}} :\\ 0.0373\\ (N=180),\\ 0.0745\\ (N=45)"
+        }
+      ],
+      "answer": "chi_c(P) = 0.537 for 180 residues and chi_c(Q) = 0.575 for 45 residues; at chi = 0.55 only segment P demixes. Segment Q must grow to at least 100 residues to demix at chi = 0.55. The size excess chi_c - 1/2 is 0.0373 (P) and 0.0745 (Q).",
+      "units": "dimensionless for chi_c and chi (lengths in residues)",
+      "verification": [
+        "Back-substitution: N = 100 gives chi_c = (1/2)(1 + 1/10) = 0.550, exactly the solvent quality in part (ii), so 100 residues is the boundary case.",
+        "Bounds check: for any finite N, 1/2 < chi_c < 1; 0.537 and 0.575 satisfy this and both fall towards 1/2 as N grows.",
+        "Scaling check: a four-fold longer chain (45 to 180 residues) must halve the excess, 0.0745/2 = 0.0373, which reproduces chi_c(P) - 1/2 = 0.037.",
+        "Physical sense: the long disordered segments in the taxonomy (huntingtin, 314-3487 residues) need only a marginally poor solvent to demix, whereas the 30-residue ABri/ADan peptide needs a far worse solvent quality."
+      ],
+      "commonMistakes": [
+        "Reversing the criterion: demixing needs chi greater than chi_c, so a segment with chi_c = 0.575 does not demix at chi = 0.55.",
+        "Using chi_c = 1/2 for every chain and losing the 1/sqrt(N) term, which is exactly the length effect being asked for.",
+        "Applying the formula to folded beta-sheet-rich proteins (transthyretin, lysozyme, prion protein): they must unfold or dissociate before a cross-beta sheet can form, so the disordered-chain criterion does not apply to them.",
+        "Reading N as the number of molecules in solution rather than the number of residues in the disordered segment."
+      ],
+      "alternatives": [
+        "Test candidate lengths directly in the formula instead of inverting it: chi_c(60) = 0.565 (too high), chi_c(100) = 0.550 (exactly at threshold), chi_c(120) = 0.546 (below), confirming 100 residues as the minimum."
+      ],
+      "topicIds": ["misfolding-and-aggregation"],
+      "formulaIds": ["bio3-f-misfolding-and-aggregation-critical-chi"]
+    },
+    {
+      "id": "bio3-e-misfolding-and-aggregation-3",
+      "category": "Cooperative polymerisation and mass balance (sickle cell)",
+      "title": "How much deoxy-HbS polymerises, and why sickling is a threshold",
+      "difficulty": "medium",
+      "prompt": "Deoxy-HbS polymerises into fibres above a critical tetramer concentration c* = 0.050 mM; below it essentially no fibre forms, and above it the free tetramer concentration stays pinned at c* while all extra protein goes into fibres. A sickle blood sample has a total deoxy-HbS tetramer concentration c_T = 0.45 mM, and the fibres that form contain n = 250 tetramer units each. (i) Give the free tetramer concentration (mM), the tetramer-equivalent concentration locked in fibres (mM) and the fibre concentration (uM). (ii) What fraction of the deoxy-HbS is polymerised, and what does that fraction become if the sample is diluted to c_T = 0.040 mM? (iii) How much extra deoxy-HbS, in mM of tetramers, must be added to double the fibre concentration? (iv) Using a molar mass of 64 500 g/mol for the HbS tetramer, express the polymerised amount in g/L and explain why reoxygenating the cell reverses sickling.",
+      "given": [
+        "Critical concentration for deoxy-HbS polymerisation, c* = 0.050 mM (tetramer equivalents)",
+        "Total deoxy-HbS tetramer concentration in the sample, c_T = 0.45 mM",
+        "Tetramer units per fibre, n = 250 (count)",
+        "Molar mass of one HbS tetramer, M = 64 500 g/mol"
+      ],
+      "recognise": "The words deoxy-HbS, critical concentration and sickle signal cooperative polymerisation with the mass balance c_T = c + n[HbS]_n. The question asks for a threshold behaviour, not a first-order conversion.",
+      "concepts": [
+        "cooperative polymerisation with a critical concentration",
+        "mass balance between free tetramers and fibre material",
+        "sharp two-state limit: above c* the free monomer stays at c*",
+        "the sigmoid sickling curve",
+        "only deoxygenated HbS polymerises"
+      ],
+      "steps": [
+        {
+          "text": "Identify the regime: c_T = 0.45 mM is nine times the critical concentration, so the sharp two-state limit applies and the free tetramer is pinned at c*.",
+          "math": "c_T = 0.45\\ \\mathrm{mM} > c^* = 0.050\\ \\mathrm{mM} \\Rightarrow c = c^* = 0.050\\ \\mathrm{mM}"
+        },
+        {
+          "text": "Apply the mass balance: everything above the critical concentration is in fibres, counted as tetramer equivalents.",
+          "math": "c_{\\mathrm{poly}} = n[\\mathrm{HbS}]_n = c_T - c = 0.45 - 0.050 = 0.40\\ \\mathrm{mM}"
+        },
+        {
+          "text": "Convert tetramer equivalents into fibres by dividing by the number of tetramers per fibre; this is a count of fibres, not of tetramers.",
+          "math": "[\\mathrm{HbS}]_n = \\frac{0.40\\ \\mathrm{mM}}{250} = 0.0016\\ \\mathrm{mM} = 1.6\\ \\mu\\mathrm{M} = 1.6\\times10^{-6}\\ \\mathrm{M}"
+        },
+        {
+          "text": "Fraction polymerised: the free 0.050 mM is still protein, it is simply not in fibres.",
+          "math": "f_{\\mathrm{poly}} = \\frac{c_T - c^*}{c_T} = \\frac{0.40}{0.45} = 0.89 \\approx 89\\%"
+        },
+        {
+          "text": "Dilution below the threshold: at c_T = 0.040 mM < c* the equilibrium lies entirely to the left, so the fibres dissolve and nothing is polymerised.",
+          "math": "c_T = 0.040\\ \\mathrm{mM} < c^* \\Rightarrow c = 0.040\\ \\mathrm{mM},\\ c_{\\mathrm{poly}} = 0,\\ f_{\\mathrm{poly}} = 0"
+        },
+        {
+          "text": "Doubling the fibre concentration: fibre concentration is proportional to the excess over c*, so doubling it needs twice the polymerised amount, i.e. the same 0.40 mM added again.",
+          "math": "2[\\mathrm{HbS}]_n = 0.0032\\ \\mathrm{mM} \\Rightarrow c_{\\mathrm{poly}} = 250(0.0032) = 0.80\\ \\mathrm{mM} \\Rightarrow \\Delta c_T = 0.80 - 0.40 = 0.40\\ \\mathrm{mM}"
+        },
+        {
+          "text": "Convert the polymerised amount to mass; only the deoxygenated conformation exposes the Val6 hydrophobic patch and polymerises, so oxygenation dissolves the fibres again.",
+          "math": "c_{\\mathrm{poly}} M = 0.40\\times10^{-3}\\ \\mathrm{mol\\,L^{-1}} \\times 64500\\ \\mathrm{g\\,mol^{-1}} = 25.8\\ \\mathrm{g\\,L^{-1}}"
+        }
+      ],
+      "answer": "Free deoxy-HbS tetramer 0.050 mM; 0.40 mM of tetramer equivalents in fibres; fibre concentration 1.6 uM (0.0016 mM); 89% of the deoxy-HbS is polymerised. On dilution to c_T = 0.040 mM nothing polymerises (0%). Doubling the fibre concentration needs 0.40 mM of extra tetramers, and the polymerised amount is 25.8 g/L of HbS.",
+      "units": "mM of HbS tetramers (uM of fibres; g/L for the mass)",
+      "verification": [
+        "Mass balance: c + n[HbS]_n = 0.050 + 250(0.0016) = 0.050 + 0.40 = 0.45 mM = c_T.",
+        "Fibre count check: 1.6 uM of fibres with 250 tetramers each gives 250(1.6e-6) = 4.0e-4 mol/L of tetramers, matching the 0.40 mM from the mass balance.",
+        "Order of magnitude: 25.8 g/L of polymerised HbS is a few per cent of the roughly 300 g/L of haemoglobin inside a red cell, consistent with a threshold crossed only in deoxygenated, concentrated cells.",
+        "Consistency with the sigmoid: at 9 times the critical concentration the model gives f_poly = 1 - c*/c_T = 1 - 0.050/0.45 = 89%, while a sample below c* gives 0%, so the response is a threshold rather than a gradual one."
+      ],
+      "commonMistakes": [
+        "Calling the 0.40 mM the fibre concentration: that number is tetramer equivalents; the fibre concentration is that number divided by n.",
+        "Forgetting that free tetramers remain above c*, so the fibre holds c_T - c*, not c_T.",
+        "Treating polymerisation as first order in monomer, or using oxygenated HbS or HbA: only deoxy-HbS exposes the Val6 patch, and HbA never polymerises.",
+        "Reading the sickling curve as gradual: it is a sigmoid, so a small change near c* changes the polymerised fraction a lot."
+      ],
+      "alternatives": [
+        "Work with the fraction first: f_poly = 1 - c*/c_T = 0.889, then c_poly = f_poly c_T = 0.40 mM and [HbS]_n = c_poly/n = 1.6 uM, which gives the same numbers in the opposite order."
+      ],
+      "topicIds": ["misfolding-and-aggregation"],
+      "formulaIds": ["bio3-f-misfolding-and-aggregation-hbs-polymerisation"]
+    }
+  ]
+}
