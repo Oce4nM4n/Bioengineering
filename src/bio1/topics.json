@@ -37,7 +37,12 @@
     ],
     "calculatorIds": [],
     "simIds": [],
-    "examIds": []
+    "examIds": [
+      "bio1-q-bioengineering-course-1",
+      "bio1-q-bioengineering-course-2",
+      "bio1-q-bioengineering-course-3",
+      "bio1-q-bioengineering-course-4"
+    ]
   },
   {
     "id": "what-is-life",
@@ -101,6 +106,7 @@
       "Autocatalysis, self-replication and why life developed"
     ],
     "evidence": "Exam list C6 (forms of energy, storage in cells) and C10 (dissipative structures): 2 conceptual entries, 0 exercise items; exam-analysis flags the equilibrium-vs-steady-state poll as the highest pure-recall risk. Q mapping: C5 → ex-i17 (role of ATP), C6 → ex-i06 (forms of energy), C10 → ex-i10 (dissipative structures).",
+    "examRisk": true,
     "formulaIds": [
       "bio1-f-energy-and-dissipation-capacitor-energy",
       "bio1-f-energy-and-dissipation-entropy-production"
@@ -112,14 +118,17 @@
     ],
     "calculatorIds": [
       "bio1-atp-budget",
-      "bio1-free-energy-budget"
+      "bio1-free-energy-budget",
+      "capacitor-energy"
     ],
     "simIds": [],
     "examIds": [
       "bio1-q-energy-and-dissipation-1",
       "bio1-q-energy-and-dissipation-2",
       "bio1-q-energy-and-dissipation-3",
-      "bio1-q-energy-and-dissipation-4"
+      "bio1-q-energy-and-dissipation-4",
+      "bio1-q-energy-and-dissipation-5",
+      "bio1-q-energy-and-dissipation-6"
     ]
   },
   {
@@ -189,7 +198,9 @@
       "bio1-e-origin-of-life-2",
       "bio1-e-origin-of-life-3"
     ],
-    "calculatorIds": [],
+    "calculatorIds": [
+      "carbon-isotope-ratio"
+    ],
     "simIds": [],
     "examIds": [
       "bio1-q-origin-of-life-1",
@@ -231,7 +242,8 @@
     ],
     "calculatorIds": [
       "bio1-membrane-capacitor",
-      "bio1-atp-budget"
+      "bio1-atp-budget",
+      "excess-membrane-charge"
     ],
     "simIds": [],
     "examIds": [
@@ -259,6 +271,7 @@
       "Reaction–diffusion and Turing patterns"
     ],
     "evidence": "Exam Q1 (diffusion, quantitative, 'treated in detail in the exercises') and C12 (pattern formation) + BIO1-06 to BIO1-10 and the 2 bonus: 6 exercise items, the most of any topic; exam-analysis totals diffusion at 8 (2 exam + 6 exercise). Q mapping: Q1 → ex-i01 (diffusion), C12 → ex-i12 (diffusion leading to pattern formation).",
+    "examRisk": true,
     "formulaIds": [
       "bio1-diffusion-time",
       "bio1-f-diffusion-fick-law",
@@ -271,7 +284,10 @@
       "bio1-e-diffusion-3"
     ],
     "calculatorIds": [
-      "bio1-diffusion-time"
+      "bio1-diffusion-time",
+      "stokes-einstein",
+      "swim-vs-wait",
+      "ficks-law"
     ],
     "simIds": [
       "bio1-diffusion-vs-swimming",
@@ -280,10 +296,13 @@
       "bio1-turing-pattern"
     ],
     "examIds": [
+      "bio1-q-diffusion-neurotransmitter",
       "bio1-q-diffusion-1",
       "bio1-q-diffusion-2",
       "bio1-q-diffusion-3",
-      "bio1-q-diffusion-4"
+      "bio1-q-diffusion-4",
+      "bio1-q-diffusion-5",
+      "bio1-q-diffusion-6"
     ]
   },
   {
@@ -303,6 +322,7 @@
       "Osmosis, osmotic pressure and cell tonicity"
     ],
     "evidence": "Exam Q2 (osmotic pressure, quantitative) + BIO1-11 (26.3 % w/w, 1.202 kg/L, 58.44 g/mol, 25 C) + the 3b halophile discussion; C9 turgor pressure is named but never quantified. Q mapping: Q2 → ex-i02 (osmotic pressure), C9 → ex-i09 (turgor pressure).",
+    "examRisk": true,
     "formulaIds": [
       "bio1-f-osmosis-ideal",
       "bio1-f-osmosis-u-tube",
@@ -311,10 +331,12 @@
     "exampleIds": [
       "bio1-e-osmosis-1",
       "bio1-e-osmosis-2",
-      "bio1-e-osmosis-3"
+      "bio1-e-osmosis-3",
+      "bio1-e-osmosis-4"
     ],
     "calculatorIds": [
-      "bio1-osmotic-pressure"
+      "bio1-osmotic-pressure",
+      "bio1-turgor-pressure"
     ],
     "simIds": [
       "bio1-cell-tonicity"
@@ -355,7 +377,8 @@
     "exampleIds": [
       "bio1-e-capillarity-and-flow-1",
       "bio1-e-capillarity-and-flow-2",
-      "bio1-e-capillarity-and-flow-3"
+      "bio1-e-capillarity-and-flow-3",
+      "bio1-e-capillarity-and-flow-4"
     ],
     "calculatorIds": [
       "bio1-capillary-rise",
@@ -401,9 +424,12 @@
     "exampleIds": [
       "bio1-e-physical-constraints-and-biomimicry-1",
       "bio1-e-physical-constraints-and-biomimicry-2",
-      "bio1-e-physical-constraints-and-biomimicry-3"
+      "bio1-e-physical-constraints-and-biomimicry-3",
+      "bio1-e-physical-constraints-and-biomimicry-4"
     ],
-    "calculatorIds": [],
+    "calculatorIds": [
+      "allometric-law"
+    ],
     "simIds": [
       "bio1-flow-regimes",
       "bio1-turing-pattern"

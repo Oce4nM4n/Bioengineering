@@ -67,6 +67,12 @@
         inputs: { match: 1, mismatch: -1, g: -1, s_ij: 1, S_diag: 1, S_up: 0, S_left: 0, n_match: 3, n_mismatch: 0, n_gap: 1, k: 0.5 },
         target: 't',
         note: 'A protein evolving ten times faster gives the same 25 % divergence in 25/0.5 = 50 Myr.'
+      },
+      {
+        title: 'Alignment with mismatches — solve for the mismatch score',
+        inputs: { match: 1, mismatch: -1, g: -1, s_ij: 1, S_diag: 1, S_up: 0, S_left: 0, n_match: 4, n_mismatch: 2, n_gap: 1, k: 0.05 },
+        target: 'mismatch',
+        note: 'Four matches (+4), two mismatches (2×mismatch) and one gap (−1) give S_align = 7 − 2·mismatch = 5, so mismatch = −1.'
       }
     ],
     notes:

@@ -6,23 +6,23 @@
       "blocks": [
         {
           "type": "p",
-          "html": "<p>So far the module has handled one microbe at a time — ultrastructure, taxonomy, genome, cell factory. This topic scales the unit of analysis up to a whole <b>community</b> in a host or habitat, and the method up from culturing to sequencing. Two questions follow: how do we count the members of such a community, and how do we read what they can do?</p>"
+          "html": "<p>So far the module has handled one microbe at a time \u2014 ultrastructure, taxonomy, genome, cell factory. This topic scales the unit of analysis up to a whole <b>community</b> in a host or habitat, and the method up from culturing to sequencing. Two questions follow: how do we count the members of such a community, and how do we read what they can do?</p>"
         },
         {
           "type": "list",
           "title": "The vocabulary ladder (bio5 p-24)",
           "items": [
-            "<b>Microflora</b> — the loose, older term for the microbes living on or in a host.",
-            "<b>Microbial community</b> — different microbes living together, no particular habitat implied.",
-            "<b>Microbiota</b> — the assemblage of microorganisms itself: the members of that community.",
-            "<b>Microbiome</b> — the community <i>plus</i> its habitat and the physico-chemical conditions there (Whipps et al., 1988).",
-            "<b>Holobiome</b> — the bolded end term of the slide's row: the host and its microbiome as one integrated unit."
+            "<b>Microflora</b> \u2014 the loose, older term for the microbes living on or in a host.",
+            "<b>Microbial community</b> \u2014 different microbes living together, no particular habitat implied.",
+            "<b>Microbiota</b> \u2014 the assemblage of microorganisms itself: the members of that community.",
+            "<b>Microbiome</b> \u2014 the community <i>plus</i> its habitat and the physico-chemical conditions there (Whipps et al., 1988).",
+            "<b>Holobiome</b> \u2014 the bolded end term of the slide's row: the host and its microbiome as one integrated unit."
           ]
         },
         {
           "type": "quote",
-          "html": "“A characteristic microbial community occupying a reasonably well-defined habitat which has distinct physico-chemical properties.”",
-          "cite": "Whipps et al., 1988 — definition quoted on bio5 p-24"
+          "html": "\u201cA characteristic microbial community occupying a reasonably well-defined habitat which has distinct physico-chemical properties.\u201d",
+          "cite": "Whipps et al., 1988 \u2014 definition quoted on bio5 p-24"
         },
         {
           "type": "note",
@@ -33,21 +33,45 @@
         {
           "type": "figure",
           "html": "<svg viewBox='0 0 620 250' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Human and plant microbiomes'><g font-family='sans-serif' font-size='12' text-anchor='middle' fill='#1d2530'><text x='85' y='14'>HUMAN sites</text><text x='515' y='14'>PLANT zones</text><rect x='10' y='24' width='150' height='150' rx='10' fill='#eef1f5' stroke='#9aa7b1'/><rect x='22' y='34' width='126' height='22' fill='#bfe3b4'/><text x='85' y='49'>Airway</text><rect x='22' y='66' width='126' height='22' fill='#f0b9d8'/><text x='85' y='81'>Vagina</text><rect x='22' y='98' width='126' height='22' fill='#e3cba8'/><text x='85' y='113'>Gut</text><rect x='22' y='130' width='126' height='22' fill='#ded7ee'/><text x='85' y='145'>Skin</text><rect x='420' y='24' width='190' height='150' rx='10' fill='#eef6ec' stroke='#9aa7b1'/><rect x='432' y='34' width='166' height='22' fill='#bfe3b4'/><text x='515' y='49'>Flower</text><rect x='432' y='66' width='166' height='22' fill='#ded7ee'/><text x='515' y='81'>Leaf</text><rect x='432' y='98' width='166' height='22' fill='#e8e8e8'/><text x='515' y='113'>Stalk</text><rect x='432' y='130' width='166' height='22' fill='#e3cba8'/><text x='515' y='145'>Roots</text><rect x='432' y='152' width='166' height='20' fill='#d9c39a'/><text x='515' y='166'>Rhizosphere soil</text></g><g stroke-width='3' fill='none'><path d='M148 45 H418' stroke='#3f9a4d'/><path d='M148 77 H418' stroke='#7a4fbf'/><path d='M148 109 L418 160' stroke='#d97706'/></g><g><polygon points='434,45 418,38 418,52' fill='#3f9a4d'/><polygon points='434,77 418,70 418,84' fill='#7a4fbf'/><polygon points='434,160 418,151 418,167' fill='#d97706'/></g><g font-family='sans-serif' font-size='11' fill='#1d2530'><rect x='10' y='192' width='11' height='11' fill='#3f9a4d'/><text x='28' y='202'>Minimise stresses: biotic (pests, pathogens) and abiotic (drought, heatwave)</text><rect x='10' y='210' width='11' height='11' fill='#7a4fbf'/><text x='28' y='220'>Sexual health, reproductive success</text><rect x='10' y='228' width='11' height='11' fill='#d97706'/><text x='28' y='238'>Nutrient uptake, resist pathogen establishment, regulate host immunity</text></g></svg>",
-          "caption": "Human and plant microbiomes (bio5 p-24). Left: human body sites; right: plant zones; arrows are the slide's own colour-coded mapping — airway→flower, pelvis→leaf, gut→root/rhizosphere soil. Skin appears as a body site but carries no arrow. The functions in the legend are shared by both hosts."
+          "caption": "Human and plant microbiomes (bio5 p-24). Left: human body sites; right: plant zones; arrows are the slide's own colour-coded mapping \u2014 airway\u2192flower, pelvis\u2192leaf, gut\u2192root/rhizosphere soil. Skin appears as a body site but carries no arrow. The functions in the legend are shared by both hosts."
         },
         {
           "type": "p",
-          "html": "<p>Two facts force the move from plates to sequencers. First, <b>microbial biodiversity = how many different microbes are present and in what proportions</b>; losing that diversity destabilises nutrient cycling, soil fertility and plant and human health, and microbes are Earth's largest, most adaptable gene pool. Second, culturing sees only a minority: total counts by microscopy or DNA-based methods are <b>10 or 100 fold</b> higher than the numbers growing as colonies — the <b>great plate count anomaly</b>. Lab media select for a fast-growing minority, so a Petri dish is a biased sample of the community.</p>"
+          "html": "<p>Two facts force the move from plates to sequencers. First, <b>microbial biodiversity = how many different microbes are present and in what proportions</b>; losing that diversity destabilises nutrient cycling, soil fertility and plant and human health, and microbes are Earth's largest, most adaptable gene pool. Second, culturing sees only a minority: total counts by microscopy or DNA-based methods are <b>10 or 100 fold</b> higher than the numbers growing as colonies \u2014 the <b>great plate count anomaly</b>. Lab media select for a fast-growing minority, so a Petri dish is a biased sample of the community.</p>"
         },
         {
           "type": "table",
-          "head": ["Omics layer", "What is sequenced or analysed", "Question it answers"],
+          "head": [
+            "Omics layer",
+            "What is sequenced or analysed",
+            "Question it answers"
+          ],
           "rows": [
-            ["Genomics", "the genome of a single organism", "What can this organism do alone?"],
-            ["Metataxonomics", "one key marker gene from many organisms", "Who is in the sample, and how do they compare?"],
-            ["Metagenomics", "all genes from a sample, assembled into MAGs", "What is the collective genetic potential?"],
-            ["Metatranscriptomics", "all mRNA from a sample", "Which genes are actually expressed?"],
-            ["Proteomics / metabolomics", "proteins and peptides / metabolites in a sample", "What is actually made and used?"]
+            [
+              "Genomics",
+              "the genome of a single organism",
+              "What can this organism do alone?"
+            ],
+            [
+              "Metataxonomics",
+              "one key marker gene from many organisms",
+              "Who is in the sample, and how do they compare?"
+            ],
+            [
+              "Metagenomics",
+              "all genes from a sample, assembled into MAGs",
+              "What is the collective genetic potential?"
+            ],
+            [
+              "Metatranscriptomics",
+              "all mRNA from a sample",
+              "Which genes are actually expressed?"
+            ],
+            [
+              "Proteomics / metabolomics",
+              "proteins and peptides / metabolites in a sample",
+              "What is actually made and used?"
+            ]
           ],
           "caption": "The omics ladder (bio5 p-29): scope widens from one organism to the whole sample while the target moves down the central dogma from genes to transcripts, proteins and metabolites. Metagenomics and MAGs are the bolded highlight."
         },
@@ -55,11 +79,11 @@
           "type": "note",
           "title": "Three classic confusions",
           "variant": "mistake",
-          "html": "<b>Metataxonomics ≠ metagenomics.</b> Metataxonomics sequences one marker gene (e.g. 16S rRNA) from many organisms to identify and compare them; metagenomics sequences <i>all</i> genes in the sample. <b>A MAG is not a cell.</b> A metagenomic assembled genome is reconstructed from a metagenome, never from an isolated organism. <b>DNA presence ≠ activity.</b> A gene in a metagenome can come from a dormant or dead cell, so function needs metatranscriptomics, proteomics or metabolomics, not metagenomics alone."
+          "html": "<b>Metataxonomics \u2260 metagenomics.</b> Metataxonomics sequences one marker gene (e.g. 16S rRNA) from many organisms to identify and compare them; metagenomics sequences <i>all</i> genes in the sample. <b>A MAG is not a cell.</b> A metagenomic assembled genome is reconstructed from a metagenome, never from an isolated organism. <b>DNA presence \u2260 activity.</b> A gene in a metagenome can come from a dormant or dead cell, so function needs metatranscriptomics, proteomics or metabolomics, not metagenomics alone."
         },
         {
           "type": "p",
-          "html": "<p>The scale on the sequencing slide makes this a big-data problem: a bacterial genome of <b>5 mio base pairs (A, G, C, T)</b> with <b>approx 4000-5000 genes</b>. A community of K organisms therefore contributes roughly K × 5 Mbp of sequence, which must be assembled and then binned back into individual genomes (MAGs), because no strain was ever isolated. Those two numbers also fix the average gene length.</p>"
+          "html": "<p>The scale on the sequencing slide makes this a big-data problem: a bacterial genome of <b>5 mio base pairs (A, G, C, T)</b> with <b>approx 4000-5000 genes</b>. A community of K organisms therefore contributes roughly K \u00d7 5 Mbp of sequence, which must be assembled and then binned back into individual genomes (MAGs), because no strain was ever isolated. Those two numbers also fix the average gene length.</p>"
         },
         {
           "type": "equation",
@@ -69,20 +93,20 @@
         {
           "type": "equation",
           "latex": "n = \\log_2\\!\\left(\\frac{N}{N_0}\\right) = \\log_2(10^{9}) \\approx 29.9\\ \\text{doublings}",
-          "caption": "The lab route (bio5 p-27): one cell is invisible, a billion cells become visible — about 30 binary-fission doublings."
+          "caption": "The lab route (bio5 p-27): one cell is invisible, a billion cells become visible \u2014 about 30 binary-fission doublings."
         },
         {
           "type": "figure",
           "html": "<svg viewBox='0 0 640 200' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Nanopore sequencing mechanism and signal readout'><g font-family='sans-serif' font-size='12' fill='#1d2530'><rect x='0' y='86' width='290' height='22' fill='#c8d2d6'/><path d='M30 16 C50 32 70 0 90 16' fill='none' stroke='#2f6fb5' stroke-width='4'/><path d='M30 32 C50 16 70 48 90 32' fill='none' stroke='#2f6fb5' stroke-width='4'/><text x='28' y='56' fill='#2f6fb5'>dsDNA</text><ellipse cx='140' cy='24' rx='22' ry='14' fill='#8fc0ea' stroke='#2f6fb5'/><text x='168' y='28'>helicase</text><path d='M140 38 L140 86' stroke='#2f6fb5' stroke-width='4'/><rect x='128' y='80' width='24' height='34' rx='6' fill='#f0903c'/><text x='160' y='100'>pore protein</text><text x='6' y='102'>polymer membrane</text><path d='M140 114 L140 152' stroke='#7a4fbf' stroke-width='4'/><text x='148' y='146' fill='#7a4fbf'>ssDNA</text></g><path d='M330 40 H370 V70 H410 V100 H450 V130 H490 V100 H530 V70 H570 V40 H610' fill='none' stroke='#111' stroke-width='3'/><g font-family='sans-serif' font-size='15' fill='#111' text-anchor='middle'><text x='370' y='176'>A</text><text x='410' y='176'>T</text><text x='450' y='176'>C</text><text x='490' y='176'>G</text><text x='530' y='176'>A</text><text x='570' y='176'>T</text><text x='610' y='176'>C</text></g></svg>",
-          "caption": "Nanopore sequencing (bio5 p-30). Left: dsDNA is unzipped by a helicase and the single strand threaded through a pore protein in a polymer membrane. Right: the current through the pore changes as bases pass, giving a stepped trace decoded into base calls — the slide reads A T C G A T C."
+          "caption": "Nanopore sequencing (bio5 p-30). Left: dsDNA is unzipped by a helicase and the single strand threaded through a pore protein in a polymer membrane. Right: the current through the pore changes as bases pass, giving a stepped trace decoded into base calls \u2014 the slide reads A T C G A T C."
         },
         {
           "type": "p",
-          "html": "<p>Why does a current trace become a sequence? Each base entering the pore blocks the ionic current differently, so the signal is a staircase whose steps correspond to successive bases; the size of each step identifies which base it was. Because the strand is read as it passes, this is <b>long read sequencing</b> — a molecule can be read end to end, so a 5 Mbp bacterial genome is covered as continuous reads on a benchtop minION-style instrument (flow cell, pipette loading the sample). The slide's readout strip carries no axis or units, so the only readable output is the ordered base calls.</p>"
+          "html": "<p>Why does a current trace become a sequence? Each base entering the pore blocks the ionic current differently, so the signal is a staircase whose steps correspond to successive bases; the size of each step identifies which base it was. Because the strand is read as it passes, this is <b>long read sequencing</b> \u2014 a molecule can be read end to end, so a 5 Mbp bacterial genome is covered as continuous reads on a benchtop minION-style instrument (flow cell, pipette loading the sample). The slide's readout strip carries no axis or units, so the only readable output is the ordered base calls.</p>"
         },
         {
           "type": "p",
-          "html": "<p><b>Fecal microbiome transplant (FMT)</b> is the payoff slide: a metagenomics-driven therapy. The same tools used on a stool sample turn a transplant into a monitored treatment — metagenomics determines whether the donor microbiome establishes in the patient, tracks the changes over time, and points to the key species responsible for treatment success. The workflow has four steps and two delivery routes (figure).</p>"
+          "html": "<p><b>Fecal microbiome transplant (FMT)</b> is the payoff slide: a metagenomics-driven therapy. The same tools used on a stool sample turn a transplant into a monitored treatment \u2014 metagenomics determines whether the donor microbiome establishes in the patient, tracks the changes over time, and points to the key species responsible for treatment success. The workflow has four steps and two delivery routes (figure).</p>"
         },
         {
           "type": "list",
@@ -92,24 +116,30 @@
             "Inflammatory bowel disease",
             "Irritable bowel syndrome",
             "Metabolic syndrome / obesity",
-            "Neuropsychiatric conditions — the gut-brain axis"
+            "Neuropsychiatric conditions \u2014 the gut-brain axis"
           ]
         },
         {
           "type": "figure",
-          "html": "<svg viewBox='0 0 620 200' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Fecal transplant therapy workflow'><g font-family='sans-serif' font-size='12' fill='#1d2530'><rect x='10' y='8' width='240' height='30' rx='8' fill='#eaf4f4' stroke='#2b7a78'/><circle cx='30' cy='23' r='12' fill='#2b7a78'/><text x='30' y='28' text-anchor='middle' fill='#fff'>1</text><text x='50' y='28'>Stool (from a healthy donor)</text><rect x='10' y='48' width='240' height='30' rx='8' fill='#eaf4f4' stroke='#2b7a78'/><circle cx='30' cy='63' r='12' fill='#2b7a78'/><text x='30' y='68' text-anchor='middle' fill='#fff'>2</text><text x='50' y='68'>Processing</text><rect x='10' y='88' width='240' height='30' rx='8' fill='#eaf4f4' stroke='#2b7a78'/><circle cx='30' cy='103' r='12' fill='#2b7a78'/><text x='30' y='108' text-anchor='middle' fill='#fff'>3</text><text x='50' y='108'>Pills / Liquid</text><rect x='10' y='128' width='240' height='30' rx='8' fill='#eaf4f4' stroke='#2b7a78'/><circle cx='30' cy='143' r='12' fill='#2b7a78'/><text x='30' y='148' text-anchor='middle' fill='#fff'>4</text><text x='50' y='148'>Delivery into the gut</text><text x='130' y='44' text-anchor='middle' fill='#c0392b'>▲</text><text x='130' y='84' text-anchor='middle' fill='#c0392b'>▲</text><text x='130' y='124' text-anchor='middle' fill='#c0392b'>▲</text><circle cx='330' cy='34' r='13' fill='#f3d9c9' stroke='#c9a98f'/><rect x='308' y='50' width='44' height='96' rx='18' fill='#e8eef7' stroke='#b9c5d6'/><path d='M330 50 V106' stroke='#c9a98f' stroke-width='4'/><rect x='302' y='106' width='56' height='28' rx='12' fill='#e79fc0'/><text x='330' y='150' text-anchor='middle'>colon</text><path d='M250 135 H272 V62 H300' fill='none' stroke='#2b7a78' stroke-width='2'/><text x='278' y='54' text-anchor='middle'>Nasal/duodenal tube</text><path d='M250 153 H290 V114 H298' fill='none' stroke='#2b7a78' stroke-width='2'/><text x='470' y='110' text-anchor='middle'>Colonoscopy</text><circle cx='540' cy='58' r='32' fill='#f2f7ee' stroke='#9aa7b1'/><g fill='#3f9a4d'><circle cx='526' cy='48' r='4'/><circle cx='540' cy='42' r='4'/><circle cx='554' cy='52' r='4'/><circle cx='530' cy='64' r='4'/><circle cx='546' cy='68' r='4'/><circle cx='556' cy='62' r='4'/></g><text x='540' y='102' text-anchor='middle'>Good bacteria</text></g></svg>",
-          "caption": "Fecal transplant therapy (bio5 p-31): four steps — stool from a healthy donor, processing, pills or liquid, delivery — and two delivery routes, nasal/duodenal tube and colonoscopy, both ending in the colon, which receives the good bacteria."
+          "html": "<svg viewBox='0 0 620 200' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Fecal transplant therapy workflow'><g font-family='sans-serif' font-size='12' fill='#1d2530'><rect x='10' y='8' width='240' height='30' rx='8' fill='#eaf4f4' stroke='#2b7a78'/><circle cx='30' cy='23' r='12' fill='#2b7a78'/><text x='30' y='28' text-anchor='middle' fill='#fff'>1</text><text x='50' y='28'>Stool (from a healthy donor)</text><rect x='10' y='48' width='240' height='30' rx='8' fill='#eaf4f4' stroke='#2b7a78'/><circle cx='30' cy='63' r='12' fill='#2b7a78'/><text x='30' y='68' text-anchor='middle' fill='#fff'>2</text><text x='50' y='68'>Processing</text><rect x='10' y='88' width='240' height='30' rx='8' fill='#eaf4f4' stroke='#2b7a78'/><circle cx='30' cy='103' r='12' fill='#2b7a78'/><text x='30' y='108' text-anchor='middle' fill='#fff'>3</text><text x='50' y='108'>Pills / Liquid</text><rect x='10' y='128' width='240' height='30' rx='8' fill='#eaf4f4' stroke='#2b7a78'/><circle cx='30' cy='143' r='12' fill='#2b7a78'/><text x='30' y='148' text-anchor='middle' fill='#fff'>4</text><text x='50' y='148'>Delivery into the gut</text><text x='130' y='44' text-anchor='middle' fill='#c0392b'>\u25b2</text><text x='130' y='84' text-anchor='middle' fill='#c0392b'>\u25b2</text><text x='130' y='124' text-anchor='middle' fill='#c0392b'>\u25b2</text><circle cx='330' cy='34' r='13' fill='#f3d9c9' stroke='#c9a98f'/><rect x='308' y='50' width='44' height='96' rx='18' fill='#e8eef7' stroke='#b9c5d6'/><path d='M330 50 V106' stroke='#c9a98f' stroke-width='4'/><rect x='302' y='106' width='56' height='28' rx='12' fill='#e79fc0'/><text x='330' y='150' text-anchor='middle'>colon</text><path d='M250 135 H272 V62 H300' fill='none' stroke='#2b7a78' stroke-width='2'/><text x='278' y='54' text-anchor='middle'>Nasal/duodenal tube</text><path d='M250 153 H290 V114 H298' fill='none' stroke='#2b7a78' stroke-width='2'/><text x='470' y='110' text-anchor='middle'>Colonoscopy</text><circle cx='540' cy='58' r='32' fill='#f2f7ee' stroke='#9aa7b1'/><g fill='#3f9a4d'><circle cx='526' cy='48' r='4'/><circle cx='540' cy='42' r='4'/><circle cx='554' cy='52' r='4'/><circle cx='530' cy='64' r='4'/><circle cx='546' cy='68' r='4'/><circle cx='556' cy='62' r='4'/></g><text x='540' y='102' text-anchor='middle'>Good bacteria</text></g></svg>",
+          "caption": "Fecal transplant therapy (bio5 p-31): four steps \u2014 stool from a healthy donor, processing, pills or liquid, delivery \u2014 and two delivery routes, nasal/duodenal tube and colonoscopy, both ending in the colon, which receives the good bacteria."
         },
         {
           "type": "note",
           "title": "What the examiner asks",
           "variant": "exam",
-          "html": "Likely questions: (1) Define the microbiome (Whipps et al., 1988) and distinguish it from microbiota, microflora and holobiome. (2) Explain the great plate count anomaly (10 or 100 fold) and why metagenomics resolves it. (3) Describe the nanopore mechanism and quote the bacterial genome numbers (5 mio base pairs, approx 4000-5000 genes). (4) Explain how metagenomics supports FMT — name the 4 workflow steps and the 2 delivery routes. (5) Why does a gene's presence in a metagenome not prove that it is expressed?"
+          "html": "Likely questions: (1) Define the microbiome (Whipps et al., 1988) and distinguish it from microbiota, microflora and holobiome. (2) Explain the great plate count anomaly (10 or 100 fold) and why metagenomics resolves it. (3) Describe the nanopore mechanism and quote the bacterial genome numbers (5 mio base pairs, approx 4000-5000 genes). (4) Explain how metagenomics supports FMT \u2014 name the 4 workflow steps and the 2 delivery routes. (5) Why does a gene's presence in a metagenome not prove that it is expressed?"
+        },
+        {
+          "type": "note",
+          "title": "Exam risk",
+          "variant": "exam",
+          "html": "This topic appears on the exam-question list (ex-i10, ex-i11) but has no quiz-item backing \u2014 no BIO5 quiz numbers. That is exam risk: the examiner can ask it, but the graded signal is thin. Know the microbiome/viome/holobiome vocabulary and the great plate count anomaly; do not over-invest."
         },
         {
           "type": "details",
           "title": "Deeper: how a MAG is made, and the bridge to growth kinetics",
-          "html": "<p><b>From reads to a MAG.</b> Assembly stitches reads into contigs; binning groups contigs by coverage, tetranucleotide composition and strain-typical marker genes, so a contig set can be assigned to one genome even though no cell was isolated. A MAG is a <i>consensus reconstruction</i>: it can be incomplete, merge two close strains, or split one strain across two bins — which is why the slide says metagenomic <i>assembled</i> genomes and not species. One level down, metataxonomics (one marker gene, e.g. 16S rRNA) is cheap and gives taxonomic composition with relative abundances, while metagenomics (all genes) gives strain-level functional potential at the price of far more data, a harder assembly and the tooling the slide names: “lots of technology development, lots of (big) data comparison, math, computers, machine learning, AI”.</p><p><b>Bridge to the next topic.</b> The doubling count above becomes the growth model \\(N(t) = N_0 e^{\\mu(t-t_0)}\\) with \\(\\mu = 0.693/g\\): generation times run from 10–20 min for vibrios to 20–50 h for <i>Pelagibacter</i>, and a fast-growing minority is exactly what a plate over-represents and what a bulk average hides.</p>"
+          "html": "<p><b>From reads to a MAG.</b> Assembly stitches reads into contigs; binning groups contigs by coverage, tetranucleotide composition and strain-typical marker genes, so a contig set can be assigned to one genome even though no cell was isolated. A MAG is a <i>consensus reconstruction</i>: it can be incomplete, merge two close strains, or split one strain across two bins \u2014 which is why the slide says metagenomic <i>assembled</i> genomes and not species. One level down, metataxonomics (one marker gene, e.g. 16S rRNA) is cheap and gives taxonomic composition with relative abundances, while metagenomics (all genes) gives strain-level functional potential at the price of far more data, a harder assembly and the tooling the slide names: \u201clots of technology development, lots of (big) data comparison, math, computers, machine learning, AI\u201d.</p><p><b>Bridge to the next topic.</b> The doubling count above becomes the growth model \\(N(t) = N_0 e^{\\mu(t-t_0)}\\) with \\(\\mu = 0.693/g\\): generation times run from 10\u201320 min for vibrios to 20\u201350 h for <i>Pelagibacter</i>, and a fast-growing minority is exactly what a plate over-represents and what a bulk average hides.</p>"
         }
       ]
     }

@@ -1034,7 +1034,7 @@ function renderTopicCard(tp, mod) {
 
   return `
 <article class="topic-card pri-${esc(tp.priority || 'low')}">
-  <div class="topic-card-meta">${priorityPill(tp.priority || 'low')}</div>
+  <div class="topic-card-meta">${priorityPill(tp.priority || 'low')}${tp.examRisk ? `<span class="pill pill-exam-risk">Exam risk: no exercise backing</span>` : ''}</div>
   <h3><a href="theory.html#topic-${esc(tp.id)}" style="color:inherit;text-decoration:none">${esc(tp.title)}</a></h3>
   <p class="topic-summary">${renderMath(tp.summary || '')}</p>
   ${prereq ? `<div class="prereq">Prerequisites: ${prereq}</div>` : ''}
@@ -1458,6 +1458,7 @@ ${list.length ? list.map((s) => `<div id="${esc(s.id)}" style="scroll-margin-top
   <div class="eyebrow">${esc(meta.code)} · Examination preparation</div>
   <h1>Exam preparation</h1>
   <p class="lede">${renderMath(exam.lede || `What the exam-question list says this module will be tested on, the question types you should expect, the traps that catch people out, and practice questions with full solutions.`)}</p>
+  ${exam.examShape ? `<div class="callout callout-exam"><div class="callout-title">Shape of the exam</div><p>${renderMath(exam.examShape)}</p></div>` : ''}
 </div>
 
 <h2 id="exam-focus">What to focus on</h2>

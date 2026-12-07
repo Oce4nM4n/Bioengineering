@@ -180,6 +180,71 @@
       ],
       "topicIds": ["osmosis"],
       "formulaIds": ["bio1-f-osmosis-ideal"]
+    },
+    {
+      "id": "bio1-e-osmosis-4",
+      "category": "turgor pressure in a walled plant cell",
+      "title": "Turgor pressure of a plant cell in a hypotonic medium",
+      "difficulty": "medium",
+      "prompt": "A plant cell has cytoplasm containing non-permeant solutes at 300 mmol/L of particles at 25 °C. It is placed in a large bath of medium whose osmolarity is 250 mmol/L of particles. The cell has a rigid wall and water can cross the membrane but the solutes cannot. (a) What is the osmotic pressure difference across the membrane at the moment the cell is placed in the medium? (b) Water enters until the wall pushes back: what is the turgor pressure once equilibrium is reached, assuming the wall holds the cell volume essentially fixed? (c) Say what would happen to the same cell in a hypertonic medium of 400 mmol/L, and why an animal cell in the same hypotonic medium would not develop turgor pressure at all. Use R = 8.314 J/(mol·K).",
+      "given": [
+        "Cytoplasm 300 mmol/L non-permeant particles at 25 °C = 298 K",
+        "Medium 250 mmol/L of particles, large bath at constant concentration",
+        "Rigid cell wall holds the volume fixed once turgor builds",
+        "R = 8.314 J/(mol·K)"
+      ],
+      "recognise": "A plant cell in a hypotonic medium: water enters, the wall resists, and the pressure the wall exerts — the turgor pressure — equals the osmotic pressure difference across the membrane once equilibrium is reached. The giveaway is 'rigid wall', 'turgor pressure' or 'why does a plant cell not burst'.",
+      "concepts": [
+        "turgor pressure equals the osmotic pressure difference Pi_in - Pi_out at equilibrium",
+        "Pi = cRT with c counting dissolved particles; 1 mmol/L = 1 mol/m^3",
+        "the wall supplies the counter-pressure that stops swelling, so the cell does not burst",
+        "an animal cell has no wall, so the same gradient makes it swell and burst instead"
+      ],
+      "steps": [
+        {
+          "text": "Convert the concentrations to mol/m^3 (1 mmol/L = 1 mol/m^3) and the temperature to kelvin.",
+          "math": "c_{in} = 300\\,\\mathrm{mol/m^3},\\quad c_{out} = 250\\,\\mathrm{mol/m^3},\\quad T = 298\\,\\mathrm{K}"
+        },
+        {
+          "text": "Osmotic pressure on each side from Pi = cRT.",
+          "math": "\\Pi_{in} = 300 \\times 8.314 \\times 298 = 7.43\\times10^{5}\\,\\mathrm{Pa},\\quad \\Pi_{out} = 250 \\times 8.314 \\times 298 = 6.19\\times10^{5}\\,\\mathrm{Pa}"
+        },
+        {
+          "text": "The osmotic pressure difference is what the wall must oppose once the cell swells.",
+          "math": "\\Delta\\Pi = \\Pi_{in}-\\Pi_{out} = (300-250)\\times8.314\\times298 = 50\\times8.314\\times298 = 1.24\\times10^{5}\\,\\mathrm{Pa}"
+        },
+        {
+          "text": "At equilibrium the wall pushes back with exactly this pressure: that is the turgor pressure.",
+          "math": "P_{turgor} = \\Delta\\Pi \\approx 1.2\\times10^{5}\\,\\mathrm{Pa} \\approx 1.2\\,\\mathrm{atm}"
+        },
+        {
+          "text": "In a 400 mmol/L hypertonic medium the pull reverses: water leaves, the vacuole shrinks, the membrane pulls away from the wall (plasmolysis) and turgor falls to zero.",
+          "math": "\\Pi_{out} = 400\\times8.314\\times298 = 9.91\\times10^{5}\\,\\mathrm{Pa} > \\Pi_{in}"
+        },
+        {
+          "text": "An animal cell in the same hypotonic medium has no wall to push back, so nothing balances the osmotic influx: it swells, rounds off and may burst (haemolysis).",
+          "math": "P_{turgor} = 0\\text{ for an animal cell (no wall)}"
+        }
+      ],
+      "answer": "(a) The osmotic pressure difference is 1.24 × 10⁵ Pa (about 1.2 atm). (b) The turgor pressure at equilibrium equals that difference, about 1.2 × 10⁵ Pa. (c) In 400 mmol/L medium the cell loses water and plasmolyses (turgor falls to zero); an animal cell in the hypotonic medium has no wall, so it swells and bursts instead of developing turgor pressure.",
+      "units": "Pa (pressures), mmol/L (concentrations)",
+      "verification": [
+        "Back-substitution: 50 mol/m^3 × 8.314 J/(mol·K) × 298 K = 1.24 × 10^5 Pa, the wall pressure that balances the inward pull.",
+        "Unit check: mol/m^3 × J/(mol·K) × K = J/m^3 = Pa, so the result is a pressure.",
+        "Sanity: turgor pressures of order 10^5 Pa (1 atm) are typical for plant cells, which is why turgor is what makes non-woody plant tissue stand up."
+      ],
+      "commonMistakes": [
+        "Using °C instead of K: 25 instead of 298 gives about 1.0 × 10^5 Pa, 16% too small.",
+        "Forgetting that 1 mmol/L = 1 mol/m^3: using mol/L with R in J/(mol·K) gives 1000 times too small.",
+        "Thinking the cell swells until concentrations match: with a rigid wall the volume is essentially fixed, so the pressure difference stays at the full osmotic difference rather than falling to zero.",
+        "Confusing turgor pressure with osmotic pressure itself: turgor is the wall's reaction pressure, equal to the osmotic difference across the membrane at equilibrium."
+      ],
+      "alternatives": [
+        "Skip computing each side separately: Delta Pi = (c_in - c_out) RT = 50 × 8.314 × 298 directly.",
+        "Work in atm: 1.24 × 10^5 Pa / 1.013 × 10^5 Pa = 1.23 atm, so the wall pushes back at about 1.2 atm."
+      ],
+      "topicIds": ["osmosis"],
+      "formulaIds": ["bio1-f-osmosis-ideal"]
     }
   ]
 }

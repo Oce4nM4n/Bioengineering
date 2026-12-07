@@ -7,7 +7,7 @@
     id: 'gene-drive-transmission-calculator',
     name: 'Gene drive transmission',
     topic: 'Gene drive and population genetics',
-    topicIds: ['gene-drive'],
+    topicIds: ['ecosystem-engineering'],
     description:
       'Computes the gene-drive transmission rate t = (1+c)/2 from the conversion rate c, and the allele-frequency change Δp = c·p(1−p). Solves for transmission rate, conversion rate, frequency change, or allele frequency.',
     variables: {
@@ -34,6 +34,12 @@
         inputs: { c: 0.9, p: 0.1 },
         target: 'delta_p',
         note: 'Δp = 0.9 × 0.1 × (1 − 0.1) = 0.9 × 0.09 = 0.081.'
+      },
+      {
+        title: 'Drive frequency from conversion and frequency change',
+        inputs: { c: 0.9, delta_p: 0.081 },
+        target: 'p',
+        note: '0.081 = 0.9 × p × (1 − p) gives p = 0.1 (the smaller root; p = 0.9 is the symmetric high-frequency solution).'
       }
     ],
     notes:

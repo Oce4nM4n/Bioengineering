@@ -11,14 +11,14 @@
     description:
       'Gives a biological property Y (metabolic rate, blood flow, vessel radius) as a power law in body mass M with scaling exponent b: Y = Y0·M^b. Includes the ratio comparison form Y2/Y1 = (M2/M1)^b used to predict how a property changes when mass changes.',
     variables: {
-      Y: { label: 'Property value Y', unit: 'varies', display: '', symbol: 'Y', desc: 'The quantity of interest (metabolic rate in W, blood flow in m³/s, a vessel radius in m).', positive: true },
-      Y0: { label: 'Prefactor Y0', unit: 'varies', display: '', symbol: 'Y_0', desc: 'Species- and property-specific constant; the value Y takes at a body mass of 1 kg.', positive: true },
+      Y: { label: 'Property value Y', unit: 'W', display: '', symbol: 'Y', desc: 'The quantity of interest (metabolic rate in W, blood flow in m³/s, a vessel radius in m).', positive: true },
+      Y0: { label: 'Prefactor Y0', unit: 'W', display: '', symbol: 'Y_0', desc: 'Species- and property-specific constant; the value Y takes at a body mass of 1 kg.', positive: true },
       M: { label: 'Body mass M', unit: 'kg', display: '', symbol: 'M', desc: 'Body mass, the independent variable of the allometric law.', positive: true },
       b: { label: 'Scaling exponent b', unit: '', display: '', symbol: 'b', desc: 'Dimensionless exponent: 0.75 for metabolic rates and flow rates, 1.0 (isometric) for volumes.', positive: true },
-      Y2: { label: 'Property value at mass M2', unit: 'varies', display: '', symbol: 'Y_2', desc: 'Value of Y for a second body mass M2.', positive: true },
+      Y2: { label: 'Property value at mass M2', unit: 'W', display: '', symbol: 'Y_2', desc: 'Value of Y for a second body mass M2.', positive: true },
       M2: { label: 'Second body mass M2', unit: 'kg', display: '', symbol: 'M_2', desc: 'A second body mass to compare against M1.', positive: true },
       M1: { label: 'Reference body mass M1', unit: 'kg', display: '', symbol: 'M_1', desc: 'Reference body mass with known property value Y1.', positive: true },
-      Y1: { label: 'Property value at mass M1', unit: 'varies', display: '', symbol: 'Y_1', desc: 'Value of Y at the reference mass M1.', positive: true }
+      Y1: { label: 'Property value at mass M1', unit: 'W', display: '', symbol: 'Y_1', desc: 'Value of Y at the reference mass M1.', positive: true }
     },
     constants: {},
     equations: [

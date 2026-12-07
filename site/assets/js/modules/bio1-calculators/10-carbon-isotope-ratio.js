@@ -16,8 +16,7 @@
       f12: { label: 'Atom fraction of 12C', unit: '', display: '', symbol: 'f_{12}', desc: 'Share of all carbon atoms that are 12C; f13 + f12 = 1.', min: 0, max: 1 },
       N13: { label: 'Number of 13C atoms', unit: 'molecules', display: '', symbol: 'N(^{13}C)', desc: 'Count of carbon-13 atoms measured in the sample.', positive: true },
       N12: { label: 'Number of 12C atoms', unit: 'molecules', display: '', symbol: 'N(^{12}C)', desc: 'Count of carbon-12 atoms measured in the sample.', positive: true },
-      delta13C: { label: 'delta-13C', unit: 'per mil', display: 'per mil', symbol: '\\delta^{13}C', desc: 'Deviation of the sample ratio from the VPDB standard, in per mil; positive means 13C-enriched.' },
-      R_std: { label: 'Standard ratio (VPDB)', unit: '', display: '', symbol: 'R_{std}', desc: 'Reference ratio of the VPDB standard, 0.0112372.' }
+      delta13C: { label: 'delta-13C', unit: '', display: '', symbol: '\\delta^{13}C', desc: 'Deviation of the sample ratio from the VPDB standard, in per mil; positive means 13C-enriched.' }
     },
     constants: {
       R_std: 0.0112372

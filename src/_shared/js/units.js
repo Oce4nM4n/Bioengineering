@@ -250,6 +250,7 @@
     /* counts */
     'molecules': { dim: 'count', factor: 1 },
     'cells':     { dim: 'count', factor: 1 },
+    'bp':        { dim: 'count', factor: 1 },
     'ions':      { dim: 'count', factor: 1 },
     'atoms':     { dim: 'count', factor: 1 },
     'generations': { dim: 'count', factor: 1 },

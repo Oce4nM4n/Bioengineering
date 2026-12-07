@@ -126,6 +126,58 @@
         "Classify from the side chain only, ignoring the backbone, which is polar in every residue."
       ],
       "topicIds": ["protein-structure-and-folding"]
+    },
+    {
+      "id": "bio3-e-protein-structure-and-folding-4",
+      "category": "Folding entropy versus protein size (exam bullet E5)",
+      "title": "Configurational entropy lost on folding, as a function of chain length",
+      "difficulty": "medium",
+      "prompt": "A polypeptide chain is modelled as n residues, each with q = 3 accessible backbone conformations in the unfolded state and just one (the native fold) in the folded state. (a) How many microstates does the unfolded chain have? (b) How much configurational entropy does the chain lose on folding, per mole of chains, at any temperature? (c) What is that entropy loss per residue? (d) How does the entropy loss scale if the chain doubles from 100 to 200 residues? (e) At 300 K, what is the free-energy cost of the entropy loss for a 100-residue chain, and what does that tell you about how large the hydrophobic driving force must be for such a protein to fold?",
+      "given": [
+        "Chain length n residues (variable)",
+        "q = 3 accessible conformations per residue in the unfolded state (dimensionless)",
+        "One native conformation in the folded state (dimensionless)",
+        "Boltzmann constant k_B = 1.38 × 10⁻²³ J/K per molecule",
+        "Gas constant R = N_A k_B = 8.314 J/(mol·K)",
+        "Temperature T = 300 K"
+      ],
+      "recognise": "The question gives a chain length and a per-residue conformational count and asks for the entropy of folding, its scaling with chain length, or the free-energy cost at a given temperature. That is the folding-entropy estimate behind exam bullet E5: ΔS ≈ −n k_B ln 3 per chain, linear in n.",
+      "concepts": [
+        "The unfolded chain has 3^n microstates; folding selects one, so ΔS = −k_B ln(3^n) = −n k_B ln 3 per molecule",
+        "Per mole: ΔS_folding = −n R ln 3, linear in chain length",
+        "Per residue: −R ln 3 ≈ −9.13 J/(mol·K), independent of n",
+        "The free-energy cost −TΔS = +nRT ln 3 grows linearly with n, so the hydrophobic driving force must grow at least as fast",
+        "This is why folding entropy versus protein size is an exam bullet: the penalty is set by chain length alone"
+      ],
+      "steps": [
+        {"text": "Count the unfolded microstates: each of n residues independently offers 3 conformations, so there are 3^n unfolded conformations and exactly 1 native one.", "math": "N_{\\mathrm{unfolded}} = 3^n,\\quad N_{\\mathrm{folded}} = 1"},
+        {"text": "The entropy change is Boltzmann's constant times the log of the state ratio, with a minus sign because folding reduces the number of accessible states.", "math": "\\Delta S_{\\mathrm{folding}} = -k_B\\ln\\frac{3^n}{1} = -n\\,k_B\\ln 3\\ \\text{per molecule}"},
+        {"text": "Convert to a molar quantity by multiplying by Avogadro's number N_A, using R = N_A k_B.", "math": "\\Delta S_{\\mathrm{folding}} = -n\\,R\\ln 3\\ \\text{per mole of chains}"},
+        {"text": "Evaluate the per-residue coefficient: R ln 3 = 8.314 × 1.0986 = 9.13 J/(mol·K) per residue.", "math": "R\\ln 3 = 8.314\\ \\mathrm{J/(mol\\,K)}\\times 1.0986 = 9.13\\ \\mathrm{J/(mol\\,K)}\\text{ per residue}"},
+        {"text": "For a chain that doubles from 100 to 200 residues, the entropy penalty doubles because it is linear in n.", "math": "\\Delta S(100) = -100\\times 9.13 = -913\\ \\mathrm{J/(mol\\,K)},\\quad \\Delta S(200) = -200\\times 9.13 = -1826\\ \\mathrm{J/(mol\\,K)} = 2\\times\\Delta S(100)"},
+        {"text": "At 300 K the free-energy cost is −TΔS = +nRT ln 3. For n = 100: −TΔS = −300 × (−913 J/(mol·K)) = +274 kJ/mol.", "math": "-T\\Delta S = -(300\\ \\mathrm{K})(-913\\ \\mathrm{J/(mol\\,K)}) = +273.9\\ \\mathrm{kJ\\,mol^{-1}} \\approx +274\\ \\mathrm{kJ\\,mol^{-1}}"},
+        {"text": "Interpret: the folded state must gain at least 274 kJ/mol from hydrophobic burial, hydrogen bonds and packing just to break even against this entropy cost; real proteins are only marginally stable because these opposing terms nearly cancel.", "math": "\\Delta G_{\\mathrm{folding}} = \\Delta H - T\\Delta S,\\quad -T\\Delta S(100\\ \\mathrm{res}) \\approx +274\\ \\mathrm{kJ\\,mol^{-1}}"}
+      ],
+      "answer": "The unfolded chain has 3^n microstates; folding loses ΔS_folding = −n R ln 3 = −n × 9.13 J/(mol·K) per mole of chains, or −9.13 J/(mol·K) per residue, independent of chain length. Doubling the chain from 100 to 200 residues doubles the entropy penalty (−913 → −1826 J/(mol·K)). At 300 K the free-energy cost for a 100-residue chain is −TΔS = +274 kJ/mol, so the hydrophobic driving force and other favourable interactions must supply at least this much just to make folding break even.",
+      "units": "3^n is a count; ΔS in J/(mol·K); per residue J/(mol·K); −TΔS and ΔH in kJ/mol",
+      "verification": [
+        "Per-residue coefficient: R ln 3 = 8.314 × 1.098612 = 9.134 J/(mol·K), which rounds to 9.13.",
+        "Doubling check: 200 × 9.13 = 1826 = 2 × 913, confirming linear scaling in n.",
+        "Temperature check: −TΔS = −300 × (−913/1000) kJ/(mol·K) = +273.9 kJ/mol, matching +274 kJ/mol to three significant figures.",
+        "Physical sense: a few kJ/mol per residue of favourable enthalpy must offset the ~9 J/(mol·K) entropy loss per residue times T, which at 300 K is ~2.7 kJ/mol per residue — the textbook order for marginal stability."
+      ],
+      "commonMistakes": [
+        "Forgetting the minus sign: folding loses entropy, so ΔS_folding is negative and −TΔS is positive (a cost, not a gain).",
+        "Using log₁₀ instead of the natural logarithm in ΔS = −k_B ln(3^n); Boltzmann's formula uses ln.",
+        "Reporting ΔS per residue as a total for the whole chain; the per-residue figure is constant while the total grows with n.",
+        "Thinking the entropy penalty is a one-time cost independent of protein size: it scales linearly, so a 200-residue protein pays twice the 100-residue penalty."
+      ],
+      "alternatives": [
+        "Work directly per molecule with k_B: ΔS = −n k_B ln 3 per molecule, then multiply by N_A only when a molar quantity is needed.",
+        "Express the cost per residue at 300 K directly: T R ln 3 = 300 × 9.13 × 10⁻³ = 2.74 kJ/mol per residue, so a 100-residue chain pays 274 kJ/mol."
+      ],
+      "topicIds": ["protein-structure-and-folding"],
+      "formulaIds": ["bio3-f-protein-structure-and-folding-folding-entropy-penalty"]
     }
   ]
 }

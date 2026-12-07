@@ -15,10 +15,9 @@
       Q: { label: 'Stored charge', unit: 'C', display: '', symbol: 'Q', desc: 'Magnitude of the charge separated onto the two faces of the membrane.', positive: true },
       V: { label: 'Membrane potential', unit: 'V', display: '', symbol: 'V', desc: 'Voltage across the membrane pulling the separated charge back together.', positive: true },
       C: { label: 'Capacitance', unit: 'F', display: '', symbol: 'C', desc: 'Capacitance of the charge-separated bilayer, set by geometry and dielectric.' },
-      A: { label: 'Membrane (plate) area', unit: 'm²', display: 'um²', symbol: 'A', desc: 'Area of the charge-separated bilayer patch.', positive: true },
+      A: { label: 'Membrane (plate) area', unit: 'm²', display: 'µm²', symbol: 'A', desc: 'Area of the charge-separated bilayer patch.', positive: true },
       d: { label: 'Membrane separation', unit: 'm', display: 'nm', symbol: 'd', desc: 'Bilayer thickness, about 5 nm.', positive: true },
-      eps_r: { label: 'Relative permittivity of the bilayer', unit: '', display: '', symbol: '\\varepsilon_r', desc: 'Dielectric constant of the lipid bilayer, about 2.', positive: true },
-      eps_0: { label: 'Vacuum permittivity', unit: 'F/m', display: '', symbol: '\\varepsilon_0', desc: 'Vacuum permittivity, 8.854 × 10⁻¹² F/m.' }
+      eps_r: { label: 'Relative permittivity of the bilayer', unit: '', display: '', symbol: '\\varepsilon_r', desc: 'Dielectric constant of the lipid bilayer, about 2.', positive: true }
     },
     constants: {
       eps_0: 8.8541878128e-12

@@ -131,6 +131,39 @@
       "note": "Trap: mixing kJ and J in the T dS term, and forgetting that dS_cell = 0 at steady state - that is exactly what makes Q_diss = -dG. Second trap: a negative reaction entropy does not mean a non-spontaneous reaction; the surroundings' gain, -dH/T, decides.",
       "topicIds": ["energy-and-dissipation"],
       "formulaIds": ["bio1-f-energy-and-dissipation-entropy-production"]
+    },
+    {
+      "id": "bio1-q-energy-and-dissipation-5",
+      "question": "A living cell is a dissipative structure in Prigogine's sense. (a) What does 'dissipative structure' mean, and why does life count as one? (b) Name the flux that keeps the cell away from thermodynamic equilibrium, and say what happens when that flux stops. (c) England's hypothesis adds that complexification is driven by increasing efficiency of energy dissipation — restate that claim in one sentence. (d) Give one caveat: what limits how far a dissipative structure can develop?",
+      "type": "Explanation",
+      "difficulty": "medium",
+      "answer": "(a) A dissipative structure is a self-organising pattern maintained only by a continuous flow of energy through it; life is one because the cell keeps its internal order by dissipating energy to its surroundings. (b) The flux of matter and energy through the cell (nutrients in, waste and heat out); stopping it collapses gradients, free energy falls to its minimum and the cell dies. (c) Complexity grows because systems that dissipate energy more efficiently are favoured. (d) External driving (sunlight, chemical energy) and the cell's own dissipation limits cap the development; exceeding them destroys the structure.",
+      "solutionSteps": [
+        {"text": "Define dissipative structure: a self-organising form that exists only while energy flows through it, producing entropy in the surroundings.", "math": "\\text{dissipative structure: order maintained by energy flow, } \\Delta S_\\mathrm{universe} > 0"},
+        {"text": "Life fits: the cell takes in high-quality energy (food, light) and exports low-quality energy (heat), holding itself far from equilibrium.", "math": "\\text{flux in} \\neq \\text{flux out},\\quad \\text{detailed balance fails}"},
+        {"text": "Stop the flux and gradients run down, free energy falls to the minimum, and the cell is dead (equilibrium).", "math": "\\dot Q = 0 \\Rightarrow \\text{equilibrium} \\Rightarrow \\text{death}"},
+        {"text": "England: increasing efficiency of dissipating energy drives complexification.", "math": "\\text{complexity} \\uparrow \\leftrightarrow \\text{dissipation efficiency} \\uparrow"},
+        {"text": "Caveat: the external energy supply and the system's dissipation capacity bound how far the structure can develop.", "math": "\\text{driving limit: } \\text{sunlight/chemical energy caps the structure}"}
+      ],
+      "note": "This is C10 on the exam list: dissipative structures are named, explained on the slides and now practised here. The classic trap is to say equilibrium is 'stable and alive' — the slide says the opposite, equilibrium = death.",
+      "topicIds": ["energy-and-dissipation"],
+      "formulaIds": ["bio1-f-energy-and-dissipation-entropy-production"]
+    },
+    {
+      "id": "bio1-q-energy-and-dissipation-6",
+      "question": "Distinguish thermodynamic equilibrium from steady state using flux, detailed balance and free energy. Then explain why a cell at steady state does not violate the second law even though it maintains internal order. Finally, state what happens to the cell's entropy and to the entropy of its surroundings over one hour of normal metabolism.",
+      "type": "Explanation",
+      "difficulty": "medium",
+      "answer": "Equilibrium: no net flux, detailed balance holds (every forward process matched by its reverse), free energy at its minimum — a cell at equilibrium is dead. Steady state: concentrations constant but a non-zero flux runs through, detailed balance fails, free energy held constant above the minimum — a living cell. The cell's own entropy stays roughly constant while it exports heat and waste to the surroundings, so the surroundings gain entropy and the total entropy of the universe increases: local order is bought with a larger entropy increase elsewhere. Over one hour, cell entropy ≈ 0, surroundings entropy increases by Q_diss/T > 0.",
+      "solutionSteps": [
+        {"text": "Equilibrium: zero net flux, detailed balance, free energy minimum — cell would be dead.", "math": "\\dot J = 0,\\ \\text{detailed balance},\\ \\Delta G = \\text{minimum}"},
+        {"text": "Steady state: constant concentrations, non-zero flux, no detailed balance, free energy above the minimum.", "math": "\\dot J \\neq 0,\\ \\text{no detailed balance},\\ \\Delta G = \\text{constant above minimum}"},
+        {"text": "Second law: cell exports entropy as heat; surroundings gain more entropy than the cell's order represents.", "math": "\\Delta S_\\mathrm{universe} = \\Delta S_\\mathrm{cell} + \\Delta S_\\mathrm{surroundings} \\approx 0 + Q_\\mathrm{diss}/T > 0"},
+        {"text": "Over one hour: cell entropy ≈ 0 at steady state, surroundings entropy increases by the heat dumped divided by temperature.", "math": "\\Delta S_\\mathrm{cell} \\approx 0,\\quad \\Delta S_\\mathrm{surroundings} = Q_\\mathrm{diss}/T > 0"}
+      ],
+      "note": "This supports C10 (dissipative structures) and C6 (forms of energy storage). The trap is calling steady state a free-energy minimum or saying the cell's entropy falls because it looks ordered.",
+      "topicIds": ["energy-and-dissipation"],
+      "formulaIds": ["bio1-f-energy-and-dissipation-entropy-production"]
     }
   ]
 }

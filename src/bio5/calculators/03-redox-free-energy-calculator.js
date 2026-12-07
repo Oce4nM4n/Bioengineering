@@ -13,7 +13,6 @@
     variables: {
       G: { label: 'Standard free-energy change', unit: 'J/mol', display: '', symbol: 'ΔG°′', desc: 'Standard Gibbs free-energy change of the redox reaction.', positive: false },
       n: { label: 'Electrons transferred', unit: '', display: '', symbol: 'n', desc: 'Number of electrons transferred in the redox reaction.', positive: true, integer: true },
-      F: { label: 'Faraday constant', unit: 'J/(V·mol)', display: '', symbol: 'F', desc: 'Faraday constant, ≈96485 J/(V·mol).', positive: true },
       E: { label: 'Standard potential difference', unit: 'V', display: '', symbol: 'ΔE°′', desc: 'Standard reduction-potential difference between acceptor and donor.', positive: false }
     },
     constants: {

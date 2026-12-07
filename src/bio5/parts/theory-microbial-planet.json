@@ -4,24 +4,128 @@
       "topicId": "microbial-planet",
       "title": "A microbial planet: ubiquity, diversity and why conserve it",
       "blocks": [
-        {"type":"p","html":"Microbes are the biosphere's operating system: three settings in the module — environment, living organisms, technology — and one scale-setting number, an estimated \\(5 \\times 10^{30}\\) bacteria on Earth ('five million trillion trillion'). Framing thesis: every engineered system operates within a microbial world, and microbial processes can alter its performance, stability and environmental footprint."},
-        {"type":"list","title":"Four ways microbes and engineering meet","items":["Microbes are engineers: biosynthetic pathways, degradative pathways, they build 3D-structures.","Microbes can be engineered and used in engineering: cell factories, food production, synthetic biology for drugs and biofuel, biocontrol, bioremediation.","All engineering is impacted by microbes: contaminate and degrade structures (concrete, steel), cause disease, improve health, build strength, clean up.","Engineering impacts microbiomes: reduces diversity and global nutrient cycles; allows selection and colonization."]},
-        {"type":"p","html":"For roughly the first 3.8 of Earth's 4.6 billion years, life was microbial only. The earliest cells lived in an anoxic atmosphere of N2, CO2 and CH4, with no O2 to breathe and none to destroy their biomolecules; they were chemolithoautotrophs — carbon from CO2, energy from inorganic donors such as H2, H2S or Fe2+ — or anoxygenic phototrophs harvesting light without splitting water. O2 arrives when cyanobacteria split water; Earth is slowly oxygenated to 20% O2, and eukaryotes, plants and animals follow. Only microbial metabolic flexibility (more than 20 terminal electron acceptors) makes that ordering possible."},
-        {"type":"table","head":["Closing infographic, arcs oldest first","Printed detail"],"rows":[["Anoxic Earth (N2, CO2, CH4)","origin of Earth 4.6 bya; inner text 'Earth is slowly oxygenated'"],["Bacteria; anoxygenic phototrophic bacteria","inner image text 'Microbial life forms only'"],["Origin of cyanobacteria","O2 arcs annotated 20% O2"],["Origin of eukaryotes; algal diversity; shelly invertebrates; vascular plants","radial age markers 1, 2, 3, 4 bya"],["Mammals; humans","outermost arc labelled 'Present'"]],"caption":"The module's closing Earth-history infographic (Pasteur Institute, 2008) as an ordered stack, oldest at the top. Segment positions are schematic; the slide prints only the 1-4 bya markers, 4.6 bya and 20% O2."},
-        {"type":"p","html":"Ubiquity is the point: microbes are wherever there is water, organics and a gradient. The module's images span scales — a fouled boat hull in dry dock; the gut; the turquoise pool and orange terraces of Grand Prismatic Spring, coloured by 'microbial mats' of thermophilic bacteria; the knobbly mounds of Shark Bay, Australia, fossilised biofilm of cyanobacteria. Dental plaque is a four-genus ecosystem (Welch et al. 2016 PNAS): Streptococcus (green), Porphyromonas (cyan), Corynebacterium (magenta), Haemophilus/Aggregatibacter (orange)."},
-        {"type":"figure","html":"<svg viewBox='0 0 200 100' xmlns='http://www.w3.org/2000/svg'><rect width='200' height='100' fill='#08080c'/><g fill='none' stroke='#3ad2ef' stroke-width='2'><path d='M0 25 Q50 10 100 35 T200 20'/><path d='M0 75 Q60 90 120 65 T200 80'/></g><g fill='#e05ad9'><circle cx='40' cy='52' r='9'/><circle cx='52' cy='58' r='6'/><circle cx='130' cy='30' r='8'/><circle cx='168' cy='60' r='7'/></g><g stroke='#f3e04a' stroke-width='1.2'><path d='M10 12 L80 92'/><path d='M110 92 L190 15'/></g><path d='M165 92 H192' stroke='#fff' stroke-width='3'/><text x='158' y='87' fill='#fff' font-size='9' font-family='sans-serif'>10 µm</text></svg>","caption":"The slide's diversity micrograph, redrawn: long cyan filaments weave across the black field, magenta grape-like clusters of small round cells sit among them, shorter yellow filaments thread between them. Scale bar 10 µm."},
-        {"type":"note","title":"Key takeaway","variant":"key","html":"Earth is a microbial planet: microbes ran it alone for ~3.8 Gyr, still run the global material and energy cycles, and hold Earth's largest and most adaptable gene pool — which is why their diversity must be conserved."},
-        {"type":"p","html":"Microbial biodiversity has two halves, and the slide's definition is exact: how many different microbes are present (richness) and in what proportions (relative abundance). The second half is not decoration — a hundred cells of one species and one hundred cells of a hundred species have identical richness but completely different behaviour, because community function (decomposition rate, nitrogen release, pathogen suppression, stability to disturbance) is set by which organisms are present and how common they are. Hence the warning that loss of microbial diversity destabilizes systems: nutrient cycling, soil fertility, plant and human health depend on the community, not on any single member."},
-        {"type":"equation","latex":"H = -\\sum_{i=1}^{S} p_i \\ln p_i","caption":"Shannon diversity: richness S enters as the number of terms, evenness through the p_i. Communities with identical S differ in H as soon as the proportions differ."},
-        {"type":"p","html":"The classical lab route to diversity is pure growth: one cell is invisible, a billion cells become visible. A prokaryote gets there by division — step 1 duplication of the chromosome and separation of the copies, step 2 continued elongation and movement of the copies, step 3 division into two daughter cells. The time series follows the same rod at generations 0, 5 and 9: one isolated cell, then a bundle of roughly 4-6 rods, then a rosette of dozens from a common centre. On agar each colony descends from one cell, so counting colonies (CFU) censuses the culturable cells."},
-        {"type":"equation","latex":"N = N_0\\,2^{n}, \\qquad n = \\log_2\\!\\left(\\tfrac{N}{N_0}\\right) \\approx \\log_2(10^{9}) \\approx 30\\ \\text{doublings}","caption":"Binary fission: one cell to a billion needs about 30 doublings. Doubling time g fixes the specific growth rate μ = 0.693/g and N(t) = N0·e^{μ(t−t0)} — the growth-kinetics topic that follows."},
-        {"type":"p","html":"Plating is a filter, not a census. Only a minor part of a mixed population — the microbiome — is culturable under the lab conditions we provide, and the total count by microscopy or by DNA-based methods is often 10 or 100 fold higher than the number growing as colonies: the 'great plate count anomaly'. The filter is the mechanism: a plate supplies one medium, one temperature, one pH, one oxygen level and one waiting time. Strict anaerobes die in oxygen, organisms with extreme temperature or pH optima will not grow on ordinary agar, and organisms needing a partner's metabolites cannot grow alone. So plates miss cells and bias proportions, over-representing fast generalists. Hence DNA and RNA sequencing revolutionized the study and use of microbiomes: genomics (one organism), metataxonomics (a key gene from many organisms), metagenomics (all genes from a sample, yielding metagenomic assembled genomes, MAGs), metatranscriptomics, proteomics, metabolomics."},
-        {"type":"figure","html":"<svg viewBox='0 0 240 130' xmlns='http://www.w3.org/2000/svg'><rect width='240' height='130' fill='#fff'/><g stroke='#333' fill='none'><path d='M30 110 V14'/><path d='M30 110 H232'/></g><g font-family='sans-serif' font-size='9' fill='#222'><text x='2' y='24'>fold</text><text x='16' y='104'>1</text><text x='8' y='70'>10</text><text x='2' y='34'>100</text><rect x='46' y='96' width='42' height='14' fill='#8ba0b8'/><text x='36' y='125'>colonies (CFU)</text><rect x='112' y='64' width='42' height='46' fill='#e08b3a'/><text x='100' y='125'>total, microscopy</text><rect x='178' y='30' width='42' height='80' fill='#c2453f'/><text x='170' y='125'>total, DNA-based</text></g></svg>","caption":"The great plate count anomaly, redrawn: counts by microscopy or DNA-based methods are often 10 or 100 fold higher than the numbers growing as colonies (BIO5 p-28). Bar heights show the two factors the slide quotes, not measured values."},
-        {"type":"p","html":"Conserving microbial diversity pays twice. (i) For the planet: nutrient cycling, soil fertility, plant and human health depend on a diverse community, and engineering that reduces diversity reduces global nutrient cycles. (ii) For us: microbes are the largest and most adaptable gene pool on Earth, a reservoir of new processes and molecules; roughly 70-90% of biosynthetic-gene-cluster chemistry remains unknown. In marine, soil and seawater samples (Bech et al. 2020) Chao richness for KS domains was highest in sediment (≈9,500-9,800), then soil (≈6,900) and seawater (≈6,000) — which is why the GALATHEA 3 cruise sampled sediment worldwide for novel antibiotics. Crowdsourced GNPS holds 18,163 compounds, 221,083 spectra and 54 million public MS/MS spectra."},
-        {"type":"note","title":"What the examiner asks","variant":"exam","html":"Question 2: 'Does it matter whether we conserve microbial biodiversity, and why?' — answer from two angles: what microorganisms do for the planet (nutrient cycling, soil fertility, plant and human health) and what we get out of them (largest, most adaptable gene pool; new processes and molecules, e.g. antibiotics). Question 3, 'A microbial planet': in what sense do all other life forms depend on microorganisms; what did Earth look like in the early days of cellular life; and what characterised the first living, multiplying cells — the conditions they tolerated and where they got carbon and energy from (CO2 for carbon; H2, H2S, Fe2+ or light for energy, without O2)."},
-        {"type":"note","title":"Classic mistakes","variant":"mistake","html":"Biodiversity is 'just the number of species' — the slide defines it as richness plus relative proportions, and equal richness can give very different communities. The plate count anomaly is 'only a factor of 10-100' — plates bias composition, not just total. Life began only after oxygen — microbial-only Earth for ~3.8 Gyr; O2 arrives with cyanobacteria. Sequencing gives absolute cell numbers — amplicon/16S data give relative proportions; absolute counts need calibration. Most microbes are pathogens — most are harmless or beneficial."},
-        {"type":"details","title":"Going deeper: counting diversity without culturing","html":"Observed richness always undercounts, so estimators are used: Chao1 = S_obs + f1²/(2f2), correcting for taxa seen once (f1) and twice (f2). The correction grows with the square of the singleton count and shrinks as doubletons accumulate, which is why the richest samples — marine sediment in Bech et al. 2020 (PLOS ONE, DOI 10.1371/journal.pone.0238135) — carry the largest error bars: rarest taxa are still being found. The omics ladder runs genomics → metataxonomics → metagenomics (all genes from a sample; MAGs are the slide's highlighted output) → metatranscriptomics → proteomics → metabolomics, feeding the GALATHEA 3 sediment campaign (CTD rosette casts and coring, Nuuk and Torshavn to Antarctica), gene-cluster mining, MS/MS chemical-space analysis, machine-learning prioritisation and the crowdsourced GNPS loop (community → data sets → spectral libraries → annotation → community). Links forward to growth kinetics (μ = 0.693/g) and antibiotic resistance; back to the biogeochemical cycles microbes drive."},
-        {"type":"quote","html":"Messieurs, c'est les microbes qui auront le dernier mot.","cite":"Pasteur — the module's closing slide (BIO5 p-77): because microbes adapt fast, engineering must be designed against their response."}
+        {
+          "type": "p",
+          "html": "Microbes are the biosphere's operating system: three settings in the module \u2014 environment, living organisms, technology \u2014 and one scale-setting number, an estimated \\(5 \\times 10^{30}\\) bacteria on Earth ('five million trillion trillion'). Framing thesis: every engineered system operates within a microbial world, and microbial processes can alter its performance, stability and environmental footprint."
+        },
+        {
+          "type": "list",
+          "title": "Four ways microbes and engineering meet",
+          "items": [
+            "Microbes are engineers: biosynthetic pathways, degradative pathways, they build 3D-structures.",
+            "Microbes can be engineered and used in engineering: cell factories, food production, synthetic biology for drugs and biofuel, biocontrol, bioremediation.",
+            "All engineering is impacted by microbes: contaminate and degrade structures (concrete, steel), cause disease, improve health, build strength, clean up.",
+            "Engineering impacts microbiomes: reduces diversity and global nutrient cycles; allows selection and colonization."
+          ]
+        },
+        {
+          "type": "p",
+          "html": "For roughly the first 3.8 of Earth's 4.6 billion years, life was microbial only. The earliest cells lived in an anoxic atmosphere of N2, CO2 and CH4, with no O2 to breathe and none to destroy their biomolecules; they were chemolithoautotrophs \u2014 carbon from CO2, energy from inorganic donors such as H2, H2S or Fe2+ \u2014 or anoxygenic phototrophs harvesting light without splitting water. O2 arrives when cyanobacteria split water; Earth is slowly oxygenated to 20% O2, and eukaryotes, plants and animals follow. Only microbial metabolic flexibility (more than 20 terminal electron acceptors) makes that ordering possible."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Closing infographic, arcs oldest first",
+            "Printed detail"
+          ],
+          "rows": [
+            [
+              "Anoxic Earth (N2, CO2, CH4)",
+              "origin of Earth 4.6 bya; inner text 'Earth is slowly oxygenated'"
+            ],
+            [
+              "Bacteria; anoxygenic phototrophic bacteria",
+              "inner image text 'Microbial life forms only'"
+            ],
+            [
+              "Origin of cyanobacteria",
+              "O2 arcs annotated 20% O2"
+            ],
+            [
+              "Origin of eukaryotes; algal diversity; shelly invertebrates; vascular plants",
+              "radial age markers 1, 2, 3, 4 bya"
+            ],
+            [
+              "Mammals; humans",
+              "outermost arc labelled 'Present'"
+            ]
+          ],
+          "caption": "The module's closing Earth-history infographic (Pasteur Institute, 2008) as an ordered stack, oldest at the top. Segment positions are schematic; the slide prints only the 1-4 bya markers, 4.6 bya and 20% O2."
+        },
+        {
+          "type": "p",
+          "html": "Ubiquity is the point: microbes are wherever there is water, organics and a gradient. The module's images span scales \u2014 a fouled boat hull in dry dock; the gut; the turquoise pool and orange terraces of Grand Prismatic Spring, coloured by 'microbial mats' of thermophilic bacteria; the knobbly mounds of Shark Bay, Australia, fossilised biofilm of cyanobacteria. Dental plaque is a four-genus ecosystem (Welch et al. 2016 PNAS): Streptococcus (green), Porphyromonas (cyan), Corynebacterium (magenta), Haemophilus/Aggregatibacter (orange)."
+        },
+        {
+          "type": "note",
+          "title": "Low priority \u2014 graded, single sentence",
+          "variant": "exam",
+          "html": "E1 (niche ubiquity: do all niches harbour microorganisms?) is graded but asked in a single sentence. Know the answer \u2014 yes, microbes are wherever there is water, organics and a gradient \u2014 and do not over-study it."
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox='0 0 200 100' xmlns='http://www.w3.org/2000/svg'><rect width='200' height='100' fill='#08080c'/><g fill='none' stroke='#3ad2ef' stroke-width='2'><path d='M0 25 Q50 10 100 35 T200 20'/><path d='M0 75 Q60 90 120 65 T200 80'/></g><g fill='#e05ad9'><circle cx='40' cy='52' r='9'/><circle cx='52' cy='58' r='6'/><circle cx='130' cy='30' r='8'/><circle cx='168' cy='60' r='7'/></g><g stroke='#f3e04a' stroke-width='1.2'><path d='M10 12 L80 92'/><path d='M110 92 L190 15'/></g><path d='M165 92 H192' stroke='#fff' stroke-width='3'/><text x='158' y='87' fill='#fff' font-size='9' font-family='sans-serif'>10 \u00b5m</text></svg>",
+          "caption": "The slide's diversity micrograph, redrawn: long cyan filaments weave across the black field, magenta grape-like clusters of small round cells sit among them, shorter yellow filaments thread between them. Scale bar 10 \u00b5m."
+        },
+        {
+          "type": "note",
+          "title": "Key takeaway",
+          "variant": "key",
+          "html": "Earth is a microbial planet: microbes ran it alone for ~3.8 Gyr, still run the global material and energy cycles, and hold Earth's largest and most adaptable gene pool \u2014 which is why their diversity must be conserved."
+        },
+        {
+          "type": "p",
+          "html": "Microbial biodiversity has two halves, and the slide's definition is exact: how many different microbes are present (richness) and in what proportions (relative abundance). The second half is not decoration \u2014 a hundred cells of one species and one hundred cells of a hundred species have identical richness but completely different behaviour, because community function (decomposition rate, nitrogen release, pathogen suppression, stability to disturbance) is set by which organisms are present and how common they are. Hence the warning that loss of microbial diversity destabilizes systems: nutrient cycling, soil fertility, plant and human health depend on the community, not on any single member."
+        },
+        {
+          "type": "equation",
+          "latex": "H = -\\sum_{i=1}^{S} p_i \\ln p_i",
+          "caption": "Shannon diversity: richness S enters as the number of terms, evenness through the p_i. Communities with identical S differ in H as soon as the proportions differ."
+        },
+        {
+          "type": "p",
+          "html": "The classical lab route to diversity is pure growth: one cell is invisible, a billion cells become visible. A prokaryote gets there by division \u2014 step 1 duplication of the chromosome and separation of the copies, step 2 continued elongation and movement of the copies, step 3 division into two daughter cells. The time series follows the same rod at generations 0, 5 and 9: one isolated cell, then a bundle of roughly 4-6 rods, then a rosette of dozens from a common centre. On agar each colony descends from one cell, so counting colonies (CFU) censuses the culturable cells."
+        },
+        {
+          "type": "equation",
+          "latex": "N = N_0\\,2^{n}, \\qquad n = \\log_2\\!\\left(\\tfrac{N}{N_0}\\right) \\approx \\log_2(10^{9}) \\approx 30\\ \\text{doublings}",
+          "caption": "Binary fission: one cell to a billion needs about 30 doublings. Doubling time g fixes the specific growth rate \u03bc = 0.693/g and N(t) = N0\u00b7e^{\u03bc(t\u2212t0)} \u2014 the growth-kinetics topic that follows."
+        },
+        {
+          "type": "p",
+          "html": "Plating is a filter, not a census. Only a minor part of a mixed population \u2014 the microbiome \u2014 is culturable under the lab conditions we provide, and the total count by microscopy or by DNA-based methods is often 10 or 100 fold higher than the number growing as colonies: the 'great plate count anomaly'. The filter is the mechanism: a plate supplies one medium, one temperature, one pH, one oxygen level and one waiting time. Strict anaerobes die in oxygen, organisms with extreme temperature or pH optima will not grow on ordinary agar, and organisms needing a partner's metabolites cannot grow alone. So plates miss cells and bias proportions, over-representing fast generalists. Hence DNA and RNA sequencing revolutionized the study and use of microbiomes: genomics (one organism), metataxonomics (a key gene from many organisms), metagenomics (all genes from a sample, yielding metagenomic assembled genomes, MAGs), metatranscriptomics, proteomics, metabolomics."
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox='0 0 240 130' xmlns='http://www.w3.org/2000/svg'><rect width='240' height='130' fill='#fff'/><g stroke='#333' fill='none'><path d='M30 110 V14'/><path d='M30 110 H232'/></g><g font-family='sans-serif' font-size='9' fill='#222'><text x='2' y='24'>fold</text><text x='16' y='104'>1</text><text x='8' y='70'>10</text><text x='2' y='34'>100</text><rect x='46' y='96' width='42' height='14' fill='#8ba0b8'/><text x='36' y='125'>colonies (CFU)</text><rect x='112' y='64' width='42' height='46' fill='#e08b3a'/><text x='100' y='125'>total, microscopy</text><rect x='178' y='30' width='42' height='80' fill='#c2453f'/><text x='170' y='125'>total, DNA-based</text></g></svg>",
+          "caption": "The great plate count anomaly, redrawn: counts by microscopy or DNA-based methods are often 10 or 100 fold higher than the numbers growing as colonies (BIO5 p-28). Bar heights show the two factors the slide quotes, not measured values."
+        },
+        {
+          "type": "p",
+          "html": "Conserving microbial diversity pays twice. (i) For the planet: nutrient cycling, soil fertility, plant and human health depend on a diverse community, and engineering that reduces diversity reduces global nutrient cycles. (ii) For us: microbes are the largest and most adaptable gene pool on Earth, a reservoir of new processes and molecules; roughly 70-90% of biosynthetic-gene-cluster chemistry remains unknown. In marine, soil and seawater samples (Bech et al. 2020) Chao richness for KS domains was highest in sediment (\u22489,500-9,800), then soil (\u22486,900) and seawater (\u22486,000) \u2014 which is why the GALATHEA 3 cruise sampled sediment worldwide for novel antibiotics. Crowdsourced GNPS holds 18,163 compounds, 221,083 spectra and 54 million public MS/MS spectra."
+        },
+        {
+          "type": "note",
+          "title": "What the examiner asks",
+          "variant": "exam",
+          "html": "Question 2: 'Does it matter whether we conserve microbial biodiversity, and why?' \u2014 answer from two angles: what microorganisms do for the planet (nutrient cycling, soil fertility, plant and human health) and what we get out of them (largest, most adaptable gene pool; new processes and molecules, e.g. antibiotics). Question 3, 'A microbial planet': in what sense do all other life forms depend on microorganisms; what did Earth look like in the early days of cellular life; and what characterised the first living, multiplying cells \u2014 the conditions they tolerated and where they got carbon and energy from (CO2 for carbon; H2, H2S, Fe2+ or light for energy, without O2)."
+        },
+        {
+          "type": "note",
+          "title": "Classic mistakes",
+          "variant": "mistake",
+          "html": "Biodiversity is 'just the number of species' \u2014 the slide defines it as richness plus relative proportions, and equal richness can give very different communities. The plate count anomaly is 'only a factor of 10-100' \u2014 plates bias composition, not just total. Life began only after oxygen \u2014 microbial-only Earth for ~3.8 Gyr; O2 arrives with cyanobacteria. Sequencing gives absolute cell numbers \u2014 amplicon/16S data give relative proportions; absolute counts need calibration. Most microbes are pathogens \u2014 most are harmless or beneficial."
+        },
+        {
+          "type": "details",
+          "title": "Going deeper: counting diversity without culturing",
+          "html": "Observed richness always undercounts, so estimators are used: Chao1 = S_obs + f1\u00b2/(2f2), correcting for taxa seen once (f1) and twice (f2). The correction grows with the square of the singleton count and shrinks as doubletons accumulate, which is why the richest samples \u2014 marine sediment in Bech et al. 2020 (PLOS ONE, DOI 10.1371/journal.pone.0238135) \u2014 carry the largest error bars: rarest taxa are still being found. The omics ladder runs genomics \u2192 metataxonomics \u2192 metagenomics (all genes from a sample; MAGs are the slide's highlighted output) \u2192 metatranscriptomics \u2192 proteomics \u2192 metabolomics, feeding the GALATHEA 3 sediment campaign (CTD rosette casts and coring, Nuuk and Torshavn to Antarctica), gene-cluster mining, MS/MS chemical-space analysis, machine-learning prioritisation and the crowdsourced GNPS loop (community \u2192 data sets \u2192 spectral libraries \u2192 annotation \u2192 community). Links forward to growth kinetics (\u03bc = 0.693/g) and antibiotic resistance; back to the biogeochemical cycles microbes drive."
+        },
+        {
+          "type": "quote",
+          "html": "Messieurs, c'est les microbes qui auront le dernier mot.",
+          "cite": "Pasteur \u2014 the module's closing slide (BIO5 p-77): because microbes adapt fast, engineering must be designed against their response."
+        }
       ]
     }
   ]
