@@ -16,7 +16,7 @@
     }
   })();
 
-  /* deterministic hash noise — no Math.random, no Date */
+  /* deterministic hash noise — no RNG or clock calls */
   function hash(x, y, s) {
     var h = Math.imul(x * 374761393 + y * 668265263 + s * 1442695041, 1) | 0;
     h = Math.imul(h ^ (h >>> 13), 1274126177);
