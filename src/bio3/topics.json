@@ -41,6 +41,7 @@
     "id": "misfolding-and-aggregation",
     "title": "Misfolding, aggregation and the diseases of failed folding",
     "priority": "medium",
+    "examRisk": true,
     "summary": "Solubility and the edge of solvability, aggregation-disease taxonomy, sickle-cell HbS polymerisation, phase separation, membraneless organelles, cross-beta amyloid.",
     "prerequisites": [
       "protein-structure-and-folding"
@@ -120,6 +121,7 @@
     "id": "protein-machines-and-allostery",
     "title": "Proteins as machines: channels, motors and allostery",
     "priority": "medium",
+    "examRisk": true,
     "summary": "Membrane transport extended to rotary motors and transistors, voltage-gated channels and the action potential, cooperative oxygen binding and the Bohr effect, designed allostery.",
     "prerequisites": [
       "protein-structure-and-folding"
@@ -339,6 +341,7 @@
     "id": "proteins-as-materials-and-food",
     "title": "Proteins as materials and sustainable food: self-assembly, fibres, silk and plant proteins",
     "priority": "medium",
+    "examRisk": true,
     "summary": "Molecular self-assembly and its biological examples, proteins as structural materials, wastewater-treatment fibres, pea-protein films, spider silk and recombinant spinning, alternative food proteins.",
     "prerequisites": [
       "protein-structure-and-folding"
@@ -353,7 +356,7 @@
       "Protein fibres for wastewater treatment and protein films as plastic substitutes",
       "Spider silk: structure, spinning and recombinant production"
     ],
-    "evidence": "E23 (self-assembly) and E24 (sustainable food proteins) appear with no quiz item - concept frequency 1 each, read-and-recall only (caution 10); caution 9 (four exercise pages missing) means no exercise link can be fully excluded.",
+    "evidence": "E23 (self-assembly) and E24 (sustainable food proteins) appear with no quiz item - concept frequency 1 each, read-and-recall only (caution 10); none of BIO3-17 to BIO3-20 map to this topic (BIO3-17/18 are the peptide-yield and species-count parts of exercise 6b on protein-production-and-turnover; BIO3-19/20 are the peptide m/z parts of exercise 6c, also on protein-production-and-turnover) — all four exercise items sit on a different topic, so proteins-as-materials-and-food has no exercise backing at all (caution 9).",
     "formulaIds": [
       "bio3-f-proteins-as-materials-and-food-self-assembly-equilibrium",
       "bio3-f-proteins-as-materials-and-food-strength-toughness",
@@ -377,6 +380,7 @@
     "id": "module-orientation-and-take-homes",
     "title": "Module orientation, BIO2 recap and the take-home messages",
     "priority": "low",
+    "examRisk": true,
     "summary": "Administrative framing of BIO3, a BIO2 recap of central dogma and gene regulation, how digital DNA becomes analog protein function, and the three take-home messages.",
     "prerequisites": [],
     "sources": [

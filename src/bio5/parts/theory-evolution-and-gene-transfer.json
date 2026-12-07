@@ -1,26 +1,130 @@
 {
-"theory": [
-{
-"topicId": "evolution-and-gene-transfer",
-"title": "How microbes evolve fast: mutation, gene flow, selection, heterogeneity",
-"blocks": [
-{"type":"p","html":"Microbial success is an <b>adaptive system</b>: the slide closing the 'microbial success' block names three parts — <b>variation</b> (mutations and mutation rates), <b>gene flow</b> (plasmids, phages, transposons, environmental DNA uptake) and <b>selection</b> amplifying variants such as antibiotic resistance. The previous topic supplied the fuel (exponential growth, \\(\\mu = 0.693/g\\)); the payoff is speed — a cell dividing every 10–20 min re-rolls the dice thousands of times a day."},
-{"type":"list","title":"The three ingredients","items":["<b>Variation</b> — replication errors every generation; 10⁻⁶–10⁻⁹ per cell per generation, ~10⁻⁵ in hypermutators.","<b>Gene flow</b> — plasmids, phages, transposons and free environmental DNA move genes between cells, not only down lineages.","<b>Selection</b> — variants that pay off in the current environment are amplified; the slide's example is antibiotic resistance."]},
-{"type":"p","html":"Mutation is a copying error that survives proofreading and repair and becomes heritable; it is random with respect to need. Since every cell divides, every lineage replays the lottery continuously: a big population is many independent draws per generation, so a rare mutation becomes likely to exist somewhere even though it is rare in any one cell. The clock differs hugely: at g = 10–20 min a lineage makes ~2 900–5 800 generations in 40 days, at g = 20–50 h (<i>Pelagibacter</i>) only 19–48."},
-{"type":"equation","latex":"n=\\frac{\\mu t}{\\ln 2}=\\frac{t}{g}\\qquad M=N\\,\\mu\\qquad P(\\text{mutation in } n\\text{ generations})=1-(1-\\mu)^{n}\\approx n\\mu","caption":"n = generations elapsed; M = expected new mutants per generation in N cells; μ = mutation rate per cell per generation; g = generation time."},
-{"type":"equation","latex":"\\frac{p_t}{1-p_t}=\\frac{p_0}{1-p_0}\\,e^{(s-1)\\mu t}","caption":"Selection on a resistance allele: p_t = its frequency at time t, p₀ = starting frequency, s = w_R/w_S fitness ratio of resistant to sensitive, μ = specific growth rate."},
-{"type":"p","html":"Selection is differential reproduction: if a resistant cell out-grows a sensitive one under antibiotic, its descendants dominate the bulk curve long before the cells look different. The odds p/(1−p) are multiplied by \\(e^{(s-1)\\mu t}\\) per unit time, so once s > 1 the takeover is exponential and a tiny p₀ reaches near 1 fast — resistance appears 'too fast' because you need one right mutant, not many."},
-{"type":"figure","html":"<figure><svg viewBox='0 0 250 140' width='100%' role='img' aria-label='Mega-plate with expanding colonies'><rect x='15' y='8' width='220' height='112' fill='#f2ead8' stroke='#999' stroke-width='2'/><path d='M42 105 C75 90 90 76 108 62 S165 38 208 28' fill='none' stroke='#b45309' stroke-width='6' opacity='0.7'/><circle cx='42' cy='105' r='5' fill='#222'/><g fill='#222'><circle cx='108' cy='62' r='5'/><circle cx='162' cy='40' r='4'/><circle cx='206' cy='28' r='3'/></g><text x='125' y='136' text-anchor='middle' font-size='11'>~60 × 60 cm · colonies = mutant lineages over the wild type</text></svg></figure>","caption":"Kishony mega-plate (Harvard/Technion): pale agar in a square dish under a spotlight, faint darker colony patches to the right. Each patch is a variant that expanded over the susceptible front spreading from the inoculation point; the 60 × 60 cm is a photograph estimate."},
-{"type":"p","html":"Vertical gene transfer is inheritance, parent to child, which diversifies a lineage only slowly. Horizontal gene transfer (HGT) breaks the lineage boundary: DNA crosses between cells, so a cell can gain in one event a function its ancestors took a very long time to evolve. The slide's pyramid holds 13 cells in three rows (3 top, 4 middle, 6 bottom): a red 'Vertical gene transfer' arrow runs down the left, a blue double-headed 'Horizontal gene transfer' arrow along the bottom, blue arrows move plasmids left/right within a row, and red arrows between rows end on cells already carrying the matching ring — two in the top row and two in the middle row carry a red plasmid-like ring."},
-{"type":"table","head":["Mechanism","How the DNA moves","Slide signature (A–D)"],"rows":[["Conjugation","Live contact via a pilus; a plasmid is passed across","A: two cells in contact, red plasmid ring between them, bridging pilus"],["Transformation","Uptake of free exogenous DNA from the environment","B: free-floating coiled red DNA, 'Free DNA'"],["Transduction","A bacteriophage carries DNA from one cell into another","C: teal bacterium studded with purple head-and-tail phages"],["Gene transfer agents (GTAs)","Virus-like particles encoded natively in prokaryotic genomes move DNA between cells","D: grey-brown rod-like particles docked on the membrane and released"]],"caption":"Christian et al. 2016; no frequencies or efficiencies given."},
-{"type":"note","title":"Classic errors to avoid","variant":"mistake","html":"<ul><li><b>Mutation rate is per cell per generation</b> (10⁻⁶–10⁻⁹), not per population — but growth multiplies the number of chances.</li><li><b>Mutation is not directed</b>: a cell does not 'need' a resistance mutation; selection only sorts what chance produced.</li><li><b>Each HGT route needs something different</b>: conjugation live contact, transformation free DNA only, transduction a phage, GTAs particles encoded by the prokaryote itself.</li><li><b>Persisters are phenotypic, not mutants</b>, and the average hides the answer: the bulk curve flattens while 10–15 of 40+ single cells regrow.</li></ul>"},
-{"type":"p","html":"Against an antibiotic the bulk population dies biphasically: log₁₀(CFU) falls from 8.0 to ≈6.0 within 1–2 h, then more slowly to ≈5.35 at t = 5 h when the antibiotic is removed (a ≈2.7-log decline), and the red average flattens at ≈5.4–5.5 — 'the population is stuck'. The single-cell trajectories say otherwise: of the 40-plus grey curves most stop between ≈5.0 and 5.5, but 10–15 regrow back toward 8.0, some fully by t ≈ 8–10 h, others only 7–8 by t ≈ 12–15 h. The tail beats the average and seeds the relapse."},
-{"type":"figure","html":"<figure><svg viewBox='0 0 250 135' width='100%' role='img' aria-label='Antibiotic killing: bulk average and single-cell trajectories'><g stroke='#bbb' stroke-width='1.2' fill='none'><path d='M22 20 C45 95 65 105 92 108'/><path d='M92 108 C125 103 142 45 172 18'/><path d='M92 108 C125 98 155 76 190 55'/></g><path d='M22 12 C38 80 60 102 90 107 L232 106' fill='none' stroke='#d62728' stroke-width='4'/><path d='M90 4 V 125' stroke='#444' stroke-dasharray='5 4' stroke-width='1.5'/><g stroke='#444' stroke-width='1.5' fill='none'><path d='M22 125 H 234'/><path d='M22 125 V 8'/></g><g font-size='9' fill='#222'><text x='16' y='134'>0</text><text x='84' y='134'>5 h</text><text x='186' y='134'>20 h</text><text x='1' y='16'>8.0</text><text x='1' y='125'>5.0</text><text x='96' y='4'>antibiotic removed</text></g></svg></figure>","caption":"Bulk (red) versus single-cell (grey) killing: the average bottoms at t = 5 h (log₁₀(CFU) ≈5.35) and plateaus at ≈5.4–5.5, while 10–15 of the 40+ individual trajectories climb back toward 8.0 — the persister tail regrows while the mean looks dead."},
-{"type":"details","title":"Where the heterogeneity comes from (optional depth)","html":"<p>Even a 'pure' culture from one cell is not homogeneous: Lopez et al. (2008) followed a single <i>Bacillus subtilis</i> clone splitting into sub-populations expressing motility (amyE::P_motD-yfp), extracellular matrix (amyE::P_matl-yfp, amyE::P_mat-yfp), spore formation and competence (amyE::P_comK-yfp). Persisters can therefore exist as a sub-population with no mutation at all.</p><p>Physics sorts that menu in space: in a biofilm transport-limited diffusion gives \\(t \\sim L^{2}/D\\), with hydrogen sulphide high inside and oxygen high outside, so sulphate-reducing, sulphide-oxidising and aerobic heterotrophs stack into those zones (Stewart & Franklin, 2008). The mega-plate scales that up to 60 cm; microfluidic chips (~500 µm features) impose such gradients deliberately.</p>"},
-{"type":"note","title":"One-line takeaway","variant":"key","html":"Three processes run at once: <b>variation</b> is generated continuously (10⁻⁶–10⁻⁹ per cell per generation, ~10⁻⁵ in hypermutators), <b>genes are moved</b> between cells (conjugation, transformation, transduction, GTAs), and <b>selection sorts</b> the result — and because populations are heterogeneous, the rare sub-population, not the mean, decides what happens next."},
-{"type":"note","title":"What the examiner asks","variant":"exam","html":"<ul><li><b>'How can bacteria develop or acquire antibiotic resistance? Distinguish resistance arising within a lineage from resistance picked up from elsewhere.'</b> Within a lineage: mutation (10⁻⁶–10⁻⁹ per generation, ~10⁻⁵ in hypermutators) then selection. From elsewhere: HGT of a plasmid or resistance gene.</li><li>'Why does resistance appear so quickly?' → mutation supply \\(M = N\\mu\\) amplified by short generation times, selection multiplying the odds by \\(e^{(s-1)\\mu t}\\), and HGT delivering a ready-made gene in one event.</li><li>'Why is a culture not one cell type?' → 250 trajectories sampled every 15 min: the mean peaks at ≈4.2 at t ≈ 13 h while individuals spread from −3 to above +8.</li><li>'What is the advantage of heterogeneity in a microbial population?' → bet-hedging: a heterogeneous population keeps a minority persister sub-population that survives the stress while the bulk dies, so when the antibiotic is removed the persisters regrow and the population persists; the bulk average hides this tail because most cells die. Heterogeneity is therefore an insurance policy, not a defect.</li></ul>"},
-{"type":"quote","html":"Messieurs, c'est les microbes qui auront le dernier mot.","cite":"Louis Pasteur — the closing line of the BIO5 lecture, and the thread onward: the next block (biofilms, gradients, microfluidics) shows selection acting on space, and the resistance timeline that follows shows this process beating every drug class launched since 1936."}
-]
-}
-]
+  "theory": [
+    {
+      "topicId": "evolution-and-gene-transfer",
+      "title": "How microbes evolve fast: mutation, gene flow, selection, heterogeneity",
+      "blocks": [
+        {
+          "type": "p",
+          "html": "Microbial success is an <b>adaptive system</b>: the slide closing the 'microbial success' block names three parts \u2014 <b>variation</b> (mutations and mutation rates), <b>gene flow</b> (plasmids, phages, transposons, environmental DNA uptake) and <b>selection</b> amplifying variants such as antibiotic resistance. The previous topic supplied the fuel (exponential growth, \\(\\mu = 0.693/g\\)); the payoff is speed \u2014 a cell dividing every 10\u201320 min re-rolls the dice thousands of times a day."
+        },
+        {
+          "type": "list",
+          "title": "The three ingredients",
+          "items": [
+            "<b>Variation</b> \u2014 replication errors every generation; 10\u207b\u2076\u201310\u207b\u2079 per cell per generation, ~10\u207b\u2075 in hypermutators.",
+            "<b>Gene flow</b> \u2014 plasmids, phages, transposons and free environmental DNA move genes between cells, not only down lineages.",
+            "<b>Selection</b> \u2014 variants that pay off in the current environment are amplified; the slide's example is antibiotic resistance."
+          ]
+        },
+        {
+          "type": "p",
+          "html": "Mutation is a copying error that survives proofreading and repair and becomes heritable; it is random with respect to need. Since every cell divides, every lineage replays the lottery continuously: a big population is many independent draws per generation, so a rare mutation becomes likely to exist somewhere even though it is rare in any one cell. The clock differs hugely: at g = 10\u201320 min a lineage makes ~2 900\u20135 800 generations in 40 days, at g = 20\u201350 h (<i>Pelagibacter</i>) only 19\u201348."
+        },
+        {
+          "type": "equation",
+          "latex": "n=\\frac{\\mu t}{\\ln 2}=\\frac{t}{g}\\qquad M=N\\,\\mu\\qquad P(\\text{mutation in } n\\text{ generations})=1-(1-\\mu)^{n}\\approx n\\mu",
+          "caption": "n = generations elapsed; M = expected new mutants per generation in N cells; \u03bc = mutation rate per cell per generation; g = generation time."
+        },
+        {
+          "type": "equation",
+          "latex": "\\frac{p_t}{1-p_t}=\\frac{p_0}{1-p_0}\\,e^{(s-1)\\mu t}",
+          "caption": "Selection on a resistance allele: p_t = its frequency at time t, p\u2080 = starting frequency, s = w_R/w_S fitness ratio of resistant to sensitive, \u03bc = specific growth rate."
+        },
+        {
+          "type": "p",
+          "html": "Selection is differential reproduction: if a resistant cell out-grows a sensitive one under antibiotic, its descendants dominate the bulk curve long before the cells look different. The odds p/(1\u2212p) are multiplied by \\(e^{(s-1)\\mu t}\\) per unit time, so once s > 1 the takeover is exponential and a tiny p\u2080 reaches near 1 fast \u2014 resistance appears 'too fast' because you need one right mutant, not many."
+        },
+        {
+          "type": "figure",
+          "html": "<figure><svg viewBox='0 0 250 140' width='100%' role='img' aria-label='Mega-plate with expanding colonies'><rect x='15' y='8' width='220' height='112' fill='#f2ead8' stroke='#999' stroke-width='2'/><path d='M42 105 C75 90 90 76 108 62 S165 38 208 28' fill='none' stroke='#b45309' stroke-width='6' opacity='0.7'/><circle cx='42' cy='105' r='5' fill='#222'/><g fill='#222'><circle cx='108' cy='62' r='5'/><circle cx='162' cy='40' r='4'/><circle cx='206' cy='28' r='3'/></g><text x='125' y='136' text-anchor='middle' font-size='11'>~60 \u00d7 60 cm \u00b7 colonies = mutant lineages over the wild type</text></svg></figure>",
+          "caption": "Kishony mega-plate (Harvard/Technion): pale agar in a square dish under a spotlight, faint darker colony patches to the right. Each patch is a variant that expanded over the susceptible front spreading from the inoculation point; the 60 \u00d7 60 cm is a photograph estimate."
+        },
+        {
+          "type": "p",
+          "html": "Vertical gene transfer is inheritance, parent to child, which diversifies a lineage only slowly. Horizontal gene transfer (HGT) breaks the lineage boundary: DNA crosses between cells, so a cell can gain in one event a function its ancestors took a very long time to evolve. The slide's pyramid holds 13 cells in three rows (3 top, 4 middle, 6 bottom): a red 'Vertical gene transfer' arrow runs down the left, a blue double-headed 'Horizontal gene transfer' arrow along the bottom, blue arrows move plasmids left/right within a row, and red arrows between rows end on cells already carrying the matching ring \u2014 two in the top row and two in the middle row carry a red plasmid-like ring."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Mechanism",
+            "How the DNA moves",
+            "Slide signature (A\u2013D)"
+          ],
+          "rows": [
+            [
+              "Conjugation",
+              "Live contact via a pilus; a plasmid is passed across",
+              "A: two cells in contact, red plasmid ring between them, bridging pilus"
+            ],
+            [
+              "Transformation",
+              "Uptake of free exogenous DNA from the environment",
+              "B: free-floating coiled red DNA, 'Free DNA'"
+            ],
+            [
+              "Transduction",
+              "A bacteriophage carries DNA from one cell into another",
+              "C: teal bacterium studded with purple head-and-tail phages"
+            ],
+            [
+              "Gene transfer agents (GTAs)",
+              "Virus-like particles encoded natively in prokaryotic genomes move DNA between cells",
+              "D: grey-brown rod-like particles docked on the membrane and released"
+            ]
+          ],
+          "caption": "Christian et al. 2016; no frequencies or efficiencies given."
+        },
+        {
+          "type": "note",
+          "title": "Classic errors to avoid",
+          "variant": "mistake",
+          "html": "<ul><li><b>Mutation rate is per cell per generation</b> (10\u207b\u2076\u201310\u207b\u2079), not per population \u2014 but growth multiplies the number of chances.</li><li><b>Mutation is not directed</b>: a cell does not 'need' a resistance mutation; selection only sorts what chance produced.</li><li><b>Each HGT route needs something different</b>: conjugation live contact, transformation free DNA only, transduction a phage, GTAs particles encoded by the prokaryote itself.</li><li><b>Persisters are phenotypic, not mutants</b>, and the average hides the answer: the bulk curve flattens while 10\u201315 of 40+ single cells regrow.</li></ul>"
+        },
+        {
+          "type": "p",
+          "html": "Against an antibiotic the bulk population dies biphasically: log\u2081\u2080(CFU) falls from 8.0 to \u22486.0 within 1\u20132 h, then more slowly to \u22485.35 at t = 5 h when the antibiotic is removed (a \u22482.7-log decline), and the red average flattens at \u22485.4\u20135.5 \u2014 'the population is stuck'. The single-cell trajectories say otherwise: of the 40-plus grey curves most stop between \u22485.0 and 5.5, but 10\u201315 regrow back toward 8.0, some fully by t \u2248 8\u201310 h, others only 7\u20138 by t \u2248 12\u201315 h. The tail beats the average and seeds the relapse."
+        },
+        {
+          "type": "figure",
+          "html": "<figure><svg viewBox='0 0 250 135' width='100%' role='img' aria-label='Antibiotic killing: bulk average and single-cell trajectories'><g stroke='#bbb' stroke-width='1.2' fill='none'><path d='M22 20 C45 95 65 105 92 108'/><path d='M92 108 C125 103 142 45 172 18'/><path d='M92 108 C125 98 155 76 190 55'/></g><path d='M22 12 C38 80 60 102 90 107 L232 106' fill='none' stroke='#d62728' stroke-width='4'/><path d='M90 4 V 125' stroke='#444' stroke-dasharray='5 4' stroke-width='1.5'/><g stroke='#444' stroke-width='1.5' fill='none'><path d='M22 125 H 234'/><path d='M22 125 V 8'/></g><g font-size='9' fill='#222'><text x='16' y='134'>0</text><text x='84' y='134'>5 h</text><text x='186' y='134'>20 h</text><text x='1' y='16'>8.0</text><text x='1' y='125'>5.0</text><text x='96' y='4'>antibiotic removed</text></g></svg></figure>",
+          "caption": "Bulk (red) versus single-cell (grey) killing: the average bottoms at t = 5 h (log\u2081\u2080(CFU) \u22485.35) and plateaus at \u22485.4\u20135.5, while 10\u201315 of the 40+ individual trajectories climb back toward 8.0 \u2014 the persister tail regrows while the mean looks dead."
+        },
+        {
+          "type": "details",
+          "title": "Where the heterogeneity comes from (optional depth)",
+          "html": "<p>Even a 'pure' culture from one cell is not homogeneous: Lopez et al. (2008) followed a single <i>Bacillus subtilis</i> clone splitting into sub-populations expressing motility (amyE::P_motD-yfp), extracellular matrix (amyE::P_matl-yfp, amyE::P_mat-yfp), spore formation and competence (amyE::P_comK-yfp). Persisters can therefore exist as a sub-population with no mutation at all.</p><p>Physics sorts that menu in space: in a biofilm transport-limited diffusion gives \\(t \\sim L^{2}/D\\), with hydrogen sulphide high inside and oxygen high outside, so sulphate-reducing, sulphide-oxidising and aerobic heterotrophs stack into those zones (Stewart & Franklin, 2008). The mega-plate scales that up to 60 cm; microfluidic chips (~500 \u00b5m features) impose such gradients deliberately.</p>"
+        },
+        {
+          "type": "note",
+          "title": "One-line takeaway",
+          "variant": "key",
+          "html": "Three processes run at once: <b>variation</b> is generated continuously (10\u207b\u2076\u201310\u207b\u2079 per cell per generation, ~10\u207b\u2075 in hypermutators), <b>genes are moved</b> between cells (conjugation, transformation, transduction, GTAs), and <b>selection sorts</b> the result \u2014 and because populations are heterogeneous, the rare sub-population, not the mean, decides what happens next."
+        },
+        {
+          "type": "note",
+          "title": "What the examiner asks",
+          "variant": "exam",
+          "html": "<ul><li><b>'How can bacteria develop or acquire antibiotic resistance? Distinguish resistance arising within a lineage from resistance picked up from elsewhere.'</b> Within a lineage: mutation (10\u207b\u2076\u201310\u207b\u2079 per generation, ~10\u207b\u2075 in hypermutators) then selection. From elsewhere: HGT of a plasmid or resistance gene.</li><li>'Why does resistance appear so quickly?' \u2192 mutation supply \\(M = N\\mu\\) amplified by short generation times, selection multiplying the odds by \\(e^{(s-1)\\mu t}\\), and HGT delivering a ready-made gene in one event.</li><li>'Why is a culture not one cell type?' \u2192 250 trajectories sampled every 15 min: the mean peaks at \u22484.2 at t \u2248 13 h while individuals spread from \u22123 to above +8.</li><li>'What is the advantage of heterogeneity in a microbial population?' \u2192 bet-hedging: a heterogeneous population keeps a minority persister sub-population that survives the stress while the bulk dies, so when the antibiotic is removed the persisters regrow and the population persists; the bulk average hides this tail because most cells die. Heterogeneity is therefore an insurance policy, not a defect.</li></ul>"
+        },
+        {
+          "type": "note",
+          "title": "Exam risk",
+          "variant": "exam",
+          "html": "This topic appears on the exam-question list (ex-i12, ex-i13) but has no quiz-item backing \u2014 no BIO5 quiz numbers. That is exam risk: the examiner can ask it, but the graded signal is thin. Know mutation supply M=N\u00b7mu, the four HGT mechanisms, and the bet-hedging answer to E13; do not over-invest."
+        },
+        {
+          "type": "note",
+          "title": "Watch out",
+          "variant": "mistake",
+          "html": "<b>The bet-hedging trap:</b> E13 asks for the <em>advantage</em> of heterogeneity, which the slides never state outright. The answer is bet-hedging: a heterogeneous population keeps a minority persister sub-population that survives stress while the bulk dies, so when the antibiotic is removed the persisters regrow. Heterogeneity is an insurance policy, not a defect \u2014 do not answer with just \u2018some cells survive\u2019."
+        },
+        {
+          "type": "quote",
+          "html": "Messieurs, c'est les microbes qui auront le dernier mot.",
+          "cite": "Louis Pasteur \u2014 the closing line of the BIO5 lecture, and the thread onward: the next block (biofilms, gradients, microfluidics) shows selection acting on space, and the resistance timeline that follows shows this process beating every drug class launched since 1936."
+        }
+      ]
+    }
+  ]
 }

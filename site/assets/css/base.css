@@ -391,6 +391,7 @@ blockquote {
 .pill-medium { background: var(--pri-medium-soft); color: var(--pri-medium); border-color: color-mix(in srgb, var(--pri-medium) 25%, transparent); }
 .pill-low    { background: var(--pri-low-soft);    color: var(--pri-low);    border-color: color-mix(in srgb, var(--pri-low) 25%, transparent); }
 .pill-accent { background: var(--accent-soft); color: var(--accent-strong); border-color: var(--accent-border); }
+.pill-exam-risk { background: var(--warn-soft); color: var(--warn); border-color: color-mix(in srgb, var(--warn) 25%, transparent); }
 
 .muted { color: var(--text-muted); }
 .small { font-size: var(--fs-sm); }

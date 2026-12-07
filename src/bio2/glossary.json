@@ -103,6 +103,14 @@
       "formulaIds": ["bio2-f-information-content-of-cell-layer-bits", "bio2-f-information-content-of-cell-dna-density", "bio2-f-information-content-of-cell-copy-number-concentration"],
       "exampleIds": ["bio2-e-information-content-of-cell-1"],
       "simIds": []
+    },
+    {
+      "term": "DNA data storage",
+      "definition": "Storing digital information in synthetic DNA at 2 bits per nucleotide (four bases A, C, G, T). A human haploid genome holds about 750 MB at this density, and DNA packed in a cell nucleus reaches roughly 10^16 GB per cubic metre — about 10^8 times denser than flash memory. Advantages: extreme density, millennial durability, zero power to maintain. Disadvantages: slow synthesis and sequencing, high cost per byte, difficult random access, error-prone writing and reading.",
+      "topicIds": ["information-content-of-cell"],
+      "formulaIds": ["bio2-f-information-content-of-cell-dna-density", "bio2-f-information-content-of-cell-layer-bits"],
+      "exampleIds": ["bio2-e-information-content-of-cell-4"],
+      "simIds": []
     }
   ]
 }

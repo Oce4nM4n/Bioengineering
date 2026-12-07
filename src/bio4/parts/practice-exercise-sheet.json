@@ -1,0 +1,428 @@
+{
+  "practice": [
+    {
+      "id": "bio4-q-exercise-01",
+      "question": "In a sample of 400 individuals scored at one locus, 144 are AA, 192 are Aa and 64 are aa. (a) What are the allele frequencies p (of A) and q (of a)? (b) What are the Hardy-Weinberg expected genotype frequencies f(AA), f(Aa), f(aa)? (c) Does the observed sample match Hardy-Weinberg expectations, and what would a mismatch mean?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) p = (2·144 + 192)/(2·400) = 480/800 = 0.60 and q = 1 − 0.60 = 0.40. (b) f(AA) = p² = 0.36, f(Aa) = 2pq = 0.48, f(aa) = q² = 0.16; expected counts out of 400: 144 AA, 192 Aa, 64 aa. (c) The observed counts (144, 192, 64) equal the Hardy-Weinberg expectations exactly, so the population is consistent with random mating and no selection, mutation, migration or drift at this locus. A mismatch would signal departure from one of those conditions.",
+      "solutionSteps": [
+        {
+          "text": "Convert genotype counts to allele frequencies: each individual carries two gene copies, so p = (2·N(AA) + N(Aa)) / (2·N).",
+          "math": "p = \\frac{2\\times 144 + 192}{2\\times 400} = \\frac{480}{800} = 0.60,\\qquad q = 1 - p = 0.40"
+        },
+        {
+          "text": "Apply Hardy-Weinberg: random mating draws two independent copies from the gene pool, so f(AA) = p², f(Aa) = 2pq, f(aa) = q².",
+          "math": "f(AA) = 0.60^2 = 0.36,\\quad f(Aa) = 2\\times 0.60\\times 0.40 = 0.48,\\quad f(aa) = 0.40^2 = 0.16"
+        },
+        {
+          "text": "Multiply expected frequencies by N = 400 for expected counts: 144, 192, 64 — identical to the observed counts.",
+          "math": "400\\times 0.36 = 144,\\quad 400\\times 0.48 = 192,\\quad 400\\times 0.16 = 64"
+        }
+      ],
+      "note": "The observed genotype counts match Hardy-Weinberg exactly, so no evolutionary force is detected at this locus. Use the gene-pool-and-selection calculator to check the arithmetic.",
+      "topicIds": ["darwinian-framework"],
+      "formulaIds": ["bio4-f-darwinian-framework-hardy-weinberg"]
+    },
+    {
+      "id": "bio4-q-exercise-02",
+      "question": "A coding sequence starts at DNA position 1 and its stop codon occupies positions 19-21, giving a 6-residue polypeptide. (a) A substitution changes position 7 from G to A: which codon number and base slot (1-3) is hit, and how long is the mutant polypeptide? (b) A one-base insertion between positions 10 and 11: is the reading frame preserved? (c) Classify the effect of each change as silent, missense, nonsense, loss-of-stop or frameshift.",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) Position 7 is ceil(7/3) = codon 3, slot ((7-1) mod 3) + 1 = 1, so it is the first base of codon 3. The stop codon at positions 19-21 means L = floor((19-1)/3) = 6 amino acids. Position 7 is within the coding region (not the stop), so a G->A change at codon 3 slot 1 is a missense or silent mutation; the polypeptide remains 6 residues. (b) Delta n = 1 and 1 mod 3 = 1 ≠ 0, so the reading frame is NOT preserved: every codon from codon 4 onwards is re-read. (c) (a) is a point substitution (silent or missense depending on the codon change); (b) is a frameshift.",
+      "solutionSteps": [
+        {
+          "text": "Convert a DNA position to codon number and slot: n_c = ceil(p/3), b = ((p-1) mod 3) + 1.",
+          "math": "n_c = \\lceil 7/3 \\rceil = 3,\\qquad b = ((7-1) \\bmod 3) + 1 = 1"
+        },
+        {
+          "text": "Polypeptide length from stop position: L = floor((p_stop - 1)/3) = floor(18/3) = 6 residues.",
+          "math": "L = \\left\\lfloor \\frac{19-1}{3} \\right\\rfloor = 6"
+        },
+        {
+          "text": "Frame test: an indel keeps the frame only if its length is a multiple of three. Delta n = 1, so 1 mod 3 = 1 ≠ 0 and the frame shifts.",
+          "math": "\\Delta n = 1,\\qquad 1 \\bmod 3 = 1 \\neq 0 \\Rightarrow \\text{frame shifts from codon 4 onwards}"
+        }
+      ],
+      "note": "Position 7 is codon 3 slot 1, not codon 2. Always round up and then take the slot. A one-base insertion is the classic frameshift; the reading-frame calculator checks the arithmetic.",
+      "topicIds": ["mutation-and-genetic-code"],
+      "formulaIds": ["bio4-f-mutation-and-genetic-code-reading-frame"]
+    },
+    {
+      "id": "bio4-q-exercise-03",
+      "question": "Two protein fragments align as ACDE / A-GE over four columns: three matches (A, D, E) and one gap, with no mismatches. Using match +1, mismatch −1, gap −1: (a) What is the optimal alignment score? (b) What is the identity fraction? (c) What is the percent amino-acid change? (d) If the molecular clock rate is k = 0.05 %/Myr (cytochrome c), how long ago did the two proteins diverge?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) Score = 3(+1) + 0(−1) + 1(−1) = 3 − 1 = 2. (b) identity = 3/4 = 0.75. (c) c = 100×(1 − 0.75) = 25%. (d) t = c/k = 25/0.05 = 500 Myr.",
+      "solutionSteps": [
+        {
+          "text": "Sum the column scores: each match contributes +1, each mismatch −1, each gap −1.",
+          "math": "S = 3(+1) + 0(-1) + 1(-1) = 2"
+        },
+        {
+          "text": "Identity is the fraction of aligned columns that are matches: n_match / n_aligned.",
+          "math": "\\text{identity} = \\frac{3}{4} = 0.75"
+        },
+        {
+          "text": "Percent change is 100×(1 − identity).",
+          "math": "c = 100\\times(1 - 0.75) = 25\\,\\%"
+        },
+        {
+          "text": "Molecular clock: t = c/k, with k = 0.05 %/Myr.",
+          "math": "t = \\frac{25}{0.05} = 500\\,\\text{Myr}"
+        }
+      ],
+      "note": "The alignment has 4 columns total (3 matches + 0 mismatches + 1 gap). The needleman-wunsch calculator verifies the score and the divergence time.",
+      "topicIds": ["molecular-phylogenetics"],
+      "formulaIds": ["bio4-f-molecular-phylogenetics-needleman-wunsch", "bio4-f-molecular-phylogenetics-molecular-clock"]
+    },
+    {
+      "id": "bio4-q-exercise-04",
+      "question": "A gene drive with conversion rate c = 0.90 is released at drive-allele frequency p = 0.05. (a) What is the transmission rate t = (1+c)/2? (b) What is the allele-frequency change Δp = c·p(1−p) in the first generation? (c) At what drive frequency p is Δp largest? (d) If p reaches 0.50, what is Δp then?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) t = (1+0.90)/2 = 0.95. (b) Δp = 0.90 × 0.05 × 0.95 = 0.04275 ≈ 0.043. (c) Δp = c·p(1−p) is largest at p = 0.50. (d) At p = 0.50, Δp = 0.90 × 0.50 × 0.50 = 0.225.",
+      "solutionSteps": [
+        {
+          "text": "Transmission rate: Mendelian 1/2 plus conversion c/2.",
+          "math": "t = \\frac{1+c}{2} = \\frac{1+0.90}{2} = 0.95"
+        },
+        {
+          "text": "Allele-frequency change per generation: Δp = c·p(1−p).",
+          "math": "\\Delta p = 0.90 \\times 0.05 \\times (1-0.05) = 0.90 \\times 0.05 \\times 0.95 = 0.04275"
+        },
+        {
+          "text": "The quadratic p(1−p) peaks at p = 1/2, so Δp is maximal at p = 0.50.",
+          "math": "p = 0.50,\\quad \\Delta p = 0.90 \\times 0.50 \\times 0.50 = 0.225"
+        }
+      ],
+      "note": "The drive's transmission (95%) is well above the Mendelian 50% baseline, which is the whole point of a gene drive. Δp peaks at p = 0.50, so the allele spreads fastest at intermediate frequency. The gene-drive-transmission calculator verifies the numbers.",
+      "topicIds": ["ecosystem-engineering"],
+      "formulaIds": ["bio4-f-ecosystem-engineering-gene-drive-transmission"]
+    },
+    {
+      "id": "bio4-q-exercise-05",
+      "question": "A variant virus has EC50 = 40 nM against a neutralising antibody, while wild type has EC50 = 5 nM. (a) What is the fold shift F = EC50_variant/EC50_WT? (b) Is the variant more or less sensitive to the antibody? (c) If the wild-type dose that gives half-maximal neutralisation is d_WT = 100 nM and the variant needs d_variant = 25 nM for the same effect, what is F = d_WT/d_variant? (d) Are the two F values consistent?",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "(a) F = 40/5 = 8, so the variant is 8-fold shifted. (b) The variant needs 8× more antibody for the same effect, so it is LESS sensitive (resistant). (c) F = 100/25 = 4. (d) The two F values differ (8 vs 4), so the EC50 ratio and the dose ratio are not measuring the same comparison in this example; they would agree only if EC50_variant/EC50_WT = d_WT/d_variant.",
+      "solutionSteps": [
+        {
+          "text": "Fold shift from EC50 values: F = EC50_variant / EC50_WT.",
+          "math": "F = \\frac{40}{5} = 8"
+        },
+        {
+          "text": "F > 1 means the variant needs a higher concentration for the same effect: reduced sensitivity, i.e. resistance.",
+          "math": "F = 8 > 1 \\Rightarrow \\text{variant is less sensitive (resistant)}"
+        },
+        {
+          "text": "Fold shift from doses: F = d_WT / d_variant.",
+          "math": "F = \\frac{100}{25} = 4"
+        }
+      ],
+      "note": "An EC50 fold shift of 8× means the variant needs eight times the antibody concentration. The fold shift can also be computed as the inverse dose ratio, but the two routes agree only when EC50 and dose are measuring the same neutralisation assay. The ec50-fold-shift calculator verifies both.",
+      "topicIds": ["viruses"],
+      "formulaIds": ["bio4-f-viruses-ec50-fold-shift"]
+    },
+    {
+      "id": "bio4-q-exercise-06",
+      "question": "The 2017 methane budget reports 592 TgCH4 emitted and 571 TgCH4 sunk, with an atmospheric lifetime τ = 9 years. Using the one-box model C_ss = E·τ: (a) What is the steady-state concentration implied by the emissions? (b) What is the net imbalance (emissions minus sink)? (c) If emissions were held at 592 TgCH4/yr indefinitely, what steady state would result? (d) Why is cutting methane a faster climate lever than cutting CO2?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) C_ss = E·τ = 592 × 9 = 5328 TgCH4 (in the model's arbitrary concentration units). (b) Net imbalance = 592 − 571 = +21 TgCH4/yr, so methane is accumulating. (c) At 592 TgCH4/yr with τ = 9 yr, C_ss = 5328; the system relaxes toward this value with time constant 9 years. (d) Methane's 9±2 year lifetime is short compared with centuries for CO2, so cutting methane emissions lowers atmospheric methane within a decade, whereas CO2 persists for centuries.",
+      "solutionSteps": [
+        {
+          "text": "Steady state of the one-box model: C_ss = E·τ.",
+          "math": "C_ss = 592 \\times 9 = 5328"
+        },
+        {
+          "text": "Net accumulation rate: emissions minus sink.",
+          "math": "592 - 571 = +21\\,\\text{TgCH4/yr}"
+        },
+        {
+          "text": "Methane's lifetime of about 9 years is an order of magnitude shorter than CO2's centuries-scale lifetime, so emission cuts show effect within a decade.",
+          "math": "\\tau_{\\text{CH4}} \\approx 9\\,\\text{yr} \\ll \\tau_{\\text{CO2}} \\sim \\text{centuries}"
+        }
+      ],
+      "note": "The methane budget is in TgCH4; the net +21 TgCH4/yr imbalance means atmospheric methane is growing. The short lifetime is why methane mitigation is a fast climate lever. The methane-one-box-budget calculator verifies C_ss.",
+      "topicIds": ["agriculture-and-planetary-cycles"],
+      "formulaIds": ["bio4-f-agriculture-and-planetary-cycles-methane-one-box-budget"]
+    },
+    {
+      "id": "bio4-q-exercise-07",
+      "question": "The background extinction rate is r_bg ≈ 2×10⁻⁶ extinctions per species per year. (a) What fraction of species is expected to go extinct over 1 million years? (b) Over 10 million years? (c) Express the 1-million-year loss as a percentage. (d) How does this background rate compare with current extinction rates?",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "(a) Fraction lost = r_bg × Δt = 2×10⁻⁶ × 10⁶ = 2, i.e. two times the standing diversity (a per-species rate summed over many species can exceed 1). (b) 2×10⁻⁶ × 10⁷ = 20. (c) 2 × 100% = 200%. (d) Current extinction rates vastly exceed the background rate of 2 per million species per year, which is the signal of the sixth mass extinction.",
+      "solutionSteps": [
+        {
+          "text": "Background extinction level: L_bg = r_bg × Δt × 100% for the percentage, or r_bg × Δt for the fraction.",
+          "math": "1\\,\\text{Myr}:\\quad 2\\times10^{-6} \\times 10^6 = 2;\\qquad 10\\,\\text{Myr}:\\quad 2\\times10^{-6} \\times 10^7 = 20"
+        },
+        {
+          "text": "Express as percentage: multiply the fraction by 100.",
+          "math": "2 \\times 100\\% = 200\\%"
+        },
+        {
+          "text": "Current losses vastly exceed 2 species per million species per year, signalling the sixth mass extinction.",
+          "math": "\\text{current rate} \\gg 2\\times10^{-6}\\,\\text{per species-year}"
+        }
+      ],
+      "note": "The background rate is per species per year, so over a million years the expected loss is twice the standing diversity — this is a per-species expectation summed across all species, so it can exceed 100%. The background-extinction-rate calculator verifies the arithmetic.",
+      "topicIds": ["biodiversity-and-mass-extinction"],
+      "formulaIds": ["bio4-f-biodiversity-and-mass-extinction-background-extinction-rate"]
+    },
+    {
+      "id": "bio4-q-exercise-08",
+      "question": "A morphogen has source concentration C0 = 100% and decay length λ = 20% of the A-P axis. Two thresholds act at C_th = 60% and C_th = 20%. (a) Where is the 60% threshold crossed? (b) Where is the 20% threshold crossed? (c) How many cell fates result? (d) If a mutation lowers C0 to 80%, where do both boundaries move, and does the middle fate zone change width?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) x_1 = 20·ln(100/60) = 20·0.5108 = 10.22% A-P. (b) x_2 = 20·ln(100/20) = 20·1.609 = 32.19% A-P. (c) Three fates (two thresholds + 1): blue, white, orange-red. (d) x_1' = 20·ln(80/60) = 20·0.2877 = 5.75% and x_2' = 20·ln(80/20) = 20·1.386 = 27.73%; both boundaries shift anteriorly by 20·ln(0.80) = −4.46%; the middle zone keeps its width (32.19−10.22 = 21.97% vs 27.73−5.75 = 21.98%).",
+      "solutionSteps": [
+        {
+          "text": "Threshold position: x_th = λ·ln(C0/C_th).",
+          "math": "x_1 = 20\\ln(100/60) = 10.22\\%,\\quad x_2 = 20\\ln(100/20) = 32.19\\%"
+        },
+        {
+          "text": "Two thresholds on one gradient give N_fates = N_th + 1 = 3 cell fates.",
+          "math": "N_{\\text{fates}} = 2 + 1 = 3"
+        },
+        {
+          "text": "Mutant: every boundary shifts by Δx = λ·ln(C0'/C0) = 20·ln(0.80) = −4.46%.",
+          "math": "x_1' = 20\\ln(80/60) = 5.75\\%,\\quad x_2' = 20\\ln(80/20) = 27.73\\%,\\quad \\Delta x = 20\\ln(0.80) = -4.46\\%"
+        },
+        {
+          "text": "The middle zone width is unchanged: x_2 − x_1 = x_2' − x_1' ≈ 22% A-P.",
+          "math": "32.19 - 10.22 = 21.97\\%,\\quad 27.73 - 5.75 = 21.98\\%"
+        }
+      ],
+      "note": "Lowering the source concentration shifts both boundaries toward the anterior by the same distance, so the middle fate zone keeps its width while the outer zones trade width. The morphogen-gradient calculator verifies all four positions.",
+      "topicIds": ["mutation-and-genetic-code"],
+      "formulaIds": ["bio4-f-mutation-and-genetic-code-morphogen-threshold"]
+    },
+    {
+      "id": "bio4-q-exercise-09",
+      "question": "Two rRNA sequences align over 120 columns with 96 matches, 14 mismatches and 10 gaps. Using match +1, mismatch −1, gap −1: (a) What is the alignment score? (b) What is the percent sequence change c? (c) Using the fibrinopeptides clock (k = 1.8 %/Myr, i.e. fast-evolving), how long ago did they diverge? (d) Using the cytochrome c clock (k = 0.05 %/Myr), how long ago? (e) Why do the two clocks give different answers?",
+      "type": "Derivation",
+      "difficulty": "hard",
+      "answer": "(a) S = 96(+1) + 14(−1) + 10(−1) = 96 − 14 − 10 = 72. (b) identity = 96/120 = 0.80, so c = 100×(1−0.80) = 20%. (c) t = 20/1.8 ≈ 11.1 Myr. (d) t = 20/0.05 = 400 Myr. (e) Fibrinopeptides evolve ~36× faster than cytochrome c (1.8 vs 0.05 %/Myr), so the same observed change implies a much more recent divergence under the fast clock; the clock rate must match the protein being dated.",
+      "solutionSteps": [
+        {
+          "text": "Alignment score: matches − mismatches − gaps.",
+          "math": "S = 96 - 14 - 10 = 72"
+        },
+        {
+          "text": "Identity and percent change: identity = n_match/n_aligned, c = 100×(1−identity).",
+          "math": "\\text{identity} = \\frac{96}{120} = 0.80,\\quad c = 100\\times(1-0.80) = 20\\%"
+        },
+        {
+          "text": "Molecular clock: t = c/k for each clock rate.",
+          "math": "t_{\\text{fibrinopeptides}} = \\frac{20}{1.8} \\approx 11.1\\,\\text{Myr},\\quad t_{\\text{cytochrome c}} = \\frac{20}{0.05} = 400\\,\\text{Myr}"
+        },
+        {
+          "text": "The fast-evolving fibrinopeptides clock dates the same change to a much more recent time; clock rate must be calibrated per protein.",
+          "math": "k_{\\text{fibrinopeptides}} = 1.8\\,\\%/\\text{Myr} \\gg k_{\\text{cytochrome c}} = 0.05\\,\\%/\\text{Myr}"
+        }
+      ],
+      "note": "This is a derive-skill question (Q2 type): rebuild the inference from alignment score through percent change to divergence time. The same 20% change gives 11 Myr on the fast clock but 400 Myr on the slow clock — the rate matters. This anchors to exam question Q2.",
+      "topicIds": ["molecular-phylogenetics"],
+      "formulaIds": ["bio4-f-molecular-phylogenetics-needleman-wunsch", "bio4-f-molecular-phylogenetics-molecular-clock"]
+    },
+    {
+      "id": "bio4-q-exercise-10",
+      "question": "In a GWAS of 2,000 individuals (1,000 cases, 1,000 controls), a SNP has allele frequency 0.34 in cases and 0.26 in controls. (a) Compute the z-test statistic for the allele-frequency difference. (b) With one million SNPs tested, what is the Bonferroni-corrected significance threshold? (c) Is this SNP genome-wide significant at p < 5×10⁻⁸? (d) What does 'missing heritability' mean in this context?",
+      "type": "Derivation",
+      "difficulty": "hard",
+      "answer": "(a) z = (0.34 − 0.26) / sqrt(p_pool(1−p_pool)(1/1000 + 1/1000)) where p_pool ≈ 0.30: z ≈ 0.08 / sqrt(0.30×0.70×0.002) = 0.08/0.0205 ≈ 3.90, corresponding to p ≈ 1×10⁻⁴. (b) Bonferroni threshold = 0.05/1,000,000 = 5×10⁻⁸. (c) Yes: p ≈ 1×10⁻⁴ > 5×10⁻⁸, so NOT genome-wide significant after correction. (d) Missing heritability: GWAS hits explain only a fraction of the trait's heritability; many small-effect variants below detection threshold account for the rest.",
+      "solutionSteps": [
+        {
+          "text": "Z-test for two proportions: z = (p1 − p2) / sqrt(p_pool(1−p_pool)(1/n1 + 1/n2)).",
+          "math": "p_{\\text{pool}} \\approx 0.30,\\quad z = \\frac{0.34-0.26}{\\sqrt{0.30\\times0.70\\times(1/1000+1/1000)}} \\approx \\frac{0.08}{0.0205} \\approx 3.90"
+        },
+        {
+          "text": "Bonferroni correction: divide the nominal alpha by the number of tests.",
+          "math": "\\alpha_{\\text{Bonf}} = \\frac{0.05}{10^6} = 5\\times10^{-8}"
+        },
+        {
+          "text": "A z of 3.90 gives p ≈ 1×10⁻⁴, which is above 5×10⁻⁸, so the SNP does not reach genome-wide significance.",
+          "math": "p \\approx 10^{-4} > 5\\times10^{-8} \\Rightarrow \\text{not significant after correction}"
+        },
+        {
+          "text": "Missing heritability: significant SNPs explain only part of heritability; the rest lies in many variants below detection power.",
+          "math": "h^2_{\\text{explained by GWAS}} \\ll h^2_{\\text{total}}"
+        }
+      ],
+      "note": "This is a derive-skill question (Q11 type): rebuild the GWAS inference from allele frequencies through z-test to Bonferroni threshold. Manhattan plot and p = 10⁻⁴ are the exam anchors for Q11. The gwas-and-heritability calculator verifies the z-test.",
+      "topicIds": ["sources-of-genetic-variability"],
+      "formulaIds": ["bio4-f-sources-of-genetic-variability-gwas-z-test", "bio4-f-sources-of-genetic-variability-manhattan-bonferroni"]
+    },
+    {
+      "id": "bio4-q-exercise-11",
+      "question": "A virus packages a single-stranded RNA genome that functions directly as mRNA and is replicated by an RNA-dependent RNA polymerase (RdRp). (a) Which Baltimore group does this virus belong to? (b) What is the information-flow route (genome → mRNA → protein)? (c) Does the virus need reverse transcriptase? (d) If the genome were instead single-stranded DNA, which Baltimore group would it be?",
+      "type": "Conceptual",
+      "difficulty": "easy",
+      "answer": "(a) Baltimore group IV: (+)ssRNA viruses, whose genome serves directly as mRNA. (b) (+)ssRNA → mRNA (directly, since genome IS mRNA) → protein; replication via RdRp makes a complementary (−)ssRNA intermediate, then new (+)ssRNA genomes. (c) No: reverse transcriptase is for RNA→DNA (Baltimore groups VI and VII), not for RNA→RNA replication. (d) Baltimore group II: ssDNA viruses.",
+      "solutionSteps": [
+        {
+          "text": "Baltimore classification by genome type and mRNA-production route.",
+          "math": "(+)ssRNA \\rightarrow \\text{Baltimore group IV}"
+        },
+        {
+          "text": "Genome is mRNA: no transcription step needed; ribosomes translate directly.",
+          "math": "(+)ssRNA \\equiv \\text{mRNA} \\rightarrow \\text{protein}"
+        },
+        {
+          "text": "RdRp copies RNA to RNA; reverse transcriptase copies RNA to DNA and is absent here.",
+          "math": "\\text{RdRp: RNA} \\rightarrow \\text{RNA};\\quad \\text{RT: RNA} \\rightarrow \\text{DNA (not present)}"
+        },
+        {
+          "text": "ssDNA would be Baltimore group II (ssDNA → mRNA via host polymerase).",
+          "math": "ssDNA \\rightarrow \\text{Baltimore group II}"
+        }
+      ],
+      "note": "This is a derive-skill question (Q14 type): from genome chemistry, determine Baltimore class, information-flow route, and whether reverse transcriptase is needed. Q14 asks how viruses extend the central dogma with RT and RdRp.",
+      "topicIds": ["viruses"],
+      "formulaIds": ["bio4-f-viruses-genome-economy"]
+    },
+    {
+      "id": "bio4-q-exercise-12",
+      "question": "A Manhattan plot for a height GWAS shows −log10(p) on the y-axis (1 at the bottom, 10 at the top) and chromosome position on the x-axis. The tallest peak on chromosome 15 reaches −log10(p) = 4.2 near the IGF1 gene. (a) What is the p-value of this peak? (b) Does it cross the genome-wide significance threshold of 5×10⁻⁸? (c) The y-axis runs upside down (small p at top): explain why the tallest peak is the most significant. (d) If 180 genes lie within associated loci and these explain 10% of height variance, what does this say about missing heritability?",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "(a) p = 10^(−4.2) ≈ 6.3×10⁻⁵. (b) No: 6.3×10⁻⁵ > 5×10⁻⁸, so it does not reach genome-wide significance. (c) The y-axis plots −log10(p): smaller p-values give larger −log10(p) values, so the tallest peak (highest on the plot) is the smallest p-value and hence most significant. (d) 180 genes explaining only 10% of height variance illustrates missing heritability: GWAS hits account for a small fraction of the trait's heritability, with the rest in variants below detection power.",
+      "solutionSteps": [
+        {
+          "text": "Convert −log10(p) to p: p = 10^(−(−log10(p))) = 10^(−4.2).",
+          "math": "p = 10^{-4.2} \\approx 6.3\\times10^{-5}"
+        },
+        {
+          "text": "Compare with genome-wide threshold: 6.3×10⁻⁵ vs 5×10⁻⁸.",
+          "math": "6.3\\times10^{-5} > 5\\times10^{-8} \\Rightarrow \\text{not genome-wide significant}"
+        },
+        {
+          "text": "−log10(p) is large when p is small, so the plot inverts the p-axis: high on the plot = significant.",
+          "math": "p \\downarrow \\Rightarrow -\\log_{10}(p) \\uparrow"
+        },
+        {
+          "text": "Missing heritability: associated loci explain only a fraction of total heritability.",
+          "math": "10\\% \\text{ of height variance explained} \\ll h^2_{\\text{total}} \\approx 80\\text{-}90\\%"
+        }
+      ],
+      "note": "This is an interpret-a-dataset question (Q11 type): read a Manhattan plot, convert axis values to p-values, apply the Bonferroni threshold, and interpret missing heritability. The Manhattan plot runs upside down — tallest peak = smallest p.",
+      "topicIds": ["sources-of-genetic-variability"],
+      "formulaIds": ["bio4-f-sources-of-genetic-variability-manhattan-bonferroni", "bio4-f-sources-of-genetic-variability-heritability"]
+    },
+    {
+      "id": "bio4-q-exercise-13",
+      "question": "Earth's biomass partitions as 450/70/12/7/4/2/0.2 Gt C across plants, bacteria, fungi, animals, protists, archaea and viruses. Humans are about 0.06 Gt C while wild mammals are about 7 Gt C and livestock about 4 Gt C. (a) What is the total biomass? (b) What fraction of animal biomass is human? (c) How do humans, livestock and wild mammals compare? (d) What does this say about humanity's footprint on the biosphere?",
+      "type": "Interpretation",
+      "difficulty": "easy",
+      "answer": "(a) Total = 450+70+12+7+4+2+0.2 = 545.2 Gt C. (b) Animal biomass = 12 Gt C; human fraction = 0.06/12 = 0.005 = 0.5%. (c) Livestock (~4 Gt C) ≈ wild mammals (~7 Gt C) × 0.57; humans (0.06 Gt C) are a tiny fraction of animal biomass but dominate through livestock and land use. (d) Humans are a small fraction of biomass but have outsized impact: livestock biomass rivals wild mammals, and human activity drives the sixth mass extinction.",
+      "solutionSteps": [
+        {
+          "text": "Sum all biomass categories.",
+          "math": "450+70+12+7+4+2+0.2 = 545.2\\,\\text{Gt C}"
+        },
+        {
+          "text": "Human share of animal biomass (12 Gt C total).",
+          "math": "0.06/12 = 0.005 = 0.5\\%"
+        },
+        {
+          "text": "Compare humans, livestock, wild mammals.",
+          "math": "0.06\\text{ (human)} \\ll 4\\text{ (livestock)} \\lesssim 7\\text{ (wild mammals)}\\,\\text{Gt C}"
+        },
+        {
+          "text": "Biomass share ≠ impact: humans drive extinction through land use, hunting and climate change despite small biomass.",
+          "math": "\\text{small biomass, large impact}"
+        }
+      ],
+      "note": "This is an interpret-a-dataset question (Q17 type): read biomass partition data, compare humans vs wild mammals, and interpret the human footprint. Q17 is one of the five interpret-a-dataset exam questions.",
+      "topicIds": ["biodiversity-and-mass-extinction"],
+      "formulaIds": ["bio4-f-biodiversity-and-mass-extinction-standing-biomass"]
+    },
+    {
+      "id": "bio4-q-exercise-14",
+      "question": "A gene drive allele is tracked in caged Anopheles mosquitoes over five generations: p = 0.01, 0.09, 0.34, 0.71, 0.95. (a) Estimate Δp between consecutive generations. (b) Does Δp match c·p(1−p) for a constant conversion rate c? (c) Estimate c from the generation where p ≈ 0.50 (Δp largest). (d) What does the trajectory say about fixation time?",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "(a) Δp values: 0.08, 0.25, 0.37, 0.24 between consecutive generations. (b) Δp is not constant: it rises from 0.08 to a peak near p = 0.34-0.50 then falls to 0.24, matching c·p(1−p) which peaks at p = 0.50. (c) At p ≈ 0.34 (between 0.09 and 0.71), Δp ≈ 0.37: c ≈ 0.37/(0.34×0.66) ≈ 1.65, which exceeds 1 — suggesting the simple model needs refinement or the measurements include noise. At p = 0.50, Δp ≈ 0.37 would give c ≈ 0.37/0.25 ≈ 1.48. (d) The drive rises rapidly from 1% to 95% in five generations, indicating fast fixation — consistent with a high-conversion gene drive.",
+      "solutionSteps": [
+        {
+          "text": "Compute successive differences: 0.09−0.01 = 0.08, 0.34−0.09 = 0.25, 0.71−0.34 = 0.37, 0.95−0.71 = 0.24.",
+          "math": "0.08,\\ 0.25,\\ 0.37,\\ 0.24"
+        },
+        {
+          "text": "Compare with c·p(1−p): peaks at p = 0.50, so Δp should be largest near p = 0.50. The observed peak (0.37 at p ≈ 0.34-0.50) matches.",
+          "math": "c\\cdot p(1-p)\\text{ peaks at }p=0.50,\\quad \\text{observed peak }\\approx 0.37\\text{ near }p \\approx 0.50"
+        },
+        {
+          "text": "Estimate c at p ≈ 0.50: c ≈ Δp/(p(1−p)) = 0.37/0.25 ≈ 1.48 — above 1, so real data deviate from the simple model.",
+          "math": "c \\approx \\frac{0.37}{0.50\\times0.50} \\approx 1.48 > 1"
+        },
+        {
+          "text": "Rapid rise from 1% to 95% in five generations indicates fast fixation, as expected for a high-conversion gene drive.",
+          "math": "p: 0.01 \\rightarrow 0.95\\text{ in 5 generations} \\Rightarrow \\text{fast sweep}"
+        }
+      ],
+      "note": "This is an interpret-a-dataset question (Q18 type): read allele-frequency trajectory, fit c·p(1−p), and infer fixation time. Q18 asks what a gene drive is and what it can be used for; this interprets real drive-spread data.",
+      "topicIds": ["ecosystem-engineering"],
+      "formulaIds": ["bio4-f-ecosystem-engineering-gene-drive-transmission", "bio4-f-ecosystem-engineering-gene-drive-sweep-time"]
+    },
+    {
+      "id": "bio4-q-exercise-15",
+      "question": "A nitrogen block diagram shows marine denitrification at 17.0 ×10⁹ mol/yr and Haber-Bosch fertilizer production at 3.3 ×10⁹ mol/yr. (a) Which flux is larger, and by what factor? (b) What problem results from excess nitrogen entering the biosphere through fertilizer? (c) Is marine denitrification the main environmental concern? (d) How do the units (×10⁹ mol/yr vs TgN) differ?",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "(a) Marine denitrification (17.0) is larger than Haber-Bosch (3.3) by a factor of 17.0/3.3 ≈ 5.2. (b) Excess nitrogen causes eutrophication: algal blooms, oxygen depletion and dead zones in water bodies. (c) No: marine denitrification is a natural flux; the concern is the anthropogenic addition of reactive nitrogen via Haber-Bosch fertilizer, which overloads ecosystems. (d) ×10⁹ mol/yr is a molar flux rate; TgN is a mass inventory of atmospheric nitrogen — different units, not directly comparable without conversion.",
+      "solutionSteps": [
+        {
+          "text": "Compare fluxes: 17.0 vs 3.3 in ×10⁹ mol/yr.",
+          "math": "17.0/3.3 \\approx 5.2,\\quad \\text{marine denitrification is larger}"
+        },
+        {
+          "text": "Excess nitrogen → eutrophication: algal blooms, oxygen depletion, dead zones.",
+          "math": "\\text{Haber-Bosch } N \\rightarrow \\text{eutrophication}"
+        },
+        {
+          "text": "Natural vs anthropogenic: denitrification is part of the natural cycle; fertilizer addition is the perturbation.",
+          "math": "\\text{natural flux} \\neq \\text{anthropogenic perturbation}"
+        },
+        {
+          "text": "mol/yr is a rate (flux); TgN is a mass (inventory); convert via molar mass of N (14 g/mol) to compare.",
+          "math": "\\times10^9\\,\\text{mol/yr} \\neq \\text{TgN (different dimensions)}"
+        }
+      ],
+      "note": "This is an interpret-a-dataset question (Q22 type): read nitrogen flux diagram, identify eutrophication as the problem, distinguish natural vs anthropogenic fluxes, and keep units straight. Q22 asks what problem results from too much nitrogen from industrial fertilizer.",
+      "topicIds": ["agriculture-and-planetary-cycles"],
+      "formulaIds": ["bio4-f-agriculture-and-planetary-cycles-n-flux-unit-conversion"]
+    },
+    {
+      "id": "bio4-q-exercise-16",
+      "question": "The 2017 methane budget shows 592 TgCH4 emitted vs 571 TgCH4 sunk, lifetime 9±2 years. (a) What is the net growth rate? (b) Methane causes 23% of the warming from CO2+CH4+N2O — is this its share of all warming? (c) Why is cutting methane a faster climate lever than cutting CO2? (d) If methane emissions were cut by 21 TgCH4/yr to balance the budget, how long would it take for atmospheric methane to approach the new steady state?",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "(a) Net growth = 592 − 571 = +21 TgCH4/yr; atmospheric methane is increasing. (b) No: 23% is CH4's share of the warming from CO2+CH4+N2O combined, not of all warming including other forcings. (c) Methane's 9±2 year lifetime is short vs centuries for CO2, so emission cuts lower atmospheric methane within about a decade; CO2 persists for centuries. (d) With time constant τ ≈ 9 years, the system approaches the new steady state within ~3τ ≈ 27 years (about 95% of the way).",
+      "solutionSteps": [
+        {
+          "text": "Net growth: emissions minus sink.",
+          "math": "592 - 571 = +21\\,\\text{TgCH4/yr}"
+        },
+        {
+          "text": "23% is the share among the three greenhouse gases CO2+CH4+N2O, not of total anthropogenic warming.",
+          "math": "23\\% \\text{ of } (\\text{CO2} + \\text{CH4} + \\text{N2O})\\text{ warming}"
+        },
+        {
+          "text": "Lifetime comparison: methane ~9 years vs CO2 centuries.",
+          "math": "\\tau_{\\text{CH4}} \\approx 9\\,\\text{yr} \\ll \\tau_{\\text{CO2}} \\sim \\text{centuries}"
+        },
+        {
+          "text": "Relaxation time: about 3 time constants to reach ~95% of the new steady state.",
+          "math": "3\\tau \\approx 27\\,\\text{yr}"
+        }
+      ],
+      "note": "This is an interpret-a-dataset question (Q23 type): read the methane budget, compute net growth, interpret the 23% figure, and explain methane's fast climate leverage. Q23 asks what problem results from methane production in agriculture.",
+      "topicIds": ["agriculture-and-planetary-cycles"],
+      "formulaIds": ["bio4-f-agriculture-and-planetary-cycles-methane-one-box-budget"]
+    }
+  ]
+}

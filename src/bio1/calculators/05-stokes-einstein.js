@@ -12,11 +12,9 @@
       'Computes the diffusion coefficient of a spherical particle in a fluid from the thermal energy divided by the viscous drag, and works out the particle radius from a measured diffusion coefficient. Useful for proteins, cells or any sphere diffusing in water.',
     variables: {
       D: { label: 'Diffusion coefficient', unit: 'm²/s', display: 'um²/s', symbol: 'D', desc: 'How fast the particle spreads; mean-square spread grows as 2Dt.', positive: true },
-      k_B: { label: 'Boltzmann constant', unit: 'J/K', display: 'J/K', symbol: 'k_B', desc: 'Boltzmann constant, 1.380649 × 10⁻²³ J/K, converting kelvin into thermal energy per particle.', positive: true, min: 0 },
       T: { label: 'Absolute temperature', unit: 'K', display: 'K', symbol: 'T', desc: 'Temperature on the kelvin scale; 25 °C enters as 298 K.', positive: true },
       eta: { label: 'Dynamic viscosity of the fluid', unit: 'Pa·s', display: 'mPa·s', symbol: '\\eta', desc: 'Internal friction of the fluid; water ≈ 1.0 mPa·s at room temperature, larger eta slows diffusion.', positive: true },
-      r: { label: 'Radius of the particle', unit: 'm', display: 'nm', symbol: 'r', desc: 'Particle radius, not diameter; D is inversely proportional to r.', positive: true },
-      pi: { label: 'Circle constant pi', unit: '', display: '', symbol: '\\pi', desc: 'The circle constant 3.14159… from Stokes\' drag law.' }
+      r: { label: 'Radius of the particle', unit: 'm', display: 'nm', symbol: 'r', desc: 'Particle radius, not diameter; D is inversely proportional to r.', positive: true }
     },
     constants: {
       k_B: 1.380649e-23,

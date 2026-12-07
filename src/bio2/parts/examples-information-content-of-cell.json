@@ -215,6 +215,78 @@
       ],
       "topicIds": ["information-content-of-cell"],
       "formulaIds": ["bio2-f-information-content-of-cell-copy-number-concentration", "bio2-f-information-content-of-cell-layer-bits"]
+    },
+    {
+      "id": "bio2-e-information-content-of-cell-4",
+      "category": "DNA as a data storage medium: bits per nucleotide versus flash memory",
+      "title": "DNA data storage: bits per nucleotide, bytes per genome, flash memory",
+      "difficulty": "medium",
+      "prompt": "DNA stores 2 bits per nucleotide because each position has four possible bases (A, C, G, T). A 10 GB data archive is to be written in synthetic DNA. (a) How many nucleotides are needed to hold 10 GB? (b) A human haploid genome has about 3 billion base pairs. How many bytes does it hold at 2 bits per base pair, and how many such 10 GB archives could it store? (c) A 2 TB flash drive measures roughly 10 × 6 × 1 cm (60 cm³). Compare its data density per volume with DNA packed into a human cell nucleus (modelled as a sphere of 5 µm diameter holding 6 billion base pairs). (d) What are the advantages and disadvantages of DNA as a data storage medium?",
+      "given": [
+        "DNA information density: 2 bits per nucleotide (log₂4 = 2)",
+        "Archive size: 10 GB = 10¹⁰ bytes",
+        "Human haploid genome: about 3 billion base pairs = 3 × 10⁹ bp",
+        "Diploid cell: 6 billion base pairs in the nucleus",
+        "Nucleus: sphere of diameter 5 µm = 5 × 10⁻⁶ m",
+        "Flash drive: 2 TB = 2 × 10¹² bytes in 60 cm³ = 6 × 10⁻⁵ m³",
+        "1 GB = 10⁹ bytes, 1 byte = 8 bits, 1 µm = 10⁻⁶ m, sphere volume V = πd³/6"
+      ],
+      "recognise": "'2 bits per nucleotide', 'bytes per genome', 'gigabytes per cubic metre' and 'flash memory comparison' all ask for one bit count divided by a volume or converted through 2 bits per base and 8 bits per byte.",
+      "concepts": [
+        "A nucleotide has 4 possible bases, so it needs log₂4 = 2 bits; a base pair also carries 2 bits",
+        "Genome information = base pairs × 2 bits per bp, then divide by 8 for bytes",
+        "Data density per volume = bytes ÷ m³; DNA packed in a nucleus beats flash by orders of magnitude",
+        "DNA storage advantages: extreme density, durability for millennia, no power to maintain; disadvantages: slow synthesis/sequencing, high cost, difficult random access, error-prone writing and reading"
+      ],
+      "steps": [
+        {
+          "text": "Part (a): convert the archive to bits, then divide by 2 bits per nucleotide.",
+          "math": "10\\ \\text{GB} = 10^{10}\\ \\text{bytes} = 8\\times 10^{10}\\ \\text{bits};\\qquad n_{\\text{nt}} = \\frac{8\\times 10^{10}\\ \\text{bits}}{2\\ \\text{bits/nt}} = 4\\times 10^{10}\\ \\text{nucleotides}"
+        },
+        {
+          "text": "Part (b): genome bytes at 2 bits per base pair, then how many 10 GB archives fit.",
+          "math": "I_{\\text{genome}} = 3\\times 10^{9}\\ \\text{bp} \\times 2\\ \\text{bits/bp} = 6\\times 10^{9}\\ \\text{bits} = 7.5\\times 10^{8}\\ \\text{bytes} = 750\\ \\text{MB};\\qquad N_{\\text{archives}} = \\frac{750\\ \\text{MB}}{10\\ \\text{GB}} = \\frac{0.75\\ \\text{GB}}{10\\ \\text{GB}} = 0.075"
+        },
+        {
+          "text": "Part (c): flash drive density from capacity over device volume.",
+          "math": "\\rho_{\\text{flash}} = \\frac{2\\times 10^{12}\\ \\text{bytes}}{6.0\\times 10^{-5}\\ \\text{m}^3} = 3.33\\times 10^{16}\\ \\text{bytes/m}^3 = 3.33\\times 10^{7}\\ \\text{GB/m}^3"
+        },
+        {
+          "text": "DNA density in the nucleus: diploid genome bytes over nucleus volume.",
+          "math": "V_{\\text{nucleus}} = \\frac{\\pi}{6}\\left(5\\times 10^{-6}\\ \\text{m}\\right)^{3} = 6.54\\times 10^{-17}\\ \\text{m}^3;\\qquad I_{\\text{diploid}} = 6\\times 10^{9}\\ \\text{bp} \\times 2\\ \\text{bits/bp} = 1.5\\times 10^{10}\\ \\text{bytes} = 1.5\\ \\text{GB};\\qquad \\rho_{\\text{DNA}} = \\frac{1.5\\times 10^{9}\\ \\text{bytes}}{6.54\\times 10^{-17}\\ \\text{m}^3} = 2.29\\times 10^{25}\\ \\text{bytes/m}^3 = 2.29\\times 10^{16}\\ \\text{GB/m}^3"
+        },
+        {
+          "text": "Ratio: DNA packed in the nucleus beats flash by about eight orders of magnitude per volume.",
+          "math": "\\frac{\\rho_{\\text{DNA}}}{\\rho_{\\text{flash}}} = \\frac{2.29\\times 10^{16}}{3.33\\times 10^{7}} \\approx 6.9\\times 10^{8}"
+        },
+        {
+          "text": "Part (d): advantages and disadvantages of DNA as a storage medium.",
+          "math": "\\text{Advantages: extreme density (about }10^8\\times\\text{ flash), durability for millennia when cool and dry, no power needed to maintain, very compact. Disadvantages: slow synthesis and sequencing (hours to days), high cost per byte, difficult random access (need to sequence to read), error-prone writing and reading, not suitable for frequently changed or frequently accessed data.}"
+        }
+      ],
+      "answer": "(a) 4 × 10¹⁰ nucleotides are needed for 10 GB. (b) The human haploid genome holds 6 × 10⁹ bits = 750 MB at 2 bits per base pair — about one-thirteenth of a 10 GB archive, so roughly 13 haploid genomes would store 10 GB. (c) The flash drive reaches 3.33 × 10⁷ GB/m³; DNA packed in a 5 µm nucleus reaches 2.29 × 10¹⁶ GB/m³, about 6.9 × 10⁸ times denser per volume. (d) DNA advantages: extreme density, millennial durability, zero power to maintain, extreme compactness. DNA disadvantages: slow synthesis/sequencing, high cost per byte, difficult random access, error-prone writing and reading, unsuitable for frequently accessed or frequently changed data.",
+      "units": "nucleotides, bytes (GB/MB), GB per cubic metre",
+      "verification": [
+        "Back-substitution: 4 × 10¹⁰ nucleotides × 2 bits/nt = 8 × 10¹⁰ bits = 10¹⁰ bytes = 10 GB, matching the archive size.",
+        "Genome cross-check: 3 × 10⁹ bp × 2 bits/bp = 6 × 10⁹ bits = 7.5 × 10⁸ bytes = 750 MB; 10 GB / 750 MB ≈ 13.3 genomes per archive.",
+        "Density check: 1.5 GB in 6.54 × 10⁻¹⁷ m³ gives ~2.3 × 10²⁵ bytes/m³, while 2 TB in 60 cm³ gives ~3.3 × 10¹⁶ bytes/m³; the ratio is ~7 × 10⁸, consistent with DNA's known density advantage over flash memory.",
+        "Order of magnitude: DNA data density of ~10²⁵ bytes/m³ versus flash ~10¹⁶ bytes/m³ matches published estimates that molecular storage beats flash by several orders of magnitude."
+      ],
+      "commonMistakes": [
+        "Using 1 bit per nucleotide instead of 2: four bases need log₂4 = 2 bits, not 1.",
+        "Forgetting that a diploid cell has two copies of the genome: use 6 billion bp for the nucleus calculation, not 3 billion.",
+        "Confusing GB (10⁹ bytes) with GiB (2³⁰ bytes): the course uses 10⁹ bytes throughout.",
+        "Using the radius instead of the diameter in V = πd³/6: the volume comes out 8 times too small and the density 8 times too large.",
+        "Comparing bytes per gram with bytes per cubic metre without converting units.",
+        "Treating the genome as holding 10 GB: at 750 MB it holds less than one 10 GB archive."
+      ],
+      "alternatives": [
+        "Get nucleotides per GB directly: 1 GB = 10⁹ bytes = 8 × 10⁹ bits ÷ 2 bits/nt = 4 × 10⁹ nt per GB, so 10 GB needs 4 × 10¹⁰ nt.",
+        "Compare densities as ratios without absolute volumes: DNA is ~10⁸× flash because 750 MB fits in a 5 µm sphere while 2 TB needs 60 cm³.",
+        "Work in bits throughout and convert to bytes only at the final step."
+      ],
+      "topicIds": ["information-content-of-cell"],
+      "formulaIds": ["bio2-f-information-content-of-cell-dna-density", "bio2-f-information-content-of-cell-layer-bits"]
     }
   ]
 }

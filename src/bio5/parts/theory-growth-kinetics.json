@@ -67,22 +67,28 @@
           "type": "note",
           "title": "What the examiner asks",
           "variant": "exam",
-          "html": "Exercise 5 turns the slide into a calculation. Given: Bacterium A has a generation time of 60 min, B 30 min, C 20 min; μ = ln 2/g = 0.693/g; ln N = ln N₀ + μt, or log N = log N₀ + μt/2.303. 5a) 'What is the specific growth rate of each of the three bacteria, in h⁻¹?' 5b) Bacterium C is inoculated at 1 cell/ml — 'When does it reach 10⁸ cells/ml?' 5c) 'At what cell densities should A and B be inoculated so that all three cultures reach 10⁸ cells/ml at the same time as C, i.e. after about 9.9 hours?'"
+          "html": "Exercise 5 turns the slide into a calculation. Given: Bacterium A has a generation time of 60 min, B 30 min, C 20 min; μ = ln 2/g = 0.693/g; ln N = ln N₀ + μt, or log N = log N₀ + μt/2.303. 5a) 'What is the specific growth rate of each of the three bacteria, in h⁻¹?' 5b) Bacterium C is inoculated at 1 cell/ml — 'When does it reach 10⁹ cells/ml?' 5c) 'At what cell densities should A and B be inoculated so that all three cultures reach 10⁹ cells/ml at the same time as C, i.e. after about 9.9 hours?'"
+        },
+        {
+          "type": "note",
+          "title": "Watch out",
+          "variant": "mistake",
+          "html": "<b>The 10⁹ vs 10⁸ trap:</b> the mixed-culture target in Exercise 5 is <b>10⁹ cells/ml</b>, not 10⁸. The 9.9-hour figure only holds for 10⁹ — reaching 10⁸ from 1 cell/ml takes 26.6 doublings (≈8.9 h at 20 min/g), while 10⁹ takes ≈29.9 doublings (≈9.9 h). Quoting 10⁸ as the target loses the mark."
         },
         {
           "type": "table",
-          "head": ["Bacterium", "Generation time g", "μ = 0.693/g (h⁻¹)", "Inoculum for 10⁸ cells/ml"],
+          "head": ["Bacterium", "Generation time g", "μ = 0.693/g (h⁻¹)", "Inoculum for 10⁹ cells/ml"],
           "rows": [
-            ["A", "60 min = 1 h", "0.693", "≈2.2 × 10⁵ cells/ml"],
-            ["B", "30 min = 0.5 h", "1.386", "≈4.7 × 10² cells/ml"],
+            ["A", "60 min = 1 h", "0.693", "≈1.0 × 10⁶ cells/ml"],
+            ["B", "30 min = 0.5 h", "1.386", "≈1.1 × 10³ cells/ml"],
             ["C", "20 min = 1/3 h", "2.079", "1 cell/ml (given)"]
           ],
-          "caption": "Exercise 5 solved with the endpoint t ≈ 8.9 h; the inoculum follows from log N₀ = 8 − μt/2.303."
+          "caption": "Exercise 5 solved with the endpoint t ≈ 9.9 h; the inoculum follows from log N₀ = 9 − μt/2.303."
         },
         {
           "type": "details",
           "title": "Worked example: why the inocula differ",
-          "html": "C is fastest (2.079 h⁻¹): inoculated at 1 cell/ml, it reaches 10⁸ cells/ml in log₂(10⁸) = 26.6 doublings × 20 min ≈ 531 min ≈ 8.9 h. A and B are slower, so they need a higher inoculum to arrive at 10⁸ cells/ml at the same moment: N₀ = 10⁸·e^{−μt}. The sheet prints the endpoint as 'about 9.9 hours'; with 9.9 h the inocula become ≈1.0 × 10⁵ (A) and ≈1.1 × 10² (B) cells/ml. Show the method, then quote the endpoint you can defend."
+          "html": "C is fastest (2.079 h⁻¹): inoculated at 1 cell/ml, it reaches 10⁹ cells/ml in log₂(10⁹) ≈ 29.9 doublings × 20 min ≈ 598 min ≈ 9.9 h. A and B are slower, so they need a higher inoculum to arrive at 10⁹ cells/ml at the same moment: N₀ = 10⁹·e^{−μt}. The sheet prints the endpoint as 'about 9.9 hours'; with 9.9 h the inocula become ≈1.0 × 10⁶ (A) and ≈1.1 × 10³ (B) cells/ml. Show the method, then quote the endpoint you can defend."
         },
         {
           "type": "details",

@@ -45,7 +45,7 @@
           "definition": "Primary (sequence), secondary (local backbone elements: α-helices, β-sheets, turns), tertiary (3-D fold of one chain), quaternary (multiple chains assembled).",
           "concepts": [],
           "formulaIds": [],
-          "examIds": ["ex-i09", "ex-i10"],
+          "examIds": ["ex-i09"],
           "exampleIds": []
         },
         {

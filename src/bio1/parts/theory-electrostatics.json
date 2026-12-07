@@ -116,6 +116,12 @@
           "type": "details",
           "title": "The colour-scale figure on the same slide",
           "html": "The same slide carries a figure headed 'Membrane Potentials, Coefficients': a vertical colour bar running teal/cyan at the top through green to pink/magenta at the bottom, with tick marks and short row labels, and skeletal head-group and backbone formulae keyed to the bar with red captions. The tick values, the row labels and the red captions are not legible at the resolution the slides were captured at, so do not quote numbers from it — but the shape tells the point: different membrane lipids get different coefficients, so permittivity and membrane potential are material properties set by the lipid composition. That is also the link to the left figure: the amphiphiles self-assemble into the bilayer that provides the insulator, and the lipid chemistry sets the ε_r in the capacitance formula."
+        },
+        {
+          "type": "note",
+          "title": "ε_r matters: the slide's formula omits it — do not",
+          "variant": "mistake",
+          "html": "Slide p-37 prints the capacitance as C = A ε₀ / d, without the relative permittivity εᵣ. That is incomplete for a lipid bilayer: the dielectric is the lipid, not vacuum, so the correct formula is C = ε₀ εᵣ A/d with εᵣ ≈ 5 for a lipid bilayer. Dropping εᵣ understates the capacitance — and hence the stored charge Q = CV and the stored energy E = ½CV² — by a factor of five. Every calculation on this site uses C = ε₀ εᵣ A/d with εᵣ = 5 unless a problem states otherwise. The exercise-sheet worked examples (EX1 Q1b) all include the factor of 5."
         }
       ]
     }

@@ -3,6 +3,7 @@
     "id": "central-dogma",
     "title": "Central dogma: DNA, RNA and protein",
     "priority": "medium",
+    "examRisk": true,
     "summary": "DNA→RNA→protein information flow: the double helix, replication, transcription, why cells keep both DNA and RNA, and the module's learning objectives.",
     "prerequisites": [],
     "sources": [
@@ -49,6 +50,7 @@
     "id": "chromatin-epigenetics",
     "title": "Chromatin, DNA compaction and epigenetics",
     "priority": "medium",
+    "examRisk": true,
     "summary": "Charged DNA packed with histones into nucleosomes, euchromatin vs heterochromatin, and methylation and histone acetylation switching genes on and off.",
     "prerequisites": [
       "central-dogma"
@@ -87,6 +89,7 @@
     "id": "translation-proofreading",
     "title": "Translation, the ribosome and kinetic proofreading",
     "priority": "medium",
+    "examRisk": true,
     "summary": "The ribosome reads mRNA and builds amino-acid chains, the 20 residues in four chemical classes, mRNA vaccines, and the free-energy cost of proof reading.",
     "prerequisites": [
       "central-dogma"
@@ -230,7 +233,8 @@
     "exampleIds": [
       "bio2-e-information-content-of-cell-1",
       "bio2-e-information-content-of-cell-2",
-      "bio2-e-information-content-of-cell-3"
+      "bio2-e-information-content-of-cell-3",
+      "bio2-e-information-content-of-cell-4"
     ],
     "calculatorIds": [
       "cell-information-budget"
@@ -247,6 +251,7 @@
     "id": "gene-regulation",
     "title": "Gene regulation: operons, the lac operon and regulons",
     "priority": "medium",
+    "examRisk": true,
     "summary": "Positive and negative control, the lac operon truth table for lactose and glucose, eukaryotic regulation in six stages, transcription factors, regulons, operon clustering.",
     "prerequisites": [
       "central-dogma"
@@ -290,6 +295,7 @@
     "id": "pcr-sequencing",
     "title": "PCR and DNA sequencing",
     "priority": "high",
+    "examRisk": true,
     "summary": "PCR cycles and exponential amplification, sequencing by synthesis, nanopore long reads, the falling cost of reading a genome, and who should hold your genetic data.",
     "prerequisites": [
       "central-dogma"
@@ -329,6 +335,7 @@
     "id": "dna-editing-tools",
     "title": "Recombinant DNA, cloning vectors and CRISPR-Cas",
     "priority": "medium",
+    "examRisk": true,
     "summary": "Cut-and-paste with restriction enzymes and ligase, cloning vectors, blue-white screening and transformation, then CRISPR-Cas9 targeting, its Nobel Prize, approved therapies and germline ethics.",
     "prerequisites": [
       "pcr-sequencing",

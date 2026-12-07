@@ -153,7 +153,7 @@
         },
         {
           "text": "Interpret: 480 is far above the laminar range (Re ≪ 10) and sits in the band where streamlines separate into vortices (10–1000), with turbulence starting around 400. So the artery flow is inertia-dominated and Hagen–Poiseuille's laminar law must not be applied to it; the slide's vessel table likewise lists the artery at Re ≈ 500.",
-          "math": "10 \\ll \\mathrm{Re}_{\\text{artery}} \\approx 480 \\;\\Rightarrow\\; \\text{not laminar: vortices and turbulence}"
+          "math": "10 < \\mathrm{Re}_{\\text{artery}} \\approx 480 \\;\\Rightarrow\\; \\text{not laminar: vortices and turbulence}"
         },
         {
           "text": "Arteriole: the same blood, but a 100× smaller tube and an 800× lower speed, so Re falls by 8 × 10⁴.",
@@ -161,7 +161,7 @@
         },
         {
           "text": "6.1 × 10⁻³ is three orders of magnitude below 1: this flow is deeply laminar, so Poiseuille's law is valid in the arteriole, and the value matches the slide's capillary entry of Re ≈ 0.01.",
-          "math": "\\mathrm{Re}_{\\text{arteriole}} = 6.1\\times10^{-3} \\ll 1 \\;\\Rightarrow\\; \\text{laminar: Poiseuille valid}"
+          "math": "\\mathrm{Re}_{\\text{arteriole}} = 6.1\\times10^{-3} < 1 \\;\\Rightarrow\\; \\text{laminar: Poiseuille valid}"
         },
         {
           "text": "Part (c): rearrange Re = ρ u d/η for the speed that reaches the threshold Re = 10. This is a design speed the arteriole would have to reach, not the speed it has.",
@@ -194,6 +194,66 @@
       ],
       "topicIds": ["capillarity-and-flow"],
       "formulaIds": ["bio1-f-capillarity-and-flow-reynolds", "bio1-f-capillarity-and-flow-poiseuille"]
+    },
+    {
+      "id": "bio1-e-capillarity-and-flow-4",
+      "category": "flow-regime",
+      "title": "Bacterium versus whale: Reynolds number across the size spectrum",
+      "difficulty": "medium",
+      "prompt": "A bacterium of length 2 µm swims through water at 30 µm/s (ρ = 1000 kg/m³, η = 10⁻³ Pa·s). A blue whale of length 25 m swims through seawater at 2 m/s (ρ = 1025 kg/m³, η ≈ 1.1 × 10⁻³ Pa·s). (a) Compute the Reynolds number of the bacterium. (b) Compute the Reynolds number of the whale. (c) Say which flow regime each is in and what that means for how the organism moves. (d) Explain why the bacterium cannot coast while the whale can.",
+      "given": [
+        "Bacterium: length L = 2 µm = 2 × 10⁻⁶ m, speed u = 30 µm/s = 3.0 × 10⁻⁵ m/s, water ρ = 1000 kg/m³, η = 10⁻³ Pa·s",
+        "Whale: length L = 25 m, speed u = 2 m/s, seawater ρ = 1025 kg/m³, η = 1.1 × 10⁻³ Pa·s",
+        "Re = ρ u L / η; regime bands: Re ≪ 10 laminar, 400–20000 turbulent"
+      ],
+      "recognise": "The question asks how flow regime changes with organism size, or why small swimmers live in a 'different world' from large ones. That is the Reynolds number: Re = ρ u L / η, with L the body length and u the swimming speed.",
+      "concepts": [
+        "Re is the dimensionless ratio of inertial to viscous forces",
+        "Small swimmers: Re ≪ 1, viscosity dominates, motion is reversible and cannot be coasted",
+        "Large swimmers: Re ≫ 1000, inertia dominates, vortices and turbulence appear",
+        "The same formula describes a 2 µm bacterium and a 25 m whale — only ρ, u, L and η change"
+      ],
+      "steps": [
+        {
+          "text": "Bacterium: substitute into Re = ρ u L / η with all quantities in SI units.",
+          "math": "\\mathrm{Re}_{\\mathrm{bact}} = \\frac{(1000)(3.0\\times10^{-5})(2\\times10^{-6})}{10^{-3}} = \\frac{6.0\\times10^{-8}}{10^{-3}} = 6.0\\times10^{-5}"
+        },
+        {
+          "text": "Whale: the same formula, now with metres and seconds throughout.",
+          "math": "\\mathrm{Re}_{\\mathrm{whale}} = \\frac{(1025)(2)(25)}{1.1\\times10^{-3}} = \\frac{5.125\\times10^{4}}{1.1\\times10^{-3}} \\approx 4.7\\times10^{7}"
+        },
+        {
+          "text": "Interpret the bacterium: 6.0 × 10⁻⁵ ≪ 1, so viscosity completely dominates and inertia is negligible.",
+          "math": "\\mathrm{Re}_{\\mathrm{bact}} \\approx 6\\times10^{-5} < 1 \\Rightarrow \\text{viscous (Stokes) regime}"
+        },
+        {
+          "text": "Interpret the whale: 4.7 × 10⁷ ≫ 20000, so inertia completely dominates and the flow is turbulent.",
+          "math": "\\mathrm{Re}_{\\mathrm{whale}} \\approx 4.7\\times10^{7} \\gg 20000 \\Rightarrow \\text{turbulent/inertial regime}"
+        },
+        {
+          "text": "Consequence for motion: the bacterium cannot coast — every stroke must overcome drag continuously because there is no inertia to carry it forward. The whale can coast because its inertia carries it between strokes.",
+          "math": "\\text{bacterium: no coasting (Re < 1);\\quad whale: coasting possible (Re > 1)}"
+        }
+      ],
+      "answer": "(a) Re ≈ 6 × 10⁻⁵ for the bacterium; (b) Re ≈ 4.7 × 10⁷ for the whale; (c) the bacterium is in the viscous/Stokes regime (Re ≪ 1) where motion is reversible and drag dominates, while the whale is deep in the turbulent inertial regime (Re ≫ 20 000) where vortices shed from its body; (d) the bacterium cannot coast because viscosity damps its motion instantly, whereas the whale's inertia carries it between strokes.",
+      "units": "dimensionless for Re",
+      "verification": [
+        "Dimensions: (kg m⁻³)(m/s)(m)/(Pa·s) = (kg m⁻¹ s⁻²)/(kg m⁻¹ s⁻¹) = 1, so Re is a pure number ✓.",
+        "Cross-check against the formula card's own worked example: the bacterium there gives Re ≈ 6 × 10⁻⁵, matching ✓.",
+        "Scaling sanity: the whale is 1.25 × 10⁷ times longer and swims ~67 000 times faster, while viscosity is nearly the same, so Re differs by about 8 × 10¹¹ — from 10⁻⁵ to 10⁷ ✓."
+      ],
+      "commonMistakes": [
+        "Using the radius instead of the body length as L: for a swimming organism the characteristic length is the body length.",
+        "Mixing µm and m without converting: the bacterium's length must enter as 2 × 10⁻⁶ m, not 2.",
+        "Reading Re as a speed or force: it is dimensionless, a ratio of inertial to viscous forces.",
+        "Thinking turbulence means 'chaotic swimming' for the whale: Re ≫ 1 means the flow around the whale separates into vortices, not that the whale swims chaotically."
+      ],
+      "alternatives": [
+        "Scale from the bacterium: Re ∝ uL at fixed fluid, so Re_whale/Re_bact = (2/3×10⁻⁵) × (25/2×10⁻⁶) × (1000/1025) × (10⁻³/1.1×10⁻³) ≈ 7.8 × 10¹¹, giving Re_whale ≈ 6 × 10⁻⁵ × 7.8 × 10¹¹ ≈ 4.7 × 10⁷.",
+        "Use seawater's higher density and viscosity together: both changes nearly cancel (ρ up 2.5%, η up 10%), so the whale's Re is essentially set by ρ u L / η ≈ 1000 × 2 × 25 / 10⁻³ ≈ 5 × 10⁷."
+      ],
+      "topicIds": ["capillarity-and-flow"],
+      "formulaIds": ["bio1-f-capillarity-and-flow-reynolds"]
     }
   ]
 }

@@ -13,8 +13,7 @@
     variables: {
       N_excess: { label: 'Excess charges', unit: 'molecules', display: '', symbol: 'N_excess', desc: 'Number of excess (monovalent) ions on the inner membrane surface.', positive: true },
       Q: { label: 'Excess charge', unit: 'C', display: '', symbol: 'Q', desc: 'Total charge separated by the membrane, in coulombs.', positive: true },
-      e: { label: 'Elementary charge', unit: 'C', display: '', symbol: 'e', desc: 'Charge carried by one monovalent ion, 1.602176634 × 10⁻¹⁹ C.', positive: true, min: 0 },
-      C: { label: 'Membrane capacitance', unit: 'F', display: 'fF', symbol: 'C', desc: 'Capacitance of the charge-separated bilayer, set by its geometry and dielectric (≈ 2.8 fF for a 10 µm cell).', positive: true },
+      C: { label: 'Membrane capacitance', unit: 'F', display: 'pF', symbol: 'C', desc: 'Capacitance of the charge-separated bilayer, set by its geometry and dielectric (≈ 2.8 fF for a 10 µm cell, i.e. 0.0028 pF).', positive: true },
       V: { label: 'Membrane potential', unit: 'V', display: 'mV', symbol: 'V', desc: 'Voltage across the membrane (inside relative to outside); a −70 mV potential enters as 0.070 V.', positive: true }
     },
     constants: {

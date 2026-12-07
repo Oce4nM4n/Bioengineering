@@ -61,6 +61,38 @@
       "note": "Trap: mixing units (D must stay in um^2/s with v in um/s), and dropping the factor 2, which shifts x* by sqrt(2) and t* by a factor 2. Note also that swimming is not always the answer: below about 7 um waiting wins.",
       "topicIds": ["diffusion"],
       "formulaIds": ["bio1-f-diffusion-swim-vs-wait", "bio1-diffusion-time"]
+    },
+    {
+      "id": "bio1-q-diffusion-5",
+      "question": "Turing patterns arise when diffusion couples two chemical species and makes a uniform state unstable. (a) What are the two ingredients a Turing mechanism needs, and what does each one do? (b) Why does diffusion — which normally smooths out differences — create a pattern instead of erasing it? (c) Give one biological example where a Turing-like mechanism is thought to operate. (d) Why is C12 (diffusion-driven pattern formation) a pure-recall risk on the exam, and what should you memorise about it?",
+      "type": "Explanation",
+      "difficulty": "medium",
+      "answer": "(a) Two ingredients: an activator that promotes its own production and an inhibitor that suppresses the activator; the inhibitor must diffuse faster than the activator. (b) The fast-diffusing inhibitor suppresses activation far away while the slow activator builds up locally, so small random fluctuations are amplified into spots or stripes instead of being smoothed out. (c) Animal coat patterns (zebra stripes, leopard spots), limb digit spacing, or feather bud spacing. (d) C12 is named in the exam list, explained on the slides and never calculated — it is pure recall: memorise 'activator + fast-diffusing inhibitor, small fluctuations amplified into spots/stripes'.",
+      "solutionSteps": [
+        {"text": "The activator promotes its own production (auto-catalysis) and also promotes the inhibitor.", "math": "A \\to \\text{more A},\\quad A \\to \\text{more I}"},
+        {"text": "The inhibitor suppresses the activator and diffuses faster than the activator.", "math": "I \\dashv A,\\quad D_I > D_A"},
+        {"text": "Because the inhibitor spreads farther, it suppresses activation at a distance while the activator wins locally — small differences grow into patterns.", "math": "\\text{local activation, lateral inhibition}"},
+        {"text": "C12 is exam-listed but never practised as a calculation, so it is pure recall: memorise the two-ingredient mechanism and the pattern outcome.", "math": "\\text{pure recall: activator + inhibitor, } D_I > D_A \\Rightarrow \\text{spots/stripes}"}
+      ],
+      "note": "This is C12 on the exam list: diffusion-driven pattern formation (Turing patterns). The exam does not ask for a calculation; it asks for the mechanism and the pattern outcome.",
+      "topicIds": ["diffusion"],
+      "formulaIds": []
+    },
+    {
+      "id": "bio1-q-diffusion-6",
+      "question": "A reaction-diffusion system has an activator A and an inhibitor I with diffusion coefficients D_A = 10^-10 m^2/s and D_I = 10^-9 m^2/s. (a) Which species diffuses faster, and by what factor? (b) In a Turing mechanism the inhibitor must diffuse faster than the activator: does this system satisfy that condition? (c) If a small random fluctuation makes the activator concentration slightly higher in one spot, say what happens next: how the inhibitor responds, and why a stable peak (spot) forms rather than the difference fading away. (d) Relate this to C12 on the exam list: what would a one-sentence exam answer about Turing patterns look like?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) The inhibitor diffuses faster: D_I / D_A = 10^-9 / 10^-10 = 10 times faster. (b) Yes, D_I > D_A, so the Turing condition is satisfied. (c) The local activator peak promotes more activator locally and more inhibitor everywhere; the faster-diffusing inhibitor spreads out and suppresses activation in the surrounding region, locking in a local peak — a spot or stripe — instead of the difference diffusing away. (d) One sentence: 'A Turing pattern needs an activator that self-amplifies and a faster-diffusing inhibitor that suppresses it at a distance; together they amplify small fluctuations into stable spots or stripes.'",
+      "solutionSteps": [
+        {"text": "Compare diffusion coefficients: D_I = 10^-9 m^2/s vs D_A = 10^-10 m^2/s.", "math": "D_I/D_A = 10^{-9}/10^{-10} = 10"},
+        {"text": "The Turing condition D_I > D_A is satisfied (10 > 1).", "math": "10^{-9} > 10^{-10} \\Rightarrow \\text{condition met}"},
+        {"text": "A local A peak auto-catalyses more A locally and more I; I diffuses away faster, suppressing neighbours while the local peak persists.", "math": "D_I > D_A \\Rightarrow \\text{local activation, lateral inhibition}"},
+        {"text": "C12 one-sentence answer: activator + fast-diffusing inhibitor amplify fluctuations into patterns.", "math": "\\text{'activator plus faster inhibitor; fluctuations amplified into spots/stripes'}"}
+      ],
+      "note": "This is C12 on the exam list: diffusion-driven pattern formation. The calculation verifies the D_I > D_A condition; the explanation is pure recall.",
+      "topicIds": ["diffusion"],
+      "formulaIds": []
     }
   ]
 }

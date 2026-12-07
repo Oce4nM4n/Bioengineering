@@ -212,6 +212,72 @@
       ],
       "topicIds": ["physical-constraints-and-biomimicry"],
       "formulaIds": ["bio1-f-physical-constraints-and-biomimicry-poiseuille-flow"]
+    },
+    {
+      "id": "bio1-e-physical-constraints-and-biomimicry-4",
+      "category": "Allometric scaling of metabolic rate with body mass",
+      "title": "Mouse versus elephant metabolic rate",
+      "difficulty": "medium",
+      "prompt": "A mouse of body mass 0.020 kg has a resting metabolic rate of about 1.0 W. An African elephant has a body mass of 5000 kg. Both are mammals, so metabolic rate follows the quarter-power allometric law Y = Y₀ M^b with b = 0.75. (a) Predict the elephant's resting metabolic rate. (b) Compare the metabolic rate per kilogram of body mass in the two animals. (c) Say why the elephant's mass-specific metabolic rate is lower despite its much larger total metabolic rate.",
+      "given": [
+        "Mouse body mass M1 = 0.020 kg",
+        "Mouse metabolic rate Y1 = 1.0 W",
+        "Elephant body mass M2 = 5000 kg",
+        "Scaling exponent b = 0.75 (quarter-power law for metabolic rate)",
+        "Same class (mammals), so Y0 is the same for both"
+      ],
+      "recognise": "The question gives one animal's mass and metabolic rate and asks for another animal's rate at a different mass. The way in is the comparison form Y2 = Y1 (M2/M1)^b, in which Y0 cancels.",
+      "concepts": [
+        "allometric power law Y = Y0 M^b for metabolic rate",
+        "ratio form cancels the species-specific prefactor Y0",
+        "quarter-power exponent b = 0.75 for metabolic rates",
+        "mass-specific rate Y/M scales as M^(b-1) = M^(-0.25), so bigger animals use less energy per kilogram"
+      ],
+      "steps": [
+        {
+          "text": "Mass ratio between elephant and mouse.",
+          "math": "M2/M1 = 5000/0.020 = 2.5\\times10^{5}"
+        },
+        {
+          "text": "Output ratio from the quarter-power law: Y2/Y1 = (M2/M1)^0.75.",
+          "math": "(2.5\\times10^{5})^{0.75} = e^{0.75\\ln(2.5\\times10^{5})} = e^{0.75\\times12.429} = e^{9.322} \\approx 1.12\\times10^{4}"
+        },
+        {
+          "text": "Elephant metabolic rate: Y2 = Y1 × ratio = 1.0 W × 1.12 × 10⁴.",
+          "math": "Y2 \\approx 1.12\\times10^{4}\\,\\mathrm{W} \\approx 11\\,\\mathrm{kW}"
+        },
+        {
+          "text": "Mass-specific metabolic rate for each animal: divide by body mass.",
+          "math": "Y1/M1 = 1.0/0.020 = 50\\,\\mathrm{W/kg},\\quad Y2/M2 = 1.12\\times10^{4}/5000 \\approx 2.2\\,\\mathrm{W/kg}"
+        },
+        {
+          "text": "Ratio of mass-specific rates: (Y2/M2)/(Y1/M1) = (M2/M1)^(b-1) = (2.5×10⁵)^(-0.25).",
+          "math": "(2.5\\times10^{5})^{-0.25} = 1/(2.5\\times10^{5})^{0.25} \\approx 1/22.4 \\approx 0.045"
+        },
+        {
+          "text": "The elephant uses about 2.2 W/kg against the mouse's 50 W/kg — roughly 22 times less per kilogram.",
+          "math": "50/2.2 \\approx 22.7,\\quad \\text{or } (M2/M1)^{0.25} \\approx 22.4"
+        }
+      ],
+      "answer": "(a) Elephant metabolic rate ≈ 1.1 × 10⁴ W ≈ 11 kW. (b) Mouse: 50 W/kg; elephant: ≈ 2.2 W/kg. (c) The elephant's mass-specific rate is lower because Y/M ∝ M^(b-1) = M^(-0.25): a 250 000× larger mass gives only about 22× less energy per kilogram, since metabolic rate grows slower than mass (b = 0.75 < 1).",
+      "units": "W (a); W/kg (b)",
+      "verification": [
+        "Back-substitution: 1.0 W × (5000/0.020)^0.75 = 1.0 × (2.5×10⁵)^0.75 ≈ 1.1 × 10⁴ W ✓.",
+        "Mass-specific scaling: (5000/0.020)^(-0.25) ≈ 0.045, and 2.2/50 = 0.044 ✓.",
+        "Benchmark: measured resting metabolic rate of an elephant is about 10–15 kW, so the quarter-power prediction of ≈11 kW is realistic ✓."
+      ],
+      "commonMistakes": [
+        "Using b = 1.0 (linear scaling): the elephant would need 250 000 W = 250 kW, absurdly high for a resting animal.",
+        "Confusing total metabolic rate with mass-specific: the elephant's total rate is ~11 000× the mouse's, but per kilogram it is ~22× lower.",
+        "Applying b = 0.75 to a volume (e.g., blood volume): volumes are isometric with b = 1.0.",
+        "Forgetting that Y0 cancels in the ratio form: no absolute prefactor is needed."
+      ],
+      "alternatives": [
+        "Work directly in mass-specific form: Y/M = (Y0/M) M^b = Y0 M^(b-1) = Y0 M^(-0.25), so the mass-specific rate scales as M^(-0.25) and the ratio is (M2/M1)^(-0.25).",
+        "Use logs: log10(Y2/Y1) = 0.75 × log10(2.5×10⁵) = 0.75 × 5.398 = 4.048, so Y2/Y1 = 10^4.048 ≈ 1.12×10⁴."
+      ],
+      "topicIds": ["physical-constraints-and-biomimicry"],
+      "formulaIds": ["bio1-f-physical-constraints-and-biomimicry-allometric-law"]
     }
   ]
 }

@@ -11,9 +11,9 @@
     description:
       "Computes the diffusive flux of particles running down a concentration gradient, j = -D·(∂c/∂x), and the membrane form j = D·(c1-c2)/d. Gives the flux magnitude, direction (down the gradient), and the diffusion coefficient from a measured flux and gradient.",
     variables: {
-      j: { label: 'Diffusive flux', unit: 'mol/(m²·s)', display: '', symbol: 'j', desc: 'Moles crossing a unit area per unit time, positive along +x (down the gradient).', positive: true },
+      j: { label: 'Diffusive flux', unit: '', display: '', symbol: 'j', desc: 'Moles crossing a unit area per unit time, positive along +x (down the gradient).', positive: true },
       D: { label: 'Diffusion coefficient', unit: 'm²/s', display: 'um²/s', symbol: 'D', desc: 'How fast the concentration profile spreads; set by Stokes–Einstein.', positive: true },
-      gradc: { label: 'Concentration gradient ∂c/∂x', unit: 'mol/m⁴', display: '', symbol: '\\partial c/\\partial x', desc: 'Rate of change of concentration with distance; negative when c falls along +x.' },
+      gradc: { label: 'Concentration gradient ∂c/∂x', unit: '', display: '', symbol: '\\partial c/\\partial x', desc: 'Rate of change of concentration with distance; negative when c falls along +x.' },
       c1: { label: 'Concentration on side 1', unit: 'mol/m³', display: 'mM', symbol: 'c_1', desc: 'Concentration on the high side of a membrane (1 mM = 1 mol/m³).', positive: true },
       c2: { label: 'Concentration on side 2', unit: 'mol/m³', display: 'mM', symbol: 'c_2', desc: 'Concentration on the low side of a membrane.', positive: true },
       d: { label: 'Membrane thickness', unit: 'm', display: 'nm', symbol: 'd', desc: 'Thickness of the membrane or slab across which the gradient acts.', positive: true }

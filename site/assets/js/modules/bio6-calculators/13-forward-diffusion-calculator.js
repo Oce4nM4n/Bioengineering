@@ -27,6 +27,12 @@
         inputs: { x_0: 0.8, alpha_bar: 0.931, epsilon: -1.2 },
         target: 'x_t',
         note: 'x_t = √0.931 × 0.8 + √0.069 × (−1.2) ≈ 0.965 × 0.8 + 0.263 × (−1.2) ≈ 0.457.'
+      },
+      {
+        title: 'Recover signal factor from noised sample',
+        inputs: { x_t: 0.457, x_0: 0.8, epsilon: -1.2 },
+        target: 'alpha_bar',
+        note: 'Given x_t ≈ 0.457 from x_0 = 0.8 with ε = −1.2, the numerical root finder recovers ᾱ_t ≈ 0.931.'
       }
     ],
     notes:

@@ -38,6 +38,12 @@
         inputs: { mu: 1e-9, n: 20 },
         target: 'P',
         note: 'P = 1 − (1 − 10⁻⁹)^20 ≈ 2×10⁻⁸.'
+      },
+      {
+        title: 'Generations from elapsed time and generation time',
+        inputs: { t: 10, g: 2 },
+        target: 'n',
+        note: 'n = t/g = 10/2 = 5 generations.'
       }
     ],
     notes:
