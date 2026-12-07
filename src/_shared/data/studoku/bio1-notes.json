@@ -143,6 +143,7 @@
       "keyTerms": ["chemotaxis", "run and tumble", "attractant", "repellent", "temporal sensing", "biased random walk"]
     }
   ],
+  "questions": [],
   "examLogic": [
     "Water's high heat capacity stabilizes temperature; ice floating prevents oceans from freezing solid; the hydrophobic effect drives protein folding, micelles, and bilayer self-assembly.",
     "Life is a non-equilibrium steady state: equilibrium means no net flux, which equals death, while life continuously dissipates energy to maintain local order.",

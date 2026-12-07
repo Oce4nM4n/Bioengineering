@@ -109,6 +109,7 @@
       "keyTerms": ["digital information", "analog protein function", "cellular complexity", "DNA alone is insufficient"]
     }
   ],
+  "questions": [],
   "examLogic": [
     "Amino acid sequence diversity scales as 20^L, so even small proteins explore astronomical sequence space and only a tiny fraction of sequences fold into functional structures (e.g. 20^100 for a 100 aa protein).",
     "Protein folding balances many weak non-covalent interactions against chain entropy loss; the hydrophobic effect is mainly an entropic effect of water, and the funnel-shaped free-energy landscape explains fast folding despite huge sequence space.",
