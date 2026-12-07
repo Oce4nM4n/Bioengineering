@@ -7,7 +7,7 @@
     id: 'selection-on-resistance-calculator',
     name: 'Selection on resistance',
     topic: 'Antibiotic resistance',
-    topicIds: ['resistance'],
+    topicIds: ['evolution-and-gene-transfer'],
     description:
       'Models allele-frequency change under selection: odds_t = odds_0·e^((s−1)·g·t), where odds = p/(1−p), s is the selection coefficient, g is generations per unit time, and t is time. Solves for final frequency, initial frequency, selection coefficient, or time.',
     variables: {

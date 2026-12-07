@@ -21,6 +21,8 @@
       "commonMistakes": ["Quoting the fold change (8000-fold) instead of R = 3.90.", "Subtracting raw CFU numbers; subtract logs instead: 7.505 - 3.602 = 3.90."],
       "alternatives": ["R from the log10 counts: 7.505 - 3.602 = 3.90, the same fold kill."],
       "topicIds": ["antibiotics-and-resistance"],
+      "examIds": ["ex-i16", "ex-i17"],
+      "quizIds": ["BIO5-18", "BIO5-19", "BIO5-20"],
       "formulaIds": ["bio5-f-antibiotics-and-resistance-log-reduction"]
     },
     {
@@ -45,6 +47,8 @@
       "commonMistakes": ["Taking absolute values and losing the classes already compromised at launch.", "Averaging only the positive lags, which inflates the mean and the projection year."],
       "alternatives": ["Median-based planning: 2030 + 1 yr = 2031, expect resistance within a year of launch."],
       "topicIds": ["antibiotics-and-resistance"],
+      "examIds": ["ex-i16", "ex-i17"],
+      "quizIds": ["BIO5-18", "BIO5-19", "BIO5-20"],
       "formulaIds": ["bio5-f-antibiotics-and-resistance-resistance-lag"]
     },
     {
@@ -68,6 +72,8 @@
       "commonMistakes": ["Counting all three extender carbons in the chain and forgetting the CO2 (11 C instead of 8 C).", "Treating the starter module as an extender load, which adds a spurious CO2."],
       "alternatives": ["Work backwards: loaded 11 carbons minus 3 CO2 carbons leaves 8 C in the chain."],
       "topicIds": ["antibiotics-and-resistance"],
+      "examIds": ["ex-i16", "ex-i17"],
+      "quizIds": ["BIO5-18", "BIO5-19", "BIO5-20"],
       "formulaIds": ["bio5-f-antibiotics-and-resistance-ks-condensation"]
     }
   ]

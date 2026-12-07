@@ -7,7 +7,7 @@
     id: 'mutation-supply-calculator',
     name: 'Mutation supply',
     topic: 'Microbial evolution',
-    topicIds: ['evolution'],
+    topicIds: ['evolution-and-gene-transfer'],
     description:
       'Computes the number of generations n = t/g, the expected mutation supply M = N·μ, and the probability of at least one mutation P = 1−(1−μ)^n. Solves for generations, supply, mutation rate, time, or probability.',
     variables: {

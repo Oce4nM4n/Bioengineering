@@ -56,8 +56,54 @@
       "alternatives": [
         "Expand the sum over all four bases instead of pairing equal terms: H = -(0.26 log2 0.26 + 0.24 log2 0.24 + 0.24 log2 0.24 + 0.26 log2 0.26) gives the same 1.99885 bits/base."
       ],
-      "topicIds": ["omics-and-big-data"],
-      "formulaIds": ["bio6-f-omics-and-big-data-shannon-entropy"]
+      "topicIds": [
+        "omics-and-big-data"
+      ],
+      "formulaIds": [
+        "bio6-f-omics-and-big-data-shannon-entropy"
+      ],
+      "polls": [
+        {
+          "id": "P03",
+          "rendered": false
+        },
+        {
+          "id": "P04",
+          "rendered": false
+        }
+      ],
+      "slide": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108
+      ]
     },
     {
       "id": "bio6-e-omics-and-big-data-2",
@@ -112,8 +158,54 @@
       "alternatives": [
         "Solve (b) by scaling instead of algebra: SE goes as 1/sqrt(n), so to go from 2 nM at n = 9 to 1 nM the count must quadruple to 36 - the same answer with no rearrangement."
       ],
-      "topicIds": ["omics-and-big-data"],
-      "formulaIds": ["bio6-f-omics-and-big-data-standard-error-scaling"]
+      "topicIds": [
+        "omics-and-big-data"
+      ],
+      "formulaIds": [
+        "bio6-f-omics-and-big-data-standard-error-scaling"
+      ],
+      "polls": [
+        {
+          "id": "P03",
+          "rendered": false
+        },
+        {
+          "id": "P04",
+          "rendered": false
+        }
+      ],
+      "slide": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108
+      ]
     },
     {
       "id": "bio6-e-omics-and-big-data-3",
@@ -171,8 +263,54 @@
       "alternatives": [
         "Work with likelihood ratios and prior odds instead of counts: prior odds 0.05/0.95 = 0.0526, posterior odds = 0.0526 × 48 = 2.526, and p = 2.526/(1 + 2.526) = 0.7164."
       ],
-      "topicIds": ["omics-and-big-data"],
-      "formulaIds": ["bio6-f-omics-and-big-data-multiomics-factorisation"]
+      "topicIds": [
+        "omics-and-big-data"
+      ],
+      "formulaIds": [
+        "bio6-f-omics-and-big-data-multiomics-factorisation"
+      ],
+      "polls": [
+        {
+          "id": "P03",
+          "rendered": false
+        },
+        {
+          "id": "P04",
+          "rendered": false
+        }
+      ],
+      "slide": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108
+      ]
     }
   ]
 }

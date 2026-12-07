@@ -13,7 +13,7 @@
       "Microbial growth: binary fission and the growth curve",
       "Modelling exponential growth"
     ],
-    "evidence": "E4 plus 6 of 20 quiz items (B01-B06, exercise Q5) need mu = 0.693/g and ln N = ln N0 + mu t; the only calculation block, rated high. Target 10^9 cells/ml at ~9.9-10 h.",
+    "evidence": "E4 plus 6 of 20 quiz items (BIO5-01–BIO5-06, exercise Q5) need mu = 0.693/g and ln N = ln N0 + mu t; the only calculation block, rated high. Target 10^9 cells/ml at ~9.9-10 h.",
     "formulaIds": [
       "bio5-f-growth-kinetics-exponential-growth",
       "bio5-f-growth-kinetics-generation-time",
@@ -33,7 +33,9 @@
       "bio5-q-growth-kinetics-2",
       "bio5-q-growth-kinetics-3",
       "bio5-q-growth-kinetics-4"
-    ]
+    ],
+    "examListIds": ["ex-i03", "ex-i04"],
+    "exerciseIds": ["BIO5-01", "BIO5-02", "BIO5-03", "BIO5-04", "BIO5-05", "BIO5-06"]
   },
   {
     "id": "microbial-taxonomy",
@@ -73,7 +75,9 @@
       "bio5-q-microbial-taxonomy-2",
       "bio5-q-microbial-taxonomy-3",
       "bio5-q-microbial-taxonomy-4"
-    ]
+    ],
+    "examListIds": ["ex-i02", "ex-i05", "ex-i14"],
+    "exerciseIds": []
   },
   {
     "id": "microbial-metabolism",
@@ -92,7 +96,7 @@
       "How microbes obtain energy and carbon",
       "Biogeochemical cycles: the carbon cycle"
     ],
-    "evidence": "2 quiz items (B13 energy-providing processes, B12 first cells' energy/carbon source); no exam bullet names it; energy & carbon metabolism rated medium.",
+    "evidence": "2 quiz items (BIO5-13 energy-providing processes, BIO5-12 first cells' energy/carbon source); no exam bullet names it; energy & carbon metabolism rated medium.",
     "formulaIds": [
       "bio5-f-microbial-metabolism-redox-free-energy",
       "bio5-f-microbial-metabolism-atp-yield",
@@ -111,7 +115,9 @@
       "bio5-q-microbial-metabolism-1",
       "bio5-q-microbial-metabolism-2",
       "bio5-q-microbial-metabolism-3"
-    ]
+    ],
+    "examListIds": [],
+    "exerciseIds": ["BIO5-13"]
   },
   {
     "id": "carbon-and-climate",
@@ -133,7 +139,7 @@
       "Enhancing ocean carbon capture: iron fertilization and glacial rock flour",
       "Industrial microbial redox chemistry: CO2 to methane"
     ],
-    "evidence": "E6 plus 3 of 20 quiz items (B07, B08, B09) are the methane-and-climate set rated high; B09 (mitigation) alone is listed low.",
+    "evidence": "E6 plus 3 of 20 quiz items (BIO5-07, BIO5-08, BIO5-09) are the methane-and-climate set rated high; BIO5-09 (mitigation) alone is listed low.",
     "formulaIds": [
       "bio5-f-carbon-and-climate-ocean-acidification",
       "bio5-f-carbon-and-climate-acrylic-acid-pka",
@@ -153,7 +159,9 @@
       "bio5-q-carbon-and-climate-2",
       "bio5-q-carbon-and-climate-3",
       "bio5-q-carbon-and-climate-4"
-    ]
+    ],
+    "examListIds": ["ex-i06"],
+    "exerciseIds": ["BIO5-07", "BIO5-08", "BIO5-09"]
   },
   {
     "id": "microbial-planet",
@@ -174,7 +182,7 @@
       "Microbial biodiversity: why it matters and how we study it",
       "Earth as a microbial planet; DTU contacts and closing message"
     ],
-    "evidence": "3 quiz items (B10 biodiversity, B11 microbial planet, B12 early Earth) plus E1 on all niches; biodiversity/early Earth medium, niche ubiquity low.",
+    "evidence": "3 quiz items (BIO5-10 biodiversity, BIO5-11 microbial planet, BIO5-12 early Earth) plus E1 on all niches; biodiversity/early Earth medium, niche ubiquity low.",
     "formulaIds": [
       "bio5-f-microbial-planet-shannon-diversity",
       "bio5-f-microbial-planet-binary-fission-doublings",
@@ -194,7 +202,9 @@
       "bio5-q-microbial-planet-2",
       "bio5-q-microbial-planet-3",
       "bio5-q-microbial-planet-4"
-    ]
+    ],
+    "examListIds": ["ex-i01"],
+    "exerciseIds": ["BIO5-10", "BIO5-11", "BIO5-12"]
   },
   {
     "id": "omics-and-microbiomes",
@@ -234,7 +244,9 @@
       "bio5-q-omics-and-microbiomes-2",
       "bio5-q-omics-and-microbiomes-3",
       "bio5-q-omics-and-microbiomes-4"
-    ]
+    ],
+    "examListIds": ["ex-i10", "ex-i11"],
+    "exerciseIds": []
   },
   {
     "id": "biofilms",
@@ -260,7 +272,7 @@
       "Biofilm quantity drives biocontrol efficacy",
       "Self-healing bio-concrete (MICC)"
     ],
-    "evidence": "4 of 20 quiz items (B14 what/how, B15 EPS chemistry, B16 field problems incl. MIC, B17 solutions incl. MICC) plus E15 and E7; rated high.",
+    "evidence": "4 of 20 quiz items (BIO5-14 what/how, BIO5-15 EPS chemistry, BIO5-16 field problems incl. MIC, BIO5-17 solutions incl. MICC) plus E15 and E7; rated high.",
     "formulaIds": [
       "bio5-f-biofilms-diffusion-time",
       "bio5-f-biofilms-log-reduction",
@@ -280,7 +292,9 @@
       "bio5-q-biofilms-2",
       "bio5-q-biofilms-3",
       "bio5-q-biofilms-4"
-    ]
+    ],
+    "examListIds": ["ex-i15"],
+    "exerciseIds": ["BIO5-14", "BIO5-15", "BIO5-16", "BIO5-17"]
   },
   {
     "id": "evolution-and-gene-transfer",
@@ -299,7 +313,7 @@
       "Gene transfer: vertical, horizontal and the four mechanisms",
       "Heterogeneity, persisters and why averages hide behaviour"
     ],
-    "evidence": "E12 (mutation, selection, mega-plate), E13 (heterogeneity) and B18 (lineage vs acquired resistance); HGT is in 3 items, evolution/gene transfer medium.",
+    "evidence": "E12 (mutation, selection, mega-plate), E13 (heterogeneity) and BIO5-18 (lineage vs acquired resistance); HGT is in 3 items, evolution/gene transfer medium.",
     "formulaIds": [
       "bio5-f-evolution-and-gene-transfer-mutation-supply",
       "bio5-f-evolution-and-gene-transfer-selection-on-resistance",
@@ -321,7 +335,9 @@
       "bio5-q-evolution-and-gene-transfer-2",
       "bio5-q-evolution-and-gene-transfer-3",
       "bio5-q-evolution-and-gene-transfer-4"
-    ]
+    ],
+    "examListIds": ["ex-i12", "ex-i13"],
+    "exerciseIds": []
   },
   {
     "id": "antibiotics-and-resistance",
@@ -345,7 +361,7 @@
       "Strategies against resistance; genome-driven discovery",
       "Searching for novel antibiotics: marine sediments, GALATHEA 3, GNPS"
     ],
-    "evidence": "3 quiz items (B18 origin, B19 mechanisms, B20 non-antibiotic control) plus E16 make it the second-largest graded block after growth kinetics; E17 (discovery) is medium alone.",
+    "evidence": "3 quiz items (BIO5-18 origin, BIO5-19 mechanisms, BIO5-20 non-antibiotic control) plus E16 make it the second-largest graded block after growth kinetics; E17 (discovery) is medium alone.",
     "formulaIds": [
       "bio5-f-antibiotics-and-resistance-log-reduction",
       "bio5-f-antibiotics-and-resistance-resistance-lag",
@@ -365,7 +381,9 @@
       "bio5-q-antibiotics-and-resistance-2",
       "bio5-q-antibiotics-and-resistance-3",
       "bio5-q-antibiotics-and-resistance-4"
-    ]
+    ],
+    "examListIds": ["ex-i16", "ex-i17"],
+    "exerciseIds": ["BIO5-18", "BIO5-19", "BIO5-20"]
   },
   {
     "id": "applications-and-hazards",
@@ -407,6 +425,8 @@
       "bio5-q-applications-and-hazards-2",
       "bio5-q-applications-and-hazards-3",
       "bio5-q-applications-and-hazards-4"
-    ]
+    ],
+    "examListIds": ["ex-i07", "ex-i08", "ex-i09"],
+    "exerciseIds": []
   }
 ]

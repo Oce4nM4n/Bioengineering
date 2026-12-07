@@ -42,6 +42,11 @@
             "id": "ex-i07",
             "label": "7.",
             "text": "Be able to convert a peptide sequence into an HP sequence"
+          },
+          {
+            "id": "ex-i08",
+            "label": "8.",
+            "text": "Be able to size an antivenom dose from an LD50 and a venom composition: convert LD50 into the lethal body mass of one bite, weight the average toxin molar mass by the venom's relevant toxin share, compute the moles of toxin injected, apply the 4:1 antibody-to-toxin stoichiometry, and round up to whole antivenom vials."
           }
         ]
       },
@@ -49,87 +54,87 @@
         "title": "Other concepts you need to know about qualitatively",
         "items": [
           {
-            "id": "ex-i01",
+            "id": "ex-i09",
             "label": "1.",
             "text": "Know what primary, secondary, tertiary and quaternary structure of proteins are"
           },
           {
-            "id": "ex-i02",
+            "id": "ex-i10",
             "label": "2.",
             "text": "Recognize an amino acid and know the principal functional groups of amino acids (acidic, basic, aromatic, aliphatic)"
           },
           {
-            "id": "ex-i03",
+            "id": "ex-i11",
             "label": "3.",
             "text": "What are the favourable and unfavourable interactions and energetic contributions that determine protein folding? What is the protein folding problem?"
           },
           {
-            "id": "ex-i04",
+            "id": "ex-i12",
             "label": "4.",
             "text": "What are intrinsically disordered proteins?"
           },
           {
-            "id": "ex-i05",
+            "id": "ex-i13",
             "label": "5.",
             "text": "What are examples of protein misfolding/aggregation diseases?"
           },
           {
-            "id": "ex-i06",
+            "id": "ex-i14",
             "label": "6.",
             "text": "What is allostery?"
           },
           {
-            "id": "ex-i07",
+            "id": "ex-i15",
             "label": "7.",
             "text": "How do voltage-gated ion channels work and what are their roles?"
           },
           {
-            "id": "ex-i08",
+            "id": "ex-i16",
             "label": "8.",
             "text": "What are enzymes and in what ways are they superior to non-biological catalysts?"
           },
           {
-            "id": "ex-i09",
+            "id": "ex-i17",
             "label": "9.",
             "text": "What is directed evolution and how is it used to improve enzymes?"
           },
           {
-            "id": "ex-i10",
+            "id": "ex-i18",
             "label": "10.",
             "text": "What are antibodies and what are their roles in biology and their applications?"
           },
           {
-            "id": "ex-i11",
+            "id": "ex-i19",
             "label": "11.",
             "text": "What are nanobodies and why are they better suited for some applications than classical antibodies?"
           },
           {
-            "id": "ex-i12",
+            "id": "ex-i20",
             "label": "12.",
             "text": "What is the key idea of protein display technologies, such as phage display? What are these protein display technologies mostly used for?"
           },
           {
-            "id": "ex-i13",
+            "id": "ex-i21",
             "label": "13.",
             "text": "What is proteomics and what experimental method is it mostly based on?"
           },
           {
-            "id": "ex-i14",
+            "id": "ex-i22",
             "label": "14.",
             "text": "What are the advantages and disadvantages of chemical synthesis and recombinant production of proteins? What is genetic code expansion?"
           },
           {
-            "id": "ex-i15",
+            "id": "ex-i23",
             "label": "15.",
             "text": "How are proteins degraded in living cells and how can this be used for drug development?"
           },
           {
-            "id": "ex-i16",
+            "id": "ex-i24",
             "label": "16.",
             "text": "What is self-assembly and what is its role in biology? Be able to give some examples for structures that form through self-assembly."
           },
           {
-            "id": "ex-i17",
+            "id": "ex-i25",
             "label": "17.",
             "text": "Be able to give some examples for sourcing of food proteins that can be more sustainable than meat."
           }
@@ -328,6 +333,61 @@
             "id": "ex-6-c"
           }
         ]
+      }
+    ]
+  },
+  "idMapping": {
+    "description": "Maps practice question IDs (bio3-q-*, used in topics.json examIds) to DTU Learn quiz IDs (BIO3-*, used in source-items.json exercises[].parts[].quiz). One BIO3-* ID may cover several bio3-q-* practice questions; topics with no quiz items have an empty bio3_bio3 list.",
+    "mappings": [
+      {
+        "topic": "protein-structure-and-folding",
+        "bio3_q": ["bio3-q-protein-structure-and-folding-1", "bio3-q-protein-structure-and-folding-2", "bio3-q-protein-structure-and-folding-3", "bio3-q-protein-structure-and-folding-4"],
+        "bio3_bio3": ["BIO3-16"]
+      },
+      {
+        "topic": "entropic-elasticity",
+        "bio3_q": ["bio3-q-entropic-elasticity-1", "bio3-q-entropic-elasticity-2", "bio3-q-entropic-elasticity-3", "bio3-q-entropic-elasticity-4"],
+        "bio3_bio3": ["BIO3-03", "BIO3-04"]
+      },
+      {
+        "topic": "enzyme-catalysis",
+        "bio3_q": ["bio3-q-enzyme-catalysis-1", "bio3-q-enzyme-catalysis-2", "bio3-q-enzyme-catalysis-3", "bio3-q-enzyme-catalysis-4", "bio3-q-enzyme-catalysis-5", "bio3-q-enzyme-catalysis-6"],
+        "bio3_bio3": ["BIO3-01", "BIO3-02", "BIO3-05", "BIO3-06", "BIO3-07"]
+      },
+      {
+        "topic": "protein-engineering",
+        "bio3_q": ["bio3-q-protein-engineering-1", "bio3-q-protein-engineering-2", "bio3-q-protein-engineering-3", "bio3-q-protein-engineering-4"],
+        "bio3_bio3": ["BIO3-12", "BIO3-13", "BIO3-14", "BIO3-15"]
+      },
+      {
+        "topic": "antibodies-and-antivenom",
+        "bio3_q": ["bio3-q-antibodies-and-antivenom-1", "bio3-q-antibodies-and-antivenom-2", "bio3-q-antibodies-and-antivenom-3", "bio3-q-antibodies-and-antivenom-4"],
+        "bio3_bio3": ["BIO3-08", "BIO3-09", "BIO3-10", "BIO3-11"]
+      },
+      {
+        "topic": "protein-production-and-turnover",
+        "bio3_q": ["bio3-q-protein-production-and-turnover-1", "bio3-q-protein-production-and-turnover-2", "bio3-q-protein-production-and-turnover-3", "bio3-q-protein-production-and-turnover-4"],
+        "bio3_bio3": ["BIO3-17", "BIO3-18", "BIO3-19", "BIO3-20"]
+      },
+      {
+        "topic": "misfolding-and-aggregation",
+        "bio3_q": ["bio3-q-misfolding-and-aggregation-1", "bio3-q-misfolding-and-aggregation-2", "bio3-q-misfolding-and-aggregation-3", "bio3-q-misfolding-and-aggregation-4"],
+        "bio3_bio3": []
+      },
+      {
+        "topic": "protein-machines-and-allostery",
+        "bio3_q": ["bio3-q-protein-machines-and-allostery-1", "bio3-q-protein-machines-and-allostery-2", "bio3-q-protein-machines-and-allostery-3", "bio3-q-protein-machines-and-allostery-4"],
+        "bio3_bio3": []
+      },
+      {
+        "topic": "proteins-as-materials-and-food",
+        "bio3_q": ["bio3-q-proteins-as-materials-and-food-1", "bio3-q-proteins-as-materials-and-food-2", "bio3-q-proteins-as-materials-and-food-3", "bio3-q-proteins-as-materials-and-food-4"],
+        "bio3_bio3": []
+      },
+      {
+        "topic": "module-orientation-and-take-homes",
+        "bio3_q": ["bio3-q-module-orientation-and-take-homes-1", "bio3-q-module-orientation-and-take-homes-2"],
+        "bio3_bio3": []
       }
     ]
   }

@@ -37,6 +37,8 @@
         "Per lineage: each side accumulated d/2 = 0.015, so t = 0.015/1.5e-9 = 1.0e7 years, the same answer."
       ],
       "topicIds": ["microbial-taxonomy"],
+      "examIds": ["ex-i02", "ex-i05", "ex-i14"],
+      "quizIds": [],
       "formulaIds": ["bio5-f-microbial-taxonomy-molecular-clock", "bio5-f-microbial-taxonomy-sequence-divergence"]
     },
     {
@@ -76,6 +78,8 @@
         "Count the differences the other way round: if the whole gene evolved like the window, D = dL = 0.020 x 1500 = 30 sites would be expected over 1,500 nucleotides, whereas 45 were found, showing the window understates whole-gene divergence."
       ],
       "topicIds": ["microbial-taxonomy"],
+      "examIds": ["ex-i02", "ex-i05", "ex-i14"],
+      "quizIds": [],
       "formulaIds": ["bio5-f-microbial-taxonomy-sequence-divergence", "bio5-f-microbial-taxonomy-molecular-clock"]
     },
     {
@@ -116,6 +120,8 @@
         "Compute the chance baseline first as S_AB(0) = sum of (N'_ij)^2 and quote one number per pair, R = S_AB / S_AB(0): 2.52, 0.92 and 0.50, which reaches the same grouping."
       ],
       "topicIds": ["microbial-taxonomy"],
+      "examIds": ["ex-i02", "ex-i05", "ex-i14"],
+      "quizIds": [],
       "formulaIds": ["bio5-f-microbial-taxonomy-sab-association"]
     }
   ]

@@ -19,10 +19,22 @@
         "the output is a convex combination of the values"
       ],
       "steps": [
-        { "text": "Dot the query with each key: the compatibility measure.", "math": "s_1=1\\cdot2+2\\cdot1+0\\cdot0=4,\\ s_2=1\\cdot0+2\\cdot1+0\\cdot1=2,\\ s_3=1\\cdot1+2\\cdot0+0\\cdot1=1" },
-        { "text": "Divide by sqrt(d_k) so the logits stay unit-scale and the softmax cannot saturate.", "math": "\\sqrt{3}=1.7321,\\quad \\ell=\\tfrac{1}{1.7321}(4,2,1)=(2.3094,1.1547,0.5774)" },
-        { "text": "Exponentiate and normalise over the three keys to get the attention weights.", "math": "e^{\\ell}=(10.0684,3.1731,1.7813),\\ \\Sigma=15.0228,\\quad \\alpha=\\tfrac{1}{15.0228}(10.0684,3.1731,1.7813)=(0.6702,0.2112,0.1186)" },
-        { "text": "Mix the values with the weights, then repeat without the scaling to see what the factor prevents.", "math": "o=0.6702(1,0,2)+0.2112(0,3,1)+0.1186(2,1,0)=(0.9074,0.7522,1.5516);\\ \\alpha^{nos}=(0.8438,0.1142,0.0420),\\ o^{nos}=(0.9278,0.3846,1.8018)" }
+        {
+          "text": "Dot the query with each key: the compatibility measure.",
+          "math": "s_1=1\\cdot2+2\\cdot1+0\\cdot0=4,\\ s_2=1\\cdot0+2\\cdot1+0\\cdot1=2,\\ s_3=1\\cdot1+2\\cdot0+0\\cdot1=1"
+        },
+        {
+          "text": "Divide by sqrt(d_k) so the logits stay unit-scale and the softmax cannot saturate.",
+          "math": "\\sqrt{3}=1.7321,\\quad \\ell=\\tfrac{1}{1.7321}(4,2,1)=(2.3094,1.1547,0.5774)"
+        },
+        {
+          "text": "Exponentiate and normalise over the three keys to get the attention weights.",
+          "math": "e^{\\ell}=(10.0684,3.1731,1.7813),\\ \\Sigma=15.0228,\\quad \\alpha=\\tfrac{1}{15.0228}(10.0684,3.1731,1.7813)=(0.6702,0.2112,0.1186)"
+        },
+        {
+          "text": "Mix the values with the weights, then repeat without the scaling to see what the factor prevents.",
+          "math": "o=0.6702(1,0,2)+0.2112(0,3,1)+0.1186(2,1,0)=(0.9074,0.7522,1.5516);\\ \\alpha^{nos}=(0.8438,0.1142,0.0420),\\ o^{nos}=(0.9278,0.3846,1.8018)"
+        }
       ],
       "answer": "Scaled output (0.907, 0.752, 1.552) = 0.670 v1 + 0.211 v2 + 0.119 v3; without 1/sqrt(d_k): (0.928, 0.385, 1.802), weight on k1 up from 0.670 to 0.844.",
       "units": "1 (dimensionless)",
@@ -38,8 +50,26 @@
       "alternatives": [
         "Subtract the largest logit before exponentiating; softmax is shift-invariant and exponentials stay small."
       ],
-      "topicIds": ["transformers-and-attention"],
-      "formulaIds": ["bio6-f-transformers-and-attention-scaled-dot-product"]
+      "topicIds": [
+        "transformers-and-attention"
+      ],
+      "formulaIds": [
+        "bio6-f-transformers-and-attention-scaled-dot-product"
+      ],
+      "polls": [
+        {
+          "id": "P13",
+          "rendered": true
+        }
+      ],
+      "slide": [
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ]
     },
     {
       "id": "bio6-e-transformers-and-attention-2",
@@ -61,10 +91,22 @@
         "the two costs cross at n = d_model"
       ],
       "steps": [
-        { "text": "Divide the model width by the number of heads; every head works in the same number of dimensions.", "math": "d_k=\\tfrac{d_{model}}{h}=\\tfrac{384}{12}=32,\\quad \\sqrt{d_k}=\\sqrt{32}=5.657,\\quad h\\,d_k=12\\cdot32=384=d_{model}" },
-        { "text": "Each head scores all n^2 position pairs and each weight is stored once, so the layer holds h n^2 weights.", "math": "h\\,n^{2}=12\\times300^{2}=1.08\\times10^{6}\\ \\text{weights};\\quad 1.08\\times10^{6}\\times4\\ \\text{B}=4.32\\times10^{6}\\ \\text{B}=4.32\\ \\text{MB}\\ (4.12\\ \\text{MiB})" },
-        { "text": "Divide the two cost expressions: the ratio is simply n/d_model, so they cross when the sequence is as long as the embedding is wide.", "math": "\\tfrac{c_{attn}}{c_{rec}}=\\tfrac{n^{2}d_{model}}{n d_{model}^{2}}=\\tfrac{n}{d_{model}}=\\tfrac{300}{384}=0.781,\\quad c_{attn}=3.46\\times10^{7},\\ c_{rec}=4.42\\times10^{7},\\quad n^{*}=d_{model}=384" },
-        { "text": "Count the projection parameters: three d_model x d_k matrices per head, plus the d_model x d_model output mixing.", "math": "3\\cdot384\\cdot32=36864\\ \\text{per head}\\times12=442368;\\quad d_{model}^{2}=147456;\\quad \\text{total}=589824" }
+        {
+          "text": "Divide the model width by the number of heads; every head works in the same number of dimensions.",
+          "math": "d_k=\\tfrac{d_{model}}{h}=\\tfrac{384}{12}=32,\\quad \\sqrt{d_k}=\\sqrt{32}=5.657,\\quad h\\,d_k=12\\cdot32=384=d_{model}"
+        },
+        {
+          "text": "Each head scores all n^2 position pairs and each weight is stored once, so the layer holds h n^2 weights.",
+          "math": "h\\,n^{2}=12\\times300^{2}=1.08\\times10^{6}\\ \\text{weights};\\quad 1.08\\times10^{6}\\times4\\ \\text{B}=4.32\\times10^{6}\\ \\text{B}=4.32\\ \\text{MB}\\ (4.12\\ \\text{MiB})"
+        },
+        {
+          "text": "Divide the two cost expressions: the ratio is simply n/d_model, so they cross when the sequence is as long as the embedding is wide.",
+          "math": "\\tfrac{c_{attn}}{c_{rec}}=\\tfrac{n^{2}d_{model}}{n d_{model}^{2}}=\\tfrac{n}{d_{model}}=\\tfrac{300}{384}=0.781,\\quad c_{attn}=3.46\\times10^{7},\\ c_{rec}=4.42\\times10^{7},\\quad n^{*}=d_{model}=384"
+        },
+        {
+          "text": "Count the projection parameters: three d_model x d_k matrices per head, plus the d_model x d_model output mixing.",
+          "math": "3\\cdot384\\cdot32=36864\\ \\text{per head}\\times12=442368;\\quad d_{model}^{2}=147456;\\quad \\text{total}=589824"
+        }
       ],
       "answer": "(a) d_k = 32 per head, divisor sqrt(32) = 5.66; (b) 1.08 x 10^6 weights = 4.32 MB; (c) crossover at n = 384 residues, cost ratio attention/recurrent = 0.78 at n = 300; (d) 589,824 projection parameters.",
       "units": "1 (dimensionless counts; weights in MB)",
@@ -80,8 +122,26 @@
       "alternatives": [
         "Get the crossover from the ratio of the exponents alone: n^2 d_model / (n d_model^2) = n/d_model."
       ],
-      "topicIds": ["transformers-and-attention"],
-      "formulaIds": ["bio6-f-transformers-and-attention-multi-head"]
+      "topicIds": [
+        "transformers-and-attention"
+      ],
+      "formulaIds": [
+        "bio6-f-transformers-and-attention-multi-head"
+      ],
+      "polls": [
+        {
+          "id": "P13",
+          "rendered": true
+        }
+      ],
+      "slide": [
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ]
     },
     {
       "id": "bio6-e-transformers-and-attention-3",
@@ -102,10 +162,22 @@
         "fast pairs resolve local offsets, slow pairs give the absolute position"
       ],
       "steps": [
-        { "text": "Find the divisor of each of the four sine/cosine pairs.", "math": "\\omega_i=10000^{2i/8}=10000^{i/4}\\ (i=0,1,2,3):\\ 1,\\ 10,\\ 100,\\ 1000" },
-        { "text": "A pair with divisor omega completes one cycle every 2 pi omega positions, so the four periods span three orders of magnitude.", "math": "T_i=2\\pi\\omega_i=(6.28,\\ 62.8,\\ 628,\\ 6283)\\ \\text{positions}" },
-        { "text": "Across 300 residues the slowest pair barely moves, while the fastest pair completes many cycles and resolves neighbouring residues.", "math": "\\Delta\\phi_{i=3}=\\tfrac{300}{1000}=0.30\\ \\text{rad},\\qquad \\tfrac{300}{2\\pi}=47.7\\ \\text{cycles of the fastest pair}" },
-        { "text": "Evaluate the sine and cosine of each pair at pos = 5; the slow pairs are near-constant and the fast pair gives the sharp local signature.", "math": "\\mathrm{PE}(5)=(\\sin5,\\cos5,\\sin0.5,\\cos0.5,\\sin0.05,\\cos0.05,\\sin0.005,\\cos0.005)=(-0.9589,0.2837,0.4794,0.8776,0.0500,0.9988,0.0050,0.99999);\\ T_{0}=6.28,\\ T_{3}=6283,\\ \\Delta\\phi_{3}=0.30\\ \\text{rad},\\ 47.7\\ \\text{cycles}" }
+        {
+          "text": "Find the divisor of each of the four sine/cosine pairs.",
+          "math": "\\omega_i=10000^{2i/8}=10000^{i/4}\\ (i=0,1,2,3):\\ 1,\\ 10,\\ 100,\\ 1000"
+        },
+        {
+          "text": "A pair with divisor omega completes one cycle every 2 pi omega positions, so the four periods span three orders of magnitude.",
+          "math": "T_i=2\\pi\\omega_i=(6.28,\\ 62.8,\\ 628,\\ 6283)\\ \\text{positions}"
+        },
+        {
+          "text": "Across 300 residues the slowest pair barely moves, while the fastest pair completes many cycles and resolves neighbouring residues.",
+          "math": "\\Delta\\phi_{i=3}=\\tfrac{300}{1000}=0.30\\ \\text{rad},\\qquad \\tfrac{300}{2\\pi}=47.7\\ \\text{cycles of the fastest pair}"
+        },
+        {
+          "text": "Evaluate the sine and cosine of each pair at pos = 5; the slow pairs are near-constant and the fast pair gives the sharp local signature.",
+          "math": "\\mathrm{PE}(5)=(\\sin5,\\cos5,\\sin0.5,\\cos0.5,\\sin0.05,\\cos0.05,\\sin0.005,\\cos0.005)=(-0.9589,0.2837,0.4794,0.8776,0.0500,0.9988,0.0050,0.99999);\\ T_{0}=6.28,\\ T_{3}=6283,\\ \\Delta\\phi_{3}=0.30\\ \\text{rad},\\ 47.7\\ \\text{cycles}"
+        }
       ],
       "answer": "PE(5) = (-0.9589, 0.2837, 0.4794, 0.8776, 0.0500, 0.9988, 0.0050, 0.99999); fastest pair period 6.28 positions, slowest 6283 positions; over 300 residues the slowest pair advances only 0.30 rad while the fastest makes 47.7 cycles, so the slow pairs give the absolute position and the fast pair resolves local offsets.",
       "units": "1 (dimensionless)",
@@ -122,8 +194,26 @@
       "alternatives": [
         "Read the periods straight off the divisors: T_i = 2 pi 10000^(2i/d_model), the geometric sequence 2 pi, 20 pi, 200 pi, 2000 pi."
       ],
-      "topicIds": ["transformers-and-attention"],
-      "formulaIds": ["bio6-f-transformers-and-attention-positional-encoding"]
+      "topicIds": [
+        "transformers-and-attention"
+      ],
+      "formulaIds": [
+        "bio6-f-transformers-and-attention-positional-encoding"
+      ],
+      "polls": [
+        {
+          "id": "P13",
+          "rendered": true
+        }
+      ],
+      "slide": [
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ]
     }
   ]
 }

@@ -19,117 +19,117 @@
         "title": "Other concepts you need to know about qualitatively",
         "items": [
           {
-            "id": "ex-i01",
+            "id": "ex-i02",
             "label": "1.",
             "text": "How can sequence (protein, RNA) alignments be used to construct phylogenetic trees?"
           },
           {
-            "id": "ex-i02",
+            "id": "ex-i03",
             "label": "2.",
             "text": "What is the evidence that all life on earth descends from a common ancestor, LUCA?"
           },
           {
-            "id": "ex-i03",
+            "id": "ex-i04",
             "label": "3.",
             "text": "What are the conditions for evolution in biology?"
           },
           {
-            "id": "ex-i04",
+            "id": "ex-i05",
             "label": "4.",
             "text": "What is an allele? What is the gene pool?"
           },
           {
-            "id": "ex-i05",
+            "id": "ex-i06",
             "label": "5.",
             "text": "How can genetic diversity in a population of organisms be increased?"
           },
           {
-            "id": "ex-i06",
+            "id": "ex-i07",
             "label": "6.",
             "text": "What are examples of mutagens?"
           },
           {
-            "id": "ex-i07",
+            "id": "ex-i08",
             "label": "7.",
             "text": "How can mutations lead to changes in gene expression?"
           },
           {
-            "id": "ex-i08",
+            "id": "ex-i09",
             "label": "8.",
             "text": "Why can gene duplication be useful for evolution?"
           },
           {
-            "id": "ex-i09",
+            "id": "ex-i10",
             "label": "9.",
             "text": "What is horizontal gene transfer?"
           },
           {
-            "id": "ex-i10",
+            "id": "ex-i11",
             "label": "10.",
             "text": "What is a genome-wide association study?"
           },
           {
-            "id": "ex-i11",
+            "id": "ex-i12",
             "label": "11.",
             "text": "What is adaptive laboratory evolution and what is it useful for?"
           },
           {
-            "id": "ex-i12",
+            "id": "ex-i13",
             "label": "12.",
             "text": "What is convergent evolution?"
           },
           {
-            "id": "ex-i13",
+            "id": "ex-i14",
             "label": "13.",
             "text": "How do viruses require extensions of the central dogma of molecular biology?"
           },
           {
-            "id": "ex-i14",
+            "id": "ex-i15",
             "label": "14.",
             "text": "What is the difference between the lytic and lysogenic cycles of viruses?"
           },
           {
-            "id": "ex-i15",
+            "id": "ex-i16",
             "label": "15.",
             "text": "What characterizes a retrovirus?"
           },
           {
-            "id": "ex-i16",
+            "id": "ex-i17",
             "label": "16.",
             "text": "How have humans shaped the biomass distribution on earth since their appearance?"
           },
           {
-            "id": "ex-i17",
+            "id": "ex-i18",
             "label": "17.",
             "text": "What is a gene drive and what can it be used for?"
           },
           {
-            "id": "ex-i18",
+            "id": "ex-i19",
             "label": "18.",
             "text": "What is biodiversity leakage?"
           },
           {
-            "id": "ex-i19",
+            "id": "ex-i20",
             "label": "19.",
             "text": "What is the ecological justification for the de-extinction of the tasmanian tiger and the mammuth?"
           },
           {
-            "id": "ex-i20",
+            "id": "ex-i21",
             "label": "20.",
             "text": "Why is it NOT possible to re-create an extinct animal simply based on its DNA? What are strategies to overcome these problems?"
           },
           {
-            "id": "ex-i21",
+            "id": "ex-i22",
             "label": "21.",
             "text": "What is a problem resulting from too much nitrogen being introduced into the biosphere through human industrial fertilizer production?"
           },
           {
-            "id": "ex-i22",
+            "id": "ex-i23",
             "label": "22.",
             "text": "What is the problem resulting from methane production in agriculture?"
           },
           {
-            "id": "ex-i23",
+            "id": "ex-i24",
             "label": "23.",
             "text": "What is the difference between genetic engineering and breeding?"
           }

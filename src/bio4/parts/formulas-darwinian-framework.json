@@ -2,6 +2,7 @@
   "formulas": [
     {
       "id": "bio4-f-darwinian-framework-hardy-weinberg",
+      "referenceOnly": true,
       "name": "Hardy-Weinberg: genotype frequencies from allele frequencies",
       "priority": "high",
       "latex": "p^{2} + 2pq + q^{2} = (p+q)^{2} = 1, \\qquad p + q = 1",
@@ -53,6 +54,7 @@
     },
     {
       "id": "bio4-f-darwinian-framework-selection-change",
+      "referenceOnly": true,
       "name": "One generation of selection against a deleterious allele",
       "priority": "high",
       "latex": "\\Delta p = \\frac{s p q^{2}}{1 - s q^{2}} \\quad (\\text{recessive}), \\qquad \\Delta p = -\\frac{s p q^{2}}{1 - s + s q^{2}} \\quad (\\text{dominant})",
@@ -105,6 +107,7 @@
     },
     {
       "id": "bio4-f-darwinian-framework-fluctuation-test",
+      "referenceOnly": true,
       "name": "Luria-Delbruck fluctuation test: variance against mean",
       "priority": "low",
       "latex": "\\mathrm{Var}(N) = \\langle N \\rangle \\quad (\\text{constant variance}), \\qquad \\mathrm{Var}(N) \\approx \\langle N \\rangle^{2} \\quad (\\text{mutation during growth})",

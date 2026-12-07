@@ -1,0 +1,427 @@
+{
+  "glossary": [
+    {
+      "topicId": "protein-structure-and-folding",
+      "topicTitle": "Protein structure and folding: amino acids, the folding funnel and folding forces",
+      "entries": [
+        {
+          "term": "Levinthal's paradox",
+          "definition": "Conformational space grows as q^n, exponentially in chain length, so exhaustive search is impossible; real folding is downhill on a funnel, not a search.",
+          "concepts": [
+            "Conformational space grows as q^n, exponentially in n",
+            "Search time = number of states / enumeration rate",
+            "Real folding is downhill on a funnel, not a search"
+          ],
+          "formulaIds": ["bio3-f-protein-structure-and-folding-levinthal-state-count"],
+          "examIds": ["ex-i05", "ex-i07"],
+          "exampleIds": ["bio3-e-protein-structure-and-folding-1"]
+        },
+        {
+          "term": "Folding entropy penalty",
+          "definition": "Folding collapses the unfolded chain's many microstates into one native conformation, paying a configurational entropy penalty that grows linearly with chain length.",
+          "concepts": [
+            "ΔS_folding = −n k_B ln q grows linearly with chain length",
+            "ΔG = ΔH − TΔS: the entropic penalty opposes the favourable enthalpy",
+            "Folded proteins are only marginally stable, of order a kJ/mol per residue"
+          ],
+          "formulaIds": ["bio3-f-protein-structure-and-folding-folding-entropy-penalty", "bio3-f-protein-structure-and-folding-folding-free-energy"],
+          "examIds": ["ex-i05", "ex-i10", "ex-i11"],
+          "exampleIds": ["bio3-e-protein-structure-and-folding-2"]
+        },
+        {
+          "term": "HP model",
+          "definition": "Dill's coarse-grained model: each residue is H (hydrophobic) or P (polar/charged); H–H contacts are favourable and drive folding; the search for the ground state is NP-complete.",
+          "concepts": [
+            "H beads are Gly, Ala, Val, Leu, Ile, Pro, Met, Phe, Trp; everything else is P",
+            "In the HP model H–H contacts are favourable and P–P contacts (or contacts with water) are not",
+            "A high hydrophobic fraction drives aggregation rather than a soluble fold"
+          ],
+          "formulaIds": [],
+          "examIds": ["ex-i07", "ex-i09", "ex-i10"],
+          "exampleIds": ["bio3-e-protein-structure-and-folding-3"]
+        },
+        {
+          "term": "Four levels of protein structure",
+          "definition": "Primary (sequence), secondary (local backbone elements: α-helices, β-sheets, turns), tertiary (3-D fold of one chain), quaternary (multiple chains assembled).",
+          "concepts": [],
+          "formulaIds": [],
+          "examIds": ["ex-i09", "ex-i10"],
+          "exampleIds": []
+        },
+        {
+          "term": "Intrinsically disordered proteins (IDPs)",
+          "definition": "Regions or proteins that never adopt a well-defined fold; they present many binding surfaces and can recruit multiple partners; up to 50% of eukaryotic proteins contain such regions.",
+          "concepts": [],
+          "formulaIds": [],
+          "examIds": ["ex-i12"],
+          "exampleIds": []
+        }
+      ]
+    },
+    {
+      "topicId": "entropic-elasticity",
+      "topicTitle": "Entropic elasticity: stretching disordered chains and single- versus double-stranded DNA",
+      "entries": [
+        {
+          "term": "Entropic restoring force",
+          "definition": "A stretched polymer chain has fewer accessible conformations, so stretching it removes entropy and costs free energy, producing a restoring force f = −k_B T · 3R/(N l²) that is proportional to temperature and vanishes at 0 K.",
+          "concepts": [
+            "freely jointed (Kuhn) chain statistics",
+            "root-mean-square end-to-end distance of a random coil",
+            "entropic spring constant",
+            "Hookean force–extension relation",
+            "configurational entropy loss on stretching"
+          ],
+          "formulaIds": ["bio3-f-entropic-elasticity-entropic-force"],
+          "examIds": ["ex-i04"],
+          "exampleIds": ["bio3-e-entropic-elasticity-1", "bio3-e-entropic-elasticity-3"]
+        },
+        {
+          "term": "Kuhn length and persistence length",
+          "definition": "The Kuhn length l is twice the persistence length p (l = 2p); the number of Kuhn segments is N = L/l; only the combination N l² = 2Lp enters the entropic force.",
+          "concepts": [
+            "Kuhn length l = 2p",
+            "number of Kuhn segments N = L/l",
+            "N l² = 2Lp for a chain of given contour length",
+            "entropic force f = 3k_BTR/(N l²)",
+            "stiffness ratio between ssDNA and dsDNA"
+          ],
+          "formulaIds": ["bio3-f-entropic-elasticity-entropic-force", "bio3-f-entropic-elasticity-ss-vs-ds-dna-force"],
+          "examIds": ["ex-i04"],
+          "exampleIds": ["bio3-e-entropic-elasticity-2"]
+        }
+      ]
+    },
+    {
+      "topicId": "enzyme-catalysis",
+      "topicTitle": "Enzymes as catalysts: activation barriers, rate and the cost of fixing nitrogen",
+      "entries": [
+        {
+          "term": "Activation barrier and rate",
+          "definition": "Rate constants follow k = A exp(−ΔG‡/RT); rate ratios are exponentials of barrier differences, so the prefactor cancels and only the barrier difference matters.",
+          "concepts": [
+            "Barriers measured from the preceding valley",
+            "Rate ratios are exponentials of barrier differences",
+            "k ∝ exp(−ΔG‡/RT); the prefactor cancels in a ratio of two rate constants",
+            "Only the barrier difference matters, not the absolute barriers",
+            "One decade of rate corresponds to a barrier difference of RT ln 10 ≈ 5.8 kJ/mol"
+          ],
+          "formulaIds": ["bio3-f-enzyme-catalysis-barrier-rate", "bio3-f-enzyme-catalysis-barrier-rate-ratio"],
+          "examIds": ["ex-i02", "ex-i16"],
+          "exampleIds": ["bio3-e-enzyme-catalysis-1", "bio3-e-enzyme-catalysis-5"]
+        },
+        {
+          "term": "Michaelis-Menten kinetics",
+          "definition": "Steady-state rate law v = k₂[E]_T[S]/(K_M + [S]); K_M = (k₋₂ + k₂)/k₁ contains the chemistry step, not only dissociation; function depends on solution conditions, not sequence alone.",
+          "concepts": [
+            "Steady-state rate law v = k2[E]_T[S]/(K_M + [S])",
+            "K_M = (k_-2 + k_2)/k_1 contains the chemistry step, not only dissociation",
+            "Function depends on solution conditions (concentration, pH), not on sequence alone"
+          ],
+          "formulaIds": ["bio3-f-enzyme-catalysis-michaelis-menten"],
+          "examIds": ["ex-i02", "ex-i16"],
+          "exampleIds": ["bio3-e-enzyme-catalysis-4"]
+        },
+        {
+          "term": "Nitrogen fixation: enzyme vs industry",
+          "definition": "Nitrogenase fixes N₂ at ambient conditions using 16 ATP per 2 NH₃; Haber–Bosch uses high T and P; ATP pays for the N≡N cleavage barrier, not the thermodynamics (ΔG < 0 already).",
+          "concepts": [
+            "A per-tonne figure must be divided by the moles in a tonne to give a per-mole figure",
+            "ATP hydrolysis pays for nitrogenase's barrier; the plant pays in heat and pressure",
+            "Activity per unit mass sizes a reactor, because only surface sites work",
+            "Specific productivity links catalyst mass to product throughput"
+          ],
+          "formulaIds": ["bio3-f-enzyme-catalysis-energy-per-mole-ammonia", "bio3-f-enzyme-catalysis-catalyst-mass"],
+          "examIds": ["ex-i03"],
+          "exampleIds": ["bio3-e-enzyme-catalysis-2", "bio3-e-enzyme-catalysis-3"]
+        }
+      ]
+    },
+    {
+      "topicId": "misfolding-and-aggregation",
+      "topicTitle": "Misfolding, aggregation and the diseases of failed folding",
+      "entries": [
+        {
+          "term": "Flory-Huggins mixing free energy",
+          "definition": "ΔG_mix/(RT) = φ_p ln φ_p + (1−φ_p) ln(1−φ_p) + χ φ_p(1−φ_p); the two log terms are ideal entropy of mixing (always negative); the χ term is enthalpy and can outweigh entropy, causing demixing.",
+          "concepts": [
+            "free energy of mixing per lattice site",
+            "the two log terms are the ideal entropy of mixing and are always negative",
+            "chi phi_p (1 - phi_p) is the enthalpy of mixing and can outweigh the entropy term",
+            "edge of solvability: solubility depends on concentration, not only on the protein",
+            "local concentration inside a phase-separated droplet"
+          ],
+          "formulaIds": ["bio3-f-misfolding-and-aggregation-lattice-mixing-free-energy"],
+          "examIds": ["ex-i13"],
+          "exampleIds": ["bio3-e-misfolding-and-aggregation-1"]
+        },
+        {
+          "term": "Critical interaction parameter χ_c",
+          "definition": "χ_c = (1/2)(1 + 1/√N); demixing requires χ > χ_c; the entropy of mixing per chain is weighted by 1/N, so long disordered chains demix at χ barely above one half.",
+          "concepts": [
+            "critical interaction parameter for demixing",
+            "the entropy of mixing per chain is weighted by 1/N",
+            "demixing requires chi greater than chi_c",
+            "long disordered regions demix at chi only just above one half"
+          ],
+          "formulaIds": ["bio3-f-misfolding-and-aggregation-critical-chi"],
+          "examIds": ["ex-i13"],
+          "exampleIds": ["bio3-e-misfolding-and-aggregation-2"]
+        },
+        {
+          "term": "HbS polymerisation and sickle cell disease",
+          "definition": "Above the critical concentration c*, excess deoxygenated HbS is incorporated into fibres while free tetramer stays at c*; only the deoxygenated conformation exposes the Val6 hydrophobic patch.",
+          "concepts": [
+            "cooperative polymerisation with a critical concentration",
+            "mass balance between free tetramers and fibre material",
+            "sharp two-state limit: above c* the free monomer stays at c*",
+            "the sigmoid sickling curve",
+            "only deoxygenated HbS polymerises"
+          ],
+          "formulaIds": ["bio3-f-misfolding-and-aggregation-hbs-polymerisation"],
+          "examIds": ["ex-i13"],
+          "exampleIds": ["bio3-e-misfolding-and-aggregation-3"]
+        }
+      ]
+    },
+    {
+      "topicId": "protein-engineering",
+      "topicTitle": "Engineering proteins: rational design, directed evolution and phage display",
+      "entries": [
+        {
+          "term": "Sequence space and library size",
+          "definition": "Sequence space grows as 20^n (or 4^n in reduced alphabets); double mutants count C(n,2) position pairs with per-position substitution counts; the unchanged parent adds one member.",
+          "concepts": [
+            "Combinatorial counting of sequences: 20^n versus 4^n",
+            "Per-position freedom ratio 20/4 = 5, raised to the chain length",
+            "Possibilities are counted, not functions: almost none of the sequences fold",
+            "A library is a set of distinct sequences, so each sequence must be counted exactly once",
+            "A double mutant is one substitution at each of two different positions; the pair of positions is unordered",
+            "Position-dependent substitution counts turn one pair count into three pair classes",
+            "The unchanged parent sequence contributes one extra member to the total"
+          ],
+          "formulaIds": ["bio3-f-protein-engineering-sequence-space", "bio3-f-protein-engineering-library-size"],
+          "examIds": ["ex-i01", "ex-i17", "ex-i20"],
+          "exampleIds": ["bio3-e-protein-engineering-4", "bio3-e-protein-engineering-1"]
+        },
+        {
+          "term": "Library hits and directed evolution",
+          "definition": "Per-clone improvement probability p is rare; the library must satisfy N·p ≫ 1; the probability of at least one improved clone is 1 − (1−p)^N; cost per clone caps practical library size.",
+          "concepts": [
+            "Per-clone improvement probability p is rare, so the library must satisfy N p much greater than 1",
+            "N p is an expected count of improved clones; 1 - (1-p)^N is the probability of at least one - different quantities",
+            "Inverting the probability expression gives the library size needed for a chosen confidence",
+            "Cost per clone caps the practical library size, which is why high-throughput screening matters"
+          ],
+          "formulaIds": ["bio3-f-protein-engineering-library-hits"],
+          "examIds": ["ex-i17", "ex-i20"],
+          "exampleIds": ["bio3-e-protein-engineering-2"]
+        },
+        {
+          "term": "Arrhenius behaviour and stability-activity trade-off",
+          "definition": "k = A e^{−E_a/(RT)}; a two-temperature form gives barrier differences from rate ratios; catalytic gain (barrier lowering) must be paid for in folding stability.",
+          "concepts": [
+            "Arrhenius behaviour: k = A e^{-E_a/(RT)} with a temperature-independent pre-exponential factor A",
+            "Two-temperature form of the Arrhenius equation, equivalent to the slope of a ln k against 1/T plot",
+            "At fixed temperature a rate ratio fixes a barrier difference: k2/k1 = exp(-Delta E_a/(RT))",
+            "Catalytic gain and folding stability compete for the same protein, so barrier lowering must be paid for in stability"
+          ],
+          "formulaIds": ["bio3-f-protein-engineering-arrhenius"],
+          "examIds": ["ex-i17"],
+          "exampleIds": ["bio3-e-protein-engineering-3"]
+        }
+      ]
+    },
+    {
+      "topicId": "protein-machines-and-allostery",
+      "topicTitle": "Proteins as machines: channels, motors and allostery",
+      "entries": [
+        {
+          "term": "Nernst equation and membrane potential",
+          "definition": "The voltage at which electrical and chemical driving forces cancel; the ion ratio must be out/in and voltage is inside minus outside; valence enters as 1/z.",
+          "concepts": [
+            "Nernst equation: the voltage at which electrical and chemical driving forces cancel",
+            "the ratio must be out/in and the voltage is defined as inside minus outside",
+            "valence enters as 1/z, so a divalent ion needs half the voltage of a monovalent one",
+            "the sign of the driving force gives the direction of ion flow"
+          ],
+          "formulaIds": ["bio3-f-protein-machines-and-allostery-nernst-reversal-potential"],
+          "examIds": ["ex-i14", "ex-i15"],
+          "exampleIds": ["bio3-e-protein-machines-and-allostery-1"]
+        },
+        {
+          "term": "Proton motive force and ATP synthase",
+          "definition": "Proton motive force = chemical part + electrical part of the H⁺ gradient; ATP synthase harvests free energy from proton flow; protons per ATP = c-ring stoichiometry / number of catalytic sites.",
+          "concepts": [
+            "proton motive force = chemical part + electrical part of the H+ gradient",
+            "ATP synthase harvests the free energy released when protons flow down their gradient",
+            "protons per ATP = c-ring stoichiometry divided by the number of catalytic sites",
+            "the motor runs only if the gradient supplies more free energy than ATP synthesis requires"
+          ],
+          "formulaIds": ["bio3-f-protein-machines-and-allostery-pump-free-energy"],
+          "examIds": ["ex-i15"],
+          "exampleIds": ["bio3-e-protein-machines-and-allostery-2"]
+        },
+        {
+          "term": "Hill equation and allostery",
+          "definition": "Hill equation for cooperative binding in an oligomer; P₅₀ is the ligand pressure at half saturation and is what the Bohr effect moves; the Bohr effect shifts the curve right at low pH by stabilising the T state.",
+          "concepts": [
+            "Hill equation for cooperative binding in an oligomer",
+            "P50 is the ligand pressure at half saturation and is what the Bohr effect moves",
+            "the Bohr effect shifts the curve to the right at low pH by stabilising the T state; n and the number of haems do not change",
+            "a saturation difference converts into O2 molecules unloaded per tetramer"
+          ],
+          "formulaIds": ["bio3-f-protein-machines-and-allostery-hill-cooperative-binding"],
+          "examIds": ["ex-i14"],
+          "exampleIds": ["bio3-e-protein-machines-and-allostery-3"]
+        }
+      ]
+    },
+    {
+      "topicId": "antibodies-and-antivenom",
+      "topicTitle": "Antibodies and nanobodies: structure, diversity, applications and antivenom dosing",
+      "entries": [
+        {
+          "term": "Antivenom dosing from LD50",
+          "definition": "Convert LD50 into lethal body mass of one bite; weight average toxin molar mass by venom's relevant toxin share; compute toxin moles; apply 4:1 antibody-to-toxin stoichiometry; round up to whole vials.",
+          "concepts": [
+            "An LD50 quoted per kg means a mass of venom is equivalent to that mass of body weight at the lethal dose",
+            "Toxicity is treated as linear in body mass",
+            "Only whole animals count, so the victim count is rounded down",
+            "Inverting the relation gives the venom needed for a named animal",
+            "The non-relevant share of the venom is not toxin, so the weighted average is normalised over the relevant share only",
+            "The dose is set by the venom actually injected, not the maximum yield",
+            "Antibody mass follows from the neutralisation stoichiometry times the toxin moles times the antibody molar mass",
+            "A single-domain VHH needs several copies per toxin because it has only one binding site and is lost in the circulation",
+            "Vial counts are rounded up, because a partial vial cannot be given"
+          ],
+          "formulaIds": ["bio3-f-antibodies-and-antivenom-ld50-victim-count", "bio3-f-antibodies-and-antivenom-antivenom-vial-dose"],
+          "examIds": ["ex-i08", "ex-i18", "ex-i19"],
+          "exampleIds": ["bio3-e-antibodies-and-antivenom-1", "bio3-e-antibodies-and-antivenom-2"]
+        },
+        {
+          "term": "Antibody diversity and class switching",
+          "definition": "Combinatorial V(D)J recombination with junctional diversity; heavy chain needs V-D-J, light chain V-J; kappa/lambda alternatives; class switch recombination changes only the constant region.",
+          "concepts": [
+            "Combinatorial diversity: one V, one D and one J for the heavy chain, one V and one J for the light chain",
+            "The heavy chain needs a D segment, the light chain has none",
+            "Kappa and lambda are alternatives; a light chain pairs with a heavy chain, never with another light chain",
+            "Junctional diversity multiplies the germline combinations",
+            "Class switch recombination changes only the constant region, so specificity is untouched while the effector function changes"
+          ],
+          "formulaIds": [],
+          "examIds": ["ex-i18", "ex-i19"],
+          "exampleIds": ["bio3-e-antibodies-and-antivenom-3"]
+        }
+      ]
+    },
+    {
+      "topicId": "protein-production-and-turnover",
+      "topicTitle": "Making, measuring and breaking down proteins: synthesis, code expansion, mass spectrometry, proteasome",
+      "entries": [
+        {
+          "term": "Solid-phase peptide yield",
+          "definition": "Y(n) = (0.99)^n where n is the number of coupling steps; n couplings form n peptide bonds giving n+1 residues; longest chain at 50% purity is 68 couplings = 69 residues; species count is 2^n.",
+          "concepts": [
+            "Yields of successive steps multiply, they do not add",
+            "n couplings form n peptide bonds, so a chain of n couplings has n + 1 residues",
+            "Each step doubles the number of distinct chains, so the mixture holds 2^n species",
+            "Logarithms turn the exponential into a division"
+          ],
+          "formulaIds": ["bio3-f-protein-production-and-turnover-sp-peptide-yield"],
+          "examIds": ["ex-i01", "ex-i06", "ex-i22"],
+          "exampleIds": ["bio3-e-protein-production-and-turnover-1"]
+        },
+        {
+          "term": "Peptide mass and m/z",
+          "definition": "M = ΣM_i − (n−1)·M_H₂O where n is the number of residues; charge state set by pH; m/z = (M + z·m_proton)/z; neighbouring charge states separated by M/(z(z+1)).",
+          "concepts": [
+            "n residues form n - 1 peptide bonds, so n - 1 waters come off",
+            "Charge state is set by pH: N-terminus and Lys are positive, the C-terminal carboxyl is negative",
+            "m/z = (M + z x m_proton)/z",
+            "Neighbouring charge states of one peptide are separated by M/(z(z+1))"
+          ],
+          "formulaIds": ["bio3-f-protein-production-and-turnover-peptide-mass-to-charge"],
+          "examIds": ["ex-i06", "ex-i21"],
+          "exampleIds": ["bio3-e-protein-production-and-turnover-2"]
+        },
+        {
+          "term": "Genetic code expansion and PROTACs",
+          "definition": "Amber suppression for non-natural amino acids requires orthogonality in both directions; native suppressor tRNA must be blocked; PROTAC forms ternary complex with E3 ligase, leading to ubiquitination and proteasomal degradation.",
+          "concepts": [
+            "Amber is chosen because it is rare, so genuine stop codons are read through only rarely",
+            "Orthogonality must hold in both directions, or the non-natural amino acid is inserted into every protein in the cell",
+            "The native suppressor tRNA competes for the same codon and must be blocked or deleted",
+            "A natural synthetase will not charge an unknown amino acid, so it must be evolved by directed evolution",
+            "A PROTAC forms a ternary complex with the E3 ligase, which polyubiquitinates the target; the proteasome destroys it and the PROTAC is released and reused"
+          ],
+          "formulaIds": [],
+          "examIds": ["ex-i22", "ex-i23"],
+          "exampleIds": ["bio3-e-protein-production-and-turnover-3"]
+        }
+      ]
+    },
+    {
+      "topicId": "proteins-as-materials-and-food",
+      "topicTitle": "Proteins as materials and sustainable food: self-assembly, fibres, silk and plant proteins",
+      "entries": [
+        {
+          "term": "Self-assembly equilibrium",
+          "definition": "Two-state equilibrium between free subunits and assembled state; Gibbs free energy decides the populated state; critical temperature from dG = 0; equilibrium constant from Boltzmann factor exp(−dG/RT).",
+          "concepts": [
+            "Self-assembly as a two-state equilibrium between free subunits and the assembled state",
+            "Gibbs free energy decides which state is populated",
+            "Critical temperature from dG = 0: the two states are then equally populated",
+            "Equilibrium constant from the Boltzmann factor exp(-dG/RT)",
+            "The entropy cost of ordering must be paid for by the enthalpy released when contacts form"
+          ],
+          "formulaIds": ["bio3-f-proteins-as-materials-and-food-self-assembly-equilibrium"],
+          "examIds": ["ex-i24"],
+          "exampleIds": ["bio3-e-proteins-as-materials-and-food-1"]
+        },
+        {
+          "term": "Strength and toughness",
+          "definition": "Engineering strength = stress at failure on original area σ = F_max/A; toughness = area under engineering stress-strain curve up to failure; 1 Pa = 1 J/m³; breaking work = toughness × volume.",
+          "concepts": [
+            "Engineering strength is the stress at failure on the original area, sigma = F_max/A",
+            "Toughness is the area under the engineering stress-strain curve up to failure",
+            "Piecewise integration: a triangle for the linear branch, a trapezium for the rising branch",
+            "Energy-density equivalence: 1 Pa = 1 J/m^3",
+            "Breaking work of a specimen equals toughness times its volume"
+          ],
+          "formulaIds": ["bio3-f-proteins-as-materials-and-food-strength-toughness"],
+          "examIds": ["ex-i24"],
+          "exampleIds": ["bio3-e-proteins-as-materials-and-food-2"]
+        },
+        {
+          "term": "Metal binding in protein fibres",
+          "definition": "Amine and thiol groups coordinate metal cations (Pb²⁺, Hg²⁺, Cd²⁺); binding capacity from stoichiometry (mol sites per mol protein); working capacity below stoichiometric maximum.",
+          "concepts": [
+            "Amine and thiol groups coordinate Lewis-basic metal cations such as Pb2+, Hg2+ and Cd2+",
+            "Binding capacity from stoichiometry: mol sites per mol protein, each site taking one ion",
+            "Protein mass fraction of the composite fibre",
+            "Working capacity is below the stoichiometric maximum",
+            "Mass balance for a water batch: delta concentration x volume"
+          ],
+          "formulaIds": ["bio3-f-proteins-as-materials-and-food-metal-binding-capacity"],
+          "examIds": ["ex-i25"],
+          "exampleIds": ["bio3-e-proteins-as-materials-and-food-3"]
+        }
+      ]
+    },
+    {
+      "topicId": "module-orientation-and-take-homes",
+      "topicTitle": "Module orientation, BIO2 recap and the take-home messages",
+      "entries": [
+        {
+          "term": "Module orientation",
+          "definition": "Administrative framing of BIO3; BIO2 recap of central dogma and gene regulation; how digital DNA becomes analog protein function; three take-home messages.",
+          "concepts": [],
+          "formulaIds": [],
+          "examIds": [],
+          "exampleIds": []
+        }
+      ]
+    }
+  ]
+}

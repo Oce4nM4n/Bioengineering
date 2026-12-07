@@ -52,7 +52,7 @@
       "given": [
         "n = 150 residues",
         "q = 3 conformations per residue",
-        "k_B = 8.314 J/(mol·K)",
+        "R = 8.314 J/(mol·K)  (gas constant; k_B = 1.38×10⁻²³ J/K per molecule)",
         "T = 298 K",
         "ΔH_folding = −465 kJ/mol",
         "One hydrogen bond ≈ 22.5 kJ/mol"

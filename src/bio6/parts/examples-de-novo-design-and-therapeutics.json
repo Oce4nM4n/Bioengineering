@@ -54,8 +54,45 @@
         "Work in days throughout (210 d versus 21 d): S = 210/21 = 10, and 365 d per year for the throughput.",
         "Use the speed-up rearrangement alone: Delta t = t_hybridoma (1 - 1/S) = 5040 x 0.9 = 4536 h."
       ],
-      "topicIds": ["de-novo-design-and-therapeutics"],
-      "formulaIds": ["bio6-f-de-novo-design-and-therapeutics-discovery-speedup"]
+      "topicIds": [
+        "de-novo-design-and-therapeutics"
+      ],
+      "formulaIds": [
+        "bio6-f-de-novo-design-and-therapeutics-discovery-speedup"
+      ],
+      "polls": [],
+      "slide": [
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108
+      ]
     },
     {
       "id": "bio6-e-de-novo-design-and-therapeutics-2",
@@ -116,8 +153,45 @@
         "Work in pmol/µL throughout: toxin 3.0 pmol/µL x 50 µL = 150 pmol; binder stock 600 pmol/µL; V = 1500 / 600 = 2.5 µL.",
         "Use the ratio form directly: V_binder = R (c_toxin / c_binder) V_toxin = 10 x (3.0/600) x 50 µL = 2.5 µL."
       ],
-      "topicIds": ["de-novo-design-and-therapeutics"],
-      "formulaIds": ["bio6-f-de-novo-design-and-therapeutics-binder-excess-ratio"]
+      "topicIds": [
+        "de-novo-design-and-therapeutics"
+      ],
+      "formulaIds": [
+        "bio6-f-de-novo-design-and-therapeutics-binder-excess-ratio"
+      ],
+      "polls": [],
+      "slide": [
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108
+      ]
     },
     {
       "id": "bio6-e-de-novo-design-and-therapeutics-3",
@@ -177,8 +251,45 @@
         "Get the halving time from the fitted e-folding time (t_1/2 = tau ln 2) instead of from k.",
         "Use the 0.5:1 control endpoint (420 % at 65 h): k = ln 4.2 / 65 h = 2.21e-2 h^-1 and t_1/2 = 31.4 h, the same conclusion that the control roughly doubles every 32-34 h."
       ],
-      "topicIds": ["de-novo-design-and-therapeutics"],
-      "formulaIds": ["bio6-f-de-novo-design-and-therapeutics-a375-confluence-growth"]
+      "topicIds": [
+        "de-novo-design-and-therapeutics"
+      ],
+      "formulaIds": [
+        "bio6-f-de-novo-design-and-therapeutics-a375-confluence-growth"
+      ],
+      "polls": [],
+      "slide": [
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108
+      ]
     }
   ]
 }

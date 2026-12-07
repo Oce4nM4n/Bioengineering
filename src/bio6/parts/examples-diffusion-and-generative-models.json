@@ -64,8 +64,27 @@
         "Factor the closed form so the signal-to-noise ratio shows up inside the bracket: x_3 = sqrt(bar alpha_3)[x_0 + sqrt((1-bar alpha_3)/bar alpha_3) epsilon] = 0.90120[1.5 + 0.48092 x 0.5] = 1.56850.",
         "Work in pixel space instead: the noise-space error maps to a pixel error of sqrt((1-bar alpha_3)/bar alpha_3) times the noise error, giving 0.07214 directly without recomputing x_3."
       ],
-      "topicIds": ["diffusion-and-generative-models"],
-      "formulaIds": ["bio6-f-diffusion-and-generative-models-forward-diffusion"]
+      "topicIds": [
+        "diffusion-and-generative-models"
+      ],
+      "formulaIds": [
+        "bio6-f-diffusion-and-generative-models-forward-diffusion"
+      ],
+      "polls": [],
+      "slide": [
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84
+      ]
     },
     {
       "id": "bio6-e-diffusion-and-generative-models-2",
@@ -131,10 +150,27 @@
         "Substitute the forward closed form into the reverse step and simplify: x_1 = sqrt(bar alpha_2/alpha_2) x_0 + [sqrt(1-bar alpha_2)/sqrt(alpha_2)][epsilon - beta_2 epsilon_theta/(1-bar alpha_2)] + sigma_2 z = 0.94868 x 2.0 + 0.59161 x 0.67143 - 0.22361 = 2.07098.",
         "The strict DDIM update written on the predicted clean structure, x_{t-1} = sqrt(bar alpha_{t-1}) x_0_hat + sqrt(1-bar alpha_{t-1}) epsilon_theta = 0.94868 x 2.31180 + 0.31623 x 0.6 = 2.38291, is a different deterministic sampler (not the posterior mean) and gives a slightly larger step than z = 0 in the DDPM form."
       ],
-      "topicIds": ["diffusion-and-generative-models"],
+      "topicIds": [
+        "diffusion-and-generative-models"
+      ],
       "formulaIds": [
         "bio6-f-diffusion-and-generative-models-forward-diffusion",
         "bio6-f-diffusion-and-generative-models-reverse-step"
+      ],
+      "polls": [],
+      "slide": [
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84
       ]
     },
     {
@@ -202,8 +238,27 @@
         "Budget from the per-step cost instead: 7.5 s per step x 200 steps = 1500 s per design; x 500 designs = 750000 s; divide by 8 and by 3600 s per hour to get 26.04 h.",
         "Switch to a 50-step DDIM sub-sequence: 50 x 7.5 = 375 s per design, 187500 s for the campaign = 52.08 h, and 6.51 h on 8 GPUs - a 4x cut in wall-clock time bought at the cost of sample diversity."
       ],
-      "topicIds": ["diffusion-and-generative-models"],
-      "formulaIds": ["bio6-f-diffusion-and-generative-models-reverse-step"]
+      "topicIds": [
+        "diffusion-and-generative-models"
+      ],
+      "formulaIds": [
+        "bio6-f-diffusion-and-generative-models-reverse-step"
+      ],
+      "polls": [],
+      "slide": [
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84
+      ]
     }
   ]
 }

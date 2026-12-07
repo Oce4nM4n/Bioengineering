@@ -1,0 +1,108 @@
+{
+  "glossary": [
+    {
+      "term": "operon",
+      "definition": "A cluster of genes transcribed as a single polycistronic mRNA under one promoter, co-regulated so the genes are switched on or off together. The classic example is the lac operon in E. coli.",
+      "topicIds": ["gene-regulation"],
+      "formulaIds": ["bio2-f-gene-regulation-lac-operon-and-gate", "bio2-f-gene-regulation-lac-operon-output"],
+      "exampleIds": ["bio2-e-gene-regulation-1"],
+      "simIds": ["lac-operon-state"]
+    },
+    {
+      "term": "regulon",
+      "definition": "A set of otherwise unrelated genes switched on or off by the same transcription factor (one regulator, multiple promoters). Distinct from an operon, which is one promoter driving multiple genes.",
+      "topicIds": ["gene-regulation"],
+      "formulaIds": [],
+      "exampleIds": ["bio2-e-gene-regulation-3"],
+      "simIds": []
+    },
+    {
+      "term": "codon",
+      "definition": "A three-nucleotide sequence in mRNA that encodes one amino acid or a stop signal. 4³ = 64 codons: 61 sense codons for 20 amino acids plus 3 stop codons. The code is degenerate: most amino acids are encoded by more than one codon.",
+      "topicIds": ["genetic-code"],
+      "formulaIds": ["bio2-f-genetic-code-codon-space", "bio2-f-genetic-code-synonymous-sequences"],
+      "exampleIds": ["bio2-e-genetic-code-1"],
+      "simIds": []
+    },
+    {
+      "term": "open reading frame (ORF)",
+      "definition": "A stretch of DNA that starts with a start codon (ATG) and runs in the same reading frame until a stop codon. Real genes are ORFs, but chance ORFs also occur — the probability drops exponentially with length.",
+      "topicIds": ["reading-frames-orfs"],
+      "formulaIds": ["bio2-f-reading-frames-orfs-orf-probability", "bio2-f-reading-frames-orfs-orf-length-and-frames"],
+      "exampleIds": ["bio2-e-reading-frames-orfs-2"],
+      "simIds": []
+    },
+    {
+      "term": "genetic code",
+      "definition": "The mapping from the 64 codons to the 20 amino acids plus stop signals. It is degenerate (multiple codons per amino acid), nearly universal, and non-overlapping (each base belongs to exactly one codon in a given frame).",
+      "topicIds": ["genetic-code"],
+      "formulaIds": ["bio2-f-genetic-code-codon-space", "bio2-f-genetic-code-synonymous-sequences"],
+      "exampleIds": ["bio2-e-genetic-code-2"],
+      "simIds": []
+    },
+    {
+      "term": "degeneracy",
+      "definition": "The property of the genetic code whereby most amino acids are encoded by more than one codon (e.g. leucine has 6 codons, methionine and tryptophan have 1). Degeneracy buffers the effect of point mutations.",
+      "topicIds": ["genetic-code"],
+      "formulaIds": ["bio2-f-genetic-code-synonymous-sequences"],
+      "exampleIds": ["bio2-e-genetic-code-3"],
+      "simIds": []
+    },
+    {
+      "term": "central dogma",
+      "definition": "The directional flow of biological information: DNA → RNA → protein, via replication, transcription and translation. Reverse transcription (RNA → DNA) exists but does not violate the principle that protein sequence information cannot flow back to nucleic acid.",
+      "topicIds": ["central-dogma"],
+      "formulaIds": ["bio2-f-central-dogma-codon-count", "bio2-f-central-dogma-duplex-base-composition"],
+      "exampleIds": ["bio2-e-central-dogma-1"],
+      "simIds": []
+    },
+    {
+      "term": "PCR",
+      "definition": "Polymerase chain reaction: exponential amplification of a DNA region by repeated cycles of denaturation, primer annealing and extension. After n cycles with efficiency E, copy number is N₀(1+E)ⁿ; with perfect doubling, N₀·2ⁿ.",
+      "topicIds": ["pcr-sequencing"],
+      "formulaIds": ["bio2-f-pcr-sequencing-amplification", "bio2-f-pcr-sequencing-cycles-for-target"],
+      "exampleIds": ["bio2-e-pcr-sequencing-1"],
+      "simIds": []
+    },
+    {
+      "term": "CRISPR-Cas",
+      "definition": "An adaptive immune system in bacteria and archaea repurposed as a genome-editing tool. A guide RNA directs the Cas9 nuclease to a complementary target sequence adjacent to a PAM site, creating a double-strand break.",
+      "topicIds": ["dna-editing-tools"],
+      "formulaIds": ["bio2-f-dna-editing-tools-crispr-guide-specificity"],
+      "exampleIds": ["bio2-e-dna-editing-tools-2"],
+      "simIds": ["recognition-specificity"]
+    },
+    {
+      "term": "restriction enzyme",
+      "definition": "A bacterial nuclease that cuts DNA at a specific recognition sequence (typically 4–8 bp). Used in recombinant DNA cloning to cut vector and insert with compatible ends. The expected frequency of a recognition site of length k is (1/4)ᵏ per base.",
+      "topicIds": ["dna-editing-tools"],
+      "formulaIds": ["bio2-f-dna-editing-tools-restriction-site-frequency"],
+      "exampleIds": ["bio2-e-dna-editing-tools-1"],
+      "simIds": []
+    },
+    {
+      "term": "kinetic proofreading",
+      "definition": "A mechanism by which the ribosome (or other molecular machine) improves decoding specificity beyond equilibrium limits by introducing an irreversible, energy-consuming delay step. Wrong substrates are more likely to dissociate during the delay.",
+      "topicIds": ["translation-proofreading"],
+      "formulaIds": ["bio2-f-translation-proofreading-boltzmann-selectivity", "bio2-f-translation-proofreading-kinetic-error-rate"],
+      "exampleIds": ["bio2-e-translation-proofreading-2"],
+      "simIds": ["proofreading-fidelity"]
+    },
+    {
+      "term": "reading frame",
+      "definition": "One of three possible ways to partition a DNA sequence into consecutive non-overlapping codons, starting at position 1, 2 or 3. Double-stranded DNA has six frames (three per strand). A frameshift changes every downstream codon.",
+      "topicIds": ["reading-frames-orfs"],
+      "formulaIds": ["bio2-f-reading-frames-orfs-orf-length-and-frames"],
+      "exampleIds": ["bio2-e-reading-frames-orfs-1"],
+      "simIds": []
+    },
+    {
+      "term": "information content of a cell",
+      "definition": "The number of bits needed to describe a cell's state: genome (2 bits per base), transcriptome (sequence + copy number per transcript), proteome (5 bits per amino acid + copy numbers), metabolome (species identity + copy numbers). DNA is only a fraction of the total.",
+      "topicIds": ["information-content-of-cell"],
+      "formulaIds": ["bio2-f-information-content-of-cell-layer-bits", "bio2-f-information-content-of-cell-dna-density", "bio2-f-information-content-of-cell-copy-number-concentration"],
+      "exampleIds": ["bio2-e-information-content-of-cell-1"],
+      "simIds": []
+    }
+  ]
+}

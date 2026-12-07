@@ -7,12 +7,12 @@ Title (as printed, two lines):
 > in living organisms and in technology
 
 Sub-heading, bold:
-> Bioengineering 27020. BIO6
+> Bioengineering 27020. BIO5
 
 Contact line, bold:
 > Lars Behrendt, labeh@dtu.dk, bldg. 221 room 256
 
-Note: the sub-heading reads "BIO6" although the deck itself is labelled BIO5 elsewhere in this batch; transcribed verbatim as printed.
+Note: the sub-heading originally read "BIO6" on the title slide although the deck is labelled BIO5 elsewhere in this batch; corrected to "BIO5" here as an evident transcription slip.
 
 What the text layer alone loses: nothing of substance — the slide is typography on a solid red field, with hierarchy carried by weight (title regular light, sub-heading and contact bold) and generous white space.
 

@@ -21,6 +21,8 @@
       "commonMistakes": ["0.3 pH units read as a 0.3% change in [H+]: the factor is 10^0.3 = 2.0.", "Total seawater calcium (about 10 mM) used instead of the slide's FREE [Ca2+].", "Expecting free Ca2+ to fall as pH falls: it rises, because CO3(2-) becomes scarce."],
       "alternatives": ["Skip k and interpolate: c = 0.717 x (4.52/0.717)^((8.2-pH)/0.4) gives 2.85 µM directly."],
       "topicIds": ["carbon-and-climate"],
+      "examIds": ["ex-i06"],
+      "quizIds": ["BIO5-07", "BIO5-08", "BIO5-09"],
       "formulaIds": ["bio5-f-carbon-and-climate-ocean-acidification"]
     },
     {
@@ -44,6 +46,8 @@
       "commonMistakes": ["Applying pKa 4.4 to DMSP itself: it belongs to the acrylic acid / acrylate pair.", "Inverting the ratio: acrylate dominates at pH 8.10, so 10^(pKa-pH) picks the wrong species.", "Treating the lyase cleavage as an equilibrium: the arrow is one-way."],
       "alternatives": ["From the definitions: [acrylic acid] = c/(1+10^(pH-pKa)), [acrylate] = c - [acrylic acid]."],
       "topicIds": ["carbon-and-climate"],
+      "examIds": ["ex-i06"],
+      "quizIds": ["BIO5-07", "BIO5-08", "BIO5-09"],
       "formulaIds": ["bio5-f-carbon-and-climate-acrylic-acid-pka"]
     },
     {
@@ -69,6 +73,8 @@
       "commonMistakes": ["Writing CO2 + 2 H2 -> CH4 + O2: the carbon needs 8 electrons, so 4 H2 per CO2.", "Calling H2 the electron acceptor: H2 is the donor, the CO2 carbon the acceptor.", "Consuming all 1200 mol/h H2: only 1000 is needed, so 200 is spare and O2 comes out at 600, not 300, mol/h."],
       "alternatives": ["Get the H2 demand from electron balance: 8 electrons per CO2 and 2 per H2 imply 4 H2 per CO2."],
       "topicIds": ["carbon-and-climate"],
+      "examIds": ["ex-i06"],
+      "quizIds": ["BIO5-07", "BIO5-08", "BIO5-09"],
       "formulaIds": ["bio5-f-carbon-and-climate-methanisation-stoichiometry"]
     }
   ]

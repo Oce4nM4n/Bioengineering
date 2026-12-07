@@ -7,7 +7,7 @@
     id: 'ocean-acidification-calculator',
     name: 'Ocean acidification',
     topic: 'Carbon and climate',
-    topicIds: ['climate'],
+    topicIds: ['carbon-and-climate'],
     description:
       'Computes the ratio of hydrogen-ion concentrations between two pH values, [H⁺]₂/[H⁺]₁ = 10^(pH₁−pH₂). A drop of 1 pH unit means a 10× increase in [H⁺]. Solves for either concentration, or either pH.',
     variables: {

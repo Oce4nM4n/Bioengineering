@@ -2,6 +2,7 @@
   "formulas": [
     {
       "id": "bio4-f-designing-biology-and-governance-ga-selection-mutation",
+      "referenceOnly": true,
       "name": "Genetic algorithm: fitness-proportional selection and mutation rate",
       "priority": "high",
       "latex": "P(x_i)=\\frac{f(x_i)}{\\sum_j f(x_j)}\\qquad p_{\\mathrm{mut}}=\\frac{n_{\\mathrm{mut}}}{N_{\\mathrm{genes}}}",
@@ -47,6 +48,7 @@
     },
     {
       "id": "bio4-f-designing-biology-and-governance-crossover-design-space",
+      "referenceOnly": true,
       "name": "Why crossover cannot create new alleles: design space and mutation probability",
       "priority": "medium",
       "latex": "N_{\\mathrm{space}}=2^{N_{\\mathrm{genes}}}\\qquad P_{\\mathrm{any}}=1-\\left(1-p_{\\mathrm{mut}}\\right)^{N_{\\mathrm{genes}}}",

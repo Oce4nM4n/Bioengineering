@@ -39,27 +39,27 @@
         "title": "Important concepts with which you need to be familiar as well",
         "items": [
           {
-            "id": "ex-i01",
+            "id": "ex-i13",
             "label": "1.",
             "text": "Why is water important for life? What properties make it so special?"
           },
           {
-            "id": "ex-i02",
+            "id": "ex-i14",
             "label": "2.",
             "text": "What are requirements for life as we know it?"
           },
           {
-            "id": "ex-i03",
+            "id": "ex-i15",
             "label": "3.",
             "text": "What are the basic characteristics of living systems and why are viruses often not considered alive?"
           },
           {
-            "id": "ex-i04",
+            "id": "ex-i16",
             "label": "4.",
             "text": "What are examples of how living organisms can generate large scale geological structures?"
           },
           {
-            "id": "ex-i05",
+            "id": "ex-i17",
             "label": "5.",
             "text": "What is the role of ATP? How much of it are we producing? Be able to perform simple stoichiometric calculations of energy conversion."
           },

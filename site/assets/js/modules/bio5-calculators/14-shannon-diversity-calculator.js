@@ -7,7 +7,7 @@
     id: 'shannon-diversity-calculator',
     name: 'Shannon diversity',
     topic: 'Microbial ecology',
-    topicIds: ['ecology'],
+    topicIds: ['microbial-planet'],
     description:
       'Computes the Shannon diversity index H = −Σp_i·ln p_i for up to four species with proportions p_i. Solves for diversity from proportions (proportions must sum to 1).',
     variables: {

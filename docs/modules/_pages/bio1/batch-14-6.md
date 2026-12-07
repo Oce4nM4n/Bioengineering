@@ -27,7 +27,7 @@ Section **Question 1 — The energy budget of a cell**
 - The molar mass of ATP is 507 g/mol.
 
 **Task:** Calculate the mass of ATP your body produces per day. Compare it with your own body weight. Your body only contains about 50 g of ATP at any moment — how can it then produce that much per day?
-→ Quiz question BI01-01
+→ Quiz question BIO1-01
 
 **1b) The cell membrane as a capacitor**
 "A cell holds a small excess of negative charge on the inside of its membrane, and a matching positive charge on the outside. This gives a voltage across the membrane of about −70 mV."
@@ -65,10 +65,10 @@ Page has no printed page title; it opens directly with **Figure 1** at the top, 
 **Formulas** (see the slide "Energy stored in charge separation"): capacitance $C = \varepsilon_0 \varepsilon_r A / d$, charge $Q = CV$, stored energy $E = CV^2 / 2$.
 
 **Work through the following steps:**
-- i. How many potassium ions are inside the cell? → Quiz question BI01-02
-- ii. How many excess negative charges have to sit on the inner surface of the membrane to give a voltage of −70 mV? (First find the area $A$, then $C$, then $Q$, then divide by the elementary charge.) → Quiz question BI01-03
-- iii. Roughly one negative ion in how many is this excess charge? (Compare your answers to i and ii.) → Quiz question BI01-04
-- iv. How many ATP molecules could be made from the energy stored in this charge separation? → Quiz question BI01-05
+- i. How many potassium ions are inside the cell? → Quiz question BIO1-02
+- ii. How many excess negative charges have to sit on the inner surface of the membrane to give a voltage of −70 mV? (First find the area $A$, then $C$, then $Q$, then divide by the elementary charge.) → Quiz question BIO1-03
+- iii. Roughly one negative ion in how many is this excess charge? (Compare your answers to i and ii.) → Quiz question BIO1-04
+- iv. How many ATP molecules could be made from the energy stored in this charge separation? → Quiz question BIO1-05
 - v. Discuss: what is the advantage of storing energy as a membrane potential rather than as ATP?
 
 **Question 2 — How far does diffusion get you?**
@@ -82,15 +82,15 @@ Page has no printed page title; it opens directly with **Figure 1** at the top, 
 
 ## ex1 p-3 — (no title printed; Question 2 parts 2b–2d, with a graph)
 
-Top of page carries the carried-over arrow: **→ Quiz question BI01-06 and BI01-07**
+Top of page carries the carried-over arrow: **→ Quiz question BIO1-06 and BIO1-07**
 
 **2b) A bigger molecule**
 "A typical protein has a diameter about 10 times larger than a dopamine molecule. Use the Stokes-Einstein relation $D = k_BT/(6\pi\eta R)$ to find its diffusion coefficient, and then the time it needs for the same two distances."
-→ Quiz question BI01-08
+→ Quiz question BIO1-08
 
 **2c) From brain to leg**
 "You decide to kick a football, and your brain releases a spike of neurotransmitters. If those molecules had to diffuse all the way from your brain to your leg (about 1 m), how long would it take? Is this how your brain actually talks to your leg? If not, how does it do it?"
-→ Quiz question BI01-09
+→ Quiz question BIO1-09
 
 **2d) Should a bacterium swim or wait?**
 "A bacterium sits in a region with little food. There is more food some distance away. It has two options: swim there, or stay put and wait for the food molecules to diffuse to it. Swimming only pays off if the bacterium arrives before diffusion has evened out the difference away."
@@ -100,7 +100,7 @@ Top of page carries the carried-over arrow: **→ Quiz question BI01-06 and BI01
 - Food diffuses with $D = 500\ \mathrm{\mu m^2/s}$, so the typical distance a food molecule spreads in time $t$ is $x \approx \sqrt{2Dt}$.
 
 **Task:** Using Python, plot both distances against time in the same figure. Read off where the two curves cross, and calculate that crossing point. Above which distance does swimming pay off?
-→ Quiz question BI01-10
+→ Quiz question BIO1-10
 
 **Figure (line graph, no figure number printed):**
 - Axes: horizontal axis labelled **"time (s)"** at the lower right, running from 0 to a little past 3.0; tick labels 0.5, 1.0, 1.5, 2.0, 2.5, 3.0 (origin at the axis intersection, no "0" label printed). Vertical axis labelled **"distance (µm)"** at the top left, running from 0 to slightly above 80; tick labels 20, 40, 60, 80 (origin unlabelled).
@@ -138,7 +138,7 @@ Section **Question 3 — Life in saturated brine**
 - The molar mass of NaCl is 58.44 g/mol.
 - Osmotic pressure: $\Pi = cRT$, where $c$ is the concentration of dissolved particles.
 - Careful: each NaCl unit gives two ions in solution.
-→ Quiz question BI01-11
+→ Quiz question BIO1-11
 
 **3b) How do they survive it?**
 "Discuss how microorganisms living under such conditions (for example in the Dead Sea) can cope."
@@ -160,7 +160,7 @@ Page opens with the continuation of 4a's **Given** bullets:
 - Water: $\gamma = 0.073\ \mathrm{N/m}$, $\rho = 1000\ \mathrm{kg/m^3}$, $g = 9.81\ \mathrm{m/s^2}$.
 
 **Task:** Calculate the capillary radius that would be needed to raise water by 100 m. The water channels in a tree (the xylem) are a few micrometres wide — what does your result tell you?
-→ Quiz question BI01-12
+→ Quiz question BIO1-12
 
 **4b) What else is going on?**
 "Discuss which other physical processes help move water up a very tall tree."
@@ -175,6 +175,6 @@ Section **Question 5 — Blood flow in a capillary**
 - Average flow velocity: $v = \Delta p\, d / (32 \eta L)$. You get this by dividing the average flow rate from the lecture slide by the cross-sectional area $A = \pi (d/2)^2$.
 
 **Task:** Calculate the average flow speed in m/s. The measured value is 0.5 mm/s — comment on the difference.
-→ Quiz question BI01-13
+→ Quiz question BIO1-13
 
 No figures, graphs, tables, photos or diagrams on this page. What the text layer alone loses: that $L$ in the Hagen–Poiseuille expression is the 1 cm length over which the 3000 Pa drop occurs, and that the task explicitly asks for a comparison against a measured 0.5 mm/s rather than a single number.

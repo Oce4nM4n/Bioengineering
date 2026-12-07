@@ -37,12 +37,7 @@
     ],
     "calculatorIds": [],
     "simIds": [],
-    "examIds": [
-      "bio1-q-bioengineering-course-1",
-      "bio1-q-bioengineering-course-2",
-      "bio1-q-bioengineering-course-3",
-      "bio1-q-bioengineering-course-4"
-    ]
+    "examIds": []
   },
   {
     "id": "what-is-life",
@@ -65,7 +60,7 @@
       "Searching for life beyond Earth: exoplanet biosignatures and the 2025 Mars paper",
       "The resilience of life and the record of mass extinctions"
     ],
-    "evidence": "Exam list C2 (requirements for life) and C3 (characteristics of living systems): 2 conceptual entries, 0 exercise items, so medium.",
+    "evidence": "Exam list C2 (requirements for life) and C3 (characteristics of living systems): 2 conceptual entries, 0 exercise items, so medium. Q mapping: C2 → ex-i14 (requirements for life), C3 → ex-i15 (characteristics of living systems).",
     "formulaIds": [
       "bio1-f-what-is-life-entropy-budget",
       "bio1-f-what-is-life-gibbs-free-energy"
@@ -105,7 +100,7 @@
       "What living systems spend energy on",
       "Autocatalysis, self-replication and why life developed"
     ],
-    "evidence": "Exam list C6 (forms of energy, storage in cells) and C10 (dissipative structures): 2 conceptual entries, 0 exercise items; exam-analysis flags the equilibrium-vs-steady-state poll as the highest pure-recall risk.",
+    "evidence": "Exam list C6 (forms of energy, storage in cells) and C10 (dissipative structures): 2 conceptual entries, 0 exercise items; exam-analysis flags the equilibrium-vs-steady-state poll as the highest pure-recall risk. Q mapping: C5 → ex-i17 (role of ATP), C6 → ex-i06 (forms of energy), C10 → ex-i10 (dissipative structures).",
     "formulaIds": [
       "bio1-f-energy-and-dissipation-capacitor-energy",
       "bio1-f-energy-and-dissipation-entropy-production"
@@ -141,7 +136,7 @@
     "absorbs": [
       "Water: polarity, solvent power and the density anomaly"
     ],
-    "evidence": "Exam list C1 (why water is important for life): 1 conceptual entry, 0 exercise items, so medium; the constants feed BIO1-12 and BIO1-13.",
+    "evidence": "Exam list C1 (why water is important for life): 1 conceptual entry, 0 exercise items, so medium; the constants feed BIO1-12 and BIO1-13. Q mapping: C1 → ex-i13 (why water is important).",
     "formulaIds": [
       "bio1-f-water-jurin",
       "bio1-f-water-density",
@@ -184,7 +179,7 @@
       "Prebiotic chemistry: the Miller experiment",
       "The RNA world and the structure of RNA"
     ],
-    "evidence": "Exam list C7 (argument for the RNA-world hypothesis) and C4 (large-scale geological structures): 2 conceptual entries, 0 exercise items; exam-analysis notes C7 has never been practised.",
+    "evidence": "Exam list C7 (argument for the RNA-world hypothesis) and C4 (large-scale geological structures): 2 conceptual entries, 0 exercise items; exam-analysis notes C7 has never been practised. Q mapping: C4 → ex-i16 (geological structures), C7 → ex-i07 (RNA-world argument).",
     "formulaIds": [
       "bio1-f-origin-of-life-carbon-isotope-ratio",
       "bio1-f-origin-of-life-autocatalytic-growth"
@@ -221,7 +216,7 @@
       "Energy storage, conversion and the membrane as a capacitor",
       "Exercise sheet EX1: ATP energy budget, membrane capacitor and diffusion distances"
     ],
-    "evidence": "Exam Q5 (electrostatic potential and energy stored in charge separation) + 5 of the 13 EX1 arrow items BIO1-01 to BIO1-05 + the 1b v discussion; exam-analysis counts membrane potential / charge-separation energy at 6 (1 exam + 5 exercise), the sheet's largest cluster.",
+    "evidence": "Exam Q5 (electrostatic potential and energy stored in charge separation) + 5 of the 13 EX1 arrow items BIO1-01 to BIO1-05 + the 1b v discussion; exam-analysis counts membrane potential / charge-separation energy at 6 (1 exam + 5 exercise), the sheet's largest cluster. Q mapping: Q5 → ex-i05 (electrostatic potential and energy stored in charge separation). Slide p-37 prints C = Aε₀/d without εᵣ, but the module content uses C = ε₀εᵣA/d with εᵣ = 5 (lipid bilayer relative permittivity); the slide's formula omits the dielectric factor and understates capacitance by 5×.",
     "formulaIds": [
       "bio1-capacitor",
       "bio1-f-electrostatics-atp-budget",
@@ -263,7 +258,7 @@
       "Diffusion: Fick's law and the Stokes–Einstein relation",
       "Reaction–diffusion and Turing patterns"
     ],
-    "evidence": "Exam Q1 (diffusion, quantitative, 'treated in detail in the exercises') and C12 (pattern formation) + BIO1-06 to BIO1-10 and the 2 bonus: 6 exercise items, the most of any topic; exam-analysis totals diffusion at 8 (2 exam + 6 exercise).",
+    "evidence": "Exam Q1 (diffusion, quantitative, 'treated in detail in the exercises') and C12 (pattern formation) + BIO1-06 to BIO1-10 and the 2 bonus: 6 exercise items, the most of any topic; exam-analysis totals diffusion at 8 (2 exam + 6 exercise). Q mapping: Q1 → ex-i01 (diffusion), C12 → ex-i12 (diffusion leading to pattern formation).",
     "formulaIds": [
       "bio1-diffusion-time",
       "bio1-f-diffusion-fick-law",
@@ -285,7 +280,6 @@
       "bio1-turing-pattern"
     ],
     "examIds": [
-      "bio1-q-diffusion-neurotransmitter",
       "bio1-q-diffusion-1",
       "bio1-q-diffusion-2",
       "bio1-q-diffusion-3",
@@ -308,7 +302,7 @@
     "absorbs": [
       "Osmosis, osmotic pressure and cell tonicity"
     ],
-    "evidence": "Exam Q2 (osmotic pressure, quantitative) + BIO1-11 (26.3 % w/w, 1.202 kg/L, 58.44 g/mol, 25 C) + the 3b halophile discussion; C9 turgor pressure is named but never quantified.",
+    "evidence": "Exam Q2 (osmotic pressure, quantitative) + BIO1-11 (26.3 % w/w, 1.202 kg/L, 58.44 g/mol, 25 C) + the 3b halophile discussion; C9 turgor pressure is named but never quantified. Q mapping: Q2 → ex-i02 (osmotic pressure), C9 → ex-i09 (turgor pressure).",
     "formulaIds": [
       "bio1-f-osmosis-ideal",
       "bio1-f-osmosis-u-tube",
@@ -352,7 +346,7 @@
       "Reynolds number: the three flow regimes of life",
       "Pressure-driven flow: Poiseuille flow and the circulation"
     ],
-    "evidence": "Exam Q3 (pressure-driven laminar flow) and Q4 (capillarity) + BIO1-12 and BIO1-13 + C11 (transport processes); the Reynolds number has 0 exam and 0 exercise items, so it stays inside this page.",
+    "evidence": "Exam Q3 (pressure-driven laminar flow) and Q4 (capillarity) + BIO1-12 and BIO1-13 + C11 (transport processes); the Reynolds number has 0 exam and 0 exercise items, so it stays inside this page. Q mapping: Q3 → ex-i03 (pressure-driven laminar flow), Q4 → ex-i04 (capillarity), C11 → ex-i11 (transport processes).",
     "formulaIds": [
       "bio1-f-capillarity-and-flow-jurin",
       "bio1-f-capillarity-and-flow-poiseuille",
@@ -398,7 +392,7 @@
       "What engineers can learn from biology, and the future of human evolution",
       "Take-home messages, break slide and course admin"
     ],
-    "evidence": "Exam C8 (which properties of living systems are constrained by physical laws): 1 conceptual entry, 0 exercise items, so medium; Y = Y0*M^b has 0 exam and 0 exercise items, so its numbers are background only.",
+    "evidence": "Exam C8 (which properties of living systems are constrained by physical laws): 1 conceptual entry, 0 exercise items, so medium; Y = Y0*M^b has 0 exam and 0 exercise items, so its numbers are background only. Q mapping: C8 → ex-i08 (properties constrained by physical law).",
     "formulaIds": [
       "bio1-f-physical-constraints-and-biomimicry-allometric-law",
       "bio1-f-physical-constraints-and-biomimicry-size-limit-scaling",

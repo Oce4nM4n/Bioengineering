@@ -7,7 +7,7 @@
     id: 'resistance-lag-calculator',
     name: 'Resistance lag',
     topic: 'Antibiotic resistance',
-    topicIds: ['resistance'],
+    topicIds: ['evolution-and-gene-transfer'],
     description:
       'Computes the resistance lag Δt = t_res − t_launch, the time between treatment launch and resistance detection. Solves for lag, detection time, or launch time.',
     variables: {

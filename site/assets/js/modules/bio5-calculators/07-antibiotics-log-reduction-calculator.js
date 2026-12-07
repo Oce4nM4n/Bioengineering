@@ -7,7 +7,7 @@
     id: 'antibiotics-log-reduction-calculator',
     name: 'Antibiotic log reduction',
     topic: 'Antimicrobial efficacy',
-    topicIds: ['antimicrobials'],
+    topicIds: ['antibiotics-and-resistance'],
     description:
       'Computes the log reduction R = log₁₀(N₀/N(t)) = kt and the survivor count N(t) = N₀·10^(−kt) after antibiotic exposure. Solves for log reduction, initial count, survivor count, rate constant, or time.',
     variables: {

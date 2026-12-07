@@ -7,7 +7,7 @@
     id: 'average-gene-length-calculator',
     name: 'Average gene length',
     topic: 'Genomes and genes',
-    topicIds: ['genomes'],
+    topicIds: ['omics-and-microbiomes'],
     description:
       'Computes the average gene length L̄_gene = L_genome/n_genes from genome length and gene count. Solves for average length, genome length, or gene count.',
     variables: {

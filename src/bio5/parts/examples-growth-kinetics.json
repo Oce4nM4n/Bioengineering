@@ -27,6 +27,8 @@
       ],
       "alternatives": ["Count doublings throughout: 4.5 h / 0.75 h = 6 doublings gives the same 1.28 × 10⁷ cells/mL."],
       "topicIds": ["growth-kinetics"],
+      "examIds": ["ex-i03", "ex-i04"],
+      "quizIds": ["BIO5-01", "BIO5-02", "BIO5-03", "BIO5-04", "BIO5-05", "BIO5-06"],
       "formulaIds": ["bio5-f-growth-kinetics-generation-time", "bio5-f-growth-kinetics-exponential-growth"]
     },
     {
@@ -56,6 +58,8 @@
       ],
       "alternatives": ["Doublings route: n = ln(160)/ln 2 = 7.32 → g = 3.0 h / 7.32 = 0.410 h = 24.6 min; 1.5 h later adds 3.66 doublings (factor 12.65)."],
       "topicIds": ["growth-kinetics"],
+      "examIds": ["ex-i03", "ex-i04"],
+      "quizIds": ["BIO5-01", "BIO5-02", "BIO5-03", "BIO5-04", "BIO5-05", "BIO5-06"],
       "formulaIds": ["bio5-f-growth-kinetics-two-point-growth-rate", "bio5-f-growth-kinetics-generation-time"]
     },
     {
@@ -85,6 +89,8 @@
       ],
       "alternatives": ["Base-10 form: log N₀ = log N − μΔt/2.303 = 8.6990 − 3.801/2.303 = 7.0481, so N₀ = 1.12 × 10⁷ cells/mL."],
       "topicIds": ["growth-kinetics"],
+      "examIds": ["ex-i03", "ex-i04"],
+      "quizIds": ["BIO5-01", "BIO5-02", "BIO5-03", "BIO5-04", "BIO5-05", "BIO5-06"],
       "formulaIds": ["bio5-f-growth-kinetics-exponential-growth", "bio5-f-growth-kinetics-two-point-growth-rate"]
     }
   ]

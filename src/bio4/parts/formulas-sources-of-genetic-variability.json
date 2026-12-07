@@ -2,6 +2,7 @@
   "formulas": [
     {
       "id": "bio4-f-sources-of-genetic-variability-gwas-z-test",
+      "referenceOnly": true,
       "name": "GWAS Z-test for a SNP association",
       "priority": "high",
       "latex": "Z = \\frac{\\hat{\\beta}}{\\mathrm{SE}(\\hat{\\beta})}, \\quad P = 2\\,\\Phi(-|Z|)",
@@ -48,6 +49,7 @@
     },
     {
       "id": "bio4-f-sources-of-genetic-variability-manhattan-bonferroni",
+      "referenceOnly": true,
       "name": "Manhattan plot height and genome-wide significance threshold",
       "priority": "high",
       "latex": "H = -\\log_{10} P, \\quad P_{\\mathrm{thr}} = \\frac{\\alpha}{m}",
@@ -93,6 +95,7 @@
     },
     {
       "id": "bio4-f-sources-of-genetic-variability-heritability",
+      "referenceOnly": true,
       "name": "Broad-sense heritability and the missing heritability gap",
       "priority": "medium",
       "latex": "h^2 = \\frac{V_G}{V_P}, \\qquad V_P = V_G + V_E",

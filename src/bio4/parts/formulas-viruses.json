@@ -2,6 +2,7 @@
   "formulas": [
     {
       "id": "bio4-f-viruses-ec50-fold-shift",
+      "referenceOnly": true,
       "name": "Neutralisation EC50 and the fold-dilution shift of antibody escape",
       "priority": "high",
       "latex": "\\mathrm{EC}_{50,\\text{variant}} = F \\times \\mathrm{EC}_{50,\\text{WT}}, \\qquad F = \\frac{d_{\\text{WT}}}{d_{\\text{variant}}} \\quad (\\mathrm{EC}_{50}\\ \\text{read as a serum dilution } 1:d)",
@@ -50,6 +51,7 @@
     },
     {
       "id": "bio4-f-viruses-genome-economy",
+      "referenceOnly": true,
       "name": "Genome economy: coding genes per unit genome length",
       "priority": "medium",
       "latex": "\\rho = \\frac{N_{\\text{genes}}}{L_{\\text{genome}}}, \\qquad L_{\\text{genome}} = N_{\\text{bp}} \\times 3.4 \\times 10^{-10}\\ \\mathrm{m}",
@@ -97,6 +99,7 @@
     },
     {
       "id": "bio4-f-viruses-virion-surface-area",
+      "referenceOnly": true,
       "name": "Virion surface area and the 'larger than a football' claim",
       "priority": "low",
       "latex": "A = 4 \\pi r^{2} = \\pi d^{2}, \\qquad A_{\\text{spiked}} = 4 \\pi r^{2} + N_{\\text{spike}} A_{\\text{spike}}",

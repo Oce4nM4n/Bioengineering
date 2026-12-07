@@ -2,6 +2,7 @@
   "formulas": [
     {
       "id": "bio4-f-laboratory-evolution-generations-per-transfer",
+      "referenceOnly": true,
       "name": "Generations per transfer and transfers needed (LTEE)",
       "priority": "high",
       "latex": "d = \\log_{2}\\!\\left(\\frac{1}{f}\\right), \\qquad N = \\frac{G}{d}",
@@ -45,6 +46,7 @@
     },
     {
       "id": "bio4-f-laboratory-evolution-mutation-accumulation-rate",
+      "referenceOnly": true,
       "name": "Mutation accumulation rate per lineage",
       "priority": "medium",
       "latex": "\\mu = \\frac{M}{G}",
@@ -85,6 +87,7 @@
     },
     {
       "id": "bio4-f-laboratory-evolution-folding-free-energy-shift",
+      "referenceOnly": true,
       "name": "Folding free energy of a mutant protein",
       "priority": "high",
       "latex": "\\Delta G_{\\text{mut}} = \\Delta G_{\\text{parent}} + \\Delta G_f",

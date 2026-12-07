@@ -2,6 +2,7 @@
   "formulas": [
     {
       "id": "bio4-f-biodiversity-and-mass-extinction-standing-biomass",
+      "referenceOnly": true,
       "name": "Standing biomass from productivity and turnover",
       "priority": "high",
       "latex": "B_{\\mathrm{standing}} \\approx \\frac{P}{\\lambda}",
@@ -37,6 +38,7 @@
     },
     {
       "id": "bio4-f-biodiversity-and-mass-extinction-background-extinction-rate",
+      "referenceOnly": true,
       "name": "Background extinction rate, cumulative loss and excess factor",
       "priority": "high",
       "latex": "r_{\\mathrm{bg}} = \\frac{2\\ \\text{species}}{10^{6}\\ \\text{species}\\cdot\\text{yr}} = 2\\times 10^{-6}\\ \\text{yr}^{-1}, \\qquad L_{\\mathrm{bg}} = r_{\\mathrm{bg}}\\,\\Delta t \\times 100\\%",
@@ -74,6 +76,7 @@
     },
     {
       "id": "bio4-f-biodiversity-and-mass-extinction-biodiversity-leakage-net",
+      "referenceOnly": true,
       "name": "Biodiversity leakage: net effect of restoration and market response",
       "priority": "medium",
       "latex": "N_{\\mathrm{net}} = N_{\\mathrm{domestic}} + N_{\\mathrm{leakage}} = N_{\\mathrm{domestic}} - |N_{\\mathrm{leakage}}|",

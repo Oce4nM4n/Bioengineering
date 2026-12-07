@@ -34,14 +34,15 @@
       "bio2-e-central-dogma-3"
     ],
     "calculatorIds": [
-      "seqspace-codon"
+      "seqspace-codon",
+      "sequence-space",
+      "codon-space"
     ],
     "simIds": [],
     "examIds": [
       "bio2-q-central-dogma-1",
       "bio2-q-central-dogma-2",
-      "bio2-q-central-dogma-3",
-      "bio2-q-central-dogma-4"
+      "bio2-q-central-dogma-3"
     ]
   },
   {
@@ -356,7 +357,9 @@
       "bio2-e-dna-editing-tools-2",
       "bio2-e-dna-editing-tools-3"
     ],
-    "calculatorIds": [],
+    "calculatorIds": [
+      "crispr-specificity"
+    ],
     "simIds": [
       "recognition-specificity"
     ],
@@ -402,10 +405,6 @@
       "orf-finder-chance"
     ],
     "simIds": [],
-    "examIds": [
-      "bio2-q-applied-biotech-1",
-      "bio2-q-applied-biotech-2",
-      "bio2-q-applied-biotech-3"
-    ]
+    "examIds": []
   }
 ]
