@@ -19,15 +19,15 @@
       { id: 'rho', label: 'Fluid density', symbol: 'ρ', min: 100, max: 20000, step: 100, value: 1000, unit: 'kg/m³', description: 'Water is 1000 kg/m³; it enters only through Re (denser = more inertia).' },
       { id: 'D', label: 'Food diffusivity', symbol: 'D', min: 1e-12, max: 1e-8, step: 1e-12, value: 1e-9, unit: 'm²/s', description: 'How fast a food molecule spreads; decides waiting vs swimming.' },
       { id: 'd', label: 'Distance to the food', symbol: 'd', min: 1e-7, max: 1, step: 1e-7, value: 1e-4, unit: 'm', description: 'How far the good patch is; trip time is d/u and total ATP grows with d.' },
-      { id: 'eps_ATP', label: 'Energy per ATP', symbol: 'ε_ATP', min: 1e-20, max: 1e-18, step: 1e-20, value: 4e-19, unit: 'J', description: 'Free energy per ATP (~4e-19 J); converts joules into ATP molecules.' },
       { id: 'N_glucose', label: 'ATP per glucose', symbol: 'N', min: 10, max: 60, step: 1, value: 38, unit: '1', description: 'ATP one glucose pays for (38 anaerobically); converts ATP into glucose.' }
     ],
     compute: function (p) {
+      var eps_ATP = 4e-19; // J per ATP, a physical constant (~4e-19 J), not a user control
       var k = p.R / p.L;
       var Re = p.rho * p.u * p.L / p.eta;
       var F = 6 * Math.PI * p.eta * p.R * p.u;
       var P = F * p.u;
-      var atpRate = P / p.eps_ATP;
+      var atpRate = P / eps_ATP;
       var tTrip = p.d / p.u;
       var atpTotal = atpRate * tTrip;
       var glucose = atpTotal / p.N_glucose;
@@ -40,7 +40,7 @@
         var L = 1e-7 * Math.pow(1e7, i / 110);
         var RR = k * L;
         var rRe = p.rho * p.u * L / p.eta;
-        var rRate = 6 * Math.PI * p.eta * RR * p.u * p.u / p.eps_ATP;
+        var rRate = 6 * Math.PI * p.eta * RR * p.u * p.u / eps_ATP;
         rePts.push([L, rRe]);
         ratePts.push([L, rRate]);
         totPts.push([L, rRate * tTrip]);
