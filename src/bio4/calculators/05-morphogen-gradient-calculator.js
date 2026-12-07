@@ -7,7 +7,7 @@
     id: 'morphogen-gradient-calculator',
     name: 'Morphogen gradient threshold',
     topic: 'Development and morphogens',
-    topicIds: ['development'],
+    topicIds: ['laboratory-evolution'],
     description:
       'Computes the morphogen concentration C(x) at distance x from the source, C(x) = C0·exp(−x/λ), and the threshold position x_th = λ·ln(C0/C_th) where the concentration falls to C_th. Solves for concentration, source strength, decay length, position or threshold.',
     variables: {

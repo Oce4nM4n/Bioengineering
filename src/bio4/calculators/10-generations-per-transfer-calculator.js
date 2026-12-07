@@ -7,7 +7,7 @@
     id: 'generations-per-transfer-calculator',
     name: 'Generations per transfer',
     topic: 'Microbial culture and serial transfer',
-    topicIds: ['serial-transfer'],
+    topicIds: ['laboratory-evolution'],
     description:
       'Computes the number of generations d per serial transfer from the dilution fraction f, d = log₂(1/f), and the total number of generations N = G·d over G transfers. Solves for generations, dilution fraction, transfers, or total generations.',
     variables: {
