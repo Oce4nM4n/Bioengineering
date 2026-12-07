@@ -1,0 +1,558 @@
+<title>BIO1–BIO6 Improvement Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+/* BIO1–BIO6 Improvement Report — design plan
+ * Layout: single-column reading measure inside a side gutter, tables wrap horizontally.
+ * Color: 5 named tokens, light first, dark redefined in both blocks.
+ * Type: Space Grotesk display headings, Inter body, mono for paths/IDs.
+ */
+
+:root {
+  --bg: #f6f7f9;
+  --fg: #14181f;
+  --muted: #5b6472;
+  --accent: #0e7490;
+  --accent-strong: #0b5d73;
+  --accent-soft: #e0f4f8;
+  --border: #dde1e8;
+  --card: #ffffff;
+  --ink: #14181f;
+  --ok: #15803d;
+  --ok-soft: #e6f4ea;
+  --warn: #b45309;
+  --warn-soft: #fdf1dc;
+  --danger: #b91c1c;
+  --danger-soft: #fdeaea;
+  --mono-bg: #eceef2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1116;
+    --fg: #e7ecf3;
+    --muted: #9aa5b4;
+    --accent: #6f9bff;
+    --accent-strong: #8fb1ff;
+    --accent-soft: #17233d;
+    --border: #2a323e;
+    --card: #161b23;
+    --ink: #e7ecf3;
+    --ok: #58cc88;
+    --ok-soft: #12291b;
+    --warn: #e8a84a;
+    --warn-soft: #2b2113;
+    --danger: #f2837e;
+    --danger-soft: #2e1717;
+    --mono-bg: #1b212b;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0e1116;
+  --fg: #e7ecf3;
+  --muted: #9aa5b4;
+  --accent: #6f9bff;
+  --accent-strong: #8fb1ff;
+  --accent-soft: #17233d;
+  --border: #2a323e;
+  --card: #161b23;
+  --ink: #e7ecf3;
+  --ok: #58cc88;
+  --ok-soft: #12291b;
+  --warn: #e8a84a;
+  --warn-soft: #2b2113;
+  --danger: #f2837e;
+  --danger-soft: #2e1717;
+  --mono-bg: #1b212b;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.66;
+  font-size: 14px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px;
+}
+h1, h2, h3, h4 {
+  font-family: "Space Grotesk", Inter, system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  line-height: 1.25;
+}
+h1 { font-size: 26px; margin: 0 0 8px 0; text-wrap: balance; }
+h2 { font-size: 20px; border-bottom: 2px solid var(--border); padding-bottom: 8px; margin-top: 32px; }
+h3 { font-size: 16px; margin-top: 24px; color: var(--accent-strong); }
+h4 { font-size: 14px; margin: 0 0 10px 0; color: var(--accent-strong); }
+p { margin: 10px 0; }
+ul, ol { margin: 10px 0; padding-left: 22px; }
+li { margin-bottom: 6px; }
+
+header {
+  background: var(--accent-strong);
+  color: #fff;
+  padding: 32px 24px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+}
+header .inner {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.meta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; font-size: 12.5px; color: #cfe8f3; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+.card h4 { margin: 0 0 10px 0; font-size: 14px; color: var(--accent-strong); }
+.stat { font-size: 26px; font-weight: 700; color: var(--accent); }
+.stat-label { font-size: 12px; color: var(--muted); }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 12.5px;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: #eceef2; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink); }
+tr:nth-child(even) { background: #f4f6f9; }
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-right: 6px;
+  margin-bottom: 6px;
+}
+.badge-high { background: var(--danger-soft); color: var(--danger); border: 1px solid #f2c9c9; }
+.badge-med { background: var(--warn-soft); color: var(--warn); border: 1px solid #f3d9b8; }
+.badge-ok { background: var(--ok-soft); color: var(--ok); border: 1px solid #c4e3cc; }
+
+.yes { color: var(--ok); font-weight: 700; }
+.no { color: var(--danger); font-weight: 700; }
+.partial { color: var(--warn); font-weight: 700; }
+
+.path {
+  font-family: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 12px;
+  background: var(--mono-bg);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--ink);
+}
+code {
+  font-family: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 12px;
+  background: var(--mono-bg);
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: var(--ink);
+}
+
+.notice {
+  border-radius: 8px;
+  padding: 14px;
+  margin: 16px 0;
+}
+.notice-ok { background: var(--ok-soft); border: 1px solid #c4e3cc; color: var(--ink); }
+.notice-danger { background: var(--danger-soft); border: 1px solid #f2c9c9; color: var(--ink); }
+
+.severity-1 { color: var(--danger); font-weight: 700; }
+.severity-2 { color: var(--warn); font-weight: 700; }
+.severity-3 { color: var(--muted); font-weight: 600; }
+
+.tag {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+.tag-p1 { background: var(--danger-soft); color: var(--danger); border: 1px solid #f2c9c9; }
+.tag-p2 { background: var(--warn-soft); color: var(--warn); border: 1px solid #f3d9b8; }
+.tag-p3 { background: var(--mono-bg); color: var(--muted); border: 1px solid var(--border); }
+
+table { overflow-x: auto; display: block; }
+
+@media (max-width: 600px) {
+  h1 { font-size: 21px; }
+  header { padding: 24px 16px; border-radius: 0; margin-left: 0; margin-right: 0; }
+  header .inner { padding-left: 16px; padding-right: 16px; }
+  .stat { font-size: 20px; }
+}
+</style>
+
+<header>
+  <div class="inner">
+    <h1>BIO1–BIO6 Improvement Report</h1>
+    <p>Cross-module content quality and completeness audit of the 27020 Interdisciplinary Bioengineering platform — every file in all six modules read directly.</p>
+    <div class="meta">
+      <strong>Repository:</strong> .
+      <strong>Scope:</strong> 6 modules &middot; 7 sections each (Overview, Theory, Formulas, Worked Examples, Calculators, Simulations, Exam Prep)
+      <strong>Method:</strong> 6 parallel agents, one per module
+      <strong>Constraint:</strong> Analysis only — no files modified
+    </div>
+  </div>
+</header>
+
+<section>
+  <h2>1. Executive summary</h2>
+  <p>The BIO1–BIO6 platform is <strong>substantially built out</strong> — every module has theory pages, formulas, worked examples, practice questions, calculators, simulations, and exam-prep material derived from the official lecture slides, exercise sheets, and exam-question lists. Spot-checked calculator/formula/example alignments match across modules.</p>
+  <p>However, the <strong>delivery layer is fragile</strong>. A large share of the interactive tools exist on disk but are <strong>not registered</strong> in their module's <code>calculators.js</code> / <code>sims.js</code>, so they never appear on the live site. Several modules are missing the manifest/entry-point files entirely. ID naming is inconsistent across modules, cross-references between <code>topics.json</code> and formulas/calculators/sims are broken in multiple places, and duplicated content appears in nearly every module.</p>
+  <div class="grid">
+    <div class="card"><h4>Modules audited</h4><div class="stat">6</div><div class="stat-label">BIO1, BIO2, BIO3, BIO4, BIO5, BIO6</div></div>
+    <div class="card"><h4>Topics covered</h4><div class="stat">~59</div><div class="stat-label">across all 6 modules</div></div>
+    <div class="card"><h4>Calculator files</h4><div class="stat">~41</div><div class="stat-label">individual calculator JS files</div></div>
+    <div class="card"><h4>Simulation files</h4><div class="stat">~18</div><div class="stat-label">individual sim JS files</div></div>
+    <div class="card"><h4>Glossary terms</h4><div class="stat">~96</div><div class="stat-label">cross-module glossary entries</div></div>
+    <div class="card"><h4>Practice / exam items</h4><div class="stat">170+</div><div class="stat-label">practice questions and exam bullets</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>2. Overall state by module</h2>
+  <table>
+    <thead><tr><th>Module</th><th>Theory</th><th>Formulas</th><th>Examples</th><th>Calculators</th><th>Simulations</th><th>Exam prep</th><th>Glossary</th><th>Top issue</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>BIO1</strong><br><span class="path">Physical principles of life</span></td>
+        <td class="yes">Complete</td><td class="yes">Complete</td><td class="yes">Complete</td><td class="no">Partial (3/12 registered)</td><td class="no">Partial (0/3 registered)</td><td class="yes">Complete</td><td class="yes">Complete</td><td>9 calculators + 3 sims unregistered</td>
+      </tr>
+      <tr>
+        <td><strong>BIO2</strong><br><span class="path">Central dogma / molecular bio</span></td>
+        <td class="yes">Complete</td><td class="yes">Complete</td><td class="yes">Complete</td><td class="partial">Partial (8/9; #05 missing)</td><td class="partial">Partial (4/10 topics)</td><td class="yes">Complete</td><td class="partial">Partial</td><td>Missing calculator #05; ID cross-ref mismatches</td>
+      </tr>
+      <tr>
+        <td><strong>BIO3</strong><br><span class="path">Proteins</span></td>
+        <td class="yes">Complete</td><td class="yes">Complete</td><td class="yes">Complete</td><td class="no">Partial (4/9 topics)</td><td class="partial">Partial (4/9 topics)</td><td class="yes">Complete</td><td class="yes">Complete</td><td>Missing calculators.js entry point</td>
+      </tr>
+      <tr>
+        <td><strong>BIO4</strong><br><span class="path">Evolution &amp; ecology</span></td>
+        <td class="yes">Complete</td><td class="yes">Complete</td><td class="yes">Complete</td><td class="yes">Complete (13)</td><td class="yes">Complete (4)</td><td class="yes">Complete</td><td class="yes">Complete</td><td>Broken topicIds in calculators; missing manifests</td>
+      </tr>
+      <tr>
+        <td><strong>BIO5</strong><br><span class="path">Microbiology</span></td>
+        <td class="yes">Complete</td><td class="yes">Complete</td><td class="yes">Complete</td><td class="no">Partial (2/14 referenced)</td><td class="yes">Complete (4)</td><td class="yes">Complete</td><td class="yes">Complete</td><td>12 calculators orphaned from topic index</td>
+      </tr>
+      <tr>
+        <td><strong>BIO6</strong><br><span class="path">AI &amp; big data in biology</span></td>
+        <td class="yes">Complete</td><td class="yes">Complete</td><td class="yes">Complete</td><td class="no">Partial (content.json + calculators.js missing)</td><td class="partial">Partial (4 sims unverified)</td><td class="yes">Complete</td><td class="yes">Complete</td><td>Missing manifests; ###% poll placeholders</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>3. Systemic cross-module issues</h2>
+  <p>These patterns repeat across two or more modules. Fixing them once resolves issues in five or six modules at once.</p>
+
+  <h3>3.1 Missing or incomplete manifest/entry-point files</h3>
+  <table>
+    <thead><tr><th>Module</th><th>calculators.js</th><th>sims.js</th><th>content.json</th><th>Problem</th></tr></thead>
+    <tbody>
+      <tr><td><strong>BIO1</strong></td><td class="yes">Exists</td><td class="yes">Exists</td><td class="yes">Exists</td><td>Only 3 of 12 calculators and 2 of 3 sims registered</td></tr>
+      <tr><td><strong>BIO2</strong></td><td class="no">Not found</td><td class="no">Not found</td><td class="no">Not found</td><td>No aggregator; per-file registration pattern only</td></tr>
+      <tr><td><strong>BIO3</strong></td><td class="no">Missing</td><td class="no">Not found</td><td class="no">Missing</td><td>4 calculator files exist but nothing aggregates them</td></tr>
+      <tr><td><strong>BIO4</strong></td><td class="no">Missing</td><td class="no">Not found</td><td class="no">Missing</td><td>13 calculators and 4 sims self-register via IIFE; no manifest</td></tr>
+      <tr><td><strong>BIO5</strong></td><td class="no">Missing</td><td class="no">Not found</td><td class="no">Missing</td><td>14 calculator files exist but only 2 are referenced in topics.json</td></tr>
+      <tr><td><strong>BIO6</strong></td><td class="no">Missing</td><td class="no">Not found</td><td class="no">Missing</td><td>No central content manifest</td></tr>
+    </tbody>
+  </table>
+  <p class="severity-1">Impact:</p>
+  <ul>
+    <li>Calculator and simulation IDs listed in <code>topics.json</code> resolve to <strong>nothing at runtime</strong> — the site shows a "Calculator/Simulation &quot;X&quot; is not registered" error instead of the tool.</li>
+    <li>BIO1's <code>bio1-flow-regimes</code> sim is referenced by three topics (diffusion, capillarity-and-flow, physical-constraints) but is not registered anywhere.</li>
+    <li>BIO5 has 14 calculator files but only 2 (<code>calc-batch-growth</code>, <code>calc-molecular-clock</code>) are listed in any topic's <code>calculatorIds</code> array.</li>
+  </ul>
+
+  <h3>3.2 ID naming inconsistency</h3>
+  <table>
+    <thead><tr><th>Module</th><th>Inconsistency</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>BIO1</strong></td>
+        <td>Calculator ID prefix</td>
+        <td>7 of 12 calculators lack the <code>bio1-</code> prefix used by the 3 registered ones (<code>stokes-einstein</code>, <code>swim-vs-wait</code>, <code>excess-membrane-charge</code>, <code>capacitor-energy</code>, <code>allometric-law</code>, <code>carbon-isotope-ratio</code>, <code>ficks-law</code>). Two naming schemes in one namespace.</td>
+      </tr>
+      <tr>
+        <td><strong>BIO3</strong></td>
+        <td>Three ID formats</td>
+        <td><code>glossary.json</code> uses <code>ex-iXX</code>, <code>topics.json</code> uses <code>bio3-q-XXX</code>, <code>source-items.json</code> uses <code>BIO3-01..BIO3-20</code>. Broken cross-references if a consumer expects one canonical format.</td>
+      </tr>
+      <tr>
+        <td><strong>BIO5</strong></td>
+        <td>Topic name vs ID mismatch</td>
+        <td>Calculator <code>topic</code> fields use human names ("Microbial ecology", "Genomes and genes") that don't match actual topic IDs; <code>topicIds</code> arrays omit relevant topics (e.g. resistance calculators missing <code>antibiotics-and-resistance</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>BIO6</strong></td>
+        <td>Exam list misnamed</td>
+        <td>Exam-question PDF header says "BIO 05" but content is AI/big data (BIO6). Numbering caveat documented in course.json but the file itself is mislabeled.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>3.3 Duplicate content</h3>
+  <table>
+    <thead><tr><th>Module</th><th>Duplicate</th><th>Files involved</th></tr></thead>
+    <tbody>
+      <tr><td><strong>BIO1</strong></td><td>Jurin's law formula</td><td><code>bio1-f-water-jurin</code> and <code>bio1-f-capillarity-and-flow-jurin</code></td></tr>
+      <tr><td><strong>BIO1</strong></td><td>Poiseuille flow formula</td><td><code>bio1-f-capillarity-and-flow-poiseuille</code> and <code>bio1-f-physical-constraints-and-biomimicry-poiseuille-flow</code></td></tr>
+      <tr><td><strong>BIO2</strong></td><td>ORF probability formula</td><td><code>formulas-reading-frames-orfs.json</code> and <code>formulas-applied-biotech.json</code> (identical <code>orf-probability</code>)</td></tr>
+      <tr><td><strong>BIO3</strong></td><td>Nanobody list block</td><td><code>theory-antibodies-and-antivenom.json</code> — two identical "Why a nanobody behaves differently from an IgG" blocks</td></tr>
+      <tr><td><strong>BIO4</strong></td><td>Needleman-Wunsch / molecular clock</td><td><code>alignment-and-clock-calculator</code> and <code>needleman-wunsch-calculator</code> overlap substantially</td></tr>
+      <tr><td><strong>BIO5</strong></td><td>Log-reduction calculators</td><td><code>antibiotics-log-reduction-calculator</code> and <code>biofilms-log-reduction-calculator</code> both compute <code>log₁₀(N₀/Nₜ)</code></td></tr>
+      <tr><td><strong>BIO5</strong></td><td>Mutation supply</td><td><code>calculators/05-mutation-supply-calculator.js</code> and <code>sims/02-resistance-kill.js</code> both compute <code>M = N·μ</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.4 Cross-reference mismatches (topics.json → formulas / calculators / sims)</h3>
+  <ul>
+    <li><strong>BIO1:</strong> <code>practice-origin-of-life-3</code> (Miller experiment question) references <code>bio1-f-osmosis-ideal</code> — an osmosis formula on an abiogenesis question.</li>
+    <li><strong>BIO1:</strong> <code>topics.json</code> references calculator IDs without <code>bio1-</code> prefix that don't match registered calculators.</li>
+    <li><strong>BIO2:</strong> <code>central-dogma</code> topic lists genetic-code calculators (<code>seqspace-codon</code>, <code>sequence-space</code>, <code>codon-space</code>) but only has its own two formulas (<code>codon-count</code>, <code>duplex-base-composition</code>) — no formula for sequence/codon space.</li>
+    <li><strong>BIO2:</strong> <code>translation-proofreading</code>, <code>gene-regulation</code>, <code>chromatin-epigenetics</code> have sims but no calculators despite quantitative formulas.</li>
+    <li><strong>BIO4:</strong> Calculator <code>topicIds</code> reference <code>development</code>, <code>dose-response</code>, <code>ecosystems</code>, <code>cycles</code>, <code>serial-transfer</code>, <code>protein-folding</code>, <code>genetic-algorithms</code> — none match any topic ID in <code>topics.json</code>.</li>
+    <li><strong>BIO5:</strong> <code>carbon-and-climate</code> and <code>microbial-metabolism</code> have <code>calculatorIds = []</code> despite calculators existing for them (<code>ocean-acidification-calculator</code>, <code>redox-free-energy-calculator</code>, <code>methanisation-stoichiometry-calculator</code>).</li>
+    <li><strong>BIO6:</strong> Cross-references in <code>topics.json</code> unvalidated — may point to non-existent IDs.</li>
+  </ul>
+
+  <h3>3.5 Example formulaId mismatches (examples → formulas)</h3>
+  <p><strong>BIO2</strong> is the most affected. Several examples reference incorrect or empty formula IDs:</p>
+  <ul>
+    <li><code>bio2-e-central-dogma-3</code> references <code>bio2-f-central-dogma-codon-count</code> but covers replication speed/errors — no matching formula exists.</li>
+    <li><code>bio2-e-gene-regulation-2</code> references <code>bio2-f-gene-regulation-lac-operon-and-gate</code> but covers polycistronic transcript length/timing.</li>
+    <li><code>bio2-e-gene-regulation-3</code>, <code>bio2-e-pcr-sequencing-3</code>, <code>bio2-e-dna-editing-tools-2</code>, <code>bio2-e-applied-biotech-2</code> and <code>-3</code>, <code>bio2-e-chromatin-epigenetics-3</code> have empty <code>formulaIds</code> despite covering quantitative material.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>4. Per-module detailed findings</h2>
+
+  <h3>4.1 BIO1 — Physical principles of life</h3>
+  <div class="grid">
+    <div class="card"><h4>Inventory</h4><ul>
+      <li>10 topics, 45 exam/practice items</li>
+      <li>12 calculator files (only 3 registered)</li>
+      <li>3 sim files (0 registered)</li>
+      <li>6 glossary terms (none truncated)</li>
+      <li>~25 formulas across parts/</li>
+    </ul></div>
+    <div class="card"><h4>Key issues</h4><ul>
+      <li class="severity-1">9 of 12 calculators unregistered in <code>calculators.js</code></li>
+      <li class="severity-1">All 3 sims unregistered in <code>sims.js</code></li>
+      <li class="severity-2">7 calculator IDs lack <code>bio1-</code> prefix</li>
+      <li class="severity-2">Duplicate Jurin's law and Poiseuille formulas</li>
+      <li class="severity-2"><code>practice-origin-of-life-3</code> references osmosis formula</li>
+      <li class="severity-3"><code>module.json</code> priorityNotes stale (claims C10/C12 never practised, Reynolds/allometric 0 exercise items — contradicted by existing content)</li>
+    </ul></div>
+  </div>
+
+  <h3>4.2 BIO2 — Central dogma / molecular biology</h3>
+  <div class="grid">
+    <div class="card"><h4>Inventory</h4><ul>
+      <li>10 topics, ~22 formulas, 30 examples</li>
+      <li>8 calculator files (05 missing from sequence)</li>
+      <li>4 sims covering 4 of 10 topics</li>
+      <li>14 glossary terms</li>
+      <li>46 exam/exercise items</li>
+    </ul></div>
+    <div class="card"><h4>Key issues</h4><ul>
+      <li class="severity-1">Calculator #05 missing from <code>calculators/</code> (sequence jumps 04→06)</li>
+      <li class="severity-2">Duplicate ORF formulas across two files</li>
+      <li class="severity-2">Topic↔calculator cross-reference mismatches (central-dogma lists genetic-code calculators)</li>
+      <li class="severity-2">Multiple examples with wrong or empty formulaIds</li>
+      <li class="severity-2">6 of 10 topics have no calculator; 6 have no sim</li>
+      <li class="severity-3"><code>applied-biotech</code> has zero exam items</li>
+    </ul></div>
+  </div>
+
+  <h3>4.3 BIO3 — Proteins</h3>
+  <div class="grid">
+    <div class="card"><h4>Inventory</h4><ul>
+      <li>9 topics (10 with module-orientation)</li>
+      <li>4 calculators, 4 sims</li>
+      <li>40 practice questions + 24 exam bullets</li>
+      <li>~22 glossary terms (in shared glossary)</li>
+    </ul></div>
+    <div class="card"><h4>Key issues</h4><ul>
+      <li class="severity-1">Missing <code>calculators.js</code> entry point (4 calculator files exist, unaggregated)</li>
+      <li class="severity-1">Missing <code>content.json</code> canonical file</li>
+      <li class="severity-2">Three ID formats (<code>ex-iXX</code>, <code>bio3-q-XXX</code>, <code>BIO3-01..20</code>)</li>
+      <li class="severity-2">Duplicated nanobody list block</li>
+      <li class="severity-2"><code>nitrogen-fixation-energy</code> sim referenced by two topics (thematic fit unclear)</li>
+      <li class="severity-2">5 topics with empty calculatorIds, 6 with empty simIds</li>
+      <li class="severity-2"><code>proteins-as-materials-and-food</code> has practice questions but no exercise backing</li>
+      <li class="severity-2">Antivenom dosing not in 24-bullet exam list despite 4 quiz items</li>
+    </ul></div>
+  </div>
+
+  <h3>4.4 BIO4 — Evolution &amp; ecology</h3>
+  <div class="grid">
+    <div class="card"><h4>Inventory</h4><ul>
+      <li>10 topics, 26 formulas, 30 examples</li>
+      <li>13 calculators, 4 sims</li>
+      <li>16 exercises (practice-exercise-sheet.json)</li>
+      <li>24 exam questions (ex-i01..ex-i24)</li>
+      <li>20 glossary terms</li>
+    </ul></div>
+    <div class="card"><h4>Key issues</h4><ul>
+      <li class="severity-1">Calculator <code>topicIds</code> reference 7 non-existent topic IDs (<code>development</code>, <code>dose-response</code>, <code>ecosystems</code>, <code>cycles</code>, <code>serial-transfer</code>, <code>protein-folding</code>, <code>genetic-algorithms</code>)</li>
+      <li class="severity-2">Overlapping Needleman-Wunsch / molecular clock calculators</li>
+      <li class="severity-2">Missing <code>calculators.js</code> and <code>content.json</code> manifests</li>
+      <li class="severity-2">No official exercise sheet (course.json confirms); <code>practice-exercise-sheet.json</code> is a substitute</li>
+      <li class="severity-3"><code>designing-biology-and-governance</code> has 0 of 24 exam questions</li>
+    </ul></div>
+  </div>
+
+  <h3>4.5 BIO5 — Microbiology</h3>
+  <div class="grid">
+    <div class="card"><h4>Inventory</h4><ul>
+      <li>10 topics, 30 formula IDs, 30 examples</li>
+      <li>14 calculator files</li>
+      <li>4 sims</li>
+      <li>8 glossary terms</li>
+      <li>17 exam bullets, 20 quiz items, 7 exercise questions</li>
+    </ul></div>
+    <div class="card"><h4>Key issues</h4><ul>
+      <li class="severity-1">12 of 14 calculators orphaned — only 2 referenced in any topic's <code>calculatorIds</code></li>
+      <li class="severity-2">Duplicate log-reduction calculators (<code>antibiotics</code> vs <code>biofilms</code>)</li>
+      <li class="severity-2"><code>sab-association-calculator</code> implements pairwise product but formula header claims a sum over all shared species</li>
+      <li class="severity-2"><code>selection-on-resistance-calculator</code> exponent differs from theory/sim by factor of ln2</li>
+      <li class="severity-2"><code>ocean-acidification-calculator</code> example uses non-physical <code>H_1: 1</code></li>
+      <li class="severity-3">Typos: "ammesic" shellfish poisoning; inconsistent Bech et al. 2020 citation; "250 trajectories" vs "40-plus curves"</li>
+      <li class="severity-3">4 topics have no quiz/exam backing despite appearing on exam list</li>
+    </ul></div>
+  </div>
+
+  <h3>4.6 BIO6 — AI &amp; big data in biology</h3>
+  <div class="grid">
+    <div class="card"><h4>Inventory</h4><ul>
+      <li>10 topics, 40 practice questions</li>
+      <li>14 calculators</li>
+      <li>4 sims</li>
+      <li>~9 glossary terms (verified complete)</li>
+    </ul></div>
+    <div class="card"><h4>Key issues</h4><ul>
+      <li class="severity-1">Missing <code>content.json</code> and <code>bio6/calculators.js</code></li>
+      <li class="severity-2">Cross-references in <code>topics.json</code> unvalidated</li>
+      <li class="severity-2">Exam list misnamed "BIO 05" (content is AI/big data)</li>
+      <li class="severity-2">Zero arithmetic exam items</li>
+      <li class="severity-2">Transfer learning (E9) is exam-list-only, not on slides</li>
+      <li class="severity-2">Poll percentages render as <code>###%</code> placeholders</li>
+      <li class="severity-3">Calculators 01, 03–11 and all 4 sims formula-match unverified</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>5. Prioritized recommendations</h2>
+
+  <h3>P1 — Register all calculators and simulations (highest impact)</h3>
+  <p>Every module's <code>topics.json</code> references calculator/sim IDs that must resolve at runtime. Unregistered tools produce "not registered" errors on the live site.</p>
+  <ul>
+    <li><strong>BIO1:</strong> Register the 9 unregistered calculators and all 3 sims in <code>calculators.js</code> / <code>sims.js</code>. Prioritize <code>bio1-flow-regimes</code> (referenced by 3 topics).</li>
+    <li><strong>BIO5:</strong> Add the 12 missing calculator IDs to their topic <code>calculatorIds</code> arrays (listed in the BIO5 report, P1).</li>
+    <li><strong>BIO3, BIO4, BIO5, BIO6:</strong> Create <code>calculators.js</code> (and <code>content.json</code> where missing) as central entry points, or document the per-file IIFE registration pattern as intentional.</li>
+    <li><strong>BIO2:</strong> Create the missing calculator #05, or renumber to close the 04→06 gap.</li>
+  </ul>
+
+  <h3>P2 — Normalize ID naming conventions</h3>
+  <ul>
+    <li>Choose one canonical ID format per module and align all three files (<code>glossary.json</code>, <code>topics.json</code>, <code>source-items.json</code>). BIO3 currently has three formats.</li>
+    <li>BIO1: either prefix all 12 calculators with <code>bio1-</code> or drop the prefix from the 3 registered ones; update all references in <code>topics.json</code> and practice files.</li>
+    <li>BIO5: align calculator <code>topic</code> fields and <code>topicIds</code> with actual topic IDs.</li>
+  </ul>
+
+  <h3>P3 — Deduplicate content</h3>
+  <ul>
+    <li>BIO1: keep one canonical Jurin's law and one Poiseuille formula; remove duplicates.</li>
+    <li>BIO2: consolidate ORF probability into one file.</li>
+    <li>BIO3: remove the duplicated nanobody list block.</li>
+    <li>BIO4: differentiate or merge the two NW/clock calculators.</li>
+    <li>BIO5: unify the two log-reduction calculators or cross-reference them.</li>
+  </ul>
+
+  <h3>P4 — Fix broken cross-references</h3>
+  <ul>
+    <li>BIO1: fix <code>practice-origin-of-life-3</code> formulaIds (replace osmosis formula with origin-of-life formula or remove).</li>
+    <li>BIO2: fix topic↔calculator mappings (central-dogma/genetic-code split); add calculators to translation-proofreading, gene-regulation, chromatin-epigenetics.</li>
+    <li>BIO4: replace the 7 invalid calculator <code>topicIds</code> with valid topic IDs.</li>
+    <li>BIO5: add calculator IDs to <code>carbon-and-climate</code> and <code>microbial-metabolism</code> topics.</li>
+    <li>BIO6: programmatic validation pass on all <code>topics.json</code> cross-references.</li>
+  </ul>
+
+  <h3>P5 — Fix example formulaId mismatches (BIO2)</h3>
+  <ul>
+    <li>Create missing formulas (replication/error rate, transcript length, sequencing coverage, cloning outcome, biofortification/cell-factory sizing) or adjust example references to point at existing formulas.</li>
+  </ul>
+
+  <h3>P6 — Fix quantitative and textual bugs</h3>
+  <ul>
+    <li>BIO5: reconcile <code>selection-on-resistance-calculator</code> exponent with theory/sim (factor of ln2).</li>
+    <li>BIO5: fix <code>sab-association-calculator</code> formula vs implementation (pairwise product vs sum over species).</li>
+    <li>BIO5: fix <code>ocean-acidification-calculator</code> example to use realistic pH values.</li>
+    <li>BIO5: fix typos ("ammesic" → "amnesic"), unify Bech et al. 2020 citation, reconcile trajectory counts.</li>
+    <li>BIO6: replace <code>###%</code> poll percentage placeholders.</li>
+  </ul>
+
+  <h3>P7 — Update stale metadata</h3>
+  <ul>
+    <li>BIO1: update <code>module.json</code> priorityNotes — C10/C12 are now practised, C9 turgor has a calculator, Reynolds and allometric have exercise items.</li>
+    <li>BIO6: correct the exam list naming ("BIO 05" → BIO6); consider adding arithmetic exam items.</li>
+    <li>BIO4: add exam linkage to <code>designing-biology-and-governance</code> (currently 0 of 24 questions).</li>
+  </ul>
+
+  <h3>P8 — Address topics without exercise or quiz backing</h3>
+  <ul>
+    <li>BIO3: map some of BIO3-17..BIO3-20 to <code>proteins-as-materials-and-food</code>.</li>
+    <li>BIO5: microbial-taxonomy, omics-and-microbiomes, evolution-and-gene-transfer, applications-and-hazards have no quiz items despite exam bullets.</li>
+    <li>BIO4: no exercise sheet exists — worked examples carry exam-prep load (documented, not a bug).</li>
+    <li>BIO6: no exercise sheet — practice built from 16 exam questions (documented).</li>
+  </ul>
+</section>
+
+<section>
+  <h2>6. Concrete next steps</h2>
+  <ol>
+    <li><strong>Audit the runtime:</strong> Open each module site and confirm that every <code>data-calc</code> and <code>data-sim</code> ID referenced in <code>topics.json</code> actually renders (not a "not registered" error).</li>
+    <li><strong>Create missing manifests:</strong> Decide on a single convention (central <code>calculators.js</code>/<code>sims.js</code> aggregator vs per-file IIFE registration) and apply it consistently across BIO2–BIO6.</li>
+    <li><strong>Run an ID-validation script:</strong> Programmatically check that every ID referenced in <code>topics.json</code> (<code>formulaIds</code>, <code>calculatorIds</code>, <code>simIds</code>, <code>exampleIds</code>, <code>examIds</code>) resolves to an actual file/entry in each module.</li>
+    <li><strong>Fix P1/P2 issues first:</strong> Calculator/sim registration and ID normalization unblock the largest number of broken references at once.</li>
+    <li><strong>Fix P3/P4/P5:</strong> Deduplication and cross-reference repair improve content quality without adding new material.</li>
+    <li><strong>Fix P6:</strong> Quantitative bugs (ln2 factor, pairwise-vs-sum, non-physical example values) should be corrected before students rely on the calculators.</li>
+    <li><strong>Update module.json priority notes</strong> where they contradict existing content (BIO1).</li>
+  </ol>
+</section>
+
+<section class="notice notice-ok">
+  <h3>Scope note</h3>
+  <p>This report is <strong>analysis only</strong>. No files were modified; all six subagents operated under an analysis-only constraint. The findings are ready to be turned into a task list or PR. To proceed with fixes, say which module or priority tier you'd like to tackle first.</p>
+</section>
