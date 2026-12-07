@@ -7,7 +7,7 @@
     id: 'ga-selection-mutation-calculator',
     name: 'GA selection and mutation',
     topic: 'Evolutionary algorithms',
-    topicIds: ['genetic-algorithms'],
+    topicIds: ['laboratory-evolution'],
     description:
       'Computes the selection probability of an individual, P(x_i) = f(x_i)/Σf(x_j), and the per-gene mutation probability, p_mut = n_mut/N_genes. Solves for selection probability, fitness, total fitness, mutation probability, mutation count, or gene count.',
     variables: {
