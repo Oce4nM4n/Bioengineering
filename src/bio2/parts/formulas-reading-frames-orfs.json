@@ -1,0 +1,97 @@
+{
+"formulas": [
+{
+"id": "bio2-f-reading-frames-orfs-orf-probability",
+"name": "Chance of an ORF, and expected chance ORFs in a genome",
+"priority": "high",
+"latex": "P(n) = \\frac{1}{64}\\left(\\frac{61}{64}\\right)^{n-1}\\frac{3}{64}, \\qquad E = 2\\,L_{\\text{genome}}\\,P(n)",
+"summary": "Chance a codon position starts an ORF of n amino acids (ATG, n-1 internal non-stops, stop), and how many such chance ORFs a genome holds.",
+"variables": [
+{"symbol": "P(n)", "name": "probability of an ORF of n residues at one position", "unit": "1", "description": "Codons must be ATG, then n-1 non-stops, then a stop."},
+{"symbol": "n", "name": "protein length of the ORF", "unit": "molecules", "description": "Amino acids translated; the stop adds none."},
+{"symbol": "1", "name": "start codons", "unit": "1", "description": "Only ATG starts, so the first codon has probability 1/64."},
+{"symbol": "3", "name": "stop codons", "unit": "1", "description": "TAA, TAG, TGA (UAA, UAG, UGA in RNA) end translation."},
+{"symbol": "61", "name": "non-stop codons", "unit": "1", "description": "64 - 3 = 61; each internal codon avoids a stop with probability 61/64."},
+{"symbol": "64", "name": "codons in the genetic code", "unit": "1", "description": "4^3 = 64 triplets over A, T, G, C."},
+{"symbol": "E", "name": "expected number of chance ORFs in the genome", "unit": "1", "description": "ORFs of that length in the random genome; far below 1 means essentially none."},
+{"symbol": "L_{\\text{genome}}", "name": "genome length", "unit": "molecules", "description": "Base pairs; each is one unit of sequence and one possible start position."},
+{"symbol": "2", "name": "strands searched", "unit": "1", "description": "DNA is double stranded and genes run either way, so each base pair offers two chances."}
+],
+"whenToUse": "Chance that an ORF, hence a gene, appears in random DNA; ORF length given and probability asked; or how many chance ORFs a genome holds (Q2a-2c).",
+"recognise": ["'by chance' or 'random sequence'", "'ORF of 90 nucleotides, i.e. 30 amino acids'", "'typical protein length, 300 amino acids'", "'how many ORFs in a genome', factor of 2 for two strands"],
+"rearrangements": [
+{"for": "n", "latex": "n = 1 + \\frac{\\ln\\left(P \\cdot 64^{2}/3\\right)}{\\ln\\left(61/64\\right)}", "note": "Invert to find the ORF length matching a given probability."},
+{"for": "L_{\\text{genome}}", "latex": "L_{\\text{genome}} = \\frac{E}{2\\,P(n)}", "note": "Genome length needed for E chance ORFs; set E = 1 for the smallest genome likely to hold one."},
+{"for": "n_{\\min}", "latex": "n_{\\min} = 1 + \\frac{\\ln\\left(\\frac{1}{2\\,L_{\\text{genome}}} \\cdot 64^{2}/3\\right)}{\\ln\\left(61/64\\right)}", "note": "Shortest ORF unlikely (E < 1) to occur by chance in a genome of that size."}
+],
+"assumptions": [
+"Bases drawn independently and uniformly from A, T, G, C, so all 64 codons are equally likely.",
+"Standard code: 64 codons, 3 stops (TAA, TAG, TGA), one start (ATG); introns ignored, so an ORF is a contiguous stretch.",
+"An ORF may start anywhere and both strands are searched (factor of 2); edge effects ignored and overlapping ORFs counted independently."
+],
+"workedExample": {
+"question": "A random DNA sequence is read in one reading frame. What is the chance that a given position starts an ORF of 90 nucleotides (30 amino acids), and of a typical 300-residue protein, and how many of each would a 4-million-base-pair bacterial genome contain by chance?",
+"steps": [
+"Start codon 1 of 64: p = 0.0156; stop codon 3 of 64: p = 0.046875; an internal codon avoids a stop with 61/64 = 0.953125.",
+"30 amino acids means 29 internal codons (the start gives Met, the stop is not translated): P(30) = (1/64)(0.953125)^29(3/64) = 0.015625 x 0.2485 x 0.046875 = 1.82 x 10^-4.",
+"300 residues give 299 internal codons: (0.953125)^299 = 5.83 x 10^-7, so P(300) = 0.015625 x 5.83 x 10^-7 x 0.046875 = 4.27 x 10^-10.",
+"Positions to try in a 4 Mbp genome, both strands: 2 x 4 x 10^6 = 8 x 10^6.",
+"E(30 aa) = 8 x 10^6 x 1.82 x 10^-4 = 1.46 x 10^3; E(300 aa) = 8 x 10^6 x 4.27 x 10^-10 = 3.4 x 10^-3."
+],
+"answer": "P(ORF of 30 aa) = 1.8 x 10^-4 (about 1 in 5 500); P(ORF of 300 aa) = 4.3 x 10^-10 (about 1 in 2.3 x 10^9). The genome holds about 1.5 x 10^3 chance ORFs of 30 aa but only 3 x 10^-3 of 300 aa, so every long ORF found in a genome is real."
+},
+"commonMistakes": [
+"Counting the stop inside the ORF: a 90-nt ORF is 30 codons of protein plus the stop, so there are 29 internal codons, not 30 (using 30 makes the answer 0.953x too small).",
+"Using 3/64 instead of 61/64 for the internal codons - 3/64 is the probability of a stop.",
+"Forgetting the final 3/64 factor for the terminating stop codon, or writing the exponent as n instead of n-1.",
+"Forgetting the factor of 2 for the two strands (halves E), or multiplying E by the ORF length: E counts start positions, so there are L_genome of them."
+],
+"topicIds": ["reading-frames-orfs"]
+},
+{
+"id": "bio2-f-reading-frames-orfs-orf-length-and-frames",
+"name": "Finding an ORF: amino-acid count, ORF length, six frames",
+"priority": "high",
+"latex": "n = \\frac{j - i}{3}, \\qquad L_{\\text{ORF}} = 3(n+1), \\qquad N_{\\text{frames}} = 6",
+"summary": "Turns the positions of a start codon and the first in-frame stop codon into the protein length and the ORF nucleotide length, and counts the reading frames of a dsDNA molecule.",
+"variables": [
+{"symbol": "n", "name": "length of the translated protein", "unit": "molecules", "description": "Amino acids encoded; the stop codon is not translated and adds none."},
+{"symbol": "i", "name": "position of the start codon ATG", "unit": "1", "description": "Index of the first base of the ATG from the 5' end of the strand read."},
+{"symbol": "j", "name": "position of the first in-frame stop codon", "unit": "1", "description": "Index of the first base of the stop codon ending the ORF; j - i must be a multiple of 3."},
+{"symbol": "L_{\\text{ORF}}", "name": "length of the ORF", "unit": "molecules", "description": "Nucleotides from the start codon through the stop codon, inclusive."},
+{"symbol": "N_{\\text{frames}}", "name": "reading frames in a dsDNA molecule", "unit": "1", "description": "Three per strand (offsets 0, 1, 2) and two strands, so six to search."},
+{"symbol": "3", "name": "codon length", "unit": "molecules", "description": "Nucleotides per codon; converts a codon count into a nucleotide length."}
+],
+"whenToUse": "Given a printed DNA sequence and asked to find the ORF(s), which triplets are in frame, and the protein length in amino acids (Q2d).",
+"recognise": ["'find the ORF' or 'if the longest one were translated, how many amino acids'", "'find each ATG, then read forward in steps of three'", "'3 reading frames per strand, 6 in total'"],
+"rearrangements": [
+{"for": "n", "latex": "n = \\frac{L_{\\text{ORF}} - 3}{3}", "note": "Amino acids when the ORF length including the in-frame stop is known, e.g. 93 nt gives 30 aa."},
+{"for": "i", "latex": "i = j - 3n", "note": "Where the ATG must start if the ORF encodes n amino acids and ends with a stop beginning at j."},
+{"for": "N_{\\text{frames}}", "latex": "N_{\\text{frames}} = 3", "note": "Frames in a single strand or an mRNA; the second factor of 2 comes from the reverse complement of the other strand."}
+],
+"assumptions": [
+"Start and stop codon lie in the same reading frame, so their positions differ by a multiple of 3.",
+"No introns (the exercise sheet says to ignore them), so the ORF is contiguous DNA; the strand is read 5'->3' as printed, reverse complement for the other strand.",
+"Every ATG can start an ORF, so all are checked and the longest is taken."
+],
+"workedExample": {
+"question": "A 108-nt DNA sequence contains one or more ORFs: TTGTATGAGTGTGTCTACCGCAAGAGGTCCTGATGTC / GTTTCTCCGGGTTCATTAACGGAGTTTGAGGGTTCCAAAT / CTCGTCACAGTGAAAGTAAGTAGGTACTTTA (slashes separate the three printed lines). Starting from each ATG, how many amino acids does the longest ORF encode?",
+"steps": [
+"Join the three printed lines into one 108-nt sequence; the first ATG starts at position i = 5 and a second at i = 33.",
+"From i = 5 read in triplets: ATG AGT GTG TCT ACC GCA AGA GGT CCT GAT GTC GTT TCT CCG GGT TCA TTA ACG GAG TTT GAG GGT TCC AAA TCT CGT CAC AGT GAA AGT AAG, then TAG at position j = 98.",
+"n = (98 - 5)/3 = 31 amino acids, and L_ORF = 3 x (31 + 1) = 96 nt (positions 5-100).",
+"From i = 33: ATG TCG TTT CTC CGG GTT CAT, then TAA at j = 54, so n = (54 - 33)/3 = 7 amino acids; the longer ORF is the one from position 5."
+],
+"answer": "31 amino acids (the ORF from the ATG at position 5 to the TAG at positions 98-100; the ORF from the ATG at position 33 gives only 7)."
+},
+"commonMistakes": [
+"Reading the printed sequence line by line instead of joining the lines - the ORF runs across the line breaks.",
+"Counting the stop codon as an amino acid, or counting nucleotides instead of amino acids.",
+"Starting at the first ATG only and stopping there; every ATG can start an ORF, so find them all and take the longest.",
+"Calling a triplet a stop without checking it lies in the start codon's frame - an out-of-frame TAA is just three bases.",
+"Searching only the printed strand; a dsDNA molecule has six frames, including the reverse complement."
+],
+"topicIds": ["reading-frames-orfs"]
+}
+]
+}

@@ -1,0 +1,95 @@
+{
+  "theory": [
+    {
+      "topicId": "chromatin-epigenetics",
+      "title": "Chromatin, DNA compaction and epigenetics",
+      "blocks": [
+        {
+          "type": "p",
+          "html": "One human cell carries about 2 m of DNA, but its nucleus is only 5 µm across (the question printed on the polyelectrolyte slide). DNA is not a neutral thread — every nucleotide adds one negatively charged phosphate to the backbone, so duplex DNA is a polyelectrolyte with a large negative charge. In dilute salt the strands repel and the chain swells into an expanded coil; the AFM images of λ-DNA (48,000 bp, 250 nm scale bar) show that spaghetti-like tangle. The nucleus answers with one move, opposite in sign to the DNA."
+        },
+        {
+          "type": "equation",
+          "latex": "C = \\frac{L_{\\mathrm{DNA}}}{d_{\\mathrm{nucleus}}} = \\frac{2\\ \\mathrm{m}}{5\\ \\mu\\mathrm{m}} = 4 \\times 10^{5}",
+          "caption": "Length reduction needed: 2 m of DNA per human cell, a 5 µm nucleus (BIO2 'DNA is a polyelectrolyte')."
+        },
+        {
+          "type": "p",
+          "html": "The move is histone protein: strongly positively charged (lysine, arginine), so electrostatically attracted to the DNA backbone. The attraction neutralizes much of the negative charge and ties the DNA into an ordered structure. The smallest unit is the nucleosome — a histone octamer with about 1.7 turns of DNA wound around it and a flexible histone tail projecting from the core. The slide draws seven beads on a string: level one only, with fibre, loops and the condensed chromosome adding the rest."
+        },
+        {
+          "type": "figure",
+          "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 110\" width=\"100%\" role=\"img\" aria-label=\"Nucleosomes on a string\"><path d=\"M8,55Q24,22 40,55T72,55T104,55T136,55T168,55T200,55T232,55T264,55\" fill=\"none\" stroke=\"#3f6fd8\" stroke-width=\"5\" stroke-linecap=\"round\"/><g fill=\"#b8308c\"><circle cx=\"56\" cy=\"55\" r=\"20\"/><circle cx=\"120\" cy=\"55\" r=\"20\"/><circle cx=\"184\" cy=\"55\" r=\"20\"/><circle cx=\"248\" cy=\"55\" r=\"20\"/></g><path d=\"M36,55A20,10 0 0 1 76,55M100,55A20,10 0 0 1 140,55M164,55A20,10 0 0 1 204,55M228,55A20,10 0 0 1 268,55\" fill=\"none\" stroke=\"#3f6fd8\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M120,35V20L132,14\" fill=\"none\" stroke=\"#7a2f6d\" stroke-width=\"4\"/><g font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2d3d\"><text x=\"136\" y=\"12\">Histone tail</text><text x=\"236\" y=\"96\">Nucleosome</text></g></svg>",
+          "caption": "Schematic of the slide's 'beads on a string' (its cartoon shows seven beads): histone octamers (magenta) wrapped by DNA (blue) with a histone tail, about 1.7 turns of DNA per core."
+        },
+        {
+          "type": "table",
+          "head": ["Property", "Euchromatin", "Heterochromatin"],
+          "rows": [
+            ["Electron micrograph", "pale, dispersed region", "very dark condensed clumps"],
+            ["DNA accessibility", "accessible to polymerase and transcription factors", "buried and largely inaccessible"],
+            ["Transcription", "active genes", "largely silenced"],
+            ["Marks (epigenetics slide)", "H3K4me3 (activating)", "H3K27me3 (repressive)"]
+          ],
+          "caption": "The two chromatin states seen in the nuclear electron micrograph (BIO2 'Chromatin' slide)."
+        },
+        {
+          "type": "list",
+          "title": "The marks on the epigenetics slide",
+          "items": [
+            "DNA methylation — a DNA methylase adds methyl groups to the DNA (panel b: red methyl marks on blue chromatin blocks); generally repressive, blocking base-pair recognition and recruiting silencing proteins.",
+            "Covalent histone modification — a mark is added to a histone tail and can be moved between tails (panel c: red lollipop marks, movement arrow).",
+            "Histone acetylation — HAT transfers an acetyl group from acetyl-CoA onto the tail; HDAC removes it again, reversibly (right panel a).",
+            "Tail repositioning — which tail is exposed decides which mark is read: H3K27me3 repressive, H3K4me3 activating (right panel b)."
+          ]
+        },
+        {
+          "type": "equation",
+          "latex": "\\text{Histone} + \\text{Acetyl-CoA} \\xrightarrow{\\mathrm{HAT}} \\text{Acetylated histone} \\xrightarrow{\\mathrm{HDAC}} \\text{Deacetylated histone} + \\text{NAD}^{+} + \\text{Acetyl-CoA}",
+          "caption": "The reversible acetylation scheme: Acetyl-CoA feeds HAT; NAD+ and acetyl-CoA leave the HDAC step."
+        },
+        {
+          "type": "p",
+          "html": "Why does an acetyl group switch a gene on? Because the compaction above was electrostatic. A lysine on a histone tail carries a positive charge, and that charge helps hold the negatively charged DNA against the core. Acetylation replaces the −NH₃⁺ group with a neutral amide: the tail loses its positive charge, the pull on the backbone weakens, the nucleosome loosens, and DNA becomes accessible to RNA polymerase and transcription factors. HDAC puts the charge back and the region re-compacts."
+        },
+        {
+          "type": "note",
+          "title": "Key idea",
+          "variant": "key",
+          "html": "Epigenetics = a change in gene expression with no change in the DNA sequence. Compaction is an electrostatic problem — negative DNA packaged by positive histones — and methylation and acetylation change that electrostatic state on purpose."
+        },
+        {
+          "type": "note",
+          "title": "Classic mistakes",
+          "variant": "mistake",
+          "html": "<strong>Sign swap</strong>: DNA is negative, histones positive — option 1 of the in-class poll ('positively charged DNA ... negatively charged histone proteins') is the trap, option 2 is right. <strong>Wrong force</strong>: the hydrophobic effect and salt screening do not drive nucleosome formation; charge–charge attraction does. <strong>Wrong direction</strong>: acetylation loosens chromatin; heterochromatin is the dense, silent form. <strong>Wrong level</strong>: epigenetic marks change expression, not sequence."
+        },
+        {
+          "type": "note",
+          "title": "What the examiner asks",
+          "variant": "exam",
+          "html": "Q4 asks how DNA is compacted to fit the nucleus, Q15 asks about the epigenetic modifications, exercise B13 asks for the factor by which packing DNA into a 10 µm nucleus raises the density. A complete answer names the charges (negative DNA, positive histones), the structure that results (nucleosome: a histone octamer with ~1.7 turns of DNA and an exposed tail), the two chromatin states, and the marks (methylation by DNA methylase; HAT/HDAC acetylation of lysine tails; H3K27me3 repressive vs H3K4me3 activating) with the electrostatic reason why acetylation opens chromatin."
+        },
+        {
+          "type": "details",
+          "title": "Deeper: the charge on the DNA, and the levels of folding",
+          "html": "From the slide's 2 m of DNA per human cell and the exercise's 6.3 billion base pairs, one base pair occupies (2 m / 6.3×10⁹ bp ≈ 0.32 nm) along the helix, so each carries one phosphate charge every ~0.32 nm — a linear charge density (σ = e / 0.32 nm ≈ 5×10⁻¹⁰ C m⁻¹), about 1 nC per human cell. Compaction cancels that line charge with positive histones, but only partially and locally, so the fibre stays wider than the 2 nm duplex: the nucleosome buys a modest factor, the rest comes from the higher levels of folding (fibre → loops → domains → chromosome)."
+        },
+        {
+          "type": "equation",
+          "latex": "\\left(\\frac{50\\ \\mu\\mathrm{m}}{10\\ \\mu\\mathrm{m}}\\right)^{3} = 5^{3} = 125",
+          "caption": "Packing the genome into a 10 µm nucleus instead of a 50 µm cell raises the information density 125-fold (volumes scale as the cube of the diameter; exercise item B13)."
+        },
+        {
+          "type": "quote",
+          "html": "How can 2 m of human DNA be squeezed into a nucleus of 5 µm diameter?",
+          "cite": "BIO2 lecture slide, 'DNA is a polyelectrolyte'"
+        },
+        {
+          "type": "p",
+          "html": "Two links tie this topic to the module. The central-dogma topic before it supplied the machinery — DNA, RNA polymerase, promoter, transcription — and epigenetics decides whether that machinery can reach the promoter at all; the activators and repressors of the gene-regulation topic act on a promoter the chromatin state has already made accessible or inaccessible. The information-content material later depends on compaction: it is what makes the exercise's ×125 density gain inside a 10 µm nucleus possible."
+        }
+      ]
+    }
+  ]
+}

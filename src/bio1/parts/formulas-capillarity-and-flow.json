@@ -1,0 +1,155 @@
+{
+  "formulas": [
+    {
+      "id": "bio1-f-capillarity-and-flow-jurin",
+      "name": "Jurin's law (capillary rise)",
+      "priority": "high",
+      "latex": "h = \\frac{2\\gamma\\cos\\theta}{\\rho\\, g\\, r_0}",
+      "summary": "Computes the height h to which a wetting liquid rises in a narrow capillary tube of radius r₀.",
+      "variables": [
+        {"symbol": "h", "name": "Capillary rise height", "unit": "m", "description": "Height of the liquid column above the free surface of the reservoir."},
+        {"symbol": "\\gamma", "name": "Surface tension", "unit": "N/m", "description": "Surface energy per unit area of the liquid-air interface (water 0.073 N/m)."},
+        {"symbol": "\\theta", "name": "Contact angle", "unit": "°", "description": "Angle between the liquid surface and the solid wall; below 90° the liquid wets the wall and rises."},
+        {"symbol": "\\rho", "name": "Liquid density", "unit": "kg/m³", "description": "Mass density of the liquid (water 1000 kg/m³)."},
+        {"symbol": "g", "name": "Gravitational acceleration", "unit": "m/s²", "description": "Constant gravitational field, 9.81 m/s² on Earth."},
+        {"symbol": "r_0", "name": "Capillary radius", "unit": "m", "description": "Inner radius of the tube; the rise is inversely proportional to it."}
+      ],
+      "whenToUse": "A question asks how far a liquid climbs in a narrow tube (xylem, glass capillary, wet porous material) against gravity, or what tube radius is needed to lift a liquid a given height.",
+      "recognise": [
+        "'how high / how far does the water rise' in a tube",
+        "'Jurin's law', 'capillary rise' or 'capillary action'",
+        "'what capillary radius is needed to lift water 100 m' (exercise 4a)",
+        "a water-height-versus-capillary-diameter graph (slide 66)"
+      ],
+      "rearrangements": [
+        {"for": "r_0", "latex": "r_0 = \\frac{2\\gamma\\cos\\theta}{\\rho\\, g\\, h}", "note": "Tube radius needed to lift a given height - the form exercise 4a asks for."},
+        {"for": "d", "latex": "d = \\frac{4\\gamma\\cos\\theta}{\\rho\\, g\\, h}", "note": "Same law in diameter form (d = 2r₀); diameter is what slide 66's graph plots."},
+        {"for": "\\gamma", "latex": "\\gamma = \\frac{\\rho\\, g\\, h\\, r_0}{2\\cos\\theta}", "note": "Surface tension inferred from a measured rise."}
+      ],
+      "assumptions": [
+        "Static equilibrium: the column has stopped moving and the weight of the lifted liquid balances the surface-tension pull.",
+        "The liquid wets the wall (θ < 90°, so cos θ > 0); a non-wetting liquid is pushed down instead.",
+        "The tube is narrow and circular so the meniscus curvature is set by r₀, and γ, ρ, θ are constant.",
+        "The reservoir is wide, so the rise does not lower its free surface, and the tube is uniform and vertical."
+      ],
+      "workedExample": {
+        "question": "A very hydrophilic capillary (θ = 0°) must lift water 100 m. Water has γ = 0.073 N/m, ρ = 1000 kg/m³ and g = 9.81 m/s². What tube radius is needed?",
+        "steps": [
+          "Rearrange: r₀ = 2γ cos θ / (ρ g h) = 2(0.073 N/m)(cos 0° = 1) / [(1000 kg/m³)(9.81 m/s²)(100 m)].",
+          "Numerator 2 × 0.073 = 0.146 N/m; denominator 1000 × 9.81 × 100 = 9.81 × 10⁵.",
+          "r₀ = 0.146 / (9.81 × 10⁵) = 1.49 × 10⁻⁷ m = 0.149 µm, i.e. a diameter of about 0.3 µm.",
+          "Sanity check: a tube of radius 1 µm gives h = 0.146/(1000 × 9.81 × 10⁻⁶) ≈ 15 m only, so capillarity alone cannot reach 100 m."
+        ],
+        "answer": "r₀ ≈ 1.5 × 10⁻⁷ m ≈ 0.15 µm (tube diameter ≈ 0.3 µm)"
+      },
+      "commonMistakes": [
+        "Using the diameter where the law needs the radius r₀: that halves the predicted rise (Poiseuille, by contrast, takes the diameter).",
+        "Dropping cos θ: for θ > 90° it is negative and the liquid is pushed down, not up.",
+        "Thinking the amount of liquid matters: h depends only on r₀, not on the volume present.",
+        "Believing capillarity explains 100 m redwoods: a 1 µm-radius xylem tube lifts water only ~15 m, so transpiration pull (cohesion-tension) does the rest."
+      ],
+      "topicIds": ["capillarity-and-flow"]
+    },
+    {
+      "id": "bio1-f-capillarity-and-flow-poiseuille",
+      "name": "Hagen-Poiseuille flow rate",
+      "priority": "high",
+      "latex": "Q = \\frac{\\pi\\,\\Delta p\\, d^{4}}{128\\,\\eta\\, l}",
+      "summary": "Computes the volume flow rate Q of laminar (Poiseuille) flow through a cylindrical tube driven by a pressure difference.",
+      "variables": [
+        {"symbol": "Q", "name": "Volume flow rate", "unit": "m³/s", "description": "Volume of fluid passing a cross-section per second."},
+        {"symbol": "\\pi", "name": "Circle constant", "unit": "1", "description": "Geometric constant 3.14159…, arising from the circular cross-section."},
+        {"symbol": "\\Delta p", "name": "Pressure difference", "unit": "Pa", "description": "p₁ minus p₂ along the tube; the driving force of the flow."},
+        {"symbol": "d", "name": "Tube diameter", "unit": "m", "description": "Inner diameter of the tube; enters as d⁴."},
+        {"symbol": "\\eta", "name": "Dynamic viscosity", "unit": "Pa·s", "description": "Internal friction of the fluid (water 10⁻³ Pa·s)."},
+        {"symbol": "l", "name": "Tube length", "unit": "m", "description": "Length over which the pressure drop Δp occurs."}
+      ],
+      "whenToUse": "A pressure difference drives a liquid through a tube and you need the flow rate, the mean speed, or the effect of changing diameter, length or viscosity.",
+      "recognise": [
+        "'flow rate', 'volume per second' or 'how fast does it flow' through a tube",
+        "'Poiseuille', 'Hagen-Poiseuille' or 'pressure-driven flow'",
+        "a pressure drop in Pa given per centimetre of a vessel",
+        "'how fast does blood move in a capillary' (exercise 5)",
+        "the d⁴ question: 'what happens to the flow if the radius halves?'"
+      ],
+      "rearrangements": [
+        {"for": "v", "latex": "v = \\frac{\\Delta p\\, d^{2}}{32\\,\\eta\\, l}", "note": "Mean speed v = Q/A with A = π(d/2)². The exercise sheet prints v = Δp d/(32 η l), whose units are 1/s, not a speed; the consistent form has d²."},
+        {"for": "\\Delta p", "latex": "\\Delta p = \\frac{128\\,\\eta\\, l\\, Q}{\\pi\\, d^{4}}", "note": "Pressure drop needed to drive a given flow."},
+        {"for": "d", "latex": "d = \\left(\\frac{128\\,\\eta\\, l\\, Q}{\\pi\\,\\Delta p}\\right)^{1/4}", "note": "Tube diameter required for a target flow."}
+      ],
+      "assumptions": [
+        "Laminar flow (Re ≪ 10), steady, incompressible and Newtonian fluid.",
+        "A rigid, straight, circular tube of uniform diameter with no slip at the wall.",
+        "Fully developed flow: entrance and exit effects are ignored.",
+        "Δp, η and d are constant over the length l; Δp is the total drop along l."
+      ],
+      "workedExample": {
+        "question": "Blood in a capillary of diameter d = 5 µm drops 3000 Pa over a length l = 1 cm; take η = 10⁻³ Pa·s. Find the volume flow rate Q and the mean speed v.",
+        "steps": [
+          "Q = π Δp d⁴/(128 η l) = π(3000)(5 × 10⁻⁶ m)⁴ / [128(10⁻³ Pa·s)(10⁻² m)].",
+          "d⁴ = (5 × 10⁻⁶)⁴ = 6.25 × 10⁻²² m⁴, so the numerator is π × 3000 × 6.25 × 10⁻²² = 5.89 × 10⁻¹⁸.",
+          "Denominator: 128 × 10⁻³ × 10⁻² = 1.28 × 10⁻³; Q = 5.89 × 10⁻¹⁸ / (1.28 × 10⁻³) = 4.6 × 10⁻¹⁵ m³/s.",
+          "Cross-section A = π(d/2)² = π(2.5 × 10⁻⁶)² = 1.96 × 10⁻¹¹ m²; v = Q/A = 4.6 × 10⁻¹⁵ / (1.96 × 10⁻¹¹) = 2.3 × 10⁻⁴ m/s.",
+          "Cross-check: v = Δp d²/(32 η l) = 3000 × 2.5 × 10⁻¹¹ / (32 × 10⁻³ × 10⁻²) = 2.3 × 10⁻⁴ m/s, the same value."
+        ],
+        "answer": "Q ≈ 4.6 × 10⁻¹⁵ m³/s and v ≈ 2.3 × 10⁻⁴ m/s = 0.23 mm/s (measured 0.5 mm/s)"
+      },
+      "commonMistakes": [
+        "Plugging the radius in where the formula needs the diameter d: that makes Q sixteen times too small.",
+        "Copying the exercise sheet's v = Δp d/(32 η l), which has units of 1/s; the consistent form is v = Δp d²/(32 η l).",
+        "Applying Poiseuille to the aorta: it is a laminar law and the slide's own table puts the aorta at Re ≈ 3000.",
+        "Missing the length in the pressure drop: 3000 Pa per cm means Δp = 3000 Pa over l = 10⁻² m.",
+        "Treating blood as pure water: it is a cell suspension with several times water's viscosity, though the cell-free wall layer (Fahraeus-Lindqvist effect) lowers the effective viscosity in small vessels."
+      ],
+      "topicIds": ["capillarity-and-flow"]
+    },
+    {
+      "id": "bio1-f-capillarity-and-flow-reynolds",
+      "name": "Reynolds number",
+      "priority": "medium",
+      "latex": "\\mathrm{Re} = \\frac{\\rho\\, u\\, L}{\\eta}",
+      "summary": "Computes the ratio of inertial to viscous forces in a flow, which decides whether the flow is laminar or turbulent.",
+      "variables": [
+        {"symbol": "\\mathrm{Re}", "name": "Reynolds number", "unit": "1", "description": "Dimensionless regime number; Re ≪ 10 laminar, 400-20000 turbulent."},
+        {"symbol": "\\rho", "name": "Fluid density", "unit": "kg/m³", "description": "Mass density of the flowing fluid."},
+        {"symbol": "u", "name": "Flow speed", "unit": "m/s", "description": "Characteristic velocity of the flow (mean or maximum speed)."},
+        {"symbol": "L", "name": "Characteristic length", "unit": "m", "description": "Size of the body, or the diameter of the tube."},
+        {"symbol": "\\eta", "name": "Dynamic viscosity", "unit": "Pa·s", "description": "Internal friction of the fluid."}
+      ],
+      "whenToUse": "You must decide whether a flow is laminar (so Poiseuille's law may be used) or turbulence-dominated, or justify a size-versus-speed argument for a swimming organism.",
+      "recognise": [
+        "'laminar or turbulent?' or 'which flow regime?'",
+        "'inertial forces versus viscous forces'",
+        "a table or graph of Re for different vessels or organisms",
+        "the slide key message 'flow in living systems is often governed by low Reynolds numbers'"
+      ],
+      "rearrangements": [
+        {"for": "u", "latex": "u = \\frac{\\mathrm{Re}\\,\\eta}{\\rho\\, L}", "note": "Speed needed to reach a given Reynolds number."},
+        {"for": "\\eta", "latex": "\\eta = \\frac{\\rho\\, u\\, L}{\\mathrm{Re}}", "note": "Viscosity needed to hold a flow at a given Re."},
+        {"for": "L", "latex": "L = \\frac{\\mathrm{Re}\\,\\eta}{\\rho\\, u}", "note": "Largest body that can move at a given Re - the size cut-off between swimming and waiting."}
+      ],
+      "assumptions": [
+        "Inertial and viscous forces dominate; surface tension, buoyancy and gravity are negligible.",
+        "u and L are characteristic values of the flow; for a tube, L is the diameter and u the mean speed.",
+        "The fluid is Newtonian with constant density and viscosity."
+      ],
+      "workedExample": {
+        "question": "A 2 µm long bacterium swims through water at 30 µm/s (ρ = 1000 kg/m³, η = 10⁻³ Pa·s). Blood (ρ = 1060 kg/m³, η = 3 × 10⁻³ Pa·s) flows in a 5 µm capillary at 0.5 mm/s. What is Re in each case?",
+        "steps": [
+          "Bacterium: Re = ρ u L/η = 1000 × 30 × 10⁻⁶ × 2 × 10⁻⁶ / 10⁻³ = 6 × 10⁻⁸ / 10⁻³ = 6 × 10⁻⁵.",
+          "6 × 10⁻⁵ ≪ 1: inertia is negligible, the motion is reversible, and Stokes drag F = 6πηRu must be paid for continuously, so the bacterium cannot coast.",
+          "Capillary blood: Re = 1060 × 5 × 10⁻⁴ × 5 × 10⁻⁶ / (3 × 10⁻³) = 2.65 × 10⁻⁶ / (3 × 10⁻³) = 8.8 × 10⁻⁴.",
+          "8.8 × 10⁻⁴ ≪ 10, so the capillary flow is laminar and Poiseuille's law is valid; the aorta, at Re ≈ 3000 in the slide table, is not."
+        ],
+        "answer": "Re ≈ 6 × 10⁻⁵ for the bacterium and Re ≈ 9 × 10⁻⁴ for capillary blood; both are far below 10, so both flows are laminar."
+      },
+      "commonMistakes": [
+        "Using the radius instead of the diameter as L for a tube, which doubles Re.",
+        "Comparing numbers computed with different fluids, speeds or length scales without stating them.",
+        "Reading Re as a speed: it is a ratio, so a fast flow in a very small body can still have Re ≪ 1.",
+        "Applying Poiseuille's law to a high-Re vessel such as the aorta."
+      ],
+      "topicIds": ["capillarity-and-flow"]
+    }
+  ]
+}

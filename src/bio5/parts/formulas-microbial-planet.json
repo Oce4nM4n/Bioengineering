@@ -1,0 +1,144 @@
+{
+  "formulas": [
+    {
+      "id": "bio5-f-microbial-planet-shannon-diversity",
+      "name": "Shannon diversity index (richness + evenness)",
+      "priority": "high",
+      "latex": "H = -\\sum_{i=1}^{S} p_i \\ln p_i",
+      "summary": "Computes one number for the diversity of a microbial community from the richness S and the relative abundances p_i of its taxa.",
+      "variables": [
+        {"symbol": "H", "name": "Shannon diversity index", "unit": "1", "description": "Dimensionless index; larger means more diverse, and H = 0 for a single-taxon community."},
+        {"symbol": "S", "name": "species richness", "unit": "1", "description": "Number of distinct taxa (genera or species) present; it enters H as the number of terms in the sum."},
+        {"symbol": "p_i", "name": "relative abundance of taxon i", "unit": "1", "description": "Fraction of the community's cells that belong to taxon i; the p_i sum to 1."},
+        {"symbol": "i", "name": "taxon index", "unit": "1", "description": "Index running from 1 to S over the taxa of the community."},
+        {"symbol": "\\ln", "name": "natural logarithm", "unit": "1", "description": "Logarithm to base e; Shannon's index is defined with the natural log."}
+      ],
+      "whenToUse": "Use when a question asks how diverse a microbial community is, compares two communities, or wants richness and evenness combined in one number.",
+      "recognise": [
+        "'how many different microbes are present - and in what proportions'",
+        "Shannon diversity or diversity index",
+        "compare the diversity of two samples",
+        "richness together with evenness"
+      ],
+      "rearrangements": [
+        {"for": "H_{\\max}", "latex": "H_{\\max} = \\ln S", "note": "Maximum possible H for S taxa (all equally abundant); the reference for evenness."},
+        {"for": "E", "latex": "E = \\frac{H}{\\ln S}", "note": "Pielou's evenness: observed H relative to the maximum for the same richness, from 0 to 1."},
+        {"for": "H", "latex": "H = -\\sum_{i=1}^{S} \\frac{n_i}{N} \\ln\\left(\\frac{n_i}{N}\\right)", "note": "Same index written with cell counts n_i and total cells N, so counts need not be converted to percentages first."}
+      ],
+      "assumptions": [
+        "The p_i are true proportions of a closed community and sum to 1.",
+        "All taxa are identified at the same rank and no individual is counted twice.",
+        "The sample is representative of the community, with no bias towards easy-to-detect taxa."
+      ],
+      "workedExample": {
+        "question": "A pond sample contains 1000 cells in three taxa: 500, 300 and 200. Compute the Shannon index H and the evenness E.",
+        "steps": [
+          "p1 = 500/1000 = 0.50, p2 = 300/1000 = 0.30, p3 = 200/1000 = 0.20 (sum = 1.00)",
+          "H = -(0.50 ln 0.50 + 0.30 ln 0.30 + 0.20 ln 0.20)",
+          "= -(0.50(-0.6931) + 0.30(-1.2040) + 0.20(-1.6094))",
+          "= -(-0.3466 - 0.3612 - 0.3219) = 1.0297",
+          "H_max = ln 3 = 1.0986, so E = 1.0297/1.0986 = 0.937"
+        ],
+        "answer": "H = 1.03 (dimensionless); evenness E = 0.94"
+      },
+      "commonMistakes": [
+        "Using log10 instead of ln: the index is defined with the natural logarithm, and log10 values are larger by a factor ln 10 = 2.303.",
+        "Plugging counts (500, 300, 200) into the sum instead of proportions; the p_i must be fractions that sum to 1.",
+        "Treating richness as diversity: two communities with the same S can differ a lot in H (e.g. 900 cells of one taxon plus 100 of another versus an even split)."
+      ],
+      "topicIds": ["microbial-planet"]
+    },
+    {
+      "id": "bio5-f-microbial-planet-binary-fission-doublings",
+      "name": "Binary fission: population doublings from one cell",
+      "priority": "medium",
+      "latex": "N = N_0 \\cdot 2^{n}, \\qquad n = \\log_2\\left(\\frac{N}{N_0}\\right)",
+      "summary": "Relates the final cell number N to the starting number N_0 through the number of binary-fission doublings n.",
+      "variables": [
+        {"symbol": "N", "name": "final cell number", "unit": "cells", "description": "Number of cells in the population after n doublings."},
+        {"symbol": "N_0", "name": "starting cell number", "unit": "cells", "description": "Number of cells the population started from."},
+        {"symbol": "n", "name": "number of doublings (generations)", "unit": "1", "description": "Number of division rounds the whole population has gone through; each round doubles it."},
+        {"symbol": "2", "name": "doubling factor", "unit": "1", "description": "Binary fission gives two daughter cells, so the population multiplies by 2 per generation."},
+        {"symbol": "\\log_2", "name": "base-2 logarithm", "unit": "1", "description": "Logarithm to base 2, which counts how many doublings a given growth factor represents."}
+      ],
+      "whenToUse": "Use when the question asks how many generations a population needs to go from one cell (or a few cells) to a visible count such as 10^9, or asks how many cells there are after n doublings.",
+      "recognise": [
+        "'one cell is invisible - a billion cells become visible'",
+        "how many generations or doublings are needed",
+        "binary fission and cell division (three-step slide)",
+        "starting with N_0 cells, what do we have after n generations"
+      ],
+      "rearrangements": [
+        {"for": "n", "latex": "n = \\frac{\\ln\\left(N/N_0\\right)}{\\ln 2} = \\log_2\\left(N/N_0\\right)", "note": "Number of doublings written with natural logs, matching exponential growth kinetics."},
+        {"for": "N_0", "latex": "N_0 = N \\cdot 2^{-n}", "note": "Back-calculates the inoculum needed to reach N cells after n doublings."},
+        {"for": "n", "latex": "n = \\frac{t}{g}", "note": "If the doubling time g is given, the doublings in time t are t/g with t and g in the same unit."}
+      ],
+      "assumptions": [
+        "Every cell divides into exactly two daughter cells and all daughters survive.",
+        "The population doubles exactly once per generation, i.e. balanced division with no lag.",
+        "No cells are lost by death, dilution or removal, and the culture is in exponential phase."
+      ],
+      "workedExample": {
+        "question": "A culture starts with 10^3 cells. How many doublings are needed to reach 10^9 cells, and how many cells are there after 20 doublings?",
+        "steps": [
+          "n = log2(10^9/10^3) = log2(10^6) = 6 x 3.322 = 19.93, so about 20 doublings",
+          "N = N_0 x 2^n = 10^3 x 2^20 = 1000 x 1 048 576 = 1.0486 x 10^9 cells",
+          "Check from one founding cell: n = log2(10^9) = 9 x 3.322 = 29.9, i.e. about 30 doublings to reach a billion cells"
+        ],
+        "answer": "n = 20 doublings; N = 1.05 x 10^9 cells after 20 doublings (a single cell needs about 30 doublings to reach 10^9)"
+      },
+      "commonMistakes": [
+        "Taking log10 of the growth factor: the factor per generation is 2, so a base-2 log is needed (log2 of 10^6 is 19.9, not 6).",
+        "Counting only the divisions of the founding cell; n counts rounds for the whole population, each of which multiplies the whole population by 2.",
+        "Confusing n with N: after n doublings there are N = N_0 x 2^n cells, e.g. 2^20 is about 1.05 million, not 20."
+      ],
+      "topicIds": ["microbial-planet"]
+    },
+    {
+      "id": "bio5-f-microbial-planet-chao1-richness",
+      "name": "Chao1 richness estimator",
+      "priority": "medium",
+      "latex": "S_{\\mathrm{Chao1}} = S_{\\mathrm{obs}} + \\frac{f_1^2}{2 f_2}",
+      "summary": "Estimates the total number of taxa in a community by adding a correction to the observed richness for taxa seen only once or twice.",
+      "variables": [
+        {"symbol": "S_{\\mathrm{Chao1}}", "name": "Chao1 estimate of total richness", "unit": "1", "description": "Estimated number of taxa in the community, including taxa that were not detected."},
+        {"symbol": "S_{\\mathrm{obs}}", "name": "observed richness", "unit": "1", "description": "Number of distinct taxa actually detected in the sample."},
+        {"symbol": "f_1", "name": "singleton taxa", "unit": "1", "description": "Number of taxa represented by exactly one individual in the sample."},
+        {"symbol": "f_2", "name": "doubleton taxa", "unit": "1", "description": "Number of taxa represented by exactly two individuals in the sample."},
+        {"symbol": "2", "name": "estimator constant", "unit": "1", "description": "Fixed factor of the bias-corrected Chao1 estimator; the correction term is f_1^2/(2 f_2)."}
+      ],
+      "whenToUse": "Use when a question asks how many species a sample probably contains given how many taxa were seen only once or twice, or refers to Chao richness estimates such as the marine-sediment bar chart.",
+      "recognise": [
+        "Chao diversity estimate or Chao1",
+        "rare taxa seen only once or twice",
+        "observed richness undercounts the true richness",
+        "how many species are really there"
+      ],
+      "rearrangements": [
+        {"for": "S_{\\mathrm{obs}}", "latex": "S_{\\mathrm{obs}} = S_{\\mathrm{Chao1}} - \\frac{f_1^2}{2 f_2}", "note": "Recovers the observed richness from the Chao1 estimate and the correction term."},
+        {"for": "f_2", "latex": "f_2 = \\frac{f_1^2}{2\\left(S_{\\mathrm{Chao1}} - S_{\\mathrm{obs}}\\right)}", "note": "Rearranged for doubletons when only the estimate and the observed richness are given."},
+        {"for": "S_{\\mathrm{Chao1}}", "latex": "S_{\\mathrm{Chao1}} = S_{\\mathrm{obs}} + \\frac{f_1(f_1 - 1)}{2(f_2 + 1)}", "note": "Bias-corrected (traditional) Chao1, the safe form when f_2 = 0 and the plain estimator diverges."}
+      ],
+      "assumptions": [
+        "f_1 and f_2 count taxa (species or genera), not cells.",
+        "The sample is a random, representative subset and rare taxa are detected with probability comparable to common ones.",
+        "The number of singletons follows the Chao distribution assumed by the estimator."
+      ],
+      "workedExample": {
+        "question": "A sediment sample shows 25 distinct taxa; 8 of them are seen once and 4 are seen twice. What is the Chao1 estimate of the total richness?",
+        "steps": [
+          "Correction term = f_1^2/(2 f_2) = 8^2/(2 x 4) = 64/8 = 8",
+          "S_Chao1 = S_obs + 8 = 25 + 8 = 33",
+          "The extra 8 taxa are the singletons, which are still being found in the rare tail (the same idea behind the ~9,500-9,800 Chao estimate for KS-domain sediment in Bech et al. 2020)"
+        ],
+        "answer": "S_Chao1 = 33 taxa, i.e. 8 more than the 25 observed"
+      },
+      "commonMistakes": [
+        "Using cell counts instead of taxon counts in f_1 and f_2; f_1 is the number of taxa seen exactly once.",
+        "Dropping the factor 2: the correction is f_1^2/(2 f_2), not f_1^2/f_2 or f_1/f_2.",
+        "Using the plain estimator when f_2 = 0, where the term explodes; use f_1(f_1-1)/(2(f_2+1)) or Fisher's exact instead."
+      ],
+      "topicIds": ["microbial-planet"]
+    }
+  ]
+}

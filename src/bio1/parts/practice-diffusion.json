@@ -1,0 +1,66 @@
+{
+  "practice": [
+    {
+      "id": "bio1-q-diffusion-1",
+      "question": "A dye leaks out of a thin glass tube into a surrounding water bath. Inside the tube the dye concentration is c1 = 0.80 mM; just outside the tube wall, which is 0.50 mm thick, the concentration is c2 = 0.10 mM. The dye diffuses in water with D = 3.0 x 10^-10 m^2/s. Take +x from inside the tube outwards. (a) What is the concentration gradient across the wall, and the flux j, with sign and physical direction? (b) How long does a dye molecule take to diffuse across the wall? (c) If the wall were four times thicker with the same concentrations on either side, how would the flux and the crossing time change?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) Gradient = -1.4 x 10^3 mol/m^4 (c falls along +x); j = +4.2 x 10^-7 mol/(m^2 s), i.e. 4.2 x 10^-7 mol/(m^2 s) outwards, from the tube into the bath. (b) t = 4.2 x 10^2 s, about 7 minutes. (c) The flux falls to a quarter, +1.05 x 10^-7 mol/(m^2 s), and the crossing time rises sixteen-fold to 6.7 x 10^3 s, about 1.9 hours.",
+      "solutionSteps": [
+        {"text": "Convert to SI: 1 mM = 1 mol/m^3 and 0.50 mm = 5.0 x 10^-4 m. With +x pointing outwards, c falls along +x, so the gradient is negative.", "math": "c_1=0.80\\,\\mathrm{mol/m^3},\\quad c_2=0.10\\,\\mathrm{mol/m^3},\\quad d=5.0\\times10^{-4}\\,\\mathrm{m}"},
+        {"text": "Gradient = change over thickness; Fick's law then gives the flux, positive because the flux runs down the gradient, i.e. outwards.", "math": "\\frac{\\partial c}{\\partial x}=\\frac{0.10-0.80}{5.0\\times10^{-4}}=-1.4\\times10^{3}\\,\\mathrm{mol/m^4},\\qquad j=-D\\frac{\\partial c}{\\partial x}=-(3.0\\times10^{-10})(-1.4\\times10^{3})=+4.2\\times10^{-7}\\,\\mathrm{mol/(m^2\\,s)}"},
+        {"text": "Crossing time from the random-walk law; the distance is squared, so it must be in metres.", "math": "t=\\frac{x^2}{2D}=\\frac{(5.0\\times10^{-4})^2}{2(3.0\\times10^{-10})}=4.2\\times10^{2}\\,\\mathrm{s}"},
+        {"text": "Four times the thickness means a quarter of the gradient, hence a quarter of the flux; the time goes as the square of the thickness, so sixteen times longer.", "math": "j'=-D\\frac{c_2-c_1}{4d}=\\frac{j}{4}=+1.05\\times10^{-7}\\,\\mathrm{mol/(m^2\\,s)},\\qquad t'=\\frac{(4d)^2}{2D}=16t=6.7\\times10^{3}\\,\\mathrm{s}"}
+      ],
+      "note": "Trap: writing the gradient as (c1 - c2)/d and then keeping Fick's minus sign flips the flux twice and points it the wrong way. Also note 1 mM = 1 mol/m^3, and that quadrupling the thickness gives 16x the time, not 4x.",
+      "topicIds": ["diffusion"],
+      "formulaIds": ["bio1-f-diffusion-fick-law", "bio1-diffusion-time"]
+    },
+    {
+      "id": "bio1-q-diffusion-2",
+      "question": "A drop of ink is released into the centre of a tank of still water. (a) Explain, in terms of individual molecules, why the ink eventually spreads evenly through the tank although no single ink molecule travels from the centre to the wall along a straight path. (b) For the ink, and for a dye injected at one end of a narrow glass tube, state the direction of the net diffusive flux just after release, and explain what the minus sign in Fick's law does. (c) Explain why diffusion alone cannot maintain a permanent difference in concentration between two compartments, and state what must be true for the net flux to become zero.",
+      "type": "Explanation",
+      "difficulty": "easy",
+      "answer": "(a) Each molecule is jostled by thermal collisions in random directions, so after many steps the mean displacement is zero by symmetry, but the mean square displacement grows: <x^2> = 2Dt. The cloud therefore spreads as sqrt(2Dt) even though no molecule's mean displacement grows. (b) Ink: net flux outwards from the centre, down the gradient. Dye in the tube: net flux along the tube, away from the injection end, down the gradient; it is zero wherever the dye has not yet arrived and the concentration is still uniform. The minus sign makes j antiparallel to dc/dx, so material always moves from high to low concentration; if c rises along +x then j is negative. (c) The gradient is the driving force, so diffusion consumes the very gradient that drives it. At equilibrium c is uniform, dc/dx = 0 and j = 0. A permanent gradient needs energy input (active transport) or a continuous source and sink.",
+      "solutionSteps": [
+        {"text": "Separate the mean displacement from the spread: symmetry fixes the first, the random walk grows the second.", "math": "\\langle x\\rangle=0,\\qquad \\langle x^2\\rangle\\approx 2Dt\\;\\Rightarrow\\;\\sqrt{\\langle x^2\\rangle}=\\sqrt{2Dt}"},
+        {"text": "Apply Fick's law with a sign convention: the flux points opposite to the gradient, whatever the orientation of x.", "math": "j=-D\\,\\frac{\\partial c}{\\partial x}\\;\\Rightarrow\\;\\frac{\\partial c}{\\partial x}<0\\;\\Rightarrow\\;j>0"},
+        {"text": "At equilibrium the driving force vanishes, so there is no net transport any more.", "math": "c=\\text{constant}\\;\\Rightarrow\\;\\frac{\\partial c}{\\partial x}=0\\;\\Rightarrow\\;j=0"}
+      ],
+      "note": "The classic misconception is that a molecule 'moves down the gradient': each molecule wanders at random and its net displacement is zero; only the ensemble spreads. The exam skill is stating the role of the minus sign and why diffusion alone cannot sustain a gradient.",
+      "topicIds": ["diffusion"],
+      "formulaIds": ["bio1-f-diffusion-fick-law", "bio1-diffusion-time"]
+    },
+    {
+      "id": "bio1-q-diffusion-3",
+      "question": "A fluorescently labelled peptide is tracked inside a single cell by fluorescence correlation spectroscopy. In water at 25 degrees C its measured diffusion coefficient is D = 8.0 x 10^-11 m^2/s. Use the Stokes-Einstein relation with k_B = 1.38 x 10^-23 J/K, T = 298 K and eta = 1.0 x 10^-3 Pa s, treating the peptide as a rigid sphere. (a) What is its radius r? (b) How long does it take to diffuse across a cell of diameter 12 um? (c) The cytoplasm is three times more viscous than water: what happens to D, to the crossing time, and to the radius?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) r = 2.7 x 10^-9 m, i.e. 2.7 nm. (b) t = 0.90 s to cross the 12 um cell. (c) D falls to 2.7 x 10^-11 m^2/s and the crossing time rises to 2.7 s, three times longer; the radius is unchanged, because viscosity changes the drag on the particle, not the particle's own size.",
+      "solutionSteps": [
+        {"text": "Rearrange Stokes-Einstein: D = k_BT/(6 pi eta r), so thermal energy over the measured D gives the drag, and the drag over 6 pi eta gives the radius. Use kelvin, not degrees C.", "math": "k_BT=(1.38\\times10^{-23})(298)=4.11\\times10^{-21}\\,\\mathrm{J},\\qquad r=\\frac{k_BT}{6\\pi\\eta D}=\\frac{4.11\\times10^{-21}}{6(3.1416)(1.0\\times10^{-3})(8.0\\times10^{-11})}=2.7\\times10^{-9}\\,\\mathrm{m}"},
+        {"text": "Crossing time from the random-walk law, with the cell diameter converted to metres.", "math": "t=\\frac{x^2}{2D}=\\frac{(1.2\\times10^{-5})^2}{2(8.0\\times10^{-11})}=0.90\\,\\mathrm{s}"},
+        {"text": "Viscosity enters only through the drag, so D is inversely proportional to eta and the time, which scales as 1/D, scales the other way. The radius is a property of the molecule.", "math": "D'=\\frac{k_BT}{6\\pi(3\\eta)r}=\\frac{D}{3}=2.7\\times10^{-11}\\,\\mathrm{m^2/s},\\qquad t'=\\frac{x^2}{2D'}=3t=2.7\\,\\mathrm{s}"}
+      ],
+      "note": "Trap: using 25 instead of 298 in the kelvin, and using the diameter where the radius belongs. Also remember D scales as 1/eta and 1/r, not 1/r^2, and that viscosity cannot change a molecule's radius.",
+      "topicIds": ["diffusion"],
+      "formulaIds": ["bio1-f-diffusion-stokes-einstein", "bio1-diffusion-time"]
+    },
+    {
+      "id": "bio1-q-diffusion-4",
+      "question": "A bacterium senses a chemoattractant 120 um away. It may either swim there in a straight line at constant speed v = 60 um/s, or stay put and wait for the attractant molecules to diffuse to it; those molecules have D = 200 um^2/s. (a) Find the crossover distance x* and crossover time t* at which swimming and waiting are equally good. (b) For a patch 120 um away, how long does each option take, and which wins? (c) How much does the swim cost? Model the bacterium as a rigid sphere of radius R = 0.5 um in water of viscosity eta = 1.0 x 10^-3 Pa s, assume all of its energy goes into overcoming drag, take k_B T = 4.1 x 10^-21 J and 1 ATP = 20 k_B T, and note that one glucose yields 38 ATP. Give the cost of the 120 um trip in joules, in ATP, and as a number of glucose molecules.",
+      "type": "Estimation",
+      "difficulty": "hard",
+      "answer": "(a) x* = 6.7 um and t* = 0.11 s; closer than that the bacterium should wait. (b) Swimming takes 2.0 s and waiting would take 36 s, so swimming wins by a factor 18. (c) Drag F = 5.7 x 10^-13 N, power P = 3.4 x 10^-17 W, and the trip costs E = F x = 6.8 x 10^-17 J, about 1.7 x 10^4 k_B T, i.e. about 8.3 x 10^2 ATP, so roughly 22 glucose molecules must be waiting at the destination.",
+      "solutionSteps": [
+        {"text": "Set the swum distance equal to the diffusive spread and solve; keep D in um^2/s with v in um/s so the results come out in um and s.", "math": "vt=\\sqrt{2Dt}\\Rightarrow v^{2}t^{2}=2Dt\\Rightarrow t^{*}=\\frac{2D}{v^{2}}=\\frac{2(200)}{(60)^2}=0.11\\,\\mathrm{s},\\qquad x^{*}=\\frac{2D}{v}=\\frac{2(200)}{60}=6.7\\,\\mathrm{\\mu m}"},
+        {"text": "Compare the two options at the patch: time to swim the distance, and time for the attractant to diffuse that far.", "math": "t_{swim}=\\frac{120}{60}=2.0\\,\\mathrm{s},\\qquad t_{wait}=\\frac{x^2}{2D}=\\frac{(120)^2}{2(200)}=36\\,\\mathrm{s}"},
+        {"text": "Drag at swimming speed, then the energy of the trip: E = P t = Fv(x/v) = F x, so the speed cancels.", "math": "F=6\\pi\\eta R v=6(3.1416)(1.0\\times10^{-3})(0.5\\times10^{-6})(60\\times10^{-6})=5.7\\times10^{-13}\\,\\mathrm{N},\\qquad E=Fx=5.7\\times10^{-13}\\times120\\times10^{-6}=6.8\\times10^{-17}\\,\\mathrm{J}"},
+        {"text": "Convert the energy into thermal units, then into ATP, then into glucose molecules.", "math": "\\frac{E}{k_BT}=\\frac{6.8\\times10^{-17}}{4.1\\times10^{-21}}=1.7\\times10^{4}\\,k_BT\\Rightarrow\\frac{1.7\\times10^{4}}{20}=8.3\\times10^{2}\\,\\mathrm{ATP}\\Rightarrow\\frac{8.3\\times10^{2}}{38}=22\\,\\mathrm{glucose}"}
+      ],
+      "note": "Trap: mixing units (D must stay in um^2/s with v in um/s), and dropping the factor 2, which shifts x* by sqrt(2) and t* by a factor 2. Note also that swimming is not always the answer: below about 7 um waiting wins.",
+      "topicIds": ["diffusion"],
+      "formulaIds": ["bio1-f-diffusion-swim-vs-wait", "bio1-diffusion-time"]
+    }
+  ]
+}

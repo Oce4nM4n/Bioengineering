@@ -1,0 +1,149 @@
+{
+  "examples": [
+    {
+      "id": "bio2-e-central-dogma-1",
+      "category": "Genetic code, codon counting and information content",
+      "title": "Codons, degeneracy and bits in a 900-nt coding region",
+      "difficulty": "easy",
+      "prompt": "A bacterial gene has a coding region of 900 nucleotides, read from the first base in triplets and ending in a stop codon. (a) How many triplets does the region contain and how many of them code for amino acids? (b) How many triplets does the four-letter code allow in total, how many code for amino acids, and what is the average number of codons per amino acid? (c) How many bits of information does the 900-nucleotide region carry, and how many bytes is that?",
+      "given": [
+        "Coding region length: 900 nucleotides (one strand of the mRNA, untranslated regions excluded)",
+        "Reading frame: non-overlapping triplets starting at nucleotide 1",
+        "The final triplet of the region is a stop codon",
+        "Standard code: 4 RNA bases, 3 stop codons, 20 amino acids",
+        "Information per nucleotide position: 2 bits"
+      ],
+      "recognise": "The wording asks for a count of triplets and an information content for a stretch of sequence: 'how many codons', 'how many of them code for amino acids', 'how much information does this stretch carry'. That is the 4^n count plus 2 bits per base position.",
+      "concepts": [
+        "Triplet code: 4^3 = 64 possible codons",
+        "Degeneracy: 61 sense codons for 20 amino acids",
+        "A stop codon lies inside the coding region but adds no residue",
+        "Information content: 2 bits per base position, 8 bits per byte"
+      ],
+      "steps": [
+        {"text": "Split the region into triplets; each codon is 3 nucleotides, so divide the length by 3.", "math": "n_{\\text{cod}} = \\frac{900\\ \\text{nt}}{3\\ \\text{nt/codon}} = 300\\ \\text{codons}"},
+        {"text": "Every codon but the terminal stop adds one residue to the protein, so subtract that single stop.", "math": "n_{\\text{aa}} = 300 - 1 = 299\\ \\text{amino acids}"},
+        {"text": "Count what the code allows: three independent positions, four bases at each.", "math": "N = 4^{3} = 4 \\times 4 \\times 4 = 64,\\qquad N_{\\text{sense}} = 64 - 3 = 61"},
+        {"text": "Divide the sense codons by the number of amino-acid types to get the average redundancy.", "math": "\\bar{d} = \\frac{N_{\\text{sense}}}{N_{\\text{aa types}}} = \\frac{61}{20} = 3.05\\ \\text{codons per amino acid}"},
+        {"text": "Convert length to information with 2 bits per position, then to bytes.", "math": "I = 2n = 2 \\times 900 = 1800\\ \\text{bits} = \\frac{1800\\ \\text{bits}}{8\\ \\text{bits/byte}} = 225\\ \\text{bytes}"}
+      ],
+      "answer": "300 codons in the region, 299 of them coding for amino acids (a 299-residue protein); the code allows 64 triplets, 61 for amino acids and 3 stop codons, i.e. 3.05 codons per amino acid on average; the region carries 1800 bits = 225 bytes.",
+      "units": "codons, amino acids, bits (bytes)",
+      "verification": [
+        "Back-substitution: 225 bytes x 8 bits/byte = 1800 bits, and 1800 bits / 2 bits per nucleotide = 900 nucleotides, the given length.",
+        "Second route to the codon count: 1800 bits / 2 bits per nt = 900 nt, / 3 nt per codon = 300 codons, minus the stop = 299 residues.",
+        "Benchmark: a 900-nt coding region giving a ~300-residue enzyme-sized protein is typical of bacteria, and 61/20 = 3.05 sits in the known redundancy range of the standard code."
+      ],
+      "commonMistakes": [
+        "Writing 4^3 = 16; the exponent covers the whole triplet, so the count is 4 x 4 x 4 = 64.",
+        "Equating 64 codons with 64 amino acids; only 20 exist, which is exactly why the code is degenerate.",
+        "Sizing the information as if both strands carried independent sequence: a duplex of L base pairs holds 2L bits, not 4L.",
+        "Forgetting that the stop codon sits inside the coding region but contributes no residue: 300 codons, 299 amino acids."
+      ],
+      "alternatives": [
+        "Close the loop the other way: 20 amino acids x 3.05 codons per amino acid = 61 sense codons, plus 3 stop codons = 64 = 4^3.",
+        "Recover the protein length from the information content instead of from the length."
+      ],
+      "topicIds": ["central-dogma"],
+      "formulaIds": ["bio2-f-central-dogma-codon-count"]
+    },
+    {
+      "id": "bio2-e-central-dogma-2",
+      "category": "Duplex composition, GC content and hydrogen bonding",
+      "title": "GC content of a 6 kb plasmid and the bonds holding it",
+      "difficulty": "medium",
+      "prompt": "A circular bacterial plasmid is 6000 base pairs long and has a measured GC content of 45%. (a) How many G-C base pairs and A-T base pairs does it contain, and how many G nucleotides does the plasmid hold in total? (b) How many hydrogen bonds hold the duplex together, and what is the average per base pair? (c) The plasmid is used as a template for a 2400-nucleotide RNA transcript copied from one strand. What is the GC content of that RNA, and how many G and C nucleotides does it contain?",
+      "given": [
+        "Plasmid length: 6000 base pairs (double-stranded, circular)",
+        "GC content of the duplex: 45 %",
+        "Pairing: A-T pairs make 2 hydrogen bonds, G-C pairs make 3",
+        "Transcript length: 2400 nucleotides, copied from one plasmid strand",
+        "RNA alphabet: A, C, G, U"
+      ],
+      "recognise": "A duplex length plus a GC percentage, and a request for base-pair counts or a hydrogen-bond total ('how many G-C pairs', 'how many hydrogen bonds'). The route is complementarity plus %GC = (G+C)/N with N = 2 x bp.",
+      "concepts": [
+        "Complementary pairing forces A = T and G = C in a duplex",
+        "The nucleotide count is twice the base-pair count",
+        "GC content and duplex stability",
+        "A G-C pair adds one hydrogen bond over the A-T baseline",
+        "T in DNA becomes U in RNA, and a single strand has no partner"
+      ],
+      "steps": [
+        {"text": "A base pair is two nucleotides, so the duplex holds twice as many nucleotides as base pairs.", "math": "N = 2 \\times 6000\\ \\text{bp} = 12000\\ \\text{nucleotides}"},
+        {"text": "Apply the GC percentage to the nucleotide count, then split G and C using the equality G = C that complementarity enforces.", "math": "G + C = 0.45 \\times 12000 = 5400,\\qquad G = C = \\frac{5400}{2} = 2700"},
+        {"text": "Convert to base pairs: every G sits in exactly one G-C pair, and all remaining pairs are A-T.", "math": "N_{\\mathrm{GC}} = 2700\\ \\text{pairs},\\qquad N_{\\mathrm{AT}} = 6000 - 2700 = 3300\\ \\text{pairs},\\qquad A = T = 3300"},
+        {"text": "Count hydrogen bonds: two per A-T pair, three per G-C pair.", "math": "N_{\\mathrm{H}} = 2 N_{\\mathrm{AT}} + 3 N_{\\mathrm{GC}} = 2(3300) + 3(2700) = 14700"},
+        {"text": "Average per base pair as a check on the total.", "math": "\\bar{N}_{\\mathrm{H}} = \\frac{14700}{6000} = 2.45\\ \\text{bonds per base pair}"},
+        {"text": "For the RNA: each strand of a duplex carries the same GC fraction as the whole (a G in one strand pairs a C in the other), and transcription swaps T for U without touching G or C.", "math": "\\%GC_{\\mathrm{RNA}} = 45\\%,\\qquad (G + C)_{\\mathrm{RNA}} = 0.45 \\times 2400 = 1080\\ \\text{nucleotides}"}
+      ],
+      "answer": "2700 G-C pairs and 3300 A-T pairs (2700 G and 2700 C, 3300 A and 3300 T nucleotides); 14700 hydrogen bonds, i.e. 2.45 per base pair; the 2400-nt RNA keeps a 45 % GC content and holds 1080 G+C nucleotides.",
+      "units": "base pairs, nucleotides, hydrogen bonds, %",
+      "verification": [
+        "Counts close: 2700 + 3300 = 6000 pairs, and 2700+2700+3300+3300 = 12000 nucleotides = 2 x 6000.",
+        "Second route to the bond count: every pair contributes 2 bonds and each G-C pair adds one more, 2 x 6000 + 2700 = 14700, the same total.",
+        "Benchmark: 2.45 bonds per pair equals 2 + 0.45 and lies between 2 and 3, as it must for a 45 % GC duplex; 45 % GC is typical of a bacterial plasmid."
+      ],
+      "commonMistakes": [
+        "Applying the 45 % to 6000 instead of 12000: the percentage is of nucleotides, not base pairs.",
+        "Reading 45 % GC as 45 % G-C pairs; 45 % of the nucleotides are G or C, which is 45 % x 6000 = 2700 pairs.",
+        "Applying A = T to RNA, which contains U and, as a single strand, has no partner to pair with.",
+        "Claiming the RNA loses its GC content when T becomes U: U replaces T, so the GC fraction is unchanged and only the inter-strand bonds are lost."
+      ],
+      "alternatives": [
+        "Work strand by strand: one strand of the duplex has 0.45 x 6000 = 2700 G+C nucleotides, so doubling gives the 5400 counted above.",
+        "Get the bond total from the melting-temperature argument: two bonds per pair plus one extra per G-C pair."
+      ],
+      "topicIds": ["central-dogma"],
+      "formulaIds": ["bio2-f-central-dogma-duplex-base-composition"]
+    },
+    {
+      "id": "bio2-e-central-dogma-3",
+      "category": "Replication speed, direction of synthesis and the error budget",
+      "title": "Copying an E. coli chromosome: speed, time and errors",
+      "difficulty": "medium",
+      "prompt": "The E. coli chromosome is 4.6 x 10^6 base pairs long and B-DNA rises 0.34 nm per base pair. A replication fork travels at 400 nm/s and each new strand is made 5' to 3' by extending a free 3'-OH; the raw chemical rate of a polymerase is about 1000 nucleotides per second. (a) How many base pairs does one fork copy per second, and how long would a single fork need to traverse the whole chromosome? (b) E. coli starts from a single origin with two forks running in opposite directions: how long until the chromosome is fully copied? (c) Replication errs about once per 10^9 nucleotides incorporated, transcription about once per 10^4. How many errors do you expect in one round of chromosome replication, and how many in an RNA copy of the same total sequence? Explain the difference.",
+      "given": [
+        "Chromosome length: 4.6 x 10^6 base pairs (double-stranded)",
+        "Rise of B-DNA: 0.34 nm per base pair",
+        "Fork speed: 400 nm/s, two forks from one origin",
+        "Raw polymerase addition rate: about 1000 nucleotides per second",
+        "Error frequency: 1 in 10^9 nucleotides (DNA replication), 1 in 10^4 (transcription)"
+      ],
+      "recognise": "The problem mixes a physical speed (nm/s), a molecular length (nm per base pair) and a reliability (errors per nucleotide). Recognise it from 'how long does it take to copy', 'how fast does the fork move' and 'how many errors' for one genome.",
+      "concepts": [
+        "Bidirectional replication from one origin",
+        "Fork speed converted to a base-pair rate",
+        "5' to 3' synthesis on a free 3'-OH",
+        "DNA versus RNA fidelity, and archive versus messenger",
+        "Information content of a genome, 2 bits per base pair"
+      ],
+      "steps": [
+        {"text": "Convert the fork speed into a base-pair rate: the helix rises 0.34 nm per base pair, so divide nm/s by nm per base pair.", "math": "v_{\\text{bp}} = \\frac{400\\ \\text{nm/s}}{0.34\\ \\text{nm/bp}} = 1176\\ \\text{bp/s}"},
+        {"text": "Compare with the chemistry: a polymerase adding 1000 nt/s covers 1000 x 0.34 nm = 340 nm of template per second, so one polymerase is a little slower than the fork and each fork must run several polymerases at once.", "math": "v_{\\text{polymer}} = 1000\\ \\text{nt/s} \\times 0.34\\ \\text{nm/bp} = 340\\ \\text{nm/s},\\qquad \\frac{1176}{1000} \\approx 1.2"},
+        {"text": "Time for one fork to copy the whole chromosome; the physical length of the chromosome is N x 0.34 nm.", "math": "L = 4.6 \\times 10^{6} \\times 0.34\\ \\text{nm} = 1.564 \\times 10^{6}\\ \\text{nm},\\qquad t = \\frac{1.564 \\times 10^{6}\\ \\text{nm}}{400\\ \\text{nm/s}} = 3910\\ \\text{s} = 65\\ \\text{min}"},
+        {"text": "With two forks from one origin each covers half the chromosome, so the round takes half that time.", "math": "t = \\frac{3910}{2} = 1955\\ \\text{s} = 33\\ \\text{min}"},
+        {"text": "Nucleotides incorporated in one round: a new strand is built opposite each of the two template strands, and the same count is the information held, 2 bits per base pair.", "math": "n_{\\text{nt}} = 2 \\times 4.6 \\times 10^{6} = 9.2 \\times 10^{6}\\ \\text{nucleotides} = 9.2 \\times 10^{6}\\ \\text{bits}"},
+        {"text": "Multiply each error frequency by the number of nucleotides incorporated; the two frequencies differ by a factor of 10^5.", "math": "E_{\\text{DNA}} = 9.2 \\times 10^{6} \\times 10^{-9} = 9.2 \\times 10^{-3},\\qquad E_{\\text{RNA}} = 9.2 \\times 10^{6} \\times 10^{-4} = 920"}
+      ],
+      "answer": "One fork copies 1176 base pairs per second and would need 3910 s (about 65 min) to traverse the 4.6 x 10^6 bp chromosome; with two forks from one origin the chromosome is fully copied in 1955 s, about 33 min; one round incorporates 9.2 x 10^6 nucleotides and gives 0.0092 expected errors, i.e. about one mistake every 109 replications, whereas an RNA copy of the same sequence would carry about 920 errors.",
+      "units": "bp/s, seconds, minutes, nucleotides, expected errors",
+      "verification": [
+        "Two routes agree: the physical length 1.564 x 10^6 nm divided by 400 nm/s gives 3910 s, and 4.6 x 10^6 bp divided by 1176 bp/s gives 3912 s, the same time to within rounding.",
+        "Order of magnitude: about 33 min for a bidirectional round of replication on a 4.6 Mb chromosome matches the ~40 min E. coli generation time, and 65 min is what one fork alone would need.",
+        "The error budget reads out as a frequency: 0.0092 errors per replication is about one mistake every 109 replications, so DNA can serve as a permanent archive, while a transcript with 920 errors (10^5 times worse) must be short-lived and repeatedly replaced."
+      ],
+      "commonMistakes": [
+        "Inverting the rate conversion: 400 nm/s must be divided by 0.34 nm per base pair to give bp/s; the other way round has the wrong units.",
+        "Ignoring the second fork: one fork needs 65 min, the bidirectional round 33 min.",
+        "Using 4.6 x 10^6 nucleotides in the error budget; one replication synthesises a new strand for each of the two template strands, so 9.2 x 10^6 nucleotides are incorporated.",
+        "Reading 1:10^9 as a per-base fraction without scaling it by the number of nucleotides incorporated."
+      ],
+      "alternatives": [
+        "Get both times from the physical length of the chromosome instead of from the base-pair rate.",
+        "Express the DNA fidelity as a reciprocal: 1/0.0092 = 109 replications per error; for RNA the error count is already above one per transcript, so there is no meaningful reciprocal and the ratio 10^9/10^4 = 10^5 is the cleaner comparison."
+      ],
+      "topicIds": ["central-dogma"],
+      "formulaIds": ["bio2-f-central-dogma-codon-count"]
+    }
+  ]
+}

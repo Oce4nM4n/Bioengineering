@@ -1,0 +1,219 @@
+{
+  "examples": [
+    {
+      "id": "bio2-e-reading-frames-orfs-1",
+      "category": "Reading-frame arithmetic",
+      "title": "Six frames on a 180-bp molecule",
+      "difficulty": "easy",
+      "prompt": "A 180-base-pair double-stranded DNA molecule is sequenced and written out 5'->3' on the forward strand. (a) How many reading frames must be searched to find every possible ORF in this molecule, and why? (b) In the forward strand, how many complete codons are there in frame 1 (starting at base 1), frame 2 (starting at base 2) and frame 3 (starting at base 3), and how many bases are left over in each frame? (c) An ORF begins with an ATG whose first base is at position 100 of the forward strand, and the first in-frame stop codon (TAA, TAG or TGA) has its first base at position 175. How many amino acids does it encode, how many nucleotides does it occupy including the stop codon, and does it lie entirely within the 180-bp molecule? (d) On the reverse strand, read 5'->3' as its reverse complement, an ATG begins at position 40 of the reverse complement and its first in-frame stop begins at position 124. How many amino acids does that ORF encode?",
+      "given": [
+        "Molecule length: 180 base pairs (each strand 180 nucleotides)",
+        "Forward-strand ORF: first base of the ATG at position 100 (1-based, forward strand, 5'->3')",
+        "Forward-strand ORF: first base of the first in-frame stop codon at position 175 (1-based)",
+        "Reverse-complement ORF: first base of the ATG at position 40 (1-based on the reverse complement, 5'->3')",
+        "Reverse-complement ORF: first base of the first in-frame stop codon at position 124 (1-based)"
+      ],
+      "recognise": "The wording gives nucleotide positions of a start codon and of a stop codon, or a sequence length and asks about frames - count in triplets from the given start, and remember that the stop codon is not translated.",
+      "concepts": [
+        "A reading frame is fixed by the first base read: three offsets per strand",
+        "dsDNA has six reading frames, three forward and three on the reverse complement",
+        "Amino-acid count = (position of stop - position of start)/3",
+        "The stop codon adds nucleotides but no amino acid",
+        "Frames starting at base 2 or 3 leave leftover bases at the end"
+      ],
+      "steps": [
+        {
+          "text": "Part (a): each strand can be read in three offsets (start at base 1, 2 or 3) and there are two strands, so six frames must be searched.",
+          "math": "N_{\\text{frames}} = 3\\ \\text{per strand} \\times 2\\ \\text{strands} = 6"
+        },
+        {
+          "text": "Part (b): in each frame, split the available bases into triplets. Frame 1 uses all 180 bases, frame 2 skips base 1 (179 bases left), frame 3 skips bases 1-2 (178 bases left).",
+          "math": "\\text{frame 1}: 180 = 3 \\times 60 + 0 \\quad \\text{frame 2}: 179 = 3 \\times 59 + 2 \\quad \\text{frame 3}: 178 = 3 \\times 59 + 1"
+        },
+        {
+          "text": "Part (b) continued: the frames overlap, so a base can belong to a codon in every frame; count codons, not bases, when adding up.",
+          "math": "N_{\\text{codons per strand}} = 60 + 59 + 59 = 178, \\qquad N_{\\text{six frames}} = 2 \\times 178 = 356"
+        },
+        {
+          "text": "Part (c): the start and the stop lie in the same frame, so their positions differ by a whole number of codons. 175 - 100 = 75 nucleotides = 25 triplets, and the stop codon itself is not translated, so the ORF encodes 25 amino acids.",
+          "math": "n = \\frac{j - i}{3} = \\frac{175 - 100}{3} = 25"
+        },
+        {
+          "text": "Part (c): the ORF runs from the start codon through the stop codon inclusive, so it is 25 translated codons plus one stop codon, 78 nucleotides, and it ends at base 177 - inside the molecule.",
+          "math": "L_{\\text{ORF}} = 3(n + 1) = 3 \\times 26 = 78\\ \\text{nt}, \\qquad i + L_{\\text{ORF}} - 1 = 100 + 78 - 1 = 177 \\le 180"
+        },
+        {
+          "text": "Part (d): the same rule applies on the reverse complement, because the ORF is read 5'->3' on whichever strand carries it.",
+          "math": "n_{\\text{rev}} = \\frac{124 - 40}{3} = 28"
+        }
+      ],
+      "answer": "(a) 6 reading frames; (b) frame 1: 60 codons, 0 bases left; frame 2: 59 codons, 2 bases left; frame 3: 59 codons, 1 base left (178 codons per strand, 356 over all six frames); (c) 25 amino acids, 78 nt of ORF (positions 100-177), entirely inside the 180-bp molecule; (d) 28 amino acids.",
+      "units": "amino acids (aa), nucleotides (nt), reading frames and codons (counts)",
+      "verification": [
+        "Dimension check on the codon arithmetic: 3 x 60 + 0 = 180, 3 x 59 + 2 = 179 and 3 x 59 + 1 = 178 reproduce exactly the bases available in each frame, so no frame is over- or under-counted.",
+        "Back-substitution: 100 + 3 x 25 = 175 puts the stop exactly 25 triplets downstream, and 100 + 3 x 26 - 1 = 177 shows the ORF ends at base 177, inside the 180-bp molecule.",
+        "Frame check: 175 - 100 = 75 and 124 - 40 = 84 are both multiples of 3, so each given stop really is in frame with its start codon; if either difference were not a multiple of 3, the ORF could not exist.",
+        "Sanity check: 25 amino acids need 75 coding nucleotides plus a 3-nt stop, i.e. 78 nt = 43% of a 180-bp molecule - a plausible small gene, and 28 residues on the reverse strand is the same order of magnitude, as it must be for two strands of equal length."
+      ],
+      "commonMistakes": [
+        "Counting the stop codon as an amino acid, giving 26 instead of 25.",
+        "Forgetting that the stop codon still occupies three nucleotides of DNA, so the ORF is 78 nt, not 75 nt.",
+        "Using 180/3 = 60 codons for all three frames and forgetting that frames 2 and 3 lose a codon to the offset.",
+        "Searching only the printed strand, so the reverse-complement ORF (28 amino acids) is missed.",
+        "Writing the reverse strand as the complement rather than the reverse complement, or reading it 3'->5'."
+      ],
+      "alternatives": [
+        "Get the protein length by listing the codons: positions 100, 103, ..., 172 give 25 codons and position 175 gives the stop; counting the list confirms n = 25.",
+        "Do part (b) by subtracting: each new frame loses one codon, so 60, 59, 59 per strand and 178 in total."
+      ],
+      "topicIds": ["reading-frames-orfs"],
+      "formulaIds": ["bio2-f-reading-frames-orfs-orf-length-and-frames"]
+    },
+    {
+      "id": "bio2-e-reading-frames-orfs-2",
+      "category": "Finding ORFs in a printed sequence",
+      "title": "The longest ORF in a 102-nt sequence",
+      "difficulty": "medium",
+      "prompt": "The following single-stranded DNA sequence is printed on three lines; the line breaks are only for printing and the sequence continues across them (36 + 36 + 30 = 102 nucleotides): ATGAAACCCGGGTTTAGCAGTCAGTACGTACG / TTTGAACCAAGTAATGCAGTCAGAATGGCCAGTCTG / ATCTAGGGATTCCAAATGCCTAAAGTTACC. Every ATG is a candidate start: read forward from it in steps of three until the first in-frame TAA, TAG or TGA. (a) List the positions of every ATG triplet. (b) For each of them, state the position of the first in-frame stop codon and the number of amino acids encoded; if a start has no in-frame stop inside the sequence, say so and give the number of complete codons that can be read. (c) How many amino acids long is the protein from the longest complete ORF, how many nucleotides does that ORF occupy including its stop codon, and over which positions does it run? (d) The first six codons of that ORF translate to Met-Lys-Pro-Gly-Phe-Ser. Check this translation against the genetic code table. (e) Which frame of the six frames of the double-stranded molecule does this ORF belong to?",
+      "given": [
+        "Sequence length: 102 nucleotides (three printed lines of 36, 36 and 30 nt)",
+        "Codon set: 64 triplets; start codon ATG; stop codons TAA, TAG, TGA",
+        "Read rule: from each ATG, advance three nucleotides at a time to the first in-frame stop"
+      ],
+      "recognise": "A printed DNA sequence plus 'find the ORF' or 'how many amino acids would the longest ORF give' - find every ATG, read in steps of three, and do not let out-of-frame stops or the end of the sequence fool you.",
+      "concepts": [
+        "Every ATG can start an ORF, so all of them must be checked and the longest kept",
+        "Only in-frame stops end an ORF; a TAA shifted by one or two bases is just three bases",
+        "The stop codon is not translated, so n counts only the codons before it",
+        "An ORF that runs off the end of the sequence is incomplete and cannot be scored",
+        "ORF length in nucleotides = 3 x (amino acids + 1)"
+      ],
+      "steps": [
+        {
+          "text": "Join the three printed lines into one 102-nt sequence and number the bases from 1. The ORF search must run across the line breaks.",
+          "math": "L = 36 + 36 + 30 = 102\\ \\text{nt}"
+        },
+        {
+          "text": "Scan the joined sequence for every ATG triplet (part a). There are four: they sit at positions 1, 50, 61 and 88.",
+          "math": "\\text{ATG at } i = 1,\\ 50,\\ 61,\\ 88"
+        },
+        {
+          "text": "From the ATG at position 1 read in steps of three. The first in-frame stop is TAG at position 76, so this ORF is complete and long: 25 amino acids, 78 nt.",
+          "math": "n = \\frac{76 - 1}{3} = 25, \\qquad L_{\\text{ORF}} = 3(25 + 1) = 78\\ \\text{nt}"
+        },
+        {
+          "text": "From the ATG at position 50, which lies in frame 2 because 50 - 1 = 49 is not a multiple of 3, read in steps of three: ATG CAG TCA GAA TGG CCA GTC, then TGA at position 71, so 7 amino acids.",
+          "math": "n = \\frac{71 - 50}{3} = 7"
+        },
+        {
+          "text": "From the ATG at position 61, which shares frame 1 with the first ATG, the same TAG at position 76 ends the ORF after 5 amino acids.",
+          "math": "n = \\frac{76 - 61}{3} = 5"
+        },
+        {
+          "text": "From the ATG at position 88 the sequence runs out after ATG CCT AAA GTT ACC with no in-frame stop, so this ORF is incomplete (part b).",
+          "math": "\\text{complete codons read} = \\frac{102 - 88 + 1}{3} = 5"
+        },
+        {
+          "text": "Take the longest complete ORF (part c): 25 amino acids, running from base 1 to base 78. Translate its first six codons with the genetic code (part d): ATG AAA CCC GGG TTT AGC gives Met Lys Pro Gly Phe Ser, as stated.",
+          "math": "\\text{Met Lys Pro Gly Phe Ser}"
+        },
+        {
+          "text": "Part (e): an ORF starting at base 1 of the printed strand is in frame 1 of the forward strand, one of the six frames.",
+          "math": "\\text{frame} = (i - 1) \\bmod 3 + 1 = 1"
+        }
+      ],
+      "answer": "(a) ATG at positions 1, 50, 61 and 88; (b) position 1 ends at TAG 76 (25 aa), position 50 ends at TGA 71 (7 aa), position 61 ends at TAG 76 (5 aa), position 88 has no in-frame stop inside the sequence (5 complete codons can be read); (c) the longest complete ORF encodes 25 amino acids, occupies 78 nt including the stop codon and runs from base 1 to base 78; (d) Met-Lys-Pro-Gly-Phe-Ser; (e) frame 1 of the forward strand.",
+      "units": "amino acids (aa), nucleotides (nt), base positions (1-based)",
+      "verification": [
+        "Back-substitution: 1 + 3 x 25 = 76 puts the stop codon exactly 25 triplets downstream of the start, and 76 + 3 - 1 = 78 shows the ORF ends at base 78 as claimed.",
+        "Frame check: the three complete ORFs sit in two frames of the printed strand - positions 1 and 61 (offset 0) and position 50 (offset 1) - and each stop sits at the same offset as its own start, which is what in-frame means.",
+        "Trap check: there is a TGA at bases 71-73 inside the longest ORF, but 71 - 1 = 70 is not a multiple of 3, so it is out of frame and does not terminate the ORF; a stop that gives a non-integer amino-acid count is a sign the frame was lost.",
+        "Sanity check: 78 nt is 26 codons out of the 34 codons in the whole 102-nt sequence - a long ORF in a short random stretch, which is why finding one this way is evidence of a real gene.",
+        "Translation check: ATG = Met, AAA = Lys, CCC = Pro, GGG = Gly, TTT = Phe, AGC = Ser in the standard code, matching the stated peptide."
+      ],
+      "commonMistakes": [
+        "Reading each printed line separately, so ORFs that cross a line break are lost.",
+        "Stopping at the first TAA, TAG or TGA substring instead of the first in-frame one - the TGA at bases 71-73 would wrongly cut the longest ORF.",
+        "Using only the first ATG; the ATGs at positions 50, 61 and 88 each start their own ORF.",
+        "Counting the stop codon as an amino acid (26 instead of 25), or counting nucleotides (78) instead of amino acids.",
+        "Scoring the ORF that starts at position 88 even though the printed sequence ends before any in-frame stop, so it is incomplete.",
+        "Assuming the ORF ends at the last base of the printed sequence instead of at an in-frame stop."
+      ],
+      "alternatives": [
+        "Instead of counting positions, translate the whole 102-nt sequence in all three forward frames and pick the longest stop-free run that begins with ATG - the same 25-residue ORF appears as ATG AAA ... ATC TAG.",
+        "Find the ORF by looking for the TAG triplets in the sequence and working backwards: the only TAG in frame with the first ATG is at 76, so n = (76 - 1)/3 = 25."
+      ],
+      "topicIds": ["reading-frames-orfs"],
+      "formulaIds": ["bio2-f-reading-frames-orfs-orf-length-and-frames"]
+    },
+    {
+      "id": "bio2-e-reading-frames-orfs-3",
+      "category": "Chance ORFs in random DNA",
+      "title": "How long must an ORF be to stand out in a 3 Mbp plasmid?",
+      "difficulty": "medium",
+      "prompt": "A 3.0-megabase-pair plasmid is treated as random DNA: each base is A, T, G or C with equal probability, drawn independently, and the standard genetic code holds (64 codons, 1 start codon ATG, 3 stop codons TAA, TAG, TGA). Introns and genome-edge effects are ignored, and both strands are searched. (a) What is the probability that a given position starts an ORF of exactly 60 amino acids? (b) How many such chance ORFs would you expect to find in the plasmid? (c) What is the shortest ORF length for which you would expect fewer than one chance ORF in the whole plasmid? (d) How many chance ORFs of 150 amino acids would the plasmid contain, and what does that mean for finding a 150-residue ORF in it?",
+      "given": [
+        "Plasmid length: 3.0 x 10^6 base pairs (both strands searched, so 6.0 x 10^6 start positions)",
+        "Codon set: 64 codons; start codon ATG (1 of 64); stop codons TAA, TAG, TGA (3 of 64)",
+        "Random-DNA model: each base A, T, G or C with probability 1/4, drawn independently",
+        "ORF lengths to evaluate: 60 amino acids (a, b) and 150 amino acids (d); threshold for fewer than one chance ORF (c)"
+      ],
+      "recognise": "'By chance' or 'random sequence' together with an ORF length in amino acids, or a genome size - build P from 1/64, then 61/64 per internal codon, then 3/64, and scale by 2 x genome length.",
+      "concepts": [
+        "P = (1/64)(61/64)^(n-1)(3/64): start, n-1 internal non-stops, stop",
+        "An ORF of n amino acids has n-1 internal codons because the stop is not translated",
+        "Expected chance ORFs in a genome = 2 x L_genome x P(n)",
+        "The factor of 2 comes from the two strands, since genes can run in either direction",
+        "Each extra residue multiplies the probability by 61/64, so long ORFs are effectively impossible by chance"
+      ],
+      "steps": [
+        {
+          "text": "Part (a): build the probability from three independent factors - the first codon is ATG (1 of 64), the next n-1 codons are not stops (61 of 64 each), and the codon after the last amino acid is a stop (3 of 64). For 60 amino acids there are 59 internal codons.",
+          "math": "P(n) = \\frac{1}{64}\\left(\\frac{61}{64}\\right)^{n-1}\\frac{3}{64}, \\qquad P(60) = \\frac{1}{64}\\left(\\frac{61}{64}\\right)^{59}\\frac{3}{64}"
+        },
+        {
+          "text": "Evaluate: (61/64)^59 = 5.886 x 10^-2, and 3/64 x 1/64 = 7.324 x 10^-4, so P(60) = 4.31 x 10^-5.",
+          "math": "P(60) = 7.324\\times10^{-4}\\times 5.886\\times10^{-2} = 4.31\\times10^{-5}"
+        },
+        {
+          "text": "Part (b): count the possible start positions - 3.0 x 10^6 base pairs, two strands, one start per base pair - and multiply by P.",
+          "math": "N_{\\text{positions}} = 2\\,L_{\\text{genome}} = 2\\times 3.0\\times10^{6} = 6.0\\times10^{6}, \\qquad E = 6.0\\times10^{6}\\times 4.31\\times10^{-5} = 2.6\\times10^{2}"
+        },
+        {
+          "text": "Part (c): the shortest ORF unlikely to occur by chance anywhere in the plasmid is the length for which E falls below 1, i.e. P(n) < 1/(2 L_genome). Solve for n by taking logarithms.",
+          "math": "n_{\\min} = 1 + \\frac{\\ln\\left(\\frac{1}{2\\,L_{\\text{genome}}}\\,\\frac{64^{2}}{3}\\right)}{\\ln\\left(\\frac{61}{64}\\right)} = 1 + \\frac{\\ln\\left(2.276\\times10^{-4}\\right)}{-0.048009} = 175.7"
+        },
+        {
+          "text": "Round up to a whole number of amino acids and check the two neighbouring lengths: 175 amino acids still gives slightly more than one chance ORF, 176 gives slightly less.",
+          "math": "E(175) = 1.04 > 1, \\qquad E(176) = 0.99 < 1 \\Rightarrow n_{\\min} = 176\\ \\text{amino acids}"
+        },
+        {
+          "text": "Part (d): evaluate the probability for 150 amino acids (149 internal codons) and scale to the plasmid.",
+          "math": "P(150) = 7.324\\times10^{-4}\\left(\\frac{61}{64}\\right)^{149} = 5.73\\times10^{-7}, \\qquad E = 6.0\\times10^{6}\\times 5.73\\times10^{-7} = 3.4"
+        }
+      ],
+      "answer": "(a) P(60) = 4.31 x 10^-5, about 1 in 23 000; (b) E(60) = 2.6 x 10^2, about 260 chance ORFs of 60 amino acids; (c) the shortest ORF length with fewer than one chance ORF in the plasmid is 176 amino acids (E(175) = 1.04, E(176) = 0.99); (d) E(150) = 3.4 chance ORFs of 150 amino acids, so a 150-residue ORF is plausible by chance, while one longer than about 176 residues is not.",
+      "units": "probability (dimensionless, per start position); expected number of ORFs (dimensionless count)",
+      "verification": [
+        "Back-substitution of the threshold: with n = 176, P = 1.644 x 10^-7 and E = 6.0 x 10^6 x 1.644 x 10^-7 = 0.99 < 1, while n = 175 gives E = 1.04 > 1, so 176 is exactly the shortest ORF length that is unlikely.",
+        "Method cross-check: the same formula reproduces the published exercise-sheet values P(30) = 1.8 x 10^-4 and E = 1.5 x 10^3 in a 4 Mbp genome, so the three factors are set up correctly.",
+        "Order-of-magnitude sanity: each extra residue multiplies P by 61/64 = 0.953, so 60 residues is only about 4 orders of magnitude below 1 and a 3 Mbp plasmid does contain hundreds of such ORFs, whereas 150 residues is 6 orders of magnitude down and gives only a handful.",
+        "Biological benchmark: a 176-residue ORF encodes a protein of about 19 kDa at roughly 110 Da per residue, a typical bacterial protein size, so the threshold length is the right order of magnitude for a real gene."
+      ],
+      "commonMistakes": [
+        "Using 3/64 instead of 61/64 for the internal codons - 3/64 is the probability of a stop.",
+        "Writing the exponent as n instead of n-1, or counting the stop inside the ORF: a 60-residue ORF has 59 internal codons and 63 nucleotides, not 60.",
+        "Forgetting the final 3/64 factor for the terminating stop codon.",
+        "Forgetting the factor of 2 for the two strands, which halves E.",
+        "Multiplying E by the ORF length: E counts start positions, so there are L_genome of them per strand.",
+        "Rounding the threshold down to 175 because 175.7 looks close to 176, when E(175) is still above 1 - check both neighbours."
+      ],
+      "alternatives": [
+        "Find the threshold by scanning n upwards with the formula: n = 175 gives E = 1.04 and n = 176 gives E = 0.99, so 176 is the answer with no logarithms.",
+        "Use the rearrangement n = 1 + ln(P x 64^2/3)/ln(61/64) with P set to 1/(2 L_genome) to get n = 175.7, then round up."
+      ],
+      "topicIds": ["reading-frames-orfs"],
+      "formulaIds": ["bio2-f-reading-frames-orfs-orf-probability"]
+    }
+  ]
+}

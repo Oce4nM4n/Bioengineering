@@ -1,0 +1,107 @@
+{
+  "formulas": [
+    {
+      "id": "bio2-f-translation-proofreading-boltzmann-selectivity",
+      "name": "Equilibrium discrimination from binding energy (Boltzmann factor)",
+      "priority": "medium",
+      "latex": "\\Delta G = \\varepsilon_{\\mathrm{correct}} - \\varepsilon_{\\mathrm{incorrect}}, \\qquad \\frac{P_{\\mathrm{correct}}}{P_{\\mathrm{incorrect}}} = \\exp\\!\\left(\\frac{\\Delta G}{k_B T}\\right)",
+      "summary": "Turns a difference in tRNA-codon binding free energy into the correct-to-incorrect ratio that an equilibrium binding step would select.",
+      "variables": [
+        {"symbol": "\\Delta G", "name": "difference in binding free energy, correct minus incorrect tRNA", "unit": "eV", "description": "0.1 eV on the slide (what base-pair hydrogen bonding would predict); about 0.0001 eV is what is actually found."},
+        {"symbol": "\\varepsilon_{\\mathrm{correct}}", "name": "binding energy of the correct tRNA-codon complex", "unit": "eV", "description": "Energy of the matched complex, e.g. anticodon AAG against its codon."},
+        {"symbol": "\\varepsilon_{\\mathrm{incorrect}}", "name": "binding energy of the near-cognate complex", "unit": "eV", "description": "Energy of the mismatched complex, e.g. anticodon AAC, which can still hydrogen-bond."},
+        {"symbol": "P_{\\mathrm{correct}}", "name": "bound/selected fraction of correct tRNA", "unit": "1", "description": "Probability that the A site holds the matching tRNA."},
+        {"symbol": "P_{\\mathrm{incorrect}}", "name": "bound/selected fraction of near-cognate tRNA", "unit": "1", "description": "Probability that the A site holds the mismatching tRNA."},
+        {"symbol": "k_B", "name": "Boltzmann constant", "unit": "eV/K", "description": "8.617 x 10^-5 eV/K; converts an energy into thermal energy."},
+        {"symbol": "T", "name": "absolute temperature", "unit": "K", "description": "298 K in the cell, so k_B T is about 0.026 eV."}
+      ],
+      "whenToUse": "Whenever a question asks how much specificity a given energy difference buys (the 0.1 eV versus 0.0001 eV comparison on the proof-reading slide), or asks you to turn a measured correct:wrong ratio into an energy difference.",
+      "recognise": [
+        "quotes 0.1 eV and 0.0001 eV, or 'what hydrogen bonding in base pairing would predict'",
+        "asks where the additional specificity comes from",
+        "asks for a ratio of correct to incorrect tRNA, or mentions Boltzmann / equilibrium binding"
+      ],
+      "rearrangements": [
+        {"for": "\\Delta G", "latex": "\\Delta G = k_B T \\ln\\!\\left(\\frac{P_{\\mathrm{correct}}}{P_{\\mathrm{incorrect}}}\\right)", "note": "use when a measured selectivity is given and the implied energy difference is asked for."},
+        {"for": "P_{\\mathrm{err}}", "latex": "P_{\\mathrm{err}} = \\frac{P_{\\mathrm{incorrect}}}{P_{\\mathrm{correct}} + P_{\\mathrm{incorrect}}} = \\frac{1}{1 + e^{\\Delta G/(k_B T)}}", "note": "fraction of wrong selections; with Delta G = 0.1 eV this is about 2 percent."},
+        {"for": "k_B T", "latex": "k_B T = \\frac{\\Delta G}{\\ln\\!\\left(P_{\\mathrm{correct}}/P_{\\mathrm{incorrect}}\\right)}", "note": "thermal energy needed to justify a given discrimination; compare with k_B T = 0.026 eV at 298 K."}
+      ],
+      "assumptions": [
+        "Selection is by equilibrium binding, so the ratio of bound fractions is fixed by the free-energy difference alone (Boltzmann statistics).",
+        "Temperature is constant and k_B T is the only thermal scale in the problem.",
+        "Only two states are populated, the correct and the near-cognate complex; partial matches and multi-step binding are ignored.",
+        "Standard concentrations cancel, so P is a ratio of bound fractions, not concentrations."
+      ],
+      "workedExample": {
+        "question": "At 298 K (k_B T about 0.026 eV), what fraction of selected tRNAs would be wrong if selection were by equilibrium binding alone with Delta G = 0.1 eV, the value expected from hydrogen bonding in base pairing?",
+        "steps": [
+          "k_B T = 8.617 x 10^-5 eV/K x 298 K = 0.0257 eV, about 0.026 eV.",
+          "Selectivity: P_c/P_i = exp(Delta G/k_B T) = exp(0.1/0.026) = exp(3.85) about 47.",
+          "Error fraction: P_err = 1/(1 + 47) = 0.021, about 2 percent wrong.",
+          "With the value actually found, Delta G = 0.0001 eV: exp(0.0001/0.026) = exp(0.0038) = 1.004, so P_err = 1/(1 + 1.004) = 0.50, about 50 percent wrong."
+        ],
+        "answer": "About 47 : 1 correct to wrong, i.e. about 2 percent wrong; with the measured Delta G = 0.0001 eV the ratio collapses to 1.004 : 1 (about 50 percent wrong), so equilibrium binding cannot explain the ribosome's specificity."
+      },
+      "commonMistakes": [
+        "Swapping the two energies: 0.1 eV is what hydrogen bonding in base pairing would predict, 0.0001 eV is what is actually found.",
+        "Reading 0.1 eV as giving high accuracy: 47 : 1 is only about 98 percent correct, and 0.0001 eV gives 1.004 : 1, no discrimination at all.",
+        "Presenting the Boltzmann factor as the ribosome's real mechanism: it is the picture the slide shows failing; selection is geometric (anticodon AAG versus AAC) and kinetic.",
+        "Sign slip: with the slide's convention Delta G = 0.1 eV gives a ratio above 1, not below."
+      ],
+      "topicIds": ["translation-proofreading"]
+    },
+    {
+      "id": "bio2-f-translation-proofreading-kinetic-error-rate",
+      "name": "Kinetic proof reading: committing versus escape step and the error-rate product",
+      "priority": "medium",
+      "latex": "\\begin{aligned}\\frac{k_{\\mathrm{pep}}}{k_{\\mathrm{cat}}} &\\gg \\frac{k_{\\mathrm{off}}}{k_{\\mathrm{cat}}} \\\\ P_{\\mathrm{err}} &= \\frac{k_{\\mathrm{off}}}{k_{\\mathrm{pep}}} \\times \\frac{k_{c}}{k_{\\mathrm{cat}}}\\end{aligned}",
+      "summary": "Shows that the committing step must outrun the escape step, and that a wrong amino acid has to pass two independent escape probabilities, so the error rate is their product.",
+      "variables": [
+        {"symbol": "k_{\\mathrm{pep}}", "name": "committing step, peptide-bond formation", "unit": "Hz", "description": "First-order rate constant (s^-1) of the forward step that fixes the amino acid in the chain."},
+        {"symbol": "k_{\\mathrm{off}}", "name": "escape step, dissociation from the A site", "unit": "Hz", "description": "Rate constant of the route by which a tRNA leaves the A site before it is committed; one of the two detachment points."},
+        {"symbol": "k_{\\mathrm{cat}}", "name": "catalytic step of the ribosome", "unit": "Hz", "description": "Rate constant of the peptidyl-transferase reaction; the slide measures both ratios against it."},
+        {"symbol": "k_{c}", "name": "second hydrolysis / deacylation step", "unit": "Hz", "description": "Rate constant of the second water-releasing step that removes a non-committed aminoacyl group; the second escape point."},
+        {"symbol": "P_{\\mathrm{err}}", "name": "error rate per amino acid", "unit": "1", "description": "Probability that a near-cognate tRNA is incorporated, i.e. one wrong residue per 1/P_err incorporations."}
+      ],
+      "whenToUse": "For the kinetic proof reading question (Q11): which step must dominate, where the wrong building block can detach (reactions 1 and 3), and why a lower error rate costs free energy.",
+      "recognise": [
+        "mentions kinetic proof reading, a high-energy intermediate or GTP hydrolysis",
+        "quotes k_pep, k_off, k_cat, k_c or k_1, k_2, k_3",
+        "asks where the extra specificity comes from, or why low error rates do not come for free",
+        "asks what the energies 0.1 eV and 0.0001 eV cannot explain"
+      ],
+      "rearrangements": [
+        {"for": "k_{\\mathrm{pep}} \\gg k_{\\mathrm{off}}", "latex": "k_{\\mathrm{pep}} \\gg k_{\\mathrm{off}}", "note": "the slide's inequality with k_cat divided out: the committing step must outrun the escape step by many orders of magnitude."},
+        {"for": "the total discrimination D", "latex": "D = \\frac{1}{P_{\\mathrm{err}}} = \\frac{k_{\\mathrm{pep}}}{k_{\\mathrm{off}}} \\times \\frac{k_{\\mathrm{cat}}}{k_{c}}", "note": "each checkpoint contributes one factor, so every extra intermediate multiplies the discrimination."},
+        {"for": "k_{c}", "latex": "k_{c} = P_{\\mathrm{err}} \\, \\frac{k_{\\mathrm{pep}}}{k_{\\mathrm{off}}} \\, k_{\\mathrm{cat}}", "note": "the water-releasing step needed to reach a target error rate; the smaller it is, the better the discrimination."}
+      ],
+      "assumptions": [
+        "A high-energy intermediate is created by an exergonic coupling (ε < 0, GTP hydrolysis), so the wrong building block has two independent escape points (reactions 1 and 3) instead of one.",
+        "The slide's ratios are read as specificity factors: k_pep/k_off is the committing flux over the escape flux at the first checkpoint and k_cat/k_c the same at the second, so a checkpoint's error contribution is the reciprocal of its specificity.",
+        "The two checkpoints act independently, so the total error rate is the product of the two escape probabilities.",
+        "Rates are effective first-order constants for the near-cognate tRNA in the ribosomal A site, with the correct substrate's behaviour neglected.",
+        "The system is in steady state and the committed product does not back-react, so the error rate is a ratio of fluxes."
+      ],
+      "workedExample": {
+        "question": "In a ribosomal proof-reading scheme the committing step runs at k_pep = 10^2 k_cat and the escape step at k_off = 10^-6 k_cat (the values annotated on the slide), with k_cat = 100 s^-1. (a) What is the discrimination at the first checkpoint? (b) If the second checkpoint has k_c = 10^-4 k_cat, what is the overall error rate per amino acid?",
+        "steps": [
+          "k_cat = 100 s^-1, so k_pep = 10^2 x 100 s^-1 = 1.0 x 10^4 s^-1 and k_off = 10^-6 x 100 s^-1 = 1.0 x 10^-4 s^-1.",
+          "Slide inequality: k_pep/k_cat = 10^2 and k_off/k_cat = 10^-6, so the committing step outruns the escape step by 10^2/10^-6 = 10^8.",
+          "First checkpoint: specificity D1 = k_pep/k_off = 10^4/10^-4 = 10^8, so it contributes an error probability 1/D1 = k_off/k_pep = 10^-8.",
+          "Second checkpoint: k_c = 10^-4 x 100 s^-1 = 10^-2 s^-1, so its specificity is k_cat/k_c = 100/10^-2 = 10^4 and its error contribution is k_c/k_cat = 10^-4.",
+          "The wrong tRNA must pass both checks (reactions 1 and 3): P_err = 10^-8 x 10^-4 = 10^-12.",
+          "Free energy: the extra checkpoint exists only because the exergonic coupling (ε < 0, GTP hydrolysis) creates the high-energy intermediate, so 10^4 more accuracy is paid for with free energy."
+        ],
+        "answer": "Specificity 10^8 at the first checkpoint (k_pep = 10^4 s^-1 against k_off = 10^-4 s^-1) and 10^4 at the second (k_cat = 100 s^-1 against k_c = 10^-2 s^-1), giving an overall error rate of 10^-12, about one wrong residue per 10^12 incorporations, bought with the free energy of GTP hydrolysis."
+      },
+      "commonMistakes": [
+        "Adding the two escape probabilities instead of multiplying: the wrong amino acid must pass both checkpoints, so the error rate is the product (10^-8 x 10^-4 = 10^-12), not the sum.",
+        "Treating k_pep/k_cat and k_off/k_cat as independent inequalities: both are divided by the same k_cat, so the slide's statement is simply k_pep ≫ k_off.",
+        "Saying proof reading is free: the extra intermediate is created by an exergonic coupling (ε < 0, GTP hydrolysis); low error rates do not come for free.",
+        "Picking the wrong detachment points: the wrong building block can leave at reaction 1 and at reaction 3, not at reaction 2.",
+        "Falling back on equilibrium binding: the Boltzmann picture is what fails; selection is geometric (AAG pairs, AAC is crossed out) and kinetic."
+      ],
+      "topicIds": ["translation-proofreading"]
+    }
+  ]
+}

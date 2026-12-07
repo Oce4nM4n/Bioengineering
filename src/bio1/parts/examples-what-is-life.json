@@ -1,0 +1,139 @@
+{
+  "examples": [
+    {
+      "id": "bio1-e-what-is-life-1",
+      "category": "Second-law entropy budget of a living cell",
+      "title": "Waste heat a vent bacterium must dump",
+      "difficulty": "medium",
+      "prompt": "A hyperthermophilic bacterium on a hydrothermal-vent chimney processes 1 mol of substrate at an internal temperature of 360 K and dumps its waste heat into seawater at 300 K. While building ordered polymers the cell's own entropy falls by 210 J/mol/K per mol of substrate. (a) What is the least waste heat it must release per mol of substrate if the second law is not to be violated? (b) If it actually releases 80 kJ/mol, what is the total entropy change, and does the cell break any law? (c) How much more ordered could it become at that same heat release?",
+      "given": [
+        "Cell temperature 360 K (not the temperature the heat is dumped into)",
+        "Surrounding seawater temperature T_env = 300 K",
+        "Entropy change of the cell per mol substrate, ΔS_life = -210 J/mol/K",
+        "Actual waste heat released per mol substrate, Q_out = 80 kJ/mol",
+        "Substrate processed: 1 mol"
+      ],
+      "recognise": "Words like 'second law', 'waste heat', 'entropy of the cell versus the surroundings' or 'out of equilibrium', plus a given entropy change for the organism and a heat release.",
+      "concepts": [
+        "Entropy budget of an open system: ΔS_total = ΔS_life + Q_out/T_env",
+        "The heat leaves the cell, so T_env enters the budget, not the cell temperature",
+        "A local entropy decrease is paid for by a larger rise in the surroundings"
+      ],
+      "steps": [
+        {"text": "Write the budget; the heat reaches the seawater, so the surroundings term is Q_out/T_env at 300 K.", "math": "\\Delta S_{\\text{total}} = \\Delta S_{\\text{life}} + \\frac{Q_{\\text{out}}}{T_{\\text{env}}} \\geq 0"},
+        {"text": "For the smallest legal release set ΔS_total = 0 and solve for the heat.", "math": "Q_{\\text{out,min}} = -T_{\\text{env}}\\,\\Delta S_{\\text{life}} = 300\\ \\text{K} \\times 210\\ \\text{J/mol/K} = 63{,}000\\ \\text{J/mol} = 63\\ \\text{kJ/mol}"},
+        {"text": "Entropy gained by the seawater for the actual 80 kJ/mol release.", "math": "\\Delta S_{\\text{env}} = \\frac{80{,}000\\ \\text{J/mol}}{300\\ \\text{K}} = 266.7\\ \\text{J/mol/K}"},
+        {"text": "Add the two terms; only the total is constrained by the second law.", "math": "\\Delta S_{\\text{total}} = -210 + 266.7 = +56.7\\ \\text{J/mol/K} > 0"},
+        {"text": "For (c), the most ordering the same heat release can pay for exactly cancels the surroundings' gain.", "math": "\\Delta S_{\\text{life,min}} = -\\Delta S_{\\text{env}} = -266.7\\ \\text{J/mol/K}"}
+      ],
+      "answer": "(a) At least 63 kJ/mol of waste heat per mol of substrate. (b) ΔS_total = +56.7 J/mol/K ≥ 0, so the second law holds and the cell violates nothing. (c) The cell could become up to 266.7 J/mol/K more ordered, i.e. ΔS_life ≥ -266.7 J/mol/K.",
+      "units": "kJ/mol for the heat; J/mol/K for the entropy changes",
+      "verification": [
+        "Back-substitute the minimum: 63,000 J/mol ÷ 300 K = 210 J/mol/K, which cancels ΔS_life = -210 J/mol/K and gives ΔS_total = 0, the boundary case.",
+        "Units multiply out: (K)(J/mol/K) = J/mol for Q_out, and Q_out/T_env = J/mol/K for ΔS_life.",
+        "Order of magnitude: 63 kJ/mol is the same order as the roughly 100 kJ/mol released by oxidising 1 mol of glucose."
+      ],
+      "commonMistakes": [
+        "Using the cell's own 360 K in Q_out/T_env: that turns (a) into 75.6 kJ/mol, but the heat is dumped into the 300 K seawater.",
+        "Forgetting that 1 kJ = 1000 J: 80 kJ/mol is 80,000 J/mol.",
+        "Using the magnitude 210 with the wrong sign: the condition is ΔS_life ≥ -ΔS_env, not ΔS_life ≥ ΔS_env."
+      ],
+      "alternatives": [
+        "Get (a) by demanding the surroundings gain exactly |ΔS_life| = 210 J/mol/K, then Q_out = T_env·ΔS_env = 300 × 210 = 63,000 J/mol.",
+        "Get (b) from the surplus-heat form ΔS_total = (Q_out - Q_out,min)/T_env = 17,000/300 = +56.7 J/mol/K."
+      ],
+      "topicIds": ["what-is-life"],
+      "formulaIds": ["bio1-f-what-is-life-entropy-budget"]
+    },
+    {
+      "id": "bio1-e-what-is-life-2",
+      "category": "Gibbs free energy, spontaneity and the temperature of life",
+      "title": "An endothermic synthesis the cell runs only when it is warm",
+      "difficulty": "medium",
+      "prompt": "An anabolic step in a cell (two monomers condensing into one polymer, no volume change) has ΔH = +45 kJ/mol and ΔS = +150 J/mol/K, constant over the range of interest. (a) Is the step thermodynamically favoured at 298 K? (b) At what temperature does the sign of ΔG change, and what does ΔG = 0 mean? (c) At 310 K compute ΔG. At 298 K the cell instead runs the same step coupled to ATP hydrolysis (ΔG_ATP = -50 kJ/mol); compute the coupled ΔG.",
+      "given": [
+        "Enthalpy change ΔH = +45 kJ/mol (endothermic)",
+        "Entropy change ΔS = +150 J/mol/K",
+        "Standard biological temperature 298 K",
+        "Human cell temperature 310 K",
+        "ATP hydrolysis ΔG_ATP = -50 kJ/mol"
+      ],
+      "recognise": "Questions asking whether a reaction is spontaneous, about free energy or a free-energy minimum, or asking at what temperature a reaction changes direction, and questions contrasting equilibrium with a living steady state.",
+      "concepts": [
+        "ΔG = ΔH - TΔS fixes the thermodynamically favoured direction",
+        "Crossover temperature T* = ΔH/ΔS where ΔG = 0, i.e. equilibrium",
+        "A living steady state runs with a finite flux and ΔG ≠ 0; only equilibrium is a free-energy minimum"
+      ],
+      "steps": [
+        {"text": "Put the enthalpy in joules and write the free-energy relation at constant T and p.", "math": "\\Delta H = +45{,}000\\ \\text{J/mol},\\qquad \\Delta G = \\Delta H - T\\Delta S"},
+        {"text": "Evaluate at 298 K to test (a).", "math": "\\Delta G(298\\ \\text{K}) = 45{,}000 - 298 \\times 150 = 45{,}000 - 44{,}700 = +300\\ \\text{J/mol}"},
+        {"text": "For (b) set ΔG = 0 and solve for the balance temperature.", "math": "T^{*} = \\frac{\\Delta H}{\\Delta S} = \\frac{45{,}000\\ \\text{J/mol}}{150\\ \\text{J/mol/K}} = 300\\ \\text{K}"},
+        {"text": "At 310 K the entropy-driven term wins; check it by the linear form too.", "math": "\\Delta G(310\\ \\text{K}) = 45{,}000 - 310\\times150 = -1{,}500\\ \\text{J/mol} = \\Delta S\\,(T^{*}-T) = 150(300-310)"},
+        {"text": "At 298 K the cell couples the step to ATP hydrolysis; the driving forces simply add.", "math": "\\Delta G_{\\text{coupled}} = +300 + (-50{,}000) = -49{,}700\\ \\text{J/mol}"}
+      ],
+      "answer": "(a) No: ΔG(298 K) = +300 J/mol, so the forward step is not favoured at standard biological temperature. (b) The sign flips at T* = 300 K; ΔG = 0 is the equilibrium point, where there is no net flux and detailed balance holds. (c) ΔG(310 K) = -1,500 J/mol = -1.5 kJ/mol, so at human cell temperature the step runs forward on its own; at 298 K coupled to ATP hydrolysis it runs at ΔG = -49,700 J/mol = -49.7 kJ/mol.",
+      "units": "J/mol for the Gibbs free energies; K for the crossover temperature",
+      "verification": [
+        "Balance check: substituting the crossover temperature gives ΔG(300 K) = 45,000 - 300 × 150 = 0 exactly, so 300 K is the balance point.",
+        "Independent route: ΔG(T) = ΔS(T* - T) gives ΔG(310 K) = 150 × (300 - 310) = -1,500 J/mol, the same value as direct substitution; the agreement fixes the sign convention.",
+        "Direction sanity: ΔS > 0 means the reaction becomes more favoured as T rises, so unfavourable at 298 K and favourable at 310 K is the right pattern for an entropy-driven step."
+      ],
+      "commonMistakes": [
+        "Adding TΔS instead of subtracting it: at 298 K this gives +89,700 J/mol and wrongly condemns the step at every temperature.",
+        "Plugging 25 °C into the TΔS product: TΔS becomes 25 × 150 = 3,750 J/mol instead of 44,700 J/mol, so ΔG comes out as +41,250 J/mol.",
+        "Reading ΔG < 0 as meaning 'the reaction is fast'; ΔG gives the favoured direction, not the rate."
+      ],
+      "alternatives": [
+        "Find T* first from T = ΔH/ΔS and then write ΔG(T) = ΔS(T* - T) for every temperature, which gives the 298 K and 310 K values without repeated substitution.",
+        "For (c) at 298 K, note that the coupling term (-50,000 J/mol) dwarfs the +300 J/mol penalty, so the coupled process must run forward."
+      ],
+      "topicIds": ["what-is-life"],
+      "formulaIds": ["bio1-f-what-is-life-gibbs-free-energy"]
+    },
+    {
+      "id": "bio1-e-what-is-life-3",
+      "category": "Searching for life: thermodynamic disequilibrium as a biosignature",
+      "title": "Methane plus oxygen: an out-of-equilibrium atmosphere",
+      "difficulty": "hard",
+      "prompt": "An exoplanet has a surface and lower-atmosphere temperature of 250 K. Spectroscopy shows its atmosphere holds both methane (CH4) at 15 % by volume and oxygen (O2) at 8 % by volume. For the reaction CH4(g) + 2 O2(g) → CO2(g) + 2 H2O(l) take ΔH = -890 kJ/mol and ΔS = -243 J/mol/K, constant over the range, and R = 8.314 J/mol/K. (a) Compute ΔG for this reaction at 250 K. (b) What does the coexistence of CH4 and O2 tell us, and why is it used as a candidate biosignature rather than as proof of life? (c) A photosynthesising organism on this planet fixes one mole of CO2, decreasing its own entropy by 1,200 J/mol/K per mol of CO2 fixed while releasing 600 kJ/mol of waste heat into surroundings at 250 K; check this against the second law.",
+      "given": [
+        "Surface and surroundings temperature 250 K",
+        "Atmospheric CH4 15 % by volume, O2 8 % by volume",
+        "ΔH = -890 kJ/mol and ΔS = -243 J/mol/K for CH4(g) + 2 O2(g) → CO2(g) + 2 H2O(l)",
+        "Gas constant R = 8.314 J/mol/K",
+        "ΔS_life = -1,200 J/mol/K per mol of CO2 fixed",
+        "Waste heat released Q_out = 600 kJ/mol per mol of CO2 fixed"
+      ],
+      "recognise": "Questions about how life is searched for elsewhere, about biosignatures such as methane with oxygen, or about an atmosphere that is out of chemical equilibrium.",
+      "concepts": [
+        "A living system is out of thermodynamic equilibrium; so is an atmosphere held away from it",
+        "ΔG for a reaction shows whether its reactants can coexist at equilibrium",
+        "Methane and oxygen together are the chemical disequilibrium a photosynthesising biosphere produces"
+      ],
+      "steps": [
+        {"text": "Put the enthalpy in joules and evaluate ΔG for methane oxidation at the planet's temperature.", "math": "\\Delta G = -890{,}000 - (250)(-243) = -890{,}000 + 60{,}750 = -829{,}250\\ \\text{J/mol}"},
+        {"text": "For (b), a strongly negative ΔG means CH4 and O2 cannot both survive at equilibrium; convert it to an equilibrium constant.", "math": "\\ln K = -\\frac{\\Delta G}{RT} = \\frac{829{,}250}{8.314 \\times 250} = 399 \\;\\Rightarrow\\; K \\approx 10^{173}"},
+        {"text": "For (c) compute the entropy the surroundings gain from the 600 kJ/mol of waste heat at 250 K.", "math": "\\Delta S_{\\text{env}} = \\frac{Q_{\\text{out}}}{T_{\\text{env}}} = \\frac{600{,}000\\ \\text{J/mol}}{250\\ \\text{K}} = 2{,}400\\ \\text{J/mol/K}"},
+        {"text": "Add the cell's own entropy change; the total decides whether any law is broken.", "math": "\\Delta S_{\\text{total}} = -1{,}200 + 2{,}400 = +1{,}200\\ \\text{J/mol/K} \\geq 0"}
+      ],
+      "answer": "(a) ΔG(250 K) = -829,250 J/mol ≈ -829 kJ/mol. (b) CH4 and O2 would react away if the atmosphere were at equilibrium, so their coexistence shows an atmosphere far from chemical equilibrium, the same signature a photosynthetic biosphere produces on Earth; it is a candidate biosignature, not proof, because non-biological processes could also sustain a disequilibrium. (c) ΔS_total = +1,200 J/mol/K ≥ 0: the organism's entropy decrease of 1,200 J/mol/K is paid for by a larger rise of 2,400 J/mol/K in its surroundings, so it breaks no law.",
+      "units": "J/mol for ΔG; J/mol/K for the entropy changes",
+      "verification": [
+        "Back-substitution: -890,000 - 250 × (-243) = -829,250 J/mol, and ΔS_total = 600,000/250 - 1,200 = +1,200 J/mol/K reproduces the given heat release exactly.",
+        "Magnitude sanity: burning 1 mol of methane releases about 890 kJ of heat, so ΔG ≈ -829 kJ/mol means essentially the whole enthalpy is available as free work.",
+        "Sign sanity on ΔS: three moles of gas are consumed and one is made, so ΔS is negative and the -TΔS = +60,750 J/mol correction partly offsets the -890,000 J/mol; the reaction stays strongly exergonic."
+      ],
+      "commonMistakes": [
+        "Reading the negative ΔG as a guarantee of life: it only shows the gases cannot coexist at equilibrium, not what keeps them apart.",
+        "Adding TΔS instead of subtracting it: -890,000 - 60,750 = -950,750 J/mol overstates the driving force by about 15 %.",
+        "Using 298 K instead of the planet's 250 K: the entropy correction becomes 298 × 243 = 72,414 J/mol instead of 60,750 J/mol."
+      ],
+      "alternatives": [
+        "For (c), use the surplus-heat form with Q_out,min = -T_env·ΔS_life = 250 × 1,200 = 300,000 J/mol, giving ΔS_total = (600,000 - 300,000)/250 = +1,200 J/mol/K.",
+        "For (a), solve for the balance temperature T* = ΔH/ΔS = 3,663 K and write ΔG = ΔS(T* - T) = -243 × (3,663 - 250) ≈ -829,250 J/mol."
+      ],
+      "topicIds": ["what-is-life"],
+      "formulaIds": ["bio1-f-what-is-life-gibbs-free-energy", "bio1-f-what-is-life-entropy-budget"]
+    }
+  ]
+}

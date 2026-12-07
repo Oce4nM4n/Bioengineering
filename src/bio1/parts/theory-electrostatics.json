@@ -1,0 +1,123 @@
+{
+  "theory": [
+    {
+      "topicId": "electrostatics",
+      "title": "Energy storage in cells: ATP, gradients and the membrane capacitor",
+      "blocks": [
+        {
+          "type": "p",
+          "html": "Every cell runs on a budget: energy comes in from the environment and is held in three stores with three different time-scales. The red-titled slide 35 names them — gradients of ions such as salt ions and protons, long-lived energy-rich molecules such as fat and starch, and short-lived energy-rich molecules such as ATP and NADH. This section is the physics of the first store: a charge-separated lipid bilayer is, to a very good approximation, a parallel-plate capacitor."
+        },
+        {
+          "type": "list",
+          "title": "The three stores, and why there are three",
+          "items": [
+            "Ion gradients — salt ions, protons. Energy held in a difference across the membrane: a concentration difference and a voltage. Built fast, tapped fast, instantly reversible.",
+            "Fat and starch. The bulk store: high energy density, slow to mobilise, a fuel tank rather than a wallet.",
+            "ATP and NADH. The spendable currency, made and consumed within seconds; ATP pays for the cell's chemical work.",
+            "ATP synthase is the coupling device: proton gradient → ATP, and backwards ATP → proton gradient."
+          ]
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox='0 0 380 160' xmlns='http://www.w3.org/2000/svg' style='max-width:100%;height:auto'><rect x='8' y='60' width='364' height='10' rx='5' fill='#d79a5a'/><rect x='8' y='78' width='364' height='10' rx='5' fill='#d79a5a'/><text x='8' y='55' font-size='11' fill='#8a5a25'>membrane</text><rect x='168' y='38' width='38' height='54' rx='11' fill='#8e5fb0'/><rect x='180' y='20' width='14' height='36' rx='7' fill='#f4f2f8'/><rect x='180' y='92' width='14' height='20' rx='7' fill='#6f4390'/><circle cx='187' cy='128' r='16' fill='#e38fc9'/><circle cx='187' cy='28' r='7' fill='#b33'/><text x='187' y='32' text-anchor='middle' font-size='10' fill='#fff'>+</text><path d='M187 35 V52' stroke='#b33' stroke-width='2'/><text x='198' y='46' font-size='11' fill='#b33'>proton, permeation</text><text x='60' y='132' font-size='11' fill='#222'>ADP + Pi</text><path d='M108 128 h30' stroke='#666' stroke-width='2'/><path d='M138 128 l-8 -4 v8 z' fill='#666'/><text x='225' y='132' font-size='11' fill='#1e7a3c'>ATP</text></svg>",
+          "caption": "Schematic of the slide's ATP-synthase figure: a multi-subunit complex spans the orange-brown lipid bilayer, protons pass down a channel into it, and the catalytic head turns ADP + Pi into ATP. The slide labels the parts membrane, permeation, proton, ADP + Pi and ATP."
+        },
+        {
+          "type": "p",
+          "html": "The conversion runs in three steps. Protons are pumped out, so the outside is more acidic and more positive than the inside; because the bilayer is a good insulator for protons, that difference persists. When a proton finally finds a route — a channel, or ATP synthase itself — it flows back down the electrochemical gradient, turning the complex; the turning drags a conformational change down the stalk into the catalytic head, which rotates through open, loose and tight states and in the tight state transfers a phosphate onto ADP to give ATP. Gradient energy becomes mechanical work and then chemical energy. Nothing is created: the pumps that built the gradient paid for it, and running the synthase backwards — ATP hydrolysis driving protons outward — recharges the cell."
+        },
+        {
+          "type": "table",
+          "head": ["Amphiphile structure, slide 36", "Shape", "For the energy story"],
+          "rows": [
+            ["Liposome", "Wireframe sphere of headgroups with two tails each, golden/olive tail core", "Closed bilayer: encloses a volume, so inside and outside can sit at different potentials"],
+            ["Micelle", "Smaller version of the same wireframe sphere", "Head-outward packing, no enclosed compartment, so nothing to charge-separate"],
+            ["Bilayer sheet", "Flat slab, headgroups below with tails up and above with tails down", "The insulator holding inner and outer surface charge apart: the two 'plates'"]
+          ],
+          "caption": "The three amphiphile morphologies on the 'Energy stored in charge separation' slide. Only the bilayer gives the separated-inside, separated-outside geometry the capacitor model needs."
+        },
+        {
+          "type": "equation",
+          "latex": "C = \\frac{\\varepsilon_0 \\varepsilon_r A}{d}",
+          "caption": "Capacitance of a charge-separated lipid bilayer as a parallel-plate capacitor. A is the plate area, d the plate separation — the bilayer thickness — and ε = ε_r ε₀ the dielectric constant of the membrane."
+        },
+        {
+          "type": "p",
+          "html": "Derive it, because the derivation explains the numbers. Put +Q on the outer surface and −Q on the inner, so each carries a surface charge density σ = Q/A. The field between two such sheets is σ/ε, with ε = ε_r ε₀ the bilayer permittivity; the voltage is that field times the gap, so V = (σ/ε)·d = (Q/A)·d/(ε_r ε₀). Rearranging, V = Q·d/(ε_r ε₀ A) and therefore C = Q/V = ε_r ε₀ A/d. Each factor now has a meaning: more area A, more charge at the same field; a thinner membrane d, the same charge pushes harder; a larger ε_r, the lipid tails polarise and screen more of the field, so more charge is needed for the same voltage. Because hydrocarbon tails are non-polar the membrane is a poor dielectric, ε_r ≈ 5, not the value a polar solvent would give — which is why a cell holds a large voltage across a nanometre."
+        },
+        {
+          "type": "list",
+          "title": "What the parallel-plate picture assumes",
+          "items": [
+            "Locally flat membrane: for a sphere of radius 5 µm and thickness 5 nm the inner and outer radii differ by 0.1 %, so both surfaces have area 4πr² to two significant figures.",
+            "Uniform field confined to the bilayer: all the surface charge sits on the two faces, so nothing leaks across the insulator.",
+            "Constant permittivity and quasi-static charge, so the voltage is one number across the whole membrane.",
+            "It is a rest-state picture. It says nothing about who maintains the separation — that is the pump, and the pump is where the cell's energy budget enters."
+          ]
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox='0 0 360 120' xmlns='http://www.w3.org/2000/svg' style='max-width:100%;height:auto'><rect x='16' y='30' width='330' height='72' fill='#efe0c8' stroke='#c9b28c'/><text x='34' y='58' font-size='16' fill='#d33'>+ + + + + +</text><text x='34' y='86' font-size='16' fill='#36c'>− − − − − −</text><text x='225' y='22' font-size='12' fill='#6b5a3a'>Plate area A</text><path d='M225 27 H340' stroke='#6b5a3a'/><path d='M225 23 v8 M340 23 v8' stroke='#6b5a3a'/></svg>",
+          "caption": "The slide's 'Parallel plate capacitor' sketch: a beige/tan rectangle with a row of red + charges near the top and a row of blue − charges near the bottom, and a horizontal bracket under the label 'Plate area A' spanning the plate width. No numbers are printed on it."
+        },
+        {
+          "type": "equation",
+          "latex": "V = \\frac{Q}{C}",
+          "caption": "The voltage across the membrane is the excess charge divided by the capacitance. At fixed membrane geometry the voltage is proportional to the excess charge, which is why the pumps can set the voltage simply by how many charges they push out."
+        },
+        {
+          "type": "equation",
+          "latex": "E = \\frac{1}{2} C V^2 = \\frac{1}{2} Q V",
+          "caption": "Energy stored in the capacitor. The ½ is not decoration: charging is a process in which the voltage climbs from 0 to V while the charge climbs from 0 to Q, so the average voltage during charging is V/2 and E = ∫ V dQ = ½QV. The exercise sheet uses the equivalent form E = CV²/2."
+        },
+        {
+          "type": "p",
+          "html": "A membrane potential is not a stable state; it is a maintained one. Pushing charge back against the field costs work, so the separation exists only because the cell is out of thermodynamic equilibrium and continuously dissipating energy. That is the distinction the next slide probes with a live poll: at equilibrium every microscopic process is exactly balanced — detailed balance — and nothing happens, whereas a living cell sits in a steady state with a continuous flux and no detailed balance, paid for by the flux of energy from the environment."
+        },
+        {
+          "type": "note",
+          "title": "EX1 Q1a: how much ATP do you make in a day?",
+          "variant": "exam",
+          "html": "You take up 2000 kcal/day and about half of that goes into making ATP. With 1 kcal = 4.184 kJ that is 4184 kJ/day; at 30 kJ per mole of ATP that is ≈ 140 mol ATP/day; at a molar mass of 507 g/mol that is ≈ 7.1 × 10⁴ g, roughly 70 kg — about your own body weight — every day. Yet the body holds only about 50 g of ATP at any moment, that is ≈ 0.1 mol or ≈ 6 × 10²² molecules. So ATP is not a store but a turnover: the 50 g pool is recycled roughly 1400 times a day. That is why ATP synthase must be fast, and why the cell keeps a second, more immediately disposable store in the membrane potential."
+        },
+        {
+          "type": "table",
+          "head": ["EX1 Q1b step", "Working", "Result"],
+          "rows": [
+            ["i. K⁺ ions in a 10 µm cell at 150 mM KCl", "n = c·(4/3)πr³, r = 5 µm", "n(KCl) ≈ 7.9 × 10⁻¹⁴ mol → ≈ 4.7 × 10¹⁰ K⁺ ions"],
+            ["ii. Membrane area", "A = 4πr²", "A ≈ 3.1 × 10⁻¹⁰ m²"],
+            ["ii. Capacitance", "C = ε₀ε_r A/d, d = 5 nm, ε_r = 5", "C ≈ 2.8 × 10⁻¹² F, that is 2.8 fF"],
+            ["ii. Excess charge at V = −70 mV", "Q = C·V", "Q ≈ 1.9 × 10⁻¹³ C ≈ 1.2 × 10⁶ excess charges"],
+            ["iii. How rare is that excess?", "N_excess ÷ N_K⁺", "≈ 1 excess charge per 4 × 10⁴ ions"],
+            ["iv. Energy stored", "E = ½CV²", "E ≈ 6.8 × 10⁻¹⁵ J ≈ 1.7 × 10⁶ k_BT"],
+            ["iv. ATP that could pay for", "E ÷ 30 kJ per mole ATP", "≈ 1 × 10⁵ ATP molecules"]
+          ],
+          "caption": "The five sub-steps of EX1 Question 1b, with ε₀ = 8.85 × 10⁻¹² F/m, e = 1.60 × 10⁻¹⁹ C and k_BT = 4.1 × 10⁻²¹ J. The sheet asks for one or two significant figures only."
+        },
+        {
+          "type": "note",
+          "title": "Where the marks are lost",
+          "variant": "mistake",
+          "html": "Five recurring errors. (1) Using the disc area πr² instead of the sphere area 4πr² for the membrane area of a spherical cell. (2) Forgetting ε_r: (C = ε₀ε_r A/d) needs the factor 5, so ε = 8.85 × 10⁻¹² × 5 F/m. (3) Using 70 instead of 0.070 for the membrane voltage: it is −70 mV, and V enters the energy as V², so the error is a factor of 1000 in E. (4) Dropping the ½ from E = ½CV². (5) Confusing the bilayer thickness d = 5 nm with the cell radius 5 µm, or forgetting that each KCl unit gives one K⁺ and one Cl⁻."
+        },
+        {
+          "type": "note",
+          "title": "The one line to remember",
+          "variant": "key",
+          "html": "A charge-separated cell membrane is a parallel-plate capacitor: (C = ε₀ε_r A/d), (V = Q/C), (E = ½CV²). Its stored energy is what ATP synthase converts into ATP, and what a nerve converts into a signal."
+        },
+        {
+          "type": "details",
+          "title": "EX1 Q1b part v: why store energy as a membrane potential rather than as ATP?",
+          "html": "Three points make a strong answer. Speed: a capacitor discharges in microseconds, whereas making ATP from ADP and phosphate takes milliseconds per turnover — the membrane potential is the fast store. Reversibility: recharging means only moving ions back against their gradient, with no new molecules, no bonds broken and no new enzyme machinery. Coupling: the energy appears directly as electrical work, the ion flow of a nerve impulse or the rotation of ATP synthase, whereas ATP must be hydrolysed first. The examiner may push you the other way: ATP has the far higher energy density and can be transported where it is needed, so the cell uses ATP for delivery and the membrane potential for fast local electrical work. They are convertible currencies; ATP synthase is the exchange rate."
+        },
+        {
+          "type": "details",
+          "title": "The colour-scale figure on the same slide",
+          "html": "The same slide carries a figure headed 'Membrane Potentials, Coefficients': a vertical colour bar running teal/cyan at the top through green to pink/magenta at the bottom, with tick marks and short row labels, and skeletal head-group and backbone formulae keyed to the bar with red captions. The tick values, the row labels and the red captions are not legible at the resolution the slides were captured at, so do not quote numbers from it — but the shape tells the point: different membrane lipids get different coefficients, so permittivity and membrane potential are material properties set by the lipid composition. That is also the link to the left figure: the amphiphiles self-assemble into the bilayer that provides the insulator, and the lipid chemistry sets the ε_r in the capacitance formula."
+        }
+      ]
+    }
+  ]
+}

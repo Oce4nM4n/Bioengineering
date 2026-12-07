@@ -1,0 +1,154 @@
+{
+  "formulas": [
+    {
+      "id": "bio6-f-transformers-and-attention-scaled-dot-product",
+      "name": "Scaled dot-product attention",
+      "priority": "high",
+      "latex": "\\mathrm{Attention}(Q,K,V)=\\mathrm{softmax}\\!\\left(\\frac{QK^{\\top}}{\\sqrt{d_k}}\\right)V",
+      "summary": "Computes, for every position, a softmax-weighted average of the value vectors, with the mixing weights set by how well the query matches each key.",
+      "variables": [
+        {"symbol": "Q", "name": "Query matrix", "unit": "1", "description": "One query vector q per position, each of length d_k; a query states what that position is looking for."},
+        {"symbol": "K", "name": "Key matrix", "unit": "1", "description": "One key vector k per position, each of length d_k; a key states what that position offers."},
+        {"symbol": "V", "name": "Value matrix", "unit": "1", "description": "One value vector v per position; the values are the content that is actually mixed and returned."},
+        {"symbol": "d_k", "name": "Dimension of a query or key vector", "unit": "1", "description": "Number of components per query/key; the scaling divisor is its square root."}
+      ],
+      "whenToUse": "When the question asks for attention weights, for the output of an attention layer, or for why the dot product is divided by sqrt(d_k).",
+      "recognise": [
+        "scaled dot-product attention, or the softmax over query-key scores",
+        "why the dot product is divided by sqrt(d_k), and what breaks without it",
+        "compute the attention weight on one key, or the attention output at one position",
+        "which axis the softmax normalises over"
+      ],
+      "rearrangements": [
+        {"for": "attention weight on key j for query i", "latex": "\\alpha_{ij}=\\frac{\\exp(s_{ij}/\\sqrt{d_k})}{\\sum_{\\ell=1}^{n}\\exp(s_{i\\ell}/\\sqrt{d_k})},\\quad s_{ij}=q_i^{\\top}k_j", "note": "Explicit softmax weights: positive and summing to 1 over the keys, for each query i."},
+        {"for": "attention output at position i", "latex": "\\mathrm{Attention}(Q,K,V)_i=\\sum_{j=1}^{n}\\alpha_{ij}\\,v_j", "note": "The output at one position is a convex combination of the values at all n positions."},
+        {"for": "size of the unscaled score", "latex": "\\operatorname{Var}(q_i^{\\top}k_j)=d_k,\\quad \\operatorname{Std}(q_i^{\\top}k_j)=\\sqrt{d_k}", "note": "Why the divisor is sqrt(d_k): unit-variance entries make the score spread grow like sqrt(d_k)."}
+      ],
+      "assumptions": [
+        "Query and key entries have mean 0 and variance 1, so the dot product has variance d_k and the scaling keeps the softmax logits at unit scale.",
+        "The softmax runs along the key axis (columns of QK^T), so the weights sum to 1 over keys and the output is a weighted average.",
+        "All heads share the same d_k = d_model/h, so the same scaling applies in every head.",
+        "Any causal mask is applied by setting future logits to -infinity before the softmax, not by zeroing weights afterwards."
+      ],
+      "workedExample": {
+        "question": "One query q = (1, 1) attends to two keys k1 = (2, 0) and k2 = (0, 1) with values v1 = (2, 0) and v2 = (0, 4). d_k = 2. Compute the scaled attention output at that position.",
+        "steps": [
+          "Scores: q.k1 = 1*2 + 1*0 = 2; q.k2 = 1*0 + 1*1 = 1.",
+          "Scale by sqrt(d_k) = sqrt(2) = 1.414: 2/1.414 = 1.414 and 1/1.414 = 0.707.",
+          "Softmax over the two keys: exp(1.414) = 4.113, exp(0.707) = 2.028, sum = 6.141, so alpha_1 = 4.113/6.141 = 0.670 and alpha_2 = 0.330.",
+          "Mix the values: 0.670*(2, 0) + 0.330*(0, 4) = (1.340, 1.320).",
+          "Without the scaling, softmax of (2, 1) gives 0.731/0.269 and output (1.462, 1.076): more peaked weights, which is exactly what the scaling exists to prevent."
+        ],
+        "answer": "Attention output = (1.34, 1.32), i.e. 0.670*v1 + 0.330*v2."
+      },
+      "commonMistakes": [
+        "Normalising the softmax over the values instead of the keys: the softmax runs along the key axis of QK^T, so the weights sum to 1 over positions, not over value components.",
+        "Dropping the sqrt(d_k): the logits then scale like sqrt(d_k), the softmax saturates on one key and the gradients die.",
+        "Treating the attention weights as learned parameters: they are recomputed from Q and K by the softmax and never stored.",
+        "Forgetting that the output has d_v components, one weighted combination per component."
+      ],
+      "topicIds": ["transformers-and-attention"]
+    },
+    {
+      "id": "bio6-f-transformers-and-attention-multi-head",
+      "name": "Multi-head attention",
+      "priority": "high",
+      "latex": "\\mathrm{MultiHead}(Q,K,V)=\\mathrm{Concat}(\\mathrm{head}_1,\\ldots,\\mathrm{head}_h)W^O,\\qquad \\mathrm{head}_i=\\mathrm{Attention}(QW_i^Q,KW_i^K,VW_i^V)",
+      "summary": "Runs h independent attention lookups on separate projections of the same inputs and concatenates their outputs into one d_model-wide representation.",
+      "variables": [
+        {"symbol": "Q", "name": "Query input", "unit": "1", "description": "Input projected by each head into its own queries."},
+        {"symbol": "K", "name": "Key input", "unit": "1", "description": "Input projected by each head into its own keys."},
+        {"symbol": "V", "name": "Value input", "unit": "1", "description": "Input projected by each head into its own values."},
+        {"symbol": "h", "name": "Number of attention heads", "unit": "1", "description": "How many parallel lookups the layer runs."},
+        {"symbol": "d_{model}", "name": "Embedding width", "unit": "1", "description": "Number of components in each token embedding; the concatenated heads must sum back to this."},
+        {"symbol": "d_k", "name": "Dimension each head works in", "unit": "1", "description": "Equal to d_model/h; it sets the sqrt(d_k) scaling inside each head."},
+        {"symbol": "W_i^Q, W_i^K, W_i^V", "name": "Per-head projection matrices", "unit": "1", "description": "Learned d_model x d_k matrices giving head i its own queries, keys and values."},
+        {"symbol": "W^O", "name": "Output mixing matrix", "unit": "1", "description": "Learned d_model x d_model matrix applied to the concatenated heads."},
+        {"symbol": "\\mathrm{head}_i", "name": "Output of head i", "unit": "1", "description": "Attention output of head i, a d_k-wide vector per position."}
+      ],
+      "whenToUse": "When the question asks how many heads there are, what d_k is, how the head outputs are combined, or what dimension sits behind the sqrt(d_k) factor.",
+      "recognise": [
+        "multi-head attention: how many heads and what dimension each head has",
+        "d_model divided by the number of heads",
+        "how the head outputs are combined into one representation",
+        "why d_model must be a multiple of the number of heads"
+      ],
+      "rearrangements": [
+        {"for": "d_k", "latex": "d_k = \\frac{d_{model}}{h}", "note": "Each head works in d_model/h dimensions; with d_model = 512 and h = 8 this gives d_k = 64."},
+        {"for": "\\mathrm{head}_i", "latex": "\\mathrm{head}_i=\\mathrm{softmax}\\!\\left(\\frac{(QW_i^Q)(KW_i^K)^{\\top}}{\\sqrt{d_k}}\\right)(VW_i^V)", "note": "The head written out as scaled dot-product attention on the projected inputs."},
+        {"for": "shape of the layer output", "latex": "\\mathrm{MultiHead}(Q,K,V)\\in\\mathbb{R}^{n\\times d_{model}}", "note": "n positions, d_model components each: h heads of d_model/h concatenated and then mixed by W^O."}
+      ],
+      "assumptions": [
+        "d_model is divisible by h, so d_k = d_model/h is an integer and the concatenated heads have exactly d_model columns.",
+        "Every head sees the same sequence; only its projection matrices differ, so the heads can learn different mixing patterns.",
+        "The projections and W^O are trained by backpropagation through the softmax, so the pattern is learned from data rather than programmed.",
+        "The same d_k, and therefore the same sqrt(d_k) correction, applies in every head."
+      ],
+      "workedExample": {
+        "question": "A transformer block has d_model = 512 and 8 attention heads. What dimension does each head work in, and what scaled score does a head produce for a query (1, 1) and a key (2, 1) when d_k = 2?",
+        "steps": [
+          "d_k = d_model/h = 512/8 = 64, so each head works in 64 dimensions and the softmax divisor is sqrt(64) = 8.",
+          "All 8 heads span 8 x 64 = 512 = d_model dimensions before W^O, so the concatenation preserves the model width.",
+          "Toy head with d_k = 2: score = q.k = 1*2 + 1*1 = 3.",
+          "Scaled logit = 3/sqrt(2) = 3/1.414 = 2.121."
+        ],
+        "answer": "d_k = 64 per head with divisor sqrt(d_k) = 8; the toy query-key pair gives a scaled logit of 2.12."
+      },
+      "commonMistakes": [
+        "Believing different heads see different parts of the sequence: all heads attend over the same sequence, only their projections differ.",
+        "Summing the heads instead of concatenating them: they are concatenated along the feature axis and then mixed by W^O.",
+        "Using a different d_k per head: all heads share d_k = d_model/h, so the sqrt(d_k) correction is identical everywhere.",
+        "Calling the decoder's cross-attention self-attention: its queries come from the decoder but its keys and values come from the encoder output."
+      ],
+      "topicIds": ["transformers-and-attention"]
+    },
+    {
+      "id": "bio6-f-transformers-and-attention-positional-encoding",
+      "name": "Sinusoidal positional encoding",
+      "priority": "medium",
+      "latex": "\\mathrm{PE}(pos,2i)=\\sin\\!\\left(pos\\,/\\,10000^{\\,2i/d_{model}}\\right),\\qquad \\mathrm{PE}(pos,2i+1)=\\cos\\!\\left(pos\\,/\\,10000^{\\,2i/d_{model}}\\right)",
+      "summary": "Gives every position a fixed, unique d_model-dimensional vector of sines and cosines that is added to the token embedding so the model can read sequence order.",
+      "variables": [
+        {"symbol": "\\mathrm{PE}", "name": "Positional encoding vector", "unit": "1", "description": "d_model numbers for one position, half sines and half cosines, added element-wise to the embedding."},
+        {"symbol": "pos", "name": "Position index", "unit": "1", "description": "Index of the token in the sequence, counted from 0."},
+        {"symbol": "i", "name": "Sinusoid pair index", "unit": "1", "description": "Runs from 0 to d_model/2 - 1; each i supplies one sine and one cosine dimension."},
+        {"symbol": "d_{model}", "name": "Embedding width", "unit": "1", "description": "Number of components in the embedding; it sets how fast the sinusoid scales change with i."},
+        {"symbol": "10000", "name": "Base of the geometric progression", "unit": "1", "description": "Constant making the divisor 10000^{2i/d_model} grow geometrically with i."}
+      ],
+      "whenToUse": "When the question asks how the model knows the order of the sequence, or asks for the positional vector at a given position.",
+      "recognise": [
+        "positional encoding, and how position information enters the model",
+        "how the model can tell the order of residues or bases",
+        "sinusoidal encoding, wavelength or period in position units",
+        "why attention alone is not enough (permutation equivariance)"
+      ],
+      "rearrangements": [
+        {"for": "the divisor of sinusoid pair i", "latex": "\\omega_i = 10000^{\\,2i/d_{model}}", "note": "The reciprocal period of pair i, so PE(pos,2i) = sin(pos/omega_i); it grows geometrically with i."},
+        {"for": "period of pair i in positions", "latex": "T_i = 2\\pi\\cdot 10000^{\\,2i/d_{model}}", "note": "How many positions one full cycle of pair i takes, so the model can read absolute and relative offsets."},
+        {"for": "the input entering the encoder", "latex": "x_{pos}=\\mathrm{Embed}(token_{pos})+\\mathrm{PE}(pos)", "note": "Embedding plus positional vector, element-wise, is what the first encoder layer sees."}
+      ],
+      "assumptions": [
+        "The positional vector is added element-wise to the token embedding, so both have exactly d_model components.",
+        "d_model is even, so the sine/cosine pairs fill the dimensions exactly.",
+        "Positions are numbered from 0 and the encoding is fixed, not learned (the paper's choice; later models learn it).",
+        "Attention alone is permutation-equivariant, so without this vector two different orderings of the same tokens are indistinguishable."
+      ],
+      "workedExample": {
+        "question": "For d_model = 4 and pos = 1, compute the four components of the sinusoidal positional vector PE(1).",
+        "steps": [
+          "Pair i = 0: divisor 10000^{2*0/4} = 10000^0 = 1, so PE(1,0) = sin(1) = 0.8415 and PE(1,1) = cos(1) = 0.5403.",
+          "Pair i = 1: divisor 10000^{2*1/4} = 10000^{0.5} = 100, so PE(1,2) = sin(1/100) = sin(0.010) = 0.0100 and PE(1,3) = cos(0.010) = 0.99995.",
+          "Low-index pairs move quickly between adjacent positions, high-index pairs barely move, so together they give every position a unique signature."
+        ],
+        "answer": "PE(1) = (0.8415, 0.5403, 0.0100, 0.99995) - dimensionless values added to the embedding of the token at position 1."
+      },
+      "commonMistakes": [
+        "Leaving out the positional encoding: attention is permutation-equivariant, so the model cannot tell the order of residues or bases.",
+        "Concatenating instead of adding: the paper adds the positional vector element-wise to the embedding.",
+        "Giving both the sine and the cosine the same exponent: even dimensions take the sine, odd dimensions the cosine.",
+        "Expecting a learned encoding: in the original paper it is a fixed function of position, though learned variants exist."
+      ],
+      "topicIds": ["transformers-and-attention"]
+    }
+  ]
+}

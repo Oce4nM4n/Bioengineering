@@ -1,0 +1,126 @@
+{
+  "practice": [
+    {
+      "id": "bio3-q-enzyme-catalysis-1",
+      "question": "A catalyst lowers the activation barrier of a reaction from 60 kJ/mol to 47.5 kJ/mol at 298 K, where RT = 2.5 kJ/mol. The uncatalysed rate constant is 2.0 × 10⁻³ s⁻¹ and the overall free-energy change is ΔG = −18 kJ/mol; the products are unchanged. (a) By what factor does the rate constant increase? (b) What is the catalysed rate constant in s⁻¹? (c) Does the catalyst change ΔG, the equilibrium constant, or the products?",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "(a) A factor of e⁵ ≈ 1.5 × 10² (about 150). (b) k_cat ≈ 3.0 × 10⁻¹ s⁻¹. (c) No: ΔG stays −18 kJ/mol, K_eq stays at e^{18/2.5} ≈ 1.3 × 10³, and the products are the same. Only the barrier, and hence the rate, changes.",
+      "solutionSteps": [
+        {
+          "text": "Take the ratio of the two rate constants so the prefactor cancels; the barrier difference is 60 − 47.5 = 12.5 kJ/mol = 5 RT.",
+          "math": "\\frac{k_{\\mathrm{cat}}}{k_{\\mathrm{uncat}}}=\\exp\\!\\left(\\frac{60-47.5}{2.5}\\right)=e^{5}=1.48\\times10^{2}"
+        },
+        {
+          "text": "Multiply the uncatalysed rate constant by that factor to get the catalysed one.",
+          "math": "k_{\\mathrm{cat}}=2.0\\times10^{-3}\\ \\mathrm{s^{-1}}\\times1.48\\times10^{2}=3.0\\times10^{-1}\\ \\mathrm{s^{-1}}"
+        },
+        {
+          "text": "ΔG and K_eq are fixed by the end levels (reactants and products), which the catalyst does not touch; a catalyst changes the barrier only, and speeds both directions equally.",
+          "math": "\\Delta G=-18\\ \\mathrm{kJ\\,mol^{-1}},\\qquad K_{\\mathrm{eq}}=\\exp\\!\\left(\\frac{18}{2.5}\\right)\\approx1.3\\times10^{3}\\ \\text{(unchanged)}"
+        }
+      ],
+      "note": "Trap: 2.5 kJ/mol of barrier is worth one factor of e = 2.7, not a factor of 2; and a catalyst never changes ΔG, K_eq or the products.",
+      "topicIds": [
+        "enzyme-catalysis"
+      ],
+      "formulaIds": [
+        "bio3-f-enzyme-catalysis-barrier-rate"
+      ]
+    },
+    {
+      "id": "bio3-q-enzyme-catalysis-2",
+      "question": "Carbonic anhydrase catalyses CO₂ + H₂O ⇌ HCO₃⁻ + H⁺ at up to 6 × 10⁴ turnovers per second per enzyme molecule. (a) Give the step-by-step mechanism of the Zn²⁺ active site and explain why the protein, not the metal ion alone, is needed. (b) The zinc site lowers the barrier for the hydration by an estimated 17.5 kJ/mol at 298 K, where RT = 2.5 kJ/mol: what factor in rate does that buy? (c) Give two ways in which an enzyme is superior to a non-biological catalyst such as the Haber–Bosch iron catalyst, and two costs the cell pays for using one.",
+      "type": "Explanation",
+      "difficulty": "medium",
+      "answer": "(a) Zn²⁺ polarises a bound water so that a zinc-bound hydroxide is generated; that hydroxide is the nucleophile that attacks the carbon of CO₂ to give bicarbonate; the proton is handed to a nearby residue and then to bulk water (a histidine proton shuttle), the hydroxide is regenerated and bicarbonate leaves — binding, reaction, release. The protein is needed to hold metal and substrate in the right geometry and to carry the proton away, so the site is not left permanently protonated. (b) A factor of e⁷ ≈ 1.1 × 10³ (about 1000). (c) Superior in specificity (one shaped active site, one substrate) and in regulation (the cell can switch it on and off); it also works at mild conditions and with very high turnover. The costs: the protein is expensive to synthesise, and it is fragile — it denatures and has a narrow pH and temperature window.",
+      "solutionSteps": [
+        {
+          "text": "Mechanism: Zn²⁺ polarises bound water to give a zinc-bound hydroxide; the hydroxide attacks the carbon of CO₂ to make bicarbonate; the proton is relayed via a nearby residue to bulk water, hydroxide is regenerated and the product is released.",
+          "math": "\\mathrm{CO_2 + H_2O \\rightleftharpoons HCO_3^- + H^+}\\quad(\\mathrm{Zn^{2+}}\\text{-catalysed})"
+        },
+        {
+          "text": "Barrier arithmetic: 17.5 kJ/mol is seven times RT, i.e. seven factors of e.",
+          "math": "\\frac{k_{\\mathrm{cat}}}{k_{\\mathrm{uncat}}}=\\exp\\!\\left(\\frac{17.5}{2.5}\\right)=e^{7}\\approx1.1\\times10^{3}"
+        },
+        {
+          "text": "Comparison: the enzyme acts only at a shaped active site, at ambient temperature and pressure, and can be switched off by the cell; it must be paid for in synthesis energy and it denatures.",
+          "math": "\\underbrace{\\text{specificity, regulation, mild conditions, turnover}}_{\\text{enzyme advantages}}\\;\\text{vs.}\\;\\underbrace{\\text{synthesis cost, fragility, dilution}}_{\\text{costs}}"
+        }
+      ],
+      "note": "Trap: the metal ion alone cannot work — without the protein's proton relay the hydroxide is consumed and the active site stays protonated. Skill: describing a metal-ion active site as the binding → reaction → release cycle.",
+      "topicIds": [
+        "enzyme-catalysis"
+      ],
+      "formulaIds": [
+        "bio3-f-enzyme-catalysis-barrier-rate"
+      ]
+    },
+    {
+      "id": "bio3-q-enzyme-catalysis-3",
+      "question": "Nitrogenase fixes nitrogen as N₂ + 8 H⁺ + 16 ATP + 8 e⁻ → 2 NH₃ + H₂ + 16 ADP + 16 Pᵢ. One ATP hydrolysis releases 12 k_B T, with k_B T = 2.5 kJ/mol at 298 K, and RT = 2.5 kJ/mol. (a) How many ATP are hydrolysed per mole of NH₃, and how much energy in kJ per mole of NH₃ does that release? (b) The barrier for uncatalysed N≡N cleavage is estimated at 200 kJ/mol: what fraction of N₂ molecules is in the transition state at 298 K, and what fraction if the enzyme lowers the barrier to 20 kJ/mol, and what speed-up does the enzyme buy? (c) A nitrogenase preparation converts 4.5 × 10⁴ µmol NH₃ per gram of enzyme per hour. How many grams of enzyme are needed to fix 1.0 × 10⁴ g (10 kg) of ammonia per hour? (d) The overall reaction has ΔG < 0. Explain why that does not make it run by itself, and what the ATP pays for.",
+      "type": "Calculation",
+      "difficulty": "hard",
+      "answer": "(a) 8 ATP per mole of NH₃, releasing 8 × 12 × 2.5 = 240 kJ per mole of NH₃. (b) e⁻⁸⁰ ≈ 1.8 × 10⁻³⁵ of the N₂ is in the transition state uncatalysed, e⁻⁸ ≈ 3.4 × 10⁻⁴ with the enzyme, a speed-up of e⁷² ≈ 1.9 × 10³¹. (c) 5.9 × 10² mol NH₃ per hour = 5.9 × 10⁸ µmol/h, so 1.3 × 10⁴ g ≈ 13 kg of enzyme. (d) ΔG < 0 is thermodynamics: it says the equilibrium is favourable, not that the reaction is fast. The N≡N barrier is the obstacle, so the enzyme lowers it and the ATP supplies chemical energy and reducing power to drive the reduction over it — the same kinetic logic makes Haber–Bosch run hot, at the thermodynamic price of a lower equilibrium yield.",
+      "solutionSteps": [
+        {
+          "text": "(a) The 16 ATP are spent per 2 mol of ammonia, so 8 ATP per mole; one ATP gives 12 k_B T × 2.5 kJ/mol = 30 kJ/mol.",
+          "math": "\\frac{16\\ \\mathrm{ATP}}{2\\ \\mathrm{NH_3}}=8\\ \\mathrm{ATP\\ per\\ NH_3},\\qquad E=8\\times12\\times2.5\\ \\mathrm{kJ\\,mol^{-1}}=240\\ \\mathrm{kJ\\,mol^{-1}}"
+        },
+        {
+          "text": "(b) The fraction of molecules in the transition state is the Boltzmann factor exp(−ΔG‡/RT); the enzyme's speed-up is the exponential of the barrier it removes.",
+          "math": "f_{\\mathrm{TS}}=e^{-200/2.5}=e^{-80}=1.8\\times10^{-35},\\qquad f_{\\mathrm{TS}}=e^{-20/2.5}=e^{-8}=3.4\\times10^{-4},\\qquad \\frac{k_{\\mathrm{enz}}}{k_{\\mathrm{uncat}}}=e^{(200-20)/2.5}=e^{72}\\approx1.9\\times10^{31}"
+        },
+        {
+          "text": "(c) Convert the target to moles (and to µmol) per hour, then divide by the activity per gram per hour.",
+          "math": "n=\\frac{1.0\\times10^{4}\\ \\mathrm{g}}{17\\ \\mathrm{g\\,mol^{-1}}}=5.9\\times10^{2}\\ \\mathrm{mol\\,h^{-1}}=5.9\\times10^{8}\\ \\mu\\mathrm{mol\\,h^{-1}},\\qquad m_{\\mathrm{cat}}=\\frac{5.9\\times10^{8}}{4.5\\times10^{4}}=1.3\\times10^{4}\\ \\mathrm{g}"
+        },
+        {
+          "text": "(d) Spontaneity fixes the equilibrium, not the rate; the barrier decides the rate, and ATP is what pays for it.",
+          "math": "\\Delta G<0\\ \\Rightarrow\\ K_{\\mathrm{eq}}>1,\\qquad k=A\\exp\\!\\left(-\\frac{\\Delta G^{\\ddagger}}{RT}\\right)"
+        }
+      ],
+      "note": "Trap: the 16 ATP are used per 2 mol NH₃, i.e. 8 per mole of ammonia. Also ΔG < 0 is thermodynamics — it says nothing about the barrier, and ATP is paid precisely because of the barrier.",
+      "topicIds": [
+        "enzyme-catalysis"
+      ],
+      "formulaIds": [
+        "bio3-f-enzyme-catalysis-barrier-rate",
+        "bio3-f-enzyme-catalysis-energy-per-mole-ammonia",
+        "bio3-f-enzyme-catalysis-catalyst-mass"
+      ]
+    },
+    {
+      "id": "bio3-q-enzyme-catalysis-4",
+      "question": "An enzyme-catalysed conversion E + S ⇌ ES → EP → E + P has the following free-energy levels relative to the E + S level: E + S 0, ES −7, TS₁ +8, EP −4, TS₂ +9, E + P −13 kJ/mol. Use RT = 2.5 kJ/mol and k = A exp(−ΔG‡/RT). (a) Which step is rate-limiting, and why? (b) Is the chemical step ES → EP faster in the forward or the reverse direction, by what factor, and what thermodynamic quantity does that factor equal? (c) A mutation lowers the EP valley by 5 kJ/mol; both transition states and both end levels stay put. What happens to the rate-limiting step, to the overall rate of S → P, and to ΔG and K_eq? (d) In two sentences: what has the enzyme changed, and what has it not changed?",
+      "type": "Interpretation",
+      "difficulty": "hard",
+      "answer": "(a) ES → EP is rate-limiting: its valley-to-peak climb is 15 kJ/mol against 13 kJ/mol for EP → E + P. (b) The reverse direction (EP → ES) is faster, by e^{3/2.5} ≈ 3.3 (equivalently k_fwd/k_rev = 0.30); that ratio is the equilibrium constant of ES ⇌ EP, because ΔG(ES → EP) = +3 kJ/mol. (c) The barrier out of EP rises 13 → 18 kJ/mol, so EP → E + P becomes rate-limiting and the overall rate falls by e^{−3/2.5} ≈ 0.30 (about 3.3× slower); ΔG = −13 kJ/mol and K_eq are unchanged. (d) The enzyme lowered the barrier, so it sped up both directions by the same factor; it changed neither ΔG, nor K_eq, nor the products, and it does not push the reaction towards the products.",
+      "solutionSteps": [
+        {
+          "text": "(a) A barrier is the climb from the preceding valley to the next peak, so measure each from its own valley: the larger climb sets the pace.",
+          "math": "\\Delta G^{\\ddagger}_{1}=8-(-7)=15\\ \\mathrm{kJ\\,mol^{-1}},\\qquad \\Delta G^{\\ddagger}_{2}=9-(-4)=13\\ \\mathrm{kJ\\,mol^{-1}}"
+        },
+        {
+          "text": "(b) For the reverse of the chemical step the valley is EP, so its barrier is TS₁ − EP = 8 − (−4) = 12 kJ/mol; the smaller barrier gives the larger rate constant, and the ratio is the equilibrium constant of that step.",
+          "math": "\\frac{k_{\\mathrm{fwd}}}{k_{\\mathrm{rev}}}=\\exp\\!\\left(\\frac{12-15}{2.5}\\right)=e^{-1.2}=0.30=K_{\\mathrm{ES\\rightleftharpoons EP}}"
+        },
+        {
+          "text": "(c) Deepening EP by 5 kJ/mol leaves both transition states fixed, so the barrier out of EP rises from 13 to 18 kJ/mol and that step becomes the slowest; the overall rate is set by the slowest step.",
+          "math": "\\Delta G^{\\ddagger}_{2}=9-(-9)=18\\ \\mathrm{kJ\\,mol^{-1}},\\qquad \\frac{k'}{k}=\\exp\\!\\left(\\frac{-3}{2.5}\\right)=0.30"
+        },
+        {
+          "text": "(d) The end levels are untouched, so ΔG and K_eq cannot change; only barriers and rates move.",
+          "math": "\\Delta G=(-13)-0=-13\\ \\mathrm{kJ\\,mol^{-1}}\\ \\text{before and after}"
+        }
+      ],
+      "note": "Trap: measure every barrier from its own valley, and remember that moving a valley can switch which step is rate-limiting. Skill: the ratio k_fwd/k_rev of one elementary step is the equilibrium constant of that step.",
+      "topicIds": [
+        "enzyme-catalysis"
+      ],
+      "formulaIds": [
+        "bio3-f-enzyme-catalysis-barrier-rate"
+      ]
+    }
+  ]
+}

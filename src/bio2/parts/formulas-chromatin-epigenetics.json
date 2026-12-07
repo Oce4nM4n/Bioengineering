@@ -1,0 +1,58 @@
+{
+  "formulas": [
+    {
+      "id": "bio2-f-chromatin-epigenetics-compaction-ratio",
+      "name": "DNA compaction ratio (length reduction)",
+      "priority": "high",
+      "latex": "C = \\frac{L_{\\mathrm{DNA}}}{d_{\\mathrm{nucleus}}}",
+      "summary": "Factor by which the stretched DNA of one cell must be shortened to fit its nucleus.",
+      "variables": [
+        {"symbol": "C", "name": "Compaction ratio", "unit": "1", "description": "Dimensionless length reduction factor needed to fit the DNA in the nucleus."},
+        {"symbol": "L_{\\mathrm{DNA}}", "name": "Contour length of the cell's DNA", "unit": "m", "description": "Length of all the DNA in one cell if stretched out (2 m for a human cell)."},
+        {"symbol": "d_{\\mathrm{nucleus}}", "name": "Nuclear diameter", "unit": "µm", "description": "Diameter of the nucleus that must hold the DNA (5 µm on the slide)."}
+      ],
+      "whenToUse": "A DNA length (2 m) and a nuclear diameter (5 µm) are given and the question asks how many-fold the DNA is compacted.",
+      "recognise": ["\"How can 2 m of human DNA be squeezed into a nucleus of 5 µm diameter?\"", "compaction ratio / packing ratio / length reduction factor", "\"squeezed into the nucleus\""],
+      "rearrangements": [
+        {"for": "L_{\\mathrm{DNA}}", "latex": "L_{\\mathrm{DNA}} = C \\, d_{\\mathrm{nucleus}}", "note": "DNA length implied by a compaction ratio and nuclear size."},
+        {"for": "d_{\\mathrm{nucleus}}", "latex": "d_{\\mathrm{nucleus}} = \\frac{L_{\\mathrm{DNA}}}{C}", "note": "Nucleus size needed to hold the DNA at a given compaction."}
+      ],
+      "assumptions": ["DNA length is the fully stretched contour length.", "The nucleus is a sphere of diameter d_nucleus and all DNA must fit inside it.", "One genome copy per cell; a diploid cell doubles C.", "C is a length ratio; the density gain follows a cube law."],
+      "workedExample": {
+        "question": "A human cell holds 2 m of DNA when fully stretched and its nucleus has a diameter of 5 µm. What factor of compaction is needed?",
+        "steps": ["Same unit: L_DNA = 2 m = 2 × 10^6 µm.", "C = L_DNA / d_nucleus = 2 × 10^6 µm / 5 µm = 4 × 10^5.", "Check: a 400 000-fold shortening of 2 m leaves 5 µm."],
+        "answer": "C = 4 × 10^5 (400 000-fold length reduction)"
+      },
+      "commonMistakes": ["Dividing the other way (d/L) gives 2.5 × 10^-6 instead of 4 × 10^5.", "Mixing units: 2 m and 5 µm need the 10^6 conversion.", "Quoting the cube-law factor 125: that is the volume ratio, not the length ratio.", "Blaming salt screening or the hydrophobic effect: the driver is electrostatic attraction between negative DNA and positive histones."],
+      "topicIds": ["chromatin-epigenetics"]
+    },
+    {
+      "id": "bio2-f-chromatin-epigenetics-density-gain",
+      "name": "Information-density gain from packing DNA into the nucleus",
+      "priority": "high",
+      "latex": "F = \\frac{V_{\\mathrm{cell}}}{V_{\\mathrm{nucleus}}} = \\left(\\frac{d_{\\mathrm{cell}}}{d_{\\mathrm{nucleus}}}\\right)^{3}",
+      "summary": "How many times denser (DNA or bits per unit volume) the genome becomes when packed into the nucleus instead of spread through the cell.",
+      "variables": [
+        {"symbol": "F", "name": "Density gain factor", "unit": "1", "description": "Fold increase in information density produced by concentrating the DNA in the nucleus."},
+        {"symbol": "V_{\\mathrm{cell}}", "name": "Cell volume", "unit": "m³", "description": "Volume of the spherical cell the DNA would occupy if spread out."},
+        {"symbol": "V_{\\mathrm{nucleus}}", "name": "Nucleus volume", "unit": "m³", "description": "Volume of the spherical nucleus into which the DNA is packed."},
+        {"symbol": "d_{\\mathrm{cell}}", "name": "Cell diameter", "unit": "µm", "description": "Diameter of the cell (50 µm in the exercise)."},
+        {"symbol": "d_{\\mathrm{nucleus}}", "name": "Nuclear diameter", "unit": "µm", "description": "Diameter of the nucleus (10 µm in the exercise)."}
+      ],
+      "whenToUse": "The question asks by what factor DNA or information density rises when the genome is packed into a nucleus of given diameter.",
+      "recognise": ["\"by what factor does packing the DNA into the nucleus raise the density?\"", "exercise item B13: a 50 µm cell and a 10 µm nucleus", "volume ratio of cell to nucleus", "\"information density\" or \"bits per volume\""],
+      "rearrangements": [
+        {"for": "d_{\\mathrm{nucleus}}", "latex": "d_{\\mathrm{nucleus}} = \\frac{d_{\\mathrm{cell}}}{F^{1/3}}", "note": "Nucleus diameter needed to reach a required density gain."},
+        {"for": "d_{\\mathrm{cell}}", "latex": "d_{\\mathrm{cell}} = d_{\\mathrm{nucleus}} \\, F^{1/3}", "note": "Cell size giving a required density gain for a given nucleus."}
+      ],
+      "assumptions": ["Cell and nucleus are spheres, so volumes scale as the cube of their diameters.", "The same amount of DNA is compared in both cases.", "The DNA fills the nucleus volume uniformly.", "The comparison is per unit volume (3D), not per area."],
+      "workedExample": {
+        "question": "The genome of a 50 µm cell is packed into a nucleus of 10 µm diameter. By what factor does the information density increase?",
+        "steps": ["Volume scales as the cube of the diameter: F = (d_cell / d_nucleus)^3.", "Ratio of diameters: 50 µm / 10 µm = 5.", "F = 5^3 = 125.", "Check: V_cell = (π/6)(5.0 × 10^-5 m)^3 = 6.55 × 10^-14 m³, V_nucleus = (π/6)(1.0 × 10^-5 m)^3 = 5.24 × 10^-16 m³, ratio = 125."],
+        "answer": "F = 125 (a 125-fold increase in information density)"
+      },
+      "commonMistakes": ["Forgetting the cube and answering 5 (the linear diameter ratio).", "Using the square of the ratio as if the packing were a 2D area.", "Inverting the ratio: the density gain is cell volume over nucleus volume (the wrong way round gives 1/125)."],
+      "topicIds": ["chromatin-epigenetics"]
+    }
+  ]
+}

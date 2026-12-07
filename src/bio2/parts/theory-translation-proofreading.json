@@ -1,0 +1,99 @@
+{
+  "theory": [
+    {
+      "topicId": "translation-proofreading",
+      "title": "Translation, the ribosome and kinetic proofreading",
+      "blocks": [
+        {
+          "type": "p",
+          "html": "Translation is the third arrow of the central dogma: the ribosome reads mRNA and builds a chain of amino acids, which then folds into a functional 3D protein. The slide's mini-scheme circles the RNA box (DNA → RNA → Protein), and a thick red arrow points from the emerging backbone of coloured spheres to a folded globular protein with a small yellow patch in its cleft. Proteins are chains of 20 different amino acids; the code is set by tRNAs and by the aminoacyl-tRNA synthetases that charge them."
+        },
+        {
+          "type": "list",
+          "title": "The 20 amino acids, grouped by four chemical properties",
+          "items": [
+            "Hydrophobic (Val, Leu, Ile, Ala, Phe) — avoid water, pack into the protein core.",
+            "Hydrophilic (Ser, Thr, Asn, Gln) — polar but uncharged, face outwards into water.",
+            "Charged (Asp, Glu, Lys, Arg, His) — side chains carrying a charge that makes ionic contacts.",
+            "Aromatic / polar (Phe, Tyr, Trp, His) — rings that stack and hydrogen-bond."
+          ]
+        },
+        {
+          "type": "figure",
+          "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 140\" width=\"100%\" role=\"img\" aria-label=\"Ribosome on mRNA with a tRNA entering\"><path d=\"M20,100Q90,90 160,100T330,100\" fill=\"none\" stroke=\"#333\" stroke-width=\"4\"/><ellipse cx=\"150\" cy=\"58\" rx=\"72\" ry=\"30\" fill=\"#f4e4b0\" stroke=\"#c9a84f\"/><ellipse cx=\"150\" cy=\"98\" rx=\"44\" ry=\"18\" fill=\"#dfe6ee\" stroke=\"#8fa3b8\"/><path d=\"M290,26q-20,24-30,40\" fill=\"none\" stroke=\"#2e8b57\" stroke-width=\"6\"/><circle cx=\"295\" cy=\"22\" r=\"9\" fill=\"#d1495b\"/><g font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2d3d\"><text x=\"120\" y=\"24\">ribosome</text><text x=\"292\" y=\"48\">tRNA</text><text x=\"24\" y=\"126\">mRNA</text><text x=\"305\" y=\"14\">amino acid</text></g></svg>",
+          "caption": "The slide's left figure: a lobed large subunit astride a thin mRNA strand, with a green tRNA entering from the upper right carrying its amino acid."
+        },
+        {
+          "type": "p",
+          "html": "The ribosome's own job is the codon–anticodon check: is this tRNA the one for this codon, and is the amino acid on it the right one? In an equilibrium binding picture, selectivity would come from the energy difference between binding the correct and the incorrect tRNA, and the specificity would be the Boltzmann factor of that difference. The slide writes that difference as \\(\\Delta G = \\varepsilon_{\\mathrm{correct}} - \\varepsilon_{\\mathrm{incorrect}}\\), then contrasts the 0.1 eV that H-bonding in base pairing would predict with the ≈0.0001 eV actually found in reality — and asks, in red, where the additional specificity comes from."
+        },
+        {
+          "type": "equation",
+          "latex": "\\begin{aligned}\\Delta G &= \\varepsilon_{\\mathrm{correct}} - \\varepsilon_{\\mathrm{incorrect}} \\\\ \\frac{P_{\\mathrm{correct}}}{P_{\\mathrm{incorrect}}} &= \\exp\\!\\left(\\frac{\\Delta G}{k_B T}\\right)\\end{aligned}",
+          "caption": "The equilibrium picture, and why it fails: with \\(k_B T \\approx 0.026\\) eV at 298 K, ΔG = 0.1 eV buys only exp(0.1/0.026) ≈ 47 : 1, and the measured ΔG ≈ 0.0001 eV buys ≈ 1.004 : 1 — so binding energy alone cannot be the source of translation's specificity."
+        },
+        {
+          "type": "figure",
+          "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 140\" width=\"100%\" role=\"img\" aria-label=\"Anticodon AAG pairs, anticodon AAC mismatches\"><g stroke=\"#3f6fd8\" stroke-width=\"4\"><path d=\"M80,42v52M250,42v52\"/></g><g fill=\"#3f6fd8\"><circle cx=\"80\" cy=\"32\" r=\"9\"/><circle cx=\"250\" cy=\"32\" r=\"9\"/></g><g fill=\"#e8c99a\" stroke=\"#b98b3a\"><rect x=\"50\" y=\"94\" width=\"60\" height=\"22\" rx=\"4\"/><rect x=\"220\" y=\"94\" width=\"60\" height=\"22\" rx=\"4\"/></g><g font-family=\"sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#1f2d3d\"><text x=\"80\" y=\"110\">AAG</text><text x=\"250\" y=\"110\">AAC</text></g><g stroke=\"#2e8b57\" stroke-width=\"5\" stroke-linecap=\"round\"><path d=\"M30,128h110M200,128h110\"/></g><g stroke=\"#c62828\" stroke-width=\"4\"><path d=\"M240,86l20,20M260,86l-20,20\"/></g><g font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2d3d\"><text x=\"30\" y=\"142\">mRNA</text></g></svg>",
+          "caption": "The slide's two tRNA cartoons: anticodon AAG pairs with the codon on the mRNA, anticodon AAC carries a red X — only the geometrically correct anticodon is accepted."
+        },
+        {
+          "type": "p",
+          "html": "Those two cartoons answer the red question. A near-cognate tRNA whose anticodon differs by one base (AAC instead of AAG) can still hydrogen-bond, yet cannot adopt the geometry the decoding site requires, so it is rejected even though binding energies could not have rejected it: selection here is geometric and kinetic. Kinetic proof reading then buys still more specificity, and it buys it with free energy. The key is the introduction of a high-energy intermediate, created by coupling the reaction to an exergonic process (\\(\\varepsilon < 0\\)). Because the reaction now runs through an intermediate, the wrong building block has two points at which it can detach — reactions 1 and 3 — instead of one. A near-miss that slips past the first check must also survive the second, so the error probability becomes a product of two escape probabilities: each extra intermediate multiplies the discrimination."
+        },
+        {
+          "type": "equation",
+          "latex": "\\mathrm{Ts} + \\mathrm{GTP} + \\mathrm{tRNA} + \\text{A-site} \\rightleftharpoons \\mathrm{mRNA} + \\text{A-site} + \\mathrm{tRNA} + \\text{A-site}",
+          "caption": "The slide's second scheme: \"GDP-Pi + Pi\" is written above a downward arrow feeding the reaction line, the arrows carry k₁ (up), k₂ (down) and k₃ (up), the far right is annotated \"(deacylation)\" and a separate line reads \"tRNA + A-site\". Citation printed on the slide: Holds, PABA 1974."
+        },
+        {
+          "type": "equation",
+          "latex": "\\frac{k_{\\mathrm{pep}}}{k_{\\mathrm{cat}}} \\gg \\frac{k_{\\mathrm{off}}}{k_{\\mathrm{cat}}}",
+          "caption": "The slide's inequality: the committing forward step k_pep (peptide-bond formation) must dominate the escape step k_off, both measured against the catalytic step k_cat. The small annotation beside it reads 10² × 10⁻⁶; the second stacked value is a 10³ × term whose continuation is not legible at this resolution."
+        },
+        {
+          "type": "p",
+          "html": "Each added intermediate is another chance for the wrong building block to leave before it is committed, so the error rate falls roughly as the product of escape probabilities at each checkpoint while the free energy spent per amino acid rises: decreasing the error rate costs energy. It is the same trade-off the module keeps returning to — DNA replication runs at 1000 nt/s with one error per 170 km, and every step from replication to translation buys fidelity by spending free energy."
+        },
+        {
+          "type": "note",
+          "title": "Key idea",
+          "variant": "key",
+          "html": "The ribosome does not select by equilibrium binding; it selects kinetically. A geometric check of the anticodon–codon pair rejects near-cognate tRNAs, and kinetic proof reading then adds energy-consuming intermediates so the wrong building block can escape at two points (reactions 1 and 3). Accuracy is bought with free energy."
+        },
+        {
+          "type": "note",
+          "title": "Classic mistakes",
+          "variant": "mistake",
+          "html": "<strong>Selecting by thermodynamics</strong>: the Boltzmann-factor picture is the thing being shown to fail (0.1 eV expected vs ≈0.0001 eV found). <strong>Swapping the two numbers</strong>: 0.1 eV is what hydrogen bonding in base pairing would predict; 0.0001 eV is what is found in reality. <strong>Reading DNA</strong>: the ribosome reads mRNA. <strong>Assuming proof reading is free</strong>: the high-energy intermediate costs energy (\\(\\varepsilon < 0\\), GTP hydrolysis). <strong>Skipping the mechanism</strong>: given an amino acid's structural formula, say which of the four properties (hydrophobic, hydrophilic, charged, aromatic/polar) it has."
+        },
+        {
+          "type": "note",
+          "title": "What the examiner asks",
+          "variant": "exam",
+          "html": "Q9 (translation, the ribosome) and Q11 (kinetic proof reading) are 2 of 23 exam items, both qualitative — so the answer must give the mechanism, not a slogan. For Q9: ribosome reads mRNA, tRNA adaptors, peptide bonds, chain folds into a functional 3D protein, 20 amino acids in four property classes. For Q11: the equilibrium Boltzmann-factor picture and its two numbers, the geometric check of the anticodon (AAG pairs, AAC is crossed out), the high-energy intermediate created by an exergonic coupling (\\(\\varepsilon < 0\\)), the two detachment points (reactions 1 and 3), the inequality \\(k_{\\mathrm{pep}}/k_{\\mathrm{cat}} \\gg k_{\\mathrm{off}}/k_{\\mathrm{cat}}\\), and the closing line — a lower error rate costs free energy."
+        },
+        {
+          "type": "list",
+          "title": "Excursion: what an mRNA vaccine does to the same machinery",
+          "items": [
+            "a) The mRNA will enter the muscle cells directly.",
+            "b) The mRNA is translated by ribosomes to make the protein (antigen).",
+            "c) The protein antigen can also enter the skin cells and dendritic cells for antigen presentation.",
+            "d) The mRNA that remains inside the skin cells will be broken down by RNases.",
+            "The intracellular panel numbers the same pathway in five steps (1–5), from the nucleus through mRNA, ribosome and antigen to the dendritic cell and the T cell. Citation on the slide: Gote 2023, Int. J. Mol. Sci. 2023."
+          ]
+        },
+        {
+          "type": "details",
+          "title": "Deeper: the generic proof-reading scheme and the amino-acid chart",
+          "html": "Upper-left scheme on the proof-reading slide: two separate reactants \"C + C\" at the left, then a species with an O double-bonded above a C (a carbonyl), followed by S, then R, then B, and an arrow labelled \"product\". A horizontal arrow above the chain is labelled k_cat (the catalytic step); below the chain two vertical arrows are labelled k_pep (peptide-bond formation) and k_c (a second step), with \"+ H₂O\" written to their right — water release. The small numerals above R and B are legible only as \"4\"-shaped marks, so do not quote them. On the amino-acid slide, the reference chart groups all 20 residues into three colour-banded blocks (roughly 8, 4 and 8 entry boxes) under the repeated header \"Amino acids with structural chemical formula, side chains and abbreviations\"; the individual names and one-letter codes are not legible at slide resolution. The proof-reading slide's caption makes the point in one line: \"The additional specificity comes from the introduction of additional intermediates. The generation of which costs free energy. Low error rates do not come for free... entropy is a powerful driver of error generation, like a 'defect in a crystal.'\""
+        },
+        {
+          "type": "p",
+          "html": "Two links tie this topic to its neighbours. The central-dogma topic before it supplied the three-box flow and the aminoacyl-tRNA synthetases; the genetic-code topic after it takes the \\(4^{3} = 64\\) triplets this ribosome reads and asks how a code can be degenerate but unambiguous, and the reading-frames topic then asks which of the three frames a given message is read in — the specificity argued for here is what makes the choice of frame, and the start/stop positions in it, meaningful."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "formulas": [
+    {
+      "id": "bio6-f-ml-foundations-and-methods-ols-least-squares",
+      "name": "Ordinary least-squares linear regression",
+      "priority": "high",
+      "latex": "\\hat{y}_i = \\beta_0 + \\sum_{j=1}^{p}\\beta_j x_{ij}, \\qquad \\hat{\\beta} = \\arg\\min_{\\beta}\\sum_{i=1}^{n}\\left(y_i - \\hat{y}_i\\right)^2",
+      "summary": "Fits the intercept and slopes whose squared residuals sum to the smallest possible value, i.e. the least-squares line through labelled points.",
+      "variables": [
+        {"symbol": "x_{ij}", "name": "feature j of sample i", "unit": "1", "description": "Scaled measured input, dimensionless."},
+        {"symbol": "y_i", "name": "target of sample i", "unit": "1", "description": "Measured value to predict, e.g. a normalised score in [0, 1]."},
+        {"symbol": "\\hat{y}_i", "name": "predicted target", "unit": "1", "description": "Model output for sample i."},
+        {"symbol": "\\beta_0", "name": "intercept", "unit": "1", "description": "Predicted target at zero feature value."},
+        {"symbol": "\\beta_j", "name": "slope for feature j", "unit": "1", "description": "Change in the predicted target per unit of feature j."},
+        {"symbol": "\\hat{\\beta}", "name": "fitted coefficient vector", "unit": "1", "description": "The (p+1)-vector of intercept and slopes minimising the sum of squares; beta is the trial vector."},
+        {"symbol": "n", "name": "training samples", "unit": "1", "description": "Count of labelled observations used in the fit."},
+        {"symbol": "p", "name": "number of features", "unit": "1", "description": "Count of predictor columns."},
+        {"symbol": "i", "name": "sample index", "unit": "1", "description": "Runs from 1 to n."},
+        {"symbol": "j", "name": "feature index", "unit": "1", "description": "Runs from 1 to p."}
+      ],
+      "whenToUse": "The question asks for a fitted straight line from labelled data, or for its slope, intercept, prediction or residual sum of squares (slide p-033 panel a).",
+      "recognise": [
+        "'linear regression' or 'least squares' fit",
+        "'predict weight from height' - a continuous target from one or two features",
+        "the red dashed line through the scatter in panel a of slide p-033"
+      ],
+      "rearrangements": [
+        {"for": "slope of a single-feature fit", "latex": "\\beta_1 = \\frac{\\sum_{i=1}^{n}\\left(x_i-\\bar{x}\\right)\\left(y_i-\\bar{y}\\right)}{\\sum_{i=1}^{n}\\left(x_i-\\bar{x}\\right)^2}", "note": "Closed form of the slope of the least-squares line; use it whenever the gradient of the line in panel a is asked for."},
+        {"for": "intercept", "latex": "\\beta_0 = \\bar{y} - \\beta_1\\bar{x}", "note": "Intercept once the slope is known; the fit always passes through the point of means (x-bar, y-bar)."}
+      ],
+      "assumptions": [
+        "The target is linear in the feature coefficients.",
+        "Errors are independent, zero-mean and have constant variance.",
+        "Features are not collinear, and the test set was reserved before fitting (slide p-030)."
+      ],
+      "workedExample": {
+        "question": "A screening assay gives four compounds a normalised activity score y (0 to 1) and one normalised descriptor x (0 to 1): (0.00, 0.10), (0.20, 0.30), (0.40, 0.60), (0.60, 0.70). Fit y = beta_0 + beta_1 x by least squares and report the coefficients and the residual sum of squares.",
+        "steps": [
+          "Means: x-bar = (0.00 + 0.20 + 0.40 + 0.60)/4 = 0.30; y-bar = (0.10 + 0.30 + 0.60 + 0.70)/4 = 0.425.",
+          "Sxx = 0.09 + 0.01 + 0.01 + 0.09 = 0.20, from deviations -0.30, -0.10, 0.10, 0.30.",
+          "Sxy = (-0.30)(-0.325) + (-0.10)(-0.125) + (0.10)(0.175) + (0.30)(0.275) = 0.0975 + 0.0125 + 0.0175 + 0.0825 = 0.21.",
+          "beta_1 = Sxy/Sxx = 0.21/0.20 = 1.05; beta_0 = 0.425 - 1.05(0.30) = 0.11.",
+          "Fitted values at x = 0.00, 0.20, 0.40, 0.60 are 0.11, 0.32, 0.53, 0.74; residuals y - y-hat are -0.01, -0.02, 0.07, -0.04.",
+          "SSE = 0.0001 + 0.0004 + 0.0049 + 0.0016 = 0.0070."
+        ],
+        "answer": "y-hat = 0.11 + 1.05 x (dimensionless normalised activity score) with SSE = 0.0070 (dimensionless)."
+      },
+      "commonMistakes": [
+        "Drawing the line through the first and last point instead of minimising squared residuals over all n points.",
+        "Reporting a class from a regression line: regression returns a continuous number, never a class.",
+        "Re-selecting features after looking at the test set; the test set must stay blind (slide p-030)."
+      ],
+      "topicIds": ["ml-foundations-and-methods"]
+    },
+    {
+      "id": "bio6-f-ml-foundations-and-methods-soft-margin-svm",
+      "name": "Soft-margin support vector machine (hinge loss and margin)",
+      "priority": "high",
+      "latex": "\\min_{w,b,\\xi} \\frac{1}{2}\\|w\\|^2 + C\\sum_{i=1}^{n}\\xi_i \\quad \\text{subject to} \\quad y_i\\left(w^\\top x_i + b\\right) \\ge 1 - \\xi_i, \\quad \\xi_i \\ge 0",
+      "summary": "Finds the separating hyperplane that maximises the margin while paying a penalty C for each sample that violates it.",
+      "variables": [
+        {"symbol": "w", "name": "weight vector", "unit": "1", "description": "Normal to the separating hyperplane; its length sets the margin width."},
+        {"symbol": "b", "name": "bias / intercept", "unit": "1", "description": "Offset of the hyperplane from the origin."},
+        {"symbol": "\\xi_i", "name": "slack variable of sample i", "unit": "1", "description": "How far sample i may violate the margin; zero for a point outside the margin."},
+        {"symbol": "C", "name": "penalty weight", "unit": "1", "description": "Cost paid per unit of slack; large C forbids violations, small C tolerates them for a wider margin."},
+        {"symbol": "x_i", "name": "feature vector of sample i", "unit": "1", "description": "Scaled measured input, dimensionless."},
+        {"symbol": "y_i", "name": "class label of sample i", "unit": "1", "description": "Encoded as +1 or -1 for the two classes."},
+        {"symbol": "\\|w\\|", "name": "length of the weight vector", "unit": "1", "description": "Euclidean norm of w, the inverse of which fixes the geometric margin."},
+        {"symbol": "n", "name": "training samples", "unit": "1", "description": "Count of labelled observations in the training set."},
+        {"symbol": "i", "name": "sample index", "unit": "1", "description": "Runs from 1 to n."}
+      ],
+      "whenToUse": "The question mentions a separating hyperplane, the widest margin, slack variables, penalty C, or a point on the wrong side of the line (slide p-033 panel b).",
+      "recognise": [
+        "'support vector machine', 'separating hyperplane' or 'widest margin'",
+        "the ordered vs disordered protein picture with the two dashed margin lines (panel b, slide p-033)",
+        "'margin violation', 'slack variable', 'soft margin', or a point classified wrongly"
+      ],
+      "rearrangements": [
+        {"for": "hinge loss of one sample", "latex": "\\mathcal{L}_i = \\max\\left(0,\\ 1 - y_i\\left(w^\\top x_i + b\\right)\\right)", "note": "Zero once a point is correctly classified outside the margin; it is the quantity summed in the objective."},
+        {"for": "width of the margin band", "latex": "M = \\frac{2}{\\|w\\|}", "note": "Distance between the two dashed margin lines in panel b; 1/||w|| is only the distance from the boundary to one margin line."}
+      ],
+      "assumptions": [
+        "Labels are encoded as +1 and -1 and the classes are (approximately) linearly separable.",
+        "Features are scaled to comparable ranges, otherwise the widest-margin direction follows the largest-scale feature.",
+        "C is fixed before training and sets the trade-off between margin width and allowed violations."
+      ],
+      "workedExample": {
+        "question": "An SVM has separating hyperplane w = (1, -1), b = 0 and three labelled 2-D samples: x_1 = (1, 0) with y_1 = +1, x_2 = (0, 1) with y_2 = -1, x_3 = (2, 3) with y_3 = +1. With penalty weight C = 0.5, compute the hinge loss of each sample, the total hinge loss, the margin width and the objective value.",
+        "steps": [
+          "f_i = w-top x_i + b with w = (1, -1), b = 0: f_1 = 1(1) + (-1)(0) = 1; f_2 = 1(0) + (-1)(1) = -1; f_3 = 1(2) + (-1)(3) = -1.",
+          "Functional margins y_i f_i: +1, +1, -1.",
+          "Hinge losses max(0, 1 - y_i f_i): max(0, 0) = 0; max(0, 0) = 0; max(0, 2) = 2.0, so xi_3 = 2.0 and xi_1 = xi_2 = 0.",
+          "Samples 1 and 2 have y_i f_i = 1, so they sit on the margin lines (they are support vectors); sample 3 is misclassified.",
+          "Margin width M = 2/||w|| = 2/sqrt(1 + 1) = 2/1.414 = 1.414.",
+          "Objective = (1/2)||w||^2 + C sum xi_i = (1/2)(2) + 0.5(2.0) = 2.0."
+        ],
+        "answer": "Hinge losses 0, 0 and 2.0 (dimensionless); total hinge loss 2.0; margin width 1.414 (dimensionless); objective value 2.0 (dimensionless)."
+      },
+      "commonMistakes": [
+        "Using the functional margin y_i f_i where the geometric margin 2/||w|| is asked for.",
+        "Forgetting the factor 2 in 2/||w||, or reporting the half-margin 1/||w||.",
+        "Not truncating the hinge at zero: a correctly classified point with y_i f_i > 1 has loss 0."
+      ],
+      "topicIds": ["ml-foundations-and-methods"]
+    }
+  ]
+}

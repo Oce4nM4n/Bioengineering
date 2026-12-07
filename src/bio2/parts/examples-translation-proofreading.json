@@ -1,0 +1,211 @@
+{
+  "examples": [
+    {
+      "id": "bio2-e-translation-proofreading-1",
+      "category": "Equilibrium discrimination from binding energy",
+      "title": "How much specificity a binding-energy difference can buy",
+      "difficulty": "medium",
+      "prompt": "At 310 K a ribosome's decoding site binds the cognate tRNA more tightly than the near-cognate tRNA by ΔG = ε_correct − ε_incorrect = 0.18 eV. (a) What ratio of correct to incorrect tRNA would pure equilibrium binding give at 310 K? (b) What fraction of selected tRNAs would then be wrong? (c) What binding free-energy difference would equilibrium binding need in order to reach an error rate of 1 in 10⁶? (d) Compare this with the 0.1 eV that hydrogen bonding in base pairing is predicted to supply and with the 0.0001 eV actually measured: can binding energy alone account for ribosomal specificity?",
+      "given": [
+        "Temperature at the decoding site: T = 310 K",
+        "Boltzmann constant: k_B = 8.617 × 10⁻⁵ eV/K",
+        "Binding free-energy difference, correct minus incorrect tRNA: ΔG = 0.18 eV",
+        "Target error rate for part (c): P_err = 1 × 10⁻⁶",
+        "Comparison values from the slide: ΔG = 0.1 eV (predicted by base-pair hydrogen bonding) and ΔG = 0.0001 eV (measured)"
+      ],
+      "recognise": "The question gives a temperature and a binding-energy difference and asks for a correct:incorrect ratio, an error fraction, or the energy needed for a given error rate. That is the Boltzmann (equilibrium binding) picture — the picture the proof-reading slide shows failing.",
+      "concepts": [
+        "Boltzmann statistics turn an energy difference into a population ratio",
+        "k_B T is the thermal energy scale of the cell (≈ 0.026 eV near body temperature)",
+        "The error fraction is the wrong share of a two-state population, 1/(1 + ratio)",
+        "Equilibrium binding energy is far too small to explain ribosomal specificity"
+      ],
+      "steps": [
+        {
+          "text": "Convert the temperature into the thermal energy k_B T, the yardstick every Boltzmann factor is measured against.",
+          "math": "k_B T = (8.617 \\times 10^{-5}\\ \\mathrm{eV/K})(310\\ \\mathrm{K}) = 0.02671\\ \\mathrm{eV}"
+        },
+        {
+          "text": "Apply Boltzmann statistics to the two bound states: the population ratio of the correct and the near-cognate complex is fixed by the free-energy difference alone.",
+          "math": "\\frac{P_{\\mathrm{correct}}}{P_{\\mathrm{incorrect}}} = \\exp\\!\\left(\\frac{\\Delta G}{k_B T}\\right) = \\exp\\!\\left(\\frac{0.18\\ \\mathrm{eV}}{0.02671\\ \\mathrm{eV}}\\right) = \\exp\\!(6.739) \\approx 8.45 \\times 10^{2}"
+        },
+        {
+          "text": "Convert the ratio into the fraction that is wrong. The two states exhaust the bound population, so the error fraction is 1/(1 + ratio), not 1/ratio.",
+          "math": "P_{\\mathrm{err}} = \\frac{1}{1 + 845} = 1.18 \\times 10^{-3} \\approx 0.12\\%"
+        },
+        {
+          "text": "Invert the relation for part (c): an error rate of 10⁻⁶ demands a ratio of (1 − P_err)/P_err = 999 999, and the corresponding energy is k_B T times the logarithm of that ratio.",
+          "math": "\\Delta G = k_B T \\ln\\!\\left(\\frac{1 - P_{\\mathrm{err}}}{P_{\\mathrm{err}}}\\right) = (0.02671\\ \\mathrm{eV})\\ln\\!(9.99999 \\times 10^{5}) \\approx (0.02671\\ \\mathrm{eV})(13.815) = 0.369\\ \\mathrm{eV}"
+        },
+        {
+          "text": "Compare with the slide's numbers. Hydrogen bonding's 0.1 eV buys only ≈ 42 : 1 (about 2 % wrong) and the measured 0.0001 eV buys ≈ 1 : 1 (about 50 % wrong), so the 0.369 eV required for 10⁻⁶ is far beyond binding energy.",
+          "math": "\\left.\\frac{P_{\\mathrm{correct}}}{P_{\\mathrm{incorrect}}}\\right|_{\\Delta G = 0.1\\ \\mathrm{eV}} = \\exp\\!(3.743) \\approx 42, \\qquad \\left.\\frac{P_{\\mathrm{correct}}}{P_{\\mathrm{incorrect}}}\\right|_{\\Delta G = 0.0001\\ \\mathrm{eV}} = \\exp\\!(0.00374) \\approx 1.004"
+        }
+      ],
+      "answer": "(a) ≈ 845 : 1 correct to incorrect; (b) P_err ≈ 1.18 × 10⁻³, about 0.12 % wrong; (c) ΔG ≈ 0.37 eV would be needed for a 1-in-10⁶ error rate; (d) no — 0.1 eV of hydrogen bonding gives only ≈ 42 : 1 (≈ 2 % wrong) and the measured 0.0001 eV gives ≈ 1.004 : 1 (≈ 50 % wrong), so equilibrium binding cannot be the source of the ribosome's specificity.",
+      "units": "dimensionless ratios and fractions; free energies in eV",
+      "verification": [
+        "Dimension check: ΔG/(k_B T) is eV / (eV/K × K) = dimensionless, so the exponential is a pure number and the ratio carries no unit.",
+        "Independent route for (a): ln(845) = 6.739 and 6.739 × 0.02671 eV = 0.180 eV, recovering the given ΔG exactly.",
+        "Order-of-magnitude sanity: 0.18 eV is 6.7 k_B T, and each k_B T of discrimination buys a factor e ≈ 2.7, so a few percent error is exactly the right size.",
+        "Back-substitution of (c): exp(0.369/0.02671) = exp(13.815) ≈ 1.0 × 10⁶, so P_err = 1/(1 + 10⁶) ≈ 1 × 10⁻⁶, as required."
+      ],
+      "commonMistakes": [
+        "Swapping the two slide energies: 0.1 eV is what hydrogen bonding is predicted to give, 0.0001 eV is what is measured. With 0.1 eV the ratio is only ≈ 42 : 1.",
+        "Using P_err = 1/ratio instead of 1/(1 + ratio): harmless for 845 : 1 but disastrous for 1.004 : 1, where 1/1.004 = 0.996 instead of the correct 0.50.",
+        "Using 298 K instead of the stated 310 K: k_B T changes from 0.0257 eV to 0.0267 eV, a 4 % shift in the ratio.",
+        "Reading the required 0.37 eV as a measured quantity: it is what equilibrium binding would need, not what the cell has."
+      ],
+      "alternatives": [
+        "Work in thermal energies: log10(ratio) = ΔG/(k_B T ln 10) = 0.18/(0.02671 × 2.303) = 2.93, i.e. 10^2.93 ≈ 845 : 1.",
+        "For (c) solve the error rate directly: ΔG = −k_B T ln(P_err/(1 − P_err)) = 0.02671 eV × 13.815 = 0.369 eV."
+      ],
+      "topicIds": ["translation-proofreading"],
+      "formulaIds": ["bio2-f-translation-proofreading-boltzmann-selectivity"]
+    },
+    {
+      "id": "bio2-e-translation-proofreading-2",
+      "category": "Kinetic proof reading: escaping both checkpoints",
+      "title": "Two checkpoints multiply the discrimination",
+      "difficulty": "medium",
+      "prompt": "In a ribosomal proof-reading scheme the near-cognate tRNA escapes the first checkpoint at k_off = 0.50 s⁻¹, while the committing peptide-bond-forming step runs at k_pep = 3.0 × 10³ s⁻¹. The second checkpoint is the hydrolysis (deacylation) step, k_c = 6.0 × 10⁻³ s⁻¹, while the catalytic peptidyl-transferase step runs at k_cat = 250 s⁻¹. (a) What is the discrimination (specificity) of the first checkpoint and what error probability does it contribute? (b) Same for the second checkpoint. (c) What is the overall error rate per amino acid, and how many amino acids must be incorporated on average before one wrong residue appears? (d) The cell wants 10⁻¹² errors per amino acid. If the first checkpoint is left unchanged, what value must k_c have, and by what factor must the second checkpoint improve?",
+      "given": [
+        "Escape rate from the A site before commitment: k_off = 0.50 s⁻¹",
+        "Committing step (peptide-bond formation): k_pep = 3.0 × 10³ s⁻¹",
+        "Second hydrolysis / deacylation step: k_c = 6.0 × 10⁻³ s⁻¹",
+        "Catalytic peptidyl-transferase step: k_cat = 250 s⁻¹",
+        "Target error rate for part (d): 10⁻¹² per amino acid"
+      ],
+      "recognise": "The problem hands you rate constants for a committing step (k_pep), an escape step (k_off), a catalytic step (k_cat) and a second hydrolysis step (k_c) and asks for an error rate or a discrimination. That is the kinetic proof-reading scheme, where the error rate is a product of escape probabilities, not a Boltzmann factor.",
+      "concepts": [
+        "A wrong amino acid must survive two independent checkpoints, so the error rate is a product",
+        "Each checkpoint contributes its escape probability k_off/k_pep or k_c/k_cat; the reciprocal is its specificity",
+        "A checkpoint only helps if the committing step outruns the escape step by many orders of magnitude",
+        "The extra checkpoint exists only because an exergonic coupling (ε < 0, GTP hydrolysis) creates the high-energy intermediate, so accuracy costs free energy"
+      ],
+      "steps": [
+        {
+          "text": "First checkpoint: compare the flux that commits the amino acid with the flux that lets it escape from the A site. Dividing by k_cat is optional — both are already referred to the same catalytic step.",
+          "math": "D_1 = \\frac{k_{\\mathrm{pep}}}{k_{\\mathrm{off}}} = \\frac{3.0 \\times 10^{3}\\ \\mathrm{s}^{-1}}{0.50\\ \\mathrm{s}^{-1}} = 6.0 \\times 10^{3}, \\qquad p_1 = \\frac{k_{\\mathrm{off}}}{k_{\\mathrm{pep}}} = \\frac{1}{6.0 \\times 10^{3}} = 1.67 \\times 10^{-4}"
+        },
+        {
+          "text": "Second checkpoint: here the wrong aminoacyl group is removed by the water-releasing hydrolysis step, so the discrimination is the catalytic step over that step.",
+          "math": "D_2 = \\frac{k_{\\mathrm{cat}}}{k_{c}} = \\frac{250\\ \\mathrm{s}^{-1}}{6.0 \\times 10^{-3}\\ \\mathrm{s}^{-1}} = 4.17 \\times 10^{4}, \\qquad p_2 = \\frac{k_{c}}{k_{\\mathrm{cat}}} = \\frac{6.0 \\times 10^{-3}}{250} = 2.40 \\times 10^{-5}"
+        },
+        {
+          "text": "A near-miss only makes an error if it escapes both checkpoints (reactions 1 and 3 of the scheme), so multiply the two escape probabilities — do not add them.",
+          "math": "P_{\\mathrm{err}} = p_1 p_2 = \\frac{k_{\\mathrm{off}}}{k_{\\mathrm{pep}}}\\frac{k_{c}}{k_{\\mathrm{cat}}} = (1.67 \\times 10^{-4})(2.40 \\times 10^{-5}) = 4.0 \\times 10^{-9}"
+        },
+        {
+          "text": "Quote the error rate the way it is normally quoted: incorporations per mistake.",
+          "math": "N = \\frac{1}{P_{\\mathrm{err}}} = \\frac{1}{4.0 \\times 10^{-9}} = 2.5 \\times 10^{8}\\ \\text{amino acids per error}"
+        },
+        {
+          "text": "For the improved scheme hold the first checkpoint fixed: the second checkpoint's error contribution must be the target divided by the first checkpoint's contribution, and that fixes the new hydrolysis rate.",
+          "math": "p_2^{\\mathrm{new}} = \\frac{10^{-12}}{1.67 \\times 10^{-4}} = 6.0 \\times 10^{-9}, \\qquad k_{c}^{\\mathrm{new}} = p_2^{\\mathrm{new}}\\, k_{\\mathrm{cat}} = (6.0 \\times 10^{-9})(250\\ \\mathrm{s}^{-1}) = 1.5 \\times 10^{-6}\\ \\mathrm{s}^{-1}"
+        },
+        {
+          "text": "Express the change as a factor and note the price: the second checkpoint must become 4.0 × 10³ times more selective, which is only possible because the exergonic coupling (ε < 0, GTP hydrolysis) creates the intermediate that gives the wrong substrate a second chance to leave.",
+          "math": "\\frac{k_{c}^{\\mathrm{old}}}{k_{c}^{\\mathrm{new}}} = \\frac{6.0 \\times 10^{-3}}{1.5 \\times 10^{-6}} = 4.0 \\times 10^{3}, \\qquad D_{\\mathrm{total}}^{\\mathrm{new}} = \\frac{1}{10^{-12}} = 10^{12}"
+        }
+      ],
+      "answer": "(a) D_1 = 6.0 × 10³, contributing an error probability 1.67 × 10⁻⁴; (b) D_2 = 4.17 × 10⁴, contributing 2.40 × 10⁻⁵; (c) P_err = 4.0 × 10⁻⁹ per amino acid, i.e. one wrong residue per 2.5 × 10⁸ incorporations; (d) k_c must fall to 1.5 × 10⁻⁶ s⁻¹, a 4.0 × 10³-fold improvement of the second checkpoint.",
+      "units": "s⁻¹ for the rate constants; dimensionless for specificities and the error rate",
+      "verification": [
+        "Independent route: total discrimination D_1 × D_2 = (6.0 × 10³)(4.17 × 10⁴) = 2.5 × 10⁸, and 1/D = 4.0 × 10⁻⁹ — the same error rate as multiplying the escape probabilities directly.",
+        "Back-substitution of (d): with k_c = 1.5 × 10⁻⁶ s⁻¹, p_2 = 1.5 × 10⁻⁶/250 = 6.0 × 10⁻⁹, and P_err = (1.67 × 10⁻⁴)(6.0 × 10⁻⁹) = 1.0 × 10⁻¹², as required.",
+        "Biological benchmark: a 300-residue protein carries on average 300 × 4.0 × 10⁻⁹ = 1.2 × 10⁻⁶ errors, i.e. about one protein in 8 × 10⁵ is mistranslated — the right order of magnitude for bacterial translation.",
+        "Unit check: all four rate constants are in s⁻¹, so every ratio is dimensionless and P_err carries no unit."
+      ],
+      "commonMistakes": [
+        "Adding the two escape probabilities (1.67 × 10⁻⁴ + 2.40 × 10⁻⁵ = 1.9 × 10⁻⁴) instead of multiplying: the wrong amino acid must pass both checkpoints, so the product 4.0 × 10⁻⁹ is right; adding loses five orders of magnitude of accuracy.",
+        "Reversing the ratios: the error contribution is always escape flux over committing flux (k_off/k_pep, k_c/k_cat), not the other way round.",
+        "Treating k_pep/k_cat and k_off/k_cat as two independent conditions: both are referred to the same k_cat, so the slide's inequality is just k_pep ≫ k_off.",
+        "Claiming proof reading is free: the second checkpoint is paid for with GTP hydrolysis (ε < 0); a smaller k_c costs chemical free energy."
+      ],
+      "alternatives": [
+        "Compute the discrimination first and invert it: D = D_1 D_2 = 2.5 × 10⁸ and P_err = 1/D = 4.0 × 10⁻⁹.",
+        "Express every rate relative to k_cat = 250 s⁻¹: k_pep/k_cat = 12, k_off/k_cat = 2.0 × 10⁻³, k_c/k_cat = 2.4 × 10⁻⁵, so P_err = (2.0 × 10⁻³/12)(2.4 × 10⁻⁵) = 4.0 × 10⁻⁹."
+      ],
+      "topicIds": ["translation-proofreading"],
+      "formulaIds": ["bio2-f-translation-proofreading-kinetic-error-rate"]
+    },
+    {
+      "id": "bio2-e-translation-proofreading-3",
+      "category": "Fidelity budget: equilibrium binding versus chemical energy",
+      "title": "Why the cell pays chemical energy instead of binding energy",
+      "difficulty": "hard",
+      "prompt": "A bacterial ribosome must incorporate amino acids with an error rate of 1 in 10⁹ (P_err = 10⁻⁹) at T = 310 K. (a) If selection were by equilibrium binding alone, what difference in binding free energy, ΔG = ε_correct − ε_incorrect, would be needed to produce that discrimination, and how does it compare with the 0.1 eV that hydrogen bonding in base pairing is predicted to supply? (b) The ΔG actually measured is 0.0001 eV. What ratio correct : incorrect does that give, and what fraction is wrong? (c) The real ribosome uses two kinetic checkpoints with specificities 10⁴ and 10⁵. Show that their product gives the discrimination required in (a), and state where the extra specificity comes from. (d) GTP hydrolysis releases about 30.5 kJ/mol, and 1 eV per molecule corresponds to 96.5 kJ/mol. If the cell is to pay for the missing discrimination with chemical energy instead of binding energy, how many GTP must be hydrolysed per amino acid incorporated, and what does that imply about the cost of accuracy?",
+      "given": [
+        "Required error rate: P_err = 1 × 10⁻⁹ per amino acid",
+        "Temperature: T = 310 K",
+        "Boltzmann constant: k_B = 8.617 × 10⁻⁵ eV/K",
+        "Binding free-energy difference predicted by hydrogen bonding: ΔG = 0.1 eV",
+        "Binding free-energy difference actually measured: ΔG = 0.0001 eV",
+        "Specificity of the first kinetic checkpoint: 10⁴; of the second: 10⁵",
+        "Free energy released per GTP hydrolysed: 30.5 kJ/mol (1 eV per molecule = 96.5 kJ/mol)"
+      ],
+      "recognise": "The question mixes a required error rate with a temperature and asks both what ΔG would be needed and where the real specificity comes from. That is the two-part answer the slide demands: the equilibrium Boltzmann picture fails, and kinetic selection with a high-energy intermediate supplies the rest, paid for with free energy.",
+      "concepts": [
+        "The discrimination an error rate demands is a population ratio, so it can be written as an energy",
+        "Kinetic checkpoints multiply, so the accuracy a cell needs can exceed anything binding energy can pay",
+        "The high-energy intermediate is created by an exergonic coupling (ε < 0, GTP hydrolysis): accuracy is bought with chemical free energy",
+        "Chemical free energy converts from kJ/mol to eV per molecule via 1 eV per molecule = 96.5 kJ/mol"
+      ],
+      "steps": [
+        {
+          "text": "Turn the required error rate into the population ratio it demands: the wrong fraction is 10⁻⁹, so correct : incorrect must be (1 − 10⁻⁹) : 10⁻⁹ ≈ 10⁹ : 1.",
+          "math": "\\frac{P_{\\mathrm{correct}}}{P_{\\mathrm{incorrect}}} = \\frac{1 - P_{\\mathrm{err}}}{P_{\\mathrm{err}}} = \\frac{1 - 10^{-9}}{10^{-9}} \\approx 1.0 \\times 10^{9}"
+        },
+        {
+          "text": "Express that ratio as an energy by inverting the Boltzmann relation at 310 K.",
+          "math": "\\Delta G = k_B T \\ln\\!\\left(\\frac{P_{\\mathrm{correct}}}{P_{\\mathrm{incorrect}}}\\right) = (8.617 \\times 10^{-5}\\ \\mathrm{eV/K})(310\\ \\mathrm{K})\\ln\\!(10^{9}) = (0.02671\\ \\mathrm{eV})(20.723) = 0.554\\ \\mathrm{eV}"
+        },
+        {
+          "text": "Compare with the slide's energies: 0.1 eV of hydrogen bonding is a factor 5.5 too small to buy 10⁹ : 1, and the 0.0001 eV actually measured buys essentially nothing, so equilibrium binding contributes no accuracy at all.",
+          "math": "\\exp\\!(0.1/0.02671) = \\exp\\!(3.743) \\approx 42, \\qquad \\exp\\!(0.0001/0.02671) = \\exp\\!(0.00374) \\approx 1.004, \\qquad P_{\\mathrm{err}} = \\frac{1}{1 + 1.004} = 0.50"
+        },
+        {
+          "text": "Now use the kinetic route: the two checkpoints each multiply the discrimination, and their product equals the ratio that the required error rate demands.",
+          "math": "D_{\\mathrm{total}} = D_1 D_2 = 10^{4} \\times 10^{5} = 10^{9} = \\frac{P_{\\mathrm{correct}}}{P_{\\mathrm{incorrect}}}, \\qquad P_{\\mathrm{err}} = \\frac{1}{D_{\\mathrm{total}}} = 10^{-9}"
+        },
+        {
+          "text": "Price the missing discrimination in chemical energy: convert the GTP free energy from kJ/mol into eV per molecule.",
+          "math": "1\\ \\mathrm{eV}\\ \\text{per molecule} = 96.5\\ \\mathrm{kJ/mol} \\quad\\Rightarrow\\quad \\varepsilon_{\\mathrm{GTP}} = \\frac{30.5\\ \\mathrm{kJ/mol}}{96.5\\ \\mathrm{kJ/mol}} = 0.316\\ \\mathrm{eV}\\ \\text{per molecule}"
+        },
+        {
+          "text": "Compare the price of one GTP with the energy the equilibrium route would have needed, and round up: a fraction of a GTP cannot be hydrolysed.",
+          "math": "N_{\\mathrm{GTP}} = \\frac{0.554\\ \\mathrm{eV}}{0.316\\ \\mathrm{eV}} = 1.75 \\quad\\Rightarrow\\quad N_{\\mathrm{GTP}} = 2\\ \\text{GTP per amino acid}"
+        },
+        {
+          "text": "State the mechanism the extra specificity comes from: coupling to an exergonic process (ε < 0, GTP hydrolysis) creates the high-energy intermediate, so the wrong building block has a second point of detachment (reactions 1 and 3) and the error rate falls as the product of two escape probabilities while chemical free energy is spent.",
+          "math": "P_{\\mathrm{err}} = \\frac{k_{\\mathrm{off}}}{k_{\\mathrm{pep}}} \\times \\frac{k_{c}}{k_{\\mathrm{cat}}}, \\qquad \\varepsilon < 0"
+        }
+      ],
+      "answer": "(a) ΔG ≈ 0.554 eV would be needed for equilibrium binding, i.e. 5.5 times the 0.1 eV that hydrogen bonding supplies; (b) ΔG = 0.0001 eV gives ≈ 1.004 : 1, about 50 % wrong; (c) the two kinetic checkpoints give 10⁴ × 10⁵ = 10⁹, exactly the discrimination required, and the extra specificity comes from the high-energy intermediate created by the exergonic coupling (ε < 0, GTP hydrolysis); (d) one GTP is worth 0.316 eV, so about 2 GTP must be hydrolysed per amino acid to pay for the missing discrimination.",
+      "units": "eV for free energies, eV per molecule for GTP, dimensionless for ratios and error rates",
+      "verification": [
+        "Independent route for (a): exp(0.554/0.02671) = exp(20.74) ≈ 1.0 × 10⁹, the required ratio, so the energy and the error rate are consistent in both directions.",
+        "Unit conversion check: 1 eV per molecule = 96.485 kJ/mol, so 30.5 kJ/mol is 0.316 eV per molecule, i.e. 0.316 × 1.602 × 10⁻¹⁹ J = 5.06 × 10⁻²⁰ J per GTP.",
+        "Benchmark: the real elongation cycle hydrolyses roughly two GTP per amino acid (EF-Tu delivery and EF-G translocation), the same order as the 1.75 computed, so the cell's energy budget is of the right size.",
+        "Energy-scale sanity: 2 GTP per amino acid at 20 amino acids per second is 40 × 5.06 × 10⁻²⁰ J/s ≈ 2 × 10⁻¹⁸ W per ribosome — the same order as the power a single ribosome is estimated to consume."
+      ],
+      "commonMistakes": [
+        "Swapping 0.1 eV and 0.0001 eV: 0.1 eV is what hydrogen bonding is predicted to give, 0.0001 eV is what is measured; with 0.1 eV the ratio is only ≈ 42 : 1.",
+        "Treating the measured ΔG = 0.0001 eV as a small correction to a Boltzmann picture that already works: it is the whole story — equilibrium binding gives ≈ 50 % wrong, so selection must be geometric (anticodon AAG versus AAC) and kinetic.",
+        "Adding the two checkpoint specificities (10⁴ + 10⁵) instead of multiplying: the wrong substrate must escape both checkpoints.",
+        "Converting kJ/mol to eV with the wrong factor (e.g. 1 eV = 1 kJ/mol): 30.5 kJ/mol is 0.316 eV per molecule, so the count of 2 GTPs changes.",
+        "Saying accuracy is free: the second checkpoint is paid for with GTP hydrolysis, ε < 0."
+      ],
+      "alternatives": [
+        "Do everything in units of k_B T: the required discrimination is 10⁹ = eⁿ, so n = 9 ln 10 = 20.7 thermal energies, ΔG = 20.7 × 0.02671 eV = 0.554 eV, and N_GTP = 20.7 k_B T/0.316 eV = 1.75.",
+        "Check (c) from the error side: each checkpoint must have an escape probability of 10⁻⁴ and 10⁻⁵, whose product 10⁻⁹ is the required error rate, matching the quoted specificities 10⁴ and 10⁵."
+      ],
+      "topicIds": ["translation-proofreading"],
+      "formulaIds": [
+        "bio2-f-translation-proofreading-boltzmann-selectivity",
+        "bio2-f-translation-proofreading-kinetic-error-rate"
+      ]
+    }
+  ]
+}

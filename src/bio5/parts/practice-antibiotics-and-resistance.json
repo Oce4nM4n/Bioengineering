@@ -1,0 +1,75 @@
+{
+  "practice": [
+    {
+      "id": "bio5-q-antibiotics-and-resistance-1",
+      "question": "A Pseudomonas aeruginosa culture holds 5.0 x 10^7 CFU/mL at t = 0 h. In a time-kill assay at 4 x MIC the viable count falls to 2.0 x 10^4 CFU/mL after 6.0 h of exposure. (a) How many log reductions R has the drug made? (b) What fraction of the inoculum survived? (c) What is the first-order killing rate constant k? (d) At the same k, how long after t = 0 is a 4.0-log reduction reached?",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "(a) R = 3.40 log reductions (a 2500-fold kill); (b) 4.0 x 10^-4 of the inoculum survived (0.040 %); (c) k = 0.57 h^-1 (0.566 h^-1); (d) a 4.0-log reduction is reached at t = 7.1 h, i.e. 1.1 h after the 6.0 h sample.",
+      "solutionSteps": [
+        {"text": "Take the fold kill from the two CFU counts (same dilution series).", "math": "\\frac{N_0}{N(t)} = \\frac{5.0\\times 10^{7}}{2.0\\times 10^{4}} = 2.5\\times 10^{3}"},
+        {"text": "The log reduction is the log10 of that fold change, not the fold change itself.", "math": "R = \\log_{10}\\left(2.5\\times 10^{3}\\right) = \\log_{10} 2.5 + 3 = 0.398 + 3 = 3.40"},
+        {"text": "Survivors are the reciprocal of the fold kill.", "math": "\\frac{N(t)}{N_0} = \\frac{2.0\\times 10^{4}}{5.0\\times 10^{7}} = 4.0\\times 10^{-4} = 0.040\\%"},
+        {"text": "Since R = k t, divide the log reduction by the exposure time.", "math": "k = \\frac{3.398}{6.0\\,\\mathrm{h}} = 0.5663\\,\\mathrm{h}^{-1}"},
+        {"text": "Invert R = k t for the time giving 4.0 logs; the clock starts at t = 0.", "math": "t = \\frac{4.0}{0.5663\\,\\mathrm{h}^{-1}} = 7.06\\,\\mathrm{h} \\approx 7.1\\,\\mathrm{h}"},
+        {"text": "Check by back-substitution into the exponential kill model.", "math": "N(6.0\\,\\mathrm{h}) = 5.0\\times 10^{7}\\times 10^{-0.5663\\times 6.0} = 2.0\\times 10^{4}\\ \\mathrm{CFU/mL}"}
+      ],
+      "note": "Trap: 3.40 is the log reduction while 2.5 x 10^3 is the fold kill, and the 4.0-log time is counted from t = 0, not from the 6.0 h sample. Exam skill: turning CFU counts into R and k.",
+      "topicIds": ["antibiotics-and-resistance"],
+      "formulaIds": ["bio5-f-antibiotics-and-resistance-log-reduction"]
+    },
+    {
+      "id": "bio5-q-antibiotics-and-resistance-2",
+      "question": "A Staphylococcus aureus culture is exposed to a bactericidal drug at 4 x MIC and the viable count is followed for 10 h (log10 CFU/mL): 8.20 at 0 h, 7.33 at 2 h, 6.47 at 4 h, 5.60 at 6 h, 5.55 at 8 h and 5.50 at 10 h. About 12 of 40 single-cell lineages regrow once the drug is removed. (a) How many log reductions occur in the exponential phase, and what is k? (b) What does the plateau between 6 h and 10 h tell you, and what are the 12 regrowing lineages? (c) Are these cells resistant or tolerant, and which measurement settles the question? (d) How would the same exposure affect a biofilm-grown culture?",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "(a) 2.60 log reductions in the first 6 h, k = 0.43 h^-1. (b) The plateau is the persister tail: killing stops at about 5.5 log10 CFU/mL (only 0.10 log falls over the last 4 h) because a small subpopulation survives without growing; the 12 regrowing lineages are those survivors, so about 30 % of lineages contain persisters. (c) They are tolerant/persistent, not resistant: their MIC is unchanged, whereas a resistant isolate has an increased MIC and grows at drug concentrations that inhibit the parent; a time-kill at high drug concentration separates them too (resistant cells grow, persisters do not). (d) In a biofilm the EPS matrix shields the cells and the inner layers grow slowly, so agents that need active growth kill less: smaller log reduction, larger persister fraction, longer time to kill.",
+      "solutionSteps": [
+        {"text": "Read the exponential-phase fall from the log10 counts, never from raw CFU.", "math": "R = \\log_{10} N_0 - \\log_{10} N(6\\,\\mathrm{h}) = 8.20 - 5.60 = 2.60"},
+        {"text": "Convert the log reduction into a killing rate constant.", "math": "k = \\frac{2.60}{6.0\\,\\mathrm{h}} = 0.433\\,\\mathrm{h}^{-1}"},
+        {"text": "Quantify the plateau: almost no further killing once 6 h have passed.", "math": "\\Delta R_{\\mathrm{tail}} = 5.60 - 5.50 = 0.10\\ \\text{logs over 4 h} \\approx 0"},
+        {"text": "Fraction of lineages that survive the exposure and regrow (persister estimate).", "math": "\\frac{12}{40} = 0.30 = 30\\%"},
+        {"text": "The MIC, not the kill curve, separates resistance from persistence.", "math": "\\mathrm{MIC}_{\\mathrm{persister}} = \\mathrm{MIC}_{\\mathrm{susceptible}} \\ll \\mathrm{MIC}_{\\mathrm{resistant}}"},
+        {"text": "Biofilms lose less of the population to the drug than planktonic cells.", "math": "R_{\\mathrm{biofilm}} < R_{\\mathrm{planktonic}} = 2.60"}
+      ],
+      "note": "Trap: the surviving tail is persistence, not resistance; growth at high drug (an increased MIC) is the test for resistance. Exam skill: reading a kill curve and separating killing from tolerance, plus why biofilm cells are harder to kill.",
+      "topicIds": ["antibiotics-and-resistance"],
+      "formulaIds": ["bio5-f-antibiotics-and-resistance-log-reduction"]
+    },
+    {
+      "id": "bio5-q-antibiotics-and-resistance-3",
+      "question": "A synthetic type I polyketide synthase is built: the AT domain of Module 1 loads an acetyl-CoA starter (2 carbons); Modules 2, 3, 4 and 5 each load one (2S)-methylmalonyl-CoA extender (3 carbons) and condense it once through their KS domain, so each condensation adds 2 carbons to the chain and releases the extender's carboxyl carbon as CO2; TE cyclises and releases the product. (a) How many carbons are loaded in total, how many stay in the released chain, and how many leave as CO2? (b) How many mol CO2 and mol CoA-SH are released per mol of product? (c) The KS domain of Module 4 is replaced by an inactive variant although its AT domain still loads the extender. What happens to chain length, CO2 output and to the extender loaded by Module 4? (d) How many extender-loaded modules are needed to build a 14-carbon chain from the same 2-carbon starter, and how many mol CO2 does that release per mol of product?",
+      "type": "Derivation",
+      "difficulty": "hard",
+      "answer": "(a) 14 carbons loaded, 10 carbons in the released chain, 4 carbons lost as CO2 (14 = 10 + 4). (b) 4 mol CO2 and 4 mol CoA-SH per mol of product. (c) The chain stops growing after Module 3, so the truncated chain released by TE is 2 + 2 x 2 = 6 carbons and only 2 mol CO2 (2 mol CoA-SH) are released; the extender sitting on Module 4's carrier is never condensed into the chain and is hydrolysed off, so its 3 carbons are lost from the product. (d) 6 extender-loaded modules (n = 2 + 2 x 6 = 14 C) and 6 mol CO2 per mol of product.",
+      "solutionSteps": [
+        {"text": "Count the carbons loaded onto the synthase: starter plus three per extender.", "math": "n_{\\mathrm{loaded}} = 2 + 4\\times 3 = 14\\ \\mathrm{C}"},
+        {"text": "Each KS condensation adds two carbons to the chain and expels the third as CO2; the carbon budget must close.", "math": "n_{\\mathrm{chain}} = n_{\\mathrm{starter}} + 2\\,n_{\\mathrm{ext}} = 2 + 2\\times 4 = 10\\ \\mathrm{C},\\quad n_{\\mathrm{CO_2}} = 14 - 10 = 4\\ \\mathrm{C}"},
+        {"text": "One CO2 and one CoA-SH per condensation, so per mole of product.", "math": "n_{\\mathrm{CO_2}} = n_{\\mathrm{CoA{-}SH}} = n_{\\mathrm{ext}} = 4\\ \\mathrm{mol}\\ \\text{per mol product}"},
+        {"text": "A dead KS cannot pass the chain on, so only Modules 2 and 3 condense; the stalled chain is released by TE.", "math": "n_{\\mathrm{chain}} = 2 + 2\\times 2 = 6\\ \\mathrm{C},\\quad n_{\\mathrm{CO_2}} = 2\\ \\mathrm{mol}\\ \\text{per mol product}"},
+        {"text": "Solve the chain-length equation for the number of extender modules needed.", "math": "n_{\\mathrm{ext}} = \\frac{n - n_{\\mathrm{starter}}}{2} = \\frac{14 - 2}{2} = 6\\ \\text{modules} \\Rightarrow n_{\\mathrm{CO_2}} = 6\\ \\mathrm{mol}\\ \\text{per mol product}"}
+      ],
+      "note": "Trap: forgetting the CO2 (14 carbons loaded, only 10 in the chain) and counting the starter module as an extender load, which adds a spurious CO2. Exam skill: carbon bookkeeping in a modular PKS and predicting the effect of a dead KS domain.",
+      "topicIds": ["antibiotics-and-resistance"],
+      "formulaIds": ["bio5-f-antibiotics-and-resistance-ks-condensation"]
+    },
+    {
+      "id": "bio5-q-antibiotics-and-resistance-4",
+      "question": "A clinical Enterococcus faecium isolate from a patient treated with vancomycin for 4 weeks grows on agar containing 32 microgram/mL vancomycin, while the susceptible hospital strain grows only below 4 microgram/mL. The same isolate is still resistant to a beta-lactam that the clinic stopped using 5 years ago. (a) Name the two fundamentally different routes by which such resistance can appear in a bacterial population and say how they differ. (b) The vancomycin resistance gene sits on a plasmid carrying a vanHAX operon: give the molecular mechanism, explain how the plasmid moves between cells, and say why a biofilm makes that more likely. (c) Give two molecular mechanisms of resistance other than target modification and say what each does. (d) Suggest two non-antibiotic measures to control this outbreak and explain why they exert weaker selection for resistance than an antibiotic course does.",
+      "type": "Explanation",
+      "difficulty": "medium",
+      "answer": "(a) Vertical: a mutation arises within the lineage (chromosomal, or in a mobile element) and the antibiotic then selects it, so resistance builds up step by step in that clone. Horizontal: a ready-made resistance gene is taken up from another cell by conjugation, transformation or transduction, moving several genes at once and crossing species. Selection only maintains resistance, it does not create it: the beta-lactam resistance that survived 5 years without use shows the clone simply persisted. (b) Target modification: VanA (with VanX and VanH) rebuilds the peptidoglycan precursor so its terminus is D-Ala-D-Lac instead of D-Ala-D-Ala; vancomycin binds the D-Ala-D-Ala terminus and blocks transpeptidation, but binds D-Ala-D-Lac far more weakly, so cross-linking continues and the cell survives. The plasmid moves between cells by conjugation (and DNA by transformation or transduction); the biofilm EPS matrix holds cells and free DNA together at high density, and the slow-growing inner layers are shielded from vancomycin, so donors survive long enough to transfer. (c) Enzymatic inactivation: a beta-lactamase hydrolyses the beta-lactam ring (aminoglycoside-modifying enzymes acetylate or phosphorylate the drug). Efflux: membrane pumps export the drug, holding the intracellular concentration below the level needed to inhibit the target. Reduced permeability (loss of outer-membrane porins) is a third acceptable answer. (d) An anti-virulence or quorum-sensing inhibitor (blocks biofilm formation, toxins and adhesion) plus infection-control and stewardship measures (screening, isolation, catheter removal, fewer, narrower-spectrum and correctly dosed courses) or a vaccine. These select weakly because an agent that blocks virulence or communication instead of killing gives a resistant cell no fitness advantage - and possibly a cost - so resistance does not spread, whereas every unnecessary antibiotic dose kills susceptible cells and lets resistant ones expand.",
+      "solutionSteps": [
+        {"text": "Vertical origin: variation arises inside the lineage and is then enriched by the drug.", "math": "\\mathrm{mutation} \\to \\mathrm{variant} \\xrightarrow{\\mathrm{antibiotic}} \\mathrm{selection} \\to \\text{resistant clone}"},
+        {"text": "Horizontal origin: an intact resistance gene moves between cells, so resistance can jump between species.", "math": "\\mathrm{conjugation}\\;|\\;\\mathrm{transformation}\\;|\\;\\mathrm{transduction} \\to \\mathrm{vanHAX} \\to \\text{resistant recipient}"},
+        {"text": "Resistance need not follow launch: keep the sign of the lag (fluoroquinolones launched 1987, first resistance reported 1985).", "math": "\\Delta t = t_{\\mathrm{res}} - t_{\\mathrm{launch}} = 1985 - 1987 = -2\\ \\mathrm{yr}"},
+        {"text": "Vancomycin mechanism: the target is changed, not the drug; VanX removes D-Ala-D-Ala, VanH makes D-Ala-D-Lac, VanA epimerises it into the terminus.", "math": "\\text{D-Ala-D-Ala} \\xrightarrow{\\mathrm{VanA}} \\text{D-Ala-D-Lac}"},
+        {"text": "Quantify how far the MIC has moved.", "math": "\\mathrm{MIC}_{\\mathrm{isolate}} \\ge 32\\,\\mu\\mathrm{g/mL},\\quad \\mathrm{MIC}_{\\mathrm{susceptible}} \\le 4\\,\\mu\\mathrm{g/mL} \\Rightarrow \\text{fold MIC increase} \\ge 8"},
+        {"text": "Why non-killing agents select weakly and antibiotics select strongly.", "math": "\\text{antibiotic}:\\ \\text{susceptible cell dies} \\to \\text{resistant cell expands};\\quad \\text{anti-virulence}:\\ \\text{no fitness gain} \\Rightarrow \\text{no selection}"}
+      ],
+      "note": "Trap: resistance is selection acting on variation that already exists - the antibiotic does not create resistant bacteria, and persistence (survival without a raised MIC) is not resistance. Exam skill: answering the mechanism question with routes, molecular mechanisms and non-antibiotic strategies.",
+      "topicIds": ["antibiotics-and-resistance"],
+      "formulaIds": ["bio5-f-antibiotics-and-resistance-resistance-lag"]
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "theory": [
+    {
+      "topicId": "ecosystem-engineering",
+      "title": "Engineering ecosystems: gene drives, de-extinction, breeding, genetic engineering",
+      "blocks": [
+        {
+          "type": "p",
+          "html": "Evolution is a search process, and engineering an ecosystem means choosing which step of that search to steer. The module has already made the same move in the laboratory: directed evolution (Frances Arnold, Nobel Prize in Chemistry 2018) and adaptive laboratory evolution raise fitness by mutation plus selection. Here the engineered system is an ecosystem, and four levers appear. Selective breeding changes which phenotypes set the next generation; genetic engineering changes the genotype directly; a gene drive changes the rules of inheritance; de-extinction re-creates a species that has been removed. Each replaces a natural process with an engineered one, and each inherits evolution's weakness: the intervention only works if the population actually evolves."
+        },
+        {
+          "type": "note",
+          "title": "The one-line takeaway",
+          "variant": "key",
+          "html": "Ecosystem engineering is evolution with the selection pressure chosen by us: breeding and gene editing change the options available, gene drives change who inherits them, and de-extinction re-inserts an option the planet has already lost."
+        },
+        {
+          "type": "p",
+          "html": "Selective breeding is the oldest engineering tool: keep the individuals with the trait you want and let them set the next generation. The slide shows maize domesticated from teosinte, a wild grass, over 10,000 years of selective breeding, with seven ears ordered by increasing size from a small slender green ear to a very large bright-yellow ear. Brassica oleracea, a common wild mustard, was selected along six different trait axes into six distinct crops. The engineering target is the phenotype; the mechanism is unchanged Darwinian selection plus recombination — humans choose who reproduces."
+        },
+        {
+          "type": "table",
+          "head": ["Trait selected for", "Crop from Brassica oleracea"],
+          "rows": [
+            ["Selection for terminal buds", "Cabbage"],
+            ["Selection for flower clusters", "Cauliflower"],
+            ["Selection for lateral buds", "Brussels sprouts"],
+            ["Selection for stems and flowers", "Broccoli"],
+            ["Selection for stem", "Kohlrabi"],
+            ["Selection for leaves", "Kale"]
+          ],
+          "caption": "Six selection arrows fan out from one wild species to six crops — six independent trait axes read off a single genome."
+        },
+        {
+          "type": "p",
+          "html": "De-extinction is reframed as ecological engineering, not as bringing a museum specimen back. A mammoth is an ecosystem engineer: a large migrating herbivore is a force that redistributes nutrients, compacts soil, holds down snow and reshapes vegetation. When the animal disappears, those processes disappear with it, so restoring the species means specifying the processes again — a far harder design problem than restoring a genome."
+        },
+        {
+          "type": "list",
+          "title": "Four ecosystem processes a re-created mammoth would have to re-create",
+          "items": [
+            "Large migrating groups moved nutrients, changing landscape-scale patterns of productivity",
+            "Trampling facilitated leaf litter decay, compacted soils and thus changed decomposition and nutrient cycling",
+            "Decreased snow pack causing reductions in ground temperature",
+            "Heavy animals crushed delicate vegetation such as moss, allowing growth of palatable grass and herbs"
+          ]
+        },
+        {
+          "type": "details",
+          "title": "The cloning pipeline, surrogate carriers and the three open questions",
+          "html": "The poster's process flow runs in four steps: clone the closest relative, clone a cloned animal, clone the sequenced animal, grow the embryo. Because the extinct genome must be carried, a surrogate may be needed: the dunnart for the thylacine (T. thalacinoides → Thylacinus) and the Nicobar pigeon for the dodo, extinct ca. 1690; an artificial womb may have to be developed instead. The slide prints three questions: do the original habitats still exist and can de-extinct species fulfil their previous ecological roles? conflicts between these animals and humans? behaviour, microbiome recoverable \"from scratch\"? The Guardian framing (Sascha Pare, 30 August 2024): \"'Closer than people think': Woolly mammoth 'de-extinction' is nearing reality — and we have no idea what happens next.\""
+        },
+        {
+          "type": "p",
+          "html": "A gene drive is a genetic element that spreads through a population above the Mendelian 50% by converting the wild-type allele rather than merely travelling with it. The chromosome cassette carries five blocks: H1, Cas9, gRNA, payload gene, H2. Two routes are drawn. Exogenous insertion: step 1, site-specific DNA cleavage by the Cas9–gRNA complex; step 2, homology-directed repair (HDR) uses a donor template to install the cassette. Propagation after sexual reproduction: the same cut and repair happens in the germline, so the wild-type allele on the homolog is converted and the drive ends up in both copies. The comparison figure states the consequence — without a drive an altered gene gives a 50 percent chance of being passed on; with a drive, more than 50 percent: \"the altered gene is almost always inherited\"."
+        },
+        {
+          "type": "equation",
+          "latex": "t = \\frac{1}{2}(1+c) > \\frac{1}{2} \\qquad \\Delta p = c\\,p(1-p)",
+          "caption": "Transmission t of a drive allele with conversion efficiency c, and the allele-frequency gain it buys at frequency p (random mating, no fitness cost, no resistance allele)."
+        },
+        {
+          "type": "p",
+          "html": "Because the gain is proportional to \\(p(1-p)\\), the drive allele creeps when rare, rises fastest near \\(p=0.5\\), and slows again near fixation — a sigmoid. That is exactly the shape of the Aqp3-GFP curve in the cage experiment: frequency 0 → 1.0 over roughly days 50–200. The same equation predicts the direction of any intervention: only a mechanism that raises the effective transmission of the wanted allele above 50% will sweep."
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox=\"0 0 600 110\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\"><rect x=\"8\" y=\"18\" width=\"56\" height=\"28\" fill=\"#6c5b9e\"/><text x=\"36\" y=\"37\" fill=\"#fff\" text-anchor=\"middle\">H1</text><rect x=\"64\" y=\"18\" width=\"70\" height=\"28\" fill=\"#3a6ea5\"/><text x=\"99\" y=\"37\" fill=\"#fff\" text-anchor=\"middle\">Cas9</text><rect x=\"134\" y=\"18\" width=\"70\" height=\"28\" fill=\"#3f9e63\"/><text x=\"169\" y=\"37\" fill=\"#fff\" text-anchor=\"middle\">gRNA</text><rect x=\"204\" y=\"18\" width=\"92\" height=\"28\" fill=\"#d1495b\"/><text x=\"250\" y=\"37\" fill=\"#fff\" text-anchor=\"middle\">payload</text><rect x=\"296\" y=\"18\" width=\"50\" height=\"28\" fill=\"#6c5b9e\"/><text x=\"321\" y=\"37\" fill=\"#fff\" text-anchor=\"middle\">H2</text><path d=\"M356 32h34\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M390 32l-9-5v10z\" fill=\"#333\"/><text x=\"398\" y=\"37\">cut, then HDR copies the drive</text><rect x=\"8\" y=\"64\" width=\"338\" height=\"24\" fill=\"#f4dde6\" stroke=\"#bbb\"/><rect x=\"204\" y=\"64\" width=\"92\" height=\"24\" fill=\"#c2185b\"/><text x=\"250\" y=\"81\" fill=\"#fff\" text-anchor=\"middle\">drive</text><text x=\"12\" y=\"81\">wild-type homolog</text><text x=\"360\" y=\"81\">→ both copies carry the drive</text></svg>",
+          "caption": "The gene-drive chromosome cassette (H1, Cas9, gRNA, payload gene, H2) and the conversion step: Cas9 and gRNA cut the wild-type homolog, homology-directed repair copies the drive onto it, so the offspring inherits the drive allele from both parents."
+        },
+        {
+          "type": "p",
+          "html": "The applied case is a CRISPR-style Aqp3-GFP drive released at low or medium frequency into caged Anopheles mosquitoes (Hammond et al., Nature Communications 2021; cages 1–6 in a row). The context: 241 million estimated malaria cases and 627 000 estimated malaria deaths worldwide in 2020 (WHO). Panels (a) and (b) are low- and medium-frequency introductions, panel (c) is the control, each with two replicate cages and a simulation curve. The payload targets Aqp3, needed for egg production, so females carrying the drive stop reproducing: the drive reaches fixation in the same population it sterilises."
+        },
+        {
+          "type": "table",
+          "head": ["Read-off (x-axis: days, −60 to 350)", "Treated cages (low / medium introduction)", "Control cage"],
+          "rows": [
+            ["Egg count (axis 0–1400)", "~1200–1400 for the first ~150–200 days, then falls steeply to ~0", "stays ~1200–1400 throughout"],
+            ["Frequency of females (0–1.0)", "~0.4–0.6 early, collapses to ~0 in the last third of the record", "flat at ~0.5"],
+            ["Frequency of Aqp3-GFP (0–1.0)", "sigmoid 0 → 1.0 over roughly days 50–200; the medium-frequency release rises earlier and steeper", "no rise"]
+          ],
+          "caption": "Red = replicate cage 1, blue = replicate cage 2, pale = simulation curve; the dashed \"mean control\" line is the reference in panels (a) and (b)."
+        },
+        {
+          "type": "list",
+          "title": "Heterozygous knock-in efficiency depends on the cross (panel i box plots)",
+          "items": [
+            "genetic cross: mean ~0.7–0.8, whiskers ~0.55–0.95 — the highest of the four",
+            "transgenic population: mean ~0.45–0.55, whiskers ~0.4–0.65",
+            "virile cross: mean ~0.4–0.5, whiskers ~0.15–0.75",
+            "complementary cross: mean ~0.25–0.35, whiskers ~0.1–0.6 — the lowest; \"virile\" and \"complementary\" are the least legible labels in the render"
+          ]
+        },
+        {
+          "type": "p",
+          "html": "Agriculture must feed 10 billion people by 2050 under drought, flood, salinity and pollution stress. The slide's crop examples are drought-tolerant maize and flood-tolerant 'scuba rice' — the same logic as the gene drive, except that the selection pressure is the farmer's field instead of the mosquito's genome. The 'Map of technologies and maturity' places genetic modification in band 2 of 17 technologies, graded from 'Today' through readiness to 'Grow' to Market to 'Time'."
+        },
+        {
+          "type": "list",
+          "title": "The 17 technologies in three numbered bands",
+          "items": [
+            "1 Produce differently using new techniques (5): hydroponics, algae feedstock, bioplastics, ocean agriculture, seaweed farming",
+            "2 Use new techniques to change the production to consumers increasingly supply the food chain (4): vertical/urban farming, genetic modification, cultured meat, 3D printing",
+            "3 Incorporate new biotechnology techniques and applications (8): drone technology, data analytics, nano-technology, artificial intelligence, internet-of-things, precision agriculture, food storage and cold chaining, blockchain"
+          ]
+        },
+        {
+          "type": "p",
+          "html": "As of February 2024 the EU has relaxed its rules so that plants edited only to the degree achievable by traditional breeding fall outside genetic-engineering regulation. The clipping (7 Feb 2024, 6:30 PM ET, Erik Stokstad) calls the move \"a major victory for biotechnology\" but notes that debate remains over patents and labels. The regulatory line is drawn at the mechanism: if breeding could have produced the same plant, it is not regulated as GE — which is why CRISPR-edited crops and transgenic crops sit in different legal boxes."
+        },
+        {
+          "type": "note",
+          "title": "Classic errors",
+          "variant": "mistake",
+          "html": "A gene drive is not a \"stronger gene\": it is an allele that raises its own transmission above 50% by cut-and-repair conversion, and without conversion it behaves like any other allele. The cage experiment did not show extinction in the wild — it showed the drive reaching fixation in a cage while the population collapses. De-extinction restores a genome, not behaviour or microbiome. And selective breeding changes phenotypes over many generations, whereas CRISPR edits genotypes in one step."
+        },
+        {
+          "type": "note",
+          "title": "What the examiner asks",
+          "variant": "exam",
+          "html": "Explain how a gene drive beats the Mendelian 50% and predict the shape of the Aqp3-GFP curve (sigmoid; Δp ∝ p(1−p); fixation by ~day 200). Name the four mammoth ecosystem processes, and the surrogate carrier for the thylacine (dunnart) and for the dodo (Nicobar pigeon). Then: what changed in EU plant-GE law in February 2024, and how does CRISPR differ from selective breeding in what it changes and in how fast?"
+        },
+        {
+          "type": "details",
+          "title": "Governance: what comes after this topic",
+          "html": "The closing synthesis slide asks: \"De-extinction, gene drives, artificial embryos, genetic engineering of crops — do we want and need these bioengineering technologies?\" Its answer is that understanding precedes deciding: the technologies will become feasible regardless, so the useful task is to understand net benefits and risks. The follow-up Vevox poll asks whether biotechnology presented over the last four weeks is a net positive, a net negative, or undecided; its read-outs are unreadable in the capture (0 % before voting, masked \"##.##%\" after), so treat them as questions asked, not as data. The nitrogen- and methane-cycle slides that follow are the same argument applied to the biogeochemical sphere rather than to genomes."
+        }
+      ]
+    }
+  ]
+}

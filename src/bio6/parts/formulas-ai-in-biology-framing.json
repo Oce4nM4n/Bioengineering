@@ -1,0 +1,64 @@
+{
+  "formulas": [
+    {
+      "id": "bio6-f-ai-in-biology-framing-genome-information",
+      "name": "Information content and storage size of a genome",
+      "priority": "medium",
+      "latex": "I = L\\log_{2}|\\Sigma|,\\qquad S = \\frac{I}{8} = \\frac{L\\log_{2}|\\Sigma|}{8}",
+      "summary": "Bits of information in a length-L sequence over an alphabet |Σ|, and the bytes to store it.",
+      "variables": [
+        {"symbol": "L", "name": "Genome length", "unit": "1", "description": "Number of bases, one haploid copy."}, {"symbol": "|\\Sigma|", "name": "Alphabet size", "unit": "1", "description": "Distinct symbols: 4 for DNA, 20 for amino acids."}, {"symbol": "I", "name": "Information content", "unit": "bits", "description": "Bits to store the sequence (uniform base frequencies)."}, {"symbol": "S", "name": "Storage size", "unit": "bytes", "description": "Uncompressed size; 1 byte = 8 bits."}, {"symbol": "2", "name": "Logarithm base", "unit": "1", "description": "Base 2: information is counted in bits."}, {"symbol": "8", "name": "Bits per byte", "unit": "1", "description": "Bits-to-bytes conversion factor."}
+      ],
+      "whenToUse": "Turning a genome length in bases into bits, bytes or storage size.",
+      "recognise": ["'3 billion characters' or a genome length in bases", "asks for the number of bits, or the MB/GB of a genome"],
+      "rearrangements": [
+        {"for": "S", "latex": "S = \\frac{I}{8} = \\frac{L\\log_{2}|\\Sigma|}{8}", "note": "bytes from genome length and alphabet size"},
+        {"for": "L", "latex": "L = \\frac{I}{\\log_{2}|\\Sigma|}", "note": "genome length from a given information content"},
+        {"for": "I (diploid)", "latex": "I = 2L\\log_{2}|\\Sigma|", "note": "two copies per somatic cell: 1.5 GB, not 750 MB"}
+      ],
+      "assumptions": ["Bases equiprobable: 6×10^9 bits is an upper bound; real genomes compress.", "One haploid copy (diploid factor 2 applied separately).", "Uncompressed binary at 8 bits per byte.", "Whole sequence counted, incl. introns; only ~2 % is coding."],
+      "workedExample": {
+        "question": "A human haploid genome is 3×10^9 bases over a 4-symbol alphabet (A, C, G, T). How many bits is that, how many bytes, and what does a diploid cell need?",
+        "steps": [
+          "Bits per base: log2 4 = 2 bits",
+          "Information content: I = 3×10^9 × 2 = 6×10^9 bits",
+          "Storage: S = 6×10^9 / 8 = 7.5×10^8 bytes = 750 MB",
+          "Diploid cell: 2 × 7.5×10^8 = 1.5×10^9 bytes ≈ 1.5 GB"
+        ],
+        "answer": "6×10^9 bits = 750 MB per haploid genome; ≈1.5 GB per diploid cell"
+      },
+      "commonMistakes": ["log10 4 = 0.602 per base: decimal digits, not bits.", "Dropping the factor 8: 6×10^9 bits is 750 MB, not 6 GB.", "750 MB for a somatic cell instead of 1.5 GB (two copies)."],
+      "topicIds": ["ai-in-biology-framing"]
+    },
+    {
+      "id": "bio6-f-ai-in-biology-framing-sequence-space",
+      "name": "Combinatorial sequence space of a protein",
+      "priority": "low",
+      "latex": "N = n^{L},\\qquad \\log_{10} N = L\\log_{10} n \\approx 1.301\\,L",
+      "summary": "Number of distinct sequences of length L over an alphabet n, showing exhaustive screening is impossible.",
+      "variables": [
+        {"symbol": "N", "name": "Possible sequences", "unit": "1", "description": "Distinct sequences of length L over the alphabet n."}, {"symbol": "n", "name": "Alphabet size", "unit": "1", "description": "Distinct symbols: 20 for amino acids, 4 for nucleotides."}, {"symbol": "L", "name": "Sequence length", "unit": "1", "description": "Number of residues (or bases) in the sequence."}, {"symbol": "10", "name": "Logarithm base", "unit": "1", "description": "Base for scientific notation."}, {"symbol": "1.301", "name": "Log10 constant", "unit": "1", "description": "log10 20 = 1.301, extra decimal exponent per residue."}
+      ],
+      "whenToUse": "Showing brute-force screening of all candidates is impossible, so a model (AI) steers candidate generation.",
+      "recognise": ["how many possible proteins or sequences exist for a length", "'design space', 'combinatorial explosion' or 'exhaustive search'"],
+      "rearrangements": [
+        {"for": "L", "latex": "L = \\frac{\\log_{10} N}{\\log_{10} n}", "note": "longest length whose sequence space fits a budget of N"},
+        {"for": "n", "latex": "n = N^{1/L}", "note": "residues needed for a target candidate count"},
+        {"for": "N", "latex": "N = 10^{L\\log_{10} n}", "note": "sequence count in scientific notation"}
+      ],
+      "assumptions": ["Each position takes any of the n symbols independently (counts multiply).", "Length L fixed; more allowed lengths enlarge the space.", "Only the primary sequence counted — folding and modifications ignored.", "Alphabet fixed and equiprobable; natural frequencies bias real sequences."],
+      "workedExample": {
+        "question": "For a protein of L = 100 residues over the 20 standard amino acids, how many sequences are possible, and how does that compare with the ~10^80 atoms in the observable universe?",
+        "steps": [
+          "log10 20 = 1.301 per residue",
+          "log10 N = 100 × 1.301 = 130.1, so N = 10^130.1 ≈ 1.3×10^130 sequences",
+          "Ratio to atoms in the observable universe: 1.3×10^130 / 10^80 ≈ 1.3×10^50 (~50 orders of magnitude more sequences than atoms)",
+          "At 10^6 experiments per day for 100 years (10^6 × 3.65×10^4 ≈ 3.7×10^10 experiments) only ~10^10 of 10^130 candidates are testable"
+        ],
+        "answer": "N = 20^100 ≈ 1.3×10^130 sequences, roughly 10^50 times more than the ~10^80 atoms in the observable universe"
+      },
+      "commonMistakes": ["20^100 = 1.3×10^100: each residue adds log10 20 = 1.301 to the exponent, so 10^130.", "Using the DNA alphabet (4) for a protein: proteins use 20 amino acids.", "Calling the space 'comparable to' 10^80 atoms: it is ~50 orders of magnitude larger."],
+      "topicIds": ["ai-in-biology-framing"]
+    }
+  ]
+}

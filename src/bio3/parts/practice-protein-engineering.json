@@ -1,0 +1,164 @@
+{
+  "practice": [
+    {
+      "id": "bio3-q-protein-engineering-1",
+      "question": "You have an antibody that binds human insulin tightly at pH 7 but only weakly at pH 4, and you need one with high affinity at pH 4. Describe the phage-display workflow you would use, step by step: how the genotype-phenotype linkage works, which parts of the process must be done at pH 4 and why, the names of the steps of one panning cycle in order, and one limitation of the method. Finally, your randomised binding region is 18 residues long and at each position 19 other amino acids may replace the wild-type residue: how many single point mutants must the library contain to cover every possible single mutation?",
+      "type": "Explanation",
+      "difficulty": "easy",
+      "answer": "Randomise the 18-residue binding region, display each variant on a phage (gene in the phage DNA, protein on the phage surface), and pan against immobilised insulin at pH 4: Panning -> Washing -> Elution -> Biotin (tagged elution) -> Phage amplification -> DNA isolation and sequencing -> feed the enriched pool back into another panning round. The genotype-phenotype linkage makes a binding event recoverable as DNA, so selection replaces prediction, and no structural model of the pH-sensitive contacts is needed (rational design would first have to identify them, e.g. His, Asp, Glu). Every step that contacts the target must be at pH 4, otherwise the original pH-7 binders are reselected. The library must contain 342 single point mutants (18 x 19). Limitation: panning selects binders, not catalysts.",
+      "solutionSteps": [
+        {
+          "text": "Link genotype and phenotype: the gene encoding each antibody variant is carried inside the phage and the corresponding protein is displayed on the phage surface, so a binding event can be read out as DNA and re-expressed.",
+          "math": "\\text{gene in phage DNA} \\longleftrightarrow \\text{protein on phage surface}"
+        },
+        {
+          "text": "Randomise the binding region, package each variant into a phage and amplify the library in bacteria so every variant is a physical clone that can be assayed.",
+          "math": "L = 18,\\qquad n_{\\mathrm{alt}} = 19"
+        },
+        {
+          "text": "Count the single point mutants the library must contain to cover every possible single mutation: one position times one allowed replacement.",
+          "math": "N_{\\mathrm{single}} = L\\,n_{\\mathrm{alt}} = 18 \\times 19 = 342"
+        },
+        {
+          "text": "Pan the library against immobilised insulin. Panning, washing and elution must all be done at pH 4, because binding is the property being selected and the winner must be selected under the conditions in which it has to work later.",
+          "math": "\\text{Panning} \\rightarrow \\text{Washing} \\rightarrow \\text{Elution} \\rightarrow \\text{Biotin} \\rightarrow \\text{Amplification} \\rightarrow \\text{Sequencing}"
+        },
+        {
+          "text": "Wash away non-binders, elute the binders (competitively, or by pulling off the biotin tag), amplify them in bacteria, sequence the survivors and feed the enriched pool back into another cycle; repeated cycles enrich the pH-4 binders.",
+          "math": "\\text{panning at pH 4} \\to \\text{amplify} \\to \\text{sequence} \\to \\text{panning again}"
+        },
+        {
+          "text": "State the limitation: panning selects binders, so if the goal were catalytic activity rather than binding, this method would not deliver it; elution by tag selects for release, not for function.",
+          "math": "\\text{panning selects binding, not catalysis}"
+        }
+      ],
+      "note": "Trap: panning is selection, not screening, it reports binding only, and the pH of the wash/elution steps must match the pH of the intended use.",
+      "topicIds": [
+        "protein-engineering"
+      ],
+      "formulaIds": [
+        "bio3-f-protein-engineering-library-size"
+      ]
+    },
+    {
+      "id": "bio3-q-protein-engineering-2",
+      "question": "A phage-display library randomises a binding region of 16 amino acids. At each of the 16 positions any of the other 19 standard amino acids may replace the wild-type residue. (a) How many single point mutants must the library contain to cover every possible single mutation? (b) How many double mutants (one substitution at each of two different positions) does it contain? (c) How many distinct sequences does the library hold in total, including the unchanged parent? (d) The full sequence space of the randomised region is 20^16 sequences. How many independent libraries of this design are needed on average to sample that space once, and what does this imply about how libraries must be designed?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) 304 single point mutants; (b) 43,320 double mutants; (c) 43,625 distinct sequences including the parent; (d) 1.5 x 10^16 independent libraries (6.55 x 10^20 clones in total) to sample 20^16 = 6.55 x 10^20 sequences once, so a real library must be restricted to a small, deliberately chosen slice of the space and selection must do the sorting.",
+      "solutionSteps": [
+        {
+          "text": "Single mutants: choose one position and one replacement per position.",
+          "math": "N_{\\mathrm{single}} = L\\,n_{\\mathrm{alt}} = 16 \\times 19 = 304"
+        },
+        {
+          "text": "Double mutants: the pair of positions is unordered (pair (3,7) is the same as (7,3)), so count unordered pairs, then 19 x 19 substitution choices per pair.",
+          "math": "N_{\\mathrm{double}} = \\binom{16}{2}\\,n_{\\mathrm{alt}}^{2} = \\frac{16 \\times 15}{2} \\times 19^{2} = 120 \\times 361 = 43\\,320"
+        },
+        {
+          "text": "Total library size: singles + doubles + the single unchanged parent sequence.",
+          "math": "N_{\\mathrm{total}} = N_{\\mathrm{single}} + N_{\\mathrm{double}} + 1 = 304 + 43\\,320 + 1 = 43\\,625"
+        },
+        {
+          "text": "Full sequence space and how many libraries of this design are needed to sample it once.",
+          "math": "20^{16} = 6.5536 \\times 10^{20},\\qquad \\frac{20^{16}}{N_{\\mathrm{total}}} = \\frac{6.5536 \\times 10^{20}}{4.3625 \\times 10^{4}} = 1.50 \\times 10^{16}"
+        },
+        {
+          "text": "Interpretation: the library holds about 7 x 10^-17 of the space, so the design must be restricted (fewer positions, fewer alternatives per position) and the experiment, not the library, does the searching.",
+          "math": "\\frac{N_{\\mathrm{total}}}{20^{16}} = 6.7 \\times 10^{-17}"
+        }
+      ],
+      "note": "Trap: counting ordered position pairs (16 x 24 = 600) double-counts every pair and using 20 alternatives per position wrongly includes the wild-type residue.",
+      "topicIds": [
+        "protein-engineering"
+      ],
+      "formulaIds": [
+        "bio3-f-protein-engineering-library-size"
+      ]
+    },
+    {
+      "id": "bio3-q-protein-engineering-3",
+      "question": "A directed-evolution campaign randomises a protease and screens 2.0 x 10^5 independent clones at 293 K; 12 clones show the desired 3-fold gain in activity. (a) What is the per-clone probability p that a random mutant improves, and what does that say about the size of the search? (b) How many improved clones would you expect in a library of 1.0 x 10^6 clones, and what is the probability that such a library contains at least one improved clone? (c) How large must the library be for you to be 90% certain of finding at least one improved clone, and how many improved clones does that minimal library hold on average? (d) Interpret the result for the campaign design: is one screen at the 10^6-clone scale sensible, and why must each clone stay cheap to build and assay?",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "(a) p = 12 / (2.0 x 10^5) = 6.0 x 10^-5, i.e. only about 1 in 17,000 random mutants improves, so beneficial variants are rare and the library must satisfy N p >> 1; (b) 60 improved clones expected in 1.0 x 10^6 clones, with probability of at least one hit 1 - (1-p)^N = 1 - 8.8 x 10^-27, i.e. essentially certain; (c) N_min = 38,376 clones, holding about 2.3 improved clones on average (N p = 2.3); (d) a single screen of 10^6 clones is sensible, since it returns about 60 hits for the same screening effort, whereas the 38,376-clone minimum buys only confidence in one hit; because p is so small, a campaign needs many rounds or a very large library, and the per-clone cost caps N, which is why high-throughput screening is essential.",
+      "solutionSteps": [
+        {
+          "text": "Estimate the per-clone hit probability from the screen result: the fraction of screened clones that showed the phenotype.",
+          "math": "p = \\frac{12}{2.0 \\times 10^{5}} = 6.0 \\times 10^{-5}"
+        },
+        {
+          "text": "Expected number of improved clones in the 10^6-clone library: N p is an expected count, not a probability.",
+          "math": "N_{\\mathrm{hits}} = N p = (1.0 \\times 10^{6})(6.0 \\times 10^{-5}) = 60"
+        },
+        {
+          "text": "Probability that the library contains at least one improved clone; for small p, (1-p)^N is close to e^(-N p).",
+          "math": "P_{\\mathrm{hit}} = 1 - (1-p)^{N} = 1 - (1 - 6.0 \\times 10^{-5})^{1.0 \\times 10^{6}} \\approx 1 - e^{-60} = 1 - 8.8 \\times 10^{-27} \\approx 1"
+        },
+        {
+          "text": "Library size for 90% confidence of at least one hit: set 1 - (1-p)^N = 0.90, take logarithms and round up to whole clones.",
+          "math": "N = \\frac{\\ln(1-P_{\\mathrm{target}})}{\\ln(1-p)} = \\frac{\\ln 0.10}{\\ln(1 - 6.0 \\times 10^{-5})} = \\frac{-2.302585}{-6.00018 \\times 10^{-5}} = 38\\,375.3 \\Rightarrow N_{\\min} = 38\\,376\\ \\text{clones}"
+        },
+        {
+          "text": "Check the expected yield of that minimal library, and contrast it with the 10^6-clone screen.",
+          "math": "N p = 38\\,376 \\times 6.0 \\times 10^{-5} = 2.30,\\qquad 1.0 \\times 10^{6} \\times 6.0 \\times 10^{-5} = 60"
+        }
+      ],
+      "note": "Trap: N p is an expected count of hits, while 1 - (1-p)^N is the probability of at least one hit; and 1/p gives one expected hit, not the 90% confidence library.",
+      "topicIds": [
+        "protein-engineering"
+      ],
+      "formulaIds": [
+        "bio3-f-protein-engineering-library-hits"
+      ]
+    },
+    {
+      "id": "bio3-q-protein-engineering-4",
+      "question": "A cold-wash enzyme has k = 2.0 x 10^-4 s^-1 at 278 K (5 degrees C) and k = 2.0 x 10^-3 s^-1 at 328 K (55 degrees C). (a) Determine the activation energy E_a of the wild-type enzyme. (b) Compute the wild-type rate constant at 293 K (20 degrees C). (c) The new variant must be 30 times faster than the wild type at 293 K: by how much must the activation energy be lowered, what is the activation energy of the variant, and what is its rate constant at 293 K? (d) The mutation also removes two backbone hydrogen bonds worth 20-25 kJ/mol each. Is this an acceptable trade, and what does it imply for the design?",
+      "type": "Calculation",
+      "difficulty": "hard",
+      "answer": "(a) E_a = 34.9 kJ/mol; (b) k(293 K) = 4.3 x 10^-4 s^-1; (c) the barrier must be lowered by 8.29 kJ/mol, giving E_a(variant) = 26.6 kJ/mol and k = 1.30 x 10^-2 s^-1 at 293 K; (d) not acceptable as it stands: the two lost hydrogen bonds cost 40-50 kJ/mol of folding stability, i.e. 16-21 kT at 293 K (RT = 2.436 kJ/mol), so the folded state loses a factor of about 7 x 10^8 to 1 x 10^9 in relative population, far more than the 30-fold rate gain can pay for; compensating mutations are needed, exactly as the slides warn that destabilisation must be counteracted.",
+      "solutionSteps": [
+        {
+          "text": "Divide the two Arrhenius equations so the pre-exponential factor cancels; this two-temperature form extracts the barrier of the unmutated enzyme.",
+          "math": "\\frac{k_2}{k_1} = \\exp\\!\\left[-\\frac{E_a}{R}\\left(\\frac{1}{T_2} - \\frac{1}{T_1}\\right)\\right] \\Rightarrow E_a = R\\,\\frac{\\ln(k_2/k_1)}{1/T_1 - 1/T_2}"
+        },
+        {
+          "text": "Insert the data: the rate rises by a factor of 10 between 278 K and 328 K, and the reciprocal temperatures differ as computed.",
+          "math": "\\frac{1}{278} - \\frac{1}{328} = \\frac{328 - 278}{278 \\times 328} = \\frac{50}{91\\,184} = 5.4834 \\times 10^{-4}\\ \\mathrm{K}^{-1}"
+        },
+        {
+          "text": "Evaluate E_a, keeping R in J/(mol K) so the result comes out in J/mol.",
+          "math": "E_a = \\frac{8.314 \\times \\ln 10}{5.4834 \\times 10^{-4}} = \\frac{8.314 \\times 2.302585}{5.4834 \\times 10^{-4}} = 3.491 \\times 10^{4}\\ \\mathrm{J/mol} = 34.9\\ \\mathrm{kJ/mol}"
+        },
+        {
+          "text": "Predict the wild-type rate at 293 K without ever forming the pre-exponential factor A.",
+          "math": "k(293\\ \\mathrm{K}) = k_1 \\exp\\!\\left[-\\frac{E_a}{R}\\left(\\frac{1}{293} - \\frac{1}{278}\\right)\\right] = 2.0 \\times 10^{-4} \\times e^{0.7734} = 4.33 \\times 10^{-4}\\ \\mathrm{s}^{-1}"
+        },
+        {
+          "text": "At one fixed temperature the rate ratio fixes a barrier difference, so the 30-fold speed-up demands a lower barrier by RT ln(30) at 293 K.",
+          "math": "\\Delta E_a = RT\\ln\\frac{k_{\\mathrm{new}}}{k_{\\mathrm{old}}} = (8.314 \\times 293) \\times \\ln 30 = 2.436 \\times 10^{3} \\times 3.4012 = 8.29 \\times 10^{3}\\ \\mathrm{J/mol} = 8.29\\ \\mathrm{kJ/mol}"
+        },
+        {
+          "text": "Subtract the removed barrier from the wild-type barrier and scale the rate accordingly.",
+          "math": "E_{a,\\mathrm{new}} = 34.9 - 8.3 = 26.6\\ \\mathrm{kJ/mol},\\qquad k_{\\mathrm{new}} = 30 \\times 4.33 \\times 10^{-4} = 1.30 \\times 10^{-2}\\ \\mathrm{s}^{-1}"
+        },
+        {
+          "text": "Price the mutation in stability currency: two hydrogen bonds at 20-25 kJ/mol each cost 40-50 kJ/mol, which at 293 K is 16-21 kT, so the folded-to-unfolded ratio falls by a factor of 7 x 10^8 to 1 x 10^9.",
+          "math": "RT = 8.314 \\times 293 = 2436\\ \\mathrm{J/mol} = 2.436\\ \\mathrm{kJ/mol};\\qquad \\frac{\\Delta G}{RT} = \\frac{40\\ \\mathrm{to}\\ 50}{2.436} = 16.4\\ \\mathrm{to}\\ 20.5\\ kT;\\qquad e^{-16.4} = 7.4 \\times 10^{-8},\\quad e^{-20.5} = 1.2 \\times 10^{-9}"
+        },
+        {
+          "text": "Conclusion: the 8.29 kJ/mol catalytic gain (3.4 factors of e, i.e. RT per factor of e at 293 K) is far smaller than the 40-50 kJ/mol stability loss, so compensating mutations that restore folding stability are required.",
+          "math": "\\frac{8.29}{2.436} = 3.4\\ \\text{factors of } e"
+        }
+      ],
+      "note": "Trap: use absolute temperature (293 K, not 20 degrees C) and keep E_a in kJ/mol with R = 0.008314 kJ/(mol K); a faster enzyme needs a LOWER barrier.",
+      "topicIds": [
+        "protein-engineering"
+      ],
+      "formulaIds": [
+        "bio3-f-protein-engineering-arrhenius"
+      ]
+    }
+  ]
+}

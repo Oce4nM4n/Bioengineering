@@ -1,0 +1,187 @@
+{
+  "examples": [
+    {
+      "id": "bio2-e-gene-regulation-1",
+      "category": "Boolean switching: lac operon output from medium composition",
+      "title": "Lac operon output in four growth media",
+      "difficulty": "medium",
+      "prompt": "Wild-type E. coli grows in minimal medium. Media: M1 = 0.5 mM lactose + 2 mM glucose; M2 = 0.5 mM lactose + 0 mM glucose; M3 = 0 mM lactose + 0 mM glucose; M4 = 0.5 mM lactose + 2 mM glucose. (a) State the lac operon output (Off, Low or High) in each medium and name the regulatory element that decides it. (b) A culture in M1 is moved to M2: what molecular change raises the output? (c) It is then moved to M4: Off or Low? Justify the repressor arm and the CAP site arm separately.",
+      "given": [
+        "M1 and M4: L = 0.5 mM lactose, G = 2 mM glucose",
+        "M2: L = 0.5 mM lactose, G = 0 mM glucose",
+        "M3: L = 0 mM lactose, G = 0 mM glucose",
+        "Wild-type E. coli: functional lacI repressor, CRP and lac promoter"
+      ],
+      "recognise": "Sugar concentrations of a growth medium are given and the lac output is asked for: the two-input AND gate (lactose present AND glucose absent gives high; lactose plus glucose gives Low, not Off).",
+      "concepts": [
+        "Repressor/operator arm senses lactose; CAP site arm senses glucose",
+        "Allolactose, not lactose, is the inducer",
+        "cAMP-CRP binds the CAP site upstream of the promoter and recruits RNA polymerase"
+      ],
+      "steps": [
+        {
+          "text": "Score two gates: lactose present (1) releases the repressor, glucose absent (1) installs cAMP-CRP; high needs both.",
+          "math": "\\mathbf{1}_{\\text{High}} = \\mathbf{1}_{L>0}\\cdot\\mathbf{1}_{G=0}"
+        },
+        {
+          "text": "M1: repressor off the operator, but glucose keeps cAMP low, so CRP is inactive, the CAP site is empty and polymerase binds only weakly.",
+          "math": "L = 0.5\\,\\mathrm{mM} > 0 \\Rightarrow 1;\\quad G = 2\\,\\mathrm{mM} > 0 \\Rightarrow \\mathbf{1}_{G=0} = 0;\\quad 1\\cdot 0 = 0"
+        },
+        {
+          "text": "M2: allolactose releases the repressor and cAMP-CRP occupies the CAP site.",
+          "math": "1\\cdot 1 = 1 \\Rightarrow \\text{High}"
+        },
+        {
+          "text": "M3: CAP site occupied, but no lactose leaves the active repressor dimer on the operator.",
+          "math": "\\mathbf{1}_{L>0}\\cdot\\mathbf{1}_{G=0} = 0\\cdot 1 = 0 \\Rightarrow \\text{Off}"
+        },
+        {
+          "text": "M4: lactose still releases the repressor, but glucose empties the CAP site.",
+          "math": "1\\cdot 0 = 0 \\Rightarrow \\text{Low}"
+        },
+        {
+          "text": "Only the glucose term differs between M1 and M2, so the activator arm raises the output; in M4 glucose returns, CRP goes inactive and the still-released repressor leaves the operon weakly on.",
+          "math": "G: 2\\,\\mathrm{mM} \\to 0\\,\\mathrm{mM} \\Rightarrow cAMP \\uparrow \\Rightarrow \\text{cAMP-CRP} \\Rightarrow \\text{CAP site occupied}"
+        }
+      ],
+      "answer": "(a) M1 Low (CAP site empty), M2 High (repressor released and CAP site occupied), M3 Off (active repressor on the operator). (b) Removing glucose raises cAMP, so the cAMP-CRP complex binds the CAP site upstream of the promoter and recruits RNA polymerase; the repressor was already released by allolactose in both media. (c) Low, not Off: allolactose keeps the repressor off the operator, but glucose keeps cAMP low and CRP inactive, so the CAP site is empty and polymerase binds the lac promoter only weakly.",
+      "units": "1 (categorical state: Off, Low or High)",
+      "verification": [
+        "Truth-table cross-check: Yes/Yes = Low, No/Yes = Off, Yes/No = High, No/No = Off, and M1, M2, M3 land on the first, third and fourth rows.",
+        "Back-substitute M3: L = 0 forces Off whatever G is, because the repressor blocks polymerase at the operator before transcription starts."
+      ],
+      "commonMistakes": [
+        "Lactose alone treated as enough: M1 is Low, not High, because glucose keeps cAMP low.",
+        "Calling lactose the inducer: allolactose, a lactose derivative, binds the repressor.",
+        "Reading Low as Off for M4: lactose present means the repressor is off the operator, so enzyme is still made."
+      ],
+      "alternatives": [
+        "Reason from the arms: repressor open iff L > 0, activator on iff G = 0; High needs both, Low = repressor arm only, Off = repressor arm closed.",
+        "Apply the output rule: Off if L = 0; Low if L > 0 and G > 0; High if L > 0 and G = 0."
+      ],
+      "topicIds": ["gene-regulation"],
+      "formulaIds": ["bio2-f-gene-regulation-lac-operon-and-gate", "bio2-f-gene-regulation-lac-operon-output"]
+    },
+    {
+      "id": "bio2-e-gene-regulation-2",
+      "category": "Operon organisation: polycistronic transcript length, timing and enzyme stoichiometry",
+      "title": "One promoter, one mRNA: length, transcription time, enzyme ratio",
+      "difficulty": "hard",
+      "prompt": "The lac operon has three structural genes: lacZ (beta-galactosidase) 3,024 bp, lacY (lac permease) 1,114 bp, lacA (transacetylase) 816 bp. They are transcribed from one promoter into one polycistronic mRNA by RNA polymerase elongating at 40 nucleotides per second. (a) How many nucleotides long is the mRNA of the three structural genes? (b) How many seconds does the polymerase need to transcribe it? (c) How many complete transcripts per minute can one polymerase make? (d) 600 complete transcripts are translated, each giving exactly one copy of each protein: how many copies of each protein, and in what molar ratio?",
+      "given": [
+        "lacZ coding length = 3,024 bp",
+        "lacY coding length = 1,114 bp",
+        "lacA coding length = 816 bp",
+        "RNA polymerase elongation rate = 40 nucleotides per second",
+        "Number of complete transcripts translated = 600",
+        "One promoter for all three genes; operator, CAP site and lacI lie upstream of it and are not transcribed"
+      ],
+      "recognise": "Three gene lengths and an elongation rate are given and the question asks for mRNA length, transcription time and how much of each enzyme appears: the operon as one promoter, one polycistronic mRNA and a fixed 1:1:1 product ratio.",
+      "concepts": [
+        "Operon: one promoter, one polycistronic mRNA, several related genes",
+        "One base pair of coding DNA gives one nucleotide of mRNA",
+        "Time = transcript length divided by elongation rate",
+        "Equimolar products: every transcript carries one copy of each coding sequence"
+      ],
+      "steps": [
+        {
+          "text": "Add the coding lengths; the upstream regulatory sites are not in the message because the transcript starts at the promoter.",
+          "math": "\\ell = 3{,}024 + 1{,}114 + 816 = 4{,}954\\ \\mathrm{nt}"
+        },
+        {
+          "text": "Convert length into time: the polymerase lays down 40 nt per second.",
+          "math": "t = \\frac{4{,}954\\ \\mathrm{nt}}{40\\ \\mathrm{nt\\,s^{-1}}} = 123.85\\ \\mathrm{s}"
+        },
+        {
+          "text": "Turn that time into a transcript rate for one polymerase.",
+          "math": "r = \\frac{60\\ \\mathrm{s}}{123.85\\ \\mathrm{s}} = 0.484\\ \\text{transcripts per minute per polymerase}"
+        },
+        {
+          "text": "One transcript carries one copy of each coding sequence, so 600 transcripts give 600 of each protein and the ratio is fixed.",
+          "math": "N_z = N_y = N_a = 600 \\times 1 = 600\\ \\text{copies};\\quad N_z : N_y : N_a = 600 : 600 : 600 = 1 : 1 : 1"
+        }
+      ],
+      "answer": "(a) 4,954 nucleotides. (b) 123.85 s (about 2.1 min). (c) 0.484 transcripts per minute per RNA polymerase. (d) 600 copies of beta-galactosidase, 600 of permease and 600 of transacetylase; molar ratio 1 : 1 : 1.",
+      "units": "nt (a); s (b); transcripts per minute per polymerase (c); copies and dimensionless molar ratio (d)",
+      "verification": [
+        "Units multiply out: 4,954 nt divided by 40 nt per second gives seconds, and 1 divided by 123.85 s times 60 s per minute gives transcripts per minute.",
+        "Second route to (c): 40 nt per second x 60 s = 2,400 nt per minute, and 2,400 nt divided by 4,954 nt per transcript = 0.484 transcripts per minute, the same value as 60 divided by 123.85.",
+        "Back-substitute (b): 123.85 s x 40 nt per second = 4,954 nt, the sum from (a).",
+        "Order of magnitude: 123.85 s is just above the 120 s needed for 4,800 nt at 40 nt per second, so about two minutes for a 5 kb operon is plausible."
+      ],
+      "commonMistakes": [
+        "Including the operator, CAP site and lacI in the transcript; they lie upstream of the promoter, so the message is 4,954 nt.",
+        "Using 2 nucleotides per base pair; the message is single-stranded, so 4,954 bp of coding DNA gives 4,954 nt.",
+        "Dividing rate by length, which yields a rate where the elapsed time in seconds is asked.",
+        "Expecting the enzyme ratio to follow the gene lengths 3,024 : 1,114 : 816; the operon makes them equimolar, 1 : 1 : 1."
+      ],
+      "alternatives": [
+        "Scale the two-minute mark: 40 nt per second x 120 s = 4,800 nt, so 4,954 nt needs 120 s x (4,954 / 4,800) = 123.85 s.",
+        "Get (c) as a rate directly: 2,400 nt per minute divided by 4,954 nt per transcript = 0.484 transcripts per minute, instead of taking the reciprocal of the time."
+      ],
+      "topicIds": ["gene-regulation"],
+      "formulaIds": []
+    },
+    {
+      "id": "bio2-e-gene-regulation-3",
+      "category": "Regulon cascade: amplification and target-promoter occupancy",
+      "title": "One drought signal, one transcription factor, many target promoters",
+      "difficulty": "medium",
+      "prompt": "A drought signal switches on one transcription-factor (TF) gene in a plant cell. Each TF mRNA is loaded with 8 ribosomes that translate it at the same time, so one TF mRNA yields 8 TF protein molecules. Each TF molecule binds the regulatory protein binding site of 6 target gene promoters, all six targets belonging to the same regulon. At the moment of measurement the cytoplasm holds 500 TF mRNA molecules. (a) How many TF protein molecules are made from them? (b) How many target promoters can those TF molecules occupy in total? (c) Explain how RNA polymerase at a target promoter 'knows' that a TF is bound at the enhancer far away on the DNA, and why an operon and a regulon are the same idea at two different scales.",
+      "given": [
+        "Ribosomes per TF mRNA = 8",
+        "TF proteins per TF mRNA = 8 (one per ribosome)",
+        "Target promoters bound per TF protein = 6",
+        "TF mRNA molecules in the cytoplasm = 500",
+        "One TF gene (single copy) is switched on; the 6 target genes form one regulon"
+      ],
+      "recognise": "One TF gene, many ribosomes on each TF mRNA and many target promoters per TF protein: a regulon amplification cascade, so the numbers to track are TF protein molecules made and target promoters occupied.",
+      "concepts": [
+        "Regulon: one transcription factor switches a set of otherwise unrelated genes together",
+        "The TF is made upstream of its targets: TF gene to mRNA to ribosome to TF protein",
+        "Amplification in transcription and translation turns one signal into many promoter occupancies",
+        "Eukaryotic initiation is recruitment by protein-protein contact, not DNA searching"
+      ],
+      "steps": [
+        {
+          "text": "Each mRNA carries 8 ribosomes and each ribosome makes one TF protein, so one mRNA gives 8 TF molecules.",
+          "math": "8\\ \\text{ribosomes} \\times 1\\ \\text{protein per ribosome} = 8\\ \\text{TF proteins per mRNA}"
+        },
+        {
+          "text": "Multiply by the number of TF mRNAs in the cytoplasm.",
+          "math": "N_{\\text{TF}} = 500\\ \\text{mRNA} \\times 8 = 4{,}000\\ \\text{TF proteins}"
+        },
+        {
+          "text": "Each TF molecule occupies one target promoter binding site, so multiply by the 6 targets.",
+          "math": "N_{\\text{prom}} = 4{,}000 \\times 6 = 24{,}000\\ \\text{target promoter binding events}"
+        },
+        {
+          "text": "The fan-out per TF protein is the number of target promoters one molecule can reach.",
+          "math": "N_{\\text{prom}} : N_{\\text{TF}} = 24{,}000 : 4{,}000 = 6 : 1"
+        },
+        {
+          "text": "Mechanism: the enhancer-bound TF contacts the general transcription factors through mediator and DNA looping, so RNA polymerase II is recruited to the promoter by protein-protein contact, not by searching the DNA; an operon co-regulates several genes from one promoter, a regulon co-regulates many genes from one transcription factor.",
+          "math": "500\\ \\text{mRNA} \\to 4{,}000\\ \\text{TF} \\to 24{,}000\\ \\text{promoter occupancies};\\quad \\text{TF} \\to \\text{mediator} \\to \\text{general TFs} \\to \\text{RNA polymerase II}"
+        }
+      ],
+      "answer": "(a) 4,000 TF protein molecules. (b) 24,000 target promoter binding events, that is 6 per TF protein. (c) The enhancer-bound TF contacts the general transcription factors, through mediator and with DNA looping, and those recruit RNA polymerase II to the promoter, so the information travels as protein-protein contact and not as polymerase searching the DNA; an operon co-regulates several genes from one promoter, a regulon co-regulates many genes from one transcription factor, the same switch logic at bacterial and eukaryotic scale.",
+      "units": "TF protein molecules (a); target promoter binding events (b); dimensionless ratio 6:1",
+      "verification": [
+        "Different route to (b): one mRNA gives 8 TF proteins occupying 8 x 6 = 48 promoters, and 500 x 48 = 24,000, the same product as 500 x 8 x 6.",
+        "Back-substitute (a): 500 x 8 = 4,000 TF proteins; 4,000 x 6 = 24,000 promoters, so 24,000 divided by 4,000 = 6, exactly the given number of targets per TF.",
+        "Sanity check on the ribosome load: 500 mRNA x 8 ribosomes = 4,000 engaged ribosomes, far below the 100,000 to 1,000,000 ribosomes of a typical eukaryotic cell, so 8 ribosomes per mRNA is realistic."
+      ],
+      "commonMistakes": [
+        "Thinking one TF protein sits on many promoters at once: a molecule occupies one binding site, and the fan-out comes from making 4,000 TF molecules.",
+        "Confusing the single TF gene with the number of TF molecules; the gene is transcribed and translated repeatedly.",
+        "Saying RNA polymerase finds the bound TF by scanning the DNA; it is recruited by protein-protein contact."
+      ],
+      "alternatives": [
+        "One-pass count: 500 mRNA x 8 ribosomes per mRNA x 6 promoters per TF protein = 24,000 promoter occupancies, and the TF count follows as 24,000 divided by 6 = 4,000.",
+        "Per-mRNA bookkeeping: one mRNA gives 8 TF proteins occupying 48 promoters, then 500 mRNA x 48 promoters = 24,000."
+      ],
+      "topicIds": ["gene-regulation"],
+      "formulaIds": []
+    }
+  ]
+}

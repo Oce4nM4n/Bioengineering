@@ -1,0 +1,129 @@
+{
+  "examples": [
+    {
+      "id": "bio6-e-transformers-and-attention-1",
+      "category": "attention weights and output",
+      "title": "Scaled attention output at one residue",
+      "difficulty": "medium",
+      "prompt": "One attention head sees three consecutive residues of a peptide. Query at the middle residue q = (1, 2, 0); keys k1 = (2, 1, 0), k2 = (0, 1, 1), k3 = (1, 0, 1); values v1 = (1, 0, 2), v2 = (0, 3, 1), v3 = (2, 1, 0); d_k = 3 components. Find the scaled attention output at that residue, and the output the same head would give without the 1/sqrt(d_k) factor.",
+      "given": [
+        "q = (1, 2, 0) (dimensionless)",
+        "k1 = (2, 1, 0), k2 = (0, 1, 1), k3 = (1, 0, 1) (dimensionless)",
+        "v1 = (1, 0, 2), v2 = (0, 3, 1), v3 = (2, 1, 0) (dimensionless)",
+        "d_k = 3 components"
+      ],
+      "recognise": "Attention output at one position, the weights alpha_ij, or the 1/sqrt(d_k) factor.",
+      "concepts": [
+        "dot product = compatibility score",
+        "the softmax normalises over the keys",
+        "the output is a convex combination of the values"
+      ],
+      "steps": [
+        { "text": "Dot the query with each key: the compatibility measure.", "math": "s_1=1\\cdot2+2\\cdot1+0\\cdot0=4,\\ s_2=1\\cdot0+2\\cdot1+0\\cdot1=2,\\ s_3=1\\cdot1+2\\cdot0+0\\cdot1=1" },
+        { "text": "Divide by sqrt(d_k) so the logits stay unit-scale and the softmax cannot saturate.", "math": "\\sqrt{3}=1.7321,\\quad \\ell=\\tfrac{1}{1.7321}(4,2,1)=(2.3094,1.1547,0.5774)" },
+        { "text": "Exponentiate and normalise over the three keys to get the attention weights.", "math": "e^{\\ell}=(10.0684,3.1731,1.7813),\\ \\Sigma=15.0228,\\quad \\alpha=\\tfrac{1}{15.0228}(10.0684,3.1731,1.7813)=(0.6702,0.2112,0.1186)" },
+        { "text": "Mix the values with the weights, then repeat without the scaling to see what the factor prevents.", "math": "o=0.6702(1,0,2)+0.2112(0,3,1)+0.1186(2,1,0)=(0.9074,0.7522,1.5516);\\ \\alpha^{nos}=(0.8438,0.1142,0.0420),\\ o^{nos}=(0.9278,0.3846,1.8018)" }
+      ],
+      "answer": "Scaled output (0.907, 0.752, 1.552) = 0.670 v1 + 0.211 v2 + 0.119 v3; without 1/sqrt(d_k): (0.928, 0.385, 1.802), weight on k1 up from 0.670 to 0.844.",
+      "units": "1 (dimensionless)",
+      "verification": [
+        "Weights sum to 1.0000, so the output is a convex combination of v1, v2, v3, inside their triangle.",
+        "Shift-invariance route: subtracting the smallest logit gives exp(1.73205)=5.6522, exp(0.57735)=1.7813, exp(0)=1, sum 8.4335, the same weights (0.6702, 0.2112, 0.1186)."
+      ],
+      "commonMistakes": [
+        "Normalising over value components instead of the keys: weights then do not sum to 1 per query.",
+        "Dropping sqrt(d_k): logits grow like sqrt(d_k), the softmax saturates on one key, gradients die.",
+        "Treating the weights as trained parameters: they are recomputed from Q and K every forward pass."
+      ],
+      "alternatives": [
+        "Subtract the largest logit before exponentiating; softmax is shift-invariant and exponentials stay small."
+      ],
+      "topicIds": ["transformers-and-attention"],
+      "formulaIds": ["bio6-f-transformers-and-attention-scaled-dot-product"]
+    },
+    {
+      "id": "bio6-e-transformers-and-attention-2",
+      "category": "attention layer geometry and cost",
+      "title": "Head geometry, weight-matrix size and the quadratic crossover",
+      "difficulty": "medium",
+      "prompt": "A transformer block for a protein language model has embedding width d_model = 384 components and h = 12 attention heads, and is applied to a protein of n = 300 residues. (a) In how many dimensions does one head work, and what divisor appears in the scaled dot product? (b) How many attention weights does the layer compute, and how much memory do they take at 4 bytes per weight? (c) One attention layer costs O(n^2 d_model) while an equivalent recurrent layer costs O(n d_model^2): at what protein length does attention become the more expensive layer, and what is the cost ratio at n = 300? (d) How many trainable parameters do the query, key, value and output projections use?",
+      "given": [
+        "d_model = 384 components per residue embedding",
+        "h = 12 attention heads",
+        "n = 300 residues in the protein",
+        "4 bytes per stored attention weight (float32)",
+        "costs proportional to n^2 d_model (attention) and n d_model^2 (recurrent)"
+      ],
+      "recognise": "Head geometry, d_model/h, the divisor under the softmax, weight-matrix size, quadratic crossover.",
+      "concepts": [
+        "d_k = d_model/h, the same for every head",
+        "each head stores an n x n matrix of weights",
+        "the two costs cross at n = d_model"
+      ],
+      "steps": [
+        { "text": "Divide the model width by the number of heads; every head works in the same number of dimensions.", "math": "d_k=\\tfrac{d_{model}}{h}=\\tfrac{384}{12}=32,\\quad \\sqrt{d_k}=\\sqrt{32}=5.657,\\quad h\\,d_k=12\\cdot32=384=d_{model}" },
+        { "text": "Each head scores all n^2 position pairs and each weight is stored once, so the layer holds h n^2 weights.", "math": "h\\,n^{2}=12\\times300^{2}=1.08\\times10^{6}\\ \\text{weights};\\quad 1.08\\times10^{6}\\times4\\ \\text{B}=4.32\\times10^{6}\\ \\text{B}=4.32\\ \\text{MB}\\ (4.12\\ \\text{MiB})" },
+        { "text": "Divide the two cost expressions: the ratio is simply n/d_model, so they cross when the sequence is as long as the embedding is wide.", "math": "\\tfrac{c_{attn}}{c_{rec}}=\\tfrac{n^{2}d_{model}}{n d_{model}^{2}}=\\tfrac{n}{d_{model}}=\\tfrac{300}{384}=0.781,\\quad c_{attn}=3.46\\times10^{7},\\ c_{rec}=4.42\\times10^{7},\\quad n^{*}=d_{model}=384" },
+        { "text": "Count the projection parameters: three d_model x d_k matrices per head, plus the d_model x d_model output mixing.", "math": "3\\cdot384\\cdot32=36864\\ \\text{per head}\\times12=442368;\\quad d_{model}^{2}=147456;\\quad \\text{total}=589824" }
+      ],
+      "answer": "(a) d_k = 32 per head, divisor sqrt(32) = 5.66; (b) 1.08 x 10^6 weights = 4.32 MB; (c) crossover at n = 384 residues, cost ratio attention/recurrent = 0.78 at n = 300; (d) 589,824 projection parameters.",
+      "units": "1 (dimensionless counts; weights in MB)",
+      "verification": [
+        "h x d_k = 12 x 32 = 384 = d_model, so concatenated heads exactly restore the model width.",
+        "Second route to the memory: 90,000 weights x 4 B = 360 kB per head, and 12 x 360 kB = 4.32 MB, the same figure; at n = 384 both costs are 384 x 384^2 = 5.66 x 10^7, and at n = 1000 the ratio is 1000/384 = 2.6."
+      ],
+      "commonMistakes": [
+        "Using d_model instead of d_model/h under the sqrt: the divisor is too large by sqrt(h).",
+        "Assuming different heads see different parts of the sequence: all heads attend over the same n positions.",
+        "Summing the heads instead of concatenating them: the concatenated width is h d_k = d_model."
+      ],
+      "alternatives": [
+        "Get the crossover from the ratio of the exponents alone: n^2 d_model / (n d_model^2) = n/d_model."
+      ],
+      "topicIds": ["transformers-and-attention"],
+      "formulaIds": ["bio6-f-transformers-and-attention-multi-head"]
+    },
+    {
+      "id": "bio6-e-transformers-and-attention-3",
+      "category": "positional encoding",
+      "title": "Sinusoidal positional vector and the phase drift over a protein chain",
+      "difficulty": "medium",
+      "prompt": "A transformer for protein sequences uses the sinusoidal positional encoding with d_model = 8 components. (a) Compute the full positional vector PE(5) for position 5. (b) Give the period in positions of the fastest and the slowest sinusoid pair. (c) For a chain of 300 residues, how far does the phase of the slowest pair advance across the chain, and how many cycles does the fastest pair make? Which pair carries the long-range order information?",
+      "given": [
+        "d_model = 8 components per positional vector",
+        "pos = 5 (positions counted from 0)",
+        "chain length n = 300 residues",
+        "PE(pos,2i) = sin(pos/10000^(2i/d_model)), PE(pos,2i+1) = cos(pos/10000^(2i/d_model))"
+      ],
+      "recognise": "Positional encoding, or how the model knows the order of the residues or bases.",
+      "concepts": [
+        "the positional vector is added element-wise to the embedding",
+        "the divisors 10000^(2i/d_model) grow geometrically, so periods form a geometric progression",
+        "fast pairs resolve local offsets, slow pairs give the absolute position"
+      ],
+      "steps": [
+        { "text": "Find the divisor of each of the four sine/cosine pairs.", "math": "\\omega_i=10000^{2i/8}=10000^{i/4}\\ (i=0,1,2,3):\\ 1,\\ 10,\\ 100,\\ 1000" },
+        { "text": "A pair with divisor omega completes one cycle every 2 pi omega positions, so the four periods span three orders of magnitude.", "math": "T_i=2\\pi\\omega_i=(6.28,\\ 62.8,\\ 628,\\ 6283)\\ \\text{positions}" },
+        { "text": "Across 300 residues the slowest pair barely moves, while the fastest pair completes many cycles and resolves neighbouring residues.", "math": "\\Delta\\phi_{i=3}=\\tfrac{300}{1000}=0.30\\ \\text{rad},\\qquad \\tfrac{300}{2\\pi}=47.7\\ \\text{cycles of the fastest pair}" },
+        { "text": "Evaluate the sine and cosine of each pair at pos = 5; the slow pairs are near-constant and the fast pair gives the sharp local signature.", "math": "\\mathrm{PE}(5)=(\\sin5,\\cos5,\\sin0.5,\\cos0.5,\\sin0.05,\\cos0.05,\\sin0.005,\\cos0.005)=(-0.9589,0.2837,0.4794,0.8776,0.0500,0.9988,0.0050,0.99999);\\ T_{0}=6.28,\\ T_{3}=6283,\\ \\Delta\\phi_{3}=0.30\\ \\text{rad},\\ 47.7\\ \\text{cycles}" }
+      ],
+      "answer": "PE(5) = (-0.9589, 0.2837, 0.4794, 0.8776, 0.0500, 0.9988, 0.0050, 0.99999); fastest pair period 6.28 positions, slowest 6283 positions; over 300 residues the slowest pair advances only 0.30 rad while the fastest makes 47.7 cycles, so the slow pairs give the absolute position and the fast pair resolves local offsets.",
+      "units": "1 (dimensionless)",
+      "verification": [
+        "Each sine/cosine pair lies on the unit circle: 0.9589^2 + 0.2837^2 = 1.000 and 0.4794^2 + 0.8776^2 = 1.000, as it must.",
+        "Back-substitute: PE(5,0) = sin(5/10000^0) = sin 5 = -0.9589 and PE(5,4) = sin(5/10000^0.5) = sin 0.05 = 0.0500, reproducing the vector.",
+        "Order of magnitude: the fastest pair repeats every 6.3 residues but the slowest needs 6283 positions, so in a 300-residue chain the absolute address comes from the slow, nearly linear drift."
+      ],
+      "commonMistakes": [
+        "Concatenating the positional vector to the embedding instead of adding it element-wise.",
+        "Giving the sine and the cosine of a pair the same exponent: even dimensions take the sine, odd the cosine.",
+        "Expecting a learned encoding: in the original paper it is a fixed function of position."
+      ],
+      "alternatives": [
+        "Read the periods straight off the divisors: T_i = 2 pi 10000^(2i/d_model), the geometric sequence 2 pi, 20 pi, 200 pi, 2000 pi."
+      ],
+      "topicIds": ["transformers-and-attention"],
+      "formulaIds": ["bio6-f-transformers-and-attention-positional-encoding"]
+    }
+  ]
+}

@@ -1,0 +1,312 @@
+{
+  "examList": {
+    "sourceFile": "BIO2_exam_questions.pdf",
+    "title": "List of possible exam problems from BIO2",
+    "date": "7.9.2026",
+    "note": "Note: The actual exam questions are not going to be the same, word for word, as the ones listed below! The points below are meant as an orientation which aspects of the lecture and exercises can be tested in the exam.",
+    "groups": [
+      {
+        "title": "Important concepts you need to be able to apply to concrete problems. These are all covered in the exercises",
+        "items": [
+          {
+            "id": "ex-i01",
+            "label": "1.",
+            "text": "Be able to compare combinatorial diversity of DNA/RNA and protein sequences of different lengths."
+          },
+          {
+            "id": "ex-i02",
+            "label": "2.",
+            "text": "If given the table of the genetic code, you need to be able to translate an RNA sequence into an amino acid sequence and vice versa."
+          },
+          {
+            "id": "ex-i03",
+            "label": "3.",
+            "text": "Be able to determine/estimate how many (open) reading frames there are in a given piece of dsDNA or in a piece of DNA of given length (see exercises)."
+          },
+          {
+            "id": "ex-i04",
+            "label": "4.",
+            "text": "Be able to understand the mathematics of the genetic code and perform simple calculations of alternative genetic codes, e.g. using doublets instead of triplets, or more or less nucleotides."
+          },
+          {
+            "id": "ex-i05",
+            "label": "5.",
+            "text": "Be able to compute the quantity of information stored in a piece of DNA (see exercises)."
+          },
+          {
+            "id": "ex-i06",
+            "label": "6.",
+            "text": "From the exercises, know rough size of genome, transcriptome, proteome and metabolome and rate of protein synthesis of a simple bacteria"
+          }
+        ]
+      },
+      {
+        "title": "Other concepts you need to know about qualitatively and which are treated in the lecture",
+        "items": [
+          {
+            "id": "ex-i01",
+            "label": "1.",
+            "text": "What are genotype and phenotype of an organism?"
+          },
+          {
+            "id": "ex-i02",
+            "label": "2.",
+            "text": "What is the principal direction of information flow in the central dogma of molecular biology and how do the individual steps work?"
+          },
+          {
+            "id": "ex-i03",
+            "label": "3.",
+            "text": "What is the role/significance of the DNA double strand structure?"
+          },
+          {
+            "id": "ex-i04",
+            "label": "4.",
+            "text": "By what mechanism is the DNA compacted such that it fits into the nucleus?"
+          },
+          {
+            "id": "ex-i05",
+            "label": "5.",
+            "text": "What is the principle of the PCR reaction and what is it used for? Be able to perform some simple calculation on exponential amplification of a piece of DNA by PCR."
+          },
+          {
+            "id": "ex-i06",
+            "label": "6.",
+            "text": "What are the overall ideas behind DNA sequencing by synthesis and nanopore DNA sequencing?"
+          },
+          {
+            "id": "ex-i07",
+            "label": "7.",
+            "text": "What is the chemical difference between DNA and RNA? Be able to recognize the difference from a molecular structure."
+          },
+          {
+            "id": "ex-i08",
+            "label": "8.",
+            "text": "What are the different roles and chemical properties of DNA and RNA in an organism?"
+          },
+          {
+            "id": "ex-i09",
+            "label": "9.",
+            "text": "What happens in translation? What is the ribosome?"
+          },
+          {
+            "id": "ex-i10",
+            "label": "10.",
+            "text": "How many different amino acids are used to make proteins? How are they encoded by nucleotides in RNA?"
+          },
+          {
+            "id": "ex-i11",
+            "label": "11.",
+            "text": "What is kinetic proof reading and why does it exist?"
+          },
+          {
+            "id": "ex-i12",
+            "label": "12.",
+            "text": "Why does gene expression need to be regulated?"
+          },
+          {
+            "id": "ex-i13",
+            "label": "13.",
+            "text": "What are transcription factors?"
+          },
+          {
+            "id": "ex-i14",
+            "label": "14.",
+            "text": "What is an operon? How does the lac operon work (schematically)?"
+          },
+          {
+            "id": "ex-i15",
+            "label": "15.",
+            "text": "What are epigenetic modifications?"
+          },
+          {
+            "id": "ex-i16",
+            "label": "16.",
+            "text": "What are advantages and disadvantages of DNA as a data storage medium?"
+          },
+          {
+            "id": "ex-i17",
+            "label": "17.",
+            "text": "What is CRISPR-Cas and what is it used for?"
+          }
+        ]
+      }
+    ]
+  },
+  "exercises": {
+    "sourceFile": "Exercises_BIO2_Autumn2026.pdf",
+    "header": "BIO2 – Central dogma and information content in a cell 27020 Bioengineering · Exercises · Autumn 2026 How to work with these exercises • These are order-of-magnitude estimates. One or two significant figures is all that is expected. • Every part marked with an arrow has a matching question in the DTU Learn quiz. Work out the number here, then enter it there. • Parts without an arrow are discussion questions. There is no single number to find — discuss them in your group. • The RNA codon table you need for Questions 1 and 2 is in the appendix at the end. Things you will need repeatedly • There are 4 bases and 64 codons. 3 codons are stop codons; ATG (AUG in RNA) is the start codon. • There are 20 proteinogenic amino acids. • Avogadro's number NA = 6.02 · 10²³ mol⁻¹. • 1 byte = 8 bits. A symbol with N possible values needs log₂N bits: a nucleotide needs 2 bits, an amino acid needs 5 bits (because 2⁵ = 32 ≥ 20).",
+    "questions": [
+      {
+        "number": 1,
+        "title": "Encoding a peptide",
+        "intro": "You want to engineer an E. coli strain to produce a peptide with the amino acid sequence M V R V A I N G F G * (* = stop) Use the RNA codon table in the appendix. Careful: the table is written in RNA bases (A, U, G, C), while you are asked for DNA (A, T, G, C). The one-letter and three-letter codes for the amino acids in this peptide.",
+        "parts": [
+          {
+            "label": "1a",
+            "title": "Write a DNA sequence",
+            "text": "Give one DNA sequence that encodes this peptide. (Any valid sequence will do; there are many.)",
+            "quiz": [],
+            "id": "ex-1-a"
+          },
+          {
+            "label": "1b",
+            "title": "How many are there?",
+            "text": "How many different DNA sequences could encode this same peptide? Hint: go through the peptide one position at a time and count how many codons the table offers for that amino acid. Then combine those numbers. Do not forget the stop codon.",
+            "quiz": [
+              "BIO2-01"
+            ],
+            "id": "ex-1-b"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title": "Open reading frames",
+        "intro": "An open reading frame (ORF) is a stretch of DNA that starts with a start codon and runs, in the same reading frame, until a stop codon. Some ORFs are real protein-coding genes; others occur simply by chance. In this question you estimate how often chance alone would produce one. (Ignore introns throughout.) The three reading frames of a DNA strand.",
+        "parts": [
+          {
+            "label": "2a",
+            "title": "The chance of a short ORF",
+            "text": "Consider a random DNA sequence, read in one reading frame. We want the probability that it contains an ORF of 90 nucleotides, i.e. 30 amino acids. Build the probability from three factors: • The first codon must be the start codon ATG. Of the 64 codons only one is ATG, so this has probability 1/64. • The next 29 codons must not be stop codons. There are 3 stop codons, so a codon is a stop codon with probability 3/64, and is not one with probability 1 − 3/64. • The codon that follows must be a stop codon: probability 3/64. Task: Put these together and calculate the probability. Note on counting: here the stop codon is not counted as part of the 90 nucleotides, so the 90 nucleotides give 30 amino acids (the starting methionine plus 29 more).",
+            "quiz": [
+              "BIO2-02"
+            ],
+            "id": "ex-2-a"
+          },
+          {
+            "label": "2b",
+            "title": "The chance of a normal-length ORF",
+            "text": "Most proteins are much longer than 30 amino acids. Repeat the calculation for a protein of typical length, 300 amino acids.",
+            "quiz": [
+              "BIO2-03"
+            ],
+            "id": "ex-2-b"
+          },
+          {
+            "label": "2c",
+            "title": "How many would you expect in a genome?",
+            "text": "A typical bacterial genome is about 4 million base pairs. How many ORFs by pure chance would you expect in a random sequence of that size — for short proteins (30 amino acids) and for typical proteins (300 amino acids)? Assume that an ORF could start at any position, and remember that DNA has two strands and that genes can be encoded in either direction, which gives a factor of 2. Ignore edge effects.",
+            "quiz": [
+              "BIO2-04",
+              "BIO2-05"
+            ],
+            "id": "ex-2-c"
+          },
+          {
+            "label": "2d",
+            "title": "Find the ORF",
+            "text": "The sequence below contains one or more ORFs. If the longest one were translated, how many amino acids long would the resulting protein be? TTGTATGAGTGTGTCTACCGCCAAGAGGTCGCTGGATGTC GTTTCTCCGGGTTCATTAGCGGAGTTTGAGGGTTCAAAAT CTCGTCACGATGAAAAGAAGTAGGCTACTTTA Hint: find each ATG, then read forward in steps of three from there until you hit TAA, TAG or TGA. Count the amino acids, not the nucleotides, and remember the stop codon is not translated.",
+            "quiz": [
+              "BIO2-06"
+            ],
+            "id": "ex-2-d"
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "title": "The size of sequence space",
+        "intro": "",
+        "parts": [
+          {
+            "label": "3a",
+            "title": "A genetic code with only two bases",
+            "text": "Imagine an alternative genetic code that uses only 2 distinct bases instead of 4, and still has to encode the 20 amino acids. How many bases long would a codon have to be?",
+            "quiz": [
+              "BIO2-07"
+            ],
+            "id": "ex-3-a"
+          },
+          {
+            "label": "3b",
+            "title": "Counting sequences",
+            "text": "How many distinct amino acid sequences of length 4 are there?",
+            "quiz": [
+              "BIO2-08"
+            ],
+            "id": "ex-3-b"
+          },
+          {
+            "label": "3c",
+            "title": "Put them in order",
+            "text": "Order the following four quantities from smallest to largest: • the number of distinct amino acid sequences of length 2 • the number of distinct DNA sequences of length 3 • the number of distinct amino acid sequences of length 4 • the number of distinct DNA sequences of length 5",
+            "quiz": [
+              "BIO2-09"
+            ],
+            "id": "ex-3-c"
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "title": "The information content of a cell",
+        "intro": "How much information would you need in order to describe a living cell? Part of it sits in the DNA — but how much sits in everything else? In this question you estimate both, for E. coli, and compare them. All the calculations are rough. The point is to get the orders of magnitude right, and along the way to pick up some useful numbers about how genome, transcriptome, proteome and metabolome relate to each other. How to count information: • A nucleotide has 4 possible values, so it needs 2 bits. An amino acid has 20 possible values, so it needs 5 bits (2⁵ = 32 ≥ 20). • To describe a molecule that is present in several copies you also need to encode the copy number. A copy number of up to N needs log₂N bits, rounded up. • 8 bits = 1 byte.",
+        "parts": [
+          {
+            "label": "4a",
+            "title": "The E. coli genome",
+            "text": "The E. coli genome is 4.6 million base pairs. • How many bytes of information does it hold? • Assume the DNA fills the whole cell, with a volume of 1 µm³. What is the data density, in gigabytes per cubic metre? Discuss: look up the capacity and physical size of a modern SSD and compare its data density with the value you just calculated. Keep in mind that almost all of the SSD is dedicated to storing data, whereas DNA is only about 0.5% of the weight of an E. coli cell.",
+            "quiz": [
+              "BIO2-10",
+              "BIO2-11"
+            ],
+            "id": "ex-4-a"
+          },
+          {
+            "label": "4b",
+            "title": "A human cell",
+            "text": "A human cell contains 6.3 billion base pairs. • How many gigabytes is that? • If that DNA were spread through the whole cell (a sphere of 50 µm diameter), what would the data density be? And by what factor does the density increase if the DNA is instead packed into the nucleus (a sphere of 10 µm diameter)?",
+            "quiz": [
+              "BIO2-12",
+              "BIO2-13"
+            ],
+            "id": "ex-4-b"
+          },
+          {
+            "label": "4c",
+            "title": "The transcriptome",
+            "text": "Now back to E. coli, and to all the RNA molecules present at one moment. In a landmark study (Taniguchi et al., Science 2010) about 1800 mRNA transcripts were found in a single cell at any one time. The highest copy number of any single transcript was about 3, and the average length of a transcript is 1000 nucleotides. How many bytes are needed to describe the transcriptome? Hint: for each transcript you need 2 bits per nucleotide for the sequence, plus a couple of bits for the copy number. Because the copy numbers are so low, you can assume that essentially all 1800 transcripts are different from one another.",
+            "quiz": [
+              "BIO2-14"
+            ],
+            "id": "ex-4-c"
+          },
+          {
+            "label": "4d",
+            "title": "The proteome",
+            "text": "E. coli has about 4400 protein-coding genes, but at any one time during growth about 2300 different proteins are expressed (Soufi et al., Frontiers in Microbiology 2015). The highest copy number of a single protein is about 300 000, the total number of protein molecules is about 3 million per cell, and the average protein is 300 amino acids long. • How many bytes are needed to describe the proteome? (You need 5 bits per amino acid, plus enough bits to encode a copy number of up to 300 000.) • A fast-growing E. coli divides in about 24 minutes, and a ribosome adds about 15 amino acids per second. How many ribosomes does the cell need? Discuss: that is far more ribosomes than the roughly 1800 mRNA transcripts present at any one time. How is that possible?",
+            "quiz": [
+              "BIO2-15",
+              "BIO2-16"
+            ],
+            "id": "ex-4-d"
+          },
+          {
+            "label": "4e",
+            "title": "The metabolome",
+            "text": "A cell also contains small molecules — sugars, ions, nucleotides, ATP and so on. The abundances of the 100 most common small species in E. coli have been measured (Bennett et al., Nature Chemical Biology 2009). They range from more than 10⁸ molecules per cell down to about 100 per cell. • What concentrations do these two extremes correspond to? (The cell volume is 1 µm³ = 10⁻¹⁵ L.) • How many bytes are needed to describe the metabolome? Assume you only need to identify which of the top 100 species it is, plus its copy number.",
+            "quiz": [
+              "BIO2-17",
+              "BIO2-18"
+            ],
+            "id": "ex-4-e"
+          },
+          {
+            "label": "4f",
+            "title": "Adding it up",
+            "text": "Discuss: is more information encoded in the E. coli DNA, or in the rest of the cell? What else would you have to include to capture the full information content of a cell?",
+            "quiz": [],
+            "id": "ex-4-f"
+          },
+          {
+            "label": "4g",
+            "title": "And in a human cell?",
+            "text": "Discuss: how would this estimate change for a eukaryotic cell, for example a human one? Appendix: RNA codon table",
+            "quiz": [],
+            "id": "ex-4-g"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "examples": [
+    {
+      "id": "bio1-e-physical-constraints-and-biomimicry-1",
+      "category": "Allometric scaling of metabolism and transport with body mass",
+      "title": "Cardiac output and blood volume of a newborn and an adult mammal",
+      "difficulty": "medium",
+      "prompt": "The cardiac output Q and the total blood volume V of a species of mammal both follow allometric laws of the form Y = Y0 M^b, where M is the body mass in kg. Cardiac output follows the quarter-power law (b = 0.75) and blood volume is isometric (b = 1.0). An adult of this species has body mass 400 kg, cardiac output 5.0 L/min and total blood volume 6.0 L. (a) Predict the cardiac output of a newborn of the same species with body mass 3.0 kg. (b) Predict the blood volume of that newborn. (c) Compare the cardiac output per kilogram of body mass in the two animals.",
+      "given": [
+        "Adult body mass M1 = 400 kg",
+        "Adult cardiac output Q1 = 5.0 L/min",
+        "Adult total blood volume V1 = 6.0 L",
+        "Newborn body mass M2 = 3.0 kg",
+        "Cardiac output exponent b_Q = 0.75 (quarter-power law)",
+        "Blood volume exponent b_V = 1.0 (isometric)",
+        "Same species and class, so the prefactor Y0 is identical for both animals"
+      ],
+      "recognise": "The wording gives Y = Y0 M^b (or 'follows an allometric law', 'scaling exponent') and asks for the same property in two animals of different body mass. The way in is the comparison form Y2 = Y1 (M2/M1)^b, in which the prefactor cancels, so no absolute Y0 is needed.",
+      "concepts": [
+        "allometric power law Y = Y0 M^b",
+        "ratio form cancels the prefactor",
+        "quarter-power law b = 0.75 for flow rates and metabolic rates",
+        "isometric scaling b = 1.0 for volumes",
+        "mass-specific quantities do not follow the same exponent as whole-animal quantities"
+      ],
+      "steps": [
+        {
+          "text": "Take the ratio of the two animals so the species-specific prefactor Y0 cancels; only the mass ratio and the exponent are needed.",
+          "math": "\\frac{Y_{2}}{Y_{1}} = \\left(\\frac{M_{2}}{M_{1}}\\right)^{b} \\quad \\Rightarrow \\quad Y_{2} = Y_{1}\\left(\\frac{M_{2}}{M_{1}}\\right)^{b}"
+        },
+        {
+          "text": "Insert the mass ratio and the quarter-power exponent for cardiac output, evaluating the power as an exponential to keep the arithmetic checkable.",
+          "math": "\\frac{M_{2}}{M_{1}} = \\frac{3.0\\ \\mathrm{kg}}{400\\ \\mathrm{kg}} = 7.5\\times10^{-3}, \\qquad \\left(7.5\\times10^{-3}\\right)^{0.75} = e^{0.75\\ln\\left(7.5\\times10^{-3}\\right)} = e^{-3.6696} = 0.02548"
+        },
+        {
+          "text": "Multiply the adult flow by the ratio to get the newborn flow.",
+          "math": "Q_{2} = 5.0\\ \\mathrm{L\\,min^{-1}} \\times 0.02548 = 0.127\\ \\mathrm{L\\,min^{-1}} = 127\\ \\mathrm{mL\\,min^{-1}}"
+        },
+        {
+          "text": "For blood volume the exponent is 1.0, so the volume simply scales with mass and the ratio is the mass ratio itself.",
+          "math": "\\frac{V_{2}}{V_{1}} = \\left(\\frac{M_{2}}{M_{1}}\\right)^{1.0} = 7.5\\times10^{-3} \\quad \\Rightarrow \\quad V_{2} = 6.0\\ \\mathrm{L}\\times7.5\\times10^{-3} = 0.045\\ \\mathrm{L} = 45\\ \\mathrm{mL}"
+        },
+        {
+          "text": "Normalise both flows by body mass to compare them fairly; a fractional exponent makes the newborn's flow fall more slowly than its mass, so per kilogram it runs much faster.",
+          "math": "\\frac{Q_{2}}{M_{2}} = \\frac{0.127\\ \\mathrm{L\\,min^{-1}}}{3.0\\ \\mathrm{kg}} = 0.0425\\ \\mathrm{L\\,min^{-1}\\,kg^{-1}}, \\qquad \\frac{Q_{1}}{M_{1}} = \\frac{5.0\\ \\mathrm{L\\,min^{-1}}}{400\\ \\mathrm{kg}} = 0.0125\\ \\mathrm{L\\,min^{-1}\\,kg^{-1}}"
+        },
+        {
+          "text": "State the factor by which the mass-specific flow differs.",
+          "math": "\\frac{Q_{2}/M_{2}}{Q_{1}/M_{1}} = \\frac{0.0425}{0.0125} = 3.4"
+        }
+      ],
+      "answer": "(a) Q2 = 0.127 L/min (127 mL/min); (b) V2 = 0.045 L (45 mL); (c) mass-specific cardiac output 0.0425 L/min/kg for the newborn against 0.0125 L/min/kg for the adult, i.e. 3.4 times higher.",
+      "units": "L/min (a); L (b); L/min/kg (c)",
+      "verification": [
+        "Substitute back: 5.0 L/min x (3.0/400)^0.75 = 5.0 x 0.02548 = 0.127 L/min, which reproduces the answer. The exponent must flatten a ratio below 1 towards 1, and indeed 0.0075 < 0.02548 < 1.",
+        "Order of magnitude: 127 mL/min for a 3 kg animal is about 0.6 mL per beat at 200 beats/min, a plausible newborn stroke volume; the adult's 5.0 L/min is normal for a 400 kg mammal.",
+        "Blood volume is isometric, so the fraction of body mass is unchanged: 6.0 L/400 kg = 0.015 L/kg and 0.045 L/3.0 kg = 0.015 L/kg, the same value as required for b = 1.0."
+      ],
+      "commonMistakes": [
+        "Using b = 0.75 for blood volume as well, which gives 6.0 L x 0.02548 = 0.153 L = 153 mL, three times too much blood for a 3 kg animal.",
+        "Reading a tenfold mass increase as 7.5x or 10x instead of 10^0.75 = 5.6x; the exponent applies to the mass ratio, not to the mass.",
+        "Comparing a per-kg value with a whole-animal value, or assuming the prefactor Y0 differs between adult and newborn when it is one constant for the species."
+      ],
+      "alternatives": [
+        "Work in logs: log10(Q2/Q1) = 0.75 x log10(3.0/400) = 0.75 x (-2.1249) = -1.5937, so Q2/Q1 = 10^-1.5937 = 0.0255 and Q2 = 0.127 L/min.",
+        "For (b) use the invariant directly: with b = 1.0 the blood volume per kilogram is constant, 6.0 L/400 kg = 0.015 L/kg for every animal of the species, so V2 = 0.015 x 3.0 = 0.045 L."
+      ],
+      "topicIds": ["physical-constraints-and-biomimicry"],
+      "formulaIds": ["bio1-f-physical-constraints-and-biomimicry-allometric-law"]
+    },
+    {
+      "id": "bio1-e-physical-constraints-and-biomimicry-2",
+      "category": "Size limit from gravity: load-bearing stress scales with size",
+      "title": "How tall can a heavy quadruped grow before its legs fail?",
+      "difficulty": "medium",
+      "prompt": "A long-necked quadrupedal herbivore of body mass 20 000 kg stands on legs whose total load-bearing cross-section is 0.20 m², and its shoulder height is 4.0 m. (a) What compressive stress do the legs carry? (b) A juvenile of the same species has a shoulder height of 1.0 m and the same shape and density. What stress do its legs carry? (c) The leg tissue fails in compression above a stress of 3.0 MPa. Using the same scaling, what is the maximum shoulder height the species can reach?",
+      "given": [
+        "Adult body mass m1 = 20 000 kg",
+        "Adult shoulder height (characteristic length) l1 = 4.0 m",
+        "Adult total load-bearing cross-section of the legs A1 = 0.20 m²",
+        "Juvenile shoulder height l2 = 1.0 m, same shape and density as the adult",
+        "Gravitational acceleration g = 9.81 m/s²",
+        "Failure stress of the leg tissue sigma_max = 3.0 MPa = 3.0 x 10⁶ Pa"
+      ],
+      "recognise": "The question asks about the maximum size of an animal (or a tree) and gives a weight and a load-bearing area, or asks for the leg stress of two animals of different size. The giveaway phrases are 'why is there a maximum size' and 'weight grows with the cube of size but the cross-section only with the square'.",
+      "concepts": [
+        "weight F = mg grows as l³ with size",
+        "load-bearing cross-section grows only as l²",
+        "stress sigma = F/A therefore grows as l",
+        "geometric similarity with constant density",
+        "a size limit requires a material strength to compare against"
+      ],
+      "steps": [
+        {
+          "text": "Turn the mass into the force the legs must carry.",
+          "math": "F_{1} = m_{1}g = 2.0\\times10^{4}\\ \\mathrm{kg}\\times9.81\\ \\mathrm{m\\,s^{-2}} = 1.962\\times10^{5}\\ \\mathrm{N}"
+        },
+        {
+          "text": "Divide the weight by the total load-bearing area to get the compressive stress in the legs.",
+          "math": "\\sigma_{1} = \\frac{F_{1}}{A_{1}} = \\frac{1.962\\times10^{5}\\ \\mathrm{N}}{0.20\\ \\mathrm{m^{2}}} = 9.81\\times10^{5}\\ \\mathrm{Pa}"
+        },
+        {
+          "text": "Scale the juvenile with geometric similarity instead of recomputing its mass: mass goes as l³ and area as l², so the stress ratio collapses to the length ratio.",
+          "math": "\\frac{\\sigma_{2}}{\\sigma_{1}} = \\frac{F_{2}/A_{2}}{F_{1}/A_{1}} = \\frac{l_{2}^{3}/l_{2}^{2}}{l_{1}^{3}/l_{1}^{2}} = \\frac{l_{2}}{l_{1}} = \\frac{1.0\\ \\mathrm{m}}{4.0\\ \\mathrm{m}} = 0.25"
+        },
+        {
+          "text": "Get the juvenile stress, and prepare the direct check by scaling its mass and leg area.",
+          "math": "\\sigma_{2} = 0.25\\times9.81\\times10^{5}\\ \\mathrm{Pa} = 2.45\\times10^{5}\\ \\mathrm{Pa}; \\qquad m_{2} = 2.0\\times10^{4}\\ \\mathrm{kg}\\left(\\frac{1.0}{4.0}\\right)^{3} = 313\\ \\mathrm{kg}, \\qquad A_{2} = 0.20\\ \\mathrm{m^{2}}\\left(\\frac{1.0}{4.0}\\right)^{2} = 0.0125\\ \\mathrm{m^{2}}"
+        },
+        {
+          "text": "Verify the juvenile by direct substitution of its own weight over its own leg area.",
+          "math": "\\sigma_{2} = \\frac{313\\ \\mathrm{kg}\\times9.81\\ \\mathrm{m\\,s^{-2}}}{0.0125\\ \\mathrm{m^{2}}} = \\frac{3.07\\times10^{3}\\ \\mathrm{N}}{0.0125\\ \\mathrm{m^{2}}} = 2.45\\times10^{5}\\ \\mathrm{Pa}"
+        },
+        {
+          "text": "For the limit, note that stress grows linearly with length, so solve sigma(l) = sigma1 (l/l1) = sigma_max for l.",
+          "math": "l_{\\max} = l_{1}\\frac{\\sigma_{\\max}}{\\sigma_{1}} = 4.0\\ \\mathrm{m}\\times\\frac{3.0\\times10^{6}\\ \\mathrm{Pa}}{9.81\\times10^{5}\\ \\mathrm{Pa}} = 4.0\\ \\mathrm{m}\\times3.058 = 12.2\\ \\mathrm{m}"
+        }
+      ],
+      "answer": "(a) 9.81 x 10⁵ Pa (about 0.98 MPa); (b) 2.45 x 10⁵ Pa (about 0.25 MPa, a quarter of the adult's); (c) maximum shoulder height about 12 m.",
+      "units": "Pa (a, b); m (c)",
+      "verification": [
+        "Units multiply out: N/m² = (kg m s^-2)/m² = kg m^-1 s^-2 = Pa, and the ratio sigma2/sigma1 = l2/l1 is dimensionless, as it must be.",
+        "Second route to (b): mass falls by 64 (l³) and leg area by 16 (l²), so the stress falls by 64/16 = 4, giving 9.81 x 10⁵/4 = 2.45 x 10⁵ Pa, the same value.",
+        "Order of magnitude: 0.98 MPa is roughly 1% of the compressive strength of bone (of order 100 MPa), so the idealised 12 m ceiling is set by scaling of the load-bearing tissue rather than by bone crushing. Real large quadrupeds reach only 4-6 m at the shoulder, because legs in practice thicken faster than l², which relaxes the limit."
+      ],
+      "commonMistakes": [
+        "Quoting F ∝ l³ but forgetting that the cross-section grows as l²: the ratio F/A, not F alone, limits size.",
+        "Scaling the stress with the mass ratio (1/64) instead of the length ratio (1/4), which would give 1.5 x 10⁴ Pa and make growth look free.",
+        "Using the body surface area instead of the load-bearing cross-section, or forgetting that the quoted area is the total for all four legs (halving it doubles the stress)."
+      ],
+      "alternatives": [
+        "Use the stress-per-length slope instead of the ratio: sigma/l = 9.81 x 10⁵ Pa / 4.0 m = 2.45 x 10⁵ Pa/m, so l_max = sigma_max / (sigma/l) = 3.0 x 10⁶ Pa / 2.45 x 10⁵ Pa/m = 12.2 m.",
+        "Work in radius form for the mass and area: with constant density and a fixed shape, m2 = m1 (r2/r1)³ and A2 = A1 (r2/r1)², so sigma2 = sigma1 (r2/r1); the radius ratio equals the height ratio here."
+      ],
+      "topicIds": ["physical-constraints-and-biomimicry"],
+      "formulaIds": ["bio1-f-physical-constraints-and-biomimicry-size-limit-scaling"]
+    },
+    {
+      "id": "bio1-e-physical-constraints-and-biomimicry-3",
+      "category": "Pressure-driven flow in small vessels (Hagen-Poiseuille)",
+      "title": "Flow through a capillary-sized channel and what a narrowing does to it",
+      "difficulty": "medium",
+      "prompt": "Blood (dynamic viscosity 3.5 mPa·s, density 1060 kg/m³) flows through a small venule of inner diameter 30 µm and length 2.0 mm under a pressure drop of 300 Pa. (a) What is the volume flow rate? (b) The vessel narrows to 15 µm over the same length and the pressure drop is unchanged: what is the flow rate then, and what pressure drop across the 15 µm section would be needed to restore the original flow rate? (c) What is the mean velocity in the 30 µm vessel, and is the flow laminar?",
+      "given": [
+        "Inner diameter d1 = 30 µm = 3.0 x 10⁻⁵ m",
+        "Vessel length l = 2.0 mm = 2.0 x 10⁻³ m",
+        "Pressure drop Δp = 300 Pa",
+        "Dynamic viscosity η = 3.5 mPa·s = 3.5 x 10⁻³ Pa·s",
+        "Blood density ρ = 1060 kg/m³",
+        "Narrowed section diameter d2 = 15 µm = 1.5 x 10⁻⁵ m",
+        "Steady laminar Newtonian flow, entrance effects neglected"
+      ],
+      "recognise": "'Pressure-driven flow', 'Poiseuille', 'flow rate in a vessel', or a table of vessel diameters with a pressure drop: a tube diameter, length, pressure difference and viscosity are given and the flow rate is asked, or the question asks how the flow changes when the diameter changes.",
+      "concepts": [
+        "Hagen-Poiseuille law Q = pi dp d^4/(128 eta l)",
+        "fourth-power dependence on the diameter",
+        "flow resistance R = 128 eta l/(pi d^4)",
+        "the formula wants the diameter, not the radius",
+        "Reynolds number as the laminar/turbulent check"
+      ],
+      "steps": [
+        {
+          "text": "Write the Hagen-Poiseuille law and convert everything to SI: metres, pascals, pascal-seconds.",
+          "math": "Q = \\frac{\\pi \\Delta p\\, d^{4}}{128\\ \\eta\\ l}, \\qquad d = 3.0\\times10^{-5}\\ \\mathrm{m},\\ l = 2.0\\times10^{-3}\\ \\mathrm{m},\\ \\eta = 3.5\\times10^{-3}\\ \\mathrm{Pa\\,s},\\ \\Delta p = 300\\ \\mathrm{Pa}"
+        },
+        {
+          "text": "Raise the diameter to the fourth power explicitly; this is where most errors come from.",
+          "math": "d^{4} = \\left(3.0\\times10^{-5}\\ \\mathrm{m}\\right)^{4} = 81\\times10^{-20}\\ \\mathrm{m^{4}} = 8.1\\times10^{-19}\\ \\mathrm{m^{4}}"
+        },
+        {
+          "text": "Substitute: numerator pi dp d^4, denominator 128 eta l.",
+          "math": "Q = \\frac{3.1416\\times300\\ \\mathrm{Pa}\\times8.1\\times10^{-19}\\ \\mathrm{m^{4}}}{128\\times3.5\\times10^{-3}\\ \\mathrm{Pa\\,s}\\times2.0\\times10^{-3}\\ \\mathrm{m}} = \\frac{7.63\\times10^{-16}}{8.96\\times10^{-4}} = 8.52\\times10^{-13}\\ \\mathrm{m^{3}\\,s^{-1}}"
+        },
+        {
+          "text": "Restate the flow in a more readable unit.",
+          "math": "Q = 8.52\\times10^{-13}\\ \\mathrm{m^{3}\\,s^{-1}} = 8.52\\times10^{-7}\\ \\mathrm{mL\\,s^{-1}} = 0.85\\ \\mathrm{nL\\,s^{-1}}"
+        },
+        {
+          "text": "For the narrowed section use the comparison form: at fixed pressure drop, length and viscosity, Q scales as d^4, so halving the diameter divides the flow by 16.",
+          "math": "Q_{2} = Q_{1}\\left(\\frac{d_{2}}{d_{1}}\\right)^{4} = 8.52\\times10^{-13}\\ \\mathrm{m^{3}\\,s^{-1}}\\times\\left(\\frac{1.5}{3.0}\\right)^{4} = 8.52\\times10^{-13}\\ \\mathrm{m^{3}\\,s^{-1}}\\times\\frac{1}{16} = 5.33\\times10^{-14}\\ \\mathrm{m^{3}\\,s^{-1}}"
+        },
+        {
+          "text": "To restore the original flow through the narrower tube the heart must supply sixteen times the pressure drop, because the pressure drop of a fixed tube is directly proportional to the flow.",
+          "math": "\\Delta p_{2} = \\Delta p_{1}\\left(\\frac{d_{1}}{d_{2}}\\right)^{4} = 300\\ \\mathrm{Pa}\\times16 = 4.8\\times10^{3}\\ \\mathrm{Pa}"
+        },
+        {
+          "text": "Mean velocity is the flow divided by the cross-sectional area.",
+          "math": "A = \\frac{\\pi d_{1}^{2}}{4} = \\frac{3.1416\\times\\left(3.0\\times10^{-5}\\ \\mathrm{m}\\right)^{2}}{4} = 7.07\\times10^{-10}\\ \\mathrm{m^{2}}, \\qquad u = \\frac{Q_{1}}{A} = \\frac{8.52\\times10^{-13}\\ \\mathrm{m^{3}\\,s^{-1}}}{7.07\\times10^{-10}\\ \\mathrm{m^{2}}} = 1.21\\times10^{-3}\\ \\mathrm{m\\,s^{-1}}"
+        },
+        {
+          "text": "Evaluate the Reynolds number and compare with the laminar regime; a value far below 1 justifies using Poiseuille flow at all.",
+          "math": "\\mathrm{Re} = \\frac{\\rho\\ u\\ d_{1}}{\\eta} = \\frac{1060\\ \\mathrm{kg\\,m^{-3}}\\times1.21\\times10^{-3}\\ \\mathrm{m\\,s^{-1}}\\times3.0\\times10^{-5}\\ \\mathrm{m}}{3.5\\times10^{-3}\\ \\mathrm{Pa\\,s}} = 1.1\\times10^{-2} \\ll 1"
+        }
+      ],
+      "answer": "(a) Q1 = 8.5 x 10⁻¹³ m³/s = 0.85 nL/s; (b) Q2 = 5.3 x 10⁻¹⁴ m³/s (one sixteenth) and the pressure drop needed to restore the original flow is 4.8 x 10³ Pa = 4.8 kPa; (c) u = 1.2 x 10⁻³ m/s and Re = 1.1 x 10⁻², so the flow is firmly laminar.",
+      "units": "m³/s (a, b); m/s and dimensionless Reynolds number (c)",
+      "verification": [
+        "Units multiply out: [Pa m⁴]/[Pa s m] = m³/s, and the ratio Q2/Q1 = (1/2)^4 = 1/16 is unit-free, as required.",
+        "Independent route: the mean velocity from the parabolic profile is u = dp d²/(32 eta l) = 300 x (3.0 x 10⁻⁵)²/(32 x 3.5 x 10⁻³ x 2.0 x 10⁻³) = 1.21 x 10⁻³ m/s, and Q = u x pi d²/4 = 1.21 x 10⁻³ x 7.07 x 10⁻¹⁰ m² = 8.5 x 10⁻¹³ m³/s, the same value.",
+        "Order of magnitude: 0.85 nL/s per vessel is the right scale for capillary-level exchange, and Re = 0.011 is far below the 1-10 laminar band, so the parabolic profile behind Poiseuille's law is the correct model.",
+        "Physical sense: the blood crosses the 2 mm vessel in l/u = 1.7 s, while diffusion of a small molecule over the same 2 mm takes x²/(2D) ≈ 4 x 10³ s with D = 5 x 10⁻¹⁰ m²/s, three orders of magnitude longer. This is why centimetre-scale transport needs pumping rather than waiting."
+      ],
+      "commonMistakes": [
+        "Using the radius where the formula wants the diameter, or writing r⁴ in place of d⁴/16: either way the answer is off by a factor 16.",
+        "Assuming the flow scales linearly with diameter: it scales as d⁴, so halving the diameter cuts the flow sixteen-fold, not twofold.",
+        "Forgetting the factor pi, or writing 8 instead of 128 in the denominator (the 128 is 8 x 2⁴, from replacing r by d = 2r).",
+        "Applying Poiseuille's law to a branching tree as if it were one tube, or using it in the aorta where Re is of order 3000 and the flow is not laminar."
+      ],
+      "alternatives": [
+        "Use the radius form Q = pi dp r⁴/(8 eta l) with r = 1.5 x 10⁻⁵ m: r⁴ = 5.06 x 10⁻²⁰ m⁴, so Q = 3.1416 x 300 x 5.06 x 10⁻²⁰/(8 x 3.5 x 10⁻³ x 2.0 x 10⁻³) = 4.77 x 10⁻¹⁷/5.6 x 10⁻⁵ = 8.52 x 10⁻¹³ m³/s, the same answer.",
+        "Handle (b) with the flow resistance R = 128 eta l/(pi d⁴), which scales as 1/d⁴: halving d raises the resistance sixteen-fold, which both divides Q by 16 at fixed Δp and requires sixteen times the pressure drop to hold Q constant."
+      ],
+      "topicIds": ["physical-constraints-and-biomimicry"],
+      "formulaIds": ["bio1-f-physical-constraints-and-biomimicry-poiseuille-flow"]
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "examples": [
+    {
+      "id": "bio2-e-dna-editing-tools-1",
+      "category": "Restriction-site frequency and enzyme choice",
+      "title": "Picking a restriction enzyme that will not cut your insert",
+      "difficulty": "medium",
+      "prompt": "You want to clone a 600 bp gene from a 2,400,000 bp bacterial cosmid into a plasmid. The insert must be excised with one type-II restriction enzyme and must contain no internal site for that enzyme, otherwise the ligated construct would be cut again. (a) How many BamHI sites (GGATCC, 6 bases) do you expect in the whole 2,400,000 bp cosmid? (b) How many BamHI sites do you expect inside the 600 bp gene? (c) What is the shortest recognition length n, in bases, that gives at most 0.01 expected sites inside the 600 bp gene? Assume random sequence, each base A, T, G or C with probability 1/4.",
+      "given": [
+        "Cosmid length: 2,400,000 bp",
+        "Gene (insert) length: 600 bp",
+        "BamHI recognition sequence GGATCC: n = 6 bases",
+        "Requirement for the insert: at most 0.01 expected internal sites",
+        "Assumption: random DNA, each base A, T, G or C with probability 1/4"
+      ],
+      "recognise": "A DNA length in bp plus a recognition sequence given in bases, asked as \"how many sites\" or \"how often does it cut\", means the rule N_sites = N / 4^n.",
+      "concepts": [
+        "A type-II enzyme needs n specific bases in a row, so a match at one position has probability 4^-n and N bp contain N / 4^n sites",
+        "The expected site count scales linearly with the length of DNA searched",
+        "Long-recognition (rare-cut) enzymes are chosen so that an insert has no internal site"
+      ],
+      "steps": [
+        {"text": "Set up the counting rule and the enzyme. The enzyme needs n specific bases in a row, so a match occurs at any one position with probability 4^-n and N bp contain N / 4^n sites. BamHI is a 6-cutter, so it cuts once per 4^6 bp on average.", "math": "N_{\\mathrm{sites}} \\approx \\frac{N}{4^{n}},\\quad 4^{6} = 4096\\;\\text{bp per site}"},
+        {"text": "Part (a): search the whole cosmid by dividing its length by the bp per site.", "math": "N_{\\mathrm{sites}} = \\frac{2{,}400{,}000}{4096} = 585.9 \\approx 586\\;\\text{sites}"},
+        {"text": "Part (b): search only the 600 bp gene. Because the count scales with length, the result is a fraction of a site, i.e. about a 15% chance of one internal BamHI site in the insert.", "math": "N_{\\mathrm{internal}} = \\frac{600}{4096} = 0.146 \\approx 0.15\\;\\text{sites}"},
+        {"text": "Part (c): demand that the expected internal count satisfy 600 / 4^n <= 0.01, which fixes a minimum on 4^n, then take logarithms to solve for n.", "math": "4^{n} \\geq \\frac{600}{0.01} = 60{,}000\\;\\Rightarrow\\; n \\geq \\frac{\\ln 60{,}000}{\\ln 4} = \\frac{11.00}{1.386} = 7.94"},
+        {"text": "Round up, because the criterion is an upper bound on expected sites, and check the two neighbouring recognition lengths: n = 8 satisfies it, n = 7 does not, so 8 bases is the shortest workable enzyme.", "math": "n = 8:\\; \\frac{600}{4^{8}} = \\frac{600}{65{,}536} = 0.0092 \\leq 0.01\\;\\left(n = 7:\\; \\frac{600}{16{,}384} = 0.037 > 0.01\\right)"}
+      ],
+      "answer": "(a) about 586 BamHI sites in the 2,400,000 bp cosmid; (b) about 0.15 sites, i.e. a roughly 15% chance of one internal site, in the 600 bp gene; (c) a recognition sequence of at least 8 bases (n = 8)",
+      "units": "sites (dimensionless count); recognition length n in bases",
+      "verification": [
+        "Dimension check: bp divided by bp per site leaves a pure count of sites, so no unit is left over.",
+        "Magnitude check against a benchmark: a 6-cutter cuts once per ~4 kb, so 2.4 Mb of DNA must give a few hundred sites, not thousands; 2.4 x 10^6 / 4 x 10^3 is of order 600.",
+        "Back-substitution of (c): 600 / 4^8 = 0.0092 <= 0.01 while 600 / 4^7 = 0.037 > 0.01, so n = 8 is the shortest acceptable length."
+      ],
+      "commonMistakes": [
+        "Reporting 4096 sites for the cosmid: 4^n is bp per site, not the number of sites.",
+        "Using 2^n instead of 4^n, because there are four possible bases per position.",
+        "Rounding n = 7.94 down to 7; the criterion is an upper bound on expected sites, so you must round up."
+      ],
+      "alternatives": [
+        "Choose n by trial: 4^7 = 16,384 bp per site is too dense, 4^8 = 65,536 bp per site is enough.",
+        "Reason in spacing instead of counts: you need at least 60,000 bp of random DNA per site."
+      ],
+      "topicIds": ["dna-editing-tools"],
+      "formulaIds": ["bio2-f-dna-editing-tools-restriction-site-frequency"]
+    },
+    {
+      "id": "bio2-e-dna-editing-tools-2",
+      "category": "Cloning outcome: selection, screening and colony counting",
+      "title": "How many white colonies will you really get?",
+      "difficulty": "medium",
+      "prompt": "You transform 10^8 competent E. coli cells with a ligation mixture containing both empty vector and recombinant vector, then plate on ampicillin with X-gal. (a) How many colonies grow at all? (b) How many of them are recombinant, i.e. white? (c) What fraction of the ampicillin-resistant colonies is white? (d) The transformed culture is at 5 x 10^8 cells per mL. You want a plate with about 50 well-separated white colonies. Which dilution and what volume of it do you plate?",
+      "given": [
+        "Cells in the transformation mixture: 1 x 10^8 cells",
+        "Fraction of cells that take up any plasmid DNA: 0.05 (5%)",
+        "Fraction of plasmid-containing cells that carry a recombinant plasmid: 0.10 (10%)",
+        "Culture density after transformation: 5 x 10^8 cells per mL",
+        "Target: about 50 white colonies on one plate",
+        "Ampicillin selects for any plasmid; X-gal makes lacZ-positive (empty vector) colonies blue and lacZ-disrupted (recombinant) colonies white"
+      ],
+      "recognise": "A number of cells plus two successive fractions (\"what fraction took up DNA\", \"what fraction of those are recombinant\") and a request for the number of colonies is the multiply-down selection funnel, not the restriction-site rule.",
+      "concepts": [
+        "Colony yield = cells x P(any plasmid) x P(recombinant | plasmid)",
+        "Antibiotic selection removes cells with no plasmid; blue-white screening separates empty from recombinant plasmid",
+        "White colony = insert present and lacZ disrupted; blue colony = empty vector with intact lacZ",
+        "A per-cell probability converts a predicted yield into a plate loading"
+      ],
+      "steps": [
+        {"text": "Write the funnel as a product of independent factors, so the answer is the product of the cell number and the two probabilities, with the probabilities applied one after the other.", "math": "N_{\\mathrm{colonies}} = N_{\\mathrm{cells}} \\cdot p_{\\mathrm{uptake}} \\cdot p_{\\mathrm{recombinant}}"},
+        {"text": "Part (a): only cells that took up some plasmid survive the ampicillin, so resistance multiplies the cell count by the uptake fraction.", "math": "N_{\\mathrm{amp}} = 10^{8} \\times 0.05 = 5 \\times 10^{6}\\;\\text{colonies}"},
+        {"text": "Part (b): one in ten of the plasmid-containing cells carries the recombinant plasmid, and an insert in the cloning site disrupts lacZ, so those colonies are white.", "math": "N_{\\mathrm{white}} = 5 \\times 10^{6} \\times 0.10 = 5 \\times 10^{5}\\;\\text{white colonies}"},
+        {"text": "Part (c): the screening hit rate among the colonies you can actually see on the plate.", "math": "\\frac{N_{\\mathrm{white}}}{N_{\\mathrm{amp}}} = \\frac{5 \\times 10^{5}}{5 \\times 10^{6}} = 0.10 = 10\\%"},
+        {"text": "Part (d), step one: the probability that a single plated cell becomes a white colony is the two fractions multiplied, because the cell must first take up a plasmid and then take up a recombinant one.", "math": "p_{\\mathrm{white/cell}} = 0.05 \\times 0.10 = 0.005"},
+        {"text": "Part (d), step two: 50 white colonies therefore need 50 / 0.005 = 10,000 cells actually plated on that plate.", "math": "N_{\\mathrm{cells,plate}} = \\frac{50}{0.005} = 1.0 \\times 10^{4}\\;\\text{cells}"},
+        {"text": "Part (d), step three: pick a dilution that puts those cells in a volume you can pipette. A 1:1000 dilution of 5 x 10^8 cells/mL gives 5 x 10^5 cells/mL, and 20 uL of that contains exactly 10,000 cells.", "math": "c = 5 \\times 10^{8} \\times 10^{-3} = 5 \\times 10^{5}\\;\\text{cells mL}^{-1}\\quad V = \\frac{10^{4}}{5 \\times 10^{5}} = 0.020\\;\\text{mL} = 20\\;\\mu\\text{L}"}
+      ],
+      "answer": "(a) 5 x 10^6 ampicillin-resistant colonies; (b) 5 x 10^5 white (recombinant) colonies; (c) 10% of the ampicillin-resistant colonies are white; (d) plate 20 uL of a 1:1000 dilution (5 x 10^5 cells per mL) to obtain about 50 white colonies",
+      "units": "colonies (counts); cell density in cells per mL; plated volume in uL",
+      "verification": [
+        "Units multiply out: 10^8 cells times two dimensionless fractions equals a number of colonies, with no unit left over.",
+        "Back-substitution of (d): 20 uL x 5 x 10^5 cells/mL x 0.005 = 50 white colonies, reproducing the target.",
+        "Order-of-magnitude sanity: 10^8 cells at 5% uptake gives about 5 million transformants, which is exactly why plates are loaded from dilutions; 50 white colonies per plate is a countable, pickable number.",
+        "Consistency: the white count can never exceed the resistant count, and 5 x 10^5 < 5 x 10^6 as required."
+      ],
+      "commonMistakes": [
+        "Adding the two fractions (0.15) or using them in the wrong order instead of multiplying: the per-cell probability is 0.05 x 0.10 = 0.005.",
+        "Reporting 5 x 10^6 as the number of recombinant clones; that is the number of colonies on the plate, not the number carrying the insert.",
+        "Choosing a plate loading that gives 50 cells rather than 50 white colonies, forgetting that only 0.5% of plated cells become white.",
+        "Treating ampicillin resistance as proof that the insert is correct; it proves only that a plasmid is present, so a white colony still needs sequencing or colony PCR."
+      ],
+      "alternatives": [
+        "Count backwards from the target: 50 white colonies need 10,000 plated cells because 1 in 200 plated cells is white; any (dilution, volume) pair giving 10,000 cells works, e.g. 100 uL of a 1:5000 dilution.",
+        "Use the dilution factor directly: 20 uL is 2 x 10^-5 mL of undiluted-equivalent culture, and 5 x 10^8 cells/mL x 2 x 10^-5 mL = 1 x 10^4 cells."
+      ],
+      "topicIds": ["dna-editing-tools"],
+      "formulaIds": []
+    },
+    {
+      "id": "bio2-e-dna-editing-tools-3",
+      "category": "CRISPR guide specificity and off-target risk",
+      "title": "How specific is a guide, and how long must it be?",
+      "difficulty": "hard",
+      "prompt": "You are designing a Cas9 guide for a human gene. (a) With the standard 20 nt protospacer and the 2 nt NGG PAM, what is the probability that a random position in the human genome is a perfect target, and how many perfect matches does a 3.1 x 10^9 bp haploid human genome contain? (b) A shortened 17 nt guide is sometimes used to improve specificity; how many additional perfect-match sites would you expect in a haploid genome, and roughly how many haploid human genomes would it take before one appears? (c) How long must the protospacer be, with the same 2 nt PAM, for the perfect-match probability to be at most 1 x 10^-18? Assume a random genome, each base A, T, G or C with probability 1/4.",
+      "given": [
+        "Standard guide protospacer length: 20 nt",
+        "Shortened guide protospacer length: 17 nt",
+        "PAM length: 2 nt (NGG for SpCas9)",
+        "Human haploid genome length: 3.1 x 10^9 bp",
+        "Target probability in (c): at most 1 x 10^-18",
+        "Assumption: random genome, each base A, T, G or C with probability 1/4"
+      ],
+      "recognise": "Wording about how specific a guide is, how many off-target matches a genome holds, or how long a guide must be points to the rule p_match = 4^-(n_guide + n_PAM), in which the PAM counts as extra specified bases.",
+      "concepts": [
+        "Cas9 needs both a matching protospacer and an adjacent NGG PAM, so n_g + n_PAM positions must all be specified",
+        "Each specified position contributes a factor 1/4, so p_match = 4^-(n_g+n_PAM) = 2^-(2(n_g+n_PAM))",
+        "Expected perfect matches = genome length x p_match; a value far below 1 means the site is unique",
+        "Real off-targets come from tolerated mismatches, so the perfect-match probability is an ideal lower bound on the risk",
+        "Removing one base from the guide multiplies the expected site count by 4"
+      ],
+      "steps": [
+        {"text": "Count the positions that must be specified: the guide pairs with n_g protospacer bases and the enzyme additionally demands the n_PAM bases of the PAM next to it.", "math": "n_{\\mathrm{total}} = n_{\\mathrm{g}} + n_{\\mathrm{PAM}} = 20 + 2 = 22"},
+        {"text": "Each specified position matches with probability 1/4, so the chance of a perfect match at a given genome position is 4^-22, equivalently 2^-44.", "math": "p_{\\mathrm{match}} = \\left(\\frac{1}{4}\\right)^{22} = 2^{-44} = 5.68 \\times 10^{-14}"},
+        {"text": "Multiply by the number of positions in a haploid human genome to get the expected number of perfect-match sites.", "math": "N_{\\mathrm{match}} = 3.1 \\times 10^{9} \\times 5.68 \\times 10^{-14} = 1.76 \\times 10^{-4}\\;\\text{sites}"},
+        {"text": "That expected count is far below 1, so a 20 nt guide has essentially one target per haploid genome. Real off-target cuts are still possible because mismatches are tolerated, so this number is a lower bound on the risk.", "math": "1.76 \\times 10^{-4} \\ll 1"},
+        {"text": "Part (b): with a 17 nt guide three positions fewer are specified, so the per-position probability is 4^3 = 64 times larger and the expected number of sites is 64 times larger.", "math": "N_{17} = \\frac{3.1 \\times 10^{9}}{4^{19}} = \\frac{3.1 \\times 10^{9}}{2.748 \\times 10^{11}} = 1.13 \\times 10^{-2}\\;\\text{sites}"},
+        {"text": "Turn that expected count into a genome count: one extra perfect match appears roughly every 1 / 0.0113 genomes.", "math": "\\frac{1}{N_{17}} = \\frac{1}{1.13 \\times 10^{-2}} \\approx 89\\;\\text{genomes}"},
+        {"text": "Part (c): solve 4^-(n_g + 2) <= 10^-18 for the guide length. Taking log base 4 of both sides gives n_g + 2 >= 18 / log10(4).", "math": "n_{\\mathrm{g}} + 2 \\geq \\frac{18}{\\log_{10} 4} = \\frac{18}{0.60206} = 29.90\\;\\Rightarrow\\; n_{\\mathrm{g}} \\geq 27.9"},
+        {"text": "Round up and check both neighbours: a 28 nt protospacer satisfies the criterion, a 27 nt one does not, so 28 nt is the shortest guide that works.", "math": "n_{\\mathrm{g}} = 28:\\; 4^{-30} = 8.67 \\times 10^{-19} \\leq 10^{-18};\\quad n_{\\mathrm{g}} = 27:\\; 4^{-29} = 3.47 \\times 10^{-18} > 10^{-18}"}
+      ],
+      "answer": "(a) p_match = 4^-22 = 5.7 x 10^-14, giving about 1.8 x 10^-4 perfect-match sites per haploid genome, i.e. effectively one unique target; (b) a 17 nt guide gives about 1.1 x 10^-2 perfect-match sites, i.e. roughly one extra perfect target per 90 haploid human genomes; (c) a protospacer of at least 28 nt, with the 2 nt PAM",
+      "units": "probability (dimensionless, 1); sites (count); genome length in bp; protospacer length in nt",
+      "verification": [
+        "Back-substitution of (c): n_g = 28 with n_PAM = 2 specifies 30 positions, and 4^-30 = 2^-60 = 8.67 x 10^-19 is below 10^-18, while the one-base-shorter guide gives 3.47 x 10^-18, above it.",
+        "Magnitude check: 22 specified bases is 44 bits, so p = 2^-44 ~ 6 x 10^-14, and 3 x 10^9 genome positions x 6 x 10^-14 ~ 2 x 10^-4, well below one, which is why a 20 nt guide is essentially unique in a human genome.",
+        "Ratio check on (b): each base removed from the guide must multiply the expected count by 4, so three removed bases give 64 x 1.76 x 10^-4 = 1.13 x 10^-2, matching the direct calculation.",
+        "Dimension check: genome length (bp) x probability (1) = expected number of sites, a pure count."
+      ],
+      "commonMistakes": [
+        "Using 20 specified positions and forgetting the PAM, which inflates the probability by 4^2 = 16.",
+        "Rounding n_g = 27.9 down to 27, which gives 3.47 x 10^-18 and fails the stated criterion.",
+        "Reading 2^-44 as the chance of a mismatch; it is the chance of hitting a random site, while real off-target cuts come from tolerated mismatches in the PAM-distal half.",
+        "Treating an expected count below 1 as proof that no off-target exists; it is an expectation under a random-genome assumption."
+      ],
+      "alternatives": [
+        "Work in bits: each specified base contributes log2(4) = 2 bits, so 22 bases is 44 bits and 2^-44, and 60 bits (30 specified positions) is needed for 10^-18 because 2^-60 = 8.67 x 10^-19.",
+        "Scale (b) from (a) instead of recomputing: every base trimmed off the guide multiplies the expected site count by 4, so 64 x 1.76 x 10^-4 = 1.13 x 10^-2."
+      ],
+      "topicIds": ["dna-editing-tools"],
+      "formulaIds": ["bio2-f-dna-editing-tools-crispr-guide-specificity"]
+    }
+  ]
+}

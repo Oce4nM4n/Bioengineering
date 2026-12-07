@@ -1,0 +1,157 @@
+{
+  "formulas": [
+    {
+      "id": "bio2-f-genetic-code-codon-space",
+      "name": "Size of the genetic code and the minimum codon length",
+      "priority": "high",
+      "latex": "N_{\\mathrm{codons}} = A^{k}, \\qquad k_{\\min} = \\left\\lceil \\log_{A} N_{\\mathrm{aa}} \\right\\rceil",
+      "summary": "Gives how many codons a code of length k over an A-base alphabet contains, and the shortest codon length that can still name N_aa different amino acids.",
+      "variables": [
+        {"symbol": "N_{\\mathrm{codons}}", "name": "Number of distinct codons", "unit": "1", "description": "Size of the code before degeneracy collapses codes onto amino acids; 64 for the standard triplet code."},
+        {"symbol": "A", "name": "Alphabet size", "unit": "1", "description": "Number of distinct bases available at each codon position: 4 for RNA (A C G U) and DNA (A C G T), 2 for a two-base alternative code."},
+        {"symbol": "k", "name": "Codon length", "unit": "1", "description": "Number of bases read per codon; 3 in the standard code, each position independent and equally likely."},
+        {"symbol": "N_{\\mathrm{aa}}", "name": "Number of meanings the code must carry", "unit": "1", "description": "How many distinct symbols have to be distinguishable; 20 proteinogenic amino acids plus 1 stop gives 21."},
+        {"symbol": "k_{\\min}", "name": "Minimum codon length", "unit": "1", "description": "Smallest integer k with A^k at least N_aa; the ceiling brackets round the logarithm up."}
+      ],
+      "whenToUse": "When the question asks how long a codon must be for a given alphabet and number of amino acids, or how many codons a code of a given length contains.",
+      "recognise": [
+        "How many bases long would a codon have to be?",
+        "the mathematics of alternative genetic codes",
+        "a code with only 2 distinct bases instead of 4",
+        "64 combinations of 3 nucleotides",
+        "why three bases per codon and not two"
+      ],
+      "rearrangements": [
+        {"for": "k", "latex": "k = \\left\\lceil \\log_{A} N_{\\mathrm{aa}} \\right\\rceil", "note": "Minimum codon length for an A-base alphabet that must name N_aa amino acids; check by trying k = 4 and k = 5 (2^4 = 16 < 20, 2^5 = 32 >= 20)."},
+        {"for": "N_{\\mathrm{aa}}", "latex": "N_{\\mathrm{aa}} \\leq A^{k}", "note": "How many different meanings a code of length k can carry; the standard code has 64 slots for 21 required meanings, the rest being degenerate synonyms."},
+        {"for": "N_{\\mathrm{codons}}", "latex": "N_{\\mathrm{codons}} = 4^{3} = 64", "note": "The standard triplet code over the four RNA bases, before degeneracy is applied."}
+      ],
+      "assumptions": [
+        "Each codon position is independent and every one of the A bases is equally likely, so the code space is exactly A^k.",
+        "The reading frame is fixed: every codon is exactly k bases long and codons do not overlap.",
+        "The code must distinguish every symbol it has to name, so A^k >= N_aa.",
+        "Degeneracy is allowed: several codons may carry the same meaning, but no codon may carry two meanings."
+      ],
+      "workedExample": {
+        "question": "An alternative genetic code uses only 2 distinct bases but must still encode the 20 proteinogenic amino acids. How many bases long must a codon be, and how many codons does that code contain?",
+        "steps": [
+          "Find k with 2^k >= 20: 2^4 = 16 < 20, so k = 4 is too short; 2^5 = 32 >= 20, so k = 5.",
+          "k_min = ceil(log_2 20) = ceil(4.32) = 5 bases per codon.",
+          "Code size: N_codons = 2^5 = 32 codons, of which only 20 are needed, leaving 12 slots spare (they could carry synonyms and a stop)."
+        ],
+        "answer": "5 bases per codon; the code contains 2^5 = 32 codons."
+      },
+      "commonMistakes": [
+        "Reading 4^3 = 16 as the number of codons (the slide caption's typo): 4^3 = 64, and 61 of the 64 are sense codons.",
+        "Rounding log_A N_aa down instead of up (k = 4 for 20 amino acids on 2 bases), which gives too few codes.",
+        "Confusing degenerate with ambiguous: many codons may code for one amino acid, but no codon codes for two.",
+        "Forgetting that the stop signal is one of the required meanings (21, not 20).",
+        "Copying RNA codons (U) into a DNA answer: every U becomes T."
+      ],
+      "topicIds": ["genetic-code"]
+    },
+    {
+      "id": "bio2-f-genetic-code-sequence-space",
+      "name": "Size of the sequence space",
+      "priority": "high",
+      "latex": "N = A^{n}",
+      "summary": "Counts the number of distinct sequences of length n that can be built from an alphabet of A symbols.",
+      "variables": [
+        {"symbol": "N", "name": "Number of distinct sequences", "unit": "1", "description": "Size of the sequence space for length-n sequences over an A-symbol alphabet."},
+        {"symbol": "A", "name": "Alphabet size", "unit": "1", "description": "Number of possible values per position: 4 for DNA or RNA bases, 20 for the proteinogenic amino acids."},
+        {"symbol": "n", "name": "Sequence length", "unit": "1", "description": "Number of positions in the sequence, counted in nucleotides or in amino acids."},
+        {"symbol": "N_{\\mathrm{DNA}}", "name": "Number of distinct DNA sequences", "unit": "1", "description": "Sequence space for DNA (or RNA) of length n: 4^n, i.e. 2n bits."},
+        {"symbol": "N_{\\mathrm{protein}}", "name": "Number of distinct amino acid sequences", "unit": "1", "description": "Sequence space for peptides of length n: 20^n, i.e. about 4.32n bits."}
+      ],
+      "whenToUse": "When you are asked how many distinct sequences of a given length exist, or asked to put sequence-space sizes such as 20^2, 4^3, 4^5 and 20^4 in order.",
+      "recognise": [
+        "How many distinct sequences of length ... are there?",
+        "the size of sequence space",
+        "put them in order from smallest to largest",
+        "compare the DNA and the protein sequence space"
+      ],
+      "rearrangements": [
+        {"for": "N_{\\mathrm{DNA}}", "latex": "N_{\\mathrm{DNA}} = 4^{n}", "note": "Number of distinct DNA or RNA sequences of length n; 4^n = 2^(2n), i.e. 2 bits per nucleotide."},
+        {"for": "N_{\\mathrm{protein}}", "latex": "N_{\\mathrm{protein}} = 20^{n}", "note": "Number of distinct amino acid sequences of length n; 20^n = 2^(4.32n), so protein space grows faster per position than DNA space."},
+        {"for": "n", "latex": "n = \\log_{A} N", "note": "Sequence length needed to give a target number of sequences; n = log_2 N is the information content in bits."}
+      ],
+      "assumptions": [
+        "Each position is independent and can take any of the A values, so the space is exactly A^n.",
+        "Position and order matter: TAT and TTA are two different sequences.",
+        "The alphabet is the same at every position (no base-composition bias).",
+        "One sequence is counted at a time; double-stranded DNA or both reading directions need an extra factor."
+      ],
+      "workedExample": {
+        "question": "Order these four from smallest to largest, giving the numbers: amino acid sequences of length 2, DNA sequences of length 3, amino acid sequences of length 4, DNA sequences of length 5.",
+        "steps": [
+          "Amino acid sequences of length 2: 20^2 = 400.",
+          "DNA sequences of length 3: 4^3 = 64.",
+          "Amino acid sequences of length 4: 20^4 = 160,000.",
+          "DNA sequences of length 5: 4^5 = 1,024.",
+          "Ordering: 64 < 400 < 1,024 < 160,000."
+        ],
+        "answer": "64 < 400 < 1,024 < 160,000, i.e. DNA length 3 < amino acid length 2 < DNA length 5 < amino acid length 4."
+      },
+      "commonMistakes": [
+        "Comparing by length only and assuming DNA always wins: the amino acid alphabet is 5 times larger per position, so protein space grows faster with n.",
+        "Mixing alphabets, using 20 for nucleotide sequences or 4 for amino acid sequences.",
+        "Arithmetic slips: 4^5 = 1,024 (not 4,096) and 20^4 = 160,000 (not 16,000).",
+        "Answering with the number of codons (64) instead of the number of sequences of length n.",
+        "Reading 4^3 = 16 instead of 64."
+      ],
+      "topicIds": ["genetic-code"]
+    },
+    {
+      "id": "bio2-f-genetic-code-synonymous-sequences",
+      "name": "Number of DNA sequences that encode a given peptide",
+      "priority": "medium",
+      "latex": "N_{\\mathrm{DNA}} = \\prod_{i=1}^{L} g_{i}",
+      "summary": "Counts how many distinct DNA sequences encode a peptide by multiplying the number of available codons for each residue position.",
+      "variables": [
+        {"symbol": "N_{\\mathrm{DNA}}", "name": "Number of distinct DNA sequences", "unit": "1", "description": "All different nucleotide sequences that translate to the same peptide."},
+        {"symbol": "g_{i}", "name": "Codon count for residue i", "unit": "1", "description": "Number of codons the code table offers for the i-th residue (Met 1, Val 4, Arg 6, Ile 3, Asn 2, Phe 2, Gly 4, Ala 4, stop 3)."},
+        {"symbol": "L", "name": "Peptide length", "unit": "1", "description": "Number of residues in the peptide, excluding the stop signal."},
+        {"symbol": "i", "name": "Residue index", "unit": "1", "description": "Position of a residue in the peptide, running from 1 to L."},
+        {"symbol": "g_{\\mathrm{stop}}", "name": "Codon count for the stop signal", "unit": "1", "description": "Number of stop codons available: 3 (TAA, TAG, TGA), or 1 if the stop codon is fixed in advance."},
+        {"symbol": "N_{\\mathrm{peptide}}", "name": "Number of DNA sequences for the residues only", "unit": "1", "description": "The same count with the stop codon left out of the count."}
+      ],
+      "whenToUse": "When a peptide (or its one-letter code) is given and the question asks how many distinct DNA or RNA sequences encode it, or how many synonymous variants exist.",
+      "recognise": [
+        "How many different DNA sequences could encode this same peptide?",
+        "go through the peptide one position at a time and count how many codons the table offers",
+        "do not forget the stop codon",
+        "how many synonymous sequences / how many ways can this protein be written as DNA"
+      ],
+      "rearrangements": [
+        {"for": "N_{\\mathrm{DNA}}", "latex": "N_{\\mathrm{DNA}} = \\left(\\prod_{i=1}^{L} g_{i}\\right) \\times g_{\\mathrm{stop}}", "note": "The stop codon contributes its own factor: g_stop = 3 for TAA/TAG/TGA, or 1 when the stop codon is prescribed."},
+        {"for": "N_{\\mathrm{peptide}}", "latex": "N_{\\mathrm{peptide}} = \\prod_{i=1}^{L} g_{i}", "note": "The count for the residues alone, with the stop codon excluded."},
+        {"for": "g_{\\mathrm{stop}}", "latex": "g_{\\mathrm{stop}} = \\frac{N_{\\mathrm{DNA}}}{N_{\\mathrm{peptide}}}", "note": "Recovers the number of stop-codon choices from the two totals, which is a quick check that the stop factor was included."}
+      ],
+      "assumptions": [
+        "Each residue is encoded by exactly one codon and the choices at different positions are independent, so the counts multiply.",
+        "The reading frame is fixed, and the start codon ATG is counted as the first residue (Met).",
+        "The standard genetic code table is used, or the alternative code given in the question.",
+        "A stop codon follows the last residue and is not translated.",
+        "DNA and RNA have the same degeneracy, so the count is identical for either notation."
+      ],
+      "workedExample": {
+        "question": "How many different DNA sequences encode the peptide M V R V A I N G F G followed by a stop?",
+        "steps": [
+          "Count the codons for each residue: Met 1 (ATG), Val 4 (GTT/GTC/GTA/GTG), Arg 6 (CGT/CGC/CGA/CGG/AGA/AGG), Val 4, Ala 4 (GCT/GCC/GCA/GCG), Ile 3 (ATT/ATC/ATA), Asn 2 (AAT/AAC), Gly 4 (GGT/GGC/GGA/GGG), Phe 2 (TTT/TTC), Gly 4.",
+          "Stop: 3 choices (TAA, TAG, TGA).",
+          "Residues only: 1 x 4 x 6 x 4 x 4 x 3 x 2 x 4 x 2 x 4 = 73,728.",
+          "Including the stop: 73,728 x 3 = 221,184."
+        ],
+        "answer": "221,184 distinct DNA sequences (73,728 if the stop codon is fixed)."
+      },
+      "commonMistakes": [
+        "Leaving out the stop codon: the residues alone give 73,728, but all sequences encoding the peptide give 73,728 x 3 = 221,184.",
+        "Counting 4 codons for every residue as if the code were non-degenerate: Met has 1 codon and Ile only 3.",
+        "Writing RNA codons (U) when DNA (T) is asked for; the count is the same but every U must become T.",
+        "Adding the per-position counts instead of multiplying them.",
+        "Forgetting the six-codon Arg family and the four-codon Gly and Ala families."
+      ],
+      "topicIds": ["genetic-code"]
+    }
+  ]
+}

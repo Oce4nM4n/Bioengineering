@@ -1,0 +1,153 @@
+{
+  "formulas": [
+    {
+      "id": "bio6-f-model-training-and-validation-training-loss",
+      "name": "Training loss (MSE) and the gradient-descent weight update",
+      "priority": "high",
+      "latex": "\\mathcal{L}(\\theta) = \\frac{1}{N}\\sum_{i=1}^{N}\\left(y_i - f_{\\theta}(x_i)\\right)^{2} \\qquad \\theta_{t+1} = \\theta_t - \\eta\\,\\nabla_{\\theta}\\mathcal{L}(\\theta_t)",
+      "summary": "Gives the objective that supervised learning minimises (mean squared prediction error) and the rule that moves the weights one step downhill along its gradient.",
+      "variables": [
+        {"symbol": "\\mathcal{L}(\\theta)", "name": "Training loss", "unit": "1", "description": "Mean squared prediction error over the training set; dimensionless for a dimensionless target, otherwise in the squared units of y."},
+        {"symbol": "\\theta", "name": "Model parameters (weights)", "unit": "1", "description": "The numbers the optimiser adjusts; dimensionless."},
+        {"symbol": "N", "name": "Number of training samples", "unit": "1", "description": "Count of training points in the average."},
+        {"symbol": "i", "name": "Sample index", "unit": "1", "description": "Runs from 1 to N over the training points."},
+        {"symbol": "y_i", "name": "Measured target value", "unit": "1", "description": "The experimental label for sample i, e.g. a dimensionless binding score."},
+        {"symbol": "x_i", "name": "Feature vector", "unit": "1", "description": "Input describing sample i, encoded as a dimensionless one-hot or continuous vector."},
+        {"symbol": "f_{\\theta}(x_i)", "name": "Model prediction", "unit": "1", "description": "Value the model with weights theta predicts for sample i."},
+        {"symbol": "\\eta", "name": "Learning rate", "unit": "1", "description": "Dimensionless step size; too small converges slowly, too large overshoots the minimum and settles on a higher plateau."},
+        {"symbol": "t", "name": "Optimisation step index", "unit": "1", "description": "Counts the successive weight updates."},
+        {"symbol": "\\nabla_{\\theta}\\mathcal{L}", "name": "Gradient of the loss w.r.t. the weights", "unit": "1", "description": "Direction of steepest increase of the loss; the update subtracts it."}
+      ],
+      "whenToUse": "Use when the question asks what supervised learning minimises, how the weights are updated each step, how the learning rate changes the loss curve, or asks for the error of a fit on a set of points.",
+      "recognise": [
+        "'From an optimisation perspective, supervised learning can be described as ...' (the poll wording)",
+        "'objective function', 'loss function', 'prediction error', 'mean squared error', 'RMSE'",
+        "'learning rate', 'gradient descent', 'update the weights', 'epoch'",
+        "'how do you compute the error of this fit?'"
+      ],
+      "rearrangements": [
+        {"for": "RMSE (same error, units of the target)", "latex": "\\mathrm{RMSE} = \\sqrt{\\mathcal{L}(\\theta)} = \\sqrt{\\frac{1}{N}\\sum_{i=1}^{N}\\left(y_i - f_{\\theta}(x_i)\\right)^{2}}", "note": "Square root of the loss; same minimiser as the MSE but readable in the units of y."},
+        {"for": "MAE (alternative loss)", "latex": "\\mathrm{MAE} = \\frac{1}{N}\\sum_{i=1}^{N}\\left|y_i - f_{\\theta}(x_i)\\right|", "note": "Mean absolute error: units of y, less dominated by outliers, so it moves the optimum."},
+        {"for": "the gradient, read off one weight update", "latex": "\\nabla_{\\theta}\\mathcal{L}(\\theta_t) = -\\frac{1}{\\eta}\\left(\\theta_t - \\theta_{t+1}\\right)", "note": "Back the gradient out of an observed step; shows that eta scales the whole step."}
+      ],
+      "assumptions": [
+        "Squared error suits the target: it punishes large misses far more than small ones.",
+        "Only training data enter the objective; the validation set is used for model choice and the test set is never seen during training.",
+        "The loss is differentiable in theta and eta is small enough that the loss decreases instead of oscillating."
+      ],
+      "workedExample": {
+        "question": "A model predicts 3.0, 5.2 and 4.1 for three training samples whose measured values are 3.5, 4.8 and 5.0 (dimensionless scores). Compute the training loss, then take one gradient-descent step with gradient (2.0, -1.0), learning rate eta = 0.1 and current weights (0.50, 0.50).",
+        "steps": [
+          "Errors: 3.5 - 3.0 = 0.5; 4.8 - 5.2 = -0.4; 5.0 - 4.1 = 0.9.",
+          "Squared errors: 0.25, 0.16, 0.81; sum = 1.22.",
+          "Loss: L = 1.22 / 3 = 0.407.",
+          "Update: weights = (0.50, 0.50) - 0.1 x (2.0, -1.0) = (0.50 - 0.20, 0.50 + 0.10) = (0.30, 0.60)."
+        ],
+        "answer": "Training loss L = 0.407 (dimensionless); one step with eta = 0.1 moves the weights from (0.50, 0.50) to (0.30, 0.60)."
+      },
+      "commonMistakes": [
+        "Reporting the training loss as the model's performance - it only shows the optimiser worked; the honest estimate comes from the test set.",
+        "Tuning against the test set, which turns it into a second validation set and destroys the generalisation estimate.",
+        "Using the RMSE where the loss in the slide is the MSE, or forgetting the 1/N factor.",
+        "Taking eta too high: the step overshoots the minimum and the loss settles on a higher plateau."
+      ],
+      "topicIds": ["model-training-and-validation"]
+    },
+    {
+      "id": "bio6-f-model-training-and-validation-cross-validation-error",
+      "name": "k-fold cross-validation error",
+      "priority": "medium",
+      "latex": "\\bar{E}_{\\mathrm{CV}} = \\frac{1}{K}\\sum_{k=1}^{K} E_k \\qquad K = 5",
+      "summary": "Averages the validation errors of the K folds into one number used to compare models and hyper-parameter settings.",
+      "variables": [
+        {"symbol": "\\bar{E}_{\\mathrm{CV}}", "name": "Mean cross-validation error", "unit": "1", "description": "Average validation error over the K folds; dimensionless if the target is."},
+        {"symbol": "K", "name": "Number of folds", "unit": "1", "description": "Count of equal folds the training data are cut into; 5 in the slide figure."},
+        {"symbol": "k", "name": "Fold index", "unit": "1", "description": "Runs from 1 to K, one validation fold at a time."},
+        {"symbol": "E_k", "name": "Validation error of fold k", "unit": "1", "description": "Error of the model trained on the other K-1 folds and evaluated on fold k."}
+      ],
+      "whenToUse": "Use when the question asks how the 5 validation folds are combined, or asks for the average validation error used to compare two models or hyper-parameter settings.",
+      "recognise": [
+        "'5 validation folds', 'k-fold cross-validation' (panel a of the slide figure)",
+        "'average validation error across the folds'",
+        "'how do you combine the fold errors?'",
+        "'which hyper-parameter setting do you keep?'"
+      ],
+      "rearrangements": [
+        {"for": "the explicit five-fold form", "latex": "\\bar{E}_{\\mathrm{CV}} = \\frac{1}{5}\\sum_{k=1}^{5} E_k = \\frac{E_1 + E_2 + E_3 + E_4 + E_5}{5}", "note": "Write this when the question hands you five per-fold errors."},
+        {"for": "the spread of the estimate", "latex": "s_{E} = \\sqrt{\\frac{1}{K-1}\\sum_{k=1}^{K}\\left(E_k - \\bar{E}_{\\mathrm{CV}}\\right)^{2}}", "note": "Standard deviation of the per-fold errors; quote the CV error as mean +/- s to show how stable it is."}
+      ],
+      "assumptions": [
+        "The K folds partition the training set, so every sample is validated exactly once.",
+        "Each fold's model is trained on the other K-1 folds only, so E_k is an out-of-fold error.",
+        "The test block stays outside the folds; CV error estimates model-selection performance, not final generalisation."
+      ],
+      "workedExample": {
+        "question": "A 5-fold cross-validation of a regression model gives per-fold validation MSEs of 0.40, 0.55, 0.30, 0.60 and 0.45. What is the mean cross-validation error, and how stable is that estimate?",
+        "steps": [
+          "Sum: 0.40 + 0.55 + 0.30 + 0.60 + 0.45 = 2.30.",
+          "Mean: 2.30 / 5 = 0.46.",
+          "Deviations from 0.46: -0.06, +0.09, -0.16, +0.14, -0.01; squares: 0.0036, 0.0081, 0.0256, 0.0196, 0.0001; sum = 0.0570.",
+          "s = sqrt(0.0570 / 4) = sqrt(0.01425) = 0.119."
+        ],
+        "answer": "Mean CV error = 0.46 (dimensionless MSE) with a fold-to-fold standard deviation of 0.12, so the estimate varies between 0.30 and 0.60 across folds."
+      },
+      "commonMistakes": [
+        "Folding in the held-out test block - the slide keeps one test block outside the 5 folds.",
+        "Dividing by the wrong count: with 5 folds it is /5, and the standard deviation uses /4.",
+        "Quoting a single fold as the CV error - one fold uses only one fifth of the data.",
+        "Assuming CV error predicts a new lab's data - it only covers the same data distribution."
+      ],
+      "topicIds": ["model-training-and-validation"]
+    },
+    {
+      "id": "bio6-f-model-training-and-validation-early-stopping-gap",
+      "name": "Early-stopping epoch and generalisation gap",
+      "priority": "high",
+      "latex": "t^{*} = \\arg\\min_{t}\\,\\mathcal{L}_{\\mathrm{val}}(t) \\qquad \\mathrm{Gap}(t) = \\mathcal{L}_{\\mathrm{val}}(t) - \\mathcal{L}_{\\mathrm{train}}(t)",
+      "summary": "Picks the training epoch with the smallest validation loss and measures the gap between validation and training loss that widens when the model overfits.",
+      "variables": [
+        {"symbol": "t^{*}", "name": "Chosen stopping epoch", "unit": "1", "description": "The epoch marked by the dashed line at the validation minimum in panel f."},
+        {"symbol": "t", "name": "Epoch index", "unit": "1", "description": "Counts passes over the training data."},
+        {"symbol": "\\arg\\min_{t}", "name": "Argmin operator", "unit": "1", "description": "Returns the value of t where the function is smallest."},
+        {"symbol": "\\mathcal{L}_{\\mathrm{val}}(t)", "name": "Validation loss after epoch t", "unit": "1", "description": "Loss on the held-out validation set; falls, then rises once the model overfits."},
+        {"symbol": "\\mathcal{L}_{\\mathrm{train}}(t)", "name": "Training loss after epoch t", "unit": "1", "description": "Loss on the training set; falls monotonically and flattens."},
+        {"symbol": "\\mathrm{Gap}(t)", "name": "Generalisation gap", "unit": "1", "description": "Vertical distance between the validation and training loss curves at the same epoch."}
+      ],
+      "whenToUse": "Use when the question asks when to stop training, what the dashed line in the early-stopping panel marks, or how to recognise overfitting from the training-versus-validation loss curves.",
+      "recognise": [
+        "'early stopping', 'at which epoch do I stop training?'",
+        "the dashed vertical line at the minimum of the validation curve (panel f)",
+        "'overfitting', 'training loss falls but validation loss rises', 'generalisation gap'",
+        "'a model that performs poorly on new experimental data' (the poll wording)"
+      ],
+      "rearrangements": [
+        {"for": "the stopping rule as an inequality", "latex": "\\mathcal{L}_{\\mathrm{val}}(t^{*}) \\le \\mathcal{L}_{\\mathrm{val}}(t)\\quad \\text{for all } t", "note": "The argmin written as a condition; with a flat minimum take the earliest such epoch."},
+        {"for": "a patience rule with tolerance tau", "latex": "t_{\\mathrm{stop}} = \\min \\{ t : \\mathcal{L}_{\\mathrm{val}}(t) > \\mathcal{L}_{\\mathrm{val}}(t_{\\min}) + \\tau \\}", "note": "Stop once the validation loss has risen more than tau above its best value; the version used in code."},
+        {"for": "the gap at the chosen epoch", "latex": "\\mathrm{Gap}(t^{*}) = \\mathcal{L}_{\\mathrm{val}}(t^{*}) - \\mathcal{L}_{\\mathrm{train}}(t^{*})", "note": "How far the shipped model sits from the training data; a large gap means overfitting."}
+      ],
+      "assumptions": [
+        "The stopping epoch is chosen on the validation set and the test set stays untouched until the end.",
+        "The validation loss is computed on the same fixed validation set at every epoch.",
+        "The validation curve has a clear minimum; a noisy curve needs a larger validation set or smoothing.",
+        "Training loss is monotone decreasing, so it alone cannot locate the minimum."
+      ],
+      "workedExample": {
+        "question": "A model records: epoch 10, training loss 0.50 and validation loss 0.48; epoch 20, training loss 0.25 and validation loss 0.35; epoch 30, training loss 0.12 and validation loss 0.42. Which epoch do you stop at, and what is the generalisation gap there?",
+        "steps": [
+          "Validation loss: 0.48 (epoch 10), 0.35 (epoch 20), 0.42 (epoch 30); the minimum is 0.35 at epoch 20, so t* = 20.",
+          "Gap at epoch 20: 0.35 - 0.25 = 0.10.",
+          "Gap at epoch 30: 0.42 - 0.12 = 0.30; training loss still falling while validation loss rises - the overfitting signature.",
+          "Keep the epoch-20 weights."
+        ],
+        "answer": "Stop at epoch 20 (t* = 20), where the validation loss is 0.35 and the generalisation gap is 0.10 (dimensionless); at epoch 30 the gap has grown to 0.30."
+      },
+      "commonMistakes": [
+        "Stopping when the training loss flattens - it flattens in every run, including the overfitting one.",
+        "Running to the last epoch because training loss still improves - the model then memorises dataset-specific noise and fails on new data.",
+        "Choosing the stopping epoch on the test set, which destroys the honest estimate of generalisation.",
+        "Reading panel e (loss vs training time, learning rate) as panel f - one is about the step size, the other about the validation curve."
+      ],
+      "topicIds": ["model-training-and-validation"]
+    }
+  ]
+}

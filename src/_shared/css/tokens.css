@@ -1,0 +1,161 @@
+/* tokens.css — design tokens for the 27020 Bioengineering platform.
+ * Every module inherits the same system; each module only overrides --accent.
+ */
+
+:root {
+  /* ---- neutral palette (light) ---- */
+  --bg:            #f6f7f9;
+  --bg-raised:     #ffffff;
+  --bg-sunken:     #eceef2;
+  --bg-code:       #f1f3f6;
+  --border:        #dde1e8;
+  --border-strong: #c3cad6;
+
+  --text:          #14181f;
+  --text-muted:    #5b6472;
+  --text-faint:    #838d9c;
+  --text-invert:   #ffffff;
+
+  /* ---- accents ---- */
+  --accent:        #2563eb;
+  --accent-strong: #1d4ed8;
+  --accent-soft:   #e8efff;
+  --accent-border: #b6c9fb;
+
+  /* ---- semantic ---- */
+  --ok:            #15803d;
+  --ok-soft:       #e6f4ea;
+  --warn:          #b45309;
+  --warn-soft:     #fdf1dc;
+  --danger:        #b91c1c;
+  --danger-soft:   #fdeaea;
+  --info-soft:     #e9f2fb;
+
+  /* ---- priority colours (high / medium / low) ---- */
+  --pri-high:      #b91c1c;
+  --pri-high-soft: #fdeaea;
+  --pri-medium:    #b45309;
+  --pri-medium-soft: #fdf1dc;
+  --pri-low:       #475569;
+  --pri-low-soft:  #eef1f5;
+
+  /* ---- typography ---- */
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-mono: "SF Mono", "JetBrains Mono", "Fira Code", ui-monospace, Menlo, Consolas, monospace;
+
+  --fs-xs:   0.78rem;
+  --fs-sm:   0.88rem;
+  --fs-base: 1rem;
+  --fs-md:   1.09rem;
+  --fs-lg:   1.28rem;
+  --fs-xl:   1.6rem;
+  --fs-2xl:  2.05rem;
+  --fs-3xl:  2.7rem;
+
+  --lh-tight: 1.25;
+  --lh-snug:  1.4;
+  --lh-body:  1.68;
+
+  /* ---- spacing ---- */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+
+  --radius-sm: 5px;
+  --radius:    9px;
+  --radius-lg: 15px;
+
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, .06), 0 1px 3px rgba(16, 24, 40, .08);
+  --shadow:    0 2px 4px rgba(16, 24, 40, .05), 0 6px 16px rgba(16, 24, 40, .08);
+  --shadow-lg: 0 8px 28px rgba(16, 24, 40, .14);
+
+  --sidebar-w: 268px;
+  --content-max: 1080px;
+
+  --transition: 150ms cubic-bezier(.4, 0, .2, 1);
+}
+
+/* ---- dark mode ---- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:            #0e1116;
+    --bg-raised:     #161b23;
+    --bg-sunken:     #1d232d;
+    --bg-code:       #1b212b;
+    --border:        #2a323e;
+    --border-strong: #3b4553;
+
+    --text:          #e7ecf3;
+    --text-muted:    #9aa5b4;
+    --text-faint:    #6f7b8b;
+    --text-invert:   #0e1116;
+
+    --accent:        #6f9bff;
+    --accent-strong: #8fb1ff;
+    --accent-soft:   #17233d;
+    --accent-border: #2c4372;
+
+    --ok:            #58cc88;
+    --ok-soft:       #12291b;
+    --warn:          #e8a84a;
+    --warn-soft:     #2b2113;
+    --danger:        #f2837e;
+    --danger-soft:   #2e1717;
+    --info-soft:     #14212e;
+
+    --pri-high:      #f2837e;
+    --pri-high-soft: #2e1717;
+    --pri-medium:    #e8a84a;
+    --pri-medium-soft: #2b2113;
+    --pri-low:       #9aa5b4;
+    --pri-low-soft:  #1d232d;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
+    --shadow:    0 2px 6px rgba(0, 0, 0, .45);
+    --shadow-lg: 0 10px 34px rgba(0, 0, 0, .6);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg:            #0e1116;
+  --bg-raised:     #161b23;
+  --bg-sunken:     #1d232d;
+  --bg-code:       #1b212b;
+  --border:        #2a323e;
+  --border-strong: #3b4553;
+
+  --text:          #e7ecf3;
+  --text-muted:    #9aa5b4;
+  --text-faint:    #6f7b8b;
+  --text-invert:   #0e1116;
+
+  --accent:        #6f9bff;
+  --accent-strong: #8fb1ff;
+  --accent-soft:   #17233d;
+  --accent-border: #2c4372;
+
+  --ok:            #58cc88;
+  --ok-soft:       #12291b;
+  --warn:          #e8a84a;
+  --warn-soft:     #2b2113;
+  --danger:        #f2837e;
+  --danger-soft:   #2e1717;
+  --info-soft:     #14212e;
+
+  --pri-high:      #f2837e;
+  --pri-high-soft: #2e1717;
+  --pri-medium:    #e8a84a;
+  --pri-medium-soft: #2b2113;
+  --pri-low:       #9aa5b4;
+  --pri-low-soft:  #1d232d;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow:    0 2px 6px rgba(0, 0, 0, .45);
+  --shadow-lg: 0 10px 34px rgba(0, 0, 0, .6);
+}

@@ -1,0 +1,92 @@
+{
+  "formulas": [
+    {
+      "id": "bio4-f-designing-biology-and-governance-ga-selection-mutation",
+      "name": "Genetic algorithm: fitness-proportional selection and mutation rate",
+      "priority": "high",
+      "latex": "P(x_i)=\\frac{f(x_i)}{\\sum_j f(x_j)}\\qquad p_{\\mathrm{mut}}=\\frac{n_{\\mathrm{mut}}}{N_{\\mathrm{genes}}}",
+      "summary": "Turns fitness scores into the probability that a candidate is copied into the next generation (roulette-wheel selection) and gives the probability that any one gene of the chromosome is mutated.",
+      "variables": [
+        {"symbol": "P(x_i)", "name": "Selection probability of candidate i", "unit": "1", "description": "Probability that candidate i is copied into the next generation; over all candidates these sum to 1."},
+        {"symbol": "x_i", "name": "Candidate solution i (chromosome)", "unit": "1", "description": "One encoded design; on the slide it is a string of six binary genes."},
+        {"symbol": "f(x_i)", "name": "Fitness of candidate i", "unit": "1", "description": "Scalar score of the candidate; without it selection has nothing to sort."},
+        {"symbol": "j", "name": "Index over the population", "unit": "1", "description": "Runs over every candidate, so the denominator is the population's total fitness."},
+        {"symbol": "p_{\\mathrm{mut}}", "name": "Mutation probability per gene", "unit": "1", "description": "Chance that one given gene flips in an offspring; crossover never changes a gene value."},
+        {"symbol": "n_{\\mathrm{mut}}", "name": "Mean number of genes mutated per offspring", "unit": "1", "description": "Count of mutated genes in a newly produced chromosome, e.g. 1 of the 6 genes."},
+        {"symbol": "N_{\\mathrm{genes}}", "name": "Number of genes per chromosome", "unit": "1", "description": "Length of the genetic representation; 6 in the slide's crossover diagram."}
+      ],
+      "whenToUse": "When you must convert fitness scores into selection probabilities, or state how often a GA changes a gene (for example: one of six genes mutated per offspring, what is the per-gene rate?).",
+      "recognise": ["probability of selecting a candidate / roulette-wheel selection", "fitness-proportional selection", "mutation rate of the genetic algorithm", "selection probability from a list of fitness values"],
+      "rearrangements": [
+        {"for": "f(x_i)", "latex": "f(x_i)=P(x_i)\\sum_j f(x_j)", "note": "Recovers a candidate's fitness from its selection probability and the population's total fitness."},
+        {"for": "n_{\\mathrm{mut}}", "latex": "n_{\\mathrm{mut}}=p_{\\mathrm{mut}}N_{\\mathrm{genes}}", "note": "Expected number of genes mutated per offspring (1 gene for p_mut = 1/6 with six genes)."},
+        {"for": "P(x_i)", "latex": "\\frac{P(x_i)}{P(x_j)}=\\frac{f(x_i)}{f(x_j)}", "note": "Relative selection probability of two candidates, for ranking without recomputing the total fitness."}
+      ],
+      "assumptions": [
+        "All fitness values are non-negative so that f(x_i)/sum f is a valid probability; shift or rescale fitness if it can be negative.",
+        "Every candidate is re-evaluated each generation, which is the GA's price: many fitness evaluations.",
+        "Selection is proportional to fitness and is followed by crossover and then mutation, in that order.",
+        "The fitness function is a faithful measure of the design goal; otherwise the GA optimises a proxy that may fail in the real organism."
+      ],
+      "workedExample": {
+        "question": "A GA searches 6-gene antenna designs. Its population holds four candidates with fitnesses 12, 8, 5 and 3. What is the probability that the fittest candidate is picked as a parent, and what is the per-gene mutation probability if one of the six genes is mutated per offspring?",
+        "steps": [
+          "Total fitness of the population: 12 + 8 + 5 + 3 = 28.",
+          "Selection probability of the fittest candidate: P(x_1) = 12/28 = 0.4286 (42.9 %); the others get 8/28 = 0.286, 5/28 = 0.179 and 3/28 = 0.107, which sum to 1.00.",
+          "Per-gene mutation probability: p_mut = n_mut/N_genes = 1/6 = 0.167 (16.7 % per gene).",
+          "Consequence: a gene stays unchanged with probability 5/6, so an offspring with no mutation at all has probability (5/6)^6 = 0.335; 1 - 0.335 = 0.665 of offspring carry at least one mutated gene."
+        ],
+        "answer": "P(x_1) = 0.43 (43 %) per selection draw and p_mut = 0.167 (17 %) per gene; 67 % of offspring carry at least one mutated gene."
+      },
+      "commonMistakes": [
+        "Normalising by the population size instead of the total fitness: P(x_i) = f(x_i)/N_pop is not roulette-wheel selection; the denominator is the sum of all fitnesses, so a poor population makes every survivor more likely to be copied.",
+        "Reading p_mut as the chance that the whole chromosome mutates: it is per gene, so at 1/6 per gene 67 % of offspring (not 17 %) carry at least one mutation.",
+        "Trusting the fitness function as biology: the GA maximises the score you wrote, so it can return a proxy-good design that fails in the organism, as with the 2006 NASA ST5 evolved antenna."
+      ],
+      "topicIds": ["designing-biology-and-governance"]
+    },
+    {
+      "id": "bio4-f-designing-biology-and-governance-crossover-design-space",
+      "name": "Why crossover cannot create new alleles: design space and mutation probability",
+      "priority": "medium",
+      "latex": "N_{\\mathrm{space}}=2^{N_{\\mathrm{genes}}}\\qquad P_{\\mathrm{any}}=1-\\left(1-p_{\\mathrm{mut}}\\right)^{N_{\\mathrm{genes}}}",
+      "summary": "Sizes the set of binary designs a GA can ever produce and gives the probability that an offspring carries at least one mutated gene, the only way new variation enters a GA population.",
+      "variables": [
+        {"symbol": "N_{\\mathrm{space}}", "name": "Number of distinct genotypes in the design space", "unit": "1", "description": "Every offspring a GA produces must be one of these; for a binary chromosome it is two to the power of the gene count."},
+        {"symbol": "N_{\\mathrm{genes}}", "name": "Number of genes per chromosome", "unit": "1", "description": "Length of the binary representation; 6 in the slide's crossover diagram."},
+        {"symbol": "P_{\\mathrm{any}}", "name": "Probability an offspring carries at least one mutated gene", "unit": "1", "description": "Fraction of offspring whose gene string differs from the strings of both parents."},
+        {"symbol": "p_{\\mathrm{mut}}", "name": "Mutation probability per gene", "unit": "1", "description": "Chance that a given gene flips in an offspring; mutation alone changes a gene value."}
+      ],
+      "whenToUse": "When the question asks why crossover alone cannot create new alleles, how many distinct solutions a GA with N binary genes can ever visit, or how often an offspring differs from its parents.",
+      "recognise": ["why can crossover not by itself create new alleles", "how many possible solutions / size of the design space", "probability that an offspring is mutated", "mutation is the only source of new alleles"],
+      "rearrangements": [
+        {"for": "p_{\\mathrm{mut}}", "latex": "p_{\\mathrm{mut}}=1-\\left(1-P_{\\mathrm{any}}\\right)^{1/N_{\\mathrm{genes}}}", "note": "Per-gene mutation rate implied by an observed fraction of mutated offspring."},
+        {"for": "N_{\\mathrm{genes}}", "latex": "N_{\\mathrm{genes}}=\\frac{\\ln\\left(1-P_{\\mathrm{any}}\\right)}{\\ln\\left(1-p_{\\mathrm{mut}}\\right)}", "note": "How many genes would reproduce an observed P_any at a given per-gene rate."},
+        {"for": "N_{\\mathrm{space}}", "latex": "N_{\\mathrm{genes}}=\\log_2 N_{\\mathrm{space}}", "note": "Genes needed to cover a given number of distinct designs: 64 designs need six binary genes."}
+      ],
+      "assumptions": [
+        "The encoding is binary (each gene 0 or 1), so both alleles already exist in the population and the design space holds exactly 2^N genotypes.",
+        "Mutations in different genes are independent and all have the same probability p_mut.",
+        "Crossover only swaps gene blocks between the two parents (one-point, two-point or uniform); it never duplicates, deletes or invents a gene value.",
+        "The GA does not re-seed the population with random chromosomes, so all new variation really does enter through mutation."
+      ],
+      "workedExample": {
+        "question": "A GA encodes a solution as a 6-gene binary chromosome and mutates each gene with probability 1/6. How many distinct solutions can it ever visit, and what fraction of offspring differ from their parents?",
+        "steps": [
+          "Design space of a binary chromosome: N_space = 2^6 = 64 distinct genotypes; the four candidate strings on the slide are four of those 64.",
+          "Chance that a given gene is untouched: 1 - p_mut = 1 - 1/6 = 5/6.",
+          "Chance that all six genes are untouched, i.e. the offspring is a pure crossover recombinant: (5/6)^6 = 15625/46656 = 0.3349.",
+          "Chance that at least one gene is mutated: P_any = 1 - 0.3349 = 0.6651 (66.5 %).",
+          "Crossover check (slide Fig. 4.1): parents 001100 and 100111 cut after gene 4 give offspring 001111 and 100100, both existing members of the same 64-genotype space, so crossover adds no new allele."
+        ],
+        "answer": "The GA can visit 2^6 = 64 genotypes and 0.665 (67 %) of offspring differ from their parents; the remaining 0.335 (33 %) are pure recombinants of gene values that already existed."
+      },
+      "commonMistakes": [
+        "Saying crossover creates new alleles: it only recombines gene values already present in the two parents, so every offspring stays inside the same 2^N space; only mutation changes a gene value.",
+        "Using p_mut as the probability that an offspring is mutated: with six genes at p_mut = 1/6 the per-gene rate is 0.167 but the per-offspring rate is 0.665.",
+        "Sizing the design space as N^2 or N!: for N binary genes it is 2^N, i.e. only 64 designs for the slide's 6-gene chromosome, which is why a GA needs a population and repeated mutation."
+      ],
+      "topicIds": ["designing-biology-and-governance"]
+    }
+  ]
+}

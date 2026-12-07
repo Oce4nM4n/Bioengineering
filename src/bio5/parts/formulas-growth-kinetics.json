@@ -1,0 +1,140 @@
+{
+  "formulas": [
+    {
+      "id": "bio5-f-growth-kinetics-exponential-growth",
+      "name": "Exponential growth of a microbial population",
+      "priority": "high",
+      "latex": "N(t) = N_0 \\cdot e^{\\mu(t-t_0)}",
+      "summary": "Gives the cell density of a growing microbial culture from the starting density, the specific growth rate and the elapsed time.",
+      "variables": [
+        {"symbol": "N(t)", "name": "cell density at time t", "unit": "cells/mL", "description": "Number of viable cells per millilitre at time t."},
+        {"symbol": "N_0", "name": "cell density at time t_0", "unit": "cells/mL", "description": "Starting inoculum, counted at the moment exponential growth began."},
+        {"symbol": "\\mu", "name": "specific growth rate", "unit": "h⁻¹", "description": "Per-cell growth constant; equals the slope of ln N against time."},
+        {"symbol": "t", "name": "time", "unit": "h", "description": "Elapsed time measured from t_0."},
+        {"symbol": "t_0", "name": "start of the exponential phase", "unit": "h", "description": "Time at which N_0 was counted."},
+        {"symbol": "e", "name": "base of the natural logarithm", "unit": "1", "description": "Euler's number, 2.718; the base in which the exponential law is written."}
+      ],
+      "whenToUse": "Any 'how many cells will there be', 'how long until the culture reaches a target density' or 'what inoculum do I need' question.",
+      "recognise": ["'how many cells/mL will the culture have'", "'how long does it take to reach 10⁹ cells/mL'", "'what inoculum density', 'rearrange the growth equation for log N₀'"],
+      "rearrangements": [
+        {"for": "\\mu", "latex": "\\mu = \\frac{\\ln N - \\ln N_0}{t - t_0}", "note": "Growth rate from two cell counts and the time between them."},
+        {"for": "N_0", "latex": "N_0 = N\\,e^{-\\mu(t-t_0)}", "note": "Inoculum needed to reach target density N at a chosen time (exercise 5c)."},
+        {"for": "t", "latex": "t = t_0 + \\frac{\\ln(N/N_0)}{\\mu}", "note": "Time to grow from N_0 to a target N (exercise 5b)."},
+        {"for": "\\log_{10} N", "latex": "\\log_{10} N = \\log_{10} N_0 + \\frac{\\mu t}{2.303}", "note": "Base-10 form; on a log10 plot the exponential phase is a straight line of slope \\(\\mu/2.303\\)."}
+      ],
+      "assumptions": [
+        "The culture is in the exponential phase: resources in excess, no inhibitor or waste accumulating, so \\(\\mu\\) is constant.",
+        "One homogeneous population in a closed vessel, every cell dividing at the same rate.",
+        "No cells are lost: no death, no lysis, no removal from the vessel.",
+        "No adaptation delay is counted: t_0 is the start of the exponential phase, not the moment of inoculation.",
+        "N is a direct cell count per unit volume, not a colony-forming-unit count."
+      ],
+      "workedExample": {
+        "question": "Bacterium C has a generation time of 20 min and is inoculated at 1 cell/mL. How long until it reaches 10⁹ cells/mL, and how many cells/mL are there after 3 h?",
+        "steps": [
+          "Growth rate: μ = 0.693/g with g = 20 min = 0.333 h, so μ = 0.693/0.333 = 2.079 h⁻¹.",
+          "Rearrange for time: t = ln(N/N_0)/μ = ln(10⁹/1)/2.079 = 20.72/2.079 = 9.97 h.",
+          "Check by doublings: n = log₂(10⁹) = 29.9 ≈ 30 doublings, and 30 × 20 min = 600 min = 10 h — the same time.",
+          "Density after 3 h: N = 1·e^(2.079 × 3) = e^6.237 = 5.1 × 10² cells/mL."
+        ],
+        "answer": "t ≈ 9.97 h (≈ 10 h, the sheet's 'about 9.9 hours') to reach 10⁹ cells/mL; N(3 h) ≈ 5.1 × 10² cells/mL."
+      },
+      "commonMistakes": [
+        "Applying the exponential law to lag, stationary or death phase; the curve bends there.",
+        "Quoting 8.9 h for the 10⁹ target: 8.86 h belongs to 10⁸ cells/mL, 10⁹ gives 9.97 h.",
+        "Writing N as a concentration in mol/L, or reading cells/mL as CFU/mL.",
+        "In the base-10 form dividing μt by 2.303 instead of multiplying; the factor divides μt only when solving for μ."
+      ],
+      "topicIds": ["growth-kinetics"]
+    },
+    {
+      "id": "bio5-f-growth-kinetics-generation-time",
+      "name": "Specific growth rate from generation time (μ = 0.693/g)",
+      "priority": "high",
+      "latex": "\\mu = \\frac{\\ln 2}{g} = \\frac{0.693}{g}",
+      "summary": "Computes the specific growth rate of a bacterium straight from its generation time, the time one cell takes to become two.",
+      "variables": [
+        {"symbol": "\\mu", "name": "specific growth rate", "unit": "h⁻¹", "description": "Per-cell growth constant; equals the slope of ln N against time."},
+        {"symbol": "g", "name": "generation time (doubling time)", "unit": "h", "description": "Time for one cell to divide into two; must be in hours if μ is wanted in h⁻¹."},
+        {"symbol": "\\ln 2", "name": "natural log of two", "unit": "1", "description": "0.693; the rise in ln N produced by one doubling."},
+        {"symbol": "0.693", "name": "ln 2 rounded to three decimals", "unit": "1", "description": "The numerator used with g in hours, so that μ comes out in h⁻¹."}
+      ],
+      "whenToUse": "Whenever you are given a generation or doubling time and asked for the growth rate, or need to convert between the two.",
+      "recognise": ["'specific growth rate', 'growth rate in h⁻¹'", "'generation time', 'doubling time', 'time for one cell to become two'", "'how many doublings', 'how many generations'"],
+      "rearrangements": [
+        {"for": "g", "latex": "g = \\frac{0.693}{\\mu}", "note": "Generation time from a growth rate you have measured or been given."},
+        {"for": "n (number of doublings)", "latex": "n = \\frac{\\ln(N/N_0)}{\\ln 2} = \\frac{\\mu t}{0.693}", "note": "Doublings needed to go from N_0 to N, and doublings achieved in time t."},
+        {"for": "t", "latex": "t = \\frac{0.693\\,n}{\\mu} = n\\,g", "note": "Time for n doublings — the back-of-the-envelope route used in exercise 5b."}
+      ],
+      "assumptions": [
+        "Growth is exponential with a constant μ over the whole interval considered.",
+        "g is the time for a single cell to become two (one doubling), not the time for the whole population to double.",
+        "Units are consistent: with g in hours μ comes out in h⁻¹, so convert minutes to hours before dividing.",
+        "The generation time was measured under the same conditions (medium, temperature) as the culture being sized."
+      ],
+      "workedExample": {
+        "question": "Bacteria A, B and C have generation times of 60, 30 and 20 min. Give their specific growth rates in h⁻¹, and state how many doublings each makes in 6 h.",
+        "steps": [
+          "A: g = 60 min = 1 h, so μ = 0.693/1 = 0.693 h⁻¹.",
+          "B: g = 30 min = 0.5 h, so μ = 0.693/0.5 = 1.386 h⁻¹.",
+          "C: g = 20 min = 0.333 h, so μ = 0.693/0.333 = 2.079 h⁻¹.",
+          "Doublings in 6 h: n = μt/0.693 = t/g, so A 6/1 = 6, B 6/0.5 = 12, C 6/0.333 = 18."
+        ],
+        "answer": "μ_A = 0.69 h⁻¹, μ_B = 1.39 h⁻¹, μ_C = 2.08 h⁻¹; in 6 h they make 6, 12 and 18 doublings respectively."
+      },
+      "commonMistakes": [
+        "Dividing 0.693 by a time in minutes and reporting it as h⁻¹: 0.693/20 = 0.0347 min⁻¹ = 2.08 h⁻¹, a factor of 60 adrift.",
+        "Using 2.303 instead of 0.693: 0.693 is ln 2 (one doubling), 2.303 is ln 10 (the log conversion).",
+        "Reading g as the doubling time of the whole population instead of one cell becoming two.",
+        "Dropping the h⁻¹ unit on μ, or leaving μ in min⁻¹ when the question asks for h⁻¹."
+      ],
+      "topicIds": ["growth-kinetics"]
+    },
+    {
+      "id": "bio5-f-growth-kinetics-two-point-growth-rate",
+      "name": "Growth rate from two cell counts (ln and log10 forms)",
+      "priority": "medium",
+      "latex": "\\mu = \\frac{\\ln N - \\ln N_0}{t - t_0} = \\frac{2.303\\,(\\log_{10} N - \\log_{10} N_0)}{t - t_0}",
+      "summary": "Computes the specific growth rate from any two measured cell densities and the time between them, in natural-log or base-10 form.",
+      "variables": [
+        {"symbol": "\\mu", "name": "specific growth rate", "unit": "h⁻¹", "description": "Per-cell growth constant fitted between the two counts."},
+        {"symbol": "N", "name": "cell density at the later time", "unit": "cells/mL", "description": "Measured density at time t."},
+        {"symbol": "N_0", "name": "cell density at the earlier time", "unit": "cells/mL", "description": "Measured density at time t_0."},
+        {"symbol": "t", "name": "time of the later count", "unit": "h", "description": "Elapsed time of the second measurement."},
+        {"symbol": "t_0", "name": "time of the earlier count", "unit": "h", "description": "Elapsed time of the first measurement."},
+        {"symbol": "2.303", "name": "log conversion factor", "unit": "1", "description": "ln 10; turns a base-10 log difference into a natural-log difference."}
+      ],
+      "whenToUse": "When you are handed two cell counts and a time interval and asked for the growth rate, or need to turn a log-plot slope into μ.",
+      "recognise": ["'given N and N_0 and the time, find the growth rate'", "'how is bacterial growth rate calculated'", "'read the slope off the log plot', 'log of numbers of bacteria'"],
+      "rearrangements": [
+        {"for": "N_0", "latex": "\\log_{10} N_0 = \\log_{10} N - \\frac{\\mu t}{2.303}", "note": "Base-10 solve for the inoculum, the form hinted at in exercise 5c."},
+        {"for": "N_0", "latex": "N_0 = N\\,e^{-\\mu(t-t_0)}", "note": "The same result written in natural logs."},
+        {"for": "\\mu from a log10-plot slope", "latex": "\\mu = 2.303 \\times \\text{slope of } \\log_{10} N \\text{ against } t", "note": "On a log10 plot the exponential phase is straight; its slope is μ/2.303."},
+        {"for": "g (generation time)", "latex": "g = \\frac{0.693}{\\mu}", "note": "Generation time from the fitted growth rate."}
+      ],
+      "assumptions": [
+        "Both counts come from the exponential phase of the same batch, so μ is constant between them.",
+        "Counts are direct cell counts per unit volume (not CFU) and the culture volume did not change.",
+        "t and t_0 are in the same unit, hours if μ is wanted in h⁻¹.",
+        "The two logs are paired: natural logs need no factor, base-10 logs need the 2.303 multiplier.",
+        "A count taken in lag or stationary phase biases μ and must be excluded."
+      ],
+      "workedExample": {
+        "question": "A culture has 5.0 × 10⁶ cells/mL at t = 2 h and 2.0 × 10⁸ cells/mL at t = 5 h. Find the specific growth rate μ and the generation time g.",
+        "steps": [
+          "Natural-log form: μ = (ln(2.0 × 10⁸) − ln(5.0 × 10⁶))/(5 − 2) = (19.114 − 15.425)/3 = 3.689/3 = 1.230 h⁻¹.",
+          "Base-10 form: log(2.0 × 10⁸) = 8.301 and log(5.0 × 10⁶) = 6.699, so μ = 2.303 × (8.301 − 6.699)/3 = 2.303 × 1.602/3 = 3.690/3 = 1.230 h⁻¹ — the same answer.",
+          "Generation time: g = 0.693/1.230 = 0.564 h = 33.8 min."
+        ],
+        "answer": "μ ≈ 1.23 h⁻¹, corresponding to a generation time g ≈ 0.56 h (≈ 34 min)."
+      },
+      "commonMistakes": [
+        "Putting the 2.303 factor in the wrong place: a base-10 log difference must be multiplied by 2.303 to become a natural-log difference.",
+        "Mixing ln and log₁₀ inside one equation.",
+        "Using a time in minutes with μ in h⁻¹, or using the number of cells instead of the time interval as the divisor.",
+        "Taking one count in lag phase and one in exponential phase; the fitted μ then means nothing."
+      ],
+      "topicIds": ["growth-kinetics"]
+    }
+  ]
+}

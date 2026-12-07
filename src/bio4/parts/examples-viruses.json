@@ -1,0 +1,137 @@
+{
+  "examples": [
+    {
+      "id": "bio4-e-viruses-1",
+      "category": "Quantitative immune escape (EC50 fold-dilution shift)",
+      "title": "How much more serum does a variant need?",
+      "difficulty": "medium",
+      "prompt": "Twelve sera from vaccinated people each neutralise 50 % of wild-type SARS-CoV-2 at a serum dilution of 1:2 000, but the same sera reach 50 % neutralisation of Omicron BA.1 only at a dilution of 1:80. (a) What is the fold-dilution shift F for Omicron BA.1, and what does it mean in terms of neutralising antibody? (b) The slides plot log10 F on a 0-5 axis: where does this cohort sit? (c) A second cohort of convalescent sera shows a 9.0-fold shift against Omicron. If that cohort neutralises wild type at 1:5 000, at what dilution does it reach 50 % neutralisation of Omicron? (d) Which cohort keeps more neutralising activity against Omicron, and by what factor?",
+      "given": [
+        "Vaccinated cohort, wild type: 50 % neutralisation at serum dilution 1:2 000 (d_WT = 2 000, dimensionless)",
+        "Vaccinated cohort, Omicron BA.1: 50 % neutralisation at serum dilution 1:80 (d_variant = 80, dimensionless)",
+        "Convalescent cohort fold-dilution shift against Omicron: F = 9.0 (dimensionless)",
+        "Convalescent cohort, wild type: 50 % neutralisation at serum dilution 1:5 000",
+        "Number of sera in the vaccinated cohort: n = 12"
+      ],
+      "recognise": "Two 50 % neutralisation dilutions for the same serum against two viruses, or a named fold shift (4.4x, 30.5x), means the EC50 fold-dilution shift.",
+      "concepts": [
+        "EC50 read as a serum dilution 1:d",
+        "F = d_WT / d_variant",
+        "escape means loss of antibody recognition, not loss of receptor binding"
+      ],
+      "steps": [
+        {"text": "Read both endpoints as the dilution denominators d the formula uses.", "math": "d_{\\mathrm{WT}} = 2000,\\quad d_{\\mathrm{Omicron}} = 80"},
+        {"text": "Divide the denominators: the escaped variant needs the serum less diluted, so d_variant is smaller and F comes out larger than 1.", "math": "F = \\frac{d_{\\mathrm{WT}}}{d_{\\mathrm{Omicron}}} = \\frac{2000}{80} = 25"},
+        {"text": "Interpret F: 25 times as much neutralising antibody (equivalently, 25 times as concentrated serum) is needed, so only 1/F of the wild-type activity survives.", "math": "\\frac{1}{F} = \\frac{1}{25} = 0.04 = 4\\%"},
+        {"text": "Place the shift on the log10 axis the slides use.", "math": "\\log_{10} F = \\log_{10} 25 = 1.40"},
+        {"text": "Invert the relation for the convalescent cohort, then compare cohorts by residual activity, i.e. by the inverse of each shift.", "math": "d_{\\mathrm{Omicron}} = \\frac{d_{\\mathrm{WT}}}{F} = \\frac{5000}{9.0} = 555.6 \\approx 1:556;\\quad \\frac{25}{9.0} = 2.78"}
+      ],
+      "answer": "(a) F = 25 (25-fold more serum or neutralising antibody; 4 % of wild-type activity remains). (b) log10 F = 1.40 on the 0-5 axis. (c) 1:556 (d = 555.6). (d) The convalescent cohort keeps 2.8-fold more neutralising activity against Omicron than the vaccinated cohort.",
+      "units": "dimensionless; endpoints quoted as 1:d",
+      "verification": [
+        "Back-substitution: 556 x 9.0 = 5 004, which reproduces the stated 1:5 000 wild-type endpoint at the stated 9.0-fold shift.",
+        "Benchmark against slide 51: F = 25 is the same order as the printed 4.4x and 30.5x shifts, and log10 25 = 1.40 falls in the 0-1.5 band where the slides place the Omicron samples."
+      ],
+      "commonMistakes": [
+        "Inverting the fold: for an escaped variant F = d_WT/d_variant is greater than 1, so 80/2000 = 0.04 is wrong.",
+        "Reading a dilution of 1:80 as a concentration of 80 instead of 1/80, which flips the ratio.",
+        "Mixing conventions: F may be a ratio of dilutions or of antibody concentrations, but never both in one quotient."
+      ],
+      "alternatives": [
+        "Read it in concentrations instead: the antibody concentration needed against Omicron is 25 times that needed against wild type, so F = C_variant / C_WT = 25."
+      ],
+      "topicIds": ["viruses"],
+      "formulaIds": ["bio4-f-viruses-ec50-fold-shift"]
+    },
+    {
+      "id": "bio4-e-viruses-2",
+      "category": "Genome economy (gene density)",
+      "title": "Why viruses carry so few genes",
+      "difficulty": "medium",
+      "prompt": "A small ssDNA virus has a genome of 5 000 base pairs and 5 protein-coding genes; bacteriophage T4 has 169 000 bp and 150 protein-coding genes; Mimivirus has 3 200 000 bp and 1 100 protein-coding genes. Using 1 bp = 3.4 x 10^-10 m: (a) give the genome length of each in metres; (b) give the gene density of each in coding genes per megabase; (c) T4's genome is 34 times longer than the small virus's but carries only 30 times as many genes, so what does the extra length consist of, and how long is it if an average coding sequence is 1 000 bp; (d) Is Mimivirus more or less gene-dense than T4, how many coding genes could its genome hold at T4's density, and why is it still called an exception to the viral pattern?",
+      "given": [
+        "Small ssDNA virus: genome 5 000 bp, 5 protein-coding genes",
+        "Bacteriophage T4: genome 169 000 bp, 150 protein-coding genes",
+        "Mimivirus: genome 3 200 000 bp, 1 100 protein-coding genes",
+        "Length of one base pair: 3.4 x 10^-10 m (0.34 nm)",
+        "Mean length of one coding sequence: 1 000 bp"
+      ],
+      "recognise": "A genome length plus a gene count, or a question about why viruses have few genes, asks for gene density: genome length in metres, then genes per Mb.",
+      "concepts": [
+        "rho = N_genes / L_genome",
+        "extra genome length adds non-coding DNA, not new genes",
+        "Mimivirus breaks the pattern in gene count, not in density"
+      ],
+      "steps": [
+        {"text": "Convert each genome to metres with L = N_bp x 3.4 x 10^-10 m; a duplex is counted once.", "math": "L_{\\mathrm{small}} = 1.70 \\times 10^{-6}\\ \\mathrm{m},\\quad L_{\\mathrm{T4}} = 5.75 \\times 10^{-5}\\ \\mathrm{m},\\quad L_{\\mathrm{Mimi}} = 1.09 \\times 10^{-3}\\ \\mathrm{m}"},
+        {"text": "Divide the coding-gene count by the genome length.", "math": "\\rho = \\frac{N_{\\mathrm{genes}}}{L}:\\quad 2.94 \\times 10^{6},\\; 2.61 \\times 10^{6},\\; 1.01 \\times 10^{6}\\ \\mathrm{gene/m}"},
+        {"text": "Quote it per megabase: 1 Mb of DNA is 10^6 bp = 3.4 x 10^-4 m, so multiply genes per metre by that length per Mb.", "math": "\\rho_{\\mathrm{Mb}} = \\rho \\times 3.4 \\times 10^{-4}\\ \\mathrm{m/Mb}\\;\\Rightarrow\\; 1000,\\; 888,\\; 344\\ \\mathrm{genes/Mb}"},
+        {"text": "Spend the genome on coding sequence at about 1 000 bp per gene and see what the extra length must be.", "math": "150 \\times 1000 = 150\\,000\\ \\mathrm{bp};\\quad (169\\,000 - 5\\,000) - (150 - 5) \\times 1000 = 19\\,000\\ \\mathrm{bp}\\ \\mathrm{non-coding}"},
+        {"text": "Compare Mimivirus with T4: its density is lower, and its genome has room for far more coding genes than it carries.", "math": "\\frac{888}{344} = 2.58;\\quad 3.2\\ \\mathrm{Mb} \\times 887.6\\ \\mathrm{gene/Mb} = 2\\,840\\ \\mathrm{genes}"}
+      ],
+      "answer": "(a) 1.70 x 10^-6 m, 5.75 x 10^-5 m and 1.09 x 10^-3 m (about 1.1 mm for Mimivirus). (b) 1 000, 888 and 344 coding genes per Mb for the small virus, T4 and Mimivirus. (c) T4's extra 164 000 bp contains 145 000 bp of new coding sequence, leaving about 19 000 bp (11 % of the genome) non-coding - the horizontal streaks on the slide's log-log plot. (d) Mimivirus is 2.6 times less gene-dense than T4 and could hold about 2 840 coding genes at T4's density; it is an exception in gene count (1 100 genes, above the 10^0-10^1 viral band and above the free-living bacterial cloud) because it carries much of its own translation machinery.",
+      "units": "m for genome length; coding genes per megabase (genes/Mb) for density",
+      "verification": [
+        "Two routes agree: (2.94 x 10^6 gene/m) x (3.4 x 10^-4 m/Mb) = 1 000 genes/Mb, identical to 5 genes / 0.005 Mb.",
+        "Back-substitution: 150 genes / 0.169 Mb = 887.6 and 1 100 / 3.2 = 343.8 genes/Mb, and 887.6 / 343.8 = 2.58 with 2.58 x 343.8 = 887.",
+        "Order of magnitude: 3.2 x 10^6 bp x 0.34 nm = 1.09 mm of DNA, a bacterium's length scale, against 1.7 um for the 5 000 bp virus."
+      ],
+      "commonMistakes": [
+        "Converting genes per metre to genes per Mb with 10^-6 m/Mb: 1 Mb of DNA is 3.4 x 10^-4 m, so the right factor is 3.4 x 10^-4 m/Mb.",
+        "Counting both strands of the duplex, which doubles the base pairs but not the genome length.",
+        "Reading the horizontal green streaks on the log-log plot as extra genes: they are extra non-coding DNA."
+      ],
+      "alternatives": [
+        "Skip the metre conversion: genes per Mb = N_genes / (N_bp / 10^6), i.e. 5 / 0.005, 150 / 0.169 and 1 100 / 3.2."
+      ],
+      "topicIds": ["viruses"],
+      "formulaIds": ["bio4-f-viruses-genome-economy"]
+    },
+    {
+      "id": "bio4-e-viruses-3",
+      "category": "Virion scale and exposed surface area",
+      "title": "How much surface does an enveloped virion present?",
+      "difficulty": "easy",
+      "prompt": "An enveloped virus particle is 120 nm in diameter and carries 80 spike projections, each a cylinder 12 nm long and 6 nm in diameter. A non-enveloped (naked) virus of the same family is 60 nm across with no spikes. (a) Compute the smooth-sphere surface area of the enveloped particle. (b) Compute the extra exposed area contributed by the spikes (lateral surface of each cylinder, pi d h) and the total exposed area. (c) What fraction of the total exposed area comes from the spikes? (d) How many times more exposed surface does the enveloped spiky particle present than the naked particle? (e) A football has a diameter of 22 cm. Is the claim that a virion's surface area is larger than a football quantitatively supportable for a single particle of this size?",
+      "given": [
+        "Enveloped particle diameter d = 120 nm",
+        "Number of spike projections N = 80",
+        "Each spike: cylinder, length h = 12 nm, diameter 6 nm",
+        "Naked virion diameter = 60 nm",
+        "Football diameter = 0.22 m",
+        "pi = 3.1416"
+      ],
+      "recognise": "A diameter in nm, a micrograph scale bar, or the words surface area and larger than a football ask for A = pi d^2 on a sphere, with any spikes added on top.",
+      "concepts": [
+        "sphere area A = 4 pi r^2 = pi d^2",
+        "surface scales with d^2, volume with d^3",
+        "each spike adds exposed area on top of the smooth-sphere value",
+        "the football caption on slide 42 is qualitative, not per-particle"
+      ],
+      "steps": [
+        {"text": "Convert the diameter to metres and compute the smooth-sphere baseline area.", "math": "d = 1.20 \\times 10^{-7}\\ \\mathrm{m};\\quad A = \\pi d^{2} = \\pi (1.20 \\times 10^{-7}\\ \\mathrm{m})^{2} = 4.52 \\times 10^{-14}\\ \\mathrm{m}^{2}"},
+        {"text": "Each spike is a cylinder and only its curved lateral surface is exposed, so its added area is pi d h.", "math": "A_{\\mathrm{spike}} = \\pi d_{\\mathrm{spike}} h = \\pi (6 \\times 10^{-9}\\ \\mathrm{m})(12 \\times 10^{-9}\\ \\mathrm{m}) = 2.26 \\times 10^{-16}\\ \\mathrm{m}^{2};\\quad N A_{\\mathrm{spike}} = 80 \\times 2.26 \\times 10^{-16}\\ \\mathrm{m}^{2} = 1.81 \\times 10^{-14}\\ \\mathrm{m}^{2}"},
+        {"text": "Add the spike area to the smooth sphere to get the total exposed area, and take the spike share.", "math": "A_{\\mathrm{total}} = 4.52 \\times 10^{-14} + 1.81 \\times 10^{-14} = 6.33 \\times 10^{-14}\\ \\mathrm{m}^{2};\\quad \\frac{1.81 \\times 10^{-14}}{6.33 \\times 10^{-14}} = 0.286 \\approx 29\\%"},
+        {"text": "Compare with the naked 60 nm particle, whose surface is a plain sphere.", "math": "A_{\\mathrm{naked}} = \\pi (6.0 \\times 10^{-8}\\ \\mathrm{m})^{2} = 1.13 \\times 10^{-14}\\ \\mathrm{m}^{2};\\quad \\frac{A_{\\mathrm{total}}}{A_{\\mathrm{naked}}} = \\frac{6.33 \\times 10^{-14}}{1.13 \\times 10^{-14}} = 5.6"},
+        {"text": "Test the football claim with the football's own area.", "math": "A_{\\mathrm{football}} = \\pi (0.22\\ \\mathrm{m})^{2} = 0.152\\ \\mathrm{m}^{2};\\quad \\frac{A_{\\mathrm{total}}}{A_{\\mathrm{football}}} = \\frac{6.33 \\times 10^{-14}\\ \\mathrm{m}^{2}}{0.152\\ \\mathrm{m}^{2}} = 4.2 \\times 10^{-13}"}
+      ],
+      "answer": "(a) 4.52 x 10^-14 m^2. (b) Spikes add 1.81 x 10^-14 m^2, giving a total exposed area of 6.33 x 10^-14 m^2. (c) 29 % of the exposed area comes from the spikes. (d) 5.6 times more exposed surface than the naked 60 nm particle. (e) No - one particle presents only 4.2 x 10^-13 of a football's surface, so the caption is a qualitative statement about the spiky envelope, not a measurable per-particle fact.",
+      "units": "m^2 (square metres); ratios dimensionless",
+      "verification": [
+        "Scaling check: a doubled diameter quadruples the smooth area (4.52e-14 / 1.13e-14 = 4.0) and the spikes add a factor 6.33 / 4.52 = 1.40, so 4.0 x 1.40 = 5.6, reproducing part (d).",
+        "Order of magnitude against the football benchmark: 6.33 x 10^-14 m^2 = 6.3 x 10^4 nm^2 against the football's 0.152 m^2 = 1.5 x 10^17 nm^2, so one virion is about 2 x 10^12 times smaller in surface area than a football.",
+        "Spike budget: one spike (2.26 x 10^-16 m^2) is 0.5 % of the smooth area, so 80 of them add about 40 %, matching 1.81 x 10^-14 / 4.52 x 10^-14 = 0.40."
+      ],
+      "commonMistakes": [
+        "Using r instead of d in A = pi d^2, which makes the area four times too small.",
+        "Reporting the smooth-sphere value as the exposed area and forgetting the spikes, which add 40 % here.",
+        "Confusing surface with volume: a doubled diameter quadruples the surface but octuples the volume."
+      ],
+      "alternatives": [
+        "Scale from the naked particle: area goes with d^2, so the smooth factor is 4.0 and the spike contribution relative to the naked particle is 1.81 x 10^-14 / 1.13 x 10^-14 = 1.60, giving 4.0 + 1.6 = 5.6."
+      ],
+      "topicIds": ["viruses"],
+      "formulaIds": ["bio4-f-viruses-virion-surface-area"]
+    }
+  ]
+}

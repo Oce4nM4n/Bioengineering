@@ -1,0 +1,156 @@
+{
+  "formulas": [
+    {
+      "id": "bio5-f-evolution-and-gene-transfer-mutation-supply",
+      "name": "Mutation supply and probability of mutation",
+      "priority": "high",
+      "latex": "n = \\frac{t}{g} = \\frac{\\mu_g t}{\\ln 2}, \\qquad M = N\\,\\mu, \\qquad P(\\text{mutation in } n \\text{ generations}) = 1 - (1-\\mu)^{n} \\approx n\\mu",
+      "summary": "Gives the generations elapsed n, the expected number of new mutants M produced each generation by a population of N cells, and the probability P that a lineage has mutated after n generations.",
+      "variables": [
+        {"symbol": "n", "name": "Generations elapsed", "unit": "1", "description": "Number of doublings the lineage has completed in elapsed time t, so a count with no unit."},
+        {"symbol": "t", "name": "Elapsed time", "unit": "h", "description": "Time the culture has been growing."},
+        {"symbol": "g", "name": "Generation time", "unit": "h", "description": "Time for one cell to become two (10-20 min for vibrios, 20-50 h for Pelagibacter)."},
+        {"symbol": "\\mu", "name": "Mutation rate", "unit": "1", "description": "Probability that one cell division creates a heritable mutation in one cell (10^-6 to 10^-9 per cell per generation, ~10^-5 in hypermutators)."},
+        {"symbol": "\\mu_g", "name": "Specific growth rate", "unit": "h^-1", "description": "Exponential growth rate of the population, equal to 0.693/g; the growth slide writes it as mu, and it is a rate, not a mutation probability."},
+        {"symbol": "M", "name": "New mutants per generation", "unit": "cells", "description": "Expected number of new mutant cells created each generation in the population."},
+        {"symbol": "N", "name": "Population size", "unit": "cells", "description": "Number of cells in the population."},
+        {"symbol": "P", "name": "Probability of mutation", "unit": "1", "description": "Probability that a given lineage carries at least one mutation after n generations."},
+        {"symbol": "\\ln 2", "name": "Natural log of 2", "unit": "1", "description": "Constant 0.693 that converts growth rate into generations."}
+      ],
+      "whenToUse": "Use it whenever a question asks how many mutations a population produces, how fast resistance can appear, or the chance that a given lineage carries a mutation.",
+      "recognise": [
+        "a mutation rate (10^-6-10^-9 per cell per generation) is given and the question asks how many mutants appear",
+        "a generation time (10-20 min) is given and the question asks how many generations pass in a given time",
+        "the question asks for the probability that a cell or lineage has mutated after n generations",
+        "the question asks why a rare mutation appears 'too quickly' - the supply is M = N mu"
+      ],
+      "rearrangements": [
+        {"for": "n", "latex": "n = \\frac{t}{g} = \\frac{\\mu_g t}{\\ln 2}", "note": "Use t/g with the generation time; the second form uses the specific growth rate mu_g = 0.693/g (h^-1) from the exponential-growth card."},
+        {"for": "\\mu", "latex": "\\mu = \\frac{M}{N}", "note": "Recovers the per-cell mutation rate from a measured number of new mutants per generation."},
+        {"for": "\\mu", "latex": "\\mu = 1 - (1-P)^{1/n}", "note": "Recovers the mutation rate from the measured probability P of mutation after n generations."}
+      ],
+      "assumptions": [
+        "Mutation events are independent and rare, so (1-mu)^n holds and the approximation n*mu needs n*mu << 1.",
+        "The rate is per cell per generation and N is roughly constant over the interval used for M.",
+        "Only copying errors that survive proofreading and repair and become heritable count as mutations.",
+        "Growth is exponential with a constant generation time g, i.e. the culture is in exponential phase."
+      ],
+      "workedExample": {
+        "question": "A culture starts at N = 10^8 cells, doubles every 20 min (g = 20 min) and has a mutation rate mu = 10^-8 per cell per generation. After 24 h, how many generations have passed, how many new mutants per generation are expected, and what is the probability that a given lineage has mutated?",
+        "steps": [
+          "g = 20 min = 0.333 h, so n = t/g = 24 h / 0.333 h = 72 generations; check with mu_g = 0.693/0.333 h = 2.08 h^-1 and n = mu_g t / ln 2 = 2.08 x 24 / 0.693 = 72.",
+          "M = N mu = 10^8 x 10^-8 = 1 new mutant cell per generation (about 72 over the 24 h if N were constant).",
+          "P = 1 - (1 - 10^-8)^72 = 1 - e^(-72 x 10^-8) = 1 - e^(-7.2 x 10^-7) ~ 7.2 x 10^-7 per lineage."
+        ],
+        "answer": "n = 72 generations; M = 1 new mutant per generation (~72 over the 24 h); P ~ 7.2 x 10^-7, about 1 in 1.4 million lineages."
+      },
+      "commonMistakes": [
+        "Treating the mutation rate as per population: it is per cell per generation; the population effect comes from M = N mu.",
+        "Believing mutation is directed: the cell does not need a resistance mutation, selection only sorts what chance produced.",
+        "Mixing up the two mu's: here mu is a dimensionless mutation probability, while mu_g = 0.693/g (h^-1) converts time into generations."
+      ],
+      "topicIds": ["evolution-and-gene-transfer"]
+    },
+    {
+      "id": "bio5-f-evolution-and-gene-transfer-selection-on-resistance",
+      "name": "Selection on an allele (odds form of the logistic equation)",
+      "priority": "high",
+      "latex": "\\frac{p_t}{1-p_t} = \\frac{p_0}{1-p_0}\\,e^{(s-1)\\mu_g t}",
+      "summary": "Computes how the odds of an advantageous allele (such as resistance) change with time, given its starting frequency and the fitness ratio s to the wild type.",
+      "variables": [
+        {"symbol": "p_t", "name": "Allele frequency at time t", "unit": "1", "description": "Fraction of the population carrying the allele after time t."},
+        {"symbol": "p_0", "name": "Initial allele frequency", "unit": "1", "description": "Fraction carrying the allele at the start, e.g. one mutant in 10^6 cells gives 10^-6."},
+        {"symbol": "s", "name": "Fitness ratio", "unit": "1", "description": "Ratio of the growth rate of the variant to the wild type (s = w_R/w_S); s > 1 favours the variant, s = 1 is neutral."},
+        {"symbol": "\\mu_g", "name": "Specific growth rate", "unit": "h^-1", "description": "Exponential growth rate of the population, written mu on the slide; it sets how fast the odds change in time."},
+        {"symbol": "t", "name": "Time since selection started", "unit": "h", "description": "Elapsed time since the allele appeared or since the antibiotic was added."},
+        {"symbol": "e", "name": "Base of natural logarithms", "unit": "1", "description": "Euler's number 2.718, the base of the exponential growth factor of the odds."}
+      ],
+      "whenToUse": "Use it when a question asks how fast an advantageous allele takes over, or how long a resistant sub-population needs to become the majority.",
+      "recognise": [
+        "an initial frequency p0 (or 'one mutant in N cells') is given and the frequency later is asked for",
+        "the question asks how long resistance needs to reach a given fraction of the population",
+        "a fitness ratio or selection coefficient s for resistant versus sensitive cells is given",
+        "the question asks why a rare mutant comes to dominate the culture"
+      ],
+      "rearrangements": [
+        {"for": "p_t", "latex": "p_t = \\frac{p_0\\,e^{(s-1)\\mu_g t}}{1 - p_0 + p_0\\,e^{(s-1)\\mu_g t}}", "note": "Gives the allele frequency directly from p0, s, mu_g and t; use it when a number rather than odds is wanted."},
+        {"for": "t", "latex": "t = \\frac{\\ln\\left[\\frac{p_t(1-p_0)}{p_0(1-p_t)}\\right]}{(s-1)\\mu_g}", "note": "Time needed for the allele to reach a target frequency p_t, the form for 'how long until resistance dominates'."},
+        {"for": "s", "latex": "s = 1 + \\frac{\\ln\\left[\\frac{p_t(1-p_0)}{p_0(1-p_t)}\\right]}{\\mu_g t}", "note": "Back-calculates the fitness ratio from two measured frequencies and the time between them."}
+      ],
+      "assumptions": [
+        "Constant environment with constant growth rate mu_g and constant fitness ratio s over the interval.",
+        "A large, well-mixed population, so frequencies can be treated as continuous and stochastic loss of a rare allele is ignored.",
+        "No mutation and no horizontal gene transfer during the interval, or they are negligible compared with selection.",
+        "The variant grows at s times the population rate, so the odds multiply by exp((s-1) mu_g t) per unit time."
+      ],
+      "workedExample": {
+        "question": "A resistant mutant appears in a culture at one cell in 10^6 (p0 = 10^-6). Under the antibiotic the resistant cells grow 50% faster than the sensitive ones (s = 1.5) and the population grows at mu_g = 0.5 h^-1. (a) What fraction of the population is resistant after 10 h? (b) How long until resistance is half the population?",
+        "steps": [
+          "(a) Growth factor of the odds: E = exp((s-1) mu_g t) = exp(0.5 x 0.5 x 10) = exp(2.5) = 12.18.",
+          "Odds at t = 0: p0/(1-p0) = 10^-6/(1-10^-6) ~ 10^-6; odds at 10 h = 12.18 x 10^-6 = 1.218 x 10^-5, so p_t = odds/(1+odds) = 1.218 x 10^-5 (~12 cells per million).",
+          "(b) Set p_t = 0.5: t = ln[(0.5 x (1-10^-6))/(10^-6 x 0.5)] / ((1.5-1) x 0.5) = ln(9.99999 x 10^5)/0.25 = 13.82/0.25 = 55.3 h."
+        ],
+        "answer": "(a) p_t ~ 1.2 x 10^-5 after 10 h, about 12 resistant cells per 10^6; (b) t ~ 55 h for resistance to reach 50% of the population."
+      },
+      "commonMistakes": [
+        "Dropping the s-1 and writing e^(s mu_g t): the exponent is the fitness advantage times the growth rate, so with s = 1 (neutral) nothing may change.",
+        "Using the mutation rate where the growth rate belongs: in this formula mu is the specific growth rate in h^-1, not the per-cell mutation probability.",
+        "Forgetting that p0 must be a fraction (10^-6, not 1) and that p_t is a fraction, not a number of cells."
+      ],
+      "topicIds": ["evolution-and-gene-transfer"]
+    },
+    {
+      "id": "bio5-f-evolution-and-gene-transfer-kill-curve-and-persisters",
+      "name": "Log-reduction of a kill curve and persister fraction",
+      "priority": "medium",
+      "latex": "L = \\log_{10}\\left(\\frac{N_0}{N_t}\\right) = \\log_{10} N_0 - \\log_{10} N_t, \\qquad f_p = \\frac{N_{\\text{regrow}}}{N_{\\text{cells measured}}}",
+      "summary": "Quantifies how much an antibiotic killed a population (the log10 reduction L and the surviving fraction 10^-L) and how large the persister sub-population is from the fraction of single-cell trajectories that regrow.",
+      "variables": [
+        {"symbol": "L", "name": "Log10 reduction (kill)", "unit": "1", "description": "Number of log10 units by which the culturable count fell; one unit is a tenfold loss."},
+        {"symbol": "N_0", "name": "Initial CFU count", "unit": "cells", "description": "Colony forming units measured at the start of the antibiotic exposure."},
+        {"symbol": "N_t", "name": "CFU count at time t", "unit": "cells", "description": "Colony forming units still culturable after the exposure."},
+        {"symbol": "f_p", "name": "Persister fraction", "unit": "1", "description": "Fraction of the individually tracked cells that regrew after the antibiotic was removed."},
+        {"symbol": "N_{\\text{regrow}}", "name": "Regrowing cells", "unit": "cells", "description": "Single-cell trajectories that resumed growth and climbed back toward the starting CFU level."},
+        {"symbol": "N_{\\text{cells measured}}", "name": "Cells tracked", "unit": "cells", "description": "Total number of single-cell trajectories followed in the experiment."},
+        {"symbol": "t", "name": "Exposure time", "unit": "h", "description": "Time the antibiotic acted before the count was read."},
+        {"symbol": "k", "name": "Average kill rate", "unit": "h^-1", "description": "Kill rate in log10 units per hour, i.e. L divided by the exposure time."}
+      ],
+      "whenToUse": "Use it for 'how many log units did the drug kill', 'what fraction survived', and 'what fraction of the population is persisters and why does the culture regrow after the drug is removed'.",
+      "recognise": [
+        "a kill curve is quoted as log10(CFU) values and the amount of killing is asked for",
+        "the question mentions biphasic killing, the plateau after antibiotic removal, or the ~2.7 log decline",
+        "the question asks how many of the single-cell trajectories regrew (10-15 of 40+) - that is the persister fraction",
+        "the question asks why the bulk average looks dead while some cells regrow"
+      ],
+      "rearrangements": [
+        {"for": "L", "latex": "L = \\log_{10} N_0 - \\log_{10} N_t", "note": "Use this form when the data are already plotted as log10(CFU), avoiding a conversion to cell numbers."},
+        {"for": "N_t", "latex": "N_t = N_0\\,10^{-L}", "note": "Surviving fraction 10^-L; multiply by N0 to get the number of surviving CFU."},
+        {"for": "f_p", "latex": "f_p(\\%) = 100\\,\\frac{N_{\\text{regrow}}}{N_{\\text{cells measured}}}", "note": "Persister fraction as a percentage, ready to quote in an answer."},
+        {"for": "k", "latex": "k = \\frac{\\log_{10} N_0 - \\log_{10} N_t}{t}", "note": "Average kill rate in log10 units per hour; for a biphasic curve compute it separately for each phase."}
+      ],
+      "assumptions": [
+        "CFU counts come from the same culture and are read at the stated times; one CFU is one culturable cell or clump.",
+        "The persister fraction is counted per single-cell trajectory, while the log reduction is a culturable (CFU) measurement - the two are different views.",
+        "Persisters are phenotypic survivors, not mutants, so no mutation is assumed to be involved.",
+        "The tracked single cells are a fair sample of the population described by the bulk curve."
+      ],
+      "workedExample": {
+        "question": "An antibiotic is added to a culture at log10(CFU) = 8.0. After 5 h the bulk curve has fallen to its minimum of log10(CFU) = 5.35 and then plateaus near 5.4 once the drug is removed. Single-cell tracking of 40 cells shows 12 that regrow toward 8.0. (a) What is the log10 reduction and the surviving fraction? (b) What fraction of the tracked cells were persisters?",
+        "steps": [
+          "(a) L = log10 N0 - log10 Nt = 8.0 - 5.35 = 2.65 log10 units (the ~2.7 log decline of the slide).",
+          "Surviving fraction = 10^-L = 10^-2.65 = 2.2 x 10^-3, i.e. 0.22% of the starting CFU are still culturable; from 10^8 CFU that is 10^8 x 2.2 x 10^-3 = 2.2 x 10^5 CFU.",
+          "(b) f_p = 12/40 = 0.30, so 30% of the individually tracked cells were persisters.",
+          "Average kill rate over the exposure: k = (8.0 - 5.35)/5 h = 0.53 log10 units per hour."
+        ],
+        "answer": "(a) L = 2.65 log10 units, 0.22% of CFU survive (~2.2 x 10^5 of 10^8); (b) f_p = 0.30, i.e. 30% of the tracked single cells regrew and seeded the relapse."
+      },
+      "commonMistakes": [
+        "Calling the regrowing cells mutants: persisters are phenotypic survivors with no mutation required.",
+        "Reading the plateau at 5.4-5.5 as regrowth: the bulk curve only flattens, the regrowth shows up in the single-cell trajectories.",
+        "Subtracting CFU numbers instead of logs: 8.0 - 5.35 is 2.65 log units, not 2.65 cells.",
+        "Fitting one constant kill rate to a biphasic curve: the first 1-2 h kill about 1-2 log units per hour, the slow phase far less."
+      ],
+      "topicIds": ["evolution-and-gene-transfer"]
+    }
+  ]
+}

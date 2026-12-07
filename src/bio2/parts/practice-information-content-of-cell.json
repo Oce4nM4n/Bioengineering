@@ -1,0 +1,133 @@
+{
+  "practice": [
+    {
+      "id": "bio2-q-information-content-of-cell-1",
+      "question": "A soil bacterium has a circular chromosome of 3.8 million base pairs. At any moment it holds 1400 different mRNA transcripts, each about 1200 nucleotides long, the most abundant transcript in 5 copies; it expresses 1700 different proteins, the average protein 250 amino acids long, the most abundant protein species in 200000 copies; and 60 small molecules, the most abundant in 500000 copies. Using the course rules (2 bits per nucleotide or base pair, 5 bits per amino acid, ceil(log2 N) bits for a copy number up to N, 8 bits = 1 byte), estimate the bytes needed for each of the four layers, the total for the cell, and whether the DNA or the rest of the cell holds more information.",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "Genome 9.5 x 10^5 bytes (0.95 MB), transcriptome 4.21 x 10^5 bytes (0.42 MB), proteome 2.69 x 10^5 bytes (0.27 MB), metabolome 188 bytes; total about 1.64 x 10^6 bytes (1.64 MB). The DNA holds 58% of the bits, about 1.4 times the three working layers together.",
+      "solutionSteps": [
+        {
+          "text": "Fix the field widths, then count the genome: 2 bits per bp, no copy-number field.",
+          "math": "b_{\\mathrm{bp}} = \\log_2 4 = 2;\\quad b_{\\mathrm{aa}} = \\lceil \\log_2 20 \\rceil = 5;\\quad b_{\\mathrm{copy}} = \\lceil \\log_2 5 \\rceil = 3,\\ \\lceil \\log_2 2\\times 10^{5} \\rceil = 18,\\ \\lceil \\log_2 5\\times 10^{5} \\rceil = 19;\\quad b_{\\mathrm{id}} = \\lceil \\log_2 60 \\rceil = 6;\\qquad I_{\\mathrm{genome}} = 3.8\\times 10^{6}\\ \\mathrm{bp}\\times 2 = 7.6\\times 10^{6}\\ \\mathrm{bits} = 9.5\\times 10^{5}\\ \\mathrm{bytes}"
+        },
+        {
+          "text": "Transcriptome: each of the 1400 different transcripts pays for its sequence plus a 3-bit copy number.",
+          "math": "I_{\\mathrm{trans}} = 1400\\times\\left(1200\\times 2 + 3\\right) = 3.364\\times 10^{6}\\ \\mathrm{bits} = 4.21\\times 10^{5}\\ \\mathrm{bytes} = 0.42\\ \\mathrm{MB}"
+        },
+        {
+          "text": "Proteome: sequence plus an 18-bit copy number each. Metabolome: identifier plus copy number only, no sequence.",
+          "math": "I_{\\mathrm{prot}} = 1700\\times\\left(250\\times 5 + 18\\right) = 2.156\\times 10^{6}\\ \\mathrm{bits} = 2.69\\times 10^{5}\\ \\mathrm{bytes} = 0.27\\ \\mathrm{MB};\\qquad I_{\\mathrm{met}} = 60\\times\\left(6 + 19\\right) = 1500\\ \\mathrm{bits} = 188\\ \\mathrm{bytes}"
+        },
+        {
+          "text": "Sum in bits, convert once, then compare the DNA share with the rest of the cell.",
+          "math": "I_{\\mathrm{total}} = \\frac{1.312\\times 10^{7}\\ \\mathrm{bits}}{8\\ \\mathrm{bits/byte}} = 1.64\\times 10^{6}\\ \\mathrm{bytes};\\quad f_{\\mathrm{DNA}} = \\frac{7.6\\times 10^{6}}{1.312\\times 10^{7}} = 0.58;\\quad \\frac{I_{\\mathrm{DNA}}}{I_{\\mathrm{rest}}} = \\frac{7.6\\times 10^{6}}{5.52\\times 10^{6}} = 1.4"
+        }
+      ],
+      "note": "Trap: writing down every molecule instead of every species (the copy number is one integer per species), and counting the complementary strand twice.",
+      "topicIds": [
+        "information-content-of-cell"
+      ],
+      "formulaIds": [
+        "bio2-f-information-content-of-cell-layer-bits"
+      ]
+    },
+    {
+      "id": "bio2-q-information-content-of-cell-2",
+      "question": "A bacterium has a 2.2 million base pair chromosome, a cell volume of 1.2 µm³ and a mass of 0.8 pg of which 1.5% is DNA. (a) How many bits and bytes does the chromosome hold? (b) What is the data density in gigabytes per cubic metre if the DNA fills the cell? (c) How many bits per gram of DNA is that, and how many times above the 10^9 bits per gram on the DNA-as-storage chart is it? (d) A 4 TB portable SSD measures 8 cm x 5 cm x 1 cm: what is its density in GB per cubic metre, and by what factor does the bacterial DNA beat it per volume?",
+      "type": "Estimation",
+      "difficulty": "hard",
+      "answer": "(a) 4.4 x 10^6 bits = 5.5 x 10^5 bytes (0.55 MB). (b) 4.6 x 10^14 GB m^-3. (c) 3.7 x 10^20 bits per gram of DNA, 3.7 x 10^11 times the chart's 10^9 bits g^-1; the same bits would need 4.4 mg of chart-density material. (d) SSD 1.0 x 10^8 GB m^-3, so the DNA is 4.6 x 10^6 times denser per volume.",
+      "solutionSteps": [
+        {
+          "text": "Convert the chromosome into bytes; every density below is this number over a volume or a mass.",
+          "math": "I = 2.2\\times 10^{6}\\ \\mathrm{bp}\\times 2 = 4.4\\times 10^{6}\\ \\mathrm{bits} = \\frac{4.4\\times 10^{6}}{8} = 5.5\\times 10^{5}\\ \\mathrm{bytes} = 0.55\\ \\mathrm{MB}"
+        },
+        {
+          "text": "Cell volume in cubic metres (1 µm³ = 10^-18 m³), then bytes per cubic metre and GB per cubic metre.",
+          "math": "V = 1.2\\ \\mu\\mathrm{m}^{3} = 1.2\\times 10^{-18}\\ \\mathrm{m}^{3};\\quad \\rho_V = \\frac{5.5\\times 10^{5}\\ \\mathrm{B}}{1.2\\times 10^{-18}\\ \\mathrm{m}^{3}} = 4.58\\times 10^{23}\\ \\mathrm{B/m^{3}} = 4.6\\times 10^{14}\\ \\mathrm{GB/m^{3}}"
+        },
+        {
+          "text": "Per mass: only the DNA's own mass counts (1.5% of the cell); check with the mass of medium the same bits would need.",
+          "math": "m_{\\mathrm{DNA}} = 0.015\\times 0.8\\times 10^{-12}\\ \\mathrm{g} = 1.2\\times 10^{-14}\\ \\mathrm{g};\\quad \\rho_m = \\frac{4.4\\times 10^{6}\\ \\mathrm{bits}}{1.2\\times 10^{-14}\\ \\mathrm{g}} = 3.7\\times 10^{20}\\ \\mathrm{bits/g} = 3.7\\times 10^{11}\\times\\left(10^{9}\\ \\mathrm{bits/g}\\right);\\quad m_{\\mathrm{medium}} = \\frac{4.4\\times 10^{6}\\ \\mathrm{bits}}{10^{9}\\ \\mathrm{bits/g}} = 4.4\\ \\mathrm{mg}"
+        },
+        {
+          "text": "SSD: divide capacity by the volume of the whole device (nearly all storage medium), then take the ratio.",
+          "math": "V_{\\mathrm{SSD}} = 40\\ \\mathrm{cm}^{3} = 4.0\\times 10^{-5}\\ \\mathrm{m}^{3};\\quad \\rho_{\\mathrm{SSD}} = \\frac{4\\times 10^{12}\\ \\mathrm{B}}{4.0\\times 10^{-5}\\ \\mathrm{m}^{3}} = 1.0\\times 10^{17}\\ \\mathrm{B/m^{3}} = 1.0\\times 10^{8}\\ \\mathrm{GB/m^{3}};\\quad \\frac{\\rho_V}{\\rho_{\\mathrm{SSD}}} = \\frac{4.6\\times 10^{14}}{1.0\\times 10^{8}} = 4.6\\times 10^{6}"
+        }
+      ],
+      "note": "Traps: 1 µm³ = 10^-18 m³ (10^-15 is the litre conversion), 1 GB = 10^9 bytes, and the per-mass figure uses the DNA mass, not the cell mass.",
+      "topicIds": [
+        "information-content-of-cell"
+      ],
+      "formulaIds": [
+        "bio2-f-information-content-of-cell-dna-density"
+      ]
+    },
+    {
+      "id": "bio2-q-information-content-of-cell-3",
+      "question": "A human cell holds 6.0 billion base pairs of DNA (diploid), expresses 3000 different proteins averaging 450 amino acids with copy numbers up to 1000000, and contains 10000 small molecules with copy numbers up to 10000000. (a) Compute the bits held by the DNA, the proteome and the metabolome, and say which layer holds most and by what factor. (b) Give the mechanism: why does the layer with by far the most molecules cost the fewest bits, and why does the proteome, a compressed copy of the genome, still cost only a small fraction of the DNA? (c) The bacterium in the exercise sheet holds about 4.6 Mbp and its DNA exceeded the three working layers together by only about 1.3 times; what does the comparison with the human cell tell you about the question 'is more information in the DNA or in the rest of the cell'? (d) Name three things a full description of the cell would need that this budget ignores.",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "(a) DNA 1.2 x 10^10 bits (1.5 GB), proteome 6.81 x 10^6 bits, metabolome 3.8 x 10^5 bits: DNA holds 1.8 x 10^3 times the proteome and 3.2 x 10^4 times the metabolome. (b) Only DNA stores sequence (2 bits per base pair, all 6 x 10^9 bp); the metabolome stores no sequence, just an identifier (14 bits) and one copy-number integer (24 bits) per species, so its 10^11 molecules cost 3.8 x 10^5 bits; the proteome carries only the coding part, 3000 sequences of 450 aa (6.75 x 10^6 bits) plus a 20-bit copy number each. (c) It depends on the coding fraction, not on genome size: a bacterium's DNA and working layers are comparable, a human cell's DNA dominates by 10^3. (d) Any three of: splicing and RNA editing; protein localisation, folding and post-translational modification; spatial organisation and chromatin state; fluxes, ion gradients and membrane potentials; the states of ribosomes and polymerases.",
+      "solutionSteps": [
+        {
+          "text": "DNA layer: 2 bits per base pair for the whole diploid content.",
+          "math": "I_{\\mathrm{DNA}} = 6.0\\times 10^{9}\\ \\mathrm{bp}\\times 2 = 1.2\\times 10^{10}\\ \\mathrm{bits} = 1.5\\times 10^{9}\\ \\mathrm{bytes} = 1.5\\ \\mathrm{GB}"
+        },
+        {
+          "text": "Proteome (sequence plus a 20-bit copy number per species) and metabolome (identifier plus copy number, no sequence).",
+          "math": "I_{\\mathrm{prot}} = 3000\\times\\left(450\\times 5 + \\lceil \\log_2 10^{6}\\rceil\\right) = 3000\\times 2270 = 6.81\\times 10^{6}\\ \\mathrm{bits};\\qquad I_{\\mathrm{met}} = 10^{4}\\times\\left(\\lceil \\log_2 10^{4}\\rceil + \\lceil \\log_2 10^{7}\\rceil\\right) = 10^{4}\\times 38 = 3.8\\times 10^{5}\\ \\mathrm{bits}"
+        },
+        {
+          "text": "Compare the layers; in this human cell the DNA outweighs the rest of the cell by three orders of magnitude.",
+          "math": "I_{\\mathrm{rest}} = 6.81\\times 10^{6} + 3.8\\times 10^{5} = 7.19\\times 10^{6}\\ \\mathrm{bits};\\quad \\frac{I_{\\mathrm{DNA}}}{I_{\\mathrm{prot}}} = 1.8\\times 10^{3};\\quad \\frac{I_{\\mathrm{DNA}}}{I_{\\mathrm{met}}} = 3.2\\times 10^{4};\\quad \\frac{I_{\\mathrm{DNA}}}{I_{\\mathrm{rest}}} = 1.7\\times 10^{3}"
+        },
+        {
+          "text": "Mechanism check: the metabolome's molecules are numerous but summarised; the proteome's bits are almost all sequence.",
+          "math": "N_{\\mathrm{met}} = 10^{4}\\times 10^{7} = 10^{11}\\ \\mathrm{molecules}\\ \\mathrm{in}\\ 10^{4}\\ \\mathrm{fields};\\qquad I_{\\mathrm{seq}} = 3000\\times 450\\times 5 = 6.75\\times 10^{6}\\ \\mathrm{bits}\\ (99\\%\\ \\mathrm{of}\\ I_{\\mathrm{prot}}),\\quad I_{\\mathrm{copy}} = 3000\\times 20 = 6.0\\times 10^{4}\\ \\mathrm{bits}"
+        }
+      ],
+      "note": "Trap: equating information with abundance - the layer with the most molecules carries the fewest bits; genome size alone never answers 'DNA or the rest'.",
+      "topicIds": [
+        "information-content-of-cell"
+      ],
+      "formulaIds": [
+        "bio2-f-information-content-of-cell-copy-number-concentration",
+        "bio2-f-information-content-of-cell-layer-bits"
+      ]
+    },
+    {
+      "id": "bio2-q-information-content-of-cell-4",
+      "question": "Explain, using the counting rules and the numbers, why each of the following holds: (a) a base pair of DNA costs 2 bits and the complementary strand adds no information; (b) an amino acid costs 5 bits even though log2 20 = 4.32; (c) a copy number up to N costs ceil(log2 N) bits however many molecules are present; (d) the 100 most common small species of E. coli, with copy numbers running from 100 up to 10^6, still cost only 2700 bits in total, about 3.4 x 10^3 times less than the 1.15 MB genome.",
+      "type": "Explanation",
+      "difficulty": "easy",
+      "answer": "(a) A base pair has four possible states (A-T, T-A, G-C, C-G), so log2 4 = 2 bits, and Watson-Crick pairing makes the second strand a deterministic function of the first, so counting it again double-counts. (b) The field must hold 20 values: 2^4 = 16 < 20 <= 32 = 2^5, and bits are integers, so round up to 5. (c) The copy number is one number, not a list of molecules, so it has at most N values and ceil(log2 N) bits suffice (19 bits for N = 300000) whatever the molecule count is. (d) Each species is an identifier (ceil(log2 100) = 7 bits) plus one copy-number integer (ceil(log2 10^6) = 20 bits), so 100 x 27 = 2700 bits = 338 bytes, while the genome stores 4.6 x 10^6 bp at 2 bits each.",
+      "solutionSteps": [
+        {
+          "text": "Bits per base pair: the alphabet of a base pair has four members.",
+          "math": "b_{\\mathrm{bp}} = \\log_2 4 = 2\\ \\mathrm{bits}\\ (4\\ \\mathrm{pairings}:\\ \\mathrm{AT},\\ \\mathrm{TA},\\ \\mathrm{GC},\\ \\mathrm{CG})"
+        },
+        {
+          "text": "Bits per amino acid: the field must hold 20 values and must be an integer number of bits, so round up.",
+          "math": "2^{4} = 16 < 20 \\le 32 = 2^{5}\\ \\Rightarrow\\ b_{\\mathrm{aa}} = 5\\ \\mathrm{bits}"
+        },
+        {
+          "text": "Copy-number field: sized by the largest count that must be representable, not by the number of molecules.",
+          "math": "b_{\\mathrm{copy}} = \\lceil \\log_2 N \\rceil;\\quad \\lceil \\log_2 300000 \\rceil = 19\\ \\mathrm{bits}\\ (2^{18} = 262144 < 300000 \\le 2^{19} = 524288)"
+        },
+        {
+          "text": "E. coli metabolome: 100 species, each an identifier plus one copy-number integer; compare with the genome.",
+          "math": "I_{\\mathrm{met}} = 100\\times\\left(\\lceil \\log_2 100 \\rceil + \\lceil \\log_2 10^{6} \\rceil\\right) = 100\\times\\left(7 + 20\\right) = 2700\\ \\mathrm{bits} = 337.5\\ \\mathrm{bytes};\\qquad I_{\\mathrm{genome}} = 4.6\\times 10^{6}\\ \\mathrm{bp}\\times 2 = 9.2\\times 10^{6}\\ \\mathrm{bits} = 1.15\\times 10^{6}\\ \\mathrm{bytes};\\quad \\frac{1.15\\times 10^{6}}{337.5} = 3.4\\times 10^{3}"
+        }
+      ],
+      "note": "Skill: attach a rule to every number - bits per symbol, integer fields rounded up, one copy-number integer per species, complementary strand adding nothing.",
+      "topicIds": [
+        "information-content-of-cell"
+      ],
+      "formulaIds": [
+        "bio2-f-information-content-of-cell-layer-bits"
+      ]
+    }
+  ]
+}

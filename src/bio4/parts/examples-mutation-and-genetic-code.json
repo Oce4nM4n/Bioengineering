@@ -1,0 +1,228 @@
+{
+  "examples": [
+    {
+      "id": "bio4-e-mutation-and-genetic-code-1",
+      "category": "Point-mutation classification and reading frame",
+      "title": "Four mutants of a 27-base coding sequence",
+      "difficulty": "medium",
+      "prompt": "The coding sequence of an enzyme, read 5' to 3' on the coding strand from DNA position 1, is ATG CAA GCT TTT GGA CCC AAG GTC TAA followed by a 3' untranslated region, so the stop codon occupies DNA positions 25-27 and the wild-type polypeptide has 8 amino acids. Four mutants are studied: (i) a transition changes DNA position 4 from C to T; (ii) a substitution changes DNA position 20 from A to G; (iii) one base is deleted between DNA positions 14 and 15; (iv) a transversion changes DNA position 25 from T to A. For each mutant give the codon number and base slot of the affected DNA position, the codon before and after the change, the effect on the polypeptide (length and any amino acid change), and whether the base change is a transition or a transversion.",
+      "given": [
+        "Coding sequence 5' to 3': ATG CAA GCT TTT GGA CCC AAG GTC TAA (27 bases)",
+        "DNA position 1 = first base of the start codon; stop codon at positions 25-27 (TAA)",
+        "Wild-type polypeptide: 8 amino acids (codons 1-8)",
+        "(i) transition at DNA position 4: C -> T",
+        "(ii) substitution at DNA position 20: A -> G",
+        "(iii) deletion of 1 base between DNA positions 14 and 15",
+        "(iv) transversion at DNA position 25: T -> A"
+      ],
+      "recognise": "The question quotes a mutation position in DNA and asks which codon or amino acid is hit, whether the protein is truncated, extended or unchanged, or whether an insertion or deletion shifts the reading frame.",
+      "concepts": [
+        "triplet reading frame: DNA position -> codon number and base slot",
+        "degeneracy of the code: silent vs missense",
+        "nonsense truncates the chain, loss-of-stop extends it",
+        "frame test: indel length mod 3",
+        "transition (purine-purine) vs transversion (purine-pyrimidine)"
+      ],
+      "steps": [
+        {
+          "text": "Split the sequence into codons and fix the position numbering, so every later lookup is unambiguous.",
+          "math": "\\text{ATG CAA GCT TTT GGA CCC AAG GTC TAA}, \\qquad p_{\\text{stop}} = 3 \\times 8 + 1 = 25"
+        },
+        {
+          "text": "(i) Position 4 is the first base of codon 2, and CAA (Gln) becomes TAA, a stop codon.",
+          "math": "n_c = \\left\\lceil \\frac{4}{3} \\right\\rceil = 2, \\qquad b = \\left((4-1) \\bmod 3\\right) + 1 = 1, \\qquad \\text{CAA} \\to \\text{TAA}"
+        },
+        {
+          "text": "The new stop starts at position 4, so only codon 1 is translated: the mutant chain is 1 residue, a nonsense mutation. C and T are both pyrimidines, so the change is a transition.",
+          "math": "L = \\left\\lfloor \\frac{4-1}{3} \\right\\rfloor = 1, \\qquad \\text{pyrimidine} \\to \\text{pyrimidine} \\Rightarrow \\text{transition}"
+        },
+        {
+          "text": "(ii) Position 20 is the second base of codon 7 (positions 19-21). AAG (Lys) becomes AGG (Arg), so the change is missense; A -> G is purine to purine, a transition. The stop is untouched, so the chain is still 8 residues.",
+          "math": "n_c = \\left\\lceil \\frac{20}{3} \\right\\rceil = 7, \\quad b = \\left((20-1) \\bmod 3\\right) + 1 = 2, \\qquad \\text{AAG} \\to \\text{AGG}: \\ \\text{Lys} \\to \\text{Arg}"
+        },
+        {
+          "text": "(iii) One deleted base is not a multiple of three, so the reading frame shifts; only the first four codons (12 bases) survive and codons 5-8 are re-read in the new frame (GGC and CCA happen to give the same amino acids as GGA and CCC, but the frame has shifted).",
+          "math": "\\Delta n = 1, \\qquad 1 \\bmod 3 = 1 \\neq 0 \\Rightarrow \\text{frame shifted}, \\qquad \\text{ATG CAA GCT TTT GGC CCA AGG TCT AA}\\ldots"
+        },
+        {
+          "text": "The original stop now straddles a codon boundary (AA plus the next base), so it is not read in frame and translation runs on into the 3' UTR until a new stop appears.",
+          "math": "\\text{old positions 25-27} = \\text{AA} + \\text{next base} \\Rightarrow \\text{no in-frame stop}"
+        },
+        {
+          "text": "(iv) Position 25 is the first base of the stop codon; TAA becomes AAA (Lys), so the chain no longer terminates at position 27. T -> A is pyrimidine to purine, a transversion.",
+          "math": "\\text{TAA} \\to \\text{AAA}\\,(\\text{Lys}), \\qquad \\text{pyrimidine} \\to \\text{purine} \\Rightarrow \\text{transversion}"
+        }
+      ],
+      "answer": "(i) Position 4 = codon 2, base slot 1; CAA -> TAA (stop), a nonsense transition; polypeptide 1 amino acid. (ii) Position 20 = codon 7, base slot 2; AAG (Lys) -> AGG (Arg), a missense transition; polypeptide still 8 amino acids. (iii) The single-base deletion shifts the frame (1 mod 3 = 1): codons 5-8 are re-read as GGC, CCA, AGG, TCT and the original stop is lost, so the protein is extended into the 3' UTR. (iv) Position 25 = base slot 1 of codon 9; TAA -> AAA (Lys), a loss-of-stop transversion, so translation continues past position 27 into the 3' UTR and the extended protein is usually non-functional.",
+      "units": "amino acid residues; DNA positions counted from 1",
+      "verification": [
+        "Back-substitute p_stop = 3L + 1: L = 8 gives p_stop = 25 (the given stop) and the nonsense mutant gives p_stop = 4, matching the two positions stated.",
+        "Translate the mutants by hand: ATG TAA -> Met then stop = 1 residue; ATG CAA GCT TTT GGC CCA AGG TCT AA... -> 8 residues and then the stop is read out of frame, agreeing with the step-by-step reading."
+      ],
+      "commonMistakes": [
+        "Dividing the position by 3 without rounding up: position 20 is in codon 7 (positions 19-21), not codon 6.",
+        "Counting the stop codon as an amino acid, so the nonsense mutant is called a 2-residue protein instead of 1 residue (or no protein).",
+        "Treating a 1-base deletion as in frame, or saying every downstream amino acid changes - the frame shifts, so codons are re-read, and an amino acid can coincidentally stay the same.",
+        "Mixing up nonsense (truncates) with loss-of-stop (extends)."
+      ],
+      "alternatives": [
+        "Instead of the p -> (codon, slot) formulas, find the affected codon by counting bases in groups of three along the written sequence and translating the mutant sequence directly.",
+        "Instead of Delta n mod 3, ask whether the stop codon still starts at a position of the form 3k + 1 in the mutant sequence: it starts at 24, and 24 - 1 = 23 is not a multiple of 3."
+      ],
+      "topicIds": ["mutation-and-genetic-code"],
+      "formulaIds": ["bio4-f-mutation-and-genetic-code-reading-frame"]
+    },
+    {
+      "id": "bio4-e-mutation-and-genetic-code-2",
+      "category": "Gene regulation: morphogen gradient and cell-fate boundaries",
+      "title": "A morphogen gradient with two thresholds and a regulator mutation",
+      "difficulty": "hard",
+      "prompt": "A morphogen is secreted from a localised anterior source in an embryo and diffuses along the anterior-posterior (A-P) axis, decaying exponentially. Its concentration at the source is 200 arbitrary units, which we write as C_0 = 100 %, its decay length is lambda = 40 % of the A-P axis length, and cells switch fate when the concentration falls past two thresholds: 120 arb. units and 30 arb. units. Eight cells sit along the axis with their centres at 6.25 %, 18.75 %, 31.25 %, 43.75 %, 56.25 %, 68.75 %, 81.25 % and 93.75 % of the A-P length. (a) Where is each threshold crossed? (b) How many cell fates result, and how wide is each zone? (c) A mutation in the upstream regulator lowers the source concentration by 30 %, to 140 arb. units: where do the boundaries move, and which zone widths change? (d) Which fate does each of the eight cells adopt in the wild type and in the mutant?",
+      "given": [
+        "Source concentration C_0 = 200 arb. units = 100 % of C_0, at the anterior pole",
+        "Decay length lambda = 40 % of the A-P axis length",
+        "Threshold 1 = 120 arb. units = 60 % of C_0",
+        "Threshold 2 = 30 arb. units = 15 % of C_0",
+        "A-P axis length = 100 % by definition",
+        "Cell centres at 6.25, 18.75, 31.25, 43.75, 56.25, 68.75, 81.25, 93.75 % of the A-P axis (8 cells)",
+        "Mutant: source concentration lowered by 30 %, to 140 arb. units = 70 % of the old C_0"
+      ],
+      "recognise": "The question mentions a morphogen, an A-P axis, a French flag, thresholds, cell fates, or a regulator mutation moving a fate boundary, and gives a source concentration and a decay length.",
+      "concepts": [
+        "exponential morphogen gradient along the A-P axis",
+        "a threshold crossing is a cell-fate boundary",
+        "number of fates = number of thresholds + 1",
+        "changing the source concentration shifts every boundary equally",
+        "regulatory mutation changes phenotype without changing any amino acid"
+      ],
+      "steps": [
+        {
+          "text": "Write the gradient and express both thresholds as percentages of the source concentration (200 arb. units = 100 %).",
+          "math": "C(x) = C_0 \\exp\\left(-\\frac{x}{\\lambda}\\right), \\qquad C_{\\text{th1}} = \\frac{120}{200} = 0.60 \\Rightarrow 60\\,\\%, \\quad C_{\\text{th2}} = \\frac{30}{200} = 0.15 \\Rightarrow 15\\,\\%"
+        },
+        {
+          "text": "Invert the exponential at the first threshold: a boundary lies where the decaying gradient has fallen to the threshold value.",
+          "math": "x_1 = \\lambda \\ln\\left(\\frac{C_0}{C_{\\text{th1}}}\\right) = 40 \\ln\\left(\\frac{100}{60}\\right) = 40 \\times 0.51083 = 20.43\\,\\%"
+        },
+        {
+          "text": "Repeat for the second, lower threshold, which is crossed further back.",
+          "math": "x_2 = 40 \\ln\\left(\\frac{100}{15}\\right) = 40 \\times 1.89712 = 75.88\\,\\%"
+        },
+        {
+          "text": "Two thresholds on one gradient give three fates; measure each zone between the boundaries and the ends of the axis.",
+          "math": "N_{\\text{fates}} = N_{\\text{th}} + 1 = 3, \\qquad w_{\\text{blue}} = 20.43\\,\\%, \\ w_{\\text{white}} = 75.88 - 20.43 = 55.45\\,\\%, \\ w_{\\text{orange}} = 100 - 75.88 = 24.12\\,\\%"
+        },
+        {
+          "text": "Mutant: the source concentration drops to 140 arb. units = 70 % of the old C_0. Recompute both crossings with the same lambda.",
+          "math": "x_1' = 40 \\ln\\left(\\frac{70}{60}\\right) = 40 \\times 0.15415 = 6.17\\,\\%, \\qquad x_2' = 40 \\ln\\left(\\frac{70}{15}\\right) = 40 \\times 1.54045 = 61.62\\,\\%"
+        },
+        {
+          "text": "Both boundaries move anteriorly by the same amount, because a change in source concentration scales every threshold crossing by the same factor. The zone between the two boundaries keeps its width, but the outer zones change because the axis ends at 100 %.",
+          "math": "\\Delta x = \\lambda \\ln\\left(\\frac{C_0'}{C_0}\\right) = 40 \\ln(0.70) = -14.27\\,\\%, \\qquad w_{\\text{white}}' = 61.62 - 6.17 = 55.45\\,\\%, \\ w_{\\text{blue}}' = 6.17\\,\\%, \\ w_{\\text{orange}}' = 100 - 61.62 = 38.38\\,\\%"
+        },
+        {
+          "text": "Evaluate the wild-type gradient at the eight cell centres and compare each value with the two thresholds (above 60 % blue, 15-60 % white, below 15 % orange-red).",
+          "math": "C(x) = 100 \\exp\\left(-\\frac{x}{40}\\right) \\Rightarrow 85.5,\\ 62.6,\\ 45.8,\\ 33.5,\\ 24.5,\\ 17.9,\\ 13.1,\\ 9.6\\,\\%; \\ \\text{blue: } 85.5, 62.6; \\ \\text{white: } 45.8, 33.5, 24.5, 17.9; \\ \\text{orange-red: } 13.1, 9.6"
+        },
+        {
+          "text": "The mutant gradient is 70 % of the wild type at every position, so the same cells now read lower concentrations and several fall below threshold 1.",
+          "math": "C'(x) = 70 \\exp\\left(-\\frac{x}{40}\\right) \\Rightarrow 59.9,\\ 43.8,\\ 32.0,\\ 23.4,\\ 17.2,\\ 12.6,\\ 9.2,\\ 6.7\\,\\%; \\ \\text{blue: } \\text{none}; \\ \\text{white: } 59.9, 43.8, 32.0, 23.4, 17.2; \\ \\text{orange-red: } 12.6, 9.2, 6.7"
+        }
+      ],
+      "answer": "Wild type: boundaries at 20.43 % and 75.88 % of the A-P axis, so three fates with zone widths 20.43 % (blue), 55.45 % (white) and 24.12 % (orange-red); the eight cells fall as 2 blue, 4 white, 2 orange-red. With C_0 lowered to 70 % both boundaries move anteriorly by 14.27 %, to 6.17 % and 61.62 %: the white zone keeps its width (55.45 %), the blue zone shrinks to 6.17 % and the orange-red zone widens to 38.38 %. The cells then fall as 0 blue, 5 white, 3 orange-red - the anterior-most cell switches from blue to white.",
+      "units": "% of the A-P axis length",
+      "verification": [
+        "Back-substitute the boundaries into the gradient: 100 exp(-20.43/40) = 60.0 % and 100 exp(-75.88/40) = 15.0 %, exactly the two thresholds, and 100 exp(-100/40) = 8.2 % shows the gradient does fall below threshold 2 inside the embryo.",
+        "The mutant is the same computation with C_0 = 70: 70 exp(-6.17/40) = 60.0 % and 70 exp(-61.62/40) = 15.0 %, so the shifted boundaries still sit on the thresholds.",
+        "Zone widths tile the axis in both cases: 20.43 + 55.45 + 24.12 = 100 and 6.17 + 55.45 + 38.38 = 100."
+      ],
+      "commonMistakes": [
+        "Reading the boundaries off the curve instead of inverting the exponential, and forgetting that 120 and 30 arb. units are 60 % and 15 % of the 200 arb. units at the source.",
+        "Equating the number of fates with the number of thresholds: two thresholds give three fates.",
+        "Claiming all three zone widths are unchanged when the source concentration falls: only the zone between the two thresholds keeps its width, the outer zones change because the axis ends at 100 %.",
+        "Forgetting that the gradient is proportional to C_0, so every concentration - and therefore every cell's reading - falls in the mutant."
+      ],
+      "alternatives": [
+        "Instead of inverting the exponential, solve numerically: find x such that 100 exp(-x/40) = 60 and = 15; the same x values come out of the closed form.",
+        "Instead of computing C_0' first, use the shift relation for both boundaries: Delta x = lambda ln(C_0'/C_0) = -14.27 %, so x_1' = 20.43 - 14.27 and x_2' = 75.88 - 14.27."
+      ],
+      "topicIds": ["mutation-and-genetic-code"],
+      "formulaIds": ["bio4-f-mutation-and-genetic-code-morphogen-threshold"]
+    },
+    {
+      "id": "bio4-e-mutation-and-genetic-code-3",
+      "category": "Radioactive mutagens and DNA repair",
+      "title": "14C decays in DNA and which repair pathway handles them",
+      "difficulty": "easy",
+      "prompt": "A purified DNA sample from cultured cells contains N_0 = 4.0 x 10^7 atoms of the radioactive isotope 14C, whose half-life is 5730 yr = 1.81 x 10^11 s (1 yr = 365.25 d = 3.156 x 10^7 s). (a) How many 14C atoms decay in 60 years, and what fraction survives? (b) The lecture states that about 5 x 10^10 14C decays occur in DNA during a human lifetime of 80 years: how many 14C atoms must the DNA pool of the body contain to give that many decays? (c) A 14C decay converts 14C into 14N, which is not one of the four DNA bases. Which of the three DNA-repair pathways deals with such a lesion, and why is it not the mismatch-repair pathway? (d) Put the three repair pathways in the order in which they act, give the number of numbered steps in each, and name the enzymes involved.",
+      "given": [
+        "N_0 = 4.0 x 10^7 14C atoms in the DNA sample",
+        "Half-life t_1/2 = 5730 yr = 1.81 x 10^11 s",
+        "Elapsed time t = 60 yr = 1.89 x 10^9 s",
+        "Human lifetime t = 80 yr = 2.52 x 10^9 s with N_dec = 5 x 10^10 14C decays in DNA",
+        "Repair schemes on the slide: proofreading 3 steps, mismatch repair 4 steps, excision repair 4 steps"
+      ],
+      "recognise": "The question mentions 14C, beta decay to nitrogen, a half-life, 'decays in DNA during a human lifetime', or asks for the number of radioactive lesions; a second part may ask which repair pathway handles the lesion.",
+      "concepts": [
+        "radioactive beta decay and the half-life",
+        "14C to 14N leaves a base that is not DNA",
+        "excision repair of chemically damaged bases",
+        "proofreading, mismatch repair and excision repair act in sequence",
+        "11 numbered repair steps in total"
+      ],
+      "steps": [
+        {
+          "text": "Convert the elapsed time to seconds so it matches the half-life, which is given in seconds.",
+          "math": "t = 60 \\times 365.25 \\times 24 \\times 3600 = 1.893 \\times 10^9 \\text{ s}"
+        },
+        {
+          "text": "Express the elapsed time in half-lives and get the surviving fraction.",
+          "math": "\\frac{t}{t_{1/2}} = \\frac{1.893 \\times 10^{9}}{1.81 \\times 10^{11}} = 0.01046, \\qquad 2^{-0.01046} = 0.99277"
+        },
+        {
+          "text": "The decayed fraction is the complement of the surviving fraction, and the number of decays is N_0 times that fraction.",
+          "math": "f = 1 - 0.99277 = 0.00723 \\quad (0.72\\,\\%), \\qquad N_{\\text{dec}} = 4.0 \\times 10^{7} \\times 0.00723 = 2.89 \\times 10^{5}"
+        },
+        {
+          "text": "The survivors are what is left of N_0.",
+          "math": "N(t) = 4.0 \\times 10^{7} - 2.89 \\times 10^{5} = 3.97 \\times 10^{7} \\quad (99.28\\,\\%)"
+        },
+        {
+          "text": "Cross-check with the decay-constant form of the same law: a second route to the same number.",
+          "math": "\\lambda = \\frac{\\ln 2}{t_{1/2}} = 3.83 \\times 10^{-12} \\text{ s}^{-1}, \\qquad N_{\\text{dec}} = N_0\\left(1 - e^{-\\lambda t}\\right) = 4.0 \\times 10^{7}\\left(1 - e^{-7.25 \\times 10^{-3}}\\right) = 2.89 \\times 10^{5}"
+        },
+        {
+          "text": "For the lifetime figure: convert 80 yr, get its decayed fraction, then invert the relation to find how many 14C atoms must have been present.",
+          "math": "t = 80 \\times 3.1558 \\times 10^{7} = 2.525 \\times 10^{9} \\text{ s}, \\qquad f = 1 - 2^{-0.01395} = 0.00962"
+        },
+        {
+          "text": "Solve for the initial number of 14C atoms.",
+          "math": "N_0 = \\frac{N_{\\text{dec}}}{f} = \\frac{5 \\times 10^{10}}{0.00962} = 5.2 \\times 10^{12} \\text{ atoms}"
+        },
+        {
+          "text": "Repair: the lesion is a chemically damaged base, so excision repair removes it (4 steps), not mismatch repair, which needs a mispair to recognise. The order is proofreading (3 steps, DNA polymerase III with its 3' to 5' exonuclease), then mismatch repair (4 steps), then excision repair (4 steps), with DNA polymerase I filling the gap and DNA ligase sealing the nick.",
+          "math": "3 + 4 + 4 = 11 \\text{ steps}"
+        }
+      ],
+      "answer": "(a) 2.9 x 10^5 of the 4.0 x 10^7 14C atoms decay in 60 years (0.72 %), leaving 3.97 x 10^7 atoms (99.28 %). (b) N_0 = 5.2 x 10^12 14C atoms. (c) Excision repair: a 14C to 14N lesion leaves a chemically damaged base with no mispair, so mismatch repair has nothing to recognise. (d) Proofreading (3 steps, DNA polymerase III), then mismatch repair (4 steps), then excision repair (4 steps) - 3 + 4 + 4 = 11 steps - with DNA polymerase I filling the gap and DNA ligase sealing the nick.",
+      "units": "14C atoms (a count); the surviving fraction is dimensionless",
+      "verification": [
+        "Second route: with lambda = ln 2 / t_1/2 = 3.83 x 10^-12 s^-1 the exact expression N_dec = N_0(1 - e^{-lambda t}) gives 2.89 x 10^5, identical to the half-life form, and the short-time limit N_dec ~ N_0 lambda t = 4.0 x 10^7 x 7.25 x 10^-3 = 2.90 x 10^5 agrees to within rounding.",
+        "Order of magnitude: 60 yr is about 1 % of the 5730 yr half-life, so the decayed fraction must be a bit under 1 %; 0.72 % fits.",
+        "Back-substitution for (b): 5.2 x 10^12 x 0.00962 = 5.0 x 10^10 decays, the required number, and the fraction is dimensionless and below 1."
+      ],
+      "commonMistakes": [
+        "Mixing years and seconds, which makes the decayed fraction 10^-8 instead of 7 x 10^-3 and the answer 10^5 times too small.",
+        "Expecting a large loss: 60 yr is only about 1 % of a half-life, so under 1 % of the 14C decays.",
+        "Reading 5 x 10^10 as decays per genome: it is the DNA of the whole body over all its cell generations, hence N_0 ~ 5 x 10^12 14C atoms.",
+        "Confusing the number decayed with the number remaining, or sending the 14C to 14N lesion to mismatch repair when it is a damaged base, not a mispair."
+      ],
+      "alternatives": [
+        "Use the decay constant lambda = ln 2 / t_1/2 with N(t) = N_0 e^{-lambda t} instead of the half-life form 2^{-t/t_1/2}; the results are identical.",
+        "For (b) use the short-time estimate directly: N_0 ~ N_dec / (lambda t) = 5 x 10^10 / (3.83 x 10^-12 x 2.525 x 10^9) = 5.2 x 10^12 atoms."
+      ],
+      "topicIds": ["mutation-and-genetic-code"],
+      "formulaIds": ["bio4-f-mutation-and-genetic-code-carbon14-decay"]
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "practice": [
+    {
+      "id": "bio2-q-central-dogma-1",
+      "question": "A bacterial gene has a coding region of 720 nucleotides on one strand, read in non-overlapping triplets starting at the first nucleotide and ending in a stop codon. (a) How many triplets does the region contain and how many code for amino acids? (b) How many triplets does the standard four-letter code allow, how many code for amino acids, and what is the average number of codons per amino-acid type? (c) How many bits of information does the region carry and how many bytes is that?",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "240 triplets, 239 of them sense (a 239-residue protein); the code allows 64 triplets, 61 for amino acids and 3 stop codons, i.e. 3.05 codons per amino-acid type; the region carries 1440 bits = 180 bytes.",
+      "solutionSteps": [
+        {
+          "text": "Divide the coding region into non-overlapping triplets.",
+          "math": "n_{\\text{cod}} = \\frac{720\\ \\text{nt}}{3\\ \\text{nt/codon}} = 240\\ \\text{codons}"
+        },
+        {
+          "text": "The terminal stop codon lies inside the region but adds no residue.",
+          "math": "n_{\\text{aa}} = 240 - 1 = 239\\ \\text{amino acids}"
+        },
+        {
+          "text": "Count what the four-letter code allows; divide the sense codons by the 20 amino-acid types.",
+          "math": "N = 4^{3} = 4 \\times 4 \\times 4 = 64,\\quad N_{\\text{sense}} = 64 - 3 = 61,\\quad \\bar{d} = \\frac{61}{20} = 3.05\\ \\text{codons per amino acid}"
+        },
+        {
+          "text": "2 bits per base position, 8 bits per byte.",
+          "math": "I = 2n = 2 \\times 720 = 1440\\ \\text{bits} = \\frac{1440\\ \\text{bits}}{8\\ \\text{bits/byte}} = 180\\ \\text{bytes}"
+        }
+      ],
+      "note": "Traps: 4^3 = 64, not 16, and the stop codon counts as a triplet but not as an amino acid.",
+      "topicIds": [
+        "central-dogma"
+      ],
+      "formulaIds": [
+        "bio2-f-central-dogma-codon-count"
+      ]
+    },
+    {
+      "id": "bio2-q-central-dogma-2",
+      "question": "A bacterium contains two nucleic-acid pools. Pool D: double-stranded, 2'-deoxyribose, thymine, half-life 1000 years, one copying error per 10^9 nucleotides incorporated. Pool R: single-stranded, ribose with a 2'-OH group, uracil, half-life 4 hours, one copying error per 10^4 nucleotides. (a) Which pool is the archive and which the messenger, and what do the two error rates imply for a 1000-nucleotide transcript and for copying a 1000-base-pair segment of the duplex (both strands copied)? (b) Give the chemical reason for the lifetime difference and for the 10^5-fold difference in fidelity.",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "Pool D (DNA) is the archive, Pool R (RNA) the messenger. DNA: 1000 years, 1 error per 10^9 nt, i.e. 2 x 10^-6 errors per replication of a 1000-bp segment (one per 5 x 10^5 replications). RNA: 4 hours, 1 error per 10^4 nt, i.e. 0.1 errors per 1000-nt transcript. The 2'-OH cleaves the RNA backbone; DNA's 2'-H plus duplex repair and proof reading keep it stable and accurate.",
+      "solutionSteps": [
+        {
+          "text": "Read the roles off the numbers.",
+          "math": "\\text{DNA: } t_{1/2} = 1000\\ \\text{yr},\\ 1/10^{9}\\ \\text{nt}\\qquad \\text{RNA: } t_{1/2} = 4\\ \\text{h},\\ 1/10^{4}\\ \\text{nt}"
+        },
+        {
+          "text": "Errors per 1000-nt transcript, and per replication of a 1000-bp duplex segment, where both strands are copied.",
+          "math": "E_{\\text{RNA}} = \\frac{1000\\ \\text{nt}}{10^{4}\\ \\text{nt/error}} = 0.1\\ \\text{errors/transcript},\\qquad E_{\\text{DNA}} = \\frac{2 \\times 1000\\ \\text{nt}}{10^{9}\\ \\text{nt/error}} = 2 \\times 10^{-6}\\ \\text{errors/replication}"
+        },
+        {
+          "text": "Invert the DNA figure and quote the fidelity gap.",
+          "math": "\\frac{1}{2 \\times 10^{-6}} = 5 \\times 10^{5}\\ \\text{replications per error},\\qquad \\frac{10^{9}}{10^{4}} = 10^{5}"
+        },
+        {
+          "text": "Chemical cause: the reactive 2'-OH cleaves the RNA backbone; DNA has 2'-H and is a duplex that can be repaired and proof read.",
+          "math": "\\text{RNA: } 2^{\\prime}\\text{-OH} \\to \\text{cleaved backbone}\\ (4\\ \\text{h})\\qquad \\text{DNA: } 2^{\\prime}\\text{-H} + \\text{duplex} + \\text{proof reading} \\to 1000\\ \\text{yr}"
+        }
+      ],
+      "note": "Traps: information flows, not matter; RNA -> DNA happens in retroviruses, protein -> DNA or RNA never does.",
+      "topicIds": [
+        "central-dogma"
+      ],
+      "formulaIds": [
+        "bio2-f-central-dogma-codon-count"
+      ]
+    },
+    {
+      "id": "bio2-q-central-dogma-3",
+      "question": "Explain, mechanism first, how the three steps of the central dogma work. (a) For replication, transcription and translation give the enzyme, its building blocks, the number of phases and the direction of synthesis. (b) Which structural feature of the double helix makes copying possible, and how many hydrogen bonds does each base pair form? (c) Why must one of the two new strands be built in short fragments? (d) Why can sequence information never flow from protein back to DNA or RNA, and why does the retroviral RNA -> DNA step not break the dogma?",
+      "type": "Explanation",
+      "difficulty": "medium",
+      "answer": "Replication: DNA polymerase, 4 dNTPs, 3 phases, 5'->3'. Transcription: RNA polymerase, 4 NTPs, 3 phases, 5'->3'; one DNA strand is the template, the coding strand carries the same information with U for T; products are mRNA, tRNA, rRNA and snRNA. Translation: the ribosome reads mRNA in triplets while tRNAs charged by aminoacyl-tRNA synthetases deliver the 20 amino acids (4 chemical classes) in the order the code dictates, and the chain folds into a 3D protein. Copying is possible because complementary strands let either one template the other (A=T, 2 H-bonds; G=C, 3 H-bonds). Antiparallel templates plus 5'->3' synthesis force one strand to be discontinuous, as Okazaki fragments joined by ligase. Protein cannot feed information back because a folded protein offers no sequence template to read; RNA -> DNA by reverse transcriptase is allowed, and a retrovirus still goes DNA -> RNA -> protein.",
+      "solutionSteps": [
+        {
+          "text": "Replication and transcription: enzyme, substrates, phases, direction.",
+          "math": "\\text{replication: DNA pol},\\ 4\\ \\text{dNTPs},\\ 3\\ \\text{phases},\\ 5^{\\prime} \\to 3^{\\prime}\\qquad \\text{transcription: RNA pol},\\ 4\\ \\text{NTPs},\\ 3\\ \\text{phases},\\ 5^{\\prime} \\to 3^{\\prime}"
+        },
+        {
+          "text": "Translation: ribosome, tRNA, synthetases, and the size of the alphabets involved.",
+          "math": "\\text{translation: ribosome} + \\text{tRNA} + \\text{synthetase},\\ 20\\ \\text{amino acids},\\ 4\\ \\text{classes},\\ 4\\ \\text{RNA classes}"
+        },
+        {
+          "text": "Complementarity is the copying mechanism: either strand can rebuild the duplex, and the H-bond count sets the stability of each pair.",
+          "math": "A = T\\ (2\\ \\text{H-bonds}),\\quad G \\equiv C\\ (3\\ \\text{H-bonds})"
+        },
+        {
+          "text": "Antiparallel templates plus 5'->3' synthesis force one discontinuous strand; and the flow of information stops at protein, while RNA -> DNA is a permitted direction.",
+          "math": "\\text{leading: continuous},\\ \\text{lagging: Okazaki} + \\text{ligase};\\quad \\text{DNA} \\to \\text{RNA} \\to \\text{Protein},\\ \\text{RNA} \\to \\text{DNA}\\ \\text{allowed (retrovirus)}"
+        }
+      ],
+      "note": "Exam skill: give the mechanism with the numbers (4 dNTPs, 4 NTPs, three phases each, 5'->3', G=C 3 bonds, A=T 2 bonds).",
+      "topicIds": [
+        "central-dogma"
+      ],
+      "formulaIds": [
+        "bio2-f-central-dogma-duplex-base-composition"
+      ]
+    },
+    {
+      "id": "bio2-q-central-dogma-4",
+      "question": "Chance open reading frames in a bacterial genome. A bacterial genome of 4.2 x 10^6 base pairs is searched in all reading frames on both strands (ignore introns and edge effects). In a random sequence a codon is a stop codon with probability 3/64 and the start codon ATG has probability 1/64. (a) What is the probability that a given codon position starts an open reading frame of 40 amino acids followed by a stop codon? (b) How many such ORFs would you expect by chance in the whole genome? (c) Repeat for a 250-amino-acid protein and explain why the answer collapses.",
+      "type": "Estimation",
+      "difficulty": "hard",
+      "answer": "P(ORF of 40 residues) = (1/64)(61/64)^39 (3/64) = 1.13 x 10^-4 per codon position, about 1 in 8900; the genome offers 8.4 x 10^6 candidate start positions (4.2 x 10^6 base positions on each of the two strands, each being a start in one of the three frames), so about 9.5 x 10^2, i.e. roughly 950 chance ORFs. For 250 residues P = (1/64)(61/64)^249 (3/64) = 4.7 x 10^-9 and only 4.0 x 10^-2 ORFs per genome, i.e. essentially none (one per ~25 genomes). The probability falls by a factor 2.4 x 10^4 because every extra codon must also avoid being a stop, a factor 61/64 = 0.953 per residue.",
+      "solutionSteps": [
+        {
+          "text": "Build the probability: one start codon, 39 codons that must not be stops, then one stop codon.",
+          "math": "P_{40} = \\frac{1}{64} \\left(\\frac{61}{64}\\right)^{39} \\frac{3}{64}"
+        },
+        {
+          "text": "Evaluate the power term, then multiply out.",
+          "math": "\\left(\\frac{61}{64}\\right)^{39} = e^{39 \\ln 0.953125} = e^{-1.872} = 0.154,\\qquad P_{40} = \\frac{3 \\times 0.154}{64 \\times 64} = 1.13 \\times 10^{-4}"
+        },
+        {
+          "text": "Count candidate start positions: both strands and all three frames of each strand.",
+          "math": "N_{\\text{pos}} = 2 \\times 3 \\times \\frac{4.2 \\times 10^{6}\\ \\text{bp}}{3\\ \\text{bp/codon}} = 8.4 \\times 10^{6}\\ \\text{positions}"
+        },
+        {
+          "text": "Multiply probability by positions to get the expected number of chance ORFs.",
+          "math": "E_{40} = N_{\\text{pos}} P_{40} = 8.4 \\times 10^{6} \\times 1.13 \\times 10^{-4} \\approx 9.5 \\times 10^{2}\\ \\text{ORFs}"
+        },
+        {
+          "text": "Repeat for a 250-residue protein: 1 start, 249 non-stop codons, then the stop.",
+          "math": "P_{250} = \\frac{1}{64} \\left(\\frac{61}{64}\\right)^{249} \\frac{3}{64} = \\frac{3 \\times 6.43 \\times 10^{-6}}{4096} = 4.71 \\times 10^{-9},\\qquad E_{250} = 8.4 \\times 10^{6} \\times 4.71 \\times 10^{-9} = 4.0 \\times 10^{-2}"
+        },
+        {
+          "text": "Explain the collapse: each extra residue multiplies the probability by 61/64, and 210 extra residues multiply it by 4.2 x 10^-5.",
+          "math": "\\left(\\frac{61}{64}\\right)^{210} = e^{-10.08} = 4.2 \\times 10^{-5},\\qquad \\frac{P_{40}}{P_{250}} = 2.4 \\times 10^{4}"
+        }
+      ],
+      "note": "Traps: the stop codon is not counted as a residue, so 40 residues need 1 start + 39 non-stop codons + 1 stop; and positions are counted in codons on both strands, not in base pairs.",
+      "topicIds": [
+        "central-dogma"
+      ],
+      "formulaIds": [
+        "bio2-f-central-dogma-codon-count"
+      ]
+    }
+  ]
+}

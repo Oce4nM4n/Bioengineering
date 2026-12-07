@@ -1,0 +1,160 @@
+{
+  "examples": [
+    {
+      "id": "bio5-e-omics-and-microbiomes-1",
+      "category": "genome arithmetic and average gene length",
+      "title": "Average gene length of a MAG",
+      "difficulty": "easy",
+      "prompt": "A metagenomically assembled genome (MAG) binned from a marine-sediment metagenome is 4.5 x 10^6 bp long and carries 3800 genes. (a) What is the average gene length? (b) The assembly is 60% complete: it recovers 60% of the true genome length and, by assumption, 60% of its genes. Estimate the full genome length and full gene count.",
+      "given": [
+        "MAG length 4.5 x 10^6 bp",
+        "3800 genes",
+        "Completeness 0.60 of length and of genes"
+      ],
+      "recognise": "Genome size in bp given with a gene count, or an assembly completeness to correct a MAG.",
+      "concepts": [
+        "Average gene length = genome length / gene count",
+        "bp and gene counts are dimensionless counts",
+        "Completeness scales length and genes together, so the mean gene length is unchanged"
+      ],
+      "steps": [
+        {
+          "text": "Average gene length = genome length / gene count.",
+          "math": "\\bar{L}_{\\text{gene}} = \\frac{L_{\\text{genome}}}{n_{\\text{genes}}} = \\frac{4.5 \\times 10^{6}\\ \\mathrm{bp}}{3800} = 1184.2\\ \\mathrm{bp}"
+        },
+        {
+          "text": "True genome = recovered length / 0.60.",
+          "math": "L_{\\text{full}} = \\frac{4.5 \\times 10^{6}\\ \\mathrm{bp}}{0.60} = 7.5 \\times 10^{6}\\ \\mathrm{bp}"
+        },
+        {
+          "text": "The same 0.60 recovery applies to the genes.",
+          "math": "n_{\\text{full}} = \\frac{3800}{0.60} = 6333\\ \\text{genes}"
+        },
+        {
+          "text": "Check: extrapolated genome / extrapolated genes gives the same mean.",
+          "math": "\\frac{7.5 \\times 10^{6}\\ \\mathrm{bp}}{6333\\ \\text{genes}} = 1184.2\\ \\mathrm{bp}"
+        }
+      ],
+      "answer": "(a) 1184 bp (1.18 kbp) per gene; (b) full genome 7.5 x 10^6 bp with about 6333 genes.",
+      "units": "bp (gene length); bp and genes (full genome)",
+      "verification": [
+        "Back-substitute: 3800 genes x 1184.2 bp = 4.5 x 10^6 bp, the given length.",
+        "Benchmark: 1.18 kbp is inside the slide's 1.0-1.25 kbp band (5 x 10^6 bp, 4000-5000 genes)."
+      ],
+      "commonMistakes": [
+        "Inverting the ratio (gene count / genome length) gives no sensible size.",
+        "Treating 4.5 x 10^6 bp as complete and skipping the 0.60 correction.",
+        "Expecting the mean gene length to change when the missing 40% is added."
+      ],
+      "alternatives": [
+        "Scale length and gene count by 1/0.60 directly; the mean gene length is invariant."
+      ],
+      "topicIds": ["omics-and-microbiomes"],
+      "formulaIds": ["bio5-f-omics-and-microbiomes-average-gene-length"]
+    },
+    {
+      "id": "bio5-e-omics-and-microbiomes-2",
+      "category": "growth arithmetic: doublings, generation time and population size",
+      "title": "Doublings and generation time for a fast-growing vibrio",
+      "difficulty": "medium",
+      "prompt": "A broth culture of a halophilic vibrio grows by binary fission with a generation time of 35 min at 30 °C. (a) How many doublings are needed for the population to increase by a factor of 10^5? (b) How long does that take, in hours? (c) Starting from 2.0 x 10^5 cells/ml, what cell density is reached after 12 doublings, and how far is that from the 10^9 cells/ml visibility threshold?",
+      "given": [
+        "Generation time g = 35 min",
+        "Required increase factor 10^5",
+        "Starting density 2.0 x 10^5 cells/ml",
+        "Visibility threshold 10^9 cells/ml"
+      ],
+      "recognise": "A generation time with a growth factor, or start and end cell numbers, plus the words doublings or generations.",
+      "concepts": [
+        "Each doubling multiplies the population by 2: N = N_0 2^n and n = log2(N/N_0)",
+        "Elapsed time = number of doublings x generation time, both in the same unit"
+      ],
+      "steps": [
+        {
+          "text": "Express the growth factor as a power of 2 with the base-2 log; a base-10 log counts decades, not divisions.",
+          "math": "n = \\log_{2}\\left(\\frac{N}{N_0}\\right) = \\log_{2}\\left(10^{5}\\right) = \\frac{5 \\times 2.302585}{0.693147} = 16.61\\ \\text{doublings}"
+        },
+        {
+          "text": "Multiply by the generation time, then convert minutes to hours.",
+          "math": "t = n \\times g = 16.61 \\times 35\\ \\mathrm{min} = 581.35\\ \\mathrm{min} = \\frac{581.35}{60}\\ \\mathrm{h} = 9.69\\ \\mathrm{h}"
+        },
+        {
+          "text": "Build the population after 12 doublings from N = N_0 2^n.",
+          "math": "N = 2.0 \\times 10^{5}\\ \\text{cells/ml} \\times 2^{12} = 2.0 \\times 10^{5}\\ \\times 4096 = 8.19 \\times 10^{8}\\ \\text{cells/ml}"
+        },
+        {
+          "text": "Compare with the threshold and with one more doubling.",
+          "math": "\\frac{8.19 \\times 10^{8}}{10^{9}} = 0.82 , \\quad 8.19 \\times 10^{8} \\times 2 = 1.64 \\times 10^{9}\\ \\text{cells/ml}"
+        }
+      ],
+      "answer": "(a) 16.6 doublings; (b) 9.7 h; (c) 8.2 x 10^8 cells/ml after 12 doublings, i.e. 82% of the 10^9 cells/ml threshold and one doubling short of passing it.",
+      "units": "doublings; h; cells/ml",
+      "verification": [
+        "Back-substitute: 2^16.61 = 10^5, and 2^16 = 65536 while 2^17 = 131072, so 16.61 must lie between them.",
+        "Route check: t / g = 581.35 min / 35 min = 16.61 doublings, matching step 1."
+      ],
+      "commonMistakes": [
+        "Using log10 instead of log2, which gives 5 'doublings' instead of 16.6.",
+        "Charging 35 min per cell instead of per doubling; the time is n x g.",
+        "Mixing minutes and hours in t = n x g."
+      ],
+      "alternatives": [
+        "Count in decades: each doubling adds log10(2) = 0.301 to log10(N), so 5 / 0.301 = 16.6 doublings."
+      ],
+      "topicIds": ["omics-and-microbiomes"],
+      "formulaIds": ["bio5-f-omics-and-microbiomes-number-of-doublings"]
+    },
+    {
+      "id": "bio5-e-omics-and-microbiomes-3",
+      "category": "plate counting and the great plate count anomaly",
+      "title": "Culturable fraction of a soil microbiome",
+      "difficulty": "medium",
+      "prompt": "One gram of soil is suspended in 10 mL of sterile water. A 0.10 mL aliquot of a 10^-3 dilution of the suspension is spread on nutrient agar and gives 143 colonies. DAPI staining of the undiluted suspension counts 1.43 x 10^8 cells per mL. (a) What is the colony-forming-unit density of the original suspension, in CFU/mL? (b) What is the plate count anomaly factor F, and what fraction of the cells is culturable? (c) How many cells per mL does culturing miss?",
+      "given": [
+        "1 g soil in 10 mL water",
+        "0.10 mL of a 10^-3 dilution plated",
+        "143 colonies on that plate",
+        "Direct count 1.43 x 10^8 cells/ml of undiluted suspension"
+      ],
+      "recognise": "A plate count with dilution and plated volume given together with a microscopy or DNA-based total count: that pairing is the great plate count anomaly.",
+      "concepts": [
+        "CFU/ml = colonies / plated volume, then multiplied by the dilution factor",
+        "Anomaly factor F = total cells / colony-forming units; the culturable fraction is 1/F"
+      ],
+      "steps": [
+        {
+          "text": "Turn the plate into a concentration: 143 colonies in 0.10 mL of diluted suspension.",
+          "math": "C_{\\text{dil}} = \\frac{143\\ \\text{CFU}}{0.10\\ \\text{mL}} = 1.43 \\times 10^{3}\\ \\text{CFU/ml}"
+        },
+        {
+          "text": "Undo the 10^-3 dilution to get the original suspension.",
+          "math": "C_{\\text{orig}} = 1.43 \\times 10^{3} \\times 10^{3} = 1.43 \\times 10^{6}\\ \\text{CFU/ml}"
+        },
+        {
+          "text": "Direct count over colony count; both are per ml of the same suspension, so units cancel and F is a fold factor.",
+          "math": "F = \\frac{N_{\\text{total}}}{N_{\\text{colonies}}} = \\frac{1.43 \\times 10^{8}\\ \\text{cells/ml}}{1.43 \\times 10^{6}\\ \\text{CFU/ml}} = 100"
+        },
+        {
+          "text": "Culturable fraction is 1/F; missed cells are the direct count minus the plate count.",
+          "math": "\\frac{1}{F} = 0.01 = 1\\% , \\quad N_{\\text{missed}} = 1.43 \\times 10^{8} - 1.43 \\times 10^{6} = 1.42 \\times 10^{8}\\ \\text{cells/ml}"
+        }
+      ],
+      "answer": "(a) 1.43 x 10^6 CFU/ml; (b) F = 100-fold, so only 1% of the cells is culturable; (c) 1.42 x 10^8 cells/ml are missed by culturing.",
+      "units": "CFU/ml; F and the fraction are dimensionless; cells/ml",
+      "verification": [
+        "Unit check: cells/ml over CFU/ml cancels, so F is dimensionless and must exceed 1; 100-fold matches the slide's 10 or 100 fold.",
+        "Soil benchmark: 1.43 x 10^6 CFU/ml x 10 mL/g = 1.4 x 10^7 CFU/g and 1.4 x 10^9 cells/g, both typical of soil."
+      ],
+      "commonMistakes": [
+        "Forgetting the dilution factor and reporting 1.43 x 10^3 CFU/ml.",
+        "Inverting the anomaly ratio so that F is below 1; the direct count is always the larger number.",
+        "Reading '100 fold' as '100% more': 100% more would be a factor of 2, not 100."
+      ],
+      "alternatives": [
+        "Soil-mass route: colonies per gram = 143 / 0.10 mL x 10 mL/g x 10^3 (dilution) = 1.4 x 10^7 CFU/g, then convert back to CFU/ml."
+      ],
+      "topicIds": ["omics-and-microbiomes"],
+      "formulaIds": ["bio5-f-omics-and-microbiomes-plate-count-anomaly"]
+    }
+  ]
+}

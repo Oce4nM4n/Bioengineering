@@ -1,0 +1,33 @@
+{
+  "name": "bio27020-content",
+  "version": "1.0.0",
+  "private": true,
+  "description": "27020 Bioengineering (DTU) — interactive BIO1–BIO6 learning and exam-preparation platform",
+  "type": "commonjs",
+  "scripts": {
+    "build": "node build.js",
+    "validate": "node scripts/validate-content.js",
+    "audit": "node scripts/audit.js",
+    "check:numbers": "node scripts/check-numbers.js",
+    "check:content": "node scripts/check-all.js",
+    "test": "node --test tests/unit/",
+    "test:e2e": "node tests/e2e/run.js",
+    "serve": "node scripts/serve.js",
+    "knowledge-map": "node scripts/knowledge-map.js",
+    "manifest": "node scripts/project-manifest.js",
+    "report": "node scripts/project-report.js",
+    "test:results": "node scripts/test-results.js",
+    "docs": "npm run knowledge-map && npm run manifest && npm run report",
+    "check": "npm run validate && npm run audit && npm run check:content && npm run check:numbers && npm run build && npm test"
+  },
+  "keywords": [
+    "bioengineering",
+    "dtu",
+    "27020"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "katex": "^0.16.11",
+    "playwright": "^1.49.1"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "formulas": [
+    {
+      "id": "bio1-f-energy-and-dissipation-capacitor-energy",
+      "name": "Energy stored in a charge-separated membrane (parallel-plate capacitor)",
+      "priority": "high",
+      "latex": "E = \\frac{1}{2}QV = \\frac{Q^2}{2C} = \\frac{1}{2}CV^2",
+      "summary": "Computes the free energy stored in the charge separated across a lipid bilayer that acts as a parallel-plate capacitor.",
+      "variables": [
+        {"symbol": "E", "name": "stored energy", "unit": "J", "description": "Free energy held in the separated charge, released as the membrane discharges."},
+        {"symbol": "Q", "name": "stored charge", "unit": "C", "description": "Magnitude of the charge separated onto the two faces of the membrane."},
+        {"symbol": "V", "name": "membrane potential", "unit": "V", "description": "Voltage across the membrane that pulls the separated charge back together."},
+        {"symbol": "C", "name": "capacitance", "unit": "F", "description": "Capacitance of the charge-separated bilayer, set by its geometry and dielectric."}
+      ],
+      "whenToUse": "When a question asks how much energy a membrane holds because of separated charge, or asks for the voltage of a bilayer from its charge or geometry.",
+      "recognise": ["energy stored in a charge-separated membrane", "parallel-plate capacitor sketch of the bilayer", "stored energy of a bilayer, membrane potential", "slide 36 equations C, V, E"],
+      "rearrangements": [
+        {"for": "E", "latex": "E = \\frac{Q^2 d}{2A\\varepsilon_r\\varepsilon_0}", "note": "Fully expanded membrane form: A = plate area (m^2), d = separation (nm), eps_r relative permittivity (about 2 for a lipid bilayer), eps_0 = 8.854 x 10^-12 F/m."},
+        {"for": "C", "latex": "C = \\frac{A\\varepsilon_r\\varepsilon_0}{d}", "note": "Slide 36 capacitance: get C from the bilayer geometry, then use E = Q^2/(2C)."},
+        {"for": "V", "latex": "V = \\frac{Q}{C}", "note": "Slide 36 voltage: the membrane potential produced by the stored charge."}
+      ],
+      "assumptions": [
+        "The bilayer is a parallel-plate capacitor: field uniform, no fringing, d much smaller than the plate size.",
+        "The membrane dielectric is linear and the charge has not leaked away during the calculation.",
+        "Isothermal: the stored energy is the electrical free energy only."
+      ],
+      "workedExample": {
+        "question": "A charge-separated bilayer patch has area A = 1.0 x 10^-12 m^2 (1.0 um^2), separation d = 5.0 x 10^-9 m (5.0 nm), relative permittivity eps_r = 2.0 and stores Q = 1.0 x 10^-15 C. How much energy is stored, and what is that per mole of patches?",
+        "steps": [
+          "C = A eps_r eps_0 / d = (1.0 x 10^-12 m^2)(2.0)(8.854 x 10^-12 F/m) / (5.0 x 10^-9 m) = 3.54 x 10^-15 F",
+          "V = Q / C = (1.0 x 10^-15 C) / (3.54 x 10^-15 F) = 0.282 V",
+          "E = 1/2 Q V = 0.5 x (1.0 x 10^-15 C) x (0.282 V) = 1.41 x 10^-16 J",
+          "Per mole of patches: E x N_A = (1.41 x 10^-16 J)(6.022 x 10^23 mol^-1) = 8.50 x 10^7 J/mol = 85 kJ/mol"
+        ],
+        "answer": "E = 1.4 x 10^-16 J per patch (0.14 pJ), i.e. 85 kJ per mole of patches."
+      },
+      "commonMistakes": [
+        "Forgetting the factor 1/2: the stored energy is QV/2, not QV.",
+        "Using eps_0 instead of eps_r eps_0: a bilayer has eps_r about 2, so eps_0 alone overestimates the energy by roughly a factor 2.",
+        "Mixing units: d must be in m (not nm) and A in m^2 (not um^2) when eps_0 in F/m is used."
+      ],
+      "topicIds": ["energy-and-dissipation"]
+    },
+    {
+      "id": "bio1-f-energy-and-dissipation-entropy-production",
+      "name": "Entropy production and free energy released by a dissipating cell",
+      "priority": "high",
+      "latex": "\\Delta S_{\\mathrm{universe}} = \\Delta S_{\\mathrm{cell}} + \\Delta S_{\\mathrm{surroundings}} = \\Delta S_{\\mathrm{cell}} + \\frac{Q_{\\mathrm{diss}}}{T}, \\qquad \\Delta G = -T\\Delta S_{\\mathrm{universe}}",
+      "summary": "Relates the heat a cell dumps into its surroundings to the entropy the cell produces, and to the free energy it consumes.",
+      "variables": [
+        {"symbol": "\\Delta S_{\\mathrm{universe}}", "name": "entropy change of cell plus surroundings", "unit": "J/mol/K", "description": "Total entropy production per mole of reaction; positive for every real process and zero only at equilibrium."},
+        {"symbol": "\\Delta S_{\\mathrm{cell}}", "name": "entropy change of the cell", "unit": "J/mol/K", "description": "Entropy change inside the cell per mole of reaction; about zero at steady state because gradients are rebuilt as fast as they are used."},
+        {"symbol": "\\Delta S_{\\mathrm{surroundings}}", "name": "entropy change of the surroundings", "unit": "J/mol/K", "description": "Entropy the environment gains per mole of reaction by absorbing the dissipated heat."},
+        {"symbol": "Q_{\\mathrm{diss}}", "name": "dissipated heat", "unit": "J", "description": "Heat the cell dumps into the surroundings per mole of reaction (J per mol)."},
+        {"symbol": "T", "name": "temperature", "unit": "K", "description": "Absolute temperature of the cell and of its surroundings."},
+        {"symbol": "\\Delta G", "name": "Gibbs free energy change", "unit": "kJ", "description": "Free energy released per mole of reaction at constant T and P; negative while the cell runs, zero at equilibrium."}
+      ],
+      "whenToUse": "When the question asks where a cell's dissipated energy ends up, whether living cells break the second law, or how free energy relates to entropy production at steady state.",
+      "recognise": ["where does the energy a cell dissipates finally go", "does life violate the second law", "steady state keeps free energy constant above the minimum", "dissipative structure, Prigogine"],
+      "rearrangements": [
+        {"for": "\\Delta S_{\\mathrm{surroundings}}", "latex": "\\Delta S_{\\mathrm{surroundings}} = \\frac{Q_{\\mathrm{diss}}}{T}", "note": "Entropy the surroundings gain when they take up heat Q_diss at temperature T."},
+        {"for": "Q_{\\mathrm{diss}}", "latex": "Q_{\\mathrm{diss}} = T\\left(\\Delta S_{\\mathrm{universe}} - \\Delta S_{\\mathrm{cell}}\\right)", "note": "Heat the cell must release per mole to sustain a given entropy production."},
+        {"for": "\\Delta S_{\\mathrm{universe}}", "latex": "\\Delta S_{\\mathrm{universe}} = -\\frac{\\Delta G}{T}", "note": "At constant T and P the entropy produced equals minus the free-energy change divided by T."},
+        {"for": "Q_{\\mathrm{diss}}", "latex": "Q_{\\mathrm{diss}} = -\\Delta G", "note": "Steady-state case dS_cell = 0: the free energy released leaves the cell as heat."}
+      ],
+      "assumptions": [
+        "The surroundings act as one heat bath at temperature T, and the cell is at the same temperature.",
+        "Constant temperature and constant pressure, with the cell closed with respect to matter.",
+        "All entropy and energy changes are molar, i.e. per mole of reaction.",
+        "Steady state means dS_cell = 0 and the cell's own free energy is constant, not zero."
+      ],
+      "workedExample": {
+        "question": "A metabolic reaction in a cell at 310 K has dH = -120 kJ/mol and dS = -350 J/(mol K). How much free energy does it release, and how much heat must the cell dump into its surroundings per mole to stay at steady state?",
+        "steps": [
+          "dG = dH - T dS = -120 kJ/mol - (310 K)(-0.350 kJ/(mol K)) = -120 + 108.5 = -11.5 kJ/mol",
+          "dS_universe = -dG / T = (11.5 kJ/mol) / (310 K) = 0.0371 kJ/(mol K) = 37.1 J/(mol K) > 0",
+          "At steady state dS_cell = 0, so dS_surroundings = dS_universe and Q_diss = T x dS_surroundings = 310 K x 37.1 J/(mol K) = 1.15 x 10^4 J/mol = 11.5 kJ/mol = -dG"
+        ],
+        "answer": "dG = -11.5 kJ per mole of reaction, dS_universe = +37.1 J/(mol K), and the cell must dissipate 11.5 kJ per mole as heat to hold its own entropy constant."
+      },
+      "commonMistakes": [
+        "Saying the cell's entropy goes down because it is ordered: at steady state dS_cell is about zero, not negative.",
+        "Claiming life violates the second law: the cell exports entropy as heat, so dS_universe stays positive.",
+        "Mixing kJ and J: with dH in kJ/mol, dS must be in kJ/(mol K) as well (350 J/(mol K) = 0.350 kJ/(mol K)).",
+        "Using 25 C for a cell at body temperature: the formula needs the stated temperature in kelvin."
+      ],
+      "topicIds": ["energy-and-dissipation"]
+    }
+  ]
+}

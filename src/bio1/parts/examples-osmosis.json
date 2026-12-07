@@ -1,0 +1,185 @@
+{
+  "examples": [
+    {
+      "id": "bio1-e-osmosis-1",
+      "category": "osmotic pressure from a solute concentration",
+      "title": "Osmotic pressure of a cell-culture medium",
+      "difficulty": "easy",
+      "prompt": "A mammalian cell-culture medium contains only two solutes: NaCl at 5.5 g per litre of solution and glucose at 5.0 g per litre of solution, and is used at 37 °C. Treat it as an ideal solution, with NaCl dissociating completely into two ions per formula unit and glucose not dissociating. (a) Calculate the osmotic pressure of the medium. (b) A cell grown in it has an internal osmolarity of 300 mmol/L of dissolved particles: calculate the osmotic pressure inside the cell and say whether the medium is hypotonic, isotonic or hypertonic for the cell, and which way water moves. (c) By how much does the osmotic pressure fall if the glucose is left out? Use R = 8.314 J/(mol·K).",
+      "given": [
+        "NaCl 5.5 g per litre of medium; glucose 5.0 g per litre of medium",
+        "Molar masses NaCl 58.44 g/mol, glucose 180.16 g/mol; NaCl gives 2 particles per unit, glucose 1",
+        "T = 37 °C = 310 K; R = 8.314 J/(mol·K)",
+        "Cell interior osmolarity 300 mmol/L of dissolved particles"
+      ],
+      "recognise": "Osmotic pressure from solute masses plus a temperature: build a molar concentration from the masses, and count every dissolved particle, so a salt counts twice.",
+      "concepts": [
+        "Pi = cRT with c counting dissolved particles",
+        "van 't Hoff factor i = 2 for NaCl, 1 for glucose",
+        "mol/m3, kelvin, pascals",
+        "tonicity judged against the cell's internal osmolarity"
+      ],
+      "steps": [
+        {
+          "text": "Convert each mass concentration to mol/m3, the unit R in J/(mol·K) needs.",
+          "math": "c_{\\mathrm{NaCl}} = \\frac{5.5\\ \\mathrm{g/L}}{58.44\\ \\mathrm{g/mol}} = 0.0941\\ \\mathrm{mol/L} = 94.1\\ \\mathrm{mol/m^3}"
+        },
+        {
+          "text": "Count particles: NaCl splits into two ions, glucose does not dissociate.",
+          "math": "c_{\\mathrm{part}} = 2 \\times 94.1 + \\frac{5.0\\ \\mathrm{g/L}}{180.16\\ \\mathrm{g/mol}}\\times 1000 = 188.2 + 27.8 = 216\\ \\mathrm{mol/m^3}"
+        },
+        {
+          "text": "Apply the ideal-solution law at T = 310 K.",
+          "math": "\\Pi = cRT = 216 \\times 8.314 \\times 310 = 5.57 \\times 10^{5}\\ \\mathrm{Pa}"
+        },
+        {
+          "text": "The cell's 300 mmol/L is already a particle count, so the same law applies.",
+          "math": "\\Pi_{\\mathrm{cell}} = 300 \\times 8.314 \\times 310 = 7.73 \\times 10^{5}\\ \\mathrm{Pa}"
+        },
+        {
+          "text": "The medium pulls less than the interior: it is hypotonic for the cell, so water leaves and the cell shrinks.",
+          "math": "\\Delta\\Pi = 5.57\\times 10^{5} - 7.73\\times 10^{5} = -2.16\\times 10^{5}\\ \\mathrm{Pa} < 0"
+        },
+        {
+          "text": "Dropping the glucose removes its 27.8 mol/m3 of particles from the pull.",
+          "math": "\\Delta\\Pi = 27.8 \\times 8.314 \\times 310 = 7.2 \\times 10^{4}\\ \\mathrm{Pa},\\quad \\Pi = 5.57\\times 10^{5} - 7.2\\times 10^{4} = 4.85 \\times 10^{5}\\ \\mathrm{Pa}"
+        }
+      ],
+      "answer": "(a) Pi_medium = 5.6 × 10^5 Pa (0.56 MPa, 5.5 atm); (b) Pi_cell = 7.7 × 10^5 Pa, so the medium is hypotonic, water leaves the cell and it shrinks; (c) Pi falls by 7.2 × 10^4 Pa to 4.9 × 10^5 Pa.",
+      "units": "Pa (moles and concentrations in mol/m3)",
+      "verification": [
+        "Back-substitution: c = Pi/(RT) = 5.57 × 10^5/(8.314 × 310) = 216 mol/m3, the concentration used; and units multiply out, mol/m3 × J/(mol·K) × K = J/m3 = Pa.",
+        "Benchmark: 5.57 × 10^5 Pa ÷ 1.013 × 10^5 Pa = 5.5 atm, the osmotic pressure scale of a physiological saline; 216 mmol/L of particles sits just below plasma's ~290 mmol/L."
+      ],
+      "commonMistakes": [
+        "mol/L with R in J/(mol·K): 1000 times too small (5.6 × 10^2 Pa).",
+        "Counting NaCl as one particle per formula unit: c = 122 mol/m3 and Pi drops to 3.1 × 10^5 Pa.",
+        "Reading 'hypotonic' backwards: fewer particles outside means the medium is hypotonic and water leaves the cell."
+      ],
+      "alternatives": [
+        "Work in osmoles per litre: 1 mol/m3 = 1 mmol/L, so 216 mmol/L × 8.314 × 310 gives the same 5.57 × 10^5 Pa."
+      ],
+      "topicIds": ["osmosis"],
+      "formulaIds": ["bio1-f-osmosis-ideal"]
+    },
+    {
+      "id": "bio1-e-osmosis-2",
+      "category": "osmotic pressure from a U-tube height difference",
+      "title": "What an osmosis U-tube says about an unknown solution",
+      "difficulty": "medium",
+      "prompt": "An osmosis U-tube, closed at the base by a semipermeable membrane that passes water but not solute, holds pure water in one arm and an unknown aqueous solution in the other. The solution has density 1005 kg/m3. At 25 °C the flow stops with the solution column standing 41.5 cm above the water column. (a) What osmotic pressure does that height imply? (b) What concentration of dissolved particles does that pressure correspond to? (c) A conductivity test shows the solution conducts current: is the solute KCl or glucose, and what is its molarity? (d) If the tube is instead thermostated at 37 °C with the same concentration of solute in the solution arm, what equilibrium height difference do you predict? Use R = 8.314 J/(mol·K) and g = 9.81 m/s2.",
+      "given": [
+        "Equilibrium height difference Δh = 41.5 cm = 0.415 m, solution column higher",
+        "Density of the solution ρ = 1005 kg/m3; g = 9.81 m/s2",
+        "T = 25 °C = 298 K for (a)-(c), 37 °C = 310 K for (d); R = 8.314 J/(mol·K)",
+        "Pure water in the reference arm; solution conducts current; candidates KCl (i = 2), glucose (i = 1)"
+      ],
+      "recognise": "A U-tube with one arm standing higher, or a stated level difference with a density, plus 'what pressure does this height correspond to?'. The height is the balancing hydrostatic head ρgΔh, so the pressure comes from the height and c comes from inverting Pi = cRT.",
+      "concepts": [
+        "the hydrostatic head ρgΔh balances Pi at equilibrium",
+        "rearranging cRT to get c from a measured pressure",
+        "conductivity shows the solute is an electrolyte with i = 2",
+        "Pi at fixed concentration scales with absolute temperature"
+      ],
+      "steps": [
+        {
+          "text": "At equilibrium the osmotic pull is exactly balanced by the hydrostatic head of the raised column.",
+          "math": "\\Pi = \\rho g \\Delta h = 1005 \\times 9.81 \\times 0.415 = 4.09 \\times 10^{3}\\ \\mathrm{Pa}"
+        },
+        {
+          "text": "Invert the ideal-solution law to find the particle concentration implied.",
+          "math": "c = \\frac{\\Pi}{RT} = \\frac{4.09\\times 10^{3}}{8.314\\times 298} = 1.651\\ \\mathrm{mol/m^3} = 1.65\\ \\mathrm{mmol/L}"
+        },
+        {
+          "text": "A solution conducting current contains ions, so the solute is KCl and each unit supplies two particles.",
+          "math": "c_{\\mathrm{KCl}} = \\frac{1.651}{2} = 0.826\\ \\mathrm{mmol/L}"
+        },
+        {
+          "text": "Check by putting that molarity back into cRT: it reproduces the head measured in the tube.",
+          "math": "\\Pi = i c RT = 2 \\times 0.826\\ \\mathrm{mol/m^3} \\times 8.314 \\times 298 = 4.09 \\times 10^{3}\\ \\mathrm{Pa}"
+        },
+        {
+          "text": "At 37 °C the same particle concentration pulls harder, so the column must stand higher.",
+          "math": "\\Pi_{37} = cRT = 1.651 \\times 8.314 \\times 310 = 4.26 \\times 10^{3}\\ \\mathrm{Pa},\\quad \\Delta h = \\frac{4.26\\times 10^{3}}{1005 \\times 9.81} = 0.432\\ \\mathrm{m} = 43.2\\ \\mathrm{cm}"
+        }
+      ],
+      "answer": "(a) Pi = 4.09 × 10^3 Pa; (b) c = 1.65 mol/m3 of particles = 1.65 mmol/L; (c) the solute is KCl at 0.83 mmol/L; (d) Δh ≈ 43 cm (0.43 m).",
+      "units": "Pa (and m for the column height)",
+      "verification": [
+        "Back-substitution: 2 × 0.826 mol/m3 × 8.314 × 298 = 4.09 × 10^3 Pa, exactly the hydrostatic head from (a); units multiply out, kg/m3 × m/s2 × m = Pa.",
+        "Temperature check: the height scales with absolute temperature, 41.5 cm × 310/298 = 43.2 cm, matching the last step."
+      ],
+      "commonMistakes": [
+        "Leaving the height in centimetres: 1005 × 9.81 × 41.5 gives a pressure 100 times too large.",
+        "Taking i = 1 for KCl: the molarity comes out as 1.65 mmol/L instead of 0.83 mmol/L.",
+        "Expecting the arms to reach equal concentration: the membrane keeps them apart and the height difference is what is left over at equilibrium."
+      ],
+      "alternatives": [
+        "Predict the height directly from cRT instead of inverting it: Δh = cRT/(ρg) with c = 2 × 0.826 mol/m3 returns 0.415 m in one step; for (d) use Δh ∝ T, 41.5 cm × 310/298 = 43.2 cm."
+      ],
+      "topicIds": ["osmosis"],
+      "formulaIds": ["bio1-f-osmosis-ideal", "bio1-f-osmosis-u-tube"]
+    },
+    {
+      "id": "bio1-e-osmosis-3",
+      "category": "cell tonicity: direction of water flow and volume change at equilibrium",
+      "title": "How far does a cell swell in a hypotonic medium?",
+      "difficulty": "hard",
+      "prompt": "A cell is modelled as a sphere of radius 2.0 µm. Its cytoplasm contains non-permeant solutes at a total concentration of 300 mmol/L of particles, and it is placed in a large bath of medium whose osmolarity is 250 mmol/L of particles, at 37 °C. The membrane passes water but none of the solutes, the cell has no rigid wall, and the medium's concentration is unchanged by the swelling. (a) Calculate the osmotic pressure inside the cell and in the medium, state which way water flows, and say whether the medium is hypotonic or hypertonic for the cell. (b) Assuming the membrane stretches freely, find the cell's volume and radius once it has equilibrated. (c) How many water molecules have entered the cell? Use R = 8.314 J/(mol·K), N_A = 6.02 × 10^23 mol^-1 and a molar volume of water of 18.0 × 10^-6 m3/mol.",
+      "given": [
+        "Cell radius r = 2.0 µm; volume V = (4/3)πr^3",
+        "Interior 300 mmol/L non-permeant particles; medium 250 mmol/L of particles, large bath at constant concentration",
+        "T = 37 °C = 310 K; R = 8.314 J/(mol·K)",
+        "Molar volume of water 18.0 × 10^-6 m3/mol; N_A = 6.02 × 10^23 mol^-1; no wall, no membrane tension"
+      ],
+      "recognise": "A cell placed in a medium: the medium's osmolarity compared with the cell's decides the direction of water flow, and if the cell's volume is asked for, the solute inside is trapped and stays fixed while the volume changes.",
+      "concepts": [
+        "tonicity is set by the non-permeant particles on each side",
+        "solute moles conserved as water moves: c_in V = constant",
+        "at equilibrium c_in,f = c_out, so V_f/V_0 = c_in,0/c_out"
+      ],
+      "steps": [
+        {
+          "text": "Osmotic pressures from the ideal-solution law on each side.",
+          "math": "\\Pi_{\\mathrm{in}} = 300 \\times 8.314 \\times 310 = 7.73 \\times 10^{5}\\ \\mathrm{Pa},\\quad \\Pi_{\\mathrm{out}} = 250 \\times 8.314 \\times 310 = 6.44 \\times 10^{5}\\ \\mathrm{Pa}"
+        },
+        {
+          "text": "The interior pulls harder than the medium, so the medium is hypotonic for the cell, water flows in and the cell swells.",
+          "math": "\\Delta\\Pi = \\Pi_{\\mathrm{in}}-\\Pi_{\\mathrm{out}} = 1.29 \\times 10^{5}\\ \\mathrm{Pa} > 0 \\Rightarrow V_f > V_0"
+        },
+        {
+          "text": "The solute cannot leave, so its amount is fixed while the volume grows: get the starting volume and trapped moles.",
+          "math": "V_0 = \\frac{4}{3}\\pi (2.0\\times 10^{-6}\\ \\mathrm{m})^3 = 3.351\\times 10^{-17}\\ \\mathrm{m^3},\\quad n_s = c_{\\mathrm{in},0} V_0 = 300 \\times 3.351\\times 10^{-17} = 1.005\\times 10^{-14}\\ \\mathrm{mol}"
+        },
+        {
+          "text": "Water keeps entering until both sides pull equally hard, so the internal concentration falls to the medium's.",
+          "math": "c_{\\mathrm{in,f}} = c_{\\mathrm{out}} = 250\\ \\mathrm{mol/m^3}"
+        },
+        {
+          "text": "Equate the solute moles before and after to get the swollen volume, then back out the radius.",
+          "math": "c_{\\mathrm{in},0} V_0 = c_{\\mathrm{in,f}} V_f \\Rightarrow V_f = \\frac{300}{250} V_0 = 1.20 \\times 3.351\\times 10^{-17} = 4.021\\times 10^{-17}\\ \\mathrm{m^3},\\quad r_f = \\left(\\frac{3 V_f}{4\\pi}\\right)^{1/3} = 2.125\\times 10^{-6}\\ \\mathrm{m} = 2.13\\ \\mu\\mathrm{m}"
+        },
+        {
+          "text": "The extra volume is water: divide by the molar volume of water and convert moles to molecules.",
+          "math": "\\Delta V = 4.021\\times 10^{-17} - 3.351\\times 10^{-17} = 6.70\\times 10^{-18}\\ \\mathrm{m^3},\\quad n_w = \\frac{6.70\\times 10^{-18}}{18.0\\times 10^{-6}} = 3.72\\times 10^{-13}\\ \\mathrm{mol},\\quad N = 3.72\\times 10^{-13} \\times 6.02 \\times 10^{23} = 2.24 \\times 10^{11}"
+        }
+      ],
+      "answer": "Water enters the cell (hypotonic medium): Pi_in = 7.73 × 10^5 Pa, Pi_out = 6.44 × 10^5 Pa; the cell swells from 3.35 × 10^-17 m3 to 4.02 × 10^-17 m3, its radius going from 2.00 µm to 2.13 µm, and about 2.2 × 10^11 water molecules enter.",
+      "units": "Pa, m3, µm and molecules",
+      "verification": [
+        "Conservation: 300 × 3.351 × 10^-17 = 250 × 4.021 × 10^-17 = 1.01 × 10^-14 mol of solute before and after, so the trapped solute is unchanged; and V_f/V_0 = 4.02/3.35 = 1.20 = 300/250, the concentration ratio.",
+        "Order of magnitude: the cell holds 3.351 × 10^-17/18.0 × 10^-6 = 1.86 × 10^-12 mol, about 1.1 × 10^12 water molecules, so the 2.2 × 10^11 entering are 20 % of them, exactly the 20 % volume increase; in the final state the internal 250 mmol/L gives Pi = 6.44 × 10^5 Pa = Pi_out, so the net flow has stopped."
+      ],
+      "commonMistakes": [
+        "Equalising the concentrations by losing solute: the cell cannot lose solute through this membrane, so it must swell and dilute instead.",
+        "Holding the volume fixed: a fixed-volume cell has no equilibrium in a hypotonic medium unless a wall supplies a turgor pressure; an animal cell must change volume.",
+        "Applying i twice: the 300 and 250 mmol/L are already particle counts; if given as salt molarity they would have to be doubled first."
+      ],
+      "alternatives": [
+        "Skip the mole bookkeeping: V_f/V_0 = c_in,0/c_out = 1.20 directly, then r_f = r_0 (V_f/V_0)^(1/3) = 2.0 × 1.063 µm, and the influx is 20 % of the cell's 1.1 × 10^12 water molecules."
+      ],
+      "topicIds": ["osmosis"],
+      "formulaIds": ["bio1-f-osmosis-ideal"]
+    }
+  ]
+}

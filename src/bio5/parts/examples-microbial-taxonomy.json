@@ -1,0 +1,122 @@
+{
+  "examples": [
+    {
+      "id": "bio5-e-microbial-taxonomy-1",
+      "category": "molecular-clock-dating",
+      "title": "Dating an archaeal split and calibrating the rRNA clock",
+      "difficulty": "medium",
+      "prompt": "Archaeal strains P and Q have 16S rRNA genes aligned over 1,500 nucleotides that differ at 45 sites. The published clock rate for this gene in this lineage is 1.5 x 10^-9 substitutions per site per year. A third archaeon differs from P at 75 sites over the same alignment, and an ash layer dates that split at 25 million years. (a) Date the P-Q split with the published rate. (b) Calibrate the clock on the P-R pair, then re-date P-Q with the calibrated rate. (c) With the calibrated rate, how many sites differ between two lineages split 60 million years ago over the same 1,500-nucleotide alignment, and what percentage identity is that?",
+      "given": [
+        "L = 1,500 nucleotides (all comparisons); D = 45 differing sites (P-Q), 75 differing sites (P-R)",
+        "Published rate r = 1.5 x 10^-9 substitutions per site per year",
+        "t = 25 x 10^6 years (P-R, independent); t = 60 x 10^6 years (part c)"
+      ],
+      "recognise": "Difference plus rate and 'how long ago', or difference plus known age asking for the rate: the clock t = d/(2r) rearranged.",
+      "concepts": [
+        "d = D/L feeds the clock; both branches change, so d = 2rt",
+        "r must be calibrated for this gene and this lineage"
+      ],
+      "steps": [
+        {"text": "Normalise the P-Q differences to a distance per site.", "math": "d_{PQ} = \\frac{45}{1500} = 0.030"},
+        {"text": "Date P-Q; both branches change after the split, so d = 2rt.", "math": "t = \\frac{0.030}{2\\times 1.5\\times 10^{-9}} = 1.0\\times 10^{7}"},
+        {"text": "Calibrate r on the independently dated P-R pair, then re-date P-Q with it.", "math": "d_{PR} = \\frac{75}{1500} = 0.050\\quad r = \\frac{0.050}{2\\times 25\\times 10^{6}} = 1.0\\times 10^{-9}\\quad t = \\frac{0.030}{2\\times 1.0\\times 10^{-9}} = 1.5\\times 10^{7}"},
+        {"text": "Convert the 60 Myr age to distance, site count and identity.", "math": "d = 2(1.0\\times 10^{-9})(6.0\\times 10^{7}) = 0.12\\quad D = 0.12\\times 1500 = 180\\quad \\text{identity} = 100(1-0.12) = 88\\%"}
+      ],
+      "answer": "P-Q split = 1.5 x 10^7 years (15 Myr) with the calibrated rate, against 1.0 x 10^7 years (10 Myr) with the published rate; a 60 Myr split gives 180 differing sites, 12% difference and 88% identity.",
+      "units": "years; differing sites; percent identity",
+      "verification": [
+        "Back-substitute: 2 x 1.0e-9 x 1.5e7 = 0.030 = 45/1500, the given difference.",
+        "1.0e-9 substitutions per site per year is the right order for 16S rRNA, and at 60 Myr the divergence is only 0.12 per site, far from saturation."
+      ],
+      "commonMistakes": [
+        "Omitting the factor 2: t = d/r doubles the age to 30 Myr.",
+        "Plugging the raw count 45 into the clock instead of the distance 0.030.",
+        "Keeping the published rate after calibrating it, or substituting the identity 0.97 for d."
+      ],
+      "alternatives": [
+        "Per lineage: each side accumulated d/2 = 0.015, so t = 0.015/1.5e-9 = 1.0e7 years, the same answer."
+      ],
+      "topicIds": ["microbial-taxonomy"],
+      "formulaIds": ["bio5-f-microbial-taxonomy-molecular-clock", "bio5-f-microbial-taxonomy-sequence-divergence"]
+    },
+    {
+      "id": "bio5-e-microbial-taxonomy-2",
+      "category": "sequence-divergence-normalisation",
+      "title": "One species pair, two alignments: normalising divergence and a denominator error",
+      "difficulty": "easy",
+      "prompt": "A 450-nucleotide window of the 16S rRNA gene from two related bacteria differs at 9 sites; the same two organisms compared over their full 1,500-nucleotide 16S rRNA genes differ at 45 sites. (a) Compute the normalised divergence d and the percent identity for each comparison. (b) The two numbers disagree for one and the same species pair: explain why, and say which comparison can be dated with a rate measured on the whole gene. (c) An analyst pools the data and divides the 9 observed differences by 1,500, getting d = 0.006, and dates the split with a rate of 1.2 x 10^-9 substitutions per site per year: give the age reported, the correct age, and the size of the error.",
+      "given": [
+        "Window: L = 450 nucleotides, D = 9 differing sites",
+        "Full gene: L = 1,500 nucleotides, D = 45 differing sites",
+        "Rate used by the analyst r = 1.2 x 10^-9 substitutions per site per year"
+      ],
+      "recognise": "Aligned sequences plus a count of differing sites, and a request for how different they are or what age that implies: normalise by the length actually compared first.",
+      "concepts": [
+        "d = D/L normalises for length; percent identity is 100(1 - d)",
+        "divergence is region dependent, so a window and a whole gene disagree"
+      ],
+      "steps": [
+        {"text": "Normalise the window comparison and convert it to percent identity.", "math": "d = \\frac{9}{450} = 0.020\\quad \\text{identity} = 100(1-0.020) = 98.0\\%"},
+        {"text": "Normalise the full-gene comparison the same way.", "math": "d = \\frac{45}{1500} = 0.030\\quad \\text{identity} = 100(1-0.030) = 97.0\\%"},
+        {"text": "One pair cannot give two distances unless the two windows differ in how conserved they are; the short window is the more conserved one, and a whole-gene rate cannot be applied to it unchanged.", "math": "d_{window} = 0.020 < d_{full} = 0.030"},
+        {"text": "Date the analyst's value and the correctly normalised one; the ratio gives the size of the error.", "math": "t_{wrong} = \\frac{0.006}{2\\times 1.2\\times 10^{-9}} = 2.5\\times 10^{6}\\quad t = \\frac{0.020}{2\\times 1.2\\times 10^{-9}} = 8.3\\times 10^{6}\\quad t_{wrong}/t = 0.30"}
+      ],
+      "answer": "Window: d = 0.020 per site, 98.0% identity. Full gene: d = 0.030 per site, 97.0% identity. The analyst reports 2.5 x 10^6 years; the correct treatment of the same data gives 8.3 x 10^6 years, so the pair is dated 3.3 times too young.",
+      "units": "dimensionless; percent identity; years",
+      "verification": [
+        "Back-substitute: 2 x 1.2e-9 x 8.3e6 = 0.020 = 9/450, so the corrected age reproduces the observed window differences.",
+        "Both distances are far below the 0.75 limit for a usable pairwise alignment, and 97-98% 16S identity is normal for close relatives; the analyst's d = 0.006 would mean 99.4% identity, typical of two samples of one strain."
+      ],
+      "commonMistakes": [
+        "Dividing by the longer sequence when only a short region was compared, or by the gap count; this understates d and makes the pair look far too young.",
+        "Putting the identity 0.98 instead of the difference d into the clock.",
+        "Applying a whole-gene rate unchanged to a 450-nt window, which is the more conserved region."
+      ],
+      "alternatives": [
+        "Count the differences the other way round: if the whole gene evolved like the window, D = dL = 0.020 x 1500 = 30 sites would be expected over 1,500 nucleotides, whereas 45 were found, showing the window understates whole-gene divergence."
+      ],
+      "topicIds": ["microbial-taxonomy"],
+      "formulaIds": ["bio5-f-microbial-taxonomy-sequence-divergence", "bio5-f-microbial-taxonomy-molecular-clock"]
+    },
+    {
+      "id": "bio5-e-microbial-taxonomy-3",
+      "category": "association-coefficient",
+      "title": "Scoring rRNA fingerprints with S_AB and separating three lines of descent",
+      "difficulty": "medium",
+      "prompt": "Woese-Fox oligonucleotide fingerprinting is repeated on four organisms: A (E. coli, bacterium), B (Bacillus, bacterium), C (Methanobacterium, archaeon), D (S. cerevisiae, eukaryote). For each pair, per labelled oligonucleotide, you record how often the fragment appears in the partner's fingerprint (N_ij) and how often chance alone would produce it (N'_ij). A-B: (36, 12), (22, 10), (9, 6). A-C: (9, 10), (5, 5). A-D: (4, 8), (2, 4). (a) Compute S_AB for each pair. (b) Compare each pair with its own chance baseline, the sum of (N'_ij)^2, and rank the pairs. (c) Which organisms belong to the same group? How many more observed coincidences of the first A-C fragment type, whose chance expectation is 10, would be needed to bring A-C up to the chance level, and what does that say about trusting the A-C comparison?",
+      "given": [
+        "A-B fragment pairs (N_ij, N'_ij): (36, 12), (22, 10), (9, 6)",
+        "A-C fragment pairs (N_ij, N'_ij): (9, 10), (5, 5)",
+        "A-D fragment pairs (N_ij, N'_ij): (4, 8), (2, 4)",
+        "Identity of the organisms: A and B bacteria, C archaeon, D eukaryote"
+      ],
+      "recognise": "Names Woese and Fox, S_AB or oligonucleotide fingerprints, with observed and chance-expected counts for fragment pairs; then wants the coefficient, a comparison of pairs, or an interpretation of the matrix blocks.",
+      "concepts": [
+        "S_AB = sum of observed times chance-expected counts over all fragment pairs",
+        "the chance baseline sum of (N'_ij)^2 is the score two unrelated organisms would get"
+      ],
+      "steps": [
+        {"text": "Score each pair: multiply observed and expected counts for every fragment pair and sum.", "math": "S_{AB} = 36(12) + 22(10) + 9(6) = 706\\quad S_{AC} = 9(10) + 5(5) = 115\\quad S_{AD} = 4(8) + 2(4) = 40"},
+        {"text": "Raw scores are incomparable across pairs with different numbers of fragment types, so divide each by its own chance baseline: the score for sharing no more sequence than chance.", "math": "S_{AB}(0) = 12^2 + 10^2 + 6^2 = 280\\quad S_{AC}(0) = 10^2 + 5^2 = 125\\quad S_{AD}(0) = 8^2 + 4^2 = 80\\quad R_{AB} = \\frac{706}{280} = 2.52\\quad R_{AC} = \\frac{115}{125} = 0.92\\quad R_{AD} = \\frac{40}{80} = 0.50"},
+        {"text": "Only a ratio above 1 means more shared sequence than chance, so only A-B qualifies: A and B are one group and C and D are separate lines of descent.", "math": "R_{AB} = 2.52 > 1,\\quad R_{AC} = 0.92 < 1,\\quad R_{AD} = 0.50 < 1"},
+        {"text": "Test how fragile A-C is: it must climb from 115 to 125, and one extra coincidence of the first fragment type adds N'_ij = 10 to the score while the baseline is unchanged.", "math": "S_{AC} + 1\\times 10 = 125 = S_{AC}(0)\\quad R_{AC} = 1.0"}
+      ],
+      "answer": "S_AB = 706 (A-B), 115 (A-C), 40 (A-D), i.e. 2.52, 0.92 and 0.50 times their chance baselines. A and B are one group (bacteria); C and D share no more sequence than chance with A, so archaea and eukaryotes are separate lines of descent. One further observed coincidence of the first A-C fragment type would put A-C exactly at chance, so that comparison rests on very few fragments.",
+      "units": "dimensionless (1)",
+      "verification": [
+        "Back-substitute: 36(12) + 22(10) + 9(6) = 706 reproduces S_AB term by term, and each baseline is the same expression with N_ij replaced by N'_ij.",
+        "The pattern matches the published matrix, where within-group values (about 0.21-0.38) sit several times above between-kingdom values (about 0.05-0.13), as 2.52 sits above 0.50 and 0.92 here."
+      ],
+      "commonMistakes": [
+        "Summing N_ij alone, or multiplying the counts the wrong way round; the definition needs observed times expected for every pair.",
+        "Comparing raw S_AB values between pairs built from different numbers of fragment types.",
+        "Reading a high S_AB as closeness in time or as a distance; it is a similarity coefficient, not a date."
+      ],
+      "alternatives": [
+        "Compute the chance baseline first as S_AB(0) = sum of (N'_ij)^2 and quote one number per pair, R = S_AB / S_AB(0): 2.52, 0.92 and 0.50, which reaches the same grouping."
+      ],
+      "topicIds": ["microbial-taxonomy"],
+      "formulaIds": ["bio5-f-microbial-taxonomy-sab-association"]
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "formulas": [
+    {
+      "id": "bio6-f-de-novo-design-and-therapeutics-discovery-speedup",
+      "name": "Discovery speed-up of mimibinder over hybridoma",
+      "priority": "medium",
+      "latex": "S = \\frac{t_{\\mathrm{hybridoma}}}{t_{\\mathrm{mimibinder}}}, \\qquad \\Delta t = t_{\\mathrm{hybridoma}} - t_{\\mathrm{mimibinder}} = t_{\\mathrm{hybridoma}}\\left(1 - \\frac{1}{S}\\right)",
+      "summary": "S says how many times faster a de novo-designed binder is obtained than a hybridoma antibody, and Delta t is the calendar time saved per programme.",
+      "variables": [
+        {"symbol": "S", "name": "Fold speed-up", "unit": "1", "description": "Hybridoma time divided by mimibinder time; 6 on the slide."},
+        {"symbol": "t_{\\mathrm{hybridoma}}", "name": "Hybridoma route duration", "unit": "h", "description": "Immunization, plasma-cell isolation, fusion, selection, expansion; 6 months = 4320 h."},
+        {"symbol": "t_{\\mathrm{mimibinder}}", "name": "Mimibinder route duration", "unit": "h", "description": "In-silico design, in-vitro transcription/translation, screening, expression; 1 month = 720 h."},
+        {"symbol": "\\Delta t", "name": "Time saved", "unit": "h", "description": "Calendar time removed per binder; 5 months = 3600 h."}
+      ],
+      "whenToUse": "Any question asking why, or by how much, the de novo route is faster than the hybridoma route.",
+      "recognise": ["'6 months' versus '1 month'", "how much faster / speed-up", "how much time is saved", "compare hybridoma and mimibinder"],
+      "rearrangements": [
+        {"for": "t_{\\mathrm{mimibinder}}", "latex": "t_{\\mathrm{mimibinder}} = \\frac{t_{\\mathrm{hybridoma}}}{S}", "note": "back-calculate the de novo timeline from a speed-up factor."},
+        {"for": "\\Delta t", "latex": "\\Delta t = t_{\\mathrm{hybridoma}}\\left(1 - \\frac{1}{S}\\right)", "note": "time saved from the speed-up factor alone."}
+      ],
+      "assumptions": [
+        "Both durations are elapsed calendar times to the same endpoint: a screened, expressed binder.",
+        "The saving comes from deleting immunization and hybridoma fusion, not from faster screening.",
+        "1 month is taken as 30 days = 720 h, and no regulatory or clinical time is added to the 1-month figure."
+      ],
+      "workedExample": {
+        "question": "The slide gives 6 months for hybridoma antibody discovery and 1 month for the mimibinder route. What is the fold speed-up, how much time is saved per binder, and what fraction of the original timeline is deleted?",
+        "steps": [
+          "Hours (1 month = 720 h): t_hybridoma = 6 x 720 = 4320 h; t_mimibinder = 1 x 720 = 720 h.",
+          "S = 4320 h / 720 h = 6, so the de novo route is 6x faster.",
+          "Delta t = 4320 h - 720 h = 3600 h = 5 months saved.",
+          "Fraction deleted = 3600 h / 4320 h = 0.833 = 83 %."
+        ],
+        "answer": "6-fold speed-up; 3600 h (5 months) saved per binder, i.e. 83 % of the hybridoma timeline deleted."
+      },
+      "commonMistakes": [
+        "Saying '5-fold' or '7 months faster': the ratio is 6, the absolute saving is 5 months.",
+        "Crediting faster screening or faster biology; the two immunological bottlenecks are deleted.",
+        "Adding 1 month to 6 months; the mimibinder route replaces the hybridoma route, and the equal-length timeline bars are a drawing artefact."
+      ],
+      "topicIds": ["de-novo-design-and-therapeutics"]
+    },
+    {
+      "id": "bio6-f-de-novo-design-and-therapeutics-binder-excess-ratio",
+      "name": "Binder-to-toxin molar excess R",
+      "priority": "low",
+      "latex": "R = \\frac{n_{\\mathrm{binder}}}{n_{\\mathrm{toxin}}} = \\frac{c_{\\mathrm{binder}} V_{\\mathrm{binder}}}{c_{\\mathrm{toxin}} V_{\\mathrm{toxin}}}",
+      "summary": "R is the molar excess of designed binder over neurotoxin, and it converts the slide's toxin:binder dose labels into the amount of binder to add.",
+      "variables": [
+        {"symbol": "R", "name": "Binder excess ratio", "unit": "1", "description": "Binder molecules per toxin molecule; label 1:10 toxin:binder gives R = 10, 1:5 gives R = 5."},
+        {"symbol": "n_{\\mathrm{binder}}", "name": "Amount of binder", "unit": "µmol", "description": "Quantity of designed binder (SHRT or LNG) given."},
+        {"symbol": "n_{\\mathrm{toxin}}", "name": "Amount of toxin", "unit": "µmol", "description": "Quantity of cobra neurotoxin given."},
+        {"symbol": "c_{\\mathrm{binder}}", "name": "Binder concentration", "unit": "mM", "description": "Concentration of the binder solution added."},
+        {"symbol": "c_{\\mathrm{toxin}}", "name": "Toxin concentration", "unit": "µM", "description": "Concentration of the toxin solution added."},
+        {"symbol": "V_{\\mathrm{binder}}", "name": "Volume of binder", "unit": "µL", "description": "Volume of binder solution added."},
+        {"symbol": "V_{\\mathrm{toxin}}", "name": "Volume of toxin", "unit": "µL", "description": "Volume of toxin solution used."}
+      ],
+      "whenToUse": "When you must work out how much binder to add for the 1:10 or 1:5 toxin:binder conditions, or connect the dose label to the survival percentages.",
+      "recognise": ["toxin:binder", "1:10", "1:5", "molar or fold excess", "how much binder is needed"],
+      "rearrangements": [
+        {"for": "V_{\\mathrm{binder}}", "latex": "V_{\\mathrm{binder}} = \\frac{R\\, c_{\\mathrm{toxin}} V_{\\mathrm{toxin}}}{c_{\\mathrm{binder}}}", "note": "volume of binder stock to add for a chosen excess R."},
+        {"for": "R", "latex": "R = \\left(\\frac{n_{\\mathrm{toxin}}}{n_{\\mathrm{binder}}}\\right)^{-1}", "note": "turns the slide's toxin:binder label into a binder:toxin fold excess."}
+      ],
+      "assumptions": [
+        "The dose labels are molar (molecules per molecule), not mass ratios.",
+        "No binder is lost to adsorption, degradation or off-target binding.",
+        "R refers to the conditions under which the slide's survival percentages were measured."
+      ],
+      "workedExample": {
+        "question": "You have 20 µL of 2 µM cobra neurotoxin and a 2 mM binder stock. How much binder reproduces the slide's 1:10 toxin:binder condition, and what molar excess is that?",
+        "steps": [
+          "n_toxin = c_toxin x V_toxin = 2 µmol/L x 0.020 L = 0.04 µmol.",
+          "1:10 toxin:binder means R = 10, so n_binder = 10 x 0.04 µmol = 0.4 µmol.",
+          "c_binder = 2 mM = 2 µmol/mL, so V_binder = 0.4 µmol / (2 µmol/mL) = 0.20 mL = 200 µL.",
+          "Check: R = (2 µmol/mL x 0.20 mL) / (2 µmol/L x 0.020 L) = 0.4 µmol / 0.04 µmol = 10."
+        ],
+        "answer": "200 µL (0.20 mL) of 2 mM binder, a 10-fold molar excess of binder over toxin (R = 10)."
+      },
+      "commonMistakes": [
+        "Reading '1:10 toxin:binder' as one binder per ten toxins; it is ten binder molecules per toxin, so R = 10.",
+        "Treating the ratio as a mass ratio instead of a molar one.",
+        "Claiming both binders work at every dose: SHRT gives 100 % survival at R = 10 and R = 5, LNG only at R = 10 (60 % and 80 % at R = 5).",
+        "Ignoring that adding binder dilutes the toxin; keep the final injection volume fixed when comparing doses."
+      ],
+      "topicIds": ["de-novo-design-and-therapeutics"]
+    },
+    {
+      "id": "bio6-f-de-novo-design-and-therapeutics-a375-confluence-growth",
+      "name": "Exponential growth of A375 confluence: e-folding and doubling time",
+      "priority": "low",
+      "latex": "A(t) = A_0 e^{t/\\tau}, \\qquad \\tau = \\frac{t}{\\ln\\left(A(t)/A_0\\right)}, \\qquad t_{1/2} = \\tau\\ln 2",
+      "summary": "It turns the A375 area-confluence curve into the e-folding time tau and the doubling time t_1/2, i.e. how fast untreated tumour cells expand.",
+      "variables": [
+        {"symbol": "A(t)", "name": "Normalised A375 confluence", "unit": "%", "description": "Area confluence normalised to day 0 at time t (slide axis 0-500 %)."},
+        {"symbol": "A_0", "name": "Baseline confluence", "unit": "%", "description": "Confluence at t = 0; all four series start at 100 %."},
+        {"symbol": "e", "name": "Euler's number", "unit": "1", "description": "Base of the natural logarithm in the growth law."},
+        {"symbol": "t", "name": "Time after start of imaging", "unit": "h", "description": "Live-imaging time; data run to about 66 h."},
+        {"symbol": "\\tau", "name": "E-folding time", "unit": "h", "description": "Time for confluence to grow by a factor e; inverse of the growth constant k = 1/tau."},
+        {"symbol": "t_{1/2}", "name": "Doubling time", "unit": "h", "description": "Time for the A375 confluence to double."},
+        {"symbol": "\\ln 2", "name": "Natural logarithm of two", "unit": "1", "description": "Dimensionless constant 0.693 converting e-folding time into doubling time."}
+      ],
+      "whenToUse": "When the growth rate of the tumour cells must be extracted from the 'A375 area confluence normalised to D0' curve (UTD control reaching 375-420 % at 66 h).",
+      "recognise": ["area confluence normalised to D0", "how fast the cancer cells grow", "fold increase over ~66 h", "doubling time", "UTD control at 375-420 %"],
+      "rearrangements": [
+        {"for": "\\tau", "latex": "\\tau = \\frac{t}{\\ln\\left(A(t)/A_0\\right)}", "note": "e-folding time from any point of the curve via the fold change A(t)/A_0."},
+        {"for": "t_{1/2}", "latex": "t_{1/2} = \\tau\\ln 2 = \\frac{t\\ln 2}{\\ln\\left(A(t)/A_0\\right)}", "note": "doubling time directly from the fold change over an interval."}
+      ],
+      "assumptions": [
+        "The cells grow exponentially over the window (the control curves rise roughly exponentially).",
+        "Confluence is proportional to cell number: cells spread evenly, no multilayers.",
+        "t runs from the same start point for every series and the 100 % baseline is the day-0 value.",
+        "Cell loss is negligible in the control arm, so one positive growth constant describes it."
+      ],
+      "workedExample": {
+        "question": "In the UTD control arm at 1:1 effector:target, A375 confluence rises from 100 % at 0 h to 375 % at 66 h. What are the e-folding time tau and the doubling time?",
+        "steps": [
+          "Fold change = A(66 h)/A_0 = 375 % / 100 % = 3.75.",
+          "tau = 66 h / ln(3.75) = 66 h / 1.3218 = 49.9 h.",
+          "t_1/2 = 49.9 h x 0.6931 = 34.6 h (growth constant k = 1/49.9 h = 0.020 h^-1).",
+          "0.5:1 control: fold change 420/100 = 4.20, tau = 66 h / 1.4351 = 46.0 h, t_1/2 = 46.0 h x 0.6931 = 31.9 h."
+        ],
+        "answer": "tau = 50 h and doubling time = 35 h for the 1:1 control (0.5:1 control: tau = 46 h, doubling time = 32 h)."
+      },
+      "commonMistakes": [
+        "Reading 375 % as a cell count; every series is normalised to 100 % at day 0, so only fold changes A(t)/A_0 count.",
+        "Using log10 instead of ln, or forgetting the logarithm, in tau.",
+        "Confusing e-folding time and doubling time: t_1/2 = 0.693 tau, not tau.",
+        "Reading the NY1-B04*BIKE endpoint (55-65 %) as growth: those curves fall below 100 %, so the net growth constant is negative and cells are killed, not merely arrested."
+      ],
+      "topicIds": ["de-novo-design-and-therapeutics"]
+    }
+  ]
+}

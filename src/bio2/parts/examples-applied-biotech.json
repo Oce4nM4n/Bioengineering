@@ -1,0 +1,198 @@
+{
+  "examples": [
+    {
+      "id": "bio2-e-applied-biotech-1",
+      "category": "Chance ORFs and gene design (probability)",
+      "title": "How long must a gene be before chance cannot fake it?",
+      "difficulty": "hard",
+      "prompt": "You design a synthetic gene for a cell factory and want its sequence to act as proof that a genome carries your gene. Criterion: in a random 4,000,000-base-pair bacterial genome (both strands, every base a candidate start) the expected number of chance open reading frames (ORFs) of that length must be at most 1.0 x 10^-3 per genome, i.e. one per 1000 genomes. (a) Write the probability that one base position starts an ORF of n residues. (b) Test the criterion for a 300-residue protein. (c) Find the smallest whole number of residues n that meets the criterion. (d) Say what this tells you about designing long genes.",
+      "given": [
+        "Genome length L = 4.0 x 10^6 base pairs, both strands searched",
+        "Criterion: expected chance ORFs per genome N <= 1.0 x 10^-3",
+        "Genetic code: 64 codons, 3 stop codons (TAA, TAG, TGA), ATG the only start codon",
+        "Test case: a protein of 300 residues"
+      ],
+      "recognise": "The wording asks how likely random DNA is to encode a protein of a given length, or asks you to invert that: find the length for which chance ORFs are too rare to be confused with a designed gene.",
+      "concepts": [
+        "A chance ORF is ATG, then n-1 non-stop codons, then a stop",
+        "Every base position is a candidate start and both strands are read, so N = 2 L P(ORF_n)",
+        "Designing a gene that chance cannot imitate"
+      ],
+      "steps": [
+        {
+          "text": "Build the per-position probability from three independent factors: the start codon (1 of 64 codons), the n-1 internal codons that must not be stops (61 of 64 each), and the terminating stop (3 of 64).",
+          "math": "P(\\mathrm{ORF}_n) = \\frac{1}{64}\\left(\\frac{61}{64}\\right)^{n-1}\\frac{3}{64} = \\frac{3}{4096}\\left(\\frac{61}{64}\\right)^{n-1}"
+        },
+        {
+          "text": "Fix the two numbers you will invert later: the decay constant from the natural logarithm of 61/64, and the prefactor 3/4096.",
+          "math": "\\ln\\left(\\frac{61}{64}\\right) = -0.0480092, \\quad \\frac{3}{4096} = 7.32422\\times10^{-4}"
+        },
+        {
+          "text": "Test the 300-residue case: 299 internal codons give (61/64)^299 = 5.83 x 10^-7, so P(ORF_300) = 4.27 x 10^-10 per position.",
+          "math": "\\left(\\frac{61}{64}\\right)^{299} = e^{-299(0.0480092)} = 5.832\\times10^{-7}, \\quad P(\\mathrm{ORF}_{300}) = 7.32422\\times10^{-4}\\times5.832\\times10^{-7} = 4.271\\times10^{-10}"
+        },
+        {
+          "text": "Scale to the genome: 2 x 4 x 10^6 candidate start positions give 3.4 x 10^-3 chance ORFs per genome, one per 293 genomes, so a 300-residue protein misses the criterion by a factor of about 3.4.",
+          "math": "N(300) = 2L P = 8\\times10^{6}\\times4.271\\times10^{-10} = 3.417\\times10^{-3} > 1.0\\times10^{-3}"
+        },
+        {
+          "text": "Invert the criterion: with N = 2 L (3/4096)(61/64)^(n-1), the limit N <= 1.0 x 10^-3 means P <= 1.0 x 10^-3 / (8 x 10^6) = 1.25 x 10^-10, so solve for the power of 61/64.",
+          "math": "\\left(\\frac{61}{64}\\right)^{n-1} = \\frac{1.25\\times10^{-10}}{7.32422\\times10^{-4}} = 1.70667\\times10^{-7}"
+        },
+        {
+          "text": "Take logarithms and round up, because n must be a whole number of residues.",
+          "math": "n-1 = \\frac{\\ln\\left(1.70667\\times10^{-7}\\right)}{\\ln\\left(61/64\\right)} = \\frac{-15.5836}{-0.0480092} = 324.60, \\quad n = 326"
+        },
+        {
+          "text": "Check the neighbouring integers by stepping with the ratio 61/64: 325 residues still gives too many chance ORFs, 326 is inside the criterion, so 326 is the smallest acceptable length.",
+          "math": "N(326) = 9.81\\times10^{-4} \\le 1.0\\times10^{-3}, \\quad N(325) = 1.03\\times10^{-3} > 1.0\\times10^{-3}"
+        },
+        {
+          "text": "Interpretation: each extra residue multiplies the chance by 61/64, so 26 extra residues (300 to 326) cut it by (61/64)^26 = 0.287. Genes of 300 residues and more are effectively unique in a bacterial genome, whereas a 30-residue gene occurs by chance in thousands of places. This says nothing about expression: a chance ORF has no promoter.",
+          "math": "\\left(\\frac{61}{64}\\right)^{26} = e^{-26(0.0480092)} = 0.287, \\quad N(326) = N(300)\\times0.287 = 9.8\\times10^{-4}"
+        }
+      ],
+      "answer": "The smallest ORF length meeting the criterion is n = 326 amino-acid residues (325 internal non-stop codons between the ATG and the stop); a 300-residue protein gives 3.4 x 10^-3 chance ORFs per 4 x 10^6 bp genome, about one per 293 genomes, and fails the criterion.",
+      "units": "amino-acid residues (count); chance ORFs per genome (count)",
+      "verification": [
+        "Back-substitution: N = 2 x 4 x 10^6 x (1/64)(61/64)^325 (3/64) = 9.81 x 10^-4, just inside the limit, while n = 325 gives 1.03 x 10^-3, just outside it, so the boundary is confirmed.",
+        "Independent route: from N(300) = 3.42 x 10^-3 multiply by (61/64)^26 = 0.287 to get 9.8 x 10^-4, the same value the logarithm gave.",
+        "Order of magnitude: 326 residues is about 1000 nucleotides, and the module's 300-residue case (roughly one chance ORF per 300 genomes) sits just above the criterion, so a slightly longer gene is plausible."
+      ],
+      "commonMistakes": [
+        "Using n internal codons instead of n-1 (the ATG is already the first residue), which shifts the answer by one residue.",
+        "Forgetting the factor 2 for the two strands: the answer then becomes 312 residues instead of 326.",
+        "Reading N as a number of genes: it counts chance reading frames, most of them without a promoter or any expression."
+      ],
+      "alternatives": [
+        "One-line logarithmic solution: n-1 = ln[3/(4096 x 2 L N_max)] / ln(61/64) = ln(1.70667 x 10^-7)/(-0.0480092) = 324.60, so n = 326.",
+        "Bracket by stepping with the ratio 61/64 from N(300) = 3.42 x 10^-3 until the count drops below 1.0 x 10^-3; it crosses between 325 and 326 residues."
+      ],
+      "topicIds": ["applied-biotech"],
+      "formulaIds": ["bio2-f-applied-biotech-orf-probability", "bio2-f-applied-biotech-chance-orfs-in-genome"]
+    },
+    {
+      "id": "bio2-e-applied-biotech-2",
+      "category": "GM crops and nutrition (biofortification arithmetic)",
+      "title": "How much of the daily vitamin A does golden rice deliver?",
+      "difficulty": "easy",
+      "prompt": "Golden rice 2 is engineered so that its endosperm makes beta-carotene, the vitamin A precursor, which normal rice grain does not contain. Assume the engineered dry grain holds 14 micrograms of beta-carotene per gram of grain. The body converts beta-carotene from food at 12 micrograms of beta-carotene per 1 microgram of retinol activity equivalent (RAE), and take the daily vitamin A requirement as 700 micrograms RAE. A household eats 300 g of dry rice per person per day. (a) How much beta-carotene does one person eat per day? (b) How much of the daily vitamin A requirement does that supply, in micrograms RAE and as a percentage? (c) How many grams of golden rice per day would be needed to supply the whole requirement at 14 micrograms per gram, and how does that compare with the 300 g actually eaten? (d) What beta-carotene concentration would be needed to cover the whole requirement at 300 g per day?",
+      "given": [
+        "Beta-carotene in engineered dry grain: 14 micrograms per gram of grain",
+        "Household intake: 300 g of dry rice per person per day",
+        "Conversion: 12 micrograms of beta-carotene = 1 microgram RAE",
+        "Daily vitamin A requirement: 700 micrograms RAE"
+      ],
+      "recognise": "The wording gives a nutrient content per gram of food and asks what fraction of a daily requirement an intake supplies; the giveaway is a concentration (micrograms per gram) plus an intake in grams plus a bioactivity conversion factor.",
+      "concepts": [
+        "Content times intake gives the amount ingested",
+        "Beta-carotene is converted to vitamin A with a 12:1 mass ratio, so precursor mass overstates the vitamin delivered",
+        "Biofortification works because the deficiency staple is the one eaten every day"
+      ],
+      "steps": [
+        {
+          "text": "Convert content and intake into a daily mass of beta-carotene: micrograms per gram times grams per day gives micrograms per day.",
+          "math": "m = 14\\,\\mu\\mathrm{g}\\,\\mathrm{g}^{-1} \\times 300\\,\\mathrm{g} = 4200\\,\\mu\\mathrm{g}"
+        },
+        {
+          "text": "Convert the precursor to vitamin A activity with the given 12:1 ratio.",
+          "math": "\\mathrm{RAE} = \\frac{4200\\,\\mu\\mathrm{g}}{12} = 350\\,\\mu\\mathrm{g}\\ \\mathrm{RAE}"
+        },
+        {
+          "text": "Express that as a fraction of the daily requirement: 350 of 700 micrograms RAE is exactly half.",
+          "math": "\\frac{350}{700} = 0.50 = 50\\%"
+        },
+        {
+          "text": "Work out the mass of beta-carotene and then the mass of grain that would cover the whole requirement, and compare with what is actually eaten.",
+          "math": "m_{\\mathrm{req}} = 700\\times12 = 8400\\,\\mu\\mathrm{g}, \\quad g_{\\mathrm{req}} = \\frac{8400\\,\\mu\\mathrm{g}}{14\\,\\mu\\mathrm{g}\\,\\mathrm{g}^{-1}} = 600\\,\\mathrm{g}, \\quad \\frac{600\\,\\mathrm{g}}{300\\,\\mathrm{g}} = 2"
+        },
+        {
+          "text": "Alternatively, at the intake that actually happens, the required concentration is the required beta-carotene divided by the grams eaten.",
+          "math": "c = \\frac{8400\\,\\mu\\mathrm{g}}{300\\,\\mathrm{g}} = 28\\,\\mu\\mathrm{g}\\,\\mathrm{g}^{-1}"
+        }
+      ],
+      "answer": "300 g of dry golden rice per day delivers 4200 micrograms of beta-carotene, i.e. 350 micrograms RAE per person per day, which is 50% of the 700 microgram RAE daily requirement; full coverage at that intake would need 28 micrograms of beta-carotene per gram (600 g of grain per day, twice the 300 g eaten).",
+      "units": "micrograms RAE per person per day (mass per person per day)",
+      "verification": [
+        "Unit check: (micrograms per gram) x (grams per day) = micrograms per day, and dividing by the 12 micrograms-per-RAE ratio returns micrograms RAE; 4200 / 12 = 350 exactly.",
+        "Independent route: 600 g at 14 micrograms per gram and 300 g at 28 micrograms per gram both deliver 8400 micrograms, i.e. 8400 / 12 = 700 micrograms RAE, so parts (c) and (d) agree.",
+        "Sanity: 14 micrograms per gram is 1.4 mg per 100 g of dry grain, a plausible order of magnitude for a biofortified cereal, and the required concentration 28 micrograms per gram is exactly double it, which must double the coverage (350 to 700 micrograms RAE) at unchanged intake."
+      ],
+      "commonMistakes": [
+        "Reporting 4200 micrograms as vitamin A: it is beta-carotene, so the delivered vitamin A is 12 times smaller (350 micrograms RAE), a 12-fold overstatement of the benefit.",
+        "Treating 600 g as an extra amount to eat on top of the 300 g; it replaces the 300 g, i.e. the requirement is double what is eaten.",
+        "Using the slide's 40% annotation on the rice plants as a yield figure; the slide does not say what the 40% measures, so it cannot enter this calculation."
+      ],
+      "alternatives": [
+        "Work per 100 g of grain: 14 micrograms per gram = 1400 micrograms per 100 g, so 300 g is three such portions, giving 4200 micrograms before the same conversion and percentage steps.",
+        "Reason from coverage ratios: the grain delivers exactly half the requirement, so (b), (c) and (d) all follow from the single factor of two."
+      ],
+      "topicIds": ["applied-biotech"]
+    },
+    {
+      "id": "bio2-e-applied-biotech-3",
+      "category": "Cell factory design and host choice (construct size and plasmid capacity)",
+      "title": "How many gene copies fit, and which host makes each protein?",
+      "difficulty": "medium",
+      "prompt": "A company must make two human proteins as cell-factory products: protein A, a small 51-residue hormone with no glycosylation sites and two disulfide bridges, and protein B, a large 2350-residue plasma glycoprotein with 12 N-glycosylation sites. Each gene is cloned into a 10,000-base-pair expression plasmid that already carries an 1800-base-pair vector backbone (origin and selectable marker) and a 700-base-pair expression cassette (promoter, ribosome-binding site, terminator) that must be present once per copy of the gene. A 60-base-pair tag (purification tag plus spacer) is added to each gene. (a) How many base pairs of coding sequence does each gene need, and how many copies of each gene fit in the 10,000-base-pair plasmid? (b) Does the 60-base-pair tag change the copy numbers? (c) Which host in Table X.1 should make each protein, and why does the host follow from what the product needs rather than from convenience?",
+      "given": [
+        "Plasmid length: 10,000 base pairs",
+        "Vector backbone: 1800 base pairs",
+        "Expression cassette: 700 base pairs, once per copy of the gene",
+        "Protein A: 51 residues, no glycosylation sites",
+        "Protein B: 2350 residues, 12 N-glycosylation sites",
+        "Tag: 60 base pairs per gene",
+        "3 bases per residue plus 3 for the stop codon"
+      ],
+      "recognise": "The question gives a total construct length, fixed backbone and cassette sizes and protein lengths, and asks how many copies fit: that is a division with a floor (you cannot build half a copy), and the host part follows from the product's folding and glycosylation needs.",
+      "concepts": [
+        "Coding sequence length is 3 bases per residue plus a stop codon",
+        "Each gene copy also costs its own promoter and terminator cassette",
+        "Host choice follows the product: no glycosylation needed allows E. coli, human-like glycosylation forces mammalian cells"
+      ],
+      "steps": [
+        {
+          "text": "Compute the coding sequence of each gene: three bases per residue plus the stop codon.",
+          "math": "L_A = 3(51+1) = 156\\,\\mathrm{bp}, \\quad L_B = 3(2350+1) = 7053\\,\\mathrm{bp}"
+        },
+        {
+          "text": "Free space in the plasmid after the backbone.",
+          "math": "L_{\\mathrm{free}} = 10000 - 1800 = 8200\\,\\mathrm{bp}"
+        },
+        {
+          "text": "Cost of one copy of each gene: its coding sequence plus its own expression cassette. Take the floor, because a partial copy cannot be built.",
+          "math": "N_A = \\left\\lfloor \\frac{8200}{156+700} \\right\\rfloor = \\left\\lfloor \\frac{8200}{856} \\right\\rfloor = 9, \\quad 9\\times856 = 7704 \\le 8200 < 8560 = 10\\times856"
+        },
+        {
+          "text": "The large gene fills almost the whole insert space, so only one copy fits.",
+          "math": "N_B = \\left\\lfloor \\frac{8200}{7053+700} \\right\\rfloor = \\left\\lfloor \\frac{8200}{7753} \\right\\rfloor = 1"
+        },
+        {
+          "text": "Add the 60-base-pair tag to each gene and repeat the division: the untagged 9 copies no longer fit for protein A, while protein B was already down to one.",
+          "math": "N_A' = \\left\\lfloor \\frac{8200}{156+60+700} \\right\\rfloor = \\left\\lfloor \\frac{8200}{916} \\right\\rfloor = 8, \\quad N_B' = \\left\\lfloor \\frac{8200}{7053+60+700} \\right\\rfloor = \\left\\lfloor \\frac{8200}{7813} \\right\\rfloor = 1"
+        },
+        {
+          "text": "Host choice: protein A needs no glycosylation, so a bacterium suffices (E. coli, as for insulin); protein B needs human-like glycosylation and secretion, which only mammalian cells provide (CHO), because E. coli has no endoplasmic reticulum or Golgi and yeast adds yeast-type sugar chains. The arithmetic shows why this is the hard case: one copy of protein B already uses 95% of the insert space.",
+          "math": "\\frac{7753}{8200} = 0.945"
+        }
+      ],
+      "answer": "Protein A: 156-bp gene, 9 copies per plasmid (8 with the 60-bp tag), host E. coli. Protein B: 7053-bp gene, 1 copy per plasmid (1 with the tag), host CHO cells.",
+      "units": "copies of gene per plasmid (count); coding-sequence lengths in base pairs (bp)",
+      "verification": [
+        "Construction check: every term is in base pairs and the total 1800 + 9 x 856 = 9504 bp stays inside the 10,000-bp plasmid, so the floor values are achievable, not merely upper bounds.",
+        "Independent route: after 9 untagged copies of protein A, 8200 - 9 x 856 = 496 bp remain, too little for another 856-bp copy, so 9 is the maximum; with the tag 8 x 916 = 7328 bp fits but 9 x 916 = 8244 bp does not, giving 8.",
+        "Sanity against biology: the residue ratio 2350 / 51 = 46 matches the coding-length ratio 7053 / 156 = 45, and a 7-kb coding sequence in a plasmid is at the limit of plasmid-based production, consistent with Table X.1 putting insulin, hGH and interferons in E. coli and Factor VIII, erythropoietin and tPA in CHO cells."
+      ],
+      "commonMistakes": [
+        "Forgetting that the 700-bp expression cassette is needed once per copy of the gene: the copy count for protein A then comes out as 52 instead of 9.",
+        "Using 3 bases per residue and dropping the stop codon: protein B's coding sequence is 7053 bp, not 7050 bp, and the copy count is computed from the wrong construct.",
+        "Choosing CHO for the small hormone because it is the 'better' host: the choice follows from folding, glycosylation and secretion needs, not from the host being newer."
+      ],
+      "alternatives": [
+        "Work from leftover space instead of the floor function: after 9 copies of protein A, 496 bp remain, which cannot take another 856-bp copy, so 9 is the maximum - the same answer with no rounding step.",
+        "Decide host first from the product's needs (glycosylation), then let the construct arithmetic explain why the mammalian product needs a different strategy (single copy or stable integration) rather than a multi-copy plasmid."
+      ],
+      "topicIds": ["applied-biotech"]
+    }
+  ]
+}

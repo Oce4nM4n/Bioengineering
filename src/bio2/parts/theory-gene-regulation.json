@@ -1,0 +1,115 @@
+{
+  "theory": [
+    {
+      "topicId": "gene-regulation",
+      "title": "Gene regulation: operons, the lac operon and regulons",
+      "blocks": [
+        {
+          "type": "p",
+          "html": "A cell must make every substance in the right quantity: enough to survive, enough to compete with other organisms, and enough to fit its specific task in a multicellular organism (e.g. the pancreas). The central dogma told you how DNA becomes protein; regulation decides whether it does, and how fast. Four classes of molecule do the work — repressors, activators, co-activators and inducers — each binding a protein or DNA/RNA and changing that partner's activity. The lecture pictures the result as an orchestra under a conductor: many instruments, one score, and the score is the genome."
+        },
+        {
+          "type": "p",
+          "html": "Two modes, one requirement: only if RNA polymerase can bind the promoter can the gene be transcribed from DNA to mRNA. In <strong>positive</strong> regulation an activator binds an activator binding site and recruits RNA polymerase to the promoter, so transcription happens. In <strong>negative</strong> regulation a repressor sits on the operator, occupying the promoter/operator region so polymerase cannot attach, and transcription stops. Both are drawn in the same visual vocabulary in Figure 11.3 — blue DNA, green promoter, green RNA bar, red X over a blocked arrow — so the panels differ only in whether the regulatory protein recruits or blocks."
+        },
+        {
+          "type": "figure",
+          "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 430 140\" width=\"100%\" role=\"img\" aria-label=\"Positive and negative regulation\"><g font-family=\"sans-serif\" font-size=\"11\" fill=\"#1f2d3d\"><text x=\"14\" y=\"11\" font-weight=\"bold\">Positive regulation</text><path d=\"M14,38h170\" stroke=\"#3f6fd8\" stroke-width=\"6\"/><rect x=\"104\" y=\"27\" width=\"44\" height=\"22\" fill=\"#2e9e6b\"/><circle cx=\"54\" cy=\"38\" r=\"12\" fill=\"#f4a23a\"/><path d=\"M150,38h38\" stroke=\"#2e9e6b\" stroke-width=\"5\"/><text x=\"54\" y=\"60\" text-anchor=\"middle\">Activator</text><text x=\"126\" y=\"60\" text-anchor=\"middle\">Promoter</text><text x=\"190\" y=\"60\" text-anchor=\"middle\">RNA</text><text x=\"14\" y=\"84\" font-weight=\"bold\">Negative regulation</text><path d=\"M14,112h170\" stroke=\"#3f6fd8\" stroke-width=\"6\"/><rect x=\"104\" y=\"101\" width=\"44\" height=\"22\" fill=\"#2e9e6b\"/><ellipse cx=\"126\" cy=\"112\" rx=\"18\" ry=\"13\" fill=\"#c05a9e\"/><path d=\"M150,112h38\" stroke=\"#2e9e6b\" stroke-width=\"5\"/><path d=\"M155,102l28,20m0-20l-28,20\" stroke=\"#d64545\" stroke-width=\"4\"/><text x=\"126\" y=\"134\" text-anchor=\"middle\">Repressor</text><text x=\"214\" y=\"84\" text-anchor=\"middle\">No transcription</text></g></svg>",
+          "caption": "Figure 11.3 (Molecular Biology, Second Edition, © 2018): the same gene with an activator (top) and a repressor on the operator (bottom). The slide's lower variants are labelled '(No activation)' and '(No repressor)'."
+        },
+        {
+          "type": "p",
+          "html": "An <strong>operon</strong> is a cluster of functionally related genes transcribed together from one promoter into one mRNA. Bacteria need it because nutrient conditions change faster than a cell can rewire its machinery, and because one promoter switch turns the whole cluster on or off at once, in the right proportions. The lac operon is the worked example and has <strong>two independent regulatory elements</strong>: the repressor/operator (senses lactose) and the CAP site (senses glucose)."
+        },
+        {
+          "type": "table",
+          "head": ["Slide label", "Name", "Role"],
+          "rows": [
+            ["P, P_lac", "Promoter", "where RNA polymerase binds (two promoter elements on the map)"],
+            ["O", "Operator", "the DNA site the repressor binds"],
+            ["lacI", "lacI (the lac R gene)", "separate gene on its own promoter; codes the lac repressor"],
+            ["CAP site", "CAP site", "where the cAMP–CRP complex binds, upstream of the promoter"],
+            ["z", "β-galactosidase", "cleases lactose"],
+            ["y", "lac permease", "imports lactose into the cell"],
+            ["a", "Transacetylase Gene", "transacetylase"],
+            ["mRNA", "mRNA (transcription)", "one polycistronic transcript carrying z, y and a"]
+          ],
+          "caption": "The linear map of the lac operon region of DNA (slide p-43), read left to right; it is drawn as ten coloured blocks with a bracket labelled 'lac Operon'."
+        },
+        {
+          "type": "p",
+          "html": "<strong>Negative arm — the repressor.</strong> With no lactose, an active repressor dimer binds the operator and physically blocks RNA polymerase: the slide shows the polymerase deflected away, no mRNA, no product, output <strong>Off</strong>. With lactose present, <strong>allolactose</strong> (a derivative of lactose) acts as the inducer: it binds the repressor, the repressor changes shape and can no longer bind the operator, RNA polymerase reaches the promoter, and the three genes are transcribed and translated into β-galactosidase and transacetylase."
+        },
+        {
+          "type": "p",
+          "html": "<strong>Positive arm — the activator.</strong> Glucose is the preferred carbon source, so when it is present the cell keeps cAMP low and CRP inactive: there is no activator at the CAP site and RNA polymerase binds the lac promoter only <em>weakly</em>, giving low but non-zero production of lactose-processing enzymes. When glucose is low, cAMP rises and acts as a <strong>second messenger</strong>, binds the CRP protein to form the <strong>cAMP–CRP complex</strong>, and that complex binds the CAP site just left of the promoter, where it activates RNA polymerase so the operon is transcribed at a high rate (three transcripts drawn into the mRNA bar)."
+        },
+        {
+          "type": "table",
+          "head": ["Lactose?", "Glucose?", "High expression?", "Slide output and why"],
+          "rows": [
+            ["Yes", "Yes", "No", "Low — no activator at the CAP site, polymerase binds the lac promoter only weakly"],
+            ["No", "Yes", "No", "Off — active repressor blocks polymerase at the operator"],
+            ["Yes", "No", "Yes", "High — repressor released by allolactose and cAMP–CRP activating at the CAP site"],
+            ["No", "No", "No", "Off — active repressor blocks polymerase at the operator"]
+          ],
+          "caption": "The answered version of the quiz table 'When will the lac operon be expressed?' (slide p-49): exactly one of the four states gives high expression."
+        },
+        {
+          "type": "equation",
+          "latex": "\\text{High lac expression} \\iff (L > 0) \\land (G = 0)",
+          "caption": "The truth table as a Boolean expression, L being the lactose state and G the glucose state: the operon is a two-input AND gate."
+        },
+        {
+          "type": "note",
+          "title": "What the examiner asks",
+          "variant": "exam",
+          "html": "Slide p-48 asks: \"When will the lac operon be expressed?\" — complete the three-column table (Lactose? / Glucose? / High expression?) for the four combinations, then explain every answer using the two regulatory elements, naming repressor, allolactose, operator, cAMP, CRP, CAP site, and the weak polymerase binding that gives 'Low' rather than 'Off'. Also expect: why glucose present but lactose absent is Off; what the cAMP–CRP complex does at the CAP site; and why bacterial operons and eukaryotic regulons are the same idea at two scales."
+        },
+        {
+          "type": "note",
+          "title": "Classic mistakes",
+          "variant": "mistake",
+          "html": "(1) Treating 'lactose present' as enough for high expression — glucose must also be absent. (2) Calling lactose itself the inducer — <strong>allolactose</strong> is. (3) Saying the repressor degrades the mRNA — it blocks polymerase at the operator before transcription starts. (4) Confusing 'Low' with 'Off' — with lactose and glucose both present the operon is still weakly on. (5) Swapping cAMP and CRP — cAMP is the second messenger that binds CRP."
+        },
+        {
+          "type": "table",
+          "head": ["#", "Stage", "What the slide's panel shows"],
+          "rows": [
+            ["1", "Under transcription", "chromatin fibre with nucleosomes, gene segments marked"],
+            ["2", "Under transcription", "DNA double helix with promoter, RNA polymerase and a growing RNA transcript"],
+            ["3", "After transcription", "the transcript processed inside the nucleus (capping, splicing)"],
+            ["4", "After transcription", "mature mRNA moving to and through a nuclear pore"],
+            ["5", "During translation", "mRNA in the cytoplasm with a ribosome translating a nascent polypeptide bead chain"],
+            ["6", "After translation", "the folded 3D globular protein (two alternative cartoons at the bottom)"]
+          ],
+          "caption": "The six-stage strip for eukaryotic regulation (slide p-50): upper ~55% nucleus (purple), lower ~45% cytoplasm (tan), separated by a nuclear envelope with pores."
+        },
+        {
+          "type": "p",
+          "html": "In eukaryotes, transcription initiation is a <strong>recruitment</strong> problem. A specific transcription factor binds the regulatory protein binding site (the enhancer side of the promoter); that bound factor attracts the <strong>general transcription factors</strong>, and only then does <strong>RNA polymerase II</strong> assemble on the promoter and start the transcript. The slide asks: \"How does the RNA polymerase 'know' that a transcription factor is bound to the Enhancer?\" — because the enhancer-bound transcription factor is a DNA-binding protein that physically touches the general transcription factors, through mediator and DNA looping. The information travels as protein–protein contact, not as polymerase searching the DNA."
+        },
+        {
+          "type": "p",
+          "html": "A <strong>regulon</strong> is a set of genes switched together by one transcription factor — and the factor is itself the product of a gene, so the factor controlling a target gene is made upstream of that target's promoter. The slide draws the cascade: TF gene → mRNA → ribosome → transcription factor protein, then three arrows from that one protein to three separate promoters (Gene A, Gene B, Gene C). The payoff is amplification: one environmental signal (e.g. drought stress) is converted into one TF, and that TF turns on many otherwise unrelated genes at once."
+        },
+        {
+          "type": "figure",
+          "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 430 130\" width=\"100%\" role=\"img\" aria-label=\"Regulon: one transcription factor acting on three target genes\"><g font-family=\"sans-serif\" font-size=\"11\" fill=\"#1f2d3d\"><rect x=\"18\" y=\"22\" width=\"54\" height=\"17\" fill=\"#e8c66a\"/><text x=\"45\" y=\"55\" text-anchor=\"middle\">TF gene</text><path d=\"M72,30h38\" stroke=\"#3f6fd8\" stroke-width=\"5\"/><text x=\"91\" y=\"55\" text-anchor=\"middle\">mRNA</text><path d=\"M110,30h32\" stroke=\"#8a94a6\" stroke-width=\"5\"/><text x=\"126\" y=\"55\" text-anchor=\"middle\">ribosome</text><path d=\"M142,30h38\" stroke=\"#2e9e6b\" stroke-width=\"5\"/><text x=\"161\" y=\"55\" text-anchor=\"middle\">TF protein</text><path d=\"M161,38q0,16-30,30M161,38q0,16 30,30M161,38q0,16 66,30\" fill=\"none\" stroke=\"#2e9e6b\" stroke-width=\"2\"/><g fill=\"#e07a9a\"><rect x=\"107\" y=\"88\" width=\"46\" height=\"13\"/><rect x=\"171\" y=\"88\" width=\"46\" height=\"13\"/><rect x=\"235\" y=\"88\" width=\"46\" height=\"13\"/></g><text x=\"130\" y=\"118\" text-anchor=\"middle\">Gene A</text><text x=\"194\" y=\"118\" text-anchor=\"middle\">Gene B</text><text x=\"258\" y=\"118\" text-anchor=\"middle\">Gene C</text></g></svg>",
+          "caption": "The regulon cascade (slides p-54, p-55): one TF gene is transcribed and translated, and the single TF protein feeds three separate target promoters, Gene A, Gene B and Gene C."
+        },
+        {
+          "type": "details",
+          "title": "Deeper: why genes cluster into operons",
+          "html": "The live poll 'Why are genes clustered as operons?' offers four reasons: (1) one gene in the operon encodes the transcription factor needed for another; (2) genes in an operon have related functions and their products are usually needed together; (3) it is easier to transcribe several genes at the same time; (4) the genes have unrelated functions and can be expressed together without interfering. The defensible answer is (2): co-regulation only pays if the products are wanted together and in matched amounts. (1) is the regulon logic, a different mechanism; (3) is true but not the reason — several genes can be transcribed separately just as easily; (4) is the opposite of the truth. The poll printed 80.88% on all four options, a widget artefact, so it is a discussion prompt rather than data. The slide's logic schematic redraws the same circuit as blocks: Lactose and Glucose feed a grey block carrying the repressor symbol, and the glucose line runs down through a cAMP hexagon. <br><br>Numbering caveat: the six-stage eukaryote figure is numbered in the order shown in the table above (chromatin, transcription, processing, export, translation, folding), while the lecture's summary counts the six stages as 1 under transcription, 2 after transcription, 3–5 during translation and 6 after translation."
+        },
+        {
+          "type": "note",
+          "title": "Key idea",
+          "variant": "key",
+          "html": "Regulation is a switch, and the lac operon is a two-input AND gate: lactose removes the repressor (allolactose binds it) and the absence of glucose installs the activator (cAMP–CRP at the CAP site). High expression needs both, so lactose present AND glucose absent. Eukaryotes scale the same logic up from one gene to a regulon, where one transcription factor switches many genes at once. Before this topic the central dogma gave you promoter, RNA polymerase and the coding sequence; regulation adds whether and when those are used at all, and chromatin compaction afterwards decides whether the promoter is physically reachable."
+        }
+      ]
+    }
+  ]
+}

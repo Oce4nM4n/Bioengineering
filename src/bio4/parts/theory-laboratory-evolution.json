@@ -1,0 +1,108 @@
+{
+  "theory": [
+    {
+      "topicId": "laboratory-evolution",
+      "title": "Laboratory evolution: Dallinger, Lenski LTEE, directed evolution, ALE",
+      "blocks": [
+        {
+          "type": "p",
+          "html": "Laboratory evolution is Darwinian selection put on a clock and under a microscope. Mutation supplies the raw material and is random with respect to need (Luria–Delbrück, earlier in the module); here the experimenter controls the population and the environment. Three flavours appear in the slides: whole-population adaptation under a fixed protocol (Dallinger, Lenski), mutation-and-screen cycles on one gene or protein (directed evolution), and strain improvement by serial dilution or chemostat (ALE)."
+        },
+        {
+          "type": "p",
+          "html": "<b>Dallinger, 1880–1886 — the first controlled test of adaptation.</b> He raised the incubator temperature slowly from 15 °C to 70 °C over seven years, transferring the culture throughout. The starting organisms showed stress at 23 °C and died at 70 °C; after seven years the descendants grew at 70 °C and no longer grew at 23 °C. Every step of the ramp is a new selection event, so the population tracks the optimum upward; losing growth at 23 °C is the trade-off. Dallinger concluded this was evidence for Darwinian adaptation."
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox='0 0 620 160' role='img' aria-label='Temperature ramp'><line x1='60' y1='130' x2='580' y2='130' stroke='#999'/><line x1='60' y1='130' x2='60' y2='20' stroke='#999'/><polyline points='60,120 230,85 400,50 570,28' fill='none' stroke='#b3382c' stroke-width='3'/><text x='26' y='125' font-size='13'>15 °C</text><text x='545' y='18' font-size='13'>70 °C</text><text x='52' y='150' font-size='12'>1880</text><text x='548' y='150' font-size='12'>1886</text></svg>",
+          "caption": "Dallinger's ramp: the selected growth temperature was raised 15 °C → 70 °C over seven years. The slide's engraving shows a glazed cabinet with three culture vessels labelled C, a graduated column at the left and a burner piped to the base."
+        },
+        {
+          "type": "p",
+          "html": "<b>Lenski LTEE.</b> Begun 24 Feb 1988 at UC Irvine, moved to Michigan State in 1992: 12 independent E. coli populations (A-1…B-6) from one ancestor, each transferred daily by taking 1 % into fresh DM25 medium; the 10,000th transfer was done on 13 March 2017. The slide's ruler pairs 5,000 generations with a 2-year tick, ≈2,500 generations per year — with 6.64 generations per transfer that is ≈376 transfers a year, roughly one per working day. All 12 populations gained fitness, grew faster and grew larger."
+        },
+        {
+          "type": "equation",
+          "latex": "d = \\log_2\\!\\left(\\frac{1}{f}\\right) = \\log_2(100) \\approx 6.64",
+          "caption": "Generations per transfer when 1 % of the population is transferred: it must regrow 100-fold, and every doubling doubles the cell number."
+        },
+        {
+          "type": "table",
+          "head": ["Date", "Generation", "Event"],
+          "rows": [
+            ["24 Feb 1988", "0", "LTEE begins at UC Irvine; mutation evolves in Ara-2"],
+            ["1990", "5,000", "Mutator and hypermutation evolve in Ara-2; first LTEE publication"],
+            ["1992", "10,000", "Experiment moves to Michigan State University"],
+            ["~2002", "35,000", "Clr-1 evolves in Ara-3"],
+            ["~2006", "45,000", "Last Clr lineage goes extinct in Ara-6"],
+            ["~2008", "50,000", "First cit+ clone appears in Ara-3"],
+            ["~2012", "60,000", "Ara-7 founded from a 65,000-generation Ara-3 sample"]
+          ],
+          "caption": "LTEE timeline as printed on slide 56 (date against generation number)."
+        },
+        {
+          "type": "p",
+          "html": "<b>Directed evolution</b> (Bloom & Arnold, PNAS 2009; Frances Arnold, Nobel Prize in Chemistry 2018) puts the designer in the loop but not in the mutation: parent gene → random mutations → a variant library → select/screen on a 96-well microtitre plate → keep the YES wells, discard the NO ones → repeat. The mutation is random; the screen is designed."
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox='0 0 620 140' role='img' aria-label='Directed evolution cycle'><rect x='8' y='45' width='66' height='36' fill='#bbb'/><text x='16' y='68' font-size='12'>parent</text><line x1='76' y1='63' x2='116' y2='63' stroke='#333'/><polygon points='116,63 106,58 106,68' fill='#333'/><g fill='#ccc' stroke='#999'><circle cx='142' cy='48' r='10'/><circle cx='172' cy='48' r='10'/><circle cx='142' cy='78' r='10'/><circle cx='172' cy='78' r='10'/><circle cx='142' cy='108' r='10'/><circle cx='172' cy='108' r='10'/></g><line x1='190' y1='63' x2='230' y2='63' stroke='#333'/><polygon points='230,63 220,58 220,68' fill='#333'/><rect x='236' y='38' width='100' height='50' fill='#e9e4f7' stroke='#999'/><g fill='#a99'><circle cx='258' cy='55' r='5'/><circle cx='280' cy='55' r='5'/><circle cx='302' cy='55' r='5'/><circle cx='258' cy='72' r='5'/><circle cx='280' cy='72' r='5'/></g><text x='244' y='104' font-size='11'>96-well plate</text><text x='350' y='55' font-size='12'>YES → repeat</text><text x='350' y='78' font-size='12'>NO → discard</text><path d='M336 50 q 60 -30 120 -30' fill='none' stroke='#777' stroke-dasharray='4 3'/></svg>",
+          "caption": "The directed-evolution cycle: parent protein → mutant library → select/screen on a 96-well plate → repeat with the survivors."
+        },
+        {
+          "type": "p",
+          "html": "<b>Fitness and stability landscapes.</b> The slide's landscape is peak–valley–higher peak: red circle on the left peak, blue square on the higher right peak, yellow hexagon in the valley. Most single mutations are neutral or deleterious, so a strict climb stops at the first peak; the 3 × 3 neutral-network lattice (histidine 1, histidine 2, glutamic acid 3, inactive) shows how neutral intermediates let a population cross the valley and reach the better peak. Stability is the other axis: \"stable ← ΔG_f (kcal/mol) → unstable\" with a vertical threshold."
+        },
+        {
+          "type": "p",
+          "html": "A −11 kcal/mol parent survives a destabilising mutation of ΔG_f = −3 kcal/mol and still folds, so the mutant is functional; a −7 kcal/mol parent hit by ΔG_f = −4 kcal/mol falls below the threshold, its core unfolds and the protein is nonfunctional. Selection therefore acts on function and stability together. Error-prone PCR cycling (① denaturation ② annealing ③ extension) plus selection gave thermostable Taq from <i>Thermophilus aquaticus</i>, which made PCR routine; homologues differ in temperature optimum — thermophile 100 % signal at ~95–100 °C, mesophile peak ~60–65 °C and ~0 % by ~80 °C, psychrophile peak ~25–30 °C and ~0 % by ~45–50 °C."
+        },
+        {
+          "type": "equation",
+          "latex": "\\Delta G_{\\text{mut}} = \\Delta G_{\\text{parent}} + \\Delta G_f",
+          "caption": "−11 + (−3) = −14 kcal/mol → still folds; −7 + (−4) = −11 kcal/mol → below the threshold, unfolds and loses function."
+        },
+        {
+          "type": "note",
+          "title": "Three classic mistakes",
+          "variant": "mistake",
+          "html": "(1) ΔG_f is the change in folding free energy caused by the mutation, not the stability of the parent: −3 on a −11 parent still folds, −4 on a −7 parent does not — read as mutant stability, the two worked examples come out backwards. (2) −3 versus −4 kcal/mol compares magnitudes, not signs. (3) Directed evolution does not design the mutation; only the screen is designed, so a plateau is not a failure of the method."
+        },
+        {
+          "type": "p",
+          "html": "<b>Adaptive laboratory evolution</b> (Dragovic & Matatanovic 2013) selects whole strains. Serial dilution repeats transfers under conditions differing in cell density, pH and oxygenation; the chemostat instead holds cell density, temperature, pH and oxygenation constant with continuous medium inflow and waste removal (pO₂ trace). The fitness curve rises steeply then saturates while the mutation count is still climbing at 5,000 generations — the easy gains are taken while the genome keeps changing. The mutations that do the work: SNPs, indels and large-scale amplifications/deletions, giving increased or decreased gene dosage, loss of function, altered regulatory pattern and novel function."
+        },
+        {
+          "type": "equation",
+          "latex": "\\mu = \\frac{45}{20\\,000} \\approx 2.3 \\times 10^{-3}\\ \\text{mutations per generation per lineage}",
+          "caption": "Constant mutation-accumulation rate in the LTEE: a straight line from (0,0) to (20,000, 45) with a 95 % confidence band for a constant rate."
+        },
+        {
+          "type": "p",
+          "html": "<b>Expression level is an evolvable trait.</b> Débili & Arian (Nature Letters, 25 July 2022) evolved E. coli in 10 mL tubes, diluted every 6.6 generations, at fixed lactose concentrations. After 200–500 generations LacZ activity had moved: 1.2–1.25 at 5 mM, 1.1–1.15 at 2 mM, unchanged at 1.0 for 0.5 mM, ~0.1 at 0.1 mM, and 0 with no lactose. Dose sets both direction and size: abundant lactose rewards making more enzyme, scarce lactose rewards making less."
+        },
+        {
+          "type": "details",
+          "title": "LTEE in depth: cell size, mutators, and the cit+ innovation",
+          "html": "Cell volume (Figure B): all eight lineages start at ≈0.45 fL, reach ≈0.55–0.65 fL within ~2,000 generations, then plateau at lineage-specific ≈0.7–1.1 fL by 10,000; one blue lineage peaks at ≈1.08 fL near 8,000–8,500 generations and falls to ≈0.82 fL. Mutator phenotypes evolved independently in Ara-2 (~5,000) and later in Ara-3 and Ara-6. Clr-1 appeared in Ara-3 at ~35,000 and the last Clr lineage went extinct in Ara-6 at ~45,000: even a successful innovation need not persist. cit+ (use of citrate as a new carbon source) is printed at ~31,500 in the bullets and ~50,000 on the timeline — quote both. Ara-7 was founded in ~2012 from a 65,000-generation Ara-3 sample, so it descends from a sample, not from the ancestor."
+        },
+        {
+          "type": "p",
+          "html": "<b>De novo multicellularity.</b> A Nature paper (doi:10.1038/s41586-023-06023-4, published 10 May 2023) reports de novo evolution of multicellular filamentous growth in yeast under aerobic, facultatively anaerobic and anoxic treatments. Six replicates (PA1–PA6) were followed at eight timepoints (100, 250, 50, 350, 500, 650, 800, 950 days; 48 colonies): colonies grow from small and compact to large and filamentous, ancestors form spherical clumps while evolved strains spread into branching networks, and the evolved broth contains clumps. Same mechanism — random mutation, designed environment — but the selected phenotype is a new body plan."
+        },
+        {
+          "type": "note",
+          "title": "What the examiner asks",
+          "variant": "exam",
+          "html": "<ul><li>Describe Dallinger's experiment and say which result supports Darwinian adaptation.</li><li>The LTEE transfers 1 % daily: how many generations per transfer, and how many transfers in 50,000 generations?</li><li>Why is ΔG_f = −4 kcal/mol rejected by a −7 kcal/mol parent but ΔG_f = −3 kcal/mol tolerated by a −11 kcal/mol parent?</li><li>In ALE the fitness curve saturates while the mutation curve does not — explain.</li><li>How does lactose dose set the direction and magnitude of the change in LacZ expression?</li></ul>"
+        },
+        {
+          "type": "note",
+          "title": "Take-away",
+          "variant": "key",
+          "html": "Laboratory evolution is Darwinism under the microscope: Dallinger and Lenski let whole populations adapt under a fixed protocol, directed evolution mutates and screens one protein, ALE fixes the environment so the population does the work — in all three the mutation is random and only the selection is designed."
+        }
+      ]
+    }
+  ]
+}

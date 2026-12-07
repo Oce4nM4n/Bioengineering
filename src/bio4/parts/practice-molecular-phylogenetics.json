@@ -1,0 +1,128 @@
+{
+  "practice": [
+    {
+      "id": "bio4-q-molecular-phylogenetics-1",
+      "question": "Two 16S rRNA fragments are aligned globally with the Needleman-Wunsch scheme (match +1, mismatch -1, gap -1, all in score points). The top sequence, read along the columns, is A C A G (4 residues); the left sequence, read down the rows, is A C A (3 residues). (a) What is the score of the best global alignment? (b) What is the value of the largest single cell in the matrix, and why is that not the answer to (a)? (c) Write the aligned strings obtained by traceback from the final cell and verify the score directly.",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "(a) +2 score points. (b) Largest cell +3 at S_{3,3} (best local alignment); the global score is the bottom-right cell S_{3,4} = +2, since a global alignment must run end to end. (c) Aligned strings A C A G / A C A - (trailing gap): 3 matches (+3) and one gap (-1) = +2 score points.",
+      "solutionSteps": [
+        {
+          "text": "Seed the edges: aligning nothing to a residue costs one gap.",
+          "math": "S_{00}=0,\\quad S_{i0}=-i,\\quad S_{0j}=-j"
+        },
+        {
+          "text": "Fill the interior; every alignment of the prefixes ends with exactly one diagonal, up or left step, so each cell is the best of three predecessor cells plus that step's cost.",
+          "math": "S_{ij}=\\max\\{S_{i-1,j-1}+s(a_i,b_j),\\ S_{i-1,j}+g,\\ S_{i,j-1}+g\\};\\ S_{11}=1,\\ S_{12}=0,\\ S_{13}=-1,\\ S_{14}=-2;\\ S_{21}=0,\\ S_{22}=2,\\ S_{23}=1,\\ S_{24}=0;\\ S_{31}=-1,\\ S_{32}=1,\\ S_{33}=3,\\ S_{34}=2"
+        },
+        {
+          "text": "Traceback from the final cell: at (3,4) the left neighbour wins (3 - 1 = 2 beats 0 and -1), so G is paired with a gap and every further step is diagonal; then count the alignment directly.",
+          "math": "(3,4)\\xrightarrow{\\text{left}}(3,3)\\xrightarrow{\\text{diag}}(2,2)\\xrightarrow{\\text{diag}}(1,1)\\xrightarrow{\\text{diag}}(0,0);\\quad 3\\times(+1)+1\\times(-1)=2"
+        }
+      ],
+      "note": "The trap: the biggest cell (S_{3,3} = 3) is the local optimum, not the global score (bottom-right cell); the aligned strings come from the traceback, not the forward pass.",
+      "topicIds": [
+        "molecular-phylogenetics"
+      ],
+      "formulaIds": [
+        "bio4-f-molecular-phylogenetics-needleman-wunsch"
+      ]
+    },
+    {
+      "id": "bio4-q-molecular-phylogenetics-2",
+      "question": "Haemoglobin is used as a molecular clock. Two mammalian lineages whose divergence is independently dated to 1000 Myr (million years before present) differ by 190 % in haemoglobin amino-acid positions. (a) What is the clock rate k for haemoglobin, in % amino-acid change per Myr? (b) Two further species differ by 38 % in haemoglobin; when did they diverge, in Myr before present? (c) Is a % change of 190 % legitimate, and what systematic error appears when the same two sequences are compared over a much longer time? (d) Does the answer in (b) date the calibration fossils or the common ancestor of the two species?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) k = 190 % / 1000 Myr = 0.19 % amino-acid change per Myr. (b) t = 38 % / (0.19 %/Myr) = 200 Myr before present. (c) Legitimate: a position can be substituted more than once, so change can exceed 100 %; over long times observed % change saturates and under-estimates true substitutions, which breaks the straight-line clock and dates splits too young. (d) It dates the time since the two species last shared a common ancestor (200 Myr); the fossils only supply k.",
+      "solutionSteps": [
+        {
+          "text": "The calibration line passes through the origin; its slope is the clock rate of this protein.",
+          "math": "k=\\frac{c}{t}=\\frac{190\\ \\%}{1000\\ \\mathrm{Myr}}=0.19\\ \\%/\\mathrm{Myr}"
+        },
+        {
+          "text": "Invert the same relation using haemoglobin's own rate.",
+          "math": "t=\\frac{c}{k}=\\frac{38\\ \\%}{0.19\\ \\%/\\mathrm{Myr}}=200\\ \\mathrm{Myr}"
+        },
+        {
+          "text": "Back-substitution: one rate must reproduce both observations.",
+          "math": "0.19\\ \\%/\\mathrm{Myr}\\times1000\\ \\mathrm{Myr}=190\\ \\%,\\quad 0.19\\ \\%/\\mathrm{Myr}\\times200\\ \\mathrm{Myr}=38\\ \\%"
+        },
+        {
+          "text": "Repeated substitution legitimises % change above 100 %; saturation at long times under-states the true substitution count.",
+          "math": "c_{\\mathrm{obs}}<c_{\\mathrm{true}}\\ \\Rightarrow\\ t_{\\mathrm{est}}=\\frac{c_{\\mathrm{obs}}}{k}<t_{\\mathrm{true}}"
+        }
+      ],
+      "note": "Traps: one clock per protein, % change can exceed 100 %, and t is the age of the last common ancestor, not of the calibration fossils.",
+      "topicIds": [
+        "molecular-phylogenetics"
+      ],
+      "formulaIds": [
+        "bio4-f-molecular-phylogenetics-molecular-clock"
+      ]
+    },
+    {
+      "id": "bio4-q-molecular-phylogenetics-3",
+      "question": "Five rRNA sequences (Whale, Chicken, Frog, Trout, Yeast) give the pairwise differences below, in % of aligned positions: Whale-Chicken 2, Whale-Frog 8, Chicken-Frog 8, Whale-Trout 20, Chicken-Trout 20, Frog-Trout 18, Whale-Yeast 40, Chicken-Yeast 40, Frog-Yeast 38, Trout-Yeast 32. A calibration of this marker gives a rate of 0.01 % difference per Myr. (a) Which pair is most closely related, and which taxon is the outgroup? (b) Give the rooted topology and date, in Myr before present, the Whale-Chicken split, the Frog-versus-(Whale,Chicken) split, the Trout split and the Whale-Yeast split. (c) Confirm the grouping independently with the four-point condition on the quartet (Whale, Chicken, Frog, Trout) and check that the dates are consistent with the nesting. (d) The radial rRNA tree in the lecture carries no scale bar: what may be read off it, and what may not?",
+      "type": "Interpretation",
+      "difficulty": "hard",
+      "answer": "(a) Whale and Chicken closest (2 %); Yeast is the outgroup (mean 37.5 % vs 22.5 % for Trout). (b) Topology (Yeast,(Trout,(Frog,(Whale,Chicken)))); dates Whale-Chicken 200 Myr, Frog-versus-(Whale,Chicken) 800 Myr, Trout split 2000 Myr, root 4000 Myr. (c) Four-point sums 20 %, 28 %, 28 %; the two largest are equal, so the true split is {Whale,Chicken}|{Frog,Trout}; 200 < 800 < 2000 < 4000 Myr nests correctly. (d) The radial tree gives relative similarity and the BACTERIA / ARCHAEA / EUKARYA split (ciliate, chlorophyte nodes) but no branch lengths in time or substitutions, so no dates can be read off it; the 4000 Myr node is an animal-fungus node, not LUCA (root of life, up to 4.2 Ga).",
+      "solutionSteps": [
+        {
+          "text": "The smallest distance marks the most recent common ancestor, so Whale and Chicken are sisters.",
+          "math": "d_{\\min}=d(W,C)=2\\ \\%,\\qquad d(W,F)=d(C,F)=8\\ \\%"
+        },
+        {
+          "text": "The outgroup is the taxon most distant on average from all the others.",
+          "math": "\\bar d(Y)=\\frac{40+40+38+32}{4}=37.5\\ \\%>\\bar d(T)=\\frac{20+20+18+32}{4}=22.5\\ \\%"
+        },
+        {
+          "text": "Join each next taxon to the group it is closest to, then date each node with t = c/k; a node is dated by any distance that spans it.",
+          "math": "\\text{topology:}\\ (Y,(T,(F,(W,C))));\\quad t=200,\\ 800,\\ 2000,\\ 4000\\ \\mathrm{Myr}\\ \\text{for}\\ 2,\\ 8,\\ 20,\\ 40\\ \\%"
+        },
+        {
+          "text": "Four-point test: the two largest of the three sums must be equal and the smallest gives the true split; then check that dates increase with nesting and stay younger than LUCA.",
+          "math": "S_1=2+18=20,\\ S_2=8+20=28,\\ S_3=20+8=28\\ \\%\\ \\Rightarrow\\ \\{W,C\\}\\|\\{F,T\\};\\quad 200<800<2000<4000\\ \\mathrm{Myr}<4200\\ \\mathrm{Myr}"
+        }
+      ],
+      "note": "Traps: differences are not dates until a rate is supplied; the smallest distance is the most recent split and the largest the deepest; this five-taxon sample is not the tree of life.",
+      "topicIds": [
+        "molecular-phylogenetics"
+      ],
+      "formulaIds": [
+        "bio4-f-molecular-phylogenetics-molecular-clock"
+      ]
+    },
+    {
+      "id": "bio4-q-molecular-phylogenetics-4",
+      "question": "Give the mechanism behind each point. (a) Why can rRNA be compared across Bacteria, Archaea and Eukarya, and why do its conserved stems and its variable loops behave differently? (b) Why can LUCA's biochemistry be reconstructed only probabilistically, and how old may LUCA be? (c) Why is the history of early life drawn as a reticulate network of gene clusters rather than as a tree, and what do the pink and green arcs on the LUCA-rooted tree mark? (d) How does the time-scaled tree of life differ from the globin cladogram that carries a 'phylogenetic distance' axis?",
+      "type": "Explanation",
+      "difficulty": "medium",
+      "answer": "(a) Translation is universal, so rRNA is homologous in all three domains; its stems carry the peptidyl-transferase catalytic centre and stay ultra-conserved, anchoring the alignment, while unconstrained loops change freely and supply the differences later read as distances. (b) LUCA left no fossils, so its genes are inferred from those shared by all three domains and their ancestral sequences and functions are reconstructed from living descendants: every step is a model-based probability; its age is up to 4.2 billion years, leaving ca. 300 Myr between the moon-forming impact and LUCA as a fully-fledged cell. (c) Horizontal gene transfer crossed the histories of the metabolic gene families, and endosymbiosis (mitochondria, plastids) grafted eukaryotic lineages onto existing hosts instead of branching them off, so gene-family histories are networks; the pink and green arcs mark LUCA's first and second endosymbiosis. (d) On the tree of life time runs down the page, all tips end at the present and branch lengths are times, so nodes carry dates; on the globin cladogram the axis is phylogenetic distance in substitutions per site, so branch lengths are amounts of change and no date appears without a calibrated rate.",
+      "solutionSteps": [
+        {
+          "text": "(a) Conserved stems carry catalysis (peptidyl transferase), which is why they stay nearly identical and anchor the alignment; unconstrained loops mutate freely and provide the differences that become distances.",
+          "math": "\\text{conserved stems}+\\text{free loops}\\ \\Rightarrow\\ \\text{anchored alignment}+\\text{informative differences}"
+        },
+        {
+          "text": "(b) With no fossils of LUCA, its genome and metabolism are reconstructed from the genes shared by all extant domains, so the outcome is a probability distribution, not an observation.",
+          "math": "t(\\mathrm{LUCA})\\le 4.2\\ \\mathrm{Ga},\\quad \\Delta t(\\text{impact}\\to\\mathrm{LUCA})\\approx 0.3\\ \\mathrm{Gyr}"
+        },
+        {
+          "text": "(c) Gene transfer between early lineages makes each gene family's history reticulate, and endosymbiosis adds eukaryotic lineages by grafting rather than branching; together they contradict a purely tree-like picture.",
+          "math": "\\text{vertical descent}+\\text{HGT}+\\text{endosymbiosis}\\ \\Rightarrow\\ \\text{network, not a tree}"
+        },
+        {
+          "text": "(d) A branch is a time on the chronogram but only a difference on the cladogram; converting the second into the first needs a calibrated rate.",
+          "math": "\\text{chronogram: branch}=t;\\qquad \\text{cladogram: branch}=d\\ (\\text{substitutions per site})\\ \\xrightarrow{\\ k\\ }\\ t=d/k"
+        }
+      ],
+      "note": "Give the mechanism (constraint versus freedom, inference versus observation, transfer versus descent), not a slogan; the classic error is reading the cladogram's distance axis as a time axis.",
+      "topicIds": [
+        "molecular-phylogenetics"
+      ],
+      "formulaIds": [
+        "bio4-f-molecular-phylogenetics-molecular-clock"
+      ]
+    }
+  ]
+}

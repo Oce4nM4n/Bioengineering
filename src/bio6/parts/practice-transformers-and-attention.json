@@ -1,0 +1,150 @@
+{
+  "practice": [
+    {
+      "id": "bio6-q-transformers-and-attention-1",
+      "question": "A single attention head of a protein language model works in d_k = 4 components. At one residue the query is q = (1, 1, 0, 0); the three keys are k1 = (1, 0, 0, 0), k2 = (0, 1, 0, 0), k3 = (1, 1, 0, 0) and the three values are v1 = (2, 0, 0), v2 = (0, 3, 0), v3 = (1, 1, 1) (all dimensionless). (a) Compute the scaled attention output at this residue. (b) Repeat without the 1/sqrt(d_k) factor and say which key gains weight.",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "(a) The three attention weights are (0.274, 0.274, 0.452) and the scaled output is (1.000, 1.274, 0.452), dimensionless. (b) Without the scaling the weights become (0.212, 0.212, 0.576) and the output (1.000, 1.212, 0.576); the weight on the best-matching key k3 rises from 0.452 to 0.576.",
+      "solutionSteps": [
+        {
+          "text": "Dot the query with every key to get the compatibility scores.",
+          "math": "s_1=q^{\\top}k_1=1\\cdot1+1\\cdot0=1,\\ s_2=1\\cdot0+1\\cdot1=1,\\ s_3=1\\cdot1+1\\cdot1=2"
+        },
+        {
+          "text": "Divide by sqrt(d_k) so the logits stay at unit scale and the softmax cannot saturate.",
+          "math": "\\sqrt{d_k}=\\sqrt{4}=2,\\quad \\ell=\\tfrac{1}{2}(1,1,2)=(0.5,0.5,1.0)"
+        },
+        {
+          "text": "Exponentiate and normalise over the three keys.",
+          "math": "e^{\\ell}=(1.64872,1.64872,2.71828),\\ \\Sigma=6.01572,\\quad \\alpha=(0.27407,0.27407,0.45186)"
+        },
+        {
+          "text": "Mix the values with the weights: the output is a convex combination of the three values.",
+          "math": "o=0.27407(2,0,0)+0.27407(0,3,0)+0.45186(1,1,1)=(1.000,1.274,0.452)"
+        },
+        {
+          "text": "Omit the scaling: the same raw scores are now the logits, so the softmax is more peaked and the best-matching key takes more weight.",
+          "math": "\\Sigma'=2e^{1}+e^{2}=12.82562,\\quad \\alpha'=(0.21194,0.21194,0.57612),\\quad o'=(1.000,1.212,0.576)"
+        }
+      ],
+      "note": "The trap is normalising over the value components instead of the keys: the softmax runs along the key axis, so the three weights must add to 1.000 (0.27407 + 0.27407 + 0.45186 = 1.00000). Second trap: dropping sqrt(d_k) changes the weights, not just the arithmetic.",
+      "topicIds": [
+        "transformers-and-attention"
+      ],
+      "formulaIds": [
+        "bio6-f-transformers-and-attention-scaled-dot-product"
+      ]
+    },
+    {
+      "id": "bio6-q-transformers-and-attention-2",
+      "question": "Encoder self-attention and decoder self-attention use the same scaled dot-product formula, but the decoder adds a causal mask. A protein Transformer processes a chain of n = 250 residues. The decoder's self-attention at position 150 (positions counted from 0) reports a weight of exactly 0 on position 151, whereas the encoder's self-attention at position 150 reports a weight of 0.06 on position 151. (a) Explain mechanistically why the two numbers differ and state the direction each layer may look in. (b) How many key positions may each query use, and as a fraction of the 250 positions? (c) Which of the two maps would you use for a residue-residue contact map of the input chain, and which for predicting the next residue?",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "(a) The decoder sets the logits of every future position to -infinity before the softmax, so its weight is exactly exp(-infinity) = 0 and the decoder can only look backwards, at positions 0 to 150. The encoder is unmasked and may look both ways, so position 151 competes on its score and takes 0.06 of the weight. (b) The decoder query uses 151 of the 250 positions (0.604, 60.4 per cent); the encoder query uses all 250 (fraction 1.000, 100 per cent). (c) The encoder map for the contact map of the input chain, because it is free to express a two-way dependency between any two residues; the decoder map for next-residue prediction, because each position's distribution is conditioned only on the residues before it and nothing from the future leaks in.",
+      "solutionSteps": [
+        {
+          "text": "In the decoder the logits of every future position are set to -infinity before the softmax, so their weight is exactly exp(-infinity) = 0; the remaining 151 weights are renormalised to sum to 1 over positions 0 to 150 only.",
+          "math": "\\ell_{150,j}=-\\infty\\ (j>150)\\Rightarrow \\alpha_{150,j}=0,\\quad \\sum_{j=0}^{150}\\alpha_{150,j}=1"
+        },
+        {
+          "text": "The encoder applies no mask: all 250 positions are keys for every query, so position 151 competes on its score and can take 0.06 of the weight.",
+          "math": "\\sum_{j=0}^{249}\\alpha_{150,j}=1,\\quad \\alpha_{150,151}=0.06\\ \\text{(encoder only)}"
+        },
+        {
+          "text": "Count the positions each query may use and convert to a fraction of the chain.",
+          "math": "\\text{decoder: }\\tfrac{151}{250}=0.604,\\qquad \\text{encoder: }\\tfrac{250}{250}=1.000"
+        },
+        {
+          "text": "Match each map to its job: the encoder map can express a dependency in either direction between any two residues, while the decoder map may only express dependencies that run backwards in the sequence, so it is the one that predicts the next residue without leaking the answer.",
+          "math": "\\text{contact map}\\leftarrow\\text{encoder},\\qquad \\text{next-residue prediction}\\leftarrow\\text{decoder}"
+        }
+      ],
+      "note": "The zero in the decoder is structural, not evidence that position 151 is irrelevant: it is a prohibition, whereas 0.06 in the encoder is a learned judgement. Two classic errors to avoid: calling the decoder's second attention layer self-attention (its keys and values come from the encoder) and normalising the softmax over the values instead of the keys.",
+      "topicIds": [
+        "transformers-and-attention"
+      ],
+      "formulaIds": [
+        "bio6-f-transformers-and-attention-scaled-dot-product"
+      ]
+    },
+    {
+      "id": "bio6-q-transformers-and-attention-3",
+      "question": "Explain how a Transformer encoder can make the representation of one residue depend on a residue 40 positions away in the chain: name the sub-layers involved, state how the weights are formed, and say what the positional encoding is for. Then state two things this mechanism does not do, and one reason the architecture suits protein sequences.",
+      "type": "Explanation",
+      "difficulty": "medium",
+      "answer": "Multi-head self-attention is the only sub-layer that moves information between positions: every position forms a query, a key and a value from its embedding, and all pairwise scores are produced by one matrix product, so the link from position i to position i + 40 exists directly in the first layer. The softmax over the key axis turns those scores into weights that sum to 1 over the keys, so the output at each position is a learned convex combination of the values at all positions; multi-head runs h such lookups on different projections and concatenates them, so different heads can specialise. Because attention alone is permutation-equivariant, the fixed sinusoidal positional vector is added element-wise to each embedding to restore order. It does not encode folding physics or thermodynamic rules - it learns statistical regularities of the training set - and it neither shortens the sequence nor uses fewer parameters than a recurrent network; its cost is quadratic in chain length, O(n^2 d_model), against O(n d_model^2) for a recurrent layer, but every position is processed in parallel, which is why it suits proteins whose residues interact over long distances.",
+      "solutionSteps": [
+        {
+          "text": "Self-attention is the only sub-layer that mixes information between positions: every position forms a query, key and value from its embedding, and all pairwise scores come out of one matrix product, so the link from position i to position i + 40 exists directly in the first layer, with no recurrence to step through.",
+          "math": "s_{ij}=\\frac{q_i^{\\top}k_j}{\\sqrt{d_k}},\\quad j=1,\\dots,n,\\quad \\text{all pairs in one matmul}"
+        },
+        {
+          "text": "The softmax turns those scores into weights that sum to 1 over the keys, so the output at position i is a convex combination of all the values; the distant residue can carry a large weight if its key matches the query.",
+          "math": "o_i=\\sum_{j=1}^{n}\\alpha_{ij}\\,v_j,\\quad \\sum_{j=1}^{n}\\alpha_{ij}=1"
+        },
+        {
+          "text": "Multi-head runs h such lookups on separate projections and concatenates the results, so different heads can specialise - one pairing cysteines, another pairing a residue with a remote motif.",
+          "math": "\\mathrm{MultiHead}=\\mathrm{Concat}(\\mathrm{head}_1,\\dots,\\mathrm{head}_h)W^O,\\quad d_k=\\tfrac{d_{model}}{h}"
+        },
+        {
+          "text": "Attention alone is permutation-equivariant, so order is restored by adding a fixed positional vector element-wise to each embedding; without it a shuffled chain would give the same output up to the same shuffle.",
+          "math": "x_{pos}=\\mathrm{Embed}(token_{pos})+\\mathrm{PE}(pos)"
+        },
+        {
+          "text": "State the two limits: no folding physics is encoded, and the sequence is not shortened nor the parameter count reduced; the cost is quadratic in chain length instead of linear.",
+          "math": "\\mathrm{cost}_{attn}=O(n^2 d_{model})\\ \\text{vs}\\ O(n d_{model}^{2})"
+        },
+        {
+          "text": "Give the reason it suits proteins: residues interact across the chain, and because there is no recurrence every position is computed in parallel, so training is one batched matmul per layer rather than a sequence of steps.",
+          "math": "\\text{one}\\ n\\times n\\times d_{model}\\ \\text{matmul per head, no sequential loop}"
+        }
+      ],
+      "note": "This is the poll answer: transformer architectures suit protein sequences because they learn contextual relationships between distant sequence positions - not because they shorten sequences, encode thermodynamic folding rules, or need fewer parameters than recurrent networks. Exam skill: give the mechanism (weights over positions), not just the name of the layer.",
+      "topicIds": [
+        "transformers-and-attention"
+      ],
+      "formulaIds": [
+        "bio6-f-transformers-and-attention-multi-head",
+        "bio6-f-transformers-and-attention-positional-encoding"
+      ]
+    },
+    {
+      "id": "bio6-q-transformers-and-attention-4",
+      "question": "A transformer block has d_model = 512 components and h = 8 attention heads, so each head works in d_k components. Assume the query and key entries are independent random variables with mean 0 and variance 1. (a) Derive the mean and the variance of the dot-product score q·k. (b) Use the result to justify the factor 1/sqrt(d_k) in the scaled dot-product attention. (c) For d_k = 64, quantify how far the softmax saturates without the factor and state what breaks.",
+      "type": "Derivation",
+      "difficulty": "hard",
+      "answer": "(a) E[q·k] = 0 and Var(q·k) = d_k, so the standard deviation of the raw score is sqrt(d_k). (b) Dividing by sqrt(d_k) restores unit variance, keeping the softmax logits at the scale where the softmax does not saturate; with d_model = 512 and h = 8 we get d_k = 64, and every head divides by the same sqrt(64) = 8. (c) For d_k = 64 a one-standard-deviation gap between two keys is 8 logits, giving a weight ratio e^8 = 2981 unscaled against e^1 = 2.72 scaled (a 4-sigma gap: e^32 = 7.9 x 10^13 against e^4 = 54.6). Without the factor the softmax puts essentially all mass on one key, the output collapses to a single value and the softmax gradient, proportional to alpha(1 - alpha), vanishes, so the layer stops learning.",
+      "solutionSteps": [
+        {
+          "text": "Write the score as a sum of per-component products and take its expectation; independence and the zero means kill every cross term.",
+          "math": "s=q^{\\top}k=\\sum_{i=1}^{d_k}q_ik_i,\\quad \\mathbb{E}[s]=\\sum_i\\mathbb{E}[q_i]\\mathbb{E}[k_i]=0"
+        },
+        {
+          "text": "Take the variance: each product has unit variance and the d_k terms are independent, so the variances add.",
+          "math": "\\mathrm{Var}(q_ik_i)=\\mathbb{E}[q_i^2]\\mathbb{E}[k_i^2]=1,\\quad \\mathrm{Var}(s)=\\sum_{i=1}^{d_k}1=d_k,\\quad \\mathrm{Std}(s)=\\sqrt{d_k}"
+        },
+        {
+          "text": "Hence the raw logits have a spread that grows like sqrt(d_k); dividing by sqrt(d_k) puts them back at unit scale in every head, and the head width comes from d_model/h.",
+          "math": "\\mathrm{Var}\\!\\left(\\tfrac{s}{\\sqrt{d_k}}\\right)=\\tfrac{d_k}{d_k}=1,\\quad d_k=\\tfrac{512}{8}=64,\\ \\sqrt{d_k}=8"
+        },
+        {
+          "text": "The softmax compares logits by their exponent, so the weight ratio between two keys is the exponential of their logit gap; one standard deviation of gap already differs enormously between scaled and unscaled.",
+          "math": "\\tfrac{\\alpha_i}{\\alpha_j}=e^{\\ell_i-\\ell_j}:\\ \\text{gap }8\\Rightarrow e^{8}=2981,\\ \\text{gap }1\\Rightarrow e^{1}=2.72;\\ \\text{gap }32\\Rightarrow e^{32}=7.9\\times10^{13}\\ \\text{vs}\\ e^{4}=54.6"
+        },
+        {
+          "text": "Without the factor the softmax saturates on one key, the output loses its mixing and the softmax gradient vanishes, so the layer stops learning; all eight heads share the same d_k, so the same divisor 8 applies to all of them.",
+          "math": "\\partial\\alpha_i/\\partial\\ell_j=\\alpha_i(\\delta_{ij}-\\alpha_j)\\to 0\\ \\text{when}\\ \\alpha_i\\to1"
+        }
+      ],
+      "note": "The examiner asks why the dot product is divided by sqrt(d_k) and what breaks without it. Derive Var(q·k) = d_k from independent unit-variance entries rather than quoting it, and remember d_k = d_model/h: using d_model under the square root is the classic error, and the divisor is the same in every head.",
+      "topicIds": [
+        "transformers-and-attention"
+      ],
+      "formulaIds": [
+        "bio6-f-transformers-and-attention-scaled-dot-product",
+        "bio6-f-transformers-and-attention-multi-head"
+      ]
+    }
+  ]
+}

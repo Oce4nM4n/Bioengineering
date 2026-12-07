@@ -1,0 +1,104 @@
+{
+  "formulas": [
+    {
+      "id": "bio2-f-applied-biotech-orf-probability",
+      "name": "Chance of an open reading frame (ORF) of n residues",
+      "priority": "high",
+      "latex": "P(\\mathrm{ORF}_n) = \\frac{1}{64}\\left(1 - \\frac{3}{64}\\right)^{n-1}\\frac{3}{64}",
+      "summary": "Gives the probability that a random DNA sequence read in one reading frame contains a real open reading frame of n amino-acid residues.",
+      "variables": [
+        {"symbol": "P(\\mathrm{ORF}_n)", "name": "probability of a chance ORF", "unit": "1", "description": "Chance that a position starts an ORF of n residues running to an in-frame stop."},
+        {"symbol": "n", "name": "ORF length in amino acids", "unit": "1", "description": "Residues in the ORF, counting the initiator methionine but not the stop codon."},
+        {"symbol": "\\frac{1}{64}", "name": "probability of a start codon", "unit": "1", "description": "Only ATG starts translation, so the first codon is ATG with probability 1/64."},
+        {"symbol": "1 - \\frac{3}{64}", "name": "probability of a non-stop codon", "unit": "1", "description": "TAA, TAG and TGA are stops, so an internal codon avoids a stop with probability 61/64."},
+        {"symbol": "\\frac{3}{64}", "name": "probability of a stop codon", "unit": "1", "description": "The codon that ends the ORF must be one of the three stop codons."},
+        {"symbol": "64", "name": "number of codons", "unit": "1", "description": "Size of the genetic code: 4 x 4 x 4 = 64 possible codons."},
+        {"symbol": "3", "name": "number of stop codons", "unit": "1", "description": "TAA, TAG and TGA terminate translation."}
+      ],
+      "whenToUse": "When you need to know how likely random DNA is to encode a protein of a given length: 'how likely is a 30- or 300-amino-acid ORF by chance?' or 'why must a gene be designed rather than hoped for?'.",
+      "recognise": [
+        "the question mentions an open reading frame, ORF, or a 'chance' gene",
+        "it asks how likely random DNA encodes a protein of n amino acids",
+        "start codons, stop codons and reading frames appear together in the wording"
+      ],
+      "rearrangements": [
+        {"for": "the number of chance ORFs in a genome of L base pairs", "latex": "N = 2\\,L\\,P(\\mathrm{ORF}_n)", "note": "L is the genome length in base pairs; the factor 2 covers both strands."},
+        {"for": "the ORF length n that gives a chosen probability", "latex": "n = 1 + \\frac{\\ln\\left(\\frac{4096}{3}\\,P(\\mathrm{ORF}_n)\\right)}{\\ln\\left(\\frac{61}{64}\\right)}", "note": "Inverts the formula (4096 = 64 x 64) for the longest ORF of a given chance."},
+        {"for": "k consecutive non-stop codons", "latex": "P(\\text{no stop in } k \\text{ codons}) = \\left(\\frac{61}{64}\\right)^k", "note": "The middle factor raised to a power."}
+      ],
+      "assumptions": [
+        "The DNA is random: bases equally likely, codons independent, no codon bias.",
+        "Standard code: 64 codons, 3 stops (TAA, TAG, TGA), ATG the only start.",
+        "The ORF starts at ATG and ends at the first in-frame stop, so internal codons are not stops.",
+        "No introns, fixed reading frame, edge effects ignored; the result is about chance, not designed genes."
+      ],
+      "workedExample": {
+        "question": "A random DNA sequence is read in one reading frame. What is the probability that it contains an ORF of 90 nucleotides (30 amino acids)?",
+        "steps": [
+          "P(start) = 1/64 = 0.015625.",
+          "P(stop) = 3/64 = 0.046875, so P(not stop) = 1 - 3/64 = 61/64 = 0.953125.",
+          "90 nucleotides give 30 residues: the ATG plus 29 internal non-stop codons, then one stop codon.",
+          "P(ORF_30) = (1/64)(61/64)^29(3/64) = 0.015625 x 0.953125^29 x 0.046875 = 0.015625 x 0.2485 x 0.046875 = 1.82 x 10^-4."
+        ],
+        "answer": "P(ORF_30) = 1.8 x 10^-4 per position (dimensionless, unit 1)."
+      },
+      "commonMistakes": [
+        "Swapping 3/64 and 61/64: internal codons must not be stops (61/64); only the last codon is a stop (3/64).",
+        "Using n internal codons instead of n - 1: the ATG supplies the first residue, so 30 residues need 29 internal codons.",
+        "Counting the stop inside the 90 nt: 90 nt = 30 residues, and the stop is the 31st codon.",
+        "Reading the result as a gene count: it is per position and must be multiplied by the number of positions."
+      ],
+      "topicIds": ["applied-biotech"]
+    },
+    {
+      "id": "bio2-f-applied-biotech-chance-orfs-in-genome",
+      "name": "Expected number of chance ORFs in a genome",
+      "priority": "medium",
+      "latex": "N = 2\\,L\\,P(\\mathrm{ORF}_n) = 2\\,L\\,\\frac{1}{64}\\left(1 - \\frac{3}{64}\\right)^{n-1}\\frac{3}{64}",
+      "summary": "Scales the per-position ORF probability by the number of candidate start positions in a genome (both strands) to give how many ORFs of n residues appear by chance.",
+      "variables": [
+        {"symbol": "N", "name": "expected number of chance ORFs", "unit": "1", "description": "ORFs of n residues a random genome of length L contains by chance, counting both strands."},
+        {"symbol": "L", "name": "genome length", "unit": "1", "description": "Genome length in base pairs (a count of base pairs); about 4 x 10^6 for a typical bacterium, and every base position is a candidate start."},
+        {"symbol": "2", "name": "two-strand factor", "unit": "1", "description": "DNA is double stranded and genes can be encoded in either direction, so both strands are searched."},
+        {"symbol": "P(\\mathrm{ORF}_n)", "name": "per-position ORF probability", "unit": "1", "description": "Chance that one position starts an ORF of n residues running to an in-frame stop."},
+        {"symbol": "n", "name": "ORF length in amino acids", "unit": "1", "description": "Residues in the ORF, counting the initiator methionine but not the stop codon."},
+        {"symbol": "64", "name": "number of codons", "unit": "1", "description": "Size of the genetic code: 4 x 4 x 4 = 64 possible codons."},
+        {"symbol": "3", "name": "number of stop codons", "unit": "1", "description": "TAA, TAG and TGA terminate translation."}
+      ],
+      "whenToUse": "When the question asks how many ORFs of a given protein length occur by chance in a whole genome: 'a typical bacterial genome is about 4 million base pairs - how many ORFs by pure chance for 30 and 300 amino acids?'.",
+      "recognise": [
+        "the question asks how many ORFs you would expect in a genome",
+        "'a typical bacterial genome is about 4 million base pairs'",
+        "the wording mentions a factor of 2, two strands, or genes in either direction"
+      ],
+      "rearrangements": [
+        {"for": "the per-position probability", "latex": "P(\\mathrm{ORF}_n) = \\frac{N}{2\\,L}", "note": "Recovers the chance per position from a counted number of ORFs."},
+        {"for": "the genome length that gives one expected ORF", "latex": "L = \\frac{N}{2\\,P(\\mathrm{ORF}_n)}", "note": "The genome size at which chance ORFs of length n become rare; for n = 300 it is about 1.2 x 10^9 base pairs, longer than any bacterial genome."}
+      ],
+      "assumptions": [
+        "The genome is a random sequence with uniform independent bases; real genomes are not (codon bias, GC structure, promoters, terminators).",
+        "An ORF may start at any base position, and edge effects at the ends of the genome are ignored.",
+        "Both strands are searched, giving the factor 2, because genes can be encoded in either direction.",
+        "Candidate ORFs are treated as independent, so the count is simply 2L times the per-position probability; overlaps are ignored."
+      ],
+      "workedExample": {
+        "question": "A typical bacterial genome is about 4 million base pairs. How many ORFs encoding a 30-amino-acid protein, and how many encoding a 300-amino-acid protein, would you expect by pure chance, reading both strands?",
+        "steps": [
+          "P(ORF_30) = (1/64)(61/64)^29(3/64) = 0.015625 x 0.2485 x 0.046875 = 1.82 x 10^-4.",
+          "Candidate start positions = 2 strands x 4 x 10^6 base pairs = 8 x 10^6.",
+          "N(30) = 8 x 10^6 x 1.82 x 10^-4 = 1.46 x 10^3, about 1500 chance 30-residue ORFs.",
+          "P(ORF_300) = (1/64)(61/64)^299(3/64) = 0.015625 x 5.83 x 10^-7 x 0.046875 = 4.27 x 10^-10.",
+          "N(300) = 8 x 10^6 x 4.27 x 10^-10 = 3.4 x 10^-3, i.e. about 0.003 (roughly one in 300 genomes)."
+        ],
+        "answer": "About 1.5 x 10^3 (approx. 1500) chance 30-residue ORFs and about 3.4 x 10^-3 (effectively none) chance 300-residue ORFs per 4 million base-pair bacterial genome."
+      },
+      "commonMistakes": [
+        "Forgetting the factor 2 for the two strands: genes are encoded in either direction, so both strands must be searched.",
+        "Counting every base of the ORF as a candidate: only the ATG start position is tested, so there are about L candidates per strand, not 3L.",
+        "Multiplying by 3 reading frames as well: the three frames are already covered by letting an ORF start at any base position.",
+        "Reading the count as a number of genes: chance ORFs are just start-to-stop reading frames, most without a promoter or expression."
+      ],
+      "topicIds": ["applied-biotech"]
+    }
+  ]
+}

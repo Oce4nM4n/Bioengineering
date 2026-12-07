@@ -1,0 +1,156 @@
+{
+  "practice": [
+    {
+      "id": "bio4-q-agriculture-and-planetary-cycles-1",
+      "question": "On the modern nitrogen-cycle diagram, terrestrial denitrification is 11.1 × 10⁹ mol N yr⁻¹, the human-facilitated nitrogen input is 9.7 × 10⁹ mol N yr⁻¹ and natural terrestrial N-fixation is 7.9 × 10⁹ mol N yr⁻¹. (a) Convert the human-facilitated input and the terrestrial denitrification flux into TgN yr⁻¹ (1 Tg = 10¹² g; M_N = 14.0 g mol⁻¹). (b) By what factor is the human-facilitated input larger than natural terrestrial N-fixation? (c) The largest of the six atmospheric totals printed under the diagram is 125 TgN yr⁻¹. How many times larger is that total than the largest single arrow, marine denitrification at 17.0 × 10⁹ mol N yr⁻¹?",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "(a) 0.136 TgN yr⁻¹ (human-facilitated input) and 0.155 TgN yr⁻¹ (terrestrial denitrification); (b) 1.23 times, i.e. about 23 % larger; (c) about 5.3 × 10² (525) times larger.",
+      "solutionSteps": [
+        {
+          "text": "Turn the molar flux into a mass flux.",
+          "math": "m_N = 9.7 \\times 10^{9}\\ \\mathrm{mol\\ N\\ yr^{-1}} \\times 14.0\\ \\mathrm{g\\ mol^{-1}} = 1.358 \\times 10^{11}\\ \\mathrm{g\\ N\\ yr^{-1}}"
+        },
+        {
+          "text": "Convert to teragrammes; do the same for denitrification.",
+          "math": "\\frac{1.358 \\times 10^{11}}{10^{12}} = 0.136\\ \\mathrm{TgN\\ yr^{-1}}, \\qquad \\frac{11.1 \\times 10^{9} \\times 14.0}{10^{12}} = 0.155\\ \\mathrm{TgN\\ yr^{-1}}"
+        },
+        {
+          "text": "Compare the two arrows in the same units, so moles cancel.",
+          "math": "\\frac{9.7}{7.9} = 1.23"
+        },
+        {
+          "text": "Convert the TgN total into moles so it can be compared with an arrow.",
+          "math": "n_N = \\frac{125 \\times 10^{12}\\ \\mathrm{g}}{14.0\\ \\mathrm{g\\ mol^{-1}}} = 8.93 \\times 10^{12}\\ \\mathrm{mol\\ N\\ yr^{-1}}"
+        },
+        {
+          "text": "Divide by the biggest single arrow; the result is far above 1 because the TgN figure bundles several fluxes.",
+          "math": "\\frac{8.93 \\times 10^{12}}{17.0 \\times 10^{9}} = 5.3 \\times 10^{2}"
+        }
+      ],
+      "note": "Trap: 125, 85, 45, 35, 57 and 69 TgN are bundled atmospheric totals, not labels for six arrows, so they never match one-to-one with an arrow.",
+      "topicIds": [
+        "agriculture-and-planetary-cycles"
+      ],
+      "formulaIds": [
+        "bio4-f-agriculture-and-planetary-cycles-n-flux-unit-conversion"
+      ]
+    },
+    {
+      "id": "bio4-q-agriculture-and-planetary-cycles-2",
+      "question": "Explain the mechanism by which one agricultural nitrogen surplus produces both (i) an algal bloom that strips a lake of its dissolved oxygen, as at Lake Atitlán in Guatemala, and (ii) the greenhouse gas N₂O in partly anoxic soils. State the chemical form in which nitrogen leaves the field in water, the sequence of nitrogen oxidation states in denitrification, the soil condition that decides between N₂ and N₂O as the end product, the other fates of surplus nitrogen, and which of the two opposing fluxes of the cycle (fixation or denitrification) must ultimately absorb the surplus.",
+      "type": "Explanation",
+      "difficulty": "medium",
+      "answer": "(i) Nitrate (NO₃⁻) is highly mobile and is not held by soil, so it leaches with percolating water into groundwater, rivers, lakes and coastal shelves. There it fertilises algae; when the bloom dies, aerobic decomposition consumes dissolved O₂, so eutrophication is ultimately an oxygen problem caused by a nutrient surplus (phosphorus supply and oxygen depletion are part of the same chain). (ii) Where soils become partly anoxic, denitrification (NO₃⁻ → NO₂⁻ → NO → N₂O → N₂) stalls at nitrous oxide, a potent greenhouse gas, so reactive N returns to the atmosphere as a warming gas instead of harmless N₂ and the cycle is not closed. The other fates are volatilisation of NH₃ from fresh manure and surface-applied urea, denitrification back to N₂ (the largest fluxes in the diagram), and combustion return of NOx at 4.9 × 10⁹ mol yr⁻¹. The surplus can only be absorbed by denitrification, the return flux to N₂, because fixation adds to the reactive pool.",
+      "solutionSteps": [
+        {
+          "text": "Nitrogen leaves the field dissolved as nitrate, which travels with the water rather than staying in the soil.",
+          "math": "\\mathrm{NO_3^-} \\rightarrow \\text{groundwater} \\rightarrow \\text{rivers} \\rightarrow \\text{lakes}"
+        },
+        {
+          "text": "In the lake the nitrate fertilises algae; decomposition of the dead bloom then spends dissolved oxygen, so the damage is an oxygen debt and the water goes anoxic.",
+          "math": "\\mathrm{O_2} + \\mathrm{C_{org}} \\rightarrow \\mathrm{CO_2} + \\mathrm{H_2O}"
+        },
+        {
+          "text": "Write denitrification as the stepwise reduction of nitrate; each step lowers the oxidation state of N.",
+          "math": "\\mathrm{NO_3^-} \\to \\mathrm{NO_2^-} \\to \\mathrm{NO} \\to \\mathrm{N_2O} \\to \\mathrm{N_2}"
+        },
+        {
+          "text": "Partial anoxia leaves too little electron acceptor to run the pathway past N₂O, so N₂O escapes; complete anoxia takes it to inert N₂.",
+          "math": "\\mathrm{NO_3^-} \\xrightarrow{\\mathrm{O_2\\ limited}} \\mathrm{N_2O}, \\qquad \\mathrm{NO_3^-} \\xrightarrow{\\mathrm{anoxic}} \\mathrm{N_2}"
+        },
+        {
+          "text": "List the remaining fates and identify the flux that closes the cycle.",
+          "math": "\\mathrm{NH_3}\\uparrow,\\quad \\mathrm{NO_3^-} \\to \\mathrm{N_2}\\ \\text{(closes the cycle)},\\quad \\mathrm{NO_x}\\downarrow\\ 4.9 \\times 10^{9}\\ \\mathrm{mol\\ yr^{-1}}"
+        }
+      ],
+      "note": "Exam skill: give the mechanism, not a slogan. Eutrophication is a nutrient surplus that becomes an oxygen problem, and N₂O is incomplete denitrification in partly anoxic soil — the atmosphere gets warming gas instead of inert N₂.",
+      "topicIds": [
+        "agriculture-and-planetary-cycles"
+      ],
+      "formulaIds": [
+        "bio4-f-agriculture-and-planetary-cycles-n-flux-unit-conversion"
+      ]
+    },
+    {
+      "id": "bio4-q-agriculture-and-planetary-cycles-3",
+      "question": "The Global Methane Budget 2017 prints total emissions of 592 TgCH₄ yr⁻¹, total sinks of 571 TgCH₄ yr⁻¹ and an atmospheric growth of +56 TgCH₄ in 2017. The ice-core record of atmospheric CH₄ stays flat at about 600–700 on the figure's y-axis (the unit is not legible in the slide render) for roughly 1800 years, then climbs steeply to about 1850–1900 by 2020. (a) Do the printed budget figures balance? (b) What does the flat-then-rising shape say about the pre-industrial and the modern atmosphere? (c) CH₄ has a lifetime of 9 ± 2 yr against hundreds of years for CO₂: why is CH₄ the faster mitigation lever, and which sources should be targeted first?",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "(a) No: 592 − 571 = +21 TgCH₄ yr⁻¹, not the +56 TgCH₄ in the red box. These are independently rounded headline figures, so quote them separately. (b) Flat at 600–700 for about 1800 years is the signature of a reservoir in balance (emissions = sink, dC/dt = 0); the post-1800 rise is the signature of emissions now exceeding the sink, so CH₄ is loaded faster than it can be removed. (c) Because τ ≈ 9 yr, a cut in emissions relaxes the burden within about one lifetime, i.e. inside a policy term, while an equivalent CO₂ cut barely moves the concentration. Target the anthropogenic sources, agriculture and waste (227 TgCH₄ yr⁻¹) and fossil fuel production and use (108), not wetlands (194), which are natural; CH₄ still supplies only 23 % of the warming from the CO₂ + CH₄ + N₂O trio, behind CO₂.",
+      "solutionSteps": [
+        {
+          "text": "Test the budget: emissions minus sinks.",
+          "math": "\\Delta C = E - S = 592 - 571 = +21\\ \\mathrm{TgCH_4\\ yr^{-1}}"
+        },
+        {
+          "text": "Compare with the printed growth figure; they disagree, so the figures are separately rounded.",
+          "math": "21\\ \\mathrm{TgCH_4\\ yr^{-1}} \\neq 56\\ \\mathrm{TgCH_4\\ yr^{-1}}"
+        },
+        {
+          "text": "A flat ice-core record means the pre-industrial reservoir was in balance: the sink removed what the sources added.",
+          "math": "\\frac{dC}{dt} = E - S = 0"
+        },
+        {
+          "text": "The rise after about 1800 means the sources now exceed the sink, so the reservoir is being loaded faster than it can be emptied.",
+          "math": "E > S \\;\\Rightarrow\\; \\frac{dC}{dt} > 0"
+        },
+        {
+          "text": "Separate anthropogenic from natural sources before choosing targets.",
+          "math": "227 + 108 = 335\\ \\mathrm{TgCH_4\\ yr^{-1}}\\ \\text{ anthropogenic}"
+        },
+        {
+          "text": "The relaxation after a cut sets how fast the benefit appears; after one lifetime the delivered share is 1 − 1/e.",
+          "math": "C(t) = C_{ss} + (C_0 - C_{ss})e^{-t/\\tau}, \\quad \\tau = 9\\ \\mathrm{yr}, \\quad 1 - e^{-1} = 0.63"
+        }
+      ],
+      "note": "Traps: do not force 592 − 571 to give the printed +56 TgCH₄ growth, do not call wetlands (194 TgCH₄ yr⁻¹) anthropogenic, and do not call CH₄ the largest greenhouse gas — it is second to CO₂ on the trio.",
+      "topicIds": [
+        "agriculture-and-planetary-cycles"
+      ],
+      "formulaIds": [
+        "bio4-f-agriculture-and-planetary-cycles-methane-one-box-budget"
+      ]
+    },
+    {
+      "id": "bio4-q-agriculture-and-planetary-cycles-4",
+      "question": "A Haber–Bosch plant fixes 3.3 × 10⁹ mol N yr⁻¹, the industrial arrow on the nitrogen-cycle diagram, using N₂ + 3H₂ → 2NH₃. Its hydrogen comes from steam reforming of methane, CH₄ + 2H₂O → CO₂ + 4H₂, and its nitrogen comes from air containing 78 % N₂ by volume. (a) How many moles of N₂ and of H₂ must the plant feed, and how many moles of NH₃ does it make? (b) How many moles of CH₄ and of H₂O does the reforming need, and what mass of CH₄ is that per year (M_CH₄ = 16.0 g mol⁻¹)? (c) What volume of air at 20 °C and 1 atm (molar volume 24.0 L mol⁻¹) must be processed per year? (d) Haber–Bosch supplies only 3.3 of the 9.7 × 10⁹ mol N yr⁻¹ human-facilitated input: why does the diagram still make it the pivot of the human perturbation?",
+      "type": "Derivation",
+      "difficulty": "hard",
+      "answer": "(a) 1.65 × 10⁹ mol N₂ yr⁻¹ and 4.95 × 10⁹ mol H₂ yr⁻¹ are fed, giving 3.3 × 10⁹ mol NH₃ yr⁻¹; (b) 1.24 × 10⁹ mol CH₄ yr⁻¹ and 2.48 × 10⁹ mol H₂O yr⁻¹, i.e. 1.98 × 10¹⁰ g = 1.98 × 10⁷ kg = 19 800 t CH₄ yr⁻¹; (c) 2.12 × 10⁹ mol air yr⁻¹ = 5.08 × 10¹⁰ L = 5.1 × 10⁷ m³ of air yr⁻¹; (d) Haber–Bosch supplies 34 % of the human-facilitated input, the remaining 66 % (6.4 × 10⁹ mol N yr⁻¹) being other human-facilitated fixation; it is the pivot because it is the route by which inert N₂ enters the reactive pool that fertiliser use then drives into water (eutrophication) and air (N₂O), so it sits upstream of the largest anthropogenic flux although its own arrow is one of the smallest.",
+      "solutionSteps": [
+        {
+          "text": "The arrow counts nitrogen atoms, so one mole of NH₃ is made per mole of N fixed, and N₂ carries two N atoms.",
+          "math": "n_{\\mathrm{NH_3}} = 3.3 \\times 10^{9}\\ \\mathrm{mol\\ yr^{-1}}, \\qquad n_{\\mathrm{N_2}} = \\frac{3.3 \\times 10^{9}}{2} = 1.65 \\times 10^{9}\\ \\mathrm{mol\\ yr^{-1}}"
+        },
+        {
+          "text": "Apply the Haber–Bosch stoichiometry to the nitrogen feed.",
+          "math": "n_{\\mathrm{H_2}} = 3\\,n_{\\mathrm{N_2}} = 4.95 \\times 10^{9}\\ \\mathrm{mol\\ yr^{-1}}"
+        },
+        {
+          "text": "Apply the reforming stoichiometry to the hydrogen demand.",
+          "math": "n_{\\mathrm{CH_4}} = \\frac{n_{\\mathrm{H_2}}}{4} = 1.2375 \\times 10^{9}\\ \\mathrm{mol\\ yr^{-1}}, \\qquad n_{\\mathrm{H_2O}} = \\frac{n_{\\mathrm{H_2}}}{2} = 2.475 \\times 10^{9}\\ \\mathrm{mol\\ yr^{-1}}"
+        },
+        {
+          "text": "Convert the methane feed into mass.",
+          "math": "m_{\\mathrm{CH_4}} = 1.2375 \\times 10^{9}\\ \\mathrm{mol} \\times 16.0\\ \\mathrm{g\\ mol^{-1}} = 1.98 \\times 10^{10}\\ \\mathrm{g} = 1.98 \\times 10^{7}\\ \\mathrm{kg} = 1.98 \\times 10^{4}\\ \\mathrm{t\\ CH_4\\ yr^{-1}}"
+        },
+        {
+          "text": "Dilute the N₂ demand with the other 22 % of air and convert moles to volume.",
+          "math": "n_{\\mathrm{air}} = \\frac{1.65 \\times 10^{9}}{0.78} = 2.115 \\times 10^{9}\\ \\mathrm{mol\\ yr^{-1}}, \\quad V = 2.115 \\times 10^{9} \\times 24.0\\ \\mathrm{L} = 5.08 \\times 10^{10}\\ \\mathrm{L} = 5.08 \\times 10^{7}\\ \\mathrm{m^3\\ yr^{-1}}"
+        },
+        {
+          "text": "Compare the industrial arrow with the whole human-facilitated input.",
+          "math": "\\frac{3.3}{9.7} = 0.34, \\qquad \\frac{9.7 - 3.3}{9.7} = 0.66"
+        }
+      ],
+      "note": "Trap: 3.3 × 10⁹ mol is counted in nitrogen atoms, so it is 1.65 × 10⁹ mol N₂, and mass conversions of nitrogen use 14.0 g mol⁻¹ for N atoms, not 28.0 g mol⁻¹ for N₂.",
+      "topicIds": [
+        "agriculture-and-planetary-cycles"
+      ],
+      "formulaIds": [
+        "bio4-f-agriculture-and-planetary-cycles-n-flux-unit-conversion"
+      ]
+    }
+  ]
+}

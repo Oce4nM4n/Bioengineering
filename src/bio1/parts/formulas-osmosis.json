@@ -1,0 +1,151 @@
+{
+  "formulas": [
+    {
+      "id": "bio1-f-osmosis-ideal",
+      "name": "Osmotic pressure of an ideal solution",
+      "priority": "high",
+      "latex": "\\Pi = c\\,R\\,T",
+      "summary": "Computes the osmotic pressure of a dilute solution from the molar concentration of dissolved particles, the gas constant and the absolute temperature.",
+      "variables": [
+        {"symbol": "\\Pi", "name": "osmotic pressure", "unit": "Pa", "description": "Pressure difference needed to stop water flowing through the semipermeable membrane; equal to the pressure an ideal gas of the same particle concentration would exert."},
+        {"symbol": "c", "name": "concentration of dissolved particles", "unit": "mol/m³", "description": "Molar concentration of ALL dissolved particles with ions counted separately; 1 mol/m³ = 1 mmol/L."},
+        {"symbol": "R", "name": "molar gas constant", "unit": "J/mol/K", "description": "R = N_A k_B = 8.314 J/(mol·K) from the exercise-sheet constants table."},
+        {"symbol": "T", "name": "absolute temperature", "unit": "K", "description": "Temperature on the kelvin scale, so 25 °C enters as 298 K."}
+      ],
+      "whenToUse": "Any 'calculate the osmotic pressure' question, including exercise-sheet Q3a (saturated NaCl brine), and any question asking how hard water is pulled out of or into a cell.",
+      "recognise": [
+        "'Calculate the osmotic pressure of ...'",
+        "the slide-47 formula 'Osmotic pressure (for ideal solution)'",
+        "given a mass percentage, density and molar mass of a salt, from which the particle concentration has to be built",
+        "'how strong is the pull?' wording about water leaving a cell"
+      ],
+      "rearrangements": [
+        {"for": "c", "latex": "c = \\frac{\\Pi}{R\\,T}", "note": "Turns a measured osmotic pressure into the particle concentration it implies."},
+        {"for": "T", "latex": "T = \\frac{\\Pi}{c\\,R}", "note": "Turns a measured osmotic pressure into the temperature it corresponds to."},
+        {"for": "\\Pi for a dissociating solute", "latex": "\\Pi = i\\,c\\,R\\,T", "note": "Use when c is given per formula unit rather than per particle; i is the van 't Hoff factor, 2 for NaCl and 1 for glucose."}
+      ],
+      "assumptions": [
+        "The solution is dilute and ideal: particles far apart and not interacting, so cRT is the dilute limit of the general formula.",
+        "The membrane is semipermeable and rigid: it passes water but not the solute, so the concentration difference is held rather than erased.",
+        "c counts particles, not formula units; a dissociating salt needs the van 't Hoff factor i = 2 for NaCl.",
+        "c in mol/m³, T in kelvin and R in J/(mol·K), so Π comes out in pascals.",
+        "Only the concentration difference across the membrane matters: no other gradients and no reaction."
+      ],
+      "workedExample": {
+        "question": "A saturated NaCl solution at 25 °C is 26.3 % NaCl by weight with density 1.202 kg/L and molar mass 58.44 g/mol. Calculate the osmotic pressure, assuming an ideal solution and remembering that each NaCl unit gives two ions.",
+        "steps": [
+          "Mass of 1 L of brine: 1.202 kg/L × 1 L = 1202 g.",
+          "Mass of NaCl in it: 0.263 × 1202 g = 316 g.",
+          "Moles of NaCl: 316 g / 58.44 g/mol = 5.41 mol.",
+          "Each NaCl gives two ions, so particles = 2 × 5.41 = 10.8 mol per litre = 1.08 × 10⁴ mol/m³.",
+          "Temperature: 25 °C + 273 = 298 K.",
+          "Π = cRT = 1.08 × 10⁴ mol/m³ × 8.314 J/(mol·K) × 298 K = 2.68 × 10⁷ Pa.",
+          "In other units: 2.68 × 10⁷ Pa = 26.8 MPa, and 2.68 × 10⁷ Pa ÷ (1.013 × 10⁵ Pa) ≈ 265 atm."
+        ],
+        "answer": "Π ≈ 2.68 × 10⁷ Pa ≈ 26.8 MPa ≈ 265 atm (the exercise sheet asks for only one or two significant figures)."
+      },
+      "commonMistakes": [
+        "Plugging 25 into T instead of 298 K: the answer comes out at 2.2 MPa instead of 26.8 MPa, and the error is silent.",
+        "Forgetting the factor of two from NaCl dissociation: c must be 10.8 mol/L of particles, not 5.4 mol/L of salt, or the answer is half of it.",
+        "Counting particles and formula units at once (c = 10.8 and i = 2): the result is twice too large, 54 MPa.",
+        "Using mol/L with R in J/(mol·K): a factor of 1000 too small; convert to mol/m³ first.",
+        "Treating 26.8 MPa as exact: at 5.4 mol/L the brine is not dilute, ions interact and the effective van 't Hoff factor falls below 2, so the ideal answer is an overestimate."
+      ],
+      "topicIds": ["osmosis"]
+    },
+    {
+      "id": "bio1-f-osmosis-u-tube",
+      "name": "Osmotic pressure from a U-tube height difference",
+      "priority": "medium",
+      "latex": "\\Pi = \\rho\\,g\\,\\Delta h",
+      "summary": "Computes the osmotic pressure from the hydrostatic head of a raised liquid column in an osmosis U-tube.",
+      "variables": [
+        {"symbol": "\\Pi", "name": "osmotic pressure", "unit": "Pa", "description": "Pressure the solute side pulls with, equal at equilibrium to the hydrostatic head of the raised column."},
+        {"symbol": "\\rho", "name": "density of the solution", "unit": "kg/m³", "description": "Density of the liquid in the tube: 1000 kg/m³ for water, 1202 kg/m³ for saturated NaCl brine."},
+        {"symbol": "g", "name": "gravitational acceleration", "unit": "m/s²", "description": "Standard gravity, g = 9.81 m/s²."},
+        {"symbol": "\\Delta h", "name": "height difference between the columns", "unit": "m", "description": "How much higher the solution column stands than the pure-solvent column once the flow has stopped."}
+      ],
+      "whenToUse": "When a U-tube or column height is given and you need the pressure (or the other way round), e.g. the osmosis U-tube drawn on BIO1 slide 47 where one arm stands higher than the other.",
+      "recognise": [
+        "the slide-47 U-tube figure with one arm standing higher",
+        "a stated density of the solution together with a level difference in a closed tube",
+        "'how high does the column stand?' or 'what pressure does that height correspond to?'"
+      ],
+      "rearrangements": [
+        {"for": "\\Delta h", "latex": "\\Delta h = \\frac{\\Pi}{\\rho\\,g}", "note": "Turns a computed osmotic pressure into the column height the tube would show."},
+        {"for": "\\Pi", "latex": "\\Pi = \\rho\\,g\\,\\Delta h", "note": "The same relation read the other way: measure the height, get the pressure."}
+      ],
+      "assumptions": [
+        "The tube is closed and rigid, so the liquid volumes do not change appreciably.",
+        "Both arms are open to the atmosphere, so atmospheric pressure cancels and only the hydrostatic head ρgΔh balances the osmotic pressure.",
+        "The density is that of the solution in the raised column, not of pure water, when the solute is dense (1202 kg/m³ for saturated NaCl).",
+        "The comparison with cRT assumes the solution is dilute and ideal."
+      ],
+      "workedExample": {
+        "question": "A U-tube closed by a semipermeable membrane holds a 1.00 mmol/L glucose solution on one side and pure water on the other. When the flow stops the solution column stands 25.3 cm higher. What osmotic pressure does that height imply, and does it agree with Π = cRT?",
+        "steps": [
+          "Δh = 25.3 cm = 0.253 m, ρ = 1000 kg/m³, g = 9.81 m/s².",
+          "Π = ρgΔh = 1000 kg/m³ × 9.81 m/s² × 0.253 m = 2.48 × 10³ Pa.",
+          "Check with cRT: c = 1.00 mmol/L = 1.00 mol/m³, so Π = 1.00 × 8.314 × 298 = 2.48 × 10³ Pa."
+        ],
+        "answer": "Π ≈ 2.5 × 10³ Pa (2.5 kPa) from the column height, the same as cRT gives."
+      },
+      "commonMistakes": [
+        "Using the height in centimetres without converting to metres: a factor of 100.",
+        "Treating the height as the pressure: the balancing pressure is the hydrostatic head ρgΔh, so the density and g must appear.",
+        "Expecting the two concentrations to equalise: the membrane keeps them apart, and the height difference is what remains at equilibrium."
+      ],
+      "topicIds": ["osmosis"]
+    },
+    {
+      "id": "bio1-f-osmosis-solute-fraction",
+      "name": "Osmotic pressure from the solvent mole fraction",
+      "priority": "low",
+      "latex": "\\Pi = -\\frac{R\\,T\\,n_w}{V_w}\\ln x_w",
+      "summary": "Computes the osmotic pressure from the solvent mole fraction, the general form of which the dilute formula Π = cRT is a limit.",
+      "variables": [
+        {"symbol": "\\Pi", "name": "osmotic pressure", "unit": "Pa", "description": "Counter-pressure that equalises the chemical potential of the water on the two sides of the membrane."},
+        {"symbol": "R", "name": "molar gas constant", "unit": "J/mol/K", "description": "R = N_A k_B = 8.314 J/(mol·K)."},
+        {"symbol": "T", "name": "absolute temperature", "unit": "K", "description": "Temperature on the kelvin scale, so 25 °C enters as 298 K."},
+        {"symbol": "n_w", "name": "moles of solvent", "unit": "mol", "description": "Amount of water (or other solvent) present, counting every molecule."},
+        {"symbol": "V_w", "name": "volume of pure solvent", "unit": "m³", "description": "Volume of the solvent before the solute is added; n_w/V_w is the solvent's molar volume."},
+        {"symbol": "x_w", "name": "mole fraction of the solvent", "unit": "1", "description": "n_w divided by the total moles of solvent plus all dissolved species."}
+      ],
+      "whenToUse": "When the solution is too concentrated for the dilute form to be trusted, or when a question asks for the osmotic pressure from a solvent mole fraction rather than a concentration.",
+      "recognise": [
+        "a question giving masses of solute and solvent rather than a concentration",
+        "'for a non-dilute solution' or 'using the solvent activity'",
+        "the theory-page note that Π = cRT is the dilute limit of a logarithm in the solvent mole fraction"
+      ],
+      "rearrangements": [
+        {"for": "x_w", "latex": "x_w = \\exp\\!\\left(-\\frac{\\Pi\\,V_w}{R\\,T\\,n_w}\\right)", "note": "Solvent activity implied by a measured osmotic pressure; x_w = 1 means no osmotic pull."},
+        {"for": "\\Pi in the molar-volume form", "latex": "\\Pi = -\\frac{R\\,T}{\\bar{V}_w}\\ln x_w", "note": "The form printed on the theory page, with the solvent molar volume \\(\\bar{V}_w = V_w/n_w\\) (m³/mol)."},
+        {"for": "\\Pi in the dilute limit", "latex": "\\Pi = c\\,R\\,T", "note": "Using x_w ≈ 1 - n_s/n_w reduces the logarithm to the dilute formula with c = n_s/V_w."}
+      ],
+      "assumptions": [
+        "The solution behaves ideally, so activity coefficients are 1 and x_w can be used in the logarithm.",
+        "The solvent molar volume in the solution equals that of the pure solvent, which holds for dilute solutions.",
+        "Temperature is in kelvin and x_w counts every dissolved species, dissociated ions included.",
+        "Equilibrium: the chemical potential of the solvent is equal on the two sides of the membrane."
+      ],
+      "workedExample": {
+        "question": "10.0 g of glucose (molar mass 180.16 g/mol) is dissolved in 100 mL of water (density 1.00 kg/m³) at 25 °C. Calculate the osmotic pressure from the solvent mole fraction and compare it with the dilute value cRT.",
+        "steps": [
+          "Water: 100 mL × 1.00 g/mL = 100 g, so n_w = 100 g / 18.02 g/mol = 5.55 mol.",
+          "Glucose: n_s = 10.0 g / 180.16 g/mol = 0.0555 mol.",
+          "x_w = 5.55 / (5.55 + 0.0555) = 0.9901, so ln x_w = -0.00995.",
+          "V_w = 100 mL = 1.00 × 10⁻⁴ m³.",
+          "Π = -(R T n_w / V_w) ln x_w = -(8.314 × 298 × 5.55 / (1.00 × 10⁻⁴)) × (-0.00995) = -(1.375 × 10⁸) × (-0.00995) = 1.37 × 10⁶ Pa.",
+          "Dilute limit: c = 0.0555 mol / 0.100 L = 555 mol/m³, so cRT = 555 × 8.314 × 298 = 1.38 × 10⁶ Pa, the same value to within 1 %."
+        ],
+        "answer": "Π ≈ 1.4 × 10⁶ Pa (1.4 MPa) from both the mole-fraction form and the dilute cRT form."
+      },
+      "commonMistakes": [
+        "Dropping the minus sign, which leaves a negative pressure.",
+        "Using the solute mole fraction instead of the solvent's: ln x_s is positive and the answer comes out negative and the wrong size.",
+        "Expecting the two forms to differ much: at moderate dilution they agree to well under 1 %, and the real gap opens up only at several mol/L."
+      ],
+      "topicIds": ["osmosis"]
+    }
+  ]
+}

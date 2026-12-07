@@ -1,0 +1,109 @@
+{
+  "formulas": [
+    {
+      "id": "bio4-f-ecosystem-engineering-gene-drive-transmission",
+      "name": "Gene-drive transmission rate and one-generation frequency gain",
+      "priority": "high",
+      "latex": "t = \\frac{1}{2}(1+c) > \\frac{1}{2}, \\qquad \\Delta p = c\\,p(1-p)",
+      "summary": "Gives the transmission rate of a gene-drive allele (above the Mendelian 50%) and the increase in drive allele frequency per generation at drive frequency p.",
+      "variables": [
+        {"symbol": "t", "name": "Transmission rate of the drive allele", "unit": "1", "description": "Fraction of the offspring of a drive/wild-type heterozygote that inherit the drive allele; it exceeds 0.5 whenever the drive converts the wild-type copy."},
+        {"symbol": "c", "name": "Conversion efficiency", "unit": "1", "description": "Probability that the Cas9/gRNA cut on the wild-type homolog is repaired as a copy of the drive cassette by homology-directed repair instead of as wild type."},
+        {"symbol": "p", "name": "Drive allele frequency", "unit": "1", "description": "Fraction of all copies of the gene in the population that are the drive allele."},
+        {"symbol": "\\Delta p", "name": "Allele-frequency gain per generation", "unit": "1", "description": "Increase in drive allele frequency over one generation of random mating."},
+        {"symbol": "\\frac{1}{2}", "name": "Mendelian segregation baseline", "unit": "1", "description": "Constant 0.5: an ordinary allele reaches half of its offspring, and the drive adds conversion on top of this baseline."}
+      ],
+      "whenToUse": "Use it whenever the question asks how a gene drive beats the Mendelian 50%, how far the drive frequency moves in one generation, or why the released-drive frequency curve is S-shaped.",
+      "recognise": [
+        "How does a gene drive spread faster than Mendelian inheritance, i.e. why more than 50%?",
+        "How much does the allele frequency change in one generation?",
+        "What shape is the Aqp3-GFP frequency curve and why does it rise fastest near 50%?",
+        "conversion efficiency, homology-directed repair, cut and convert the wild-type allele"
+      ],
+      "rearrangements": [
+        {"for": "c", "latex": "c = 2t - 1", "note": "Turns a measured transmission rate into the conversion efficiency; the drive beats Mendelian inheritance only if c > 0."},
+        {"for": "\\Delta p", "latex": "\\Delta p = (2t - 1)\\,p(1-p)", "note": "Gives the per-generation gain directly from a measured transmission rate t."},
+        {"for": "p", "latex": "p = \\frac{1 \\pm \\sqrt{1 - 4\\Delta p / c}}{2}", "note": "Recovers the starting frequency from a measured one-generation gain; the two roots are symmetric about 0.5, so pick the branch matching the direction of change."}
+      ],
+      "assumptions": [
+        "Random mating in a large population, so drift and non-random mating are negligible.",
+        "No fitness cost of the drive allele and no resistance allele (the theory caption's stated conditions).",
+        "Every heterozygote germline is cut and repaired by HDR with efficiency c, so the wild-type homolog becomes a drive copy with probability c.",
+        "No viability or fertility differences between drive and wild-type homozygotes.",
+        "p is measured at the same life stage each generation, so the gain refers to one full generation."
+      ],
+      "workedExample": {
+        "question": "A CRISPR drive cassette with conversion efficiency c = 0.95 is released into a caged Anopheles population at drive allele frequency p = 0.05. What is the transmission rate of the drive, and how much does its frequency rise in one generation?",
+        "steps": [
+          "Transmission rate: t = (1/2)(1 + c) = 0.5 x 1.95 = 0.975, so 97.5% of the offspring of a heterozygote inherit the drive, above the Mendelian 50%.",
+          "Frequency gain: Delta p = c p (1 - p) = 0.95 x 0.05 x 0.95 = 0.045125, about 0.045 of the gene copies per generation.",
+          "New frequency after one generation: p1 = p + Delta p = 0.05 + 0.045125 = 0.095125, about 0.095.",
+          "Check with the rearrangement: c = 2t - 1 = 2 x 0.975 - 1 = 0.95, the value given."
+        ],
+        "answer": "t = 0.975 (97.5% transmission) and Delta p = 0.045 per generation, so the drive frequency rises from 0.05 to about 0.095 in one generation."
+      },
+      "commonMistakes": [
+        "Treating c as the transmission rate: c = 0.95 is the conversion efficiency, transmission is (1 + c)/2 = 0.975, and transmission cannot fall below 0.5 in this model.",
+        "Forgetting the baseline: with c = 0 the drive is transmitted at exactly 0.5 and Delta p = 0, so it behaves like any other allele. A drive is not a stronger gene.",
+        "Reading Delta p as the new frequency: it is the increment, the new frequency is p + Delta p.",
+        "Expecting the largest gain when the drive is rare: Delta p = 0 at p = 0 and p = 1 and is maximal (c/4 = 0.24 at c = 0.95) at p = 0.5, so a rare drive creeps and a nearly fixed drive stalls, giving the S-shape.",
+        "Assuming a fixed number of generations to fixation: p approaches 1 asymptotically, and in the cage the drive sterilises the population as it fixes."
+      ],
+      "topicIds": ["ecosystem-engineering"]
+    },
+    {
+      "id": "bio4-f-ecosystem-engineering-gene-drive-sweep-time",
+      "name": "Gene-drive frequency curve and generations to a target frequency",
+      "priority": "medium",
+      "latex": "\\frac{dp}{dn} = c\\,p(1-p), \\qquad p(n) = \\frac{1}{1 + \\left(\\frac{1-p_0}{p_0}\\right)e^{-cn}}",
+      "summary": "Gives the drive allele frequency at any number of generations after release (the sigmoid), and from it the number of generations needed to reach a target frequency.",
+      "variables": [
+        {"symbol": "p(n)", "name": "Drive allele frequency after n generations", "unit": "1", "description": "Fraction of all copies of the gene that are the drive allele n generations after release."},
+        {"symbol": "p", "name": "Drive allele frequency at the current instant", "unit": "1", "description": "The frequency the differential equation is evaluated at; the same quantity as p(n) at n."},
+        {"symbol": "p_0", "name": "Drive allele frequency at release", "unit": "1", "description": "Frequency of the drive when it was introduced into the cage or the field."},
+        {"symbol": "n", "name": "Generations after release", "unit": "1", "description": "Count of full generations, i.e. one mating cycle each, since the drive was introduced."},
+        {"symbol": "c", "name": "Conversion efficiency", "unit": "1", "description": "Probability that the cut wild-type homolog is converted to the drive by homology-directed repair."},
+        {"symbol": "\\frac{dp}{dn}", "name": "Rate of change of drive frequency per generation", "unit": "1", "description": "Increase in drive allele frequency per generation, equal to the gain Delta p = c p (1 - p)."},
+        {"symbol": "e", "name": "Base of the natural logarithm", "unit": "1", "description": "Constant 2.718... appearing in the closed-form solution of the logistic equation."},
+        {"symbol": "1", "name": "Carrying capacity of the frequency", "unit": "1", "description": "Constant 1 in the denominator: the maximum allele frequency the drive can reach, i.e. fixation."}
+      ],
+      "whenToUse": "Use it when a question asks how fast the drive sweeps, how many generations to fixation, or how to turn the observed Aqp3-GFP sigmoid (0 to 1.0 over roughly days 50-200) into numbers.",
+      "recognise": [
+        "How many generations does the drive need to reach fixation or a target frequency?",
+        "Why is the frequency curve sigmoid and fastest near 50%?",
+        "Estimate the conversion efficiency from the observed rise of Aqp3-GFP in the cages.",
+        "how long until the drive sweeps the population"
+      ],
+      "rearrangements": [
+        {"for": "n", "latex": "n = \\frac{1}{c}\\ln\\left(\\frac{p^*(1-p_0)}{p_0(1-p^*)}\\right)", "note": "Generations needed to reach a target drive frequency p* (e.g. 0.9) from the release frequency p_0."},
+        {"for": "c", "latex": "c = \\frac{1}{n}\\ln\\left(\\frac{p^*(1-p_0)}{p_0(1-p^*)}\\right)", "note": "Conversion efficiency implied by an observed sweep that reached p* after n generations."},
+        {"for": "p_0", "latex": "p_0 = \\frac{p^*}{e^{cn}(1-p^*) + p^*}", "note": "Release frequency implied by an observed time n to reach p*, the reverse of the n-form."}
+      ],
+      "assumptions": [
+        "The per-generation gain p_{n+1} = p_n + c p_n (1 - p_n) is treated as a continuous rate; this slightly overestimates the speed because the real frequency steps once per generation.",
+        "Random mating, large population, no fitness cost of the drive and no resistance allele.",
+        "c is constant over the whole sweep and does not depend on p.",
+        "The drive is introduced at a single frequency p_0 and no other allele at the locus changes.",
+        "No new wild-type alleles are generated by mutation or migration during the sweep."
+      ],
+      "workedExample": {
+        "question": "A drive with conversion efficiency c = 0.95 is released at p_0 = 0.02 into a caged Anopheles population. How many generations does the logistic model need to reach drive frequency p* = 0.90, and what does stepping the frequency one generation at a time give?",
+        "steps": [
+          "Solve p(n) = p* for n: n = (1/c) ln[ p* (1 - p_0) / (p_0 (1 - p*)) ] = (1/0.95) ln[ (0.90 x 0.98) / (0.02 x 0.10) ] = (1/0.95) ln(0.882 / 0.002) = (1/0.95) ln(441).",
+          "ln(441) = 6.089, so n = 6.089 / 0.95 = 6.41 generations.",
+          "Stepping with p_{n+1} = p_n + c p_n (1 - p_n): p1 = 0.02 + 0.95 x 0.02 x 0.98 = 0.0386; p2 = 0.0386 + 0.95 x 0.0386 x 0.9614 = 0.0739; p3 = 0.1389; p4 = 0.2525; p5 = 0.4319; p6 = 0.6649; p7 = 0.8766; p8 = 0.9794.",
+          "The stepped curve first passes 0.90 at generation 8, so 8 generations versus 6.4 from the closed form, which is the optimistic bound. At a 10-day generation time that is 64-80 days, the same order as the rise from day 50 to day 200 in the cage experiment."
+        ],
+        "answer": "About 6.4 generations by the closed form and 8 generations when the frequency is stepped generation by generation, i.e. roughly 64-80 days at a 10-day generation time."
+      },
+      "commonMistakes": [
+        "Using the continuous solution as if it were the exact discrete recursion; the closed form is slightly optimistic because the frequency only jumps once per generation.",
+        "Reading n as days: n counts generations, multiply by the species generation time (about 10 days for Anopheles) to get days.",
+        "Confusing the drive fixing with the population collapsing: the payload sterilises females as the drive rises, so the frequency curve and the crash are not the same event.",
+        "Expecting a fast start: at p_0 = 0.02 the first-generation gain is only 0.95 x 0.02 x 0.98 = 0.019, because the gain scales with p(1 - p).",
+        "Treating fixation as reached in a finite number of generations; the curve flattens towards p = 1 asymptotically."
+      ],
+      "topicIds": ["ecosystem-engineering"]
+    }
+  ]
+}

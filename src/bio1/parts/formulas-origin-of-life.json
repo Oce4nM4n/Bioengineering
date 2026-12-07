@@ -1,0 +1,95 @@
+{
+  "formulas": [
+    {
+      "id": "bio1-f-origin-of-life-carbon-isotope-ratio",
+      "name": "Carbon isotope ratio 13C/12C and delta-13C",
+      "priority": "high",
+      "latex": "R = \\frac{N(^{13}\\mathrm{C})}{N(^{12}\\mathrm{C})} = \\frac{f_{13}}{f_{12}}",
+      "summary": "Quantifies how much heavy 13C sits against light 12C in a sample, which is how the 4.1-Ga zircon graphite inclusion is used as evidence of selective carbon processing.",
+      "variables": [
+        {"symbol": "R", "name": "isotope ratio 13C/12C", "unit": "1", "description": "Unitless 13C/12C atom ratio; about 0.011 for ordinary Earth carbon."},
+        {"symbol": "N(^{13}\\mathrm{C})", "name": "number of 13C atoms", "unit": "molecules", "description": "Count of carbon-13 atoms measured in the sample."},
+        {"symbol": "N(^{12}\\mathrm{C})", "name": "number of 12C atoms", "unit": "molecules", "description": "Count of carbon-12 atoms measured in the sample."},
+        {"symbol": "f_{13}", "name": "atom fraction of 13C", "unit": "1", "description": "Share of all carbon atoms that are 13C."},
+        {"symbol": "f_{12}", "name": "atom fraction of 12C", "unit": "1", "description": "Share of all carbon atoms that are 12C; f13 + f12 = 1."},
+        {"symbol": "\\delta^{13}\\mathrm{C}", "name": "delta-13C", "unit": "‰", "description": "Deviation of the sample ratio from a standard in per mil; positive means enriched in 13C."},
+        {"symbol": "R_{\\mathrm{std}}", "name": "standard ratio", "unit": "1", "description": "Reference ratio of the VPDB standard, 0.0112372."}
+      ],
+      "whenToUse": "The question asks you to compute or interpret a stable isotope ratio, or asks why the 4.1-Ga zircon pushes the origin of life back as far as the rock record allows.",
+      "recognise": ["13C/12C or delta-13C appears", "graphite inclusion in the 4.1 Ga zircon", "isotope ratio, heavy isotope, enrichment or fractionation", "Bell et al., PNAS 2015"],
+      "rearrangements": [
+        {"for": "f_{13}", "latex": "f_{13} = \\frac{R}{1+R}", "note": "Atom fraction of 13C when only the ratio is known."},
+        {"for": "f_{12}", "latex": "f_{12} = \\frac{1}{1+R}", "note": "Atom fraction of 12C; complements f13."},
+        {"for": "\\delta^{13}\\mathrm{C}", "latex": "\\delta^{13}\\mathrm{C} = \\left(\\frac{R_{\\mathrm{sample}}}{R_{\\mathrm{std}}} - 1\\right)\\times 1000", "note": "Deviation from the standard, in per mil."}
+      ],
+      "assumptions": [
+        "The given 13C and 12C values are atom fractions, not mass fractions; convert mass % first using 12 u and 13.003 u.",
+        "12C and 13C are the only isotopes present, so f13 + f12 = 1.",
+        "The inclusion has not exchanged carbon with its surroundings since it was sealed in the zircon.",
+        "A high ratio arises because carbon-fixing chemistry takes up the lighter 12C preferentially, leaving the residue enriched in 13C."
+      ],
+      "workedExample": {
+        "question": "A graphite inclusion in a 4.1-Ga zircon gives 1.30 % of the carbon atoms as 13C and 98.70 % as 12C. (a) What is R? (b) What is delta-13C against VPDB (R_std = 0.0112372)? (c) What does the sign mean?",
+        "steps": [
+          "(a) R = N(13C)/N(12C) = 1.30/98.70 = 0.01317; the percentages cancel, only atom counts matter.",
+          "(b) delta = (R/R_std - 1) × 1000 = (0.013171/0.0112372 - 1) × 1000 = (1.1721 - 1) × 1000 = +172 per mil.",
+          "(c) Positive delta = carbon enriched in the heavy isotope 13C = 12C was preferentially consumed = the carbon was selectively processed, not primordial."
+        ],
+        "answer": "R = 0.0132 and delta-13C = +172 per mil, i.e. 17 % more 13C than the VPDB standard."
+      },
+      "commonMistakes": [
+        "Using mass % as if it were atom %; 13C is 8 % heavier than 12C, so counts must be built first.",
+        "Calling a high 13C/12C proof of life; it is evidence of selective carbon processing in a mineral inclusion, not a fossil.",
+        "Reading the ratio backwards; the light isotope is preferentially removed, so a high ratio means heavy-isotope enrichment.",
+        "Calling 4.1 Ga the date of life itself; it is the earliest date for carbon processing, and the oldest rocks are only about 4 Ga."
+      ],
+      "topicIds": ["origin-of-life"]
+    },
+    {
+      "id": "bio1-f-origin-of-life-autocatalytic-growth",
+      "name": "Autocatalysis: self-catalysing scheme and growth law",
+      "priority": "medium",
+      "latex": "\\begin{aligned}\\text{normal catalysis:}\\quad &\\mathrm{S \\longrightarrow P_1 + P_2}\\\\ \\text{autocatalysis:}\\quad &\\mathrm{S + A \\longrightarrow 2\\,A}\\\\ \\text{growth law:}\\quad &\\frac{d[A]}{dt} = k\\,[A][S]\\end{aligned}",
+      "summary": "Computes how fast a self-replicating chain grows when its own product is the catalyst that makes more of it, which is Prøss's dynamic kinetic stability.",
+      "variables": [
+        {"symbol": "S", "name": "substrate (free monomers)", "unit": "mol/L", "description": "Concentration of the building blocks the chain is made from."},
+        {"symbol": "A", "name": "autocatalyst, the product chain", "unit": "mol/L", "description": "Concentration of the chain, which also catalyses its own production."},
+        {"symbol": "P_1", "name": "first cleavage product", "unit": "mol/L", "description": "One of the two separate products a normal catalyst makes from a substrate."},
+        {"symbol": "P_2", "name": "second cleavage product", "unit": "mol/L", "description": "The other separate product; a normal catalyst is unchanged, so its rate does not grow."},
+        {"symbol": "k", "name": "rate constant", "unit": "L/(mol·s)", "description": "How well the system turns substrate into product at the given temperature, pH and ionic strength."},
+        {"symbol": "t", "name": "time", "unit": "s", "description": "Time since the chain population was at its initial value."},
+        {"symbol": "[A]_0", "name": "initial chain concentration", "unit": "mol/L", "description": "Chain concentration at t = 0."}
+      ],
+      "whenToUse": "The question asks you to define autocatalysis, contrast it with normal catalysis, or compute how fast a self-replicating chemical system grows (doubling time, time to a given concentration).",
+      "recognise": ["autocatalysis or self-replication", "the product is its own catalyst", "Prøss, dynamic kinetic stability", "chain or replicator growth, doubling time", "competing self-replicating systems"],
+      "rearrangements": [
+        {"for": "[A](t)", "latex": "[A](t) = [A]_0\\,e^{k[S]_0 t}", "note": "Exponential growth while the substrate pool is in excess and constant."},
+        {"for": "t", "latex": "t = \\frac{\\ln\\!\\left([A]/[A]_0\\right)}{k[S]_0}", "note": "Time to grow from the initial chain concentration to a target."},
+        {"for": "t_{1/2}", "latex": "t_{1/2} = \\frac{\\ln 2}{k[S]_0}", "note": "Doubling time of the chain; k[S] has units of s^-1."}
+      ],
+      "assumptions": [
+        "Substrate is in large excess over the chain, so [S] stays constant and the reaction is pseudo-first order in A.",
+        "The reverse reaction is negligible; the product chain is not turned back into substrate.",
+        "k is constant at the stated temperature, pH and ionic strength, with no product inhibition.",
+        "One replicating system is considered, so the slide's competition for resources is set aside, and substrate is continuously resupplied."
+      ],
+      "workedExample": {
+        "question": "A self-replicating RNA-like chain follows A + S -> 2A with k = 0.50 L/(mol·s) and a constant monomer pool [S] = 1.0 mM. Starting from [A] = 1.0 µM, how long does it take to reach 1.0 mM, and what is the doubling time?",
+        "steps": [
+          "k[S] = 0.50 L/(mol·s) × 1.0e-3 mol/L = 5.0e-4 s^-1.",
+          "t = ln([A]/[A]_0)/(k[S]) = ln(1.0e-3/1.0e-6)/(5.0e-4 s^-1) = ln(1000)/(5.0e-4) = 6.91/(5.0e-4) = 1.38e4 s.",
+          "In minutes: 1.38e4 s / 60 = 230 min = 3.8 h.",
+          "t_1/2 = ln2/(5.0e-4 s^-1) = 0.693/(5.0e-4) = 1.39e3 s = 23 min; 10 doublings × 23 min = 230 min, which matches."
+        ],
+        "answer": "Time to 1.0 mM = 1.4e4 s (about 230 min, 3.8 h); doubling time = 1.4e3 s (about 23 min)."
+      },
+      "commonMistakes": [
+        "Writing autocatalysis like normal catalysis (S -> P1 + P2); the product must appear on the left as the catalyst, or the rate cannot grow.",
+        "Using d[A]/dt = k[A] and dropping the substrate; Prøss's point is that growth depends on how well the system uses available resources.",
+        "Forgetting that k[S] has units of s^-1, so the time comes out in seconds.",
+        "Counting phosphate centres as monomers on slide 52: each precursor unit carries two phosphate centres, so the four-phosphate product chain is two units."
+      ],
+      "topicIds": ["origin-of-life"]
+    }
+  ]
+}

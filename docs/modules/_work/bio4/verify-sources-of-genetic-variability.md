@@ -1,0 +1,41 @@
+# sources-of-genetic-variability — verification
+
+## Errors
+
+1. **examples-sources-of-genetic-variability.json — `bio4-e-sources-of-genetic-variability-1`, mutant (d)** (step 5, `answer`, `verification`): chain length is wrong. WT = 10 residues, TAA stop at bases 28–30. With base 28 T→C the stop codon becomes CAA = **Gln**, so the chain continues: Gln, Trp (TGG), Leu (CTT), Asp (GAT), Ser (AGC) = 5 added residues, then TAA at bases 43–45 stops it. Correct length = **15 residues** (Met-Lys-Ala-Phe-Pro-Gly-Lys-Arg-Thr-Gln-Trp-Leu-Asp-Ser), not 14. The step text "adds four residues" and "10 + 4 = 14" omit the Gln now coded by the mutated stop codon; `verification` "(14 > 10)" is likewise wrong. The parallel item `practice-…-2` (d) counts the mutated stop correctly (11 + 3 = 14), so the two files contradict each other.
+
+2. **formulas-sources-of-genetic-variability.json — `bio4-f-sources-of-genetic-variability-gwas-z-test`, `commonMistakes[0]`**: "Using Φ(|Z|) instead of 2Φ(-|Z|): that is the one-sided probability and halves the p-value." Wrong on both counts. Φ(|Z|) is the upper-tail probability (probability of a value at least as large as the observed one) — at |Z| = 3 it is 0.99865, which would give a Manhattan height of 0.001, not half the p-value. The one-sided p-value is Φ(-|Z|) = P/2, and halving the p-value *raises* the height by log10 2 = 0.30. Correct statement: "Φ(|Z|) is not the p-value at all; the one-sided p-value is Φ(-|Z|), which is half of 2Φ(-|Z|)."
+
+3. **examples-sources-of-genetic-variability.json — `bio4-e-sources-of-genetic-variability-2`, `commonMistakes[0]`**: same error as (2), and adds "raises the plotted height by log10 2 = 0.30". That +0.30 belongs to using Φ(-|Z|); using Φ(|Z|) (= 0.99865 at Z = 3.50) collapses the peak to height ≈ 0.001 instead of 3.33. A student told to use Φ(|Z|) will draw the peak at the bottom of the plot.
+
+4. **theory-sources-of-genetic-variability.json — heritability equation caption**: "GWAS for height recovers only 10 % of V_G". The slide (s-06 p-35) says 180 genes account for **10 % of variance** (i.e. of V_P), not 10 % of V_G; with h² ≈ 0.6–0.8 the two differ by ~1/0.6 ≈ 1.7×. Also contradicts `practice-…-4` (b), which uses the slide's 10 % as a share of V_P (0.40 cm² of 4.0 cm²). Correct: "recovers only 10 % of V_P (of the variance in height)".
+
+5. **practice-sources-of-genetic-variability.json — `bio4-q-sources-of-genetic-variability-4`, `answer` and `solutionSteps` (c)**: "cannot cover a gap of **0.50 cm^2**" / "fill a gap of 0.50 cm^2". 0.50 is a dimensionless fraction of V_P; the gap in variance units is 0.50 × 4.0 cm² = **2.0 cm²**. As written the unit is wrong (a fraction of a variance given as a variance).
+
+6. **formulas-sources-of-genetic-variability.json — `…-gwas-z-test`, `variables` (minor, units)**: β̂ and SE(β̂) are given unit "1", but they carry the trait's unit (cm in the card's own worked example); only Z = β̂/SE(β̂) is dimensionless. Should read e.g. "cm (trait unit)" for β̂ and SE(β̂).
+
+7. **theory-sources-of-genetic-variability.json — recombination paragraph (minor, vs source)**: "(C) four cells, two recombinant and two parental". s-06 p-32 draws four cells, but one of them is a tangled red/blue chromosome pair, not a clean parental chromosome; "two recombinant and two parental" is an inference beyond what the slide shows.
+
+8. **theory-sources-of-genetic-variability.json — GWAS step (A) (minor, vs source)**: "a polymorphic base T". s-06 p-34 notes that in panel (A) only the lower haplotype's `T` is legible and the upper pair's base letters are not, so T cannot be confirmed as the polymorphic base.
+
+## Checks passed
+
+- Example 1 sequence: 45 bases, 15 codons, WT Met-Lys-Ala-Phe-Pro-Gly-Lys-Arg-Thr + stop at codon 10 = 10 residues. (a) base 9 = 3rd base of codon 3, GCT→GCC, silent, 10 residues. (b) base 11 = 2nd base of codon 4, TTT→TAT Phe→Tyr, missense, 10 residues. (c) base 16 = 1st base of codon 6, GGA→TGA, nonsense, 5 residues. (e) G inserted after base 27 → CGT ACT **G**TAA TGG… read as GTA(Val) ATG(Met) GCT(Ala) TGA(stop) = 9 + 3 = 12 residues. Transition/transversion labels correct in every case.
+- Practice 2 sequence: 45 bases, WT Met-Pro-Gly-Ser-Lys-Ala-Ile-Trp-Thr-Asn-Lys + stop at codon 12 = 11 residues. (a) base 9 GGT→GGC silent 11; (b) base 21 ATC→ATG Ile→Met missense 11; (c) base 24 TGG→TAG nonsense 7 residues (Met-Pro-Gly-Ser-Lys-Ala-Ile); (d) base 34 TGA→CGA Stop→Arg, then CCC(Pro), GGT(Gly), TAA stop at 43–45 = 11 + 3 = **14** (correct here); (e) C inserted after base 27 → ACT **C**AAT… read CAA(Gln) TAA(stop) = 9 + 1 = 10 residues.
+- Formula card 1 worked example: 0.18/0.06 = 3.0; 2Φ(-3) = 2 × 0.00135 = 0.0027; -log10(0.0027) = 2.57; genome-wide line height 7.3 (m = 10⁶, α = 0.05) consistent with card 2.
+- Formula card 2 worked example: 0.05/10⁶ = 5 × 10⁻⁸; -log10(5e-8) = 8 - 0.70 = 7.30; 10⁻⁵·⁵ = 3.16 × 10⁻⁶ > 5 × 10⁻⁸ → not genome-wide significant.
+- Formula card 3 worked example: 1.2e-3 + 1.8e-3 = 3.0e-3 m² = V_P; h² = 1.2/3.0 = 0.40; 0.30 × V_G = 3.6e-4 m² = 12 % of V_P; missing 0.40 - 0.12 = 0.28 of V_P. Units m² cancel correctly.
+- Example 2: P_thr = 0.05/2.4e6 = 2.08 × 10⁻⁸, height 8 - 0.318 = 7.68; rs7412 Z = 1.12/0.32 = 3.50, P = 4.66 × 10⁻⁴, height 3.33; rs18003 Z = 1.26/0.18 = 7.00, P = 2.56 × 10⁻¹², height 11.59; only rs18003 clears 7.68; N_FP = 10⁻⁴ × 2.4e6 = 240; looseness 10⁻⁴/2.08e-8 = 4800; m = 0.05/10⁻⁴ = 500. Height round-trips 10⁻³·³³ = 4.68e-4 and 10⁻¹¹·⁵⁹ = 2.57e-12 confirm.
+- Example 3: V_G + V_E = 16 + 9 = 25.0 g² = V_P; h² = 16/25 = 0.64; V_GWAS = 0.20 × 16 = 3.2 g² = 12.8 % of V_P; missing 0.512 of V_P = 80 % of V_G; V_P' = 19.0 g², h²' = 16/19 = 0.842; σ = √25.0 g² = 5.0 g; CV = 5.0/30 = 0.167. Units multiply out (g² → g, g cancels in CV).
+- Practice 3: P_thr = 0.05/8e5 = 6.25 × 10⁻⁸, height 8 - 0.796 = 7.20; rs5001 Z = 3.00, P = 2.70 × 10⁻³, height 2.57; rs9002 Z = 8.00, P = 1.24 × 10⁻¹⁵, height 14.91; N_FP = 8; looseness 160; m = 5,000.
+- Practice 4: 2.4 + 1.6 = 4.0 cm² = V_P; h² = 0.60; 0.40/2.4 = 16.7 % of V_G; 0.40/4.0 = 10 % of V_P; missing 0.50 of V_P = 0.50/0.60 = 83 % of V_G.
+- Slide claims checked against s-04/s-06 and supported: three processes and their quoted definitions (p-21); the six mutation cases with positions 12/14/1/18 and insertion between bases 6–7, Val for Ala, Tyr at position 8 (p-22); deamination C→T, mutagens (p-23); UV < 280 nm, ~5 × 10¹⁰ ¹⁴C decays (p-24); crossing-over stages (p-32); tree-of-life PLASTID/MITOCHONDRIAL lines (p-32); Crisp et al. Genes 2015;6(1):152–163, 40 animal genomes, ">100 genes", blog rendering "145 or 16" (p-33); Manhattan plot with chr15/IGF1 and the red 10⁻⁴ line, SNP 1 (G/T), SNP 2 (T/G), SNP 3 (G/C), flanking sequences GTCACA/ACACATG and CAGTGT/TGTGTAC (p-34); 180 genes/10 %, 10 % Crohn's, 5 % T2D, ~700 common variants, 83 coding variants MAF < 1 %, 18,731 UK Biobank, ~70 genes, intelligence chart log10(P) 10–50 across chr 1–22 and X with peaks at chr2/chr6 (p-35); globin tree 150 mya duplication, 287, 81, 100, 30, 9, 11 mya; 21,000 genes vs 19,000 pseudogenes; RPL21 on 23 chromosomes with one functional copy (p-31).
+- Theory's own arithmetic: 10⁻⁴ → height 4; m = 10⁶ → α/m = 5 × 10⁻⁸; 10⁻⁴ × 10⁶ = ~100 false positives. All correct.
+
+## Not verifiable
+
+- Whether "two recombinant and two parental" (item 7) and the SNP base being T (item 8) match the slide: s-06 records panel (A)'s upper haplotype base and the C-panel cell contents as drawings, not text; the drawings support the reading taken but do not print it.
+- "99 % of all species that ever lived are extinct" and "two loci on one chromosome recombine at most 50 % of the time": standard biology but absent from s-04/s-06, so they cannot be checked against the survey notes (not attributed to a slide).
+- Pie-chart allele frequencies in GWAS panel (B) are not printed, so no frequency claim could be checked (none is made).
+- Whether the 83 rare coding variants could numerically close the heritability gap: the slides give no per-variant effect sizes, so only the qualitative answer is checkable.
+- The "145 or 16 genes" digits on the blog screenshot are illegible in the render (s-06 flags a possible "1,456"); the theory correctly quotes them as a rendering rather than a fact.

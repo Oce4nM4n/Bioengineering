@@ -1,0 +1,74 @@
+{
+  "examples": [
+    {
+      "id": "bio5-e-antibiotics-and-resistance-1",
+      "category": "Log reduction and kill kinetics",
+      "title": "Log reduction from a kill curve",
+      "difficulty": "medium",
+      "prompt": "A Staphylococcus aureus culture holds 3.2 x 10^7 CFU/mL at t = 0; after 4 h the count is 4.0 x 10^3 CFU/mL. (a) How many log reductions has the drug made? (b) What fraction survived? (c) What is the killing rate constant k? (d) At the same k, how long after t = 0 is a 5.0 log reduction reached?",
+      "given": ["N_0 = 3.2 x 10^7 CFU/mL", "N(4 h) = 4.0 x 10^3 CFU/mL", "t = 4 h; target R = 5.0 logs"],
+      "recognise": "Two CFU counts plus a time, and words like log reduction or fold kill.",
+      "concepts": ["first-order exponential killing", "log reduction = log10 of the fold kill"],
+      "steps": [
+        {"text": "Fold kill from the two counts, then take log10.", "math": "\\frac{N_0}{N(t)} = \\frac{3.2\\times 10^{7}}{4.0\\times 10^{3}} = 8.0\\times 10^{3},\\quad R = \\log_{10}\\left(8.0\\times 10^{3}\\right) = 0.903 + 3 = 3.90"},
+        {"text": "Survivors are the reciprocal of the fold kill.", "math": "\\frac{N(t)}{N_0} = \\frac{4.0\\times 10^{3}}{3.2\\times 10^{7}} = 1.25\\times 10^{-4}"},
+        {"text": "R = k t, so k = R/t; keep digits for (d).", "math": "k = \\frac{3.903}{4\\,\\mathrm{h}} = 0.976\\,\\mathrm{h}^{-1} \\approx 0.98\\,\\mathrm{h}^{-1}"},
+        {"text": "Invert R = k t for the time giving 5.0 logs.", "math": "t = \\frac{5.0}{0.976\\,\\mathrm{h}^{-1}} = 5.12\\,\\mathrm{h}"}
+      ],
+      "answer": "R = 3.90 logs (8000-fold kill); survivors 1.25 x 10^-4 (0.0125 %); k = 0.98 h^-1; 5.0 logs at 5.12 h from t = 0, i.e. 1.12 h more.",
+      "units": "logs (dimensionless); k in h^-1; time in h",
+      "verification": ["Units cancel: CFU/mL divides out, so R is dimensionless and k (h^-1) x t (h) gives logs.", "Back-substitute: 3.2 x 10^7 x 10^(-0.976 x 4) = 4.0 x 10^3 CFU/mL, the measured count."],
+      "commonMistakes": ["Quoting the fold change (8000-fold) instead of R = 3.90.", "Subtracting raw CFU numbers; subtract logs instead: 7.505 - 3.602 = 3.90."],
+      "alternatives": ["R from the log10 counts: 7.505 - 3.602 = 3.90, the same fold kill."],
+      "topicIds": ["antibiotics-and-resistance"],
+      "formulaIds": ["bio5-f-antibiotics-and-resistance-log-reduction"]
+    },
+    {
+      "id": "bio5-e-antibiotics-and-resistance-2",
+      "category": "Resistance lag from a launch timeline",
+      "title": "Signed resistance lags for five classes",
+      "difficulty": "easy",
+      "prompt": "A hospital group is choosing which new antibiotic classes to buy. The supplier lists, for five classes, the commercialisation year and the year the first resistant isolate was reported: A 1961/1966, B 1974/1974, C 1989/1997, D 1996/1994, E 2011/2012. (a) Give the signed lag from launch to first reported resistance for each class. (b) Which classes were already compromised at launch? (c) What are the mean and median lag over the five classes? (d) Using the mean lag, in what year would a class commercialised in 2030 be expected to show reported resistance?",
+      "given": ["launch years: A 1961, B 1974, C 1989, D 1996, E 2011", "first reported resistance: A 1966, B 1974, C 1997, D 1994, E 2012", "prospective launch year 2030"],
+      "recognise": "A launch year and a first-resistance year per class, and words like lag, years to resistance.",
+      "concepts": ["lag = t_res - t_launch, signed", "negative lag means resistance predates the drug"],
+      "steps": [
+        {"text": "Lag = first resistance year minus launch year.", "math": "\\Delta t = t_{\\mathrm{res}} - t_{\\mathrm{launch}}"},
+        {"text": "Apply per class, keeping the sign.", "math": "A: 1966-1961 = +5,\\; B: 1974-1974 = 0,\\; C: 1997-1989 = +8,\\; D: 1994-1996 = -2,\\; E: 2012-2011 = +1\\,\\mathrm{yr}"},
+        {"text": "Lag zero or less: already resistant at launch.", "math": "\\Delta t \\le 0 \\Rightarrow \\text{classes B and D}"},
+        {"text": "Mean, then median of the sorted lags.", "math": "\\overline{\\Delta t} = \\frac{5 + 0 + 8 - 2 + 1}{5} = 2.4\\,\\mathrm{yr},\\qquad \\text{sorted } -2,\\;0,\\;1,\\;5,\\;8 \\Rightarrow \\text{median} = 1\\,\\mathrm{yr}"},
+        {"text": "Project the resistance year from the launch year.", "math": "t_{\\mathrm{res}} = 2030 + 2.4 = 2032.4 \\approx 2032"}
+      ],
+      "answer": "Lags: A +5 yr, B 0 yr, C +8 yr, D -2 yr, E +1 yr. Compromised at launch: B and D (2 of 5). Mean 2.4 yr, median 1 yr. A class launched in 2030 should show first reported resistance around 2032.",
+      "units": "years; calendar year for the projection",
+      "verification": ["Sign check: D was launched in 1996 but resistance was reported in 1994, so its lag must be negative.", "Mean (2.4 yr) above median (1 yr) is what one long lag (+8 yr, class C) does to a right-skewed spread."],
+      "commonMistakes": ["Taking absolute values and losing the classes already compromised at launch.", "Averaging only the positive lags, which inflates the mean and the projection year."],
+      "alternatives": ["Median-based planning: 2030 + 1 yr = 2031, expect resistance within a year of launch."],
+      "topicIds": ["antibiotics-and-resistance"],
+      "formulaIds": ["bio5-f-antibiotics-and-resistance-resistance-lag"]
+    },
+    {
+      "id": "bio5-e-antibiotics-and-resistance-3",
+      "category": "Polyketide chain carbon balance",
+      "title": "Carbon budget of a minimal PKS",
+      "difficulty": "hard",
+      "prompt": "A minimal type I polyketide synthase is built: the AT domain of Module 1 loads an acetyl-CoA starter (2 carbons); Modules 2, 3 and 4 each load one malonyl-CoA extender (3 carbons each) and condense it once with their KS domain; TE releases the chain. (a) How many carbons does the chain contain? (b) How many mol CO2 and mol CoA-SH are released per mol product? (c) Of the 11 carbons loaded, how many are lost as CO2 and what fraction stays in the chain? (d) If Module 3 is deleted, how do chain length and CO2 output change?",
+      "given": ["starter acetyl-CoA = 2 carbons", "extender malonyl-CoA = 3 carbons each", "3 extender-loaded modules (2, 3, 4), one condensation each; each condensation releases 1 CO2 and 1 CoA-SH and adds 2 carbons"],
+      "recognise": "AT/KS/ACP/TE modules, a starter and an extender, decarboxylative Claisen, CO2 released.",
+      "concepts": ["one condensation adds two carbons and expels the carboxyl carbon as CO2", "loaded carbons = chain carbons + CO2 carbons"],
+      "steps": [
+        {"text": "Chain carbons = starter + two per condensation.", "math": "n = n_{\\mathrm{starter}} + 2\\,n_{\\mathrm{ext}} = 2 + 2\\times 3 = 8\\,\\mathrm{C}"},
+        {"text": "One CO2 and one CoA-SH per condensation.", "math": "n_{\\mathrm{CO_2}} = n_{\\mathrm{CoA{-}SH}} = n_{\\mathrm{ext}} = 3\\,\\mathrm{mol}\\;\\text{per mol product}"},
+        {"text": "Split the loaded carbon: chain vs CO2.", "math": "\\text{retained} = \\frac{8}{11} = 0.73 = 73\\%,\\quad \\text{lost as }\\mathrm{CO_2} = \\frac{3}{11} = 0.27 = 27\\%"},
+        {"text": "Deleting Module 3 removes one condensation.", "math": "n_{\\mathrm{del}} = 2 + 2\\times 2 = 6\\,\\mathrm{C},\\qquad n_{\\mathrm{CO_2}} = 2\\,\\mathrm{mol}\\ \\text{per mol product}"}
+      ],
+      "answer": "(a) 8-carbon chain; (b) 3 mol CO2 and 3 mol CoA-SH per mol product; (c) 3 of the 11 loaded carbons leave as CO2, 73 % stay in the chain; (d) after deleting Module 3: 6-carbon chain and 2 mol CO2 per mol product.",
+      "units": "carbons per molecule; mol CO2 and mol CoA-SH per mol product; fractions dimensionless",
+      "verification": ["Carbon balance closes: 11 loaded carbons = 8 in the chain + 3 in CO2, so nothing is created or lost.", "Deleting one module shortens the chain by exactly 2 C (8 -> 6) and drops CO2 by one, matching the KS condensation on the slide."],
+      "commonMistakes": ["Counting all three extender carbons in the chain and forgetting the CO2 (11 C instead of 8 C).", "Treating the starter module as an extender load, which adds a spurious CO2."],
+      "alternatives": ["Work backwards: loaded 11 carbons minus 3 CO2 carbons leaves 8 C in the chain."],
+      "topicIds": ["antibiotics-and-resistance"],
+      "formulaIds": ["bio5-f-antibiotics-and-resistance-ks-condensation"]
+    }
+  ]
+}

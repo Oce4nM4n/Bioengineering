@@ -26,7 +26,7 @@
   </a>
   <nav class="nav-group" aria-label="Module sections">
     <div class="nav-group-title">BIO6</div>
-    <a class="nav-link" href="index.html"><span class="nav-dot"></span>Overview</a><a class="nav-link" href="theory.html"><span class="nav-dot"></span>Theory</a><a class="nav-link" href="formulas.html"><span class="nav-dot"></span>Formulas</a><a class="nav-link" href="examples.html" aria-current="page"><span class="nav-dot"></span>Worked examples</a><a class="nav-link" href="calculators.html"><span class="nav-dot"></span>Calculators</a><a class="nav-link" href="simulations.html"><span class="nav-dot"></span>Simulations</a><a class="nav-link" href="exam.html"><span class="nav-dot"></span>Exam prep</a>
+    <a class="nav-link" href="index.html"><span class="nav-dot"></span>Overview</a><a class="nav-link" href="theory.html"><span class="nav-dot"></span>Theory</a><a class="nav-link" href="formulas.html"><span class="nav-dot"></span>Formulas</a><a class="nav-link" href="examples.html" aria-current="page"><span class="nav-dot"></span>Worked examples</a><a class="nav-link" href="calculators.html"><span class="nav-dot"></span>Calculators</a><a class="nav-link" href="simulations.html"><span class="nav-dot"></span>Simulations</a><a class="nav-link" href="glossary.html"><span class="nav-dot"></span>Glossary</a><a class="nav-link" href="tables.html"><span class="nav-dot"></span>Quick facts &amp; tables</a><a class="nav-link" href="exam.html"><span class="nav-dot"></span>Exam prep</a>
   </nav>
   <nav class="nav-group" aria-label="Search">
     <a class="nav-link" href="../search.html"><span class="nav-dot"></span>Search everything</a>
@@ -318,7 +318,7 @@ h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">â€‹</span
       <p>x_3 = 1.569 dimensionless; squared loss L = 0.0225 dimensionless^2; clean-pixel estimate x_0_hat = 1.572, i.e. 0.072 above the true x_0 = 1.500</p>
       <p class="xsmall muted">dimensionless (unit-variance scaled pixel intensity)</p>
     </div>
-    <div class="formula-section-title">How to check the result</div><ul class="check-list"><li>The two weights partition the variance exactly: 0.90120^2 + 0.43341^2 = 0.81216 + 0.18784 = 1.00000, so nothing is left over between signal and noise.</li><li>Back-substitution: rebuilding x_3 from the step-5 estimate and the TRUE noise, sqrt(0.81216) x 1.57214 + sqrt(0.18784) x 0.5 = 1.41681 + 0.21670 = 1.56850, reproduces the value from step 3.</li><li>Signal-to-noise ratio at level 3 is bar alpha/(1-bar alpha) = 0.81216/0.18784 = 4.32, i.e. mostly signal with modest grain, as expected for an intermediate diffusion level.</li><li>Magnitude sanity: the noise contribution to the pixel is 0.2167, about 14 percent of the clean value 1.5 - the right order for a mid-level corruption of unit-variance data.</li></ul>
+    <div class="formula-section-title">How to check the result</div><ul class="check-list"><li>The two weights partition the variance exactly: 0.90120^2 + 0.43341^2 = 0.81216 + 0.18784 = 1.00000, so nothing is left over between signal and noise.</li><li>Back-substitution: rebuilding x_3 from the step-5 estimate and the PREDICTED noise, sqrt(0.81216) x 1.57214 + sqrt(0.18784) x 0.35 = 1.41681 + 0.15169 = 1.56850, reproduces the value from step 3.</li><li>Signal-to-noise ratio at level 3 is bar alpha/(1-bar alpha) = 0.81216/0.18784 = 4.32, i.e. mostly signal with modest grain, as expected for an intermediate diffusion level.</li><li>Magnitude sanity: the noise contribution to the pixel is 0.2167, about 14 percent of the clean value 1.5 - the right order for a mid-level corruption of unit-variance data.</li></ul>
     <div class="callout callout-mistake"><div class="callout-title">Common mistakes</div><ul><li>Using the single-step factor alpha_t = 1 - beta_t instead of the cumulative sqrt(bar alpha_t); at large t the signal must vanish, which only the cumulative product reproduces.</li><li>Building bar alpha as a product of alpha_s rather than of (1 - beta_s), or taking the square root before multiplying instead of after.</li><li>Reading the network output as the predicted image x_0; it predicts the added noise, so the loss is a noise-space MSE.</li></ul></div>
     <div class="formula-section-title">Alternative approaches</div><ul><li>Factor the closed form so the signal-to-noise ratio shows up inside the bracket: x_3 = sqrt(bar alpha_3)[x_0 + sqrt((1-bar alpha_3)/bar alpha_3) epsilon] = 0.90120[1.5 + 0.48092 x 0.5] = 1.56850.</li><li>Work in pixel space instead: the noise-space error maps to a pixel error of sqrt((1-bar alpha_3)/bar alpha_3) times the noise error, giving 0.07214 directly without recomputing x_3.</li></ul>
     <div class="topic-card-links"><a href="formulas.html#bio6-f-diffusion-and-generative-models-forward-diffusion">Forward diffusion and the noise-prediction training loss</a> <a href="theory.html#topic-diffusion-and-generative-models">Denoising diffusion and generative design</a></div>
@@ -1270,6 +1270,16 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">â€
 <script src="../assets/js/modules/bio6-calculators/02-squares-fit-calculator.js"></script>
 <script src="../assets/js/modules/bio6-calculators/03-attention-calculator.js"></script>
 <script src="../assets/js/modules/bio6-calculators/04-structure_score-calculator.js"></script>
+<script src="../assets/js/modules/bio6-calculators/05-soft-margin-svm-calculator.js"></script>
+<script src="../assets/js/modules/bio6-calculators/06-training-loss-calculator.js"></script>
+<script src="../assets/js/modules/bio6-calculators/07-early-stopping-gap-calculator.js"></script>
+<script src="../assets/js/modules/bio6-calculators/08-mlp-forward-pass-calculator.js"></script>
+<script src="../assets/js/modules/bio6-calculators/09-cnn-convolution-calculator.js"></script>
+<script src="../assets/js/modules/bio6-calculators/10-standard-error-scaling-calculator.js"></script>
+<script src="../assets/js/modules/bio6-calculators/11-multi-head-attention-calculator.js"></script>
+<script src="../assets/js/modules/bio6-calculators/12-circuit-success-probability-calculator.js"></script>
+<script src="../assets/js/modules/bio6-calculators/13-forward-diffusion-calculator.js"></script>
+<script src="../assets/js/modules/bio6-calculators/14-reverse-diffusion-step-calculator.js"></script>
 <script src="../assets/js/modules/bio6-sims/01-lab-sim.js"></script>
 <script src="../assets/js/modules/bio6-sims/02-diffusion-denoising-sim.js"></script>
 <script src="../assets/js/modules/bio6-sims/03-circuit-sim.js"></script>

@@ -1,0 +1,190 @@
+{
+  "examples": [
+    {
+      "id": "bio4-e-molecular-phylogenetics-1",
+      "category": "global sequence alignment",
+      "title": "Scoring a global alignment of two short rRNA fragments",
+      "difficulty": "medium",
+      "prompt": "Two short fragments of 16S rRNA are to be aligned globally with the Needleman-Wunsch scoring scheme: match +1, mismatch -1, gap -1, all in score points. The top sequence, read along the columns, is G C A T U (5 residues); the left sequence, read down the rows, is G C A T (4 residues). (a) What is the score of the best global alignment? (b) Write the aligned strings obtained by traceback from the final cell. (c) What is the value of the largest single cell in the matrix, and why is it not the answer to (a)?",
+      "given": [
+        "Top sequence (columns of the matrix): G C A T U, 5 residues",
+        "Left sequence (rows of the matrix): G C A T, 4 residues",
+        "Substitution score s: +1 for identical residues, -1 for mismatches (score points)",
+        "Gap penalty g = -1 per gap column (score points)"
+      ],
+      "recognise": "Two sequences plus a match/mismatch/gap scoring scheme and a request for the best alignment or its score is Needleman-Wunsch: fill a score matrix and read the bottom-right cell, not the largest cell.",
+      "concepts": [
+        "Dynamic programming over aligned prefixes",
+        "Every global alignment ends with a diagonal, up or left step, so three predecessors suffice",
+        "The aligned strings come from traceback, not from the forward pass",
+        "Global score (bottom-right cell) differs from the local optimum (largest cell)"
+      ],
+      "steps": [
+        {
+          "text": "Seed the edges. With nothing aligned the score is 0; aligning one residue to nothing costs one gap, so each edge cell falls by 1 per residue.",
+          "math": "S_{00}=0,\\quad S_{i0}=-i,\\quad S_{0j}=-j"
+        },
+        {
+          "text": "Fill the interior with the recurrence: diagonal = align the two residues, up = left residue against a gap, left = top residue against a gap. First row (left residue G).",
+          "math": "S_{ij}=\\max\\{S_{i-1,j-1}+s(a_i,b_j),\\ S_{i-1,j}+g,\\ S_{i,j-1}+g\\};\\quad S_{11}=1,\\ S_{12}=0,\\ S_{13}=-1,\\ S_{14}=-2,\\ S_{15}=-3"
+        },
+        {
+          "text": "Continue with left residues C and A. Each cell is the best of three predecessor cells plus the cost of the last step.",
+          "math": "S_{21}=0,\\ S_{22}=2,\\ S_{23}=1,\\ S_{24}=0,\\ S_{25}=-1;\\quad S_{31}=-1,\\ S_{32}=1,\\ S_{33}=3,\\ S_{34}=2,\\ S_{35}=1"
+        },
+        {
+          "text": "Fill the last row (left residue T). The bottom-right cell is the global score, because a global alignment must consume both sequences end to end.",
+          "math": "S_{41}=-2,\\ S_{42}=0,\\ S_{43}=2,\\ S_{44}=4,\\ S_{45}=\\max\\{S_{34}+s(T,U),\\ S_{35}+g,\\ S_{44}+g\\}=\\max\\{2-1,\\ 1-1,\\ 4-1\\}=3"
+        },
+        {
+          "text": "Traceback from the final cell: at (4,5) the best predecessor is the left neighbour, so U is paired with a gap; every further step is diagonal, pairing G with G, C with C, A with A and T with T.",
+          "math": "(4,5)\\xrightarrow{\\text{left}}(4,4)\\xrightarrow{\\text{diag}}(3,3)\\xrightarrow{\\text{diag}}(2,2)\\xrightarrow{\\text{diag}}(1,1)\\xrightarrow{\\text{diag}}(0,0)"
+        },
+        {
+          "text": "Count the alignment directly: four matched columns contribute +4, the single gap column contributes -1.",
+          "math": "4\\times(+1)+1\\times(-1)=3"
+        }
+      ],
+      "answer": "(a) Best global alignment score = 3 score points. (b) Aligned strings: GCATU (top) and GCAT- (left, trailing gap), i.e. 4 matches and 1 gap. (c) The largest single cell is 4 (at S44); that is the best local alignment, not the global score, which is the bottom-right cell S45 = 3.",
+      "units": "score points (dimensionless)",
+      "verification": [
+        "Back-substitution: the traceback path gives 4 matched columns (+4) and one gap column (-1), total +3 = S45, the bottom-right cell.",
+        "Upper bound: any global alignment of a 5-residue against a 4-residue sequence needs at least one gap column, so at most 4 matches are possible and the best conceivable score is 4x(+1)+1x(-1) = 3; the matrix attains it, so 3 is optimal.",
+        "Unit check: score points are a dimensionless count of +1/-1 steps, so the score cannot carry a length unit; the 4 and 1 count columns, not residues per site."
+      ],
+      "commonMistakes": [
+        "Reading the largest cell (4 at S44) as the global score: that is the best local alignment; the global score is the bottom-right cell, since a global alignment must run end to end.",
+        "Setting the first row and column to 0 instead of to -j and -i: the matrix then rewards leaving residues unaligned and the score comes out too high.",
+        "Taking the aligned strings from the forward pass instead of the traceback, and assuming the alignment is unique: a different scoring scheme can give a different, equally defensible alignment."
+      ],
+      "alternatives": [
+        "Enumerate the five possible gap positions by hand: left GCAT- against top GCATU scores 4x(+1)+1x(-1) = +3, while gap positions before G, between G-C, C-A and A-T score -5, -3, -1 and +1, so the maximum is again 3."
+      ],
+      "topicIds": ["molecular-phylogenetics"],
+      "formulaIds": ["bio4-f-molecular-phylogenetics-needleman-wunsch"]
+    },
+    {
+      "id": "bio4-e-molecular-phylogenetics-2",
+      "category": "molecular clock calibration and dating",
+      "title": "Calibrating a new protein clock and dating a deep split",
+      "difficulty": "medium",
+      "prompt": "Protein P, a deeply conserved enzyme, is used as a molecular clock. Two lineages whose divergence is independently dated to 800 Myr show 32 % amino-acid difference in protein P. (a) What is the clock rate k for protein P, in % amino-acid change per Myr? (b) Two other lineages differ by 120 % in protein P; when did they diverge, in Myr before present? (c) If the same 120 % difference were read on a cytochrome c calibration line instead, whose rate is 0.05 % per Myr, what date would be obtained and how wrong would it be?",
+      "given": [
+        "Calibration point: divergence time t = 800 Myr (Myr = million years before present)",
+        "Observed amino-acid change at that point: c = 32 %",
+        "Second pair: observed amino-acid change c = 120 %",
+        "Cytochrome c rate for comparison: k = 0.05 % per Myr",
+        "Clock model: c = k t, with change measured from the divergence itself"
+      ],
+      "recognise": "A dated divergence plus an observed % change asking for a rate, or a rate plus a % change asking for a date, is the molecular clock c = k t; every part needs the rate of the protein actually being compared.",
+      "concepts": [
+        "Neutral positions accumulate substitutions at a roughly constant rate, so change is linear in time",
+        "One clock per protein: the rate belongs to the protein being compared",
+        "% amino-acid change can exceed 100 % because one position can be substituted more than once",
+        "Saturation makes observed change under-estimate the true number of substitutions over long times"
+      ],
+      "steps": [
+        {
+          "text": "The calibration line must pass through the origin, because zero change means zero time since divergence. Use the dated pair to get the slope, which is the clock rate.",
+          "math": "k=\\frac{c}{t}=\\frac{32\\ \\%}{800\\ \\mathrm{Myr}}=0.040\\ \\%/\\mathrm{Myr}"
+        },
+        {
+          "text": "Date the second pair by inverting the same relation with protein P's own rate; the rate is per protein, so keep k from step 1.",
+          "math": "t=\\frac{c}{k}=\\frac{120\\ \\%}{0.040\\ \\%/\\mathrm{Myr}}=3000\\ \\mathrm{Myr}"
+        },
+        {
+          "text": "The change above 100 % is not an error: a position can be substituted more than once, so the percentage of changed residues may exceed 100 %.",
+          "math": "c=120\\ \\%>100\\ \\%\\ \\Rightarrow\\ \\text{repeated substitutions at one position}"
+        },
+        {
+          "text": "Reading the same 120 % on the cytochrome c line uses the wrong slope. The date comes out too young because cytochrome c is the slower clock.",
+          "math": "t_{\\mathrm{wrong}}=\\frac{120\\ \\%}{0.05\\ \\%/\\mathrm{Myr}}=2400\\ \\mathrm{Myr},\\qquad \\Delta t=3000-2400=600\\ \\mathrm{Myr}"
+        }
+      ],
+      "answer": "(a) k = 0.040 % amino-acid change per Myr for protein P. (b) The second pair diverged 3000 Myr ago. (c) Using the cytochrome c rate gives 2400 Myr, which is 600 Myr too young, a 20 % underestimate of the true 3000 Myr.",
+      "units": "Myr (million years before present) for the dates; %/Myr for the rate",
+      "verification": [
+        "Back-substitution: 0.040 %/Myr x 800 Myr = 32 % and 0.040 %/Myr x 3000 Myr = 120 %, so one rate reproduces both observations.",
+        "The wrong date is self-consistent too: 0.05 %/Myr x 2400 Myr = 120 %, so the whole error lies in the assumed rate, not in the arithmetic.",
+        "Order-of-magnitude sanity: 3000 Myr is younger than LUCA at 4.2 Ga and older than the earliest eukaryotic fossils (ca. 1.8 Ga), so it is a deep prokaryote-level split rather than an impossible date.",
+        "Dimensional check: (%/Myr) x Myr = %, so the units cancel and leave the observed % change."
+      ],
+      "commonMistakes": [
+        "Using one universal rate for all proteins: the cytochrome c line gives 2400 Myr instead of 3000 Myr, a 20 % error that grows with the age of the split.",
+        "Treating 120 % as impossible: percentages above 100 % are legitimate for proteins because the same position can be substituted more than once.",
+        "Reporting the age of the calibration fossils: t is the time since the two lineages last shared a common ancestor, not the age of the fossil."
+      ],
+      "alternatives": [
+        "Plot % change against Myr: draw the line from the origin through (800 Myr, 32 %); the slope is 0.040 %/Myr, and reading 120 % off that line gives 3000 Myr."
+      ],
+      "topicIds": ["molecular-phylogenetics"],
+      "formulaIds": ["bio4-f-molecular-phylogenetics-molecular-clock"]
+    },
+    {
+      "id": "bio4-e-molecular-phylogenetics-3",
+      "category": "tree inference from a distance matrix, then dating the nodes",
+      "title": "Inferring a tree from rRNA distances and dating its nodes",
+      "difficulty": "hard",
+      "prompt": "Five rRNA sequences were aligned and their pairwise differences measured. The values are % difference: B1-B2 4 %, B1-B3 12 %, B2-B3 13 %, B1-A1 30 %, B2-A1 31 %, B3-A1 33 %, A1-E1 38 %, B1-E1 47 %, B2-E1 48 %, B3-E1 50 %. B1, B2 and B3 are bacterial, A1 archaeal and E1 eukaryotic. (a) Identify the most closely related pair, the outgroup and the resulting topology. (b) A calibration of this rRNA marker gives a rate of 0.02 % difference per Myr; date the B1-B2 split, the B3-versus-(B1,B2) split and the B1-E1 split in Myr before present. (c) Are these dates consistent with the topology?",
+      "given": [
+        "Pairwise rRNA % differences: B1-B2 4 %, B1-B3 12 %, B2-B3 13 %, B1-A1 30 %, B2-A1 31 %, B3-A1 33 %, A1-E1 38 %, B1-E1 47 %, B2-E1 48 %, B3-E1 50 %",
+        "Clock rate for this rRNA marker: k = 0.02 % difference per Myr",
+        "Taxa: B1, B2, B3 (Bacteria), A1 (Archaea), E1 (Eukarya)"
+      ],
+      "recognise": "A table of pairwise sequence differences between named taxa is a distance matrix: the smallest value is the most recent split, the taxon with the largest average distance to all others is the outgroup, and once a rate is available the same distances become dates via t = c/k.",
+      "concepts": [
+        "Smaller distance means a more recent common ancestor, so distances give a branching order",
+        "The outgroup is the taxon most distant on average from all the others",
+        "Branch lengths on a distance cladogram are not dates until a rate is supplied",
+        "A clock-calibrated tree is time-scaled: all tips sit at the present"
+      ],
+      "steps": [
+        {
+          "text": "Find the smallest distance: B1-B2 at 4 % is the closest pair, so B1 and B2 are sisters and their common ancestor is the most recent node in the tree.",
+          "math": "d_{\\min}=d(B1,B2)=4\\ \\%,\\quad d(B1,B3)=12\\ \\%,\\quad d(B2,B3)=13\\ \\%"
+        },
+        {
+          "text": "Find the outgroup by averaging each taxon's distance to all the others: E1 is the most distant on average, so the root lies on the branch leading to E1.",
+          "math": "\\bar{d}(E1)=\\frac{38+47+48+50}{4}=45.75\\ \\%>\\bar{d}(A1)=\\frac{30+31+33+38}{4}=33\\ \\%"
+        },
+        {
+          "text": "Join the next taxon to the group it is closest to: B3 is closest to B1, so B3 is sister to the (B1,B2) clade; A1 is closest to the bacterial group and E1 lies outside everything, so the tree is fully resolved.",
+          "math": "\\text{topology:}\\ (E1,(A1,((B1,B2),B3)))"
+        },
+        {
+          "text": "Convert distances into dates with the calibrated rate for this marker, t = c/k. The most recent node is dated by the B1-B2 distance itself.",
+          "math": "t(B1,B2)=\\frac{4\\ \\%}{0.02\\ \\%/\\mathrm{Myr}}=200\\ \\mathrm{Myr}"
+        },
+        {
+          "text": "Date the next node out: the B3-versus-(B1,B2) split is read from the B1-B3 distance.",
+          "math": "t(B3,(B1,B2))=\\frac{12\\ \\%}{0.02\\ \\%/\\mathrm{Myr}}=600\\ \\mathrm{Myr}"
+        },
+        {
+          "text": "Date the deepest split present in the data, B1 versus E1, which separates Bacteria from Eukarya; note that this is a split between two of the three domains, not LUCA itself.",
+          "math": "t(B1,E1)=\\frac{47\\ \\%}{0.02\\ \\%/\\mathrm{Myr}}=2350\\ \\mathrm{Myr}"
+        },
+        {
+          "text": "Test consistency: a rooted tree requires every deeper node to be older than the nodes nested inside it, and the Bacteria-Archaea node sits at 30 %, between the two.",
+          "math": "t(B1,A1)=\\frac{30\\ \\%}{0.02\\ \\%/\\mathrm{Myr}}=1500\\ \\mathrm{Myr}\\ \\Rightarrow\\ 200<600<1500<2350\\ \\mathrm{Myr}"
+        }
+      ],
+      "answer": "(a) B1 and B2 are the closest pair (4 %) and are sisters; E1 is the outgroup (mean distance 45.75 %); the topology is (E1,(A1,((B1,B2),B3))). (b) B1-B2 split 200 Myr ago, B3-versus-(B1,B2) split 600 Myr ago, Bacteria-Eukarya (B1-E1) split 2350 Myr ago. (c) Yes: the dates increase in the order the nesting requires, so they are consistent with the topology.",
+      "units": "Myr (million years before present) for the dates; % for the differences",
+      "verification": [
+        "Back-substitution: 0.02 %/Myr x 200 Myr = 4 %, x 600 Myr = 12 %, x 2350 Myr = 47 %, reproducing the three measured differences.",
+        "Nesting check: 200 < 600 < 1500 < 2350 Myr, and the raw distances are ordered the same way (4 < 12 < 30 < 47 %), so clock and topology agree.",
+        "Scale sanity: 2350 Myr is younger than LUCA at ca. 4.2 Ga, as it must be, and the two closest sequences are only 200 Myr old, i.e. a young bacterial split."
+      ],
+      "commonMistakes": [
+        "Reading the numbers on a distance cladogram as dates: 4 % is a difference, not an age, until the rate k is supplied; without a calibration a branch length is only a relative distance.",
+        "Ordering the topology by the largest distance instead of the smallest: the smallest distance is the most recent common ancestor, so B1-B2 (4 %) must be the pair nested deepest in the tree.",
+        "Reading this five-taxon sample as the tree of life: E1 only appears as the outgroup because the sample holds one eukaryote and one archaeon; with more taxa the rRNA tree splits Bacteria, Archaea and Eukarya into three domains."
+      ],
+      "alternatives": [
+        "Apply the four-point condition to the quartet (B1,B2,B3,A1): S1 = d(B1,B2)+d(B3,A1) = 37 %, S2 = d(B1,B3)+d(B2,A1) = 43 %, S3 = d(B1,A1)+d(B2,B3) = 43 %. The two largest sums are equal, so the quartet is split {B1,B2}|{B3,A1}, confirming B1 and B2 as sisters independently of the outgroup choice."
+      ],
+      "topicIds": ["molecular-phylogenetics"],
+      "formulaIds": ["bio4-f-molecular-phylogenetics-molecular-clock"]
+    }
+  ]
+}

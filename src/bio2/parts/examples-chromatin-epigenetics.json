@@ -1,0 +1,197 @@
+{
+  "examples": [
+    {
+      "id": "bio2-e-chromatin-epigenetics-1",
+      "category": "Compaction ratio (length reduction)",
+      "title": "Compacting a bacterial chromosome",
+      "difficulty": "easy",
+      "prompt": "A bacterium carries one circular chromosome of 4.6 million base pairs. B-DNA has an axial rise of 0.34 nm per base pair. The chromosome is folded into a nucleoid whose diameter is 1.0 micrometre, and the bacterium itself is a sphere 2.0 micrometres in diameter. (a) What is the contour length of the chromosome if it were fully stretched? (b) By what factor must that length be shortened to fit inside the nucleoid? (c) By what factor does concentrating the DNA in the nucleoid, instead of spreading it through the whole cell, raise the information density?",
+      "given": [
+        "Chromosome size: 4.6 x 10^6 base pairs, circular, one copy per cell",
+        "Axial rise of B-DNA: 0.34 nm per base pair",
+        "Nucleoid diameter: 1.0 micrometre",
+        "Cell diameter: 2.0 micrometres"
+      ],
+      "recognise": "The genome is given in base pairs and the compartment in micrometres, so first turn the base-pair count into a contour length, then divide by the compartment diameter for the length reduction, and cube the diameter ratio for the density gain. Wording such as 'folded into', 'squeezed into' or 'packed into' is the trigger.",
+      "concepts": [
+        "Contour length = number of base pairs times the axial rise per base pair",
+        "The compaction ratio is a length ratio and is therefore dimensionless",
+        "Volumes scale with the cube of the diameter, so a density gain follows a cube law",
+        "A bacterial nucleoid is not membrane-bound: bacteria pack by supercoiling and looped domains, not by a nucleosome fibre"
+      ],
+      "steps": [
+        {
+          "text": "Convert the chromosome to a length by multiplying the base-pair count by the rise per base pair.",
+          "math": "L_{\\mathrm{DNA}} = 4.6 \\times 10^{6}\\ \\mathrm{bp} \\times 0.34\\ \\mathrm{nm\\,bp^{-1}} = 1.564 \\times 10^{6}\\ \\mathrm{nm} = 1.564\\ \\mathrm{mm}"
+        },
+        {
+          "text": "Put the length in the same unit as the compartment that must hold it: 1 nm = 10^-3 micrometre, so the chromosome is 1564 micrometres long.",
+          "math": "L_{\\mathrm{DNA}} = 1.564 \\times 10^{6}\\ \\mathrm{nm} \\times \\frac{1\\ \\mu\\mathrm{m}}{10^{3}\\ \\mathrm{nm}} = 1.564 \\times 10^{3}\\ \\mu\\mathrm{m}"
+        },
+        {
+          "text": "Compaction ratio: the stretched length divided by the diameter of the compartment that must contain it.",
+          "math": "C = \\frac{L_{\\mathrm{DNA}}}{d_{\\mathrm{nucleoid}}} = \\frac{1.564 \\times 10^{3}\\ \\mu\\mathrm{m}}{1.0\\ \\mu\\mathrm{m}} = 1.56 \\times 10^{3}"
+        },
+        {
+          "text": "Density gain: the same DNA concentrated in the smaller sphere is denser by the cube of the diameter ratio.",
+          "math": "F = \\left(\\frac{d_{\\mathrm{cell}}}{d_{\\mathrm{nucleoid}}}\\right)^{3} = \\left(\\frac{2.0\\ \\mu\\mathrm{m}}{1.0\\ \\mu\\mathrm{m}}\\right)^{3} = 2^{3} = 8"
+        }
+      ],
+      "answer": "L_DNA = 1.56 mm (1.56 x 10^3 micrometres); C = 1.56 x 10^3, a length reduction of about 1560-fold; F = 8, an eightfold increase in information density.",
+      "units": "millimetre and micrometre for the length; dimensionless fold factors for C and F",
+      "verification": [
+        "Back-substitution: C times the nucleoid diameter is 1.56 x 10^3 x 1.0 micrometre = 1.56 x 10^3 micrometres = 1.56 mm, the contour length found in step 1.",
+        "Volume route for the density gain: V_cell = (pi/6)(2.0 micrometre)^3 = 4.19 micrometre^3 and V_nucleoid = (pi/6)(1.0 micrometre)^3 = 0.524 micrometre^3, so the ratio is 4.19/0.524 = 8.0, the same as the cube of the diameter ratio.",
+        "Sanity against a benchmark: a human nucleus must compress 2 m of DNA into 5 micrometres, a 4 x 10^5-fold reduction, whereas this bacterium needs only about 1.6 x 10^3 because its genome is roughly 1300 times shorter while its compartment is only five times larger."
+      ],
+      "commonMistakes": [
+        "Inverting the ratio (d/L) gives 6.4 x 10^-4 instead of 1.56 x 10^3.",
+        "Reporting 8 as the compaction ratio, or 1.56 x 10^3 as the density gain: C compares lengths, F compares volumes.",
+        "Forgetting that the density gain is the cube of the diameter ratio and answering 2.",
+        "Mixing units: 1.564 x 10^6 nm must be converted to micrometres before dividing by 1.0 micrometre."
+      ],
+      "alternatives": [
+        "Work entirely in nanometres: 1.564 x 10^6 nm divided by 1000 nm gives the same 1.56 x 10^3.",
+        "Get the density gain by computing the two volumes explicitly instead of cubing the diameter ratio."
+      ],
+      "topicIds": ["chromatin-epigenetics"],
+      "formulaIds": ["bio2-f-chromatin-epigenetics-compaction-ratio", "bio2-f-chromatin-epigenetics-density-gain"]
+    },
+    {
+      "id": "bio2-e-chromatin-epigenetics-2",
+      "category": "Levels of folding (nucleosome fibre and loops)",
+      "title": "Beads on a string: what does one nucleosome level shorten?",
+      "difficulty": "medium",
+      "prompt": "A 200 kb region of human DNA (2.0 x 10^5 base pairs) is packaged into nucleosomes. Each nucleosome core is a cylinder 10 nm across and wraps 147 base pairs of DNA; the linker between neighbouring cores is 53 base pairs, so the repeat length is 200 base pairs. B-DNA rises 0.34 nm per base pair. The region is finally condensed into loops 0.50 micrometre wide. (a) What length of naked DNA does the region contain? (b) How many nucleosomes does it contain? (c) How long is the resulting 10 nm fibre? (d) By what factor does the nucleosome level alone shorten the DNA, and by what further factor must loop condensation shorten the fibre? (e) What is the total shortening from naked DNA to the condensed loop?",
+      "given": [
+        "Region size: 2.0 x 10^5 base pairs (200 kb)",
+        "B-DNA axial rise: 0.34 nm per base pair",
+        "Nucleosome core: cylinder 10 nm across, wrapping 147 base pairs of DNA",
+        "Linker DNA between cores: 53 base pairs, so the repeat length is 200 base pairs",
+        "Width of the condensed loop: 0.50 micrometre"
+      ],
+      "recognise": "The numbers come in base pairs and in nanometres and the question asks how long the DNA is at each level of folding. Convert base pairs to length, count the repeating units (nucleosomes), multiply by the size of one unit, and divide the naked length by each successive level.",
+      "concepts": [
+        "The repeat length is wrapped DNA plus linker DNA, so the number of nucleosomes is the domain length divided by the repeat length",
+        "Each level of folding multiplies the previous shortening factor; the total shortening is the product of the level factors",
+        "The nucleosome level buys only a modest factor, and most of the compaction comes from loops, domains and the condensed chromosome",
+        "A 10 nm core carrying about 1.7 turns of DNA is the 'beads on a string' 10 nm fibre"
+      ],
+      "steps": [
+        {
+          "text": "Naked DNA length of the region: base pairs times the rise per base pair.",
+          "math": "L_{\\mathrm{DNA}} = 2.0 \\times 10^{5}\\ \\mathrm{bp} \\times 0.34\\ \\mathrm{nm\\,bp^{-1}} = 6.8 \\times 10^{4}\\ \\mathrm{nm} = 68\\ \\mu\\mathrm{m}"
+        },
+        {
+          "text": "Count the repeating units: the repeat length is the wrapped DNA plus the linker, so the domain holds 200 base pairs per nucleosome.",
+          "math": "L_{\\mathrm{rep}} = 147\\ \\mathrm{bp} + 53\\ \\mathrm{bp} = 200\\ \\mathrm{bp}, \\qquad N_{\\mathrm{nuc}} = \\frac{2.0 \\times 10^{5}\\ \\mathrm{bp}}{200\\ \\mathrm{bp}} = 1.0 \\times 10^{3}"
+        },
+        {
+          "text": "Fibre length: each 10 nm core advances the fibre by 10 nm along its axis, so multiply the core count by the core diameter.",
+          "math": "L_{\\mathrm{fibre}} = 1.0 \\times 10^{3} \\times 10\\ \\mathrm{nm} = 1.0 \\times 10^{4}\\ \\mathrm{nm} = 10\\ \\mu\\mathrm{m}"
+        },
+        {
+          "text": "Shortening bought by the nucleosome level: naked length over fibre length.",
+          "math": "C_{\\mathrm{nuc}} = \\frac{68\\ \\mu\\mathrm{m}}{10\\ \\mu\\mathrm{m}} = 6.8"
+        },
+        {
+          "text": "Extra shortening from condensing that fibre into 0.50 micrometre loops.",
+          "math": "C_{\\mathrm{loop}} = \\frac{10\\ \\mu\\mathrm{m}}{0.50\\ \\mu\\mathrm{m}} = 20"
+        },
+        {
+          "text": "Total shortening is the product of the level factors, and it must equal the naked length divided by the loop width.",
+          "math": "C_{\\mathrm{total}} = C_{\\mathrm{nuc}} \\times C_{\\mathrm{loop}} = 6.8 \\times 20 = 136 = \\frac{68\\ \\mu\\mathrm{m}}{0.50\\ \\mu\\mathrm{m}}"
+        }
+      ],
+      "answer": "68 micrometres of naked DNA; 1000 nucleosomes; a 10 nm fibre 10 micrometres long; the nucleosome level shortens the DNA 6.8-fold and loop condensation adds a further 20-fold, giving 136-fold overall.",
+      "units": "micrometre for the lengths; dimensionless fold factors for the shortening",
+      "verification": [
+        "Per-repeat check: 200 bp times 0.34 nm per bp is 68 nm of DNA per nucleosome plus linker, and 1000 repeats times 68 nm is 6.8 x 10^4 nm, the length from step 1.",
+        "Turns check: 147 bp times 0.34 nm per bp is 50 nm of DNA per core, and the circumference of a 10 nm core is pi times 10 nm = 31 nm, so the DNA makes 50/31 = 1.6 turns, consistent with the 1.7 turns drawn on the slide.",
+        "Level check: 6.8 times 20 = 136 and 68/0.50 = 136, so the product of the level factors reproduces the direct ratio."
+      ],
+      "commonMistakes": [
+        "Forgetting the linker when counting nucleosomes: dividing by 147 bp instead of 200 bp gives 1360 nucleosomes and a fibre about 36 percent too long.",
+        "Treating 10 nm as the amount of DNA per nucleosome instead of the size of the core, so the fibre length is right by accident but the shortening factor is not.",
+        "Adding the level factors (6.8 + 20) instead of multiplying them: shortening factors compose multiplicatively.",
+        "Counting the linker twice, once in the repeat length and once in the fibre length."
+      ],
+      "alternatives": [
+        "Get the fibre length from the naked length and the shortening factor instead of counting cores: 68 micrometres divided by 6.8 = 10 micrometres.",
+        "Count the cores and the linkers separately: 1.47 x 10^5 bp of wrapped DNA divided by 147 bp gives 1000 cores, and 1.06 x 10^5 bp of linker divided by 53 bp gives 2000 linker stretches."
+      ],
+      "topicIds": ["chromatin-epigenetics"],
+      "formulaIds": ["bio2-f-chromatin-epigenetics-compaction-ratio"]
+    },
+    {
+      "id": "bio2-e-chromatin-epigenetics-3",
+      "category": "Charge accounting for epigenetic marks (HAT/HDAC acetylation)",
+      "title": "What acetylation actually changes: a charge budget",
+      "difficulty": "hard",
+      "prompt": "A chromatin domain of 1.2 x 10^5 base pairs is built from nucleosomes with a 200 base-pair repeat (147 base pairs wrapped, 53 base pairs of linker). Each base pair of duplex DNA carries one backbone phosphate charge of -e, with e = 1.602 x 10^-19 C, and B-DNA rises 0.34 nm per base pair. Each histone octamer carries 8 acetylation-capable lysines on its tails, each bearing a positive charge of +e, and acetylation converts one lysine from +e to a neutral amide using one acetyl-CoA. (a) How many nucleosomes and how many lysines does the domain contain? (b) What is the total negative charge on the domain's DNA, and what is its linear charge density? (c) What positive charge do the tails carry, and what fraction of the DNA's backbone charge can they offset? (d) If HAT acetylates every lysine in the domain, how many acetyl-CoA molecules are consumed, how much positive charge is removed, and what fraction of the DNA's negative charge is still unopposed? (e) On this bookkeeping, why can acetylation not be explained as bulk neutralisation of the DNA?",
+      "given": [
+        "Domain size: 1.2 x 10^5 base pairs of duplex DNA",
+        "Nucleosome repeat length: 200 base pairs (147 base pairs wrapped plus 53 base pairs of linker)",
+        "Backbone charge: one phosphate charge of -e per base pair, e = 1.602 x 10^-19 C",
+        "Axial rise of B-DNA: 0.34 nm per base pair",
+        "Lysines per histone octamer: 8, each carrying +e before acetylation",
+        "Acetylation stoichiometry: one lysine (+e) becomes a neutral amide and consumes one acetyl-CoA"
+      ],
+      "recognise": "The question hands you charges in units of the elementary charge and asks for a total charge, a charge density and a ratio between positive and negative charge. Count the repeating units, multiply by e, and compare the two totals: this is a charge ratio, not a length ratio.",
+      "concepts": [
+        "DNA is a polyelectrolyte: one -e per base pair gives a large linear charge density",
+        "Histone tails carry positive charge that partly cancels the backbone charge, but only locally and only partly",
+        "Acetylation removes a positive charge from the tail, loosening the grip of the tail on the DNA at the nucleosome entry and exit",
+        "HAT/HDAC stoichiometry: one acetyl-CoA per acetylated lysine, with NAD+ released on the reverse reaction"
+      ],
+      "steps": [
+        {
+          "text": "Count nucleosomes and lysines: domain size divided by the repeat length, times the lysines per core.",
+          "math": "N_{\\mathrm{nuc}} = \\frac{1.2 \\times 10^{5}\\ \\mathrm{bp}}{200\\ \\mathrm{bp}} = 600, \\qquad N_{\\mathrm{Lys}} = 600 \\times 8 = 4.8 \\times 10^{3}"
+        },
+        {
+          "text": "Total negative charge on the DNA: one -e per base pair.",
+          "math": "Q_{\\mathrm{DNA}} = -1.2 \\times 10^{5} \\times 1.602 \\times 10^{-19}\\ \\mathrm{C} = -1.92 \\times 10^{-14}\\ \\mathrm{C}"
+        },
+        {
+          "text": "Linear charge density: divide the total charge by the length of the domain's DNA.",
+          "math": "L = 1.2 \\times 10^{5} \\times 0.34\\ \\mathrm{nm} = 4.08 \\times 10^{4}\\ \\mathrm{nm} = 4.08 \\times 10^{-5}\\ \\mathrm{m}, \\qquad \\sigma = \\frac{1.92 \\times 10^{-14}\\ \\mathrm{C}}{4.08 \\times 10^{-5}\\ \\mathrm{m}} = 4.7 \\times 10^{-10}\\ \\mathrm{C\\,m^{-1}}"
+        },
+        {
+          "text": "Positive charge carried by the tails: eight charges per core times the number of cores.",
+          "math": "Q_{\\mathrm{tail}} = 4.8 \\times 10^{3} \\times 1.602 \\times 10^{-19}\\ \\mathrm{C} = 7.69 \\times 10^{-16}\\ \\mathrm{C}"
+        },
+        {
+          "text": "Fraction of the backbone charge that the tails can offset: the two charges have the same units, so the ratio is a pure number.",
+          "math": "\\frac{|Q_{\\mathrm{tail}}|}{|Q_{\\mathrm{DNA}}|} = \\frac{7.69 \\times 10^{-16}\\ \\mathrm{C}}{1.92 \\times 10^{-14}\\ \\mathrm{C}} = 4.0 \\times 10^{-2}"
+        },
+        {
+          "text": "Stoichiometry and charge change on full acetylation: every acetylated lysine consumes one acetyl-CoA and removes one +e.",
+          "math": "N_{\\mathrm{AcCoA}} = 4.8 \\times 10^{3}, \\qquad \\Delta Q = +7.69 \\times 10^{-16}\\ \\mathrm{C}, \\qquad Q_{\\mathrm{net}} = -1.92 \\times 10^{-14}\\ \\mathrm{C} + 7.69 \\times 10^{-16}\\ \\mathrm{C} = -1.85 \\times 10^{-14}\\ \\mathrm{C}"
+        },
+        {
+          "text": "Charge still unopposed after acetylation: the residual negative charge as a fraction of the original, so 96 percent of the backbone charge remains.",
+          "math": "\\frac{1.85 \\times 10^{-14}\\ \\mathrm{C}}{1.92 \\times 10^{-14}\\ \\mathrm{C}} = 0.96"
+        }
+      ],
+      "answer": "600 nucleosomes carrying 4800 lysines; DNA charge -1.92 x 10^-14 C at a linear density of 4.7 x 10^-10 C per metre; tail charge +7.69 x 10^-16 C, which is 4 percent of the backbone charge; full acetylation consumes 4800 acetyl-CoA, removes 7.69 x 10^-16 C of positive charge and still leaves 96 percent of the DNA's negative charge unopposed, so acetylation acts as a local loosening switch rather than bulk neutralisation.",
+      "units": "coulomb (C) for the charges, C per metre for the linear charge density; dimensionless for the ratios",
+      "verification": [
+        "Independent per-nucleosome route: each core faces 200 bp of backbone charge (200 e = 3.20 x 10^-17 C) and offers 8 lysines (8 e = 1.28 x 10^-18 C), so 8/200 = 4 percent, the same fraction as the domain-wide calculation.",
+        "Benchmark the charge density: 4.7 x 10^-10 C per metre matches the order of magnitude of the 5 x 10^-10 C per metre quoted for human DNA (one charge every 0.32 nm).",
+        "Sanity check the magnitudes: 600 cores times 200 bp per core is 1.2 x 10^5 bp, and 1.92 x 10^-14 C divided by 1.602 x 10^-19 C is 1.2 x 10^5 elementary charges, one per base pair as assumed."
+      ],
+      "commonMistakes": [
+        "Comparing a charge with a length, or dropping the 10^-19 factor of e, which changes every answer by about 19 orders of magnitude.",
+        "Treating acetylation as neutralisation of the DNA: the tail charge is only 4 percent of the backbone charge, so the total charge of the domain barely moves.",
+        "Using one acetyl-CoA per nucleosome instead of per acetylated lysine, giving 600 instead of 4800.",
+        "Omitting the linker when counting nucleosomes, which overcounts the cores by about 36 percent and inflates the tail charge with it."
+      ],
+      "alternatives": [
+        "Work per nucleosome (200 bp of DNA against 8 lysines) and multiply by 600 only at the end; the 4 percent ratio then needs no charge arithmetic.",
+        "Get the charge density directly from the rise per base pair: sigma = e / (0.34 x 10^-9 m) = 4.7 x 10^-10 C per metre, which reproduces step 3 without the domain length."
+      ],
+      "topicIds": ["chromatin-epigenetics"]
+    }
+  ]
+}

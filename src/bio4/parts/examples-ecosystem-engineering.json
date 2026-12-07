@@ -1,0 +1,176 @@
+{
+  "examples": [
+    {
+      "id": "bio4-e-ecosystem-engineering-1",
+      "category": "Gene-drive inheritance and one-generation spread",
+      "title": "Conversion efficiency from a measured transmission rate",
+      "difficulty": "medium",
+      "prompt": "A CRISPR gene drive (Cas9, gRNA, payload cassette) is released into a caged population of Anopheles mosquitoes. Crossing drive heterozygotes with wild-type mosquitoes in the insectary gives a measured drive transmission rate of t = 0.94, i.e. 94 of every 100 offspring of a heterozygote inherit the drive allele. At release the drive allele frequency is p = 0.12. (a) What conversion efficiency c does this transmission rate imply? (b) What is the drive allele frequency after one generation of random mating? (c) Is the one-generation gain larger at p = 0.12 or at p = 0.50?",
+      "given": [
+        "Measured drive transmission rate: t = 0.94 (fraction of heterozygote offspring inheriting the drive)",
+        "Drive allele frequency at release: p = 0.12 (fraction of gene copies)",
+        "Random mating in a large population, no fitness cost, no resistance allele",
+        "Conversion = Cas9/gRNA cut of the wild-type homolog repaired by homology-directed repair"
+      ],
+      "recognise": "A drive transmission rate plus the frequency one generation later: the drive-transmission formulas, not the sweep-time ones.",
+      "concepts": [
+        "a drive beats the Mendelian 50% by converting the wild-type homolog",
+        "c = 2t - 1 inverts t = (1+c)/2",
+        "gain Delta p = c p(1-p), maximal at p = 0.5"
+      ],
+      "steps": [
+        {
+          "text": "The transmission rate is the observable; the conversion efficiency lies behind it. Solve the transmission relation for c so conversion can enter the frequency equation.",
+          "math": "c = 2t - 1 = 2(0.94) - 1 = 0.88"
+        },
+        {
+          "text": "One generation of random mating adds Delta p = c p(1-p): p is the copies that can spread, (1-p) the wild-type copies still open for conversion.",
+          "math": "\\Delta p = c\\,p(1-p) = 0.88 \\times 0.12 \\times 0.88 = 0.0929"
+        },
+        {
+          "text": "The new frequency is the release frequency plus the gain, not the gain itself.",
+          "math": "p_1 = p + \\Delta p = 0.12 + 0.0929 = 0.213"
+        },
+        {
+          "text": "The gain scales with p(1-p), so compare the release frequency with p = 0.5, where p(1-p) is largest.",
+          "math": "\\Delta p(p=0.5) = \\frac{c}{4} = 0.22 \\quad > \\quad \\Delta p(p=0.12) = 0.0929"
+        }
+      ],
+      "answer": "c = 0.88; the drive gains Delta p = 0.0929 per generation, so its frequency rises from 0.12 to 0.213 in one generation; the gain is larger at p = 0.50 (0.22) than at p = 0.12 (0.0929).",
+      "units": "dimensionless (fractions of gene copies; Delta p per generation)",
+      "verification": [
+        "Substitute back: t = (1 + 0.88)/2 = 0.94, the measured transmission rate.",
+        "Independent route via gamete frequencies (random mating gives DD = p^2 and D+ = 2p(1-p) at release): drive gametes = p^2 + t*2p(1-p) = 0.0144 + 0.94 x 0.2112 = 0.2129, the same value as p_1."
+      ],
+      "commonMistakes": [
+        "Taking the measured 0.94 as the conversion efficiency: c = 2t - 1 = 0.88, and no drive transmits below 0.5.",
+        "Reporting Delta p = 0.0929 as the new frequency: it is the increment; the new frequency is 0.213.",
+        "Expecting the largest gain when the drive is rare: Delta p = 0 at p = 0 and p = 1 and peaks at p = 0.5."
+      ],
+      "alternatives": [
+        "Gamete-frequency route: p_1 = p^2 + 2p(1-p)t = 0.2129 straight from the measured transmission, never naming c."
+      ],
+      "topicIds": ["ecosystem-engineering"],
+      "formulaIds": ["bio4-f-ecosystem-engineering-gene-drive-transmission"]
+    },
+    {
+      "id": "bio4-e-ecosystem-engineering-2",
+      "category": "Gene-drive sweep dynamics and release planning",
+      "title": "Generations, days and release frequency for a drive sweep",
+      "difficulty": "hard",
+      "prompt": "A population-suppression gene drive with conversion efficiency c = 0.90 is released at drive allele frequency p0 = 0.05 into an island population of Anopheles mosquitoes whose generation time is 12 days. The programme needs the drive at frequency 0.95. (a) How many generations does the logistic sweep model need to reach 0.95? (b) Stepping the frequency one generation at a time, in which generation does the drive first pass 0.95, and how many days is that? (c) How many days would the closed form give? (d) Instead of releasing at 0.05, which release frequency would reach 0.95 in exactly 5 generations?",
+      "given": [
+        "Conversion efficiency: c = 0.90 (probability that a cut wild-type homolog is repaired as a drive copy)",
+        "Release frequency: p0 = 0.05 (fraction of gene copies)",
+        "Target frequency: p* = 0.95 (fraction of gene copies)",
+        "Generation time of Anopheles: 12 days per generation",
+        "Random mating, no fitness cost, no resistance allele, constant c"
+      ],
+      "recognise": "How long a released drive takes to sweep, or which release frequency hits a target on time: the logistic sweep-time formula and its rearrangement.",
+      "concepts": [
+        "the sweep is sigmoid because dp/dn = c p(1-p)",
+        "closed-form sweep time n = (1/c) ln[p*(1-p0)/(p0(1-p*))]",
+        "the continuous solution is an optimistic bound on the discrete recursion",
+        "n counts generations; multiply by the generation time for days"
+      ],
+      "steps": [
+        {
+          "text": "Solve the logistic solution p(n) = 1/(1 + ((1-p0)/p0) e^{-cn}) for n at p = p*.",
+          "math": "n = \\frac{1}{c}\\ln\\left(\\frac{p^*(1-p_0)}{p_0(1-p^*)}\\right) = \\frac{1}{0.90}\\ln\\left(\\frac{0.95 \\times 0.95}{0.05 \\times 0.05}\\right) = \\frac{\\ln 361}{0.90} = \\frac{5.889}{0.90} = 6.54\\ \\text{generations}"
+        },
+        {
+          "text": "The closed form treats each generation's jump as continuous, so step the exact recursion p_{n+1} = p_n + c p_n (1-p_n) to find the true crossing.",
+          "math": "p_1 = 0.093,\\ p_2 = 0.168,\\ p_3 = 0.295,\\ p_4 = 0.482,\\ p_5 = 0.706,\\ p_6 = 0.893,\\ p_7 = 0.979"
+        },
+        {
+          "text": "p_6 = 0.893 is below 0.95 and p_7 = 0.979 is above it, so the discrete curve crosses at generation 7; convert generations to days with the generation time.",
+          "math": "t = 7 \\times 12\\ \\text{days} = 84\\ \\text{days}"
+        },
+        {
+          "text": "For comparison, the continuous (optimistic) sweep time in days.",
+          "math": "t_{cf} = 6.54 \\times 12\\ \\text{days} = 78.5\\ \\text{days}"
+        },
+        {
+          "text": "Invert the sweep relation for the release frequency: from p(n) = p*, p_0 = p*/(e^{cn}(1-p*) + p*).",
+          "math": "p_0 = \\frac{0.95}{e^{0.90 \\times 5}\\times 0.05 + 0.95} = \\frac{0.95}{90.02 \\times 0.05 + 0.95} = \\frac{0.95}{5.451} = 0.174"
+        }
+      ],
+      "answer": "6.54 generations by the closed form; the stepped curve first passes 0.95 at generation 7, i.e. 84 days (closed form 78.5 days); a release frequency of about 0.17 (17%) instead of 0.05 would reach 0.95 in 5 generations.",
+      "units": "generations, and days at 12 days per generation",
+      "verification": [
+        "Back-substitute the unrounded n: cn = 0.90 x 6.543 = 5.889, e^{-5.889} = 0.00277, and p(6.54) = 1/(1 + (0.95/0.05) x 0.00277) = 1/1.0526 = 0.950, the target.",
+        "Sanity check against the cage data: Aqp3-GFP rose from 0 to 1 over roughly days 50-200 in the insectary cages, about 15 generations at a 10-day generation time, so a 6-7 generation model sweep is the same order and slightly faster, as the optimistic continuous approximation should be."
+      ],
+      "commonMistakes": [
+        "Reading n as days: n counts generations, so 6.54 generations is 78.5 days at 12 days per generation.",
+        "Using the closed form as the exact answer: the frequency only jumps once per generation, so the true crossing is generation 7, not 6.54.",
+        "Confusing drive fixation with population collapse: the payload sterilises females as the drive rises, so the frequency curve and the crash are different events."
+      ],
+      "alternatives": [
+        "Step the recursion p_{n+1} = p_n + c p_n (1-p_n) and read the crossing off the list instead of using the closed form: generation 7."
+      ],
+      "topicIds": ["ecosystem-engineering"],
+      "formulaIds": [
+        "bio4-f-ecosystem-engineering-gene-drive-sweep-time",
+        "bio4-f-ecosystem-engineering-gene-drive-transmission"
+      ]
+    },
+    {
+      "id": "bio4-e-ecosystem-engineering-3",
+      "category": "Genetic engineering: knock-in efficiency and breeding strategy",
+      "title": "Building a homozygous knock-in line from two cross types",
+      "difficulty": "medium",
+      "prompt": "A CRISPR knock-in of a marker cassette is used to build a homozygous line in a caged Anopheles colony. The measured heterozygous knock-in efficiency is 0.75 for the genetic cross and 0.30 for the complementary cross, and each cross yields 40 embryos. In the genetic cross one parent carries the knock-in heterozygously and the other is wild type, so an embryo that acquires the edit is heterozygous. (a) How many of the 40 embryos from one genetic cross carry the knock-in? (b) Those carriers are then crossed in pairs, each pair giving 40 offspring again. How many homozygous knock-in offspring are expected? (c) How many would be expected from the complementary cross instead, and what is the factor difference? (d) Why is a colony built this way still an intermediate step compared with editing the wild-type line in one step?",
+      "given": [
+        "Heterozygous knock-in efficiency, genetic cross: 0.75 (fraction of embryos acquiring the edit)",
+        "Heterozygous knock-in efficiency, complementary cross: 0.30 (fraction of embryos acquiring the edit)",
+        "Embryos per cross: 40",
+        "A heterozygote passes the edit in 1/2 of its gametes (Mendelian segregation)"
+      ],
+      "recognise": "Knock-in efficiency, heterozygotes and crosses: a two-generation breeding scheme where an engineering efficiency fixes the size of the carrier pool and Mendelian segregation then produces the homozygotes.",
+      "concepts": [
+        "knock-in efficiency sets how many carriers generation 1 produces",
+        "heterozygote x heterozygote gives 1/4 homozygous, 1/2 heterozygous, 1/4 wild type",
+        "homozygote output scales linearly with the carrier pool",
+        "CRISPR edits a genotype in one step; breeding needs generations of segregation"
+      ],
+      "steps": [
+        {
+          "text": "Knock-in efficiency is the share of embryos acquiring the edit, so multiply by embryos per cross to get the carrier pool; the other parent is wild type, so every carrier is heterozygous.",
+          "math": "N_1 = 0.75 \\times 40 = 30\\ \\text{knock-in heterozygotes}"
+        },
+        {
+          "text": "Pair the carriers: each pair needs two individuals, so 30 carriers make 15 breeding pairs, each pair again giving 40 offspring.",
+          "math": "N_{zygotes} = \\frac{30}{2} \\times 40 = 600\\ \\text{offspring}"
+        },
+        {
+          "text": "Two heterozygous parents segregate 1:2:1, so a quarter of the offspring carry two copies of the edit.",
+          "math": "N_{homozygous} = \\frac{1}{4} \\times 600 = 150"
+        },
+        {
+          "text": "Repeat for the complementary cross: a smaller generation-1 carrier pool gives proportionally fewer homozygotes.",
+          "math": "N_1' = 0.30 \\times 40 = 12,\\quad N_{zygotes}' = \\frac{12}{2}\\times 40 = 240,\\quad N_{homozygous}' = \\frac{240}{4} = 60,\\quad \\frac{150}{60} = 2.5"
+        },
+        {
+          "text": "Interpretation: the cross type does not change the genetics of generation 2, only how many carriers enter it, so the whole output difference is set by the generation-1 knock-in efficiency.",
+          "math": "\\frac{N_{homozygous}}{N_{zygotes}} = \\frac{150}{600} = \\frac{60}{240} = 0.25"
+        }
+      ],
+      "answer": "30 knock-in heterozygotes from one genetic cross; 600 offspring from 15 carrier pairs; 150 homozygous knock-in offspring (25%). The complementary cross gives 12 carriers, 240 offspring and 60 homozygotes, i.e. 2.5 times fewer.",
+      "units": "individuals (offspring)",
+      "verification": [
+        "Genotype count check: 150 homozygous + 300 heterozygous + 150 wild type = 600, the Mendelian 1:2:1 split, and the homozygous share is 150/600 = 0.25.",
+        "Efficiency ratio check: 0.30/0.75 = 0.4 of the carriers and 60/150 = 0.4 of the homozygotes, so output scales linearly with the knock-in efficiency, as it must when only generation 1 is affected."
+      ],
+      "commonMistakes": [
+        "Applying the knock-in efficiency again in generation 2: once the edit is in the germline it segregates 1:1, so the efficiency multiplies only the first cross.",
+        "Forgetting to halve the carriers when pairing them: 30 carriers make 15 pairs, so 15 x 40 = 600 offspring, not 30 x 40.",
+        "Expecting half the offspring to be homozygous: two heterozygous parents give 1/4 homozygous, 1/2 heterozygous, 1/4 wild type."
+      ],
+      "alternatives": [
+        "Count gametes instead of embryos: each of the 30 heterozygotes passes the edit in half its gametes, so 30 of 80 alleles in generation 1 are edited, and a heterozygote x heterozygote cross puts two edited copies together in 1/4 of the zygotes, the same 150."
+      ],
+      "topicIds": ["ecosystem-engineering"]
+    }
+  ]
+}

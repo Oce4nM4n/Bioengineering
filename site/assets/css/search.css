@@ -166,20 +166,43 @@
 .search-kinds {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--sp-2) var(--sp-4);
-  margin-top: var(--sp-3);
+  gap: var(--sp-3) var(--sp-5);
+  margin-top: var(--sp-4);
 }
 
 .search-kinds label {
   display: inline-flex;
   align-items: center;
-  gap: var(--sp-2);
-  font-size: var(--fs-xs);
+  gap: var(--sp-3);
+  font-size: var(--fs-sm);
   color: var(--text-muted);
+  cursor: pointer;
+  padding: var(--sp-2) var(--sp-4);
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.search-kinds label:hover {
+  background: var(--bg);
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.search-kinds input {
+  accent-color: var(--accent);
+  width: 1.35rem;
+  height: 1.35rem;
   cursor: pointer;
 }
 
-.search-kinds input { accent-color: var(--accent); }
+.search-kinds label:has(input:checked) {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--text);
+}
 
 .search-summary {
   margin-top: var(--sp-5);

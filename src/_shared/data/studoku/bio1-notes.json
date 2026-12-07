@@ -1,0 +1,164 @@
+{
+  "source": "Studoku — BIO1 exam notes: Physics of Life — Water, Life, Transport, Diffusion, Osmosis, Flow",
+  "module": "BIO1",
+  "title": "BIO1 — Physics of Life: Water, Life, Transport, Diffusion, Osmosis, Flow",
+  "sections": [
+    {
+      "heading": "1.1 Why Water Is Essential for Life",
+      "content": "Water is central to life because hydrogen bonding creates an extended network that gives water a high heat capacity and a high heat of vaporization, making it a strong thermal buffer. Its high dielectric constant makes it an excellent solvent for polar and charged molecules. The density anomaly — ice is less dense than liquid water, so ice floats — means lakes and oceans freeze from the top down, protecting aquatic life. Surface tension and cohesion come from hydrogen bonds, and water's moderate viscosity is low enough for diffusion and flow but high enough to give structures stability. Finally, water drives the hydrophobic effect: it excludes nonpolar surfaces, which is a major force behind protein folding, micelle formation, and lipid bilayer self-assembly.",
+      "formulas": [],
+      "keyTerms": ["hydrogen bonding", "heat capacity", "heat of vaporization", "dielectric constant", "density anomaly", "surface tension", "cohesion", "hydrophobic effect"]
+    },
+    {
+      "heading": "1.2 Requirements for Life & Non-Equilibrium",
+      "content": "Life as we know it requires liquid water as a solvent, an energy source (light or chemical), carbon-based building blocks (amino acids, nucleotides, lipids, sugars), compartmentalization via membranes and cells, and information storage and heredity through DNA or RNA. Life is a non-equilibrium steady state: it continuously takes in energy and matter, maintains local order, and exports entropy to its surroundings so that the total entropy of system plus environment increases. True equilibrium means zero net flux, which is incompatible with life; a steady state keeps concentrations constant while fluxes continue and energy is constantly dissipated.",
+      "formulas": [],
+      "keyTerms": ["liquid water", "energy source", "carbon-based building blocks", "compartmentalization", "DNA/RNA", "non-equilibrium steady state", "entropy", "equilibrium versus steady state"]
+    },
+    {
+      "heading": "1.3 Why Viruses Are Not Considered Fully Alive",
+      "content": "Viruses are not considered fully alive because they have no independent metabolism — they cannot generate their own ATP — and they cannot reproduce without hijacking a host cell, making them obligate parasites. They also lack cellular structure, consisting only of a genome packed in a capsid (sometimes with an envelope). Viruses do carry genetic information and they do evolve, but they lack the autonomy of a living cell.",
+      "formulas": [],
+      "keyTerms": ["virus", "independent metabolism", "ATP", "obligate parasite", "capsid", "envelope", "genetic information", "autonomy"]
+    },
+    {
+      "heading": "1.4 Geological Structures: Stromatolites",
+      "content": "Stromatolites are layered sedimentary structures built by microbial mats, often formed by cyanobacteria. They are among the oldest macroscopic evidence of life on Earth and are linked to the early production of oxygen through oxygenic photosynthesis.",
+      "formulas": [],
+      "keyTerms": ["stromatolite", "microbial mat", "cyanobacteria", "oldest evidence of life", "oxygenic photosynthesis"]
+    },
+    {
+      "heading": "1.5 Transport Processes Overview",
+      "content": "Cells move matter in several ways. Diffusion is random thermal motion causing net movement down a concentration gradient. Bulk flow is fluid movement driven by pressure differences, as in blood flow or xylem flow. Passive transport moves substances down an electrochemical gradient through channels or carriers; facilitated diffusion is passive transport via specific proteins. Active transport moves substances against their gradient and requires energy, either directly from ATP or by coupling to another gradient.",
+      "formulas": [],
+      "keyTerms": ["diffusion", "bulk flow", "passive transport", "facilitated diffusion", "active transport", "electrochemical gradient", "channels", "carriers", "ATP"]
+    },
+    {
+      "heading": "1.6 Diffusion: 1D, 2D, 3D — Core Formulas",
+      "content": "Diffusion is random thermal motion, and the mean squared displacement grows linearly with time. In one dimension, \\langle x^2 \\rangle = 2Dt; in two dimensions, \\langle r^2 \\rangle = 4Dt; and in three dimensions, \\langle r^2 \\rangle = 6Dt, where D is the diffusion coefficient. The root-mean-square distance in 1D is \\sqrt{2Dt}. Diffusion works over short distances inside cells, but over long distances — organs and whole organisms — it is too slow, so bulk flow is required. Because the time to explore a distance L scales as L^2, doubling the distance roughly quadruples the diffusion time in 1D. For the same D, spreading in 2D (e.g. membranes) is slower than in 3D (e.g. cytoplasm). Fick's first law, J = -D dC/dx, relates diffusive flux to the concentration gradient, and Fick's second law describes how concentration changes over time as diffusion flattens peaks and fills valleys.",
+      "formulas": [
+        "\\langle x^2 \\rangle = 2Dt (1D)",
+        "\\langle r^2 \\rangle = 4Dt (2D)",
+        "\\langle r^2 \\rangle = 6Dt (3D)",
+        "RMS distance (1D) = \\sqrt{2Dt}",
+        "J = -D \\, dC/dx (Fick's first law)",
+        "t \\approx L^2/(2D)"
+      ],
+      "keyTerms": ["diffusion", "mean squared displacement", "diffusion coefficient", "root-mean-square distance", "Fick's first law", "Fick's second law", "bulk flow", "diffusion time scaling"]
+    },
+    {
+      "heading": "1.7 Stokes–Einstein, Viscosity, and Temperature",
+      "content": "The diffusion coefficient scales qualitatively as D \\propto T/(\\eta R): raising temperature T increases D, while higher viscosity \\eta or larger particle radius R decreases D. Bigger particles therefore diffuse more slowly, viscous media slow diffusion, and warming speeds it up. Biologically, diffusion is faster at higher temperature, membranes become more fluid when warmer, and enzymes generally work faster at moderate temperatures until they denature.",
+      "formulas": [
+        "D \\propto T/(\\eta R)"
+      ],
+      "keyTerms": ["Stokes-Einstein relation", "temperature", "viscosity", "particle radius", "diffusion coefficient", "membrane fluidity", "enzyme denaturation"]
+    },
+    {
+      "heading": "1.8 Brownian Motion and Reynolds Number",
+      "content": "At the microscale, random thermal kicks dominate motion: inertia is negligible and movement looks jittery and random (Brownian motion). Flow regimes are set by the Reynolds number, Re = \\rho v L / \\eta. Cells and bacteria live at Re \\ll 1, so their flows are laminar and reversible, with no turbulence, and objects stop almost immediately when the driving force stops — there is no coasting.",
+      "formulas": [
+        "Re = \\rho v L / \\eta",
+        "Re \\ll 1 (cells and bacteria)"
+      ],
+      "keyTerms": ["Brownian motion", "thermal kicks", "Reynolds number", "laminar flow", "inertia", "microscale flow", "coasting"]
+    },
+    {
+      "heading": "1.9 Diffusion vs Reaction Limitation",
+      "content": "To decide whether a process is limited by transport or chemistry, compare the characteristic diffusion time t_diff \\sim L^2/D with the reaction time t_react. If diffusion is much slower than reaction (t_diff \\gg t_react), the process is diffusion-limited: once molecules meet, the reaction is fast. If the reaction is slower (t_react \\gg t_diff), the process is reaction-limited.",
+      "formulas": [
+        "t_{diff} \\sim L^2/D",
+        "t_{diff} \\gg t_{react} \\Rightarrow diffusion-limited",
+        "t_{react} \\gg t_{diff} \\Rightarrow reaction-limited"
+      ],
+      "keyTerms": ["diffusion-limited", "reaction-limited", "characteristic diffusion time", "reaction time"]
+    },
+    {
+      "heading": "1.10 Diffusion-Driven Pattern Formation (Turing)",
+      "content": "When interacting chemical species both react and diffuse, they can self-organize into stable spatial patterns such as spots and stripes, even starting from an initially uniform condition. This typically requires a fast-diffusing inhibitor together with a slow-diffusing activator. Changing the diffusion or reaction rates changes the scale of the pattern that emerges.",
+      "formulas": [],
+      "keyTerms": ["Turing pattern", "reaction-diffusion", "activator-inhibitor", "self-organization", "spots and stripes", "pattern scale"]
+    },
+    {
+      "heading": "1.11 Osmotic Pressure",
+      "content": "Osmotic pressure is given by \\pi = R T C_{particles}, where C_particles is the molar concentration of dissolved particles, so particles must be counted carefully: 0.1 M sucrose gives 0.1 M particles, 0.1 M NaCl gives 0.2 M particles (Na+ and Cl-), and 0.1 M CaCl2 gives 0.3 M particles. Water flows from low solute concentration to high solute concentration until the pressure balances \\pi. Osmotic pressure can do mechanical work, analogous to W = P \\Delta V.",
+      "formulas": [
+        "\\pi = R T C_{particles}",
+        "W = P \\Delta V"
+      ],
+      "keyTerms": ["osmotic pressure", "particle concentration", "ion dissociation", "NaCl", "CaCl2", "osmosis", "osmotic work"]
+    },
+    {
+      "heading": "1.12 Pressure-Driven Flow (Poiseuille)",
+      "content": "For pressure-driven flow through a tube, the flow rate is Q = \\pi r^4 \\Delta P / (8 \\eta L). The radius dominates because Q \\propto r^4: doubling the radius increases the flow rate by a factor of 16. Flow decreases with viscosity \\eta and tube length L, and it is driven by pressure differences, related to mechanical work W = P \\Delta V.",
+      "formulas": [
+        "Q = \\pi r^4 \\Delta P / (8 \\eta L)",
+        "Q \\propto r^4",
+        "W = P \\Delta V"
+      ],
+      "keyTerms": ["Poiseuille's law", "flow rate", "radius dependence", "viscosity", "tube length", "pressure difference"]
+    },
+    {
+      "heading": "1.13 Surface Tension, Capillarity, and Self-Assembly",
+      "content": "Surface energy is E = \\gamma A, so at fixed volume systems tend to minimize surface area (as droplets do). In capillary action, hydrophilic walls wet the surface, giving a concave meniscus and capillary rise, while hydrophobic walls give a convex meniscus and capillary depression. Self-assembly — for example lipid bilayers — happens because hydrophobic tails avoid water while hydrophilic heads face it; bilayers, micelles, and vesicles form spontaneously to minimize free energy, driven mainly by the entropy gain of water around hydrophobic groups.",
+      "formulas": [
+        "E = \\gamma A"
+      ],
+      "keyTerms": ["surface energy", "surface tension", "capillary action", "meniscus", "capillary rise", "capillary depression", "self-assembly", "lipid bilayer", "micelle", "vesicle", "water entropy"]
+    },
+    {
+      "heading": "1.14 Electrostatic Potential, Ion Gradients, and Membrane Potential",
+      "content": "Charge separation across a membrane stores electrostatic energy, and the membrane behaves like a capacitor: a thin dielectric between two conductive solutions. The inside of cells is usually negative relative to the outside. Na+ influx (opening Na+ channels) depolarizes the membrane (makes it less negative), while K+ efflux (opening K+ channels) hyperpolarizes it (makes it more negative); closing K+ channels tends to depolarize. The electrochemical gradient combines the concentration gradient and the electrical potential. Ion pumps such as Na+/K+-ATPase use ATP to build these gradients, which are then used for transport, ATP synthesis, and signaling.",
+      "formulas": [],
+      "keyTerms": ["membrane potential", "capacitor", "depolarization", "hyperpolarization", "Na+ influx", "K+ efflux", "electrochemical gradient", "Na+/K+-ATPase", "ion pump", "ATP"]
+    },
+    {
+      "heading": "1.15 Forms of Energy in Biology and ATP",
+      "content": "Biological energy appears in several forms: chemical (ATP, NADH and other high-energy intermediates), electrochemical (proton motive force and ion gradients), light (photon energy in photosynthesis), and mechanical (generated by motor proteins or muscle contraction). ATP hydrolysis has a large negative \\Delta G and drives unfavorable processes through coupling. The human body turns over roughly 60–70 kg of ATP per day by rapidly recycling a small ATP pool.",
+      "formulas": [],
+      "keyTerms": ["chemical energy", "ATP", "NADH", "electrochemical energy", "proton motive force", "light energy", "mechanical energy", "motor proteins", "ATP hydrolysis", "Delta G", "energy coupling", "ATP turnover"]
+    },
+    {
+      "heading": "1.16 Gas Exchange and Partial Pressure",
+      "content": "The concentration of a gas dissolved in a liquid is approximately proportional to its partial pressure (Henry-type logic). Oxygen diffuses from high partial pressure (air or arterial blood) toward low partial pressure (tissues), while carbon dioxide diffuses in the reverse direction, from tissues where it is high toward air where it is lower.",
+      "formulas": [],
+      "keyTerms": ["partial pressure", "gas exchange", "Henry's law", "oxygen", "carbon dioxide", "diffusion gradient"]
+    },
+    {
+      "heading": "1.17 Cell Size Constraints and Surface-to-Volume Ratio",
+      "content": "Cell volume scales as r^3 while surface area scales as r^2, so as a cell grows, its surface area per unit volume decreases and internal diffusion distances increase (diffusion time \\propto L^2). Small cells — or cells with internal transport systems — are therefore needed to maintain efficient exchange with the environment.",
+      "formulas": [],
+      "keyTerms": ["surface-to-volume ratio", "cell size constraint", "volume scaling r^3", "surface area scaling r^2", "diffusion time", "internal transport"]
+    },
+    {
+      "heading": "1.18 Active vs Passive Transport (Recap)",
+      "content": "Passive transport moves substances down an electrochemical gradient and includes simple diffusion, channels, and facilitated diffusion; it requires no energy input. Active transport moves substances against their gradient and requires energy. Primary active transport uses ATP-driven pumps, while secondary active transport — symport or antiport — is driven by an existing ion gradient.",
+      "formulas": [],
+      "keyTerms": ["passive transport", "active transport", "simple diffusion", "channels", "facilitated diffusion", "primary active transport", "ATP-driven pump", "secondary active transport", "symport", "antiport", "ion gradient"]
+    },
+    {
+      "heading": "1.19 Chemotaxis",
+      "content": "Bacteria bias their run-and-tumble movement in response to temporal changes in attractant or repellent concentration: movement up an attractant gradient or down a repellent gradient is favored, although the motion remains random at small scales.",
+      "formulas": [],
+      "keyTerms": ["chemotaxis", "run and tumble", "attractant", "repellent", "temporal sensing", "biased random walk"]
+    }
+  ],
+  "examLogic": [
+    "Water's high heat capacity stabilizes temperature; ice floating prevents oceans from freezing solid; the hydrophobic effect drives protein folding, micelles, and bilayer self-assembly.",
+    "Life is a non-equilibrium steady state: equilibrium means no net flux, which equals death, while life continuously dissipates energy to maintain local order.",
+    "Diffusion time scales with distance squared, so diffusion suffices inside cells but bulk flow is needed over organism-scale distances.",
+    "D \\propto T/(\\eta R): larger particles and higher viscosity slow diffusion, higher temperature speeds it up; membranes get more fluid when warm.",
+    "At cell scale Re \\ll 1, so flows are laminar and reversible, with no turbulence and no coasting.",
+    "Compare t_diff \\sim L^2/D with reaction time to decide whether a process is diffusion-limited or reaction-limited.",
+    "Turing patterns arise from reaction-diffusion systems, typically needing a fast inhibitor and a slow activator; changing rates changes the pattern scale.",
+    "Osmotic pressure \\pi = R T C_{particles}: count particles after ion dissociation (NaCl gives 2 particles per formula unit); water follows solute, and osmotic pressure can do mechanical work.",
+    "Poiseuille flow Q \\propto r^4: the tube radius dominates flow rate, so doubling radius raises flow sixteenfold.",
+    "Surface energy E = \\gamma A drives area minimization; capillary rise or depression depends on wall wettability; bilayers self-assemble via the hydrophobic effect and water entropy.",
+    "The membrane acts as a capacitor: inside is usually negative, Na+ influx depolarizes, K+ efflux hyperpolarizes, and ATP-driven pumps build electrochemical gradients.",
+    "ATP hydrolysis (large negative \\Delta G) couples to unfavorable reactions; humans turn over about 60–70 kg of ATP per day.",
+    "Gas exchange follows partial-pressure gradients: O2 moves into tissues, CO2 moves out.",
+    "Surface area scales as r^2 while volume scales as r^3, so cell size is limited by exchange efficiency unless internal transport exists.",
+    "Passive transport goes down the gradient without energy; active transport goes against it, using ATP directly (primary) or an ion gradient (secondary, symport/antiport).",
+    "Chemotaxis is a biased random walk: bacteria adjust run-and-tumble frequency based on temporal changes in attractant or repellent concentration."
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "examples": [
+    {
+      "id": "bio6-e-ai-in-biology-framing-1",
+      "category": "Genome as an information object: information content and storage size",
+      "title": "Bits, bytes and terabytes for a diploid livestock genome bank",
+      "difficulty": "easy",
+      "prompt": "Domestic cattle (Bos taurus) have 2.9 × 10^9 bases per haploid copy; every somatic cell carries two copies. DNA uses the 4-symbol alphabet A, C, G, T. A national breeding programme wants to store whole-genome sequences for 2000 diploid cows. (a) How many bits of information does one base carry in the maximum-entropy (uniform) case? (b) How many bits, and how many bytes, does one haploid copy hold? (c) How many bytes does one diploid somatic cell hold? (d) How much storage, in terabytes (1 TB = 10^12 bytes), does the 2000-sample bank need? (e) Only 2 % of the genome is protein-coding: how many coding bases and how many coding bits are there in one haploid copy?",
+      "given": [
+        "Genome length L = 2.9 × 10^9 bases per haploid copy (2 copies per diploid cell)",
+        "Alphabet size |Σ| = 4 (A, C, G, T)",
+        "Number of samples stored: 2000 diploid individuals",
+        "Protein-coding fraction: 2 % of the bases",
+        "1 byte = 8 bits; 1 TB = 10^12 bytes"
+      ],
+      "recognise": "The wording names a genome length in bases, a small alphabet, and asks for bits, bytes, MB/GB/TB, or the coding fraction — that is the information-content formula I = L log2|Σ| with S = I/8.",
+      "concepts": [
+        "DNA as a 4-symbol information channel; 2 bits per base in the uniform (maximum-entropy) case",
+        "Ploidy doubles storage: haploid copy vs diploid somatic cell",
+        "Only ~2 % of the genome is protein-coding; the rest is regulatory sequence",
+        "Uncompressed binary storage; bytes = bits/8"
+      ],
+      "steps": [
+        {
+          "text": "Convert the alphabet size into information per symbol. Uniform frequencies over 4 symbols give log2 4 = 2 bits per base; this is the upper bound, since a real genome is not uniform.",
+          "math": "\\log_2 4 = 2\\ \\mathrm{bits/base}"
+        },
+        {
+          "text": "Multiply by the genome length for one haploid copy, then convert bits to bytes (1 byte = 8 bits).",
+          "math": "I = 2.9\\times10^{9}\\times 2 = 5.8\\times10^{9}\\ \\mathrm{bits},\\qquad S = \\frac{5.8\\times10^{9}}{8} = 7.25\\times10^{8}\\ \\mathrm{bytes} = 725\\ \\mathrm{MB}"
+        },
+        {
+          "text": "A diploid somatic cell contains two homologues, so double the haploid figure.",
+          "math": "S_{\\mathrm{diploid}} = 2\\times 7.25\\times10^{8} = 1.45\\times10^{9}\\ \\mathrm{bytes} = 1.45\\ \\mathrm{GB}"
+        },
+        {
+          "text": "Multiply by the number of individuals to get the whole bank, and convert to terabytes.",
+          "math": "S_{\\mathrm{bank}} = 2000\\times 1.45\\times10^{9} = 2.9\\times10^{12}\\ \\mathrm{bytes} = 2.9\\ \\mathrm{TB}"
+        },
+        {
+          "text": "Apply the coding fraction to the base count, then re-attach the 2 bits per base. The coding bits must come out as exactly 2 % of the total.",
+          "math": "L_{\\mathrm{coding}} = 0.02\\times 2.9\\times10^{9} = 5.8\\times10^{7}\\ \\mathrm{bases},\\qquad I_{\\mathrm{coding}} = 5.8\\times10^{7}\\times 2 = 1.16\\times10^{8}\\ \\mathrm{bits}"
+        }
+      ],
+      "answer": "(a) 2 bits per base; (b) 5.8 × 10^9 bits = 7.25 × 10^8 bytes = 725 MB per haploid copy; (c) 1.45 × 10^9 bytes = 1.45 GB per diploid cell; (d) 2.9 × 10^12 bytes = 2.9 TB for 2000 diploid samples; (e) 5.8 × 10^7 coding bases carrying 1.16 × 10^8 bits (2 % of the genome's information).",
+      "units": "bits; bytes (MB, GB, TB)",
+      "verification": [
+        "Back-substitution: 2 bits/base × 2.9 × 10^9 bases = 5.8 × 10^9 bits; ÷ 8 = 7.25 × 10^8 bytes; × 2 = 1.45 × 10^9 bytes; × 2000 = 2.9 × 10^12 bytes = 2.9 TB, reproducing every part.",
+        "Order-of-magnitude check: 725 MB per haploid copy is the same order as the ~750 MB quoted for a human genome, so the result is plausible for a mammalian genome.",
+        "Coding check: 1.16 × 10^8 bits ÷ 5.8 × 10^9 bits = 0.02, exactly the given coding fraction."
+      ],
+      "commonMistakes": [
+        "Using log10 4 = 0.60 (decimal digits) instead of log2 4 = 2 bits; the answer comes out 100× too small.",
+        "Reporting 725 MB for a diploid cell: somatic cells carry two copies, so the bank needs 2.9 TB, not 1.45 TB.",
+        "Calling 2.9 × 10^12 bytes '2.9 TiB': with 1 TiB = 1.0995 × 10^12 bytes it is 2.64 TiB."
+      ],
+      "alternatives": [
+        "Work in bytes per base from the start: 2 bits/base ÷ 8 = 0.25 bytes/base, so 2.9 × 10^9 × 0.25 = 7.25 × 10^8 bytes — the same haploid figure without passing through the bit total."
+      ],
+      "topicIds": ["ai-in-biology-framing"],
+      "formulaIds": ["bio6-f-ai-in-biology-framing-genome-information"]
+    },
+    {
+      "id": "bio6-e-ai-in-biology-framing-2",
+      "category": "Combinatorial design space and screening throughput",
+      "title": "How long a peptide can be brute-forced, and how long a real protein would take",
+      "difficulty": "medium",
+      "prompt": "A protein-design company can test 10^4 sequence variants per day, works 365 days per year, and runs campaigns of 10 years. Every position can be any of the 20 standard amino acids, and the observable universe contains about 10^80 atoms. (a) How many variants can one such campaign test in total? (b) What is the longest protein length L whose entire sequence space 20^L could be screened exhaustively within the campaign? (c) How many distinct sequences exist for a 150-residue protein, and how does that compare with the 10^80 atoms in the observable universe? (d) How long would it take to screen that 150-residue space exhaustively at 10^4 variants per day?",
+      "given": [
+        "Screening throughput: 10^4 variants per day",
+        "Working time: 365 days per year",
+        "Campaign length: 10 years",
+        "Amino-acid alphabet size n = 20",
+        "Target protein length: L = 150 residues",
+        "Atoms in the observable universe: about 10^80"
+      ],
+      "recognise": "The wording asks how many candidates exist, how many can be tested in a given time, or which length can be screened exhaustively — that is the sequence-space formula N = n^L with log10 N = L log10 n.",
+      "concepts": [
+        "Sequence space grows as n^L: each residue adds log10 20 = 1.301 decades",
+        "Exhaustive screening is physically impossible, so a model (AI) must steer candidate generation",
+        "Experimental throughput sets the budget of testable candidates per unit time",
+        "Comparing candidate counts with the ~10^80 atoms in the universe"
+      ],
+      "steps": [
+        {
+          "text": "Turn the throughput into a campaign budget: variants per day × days per year × years.",
+          "math": "N_{\\mathrm{test}} = 10^{4}\\ \\mathrm{day}^{-1}\\times 365\\ \\mathrm{days}\\times 10\\ \\mathrm{years} = 3.65\\times10^{7}\\ \\mathrm{variants}"
+        },
+        {
+          "text": "Require the whole space to fit the budget and solve in logs, because 20^L is not writable. log10 20 = 1.301, and log10(3.65 × 10^7) = 7.562.",
+          "math": "\\log_{10} N = L\\log_{10} 20 = 1.301\\,L \\le \\log_{10}\\left(3.65\\times10^{7}\\right) = 7.562 \\Rightarrow L \\le \\frac{7.562}{1.301} = 5.81 \\Rightarrow L_{\\max} = 5"
+        },
+        {
+          "text": "Confirm the integer boundary by direct powers: 20^5 fits inside the budget, 20^6 does not.",
+          "math": "20^{5} = 3.2\\times10^{6} \\le 3.65\\times10^{7}\\ \\text{(fits)};\\qquad 20^{6} = 6.4\\times10^{7} > 3.65\\times10^{7}\\ \\text{(does not fit)}"
+        },
+        {
+          "text": "Now the real target: the sequence space of a 150-residue protein, again through log10 so the exponent is exact.",
+          "math": "\\log_{10} N = 150\\times 1.301 = 195.15 \\Rightarrow N = 10^{195.15} \\approx 1.4\\times10^{195}"
+        },
+        {
+          "text": "Compare with the number of atoms in the observable universe by dividing the candidate count by 10^80.",
+          "math": "\\frac{N}{10^{80}} = \\frac{1.4\\times10^{195}}{10^{80}} = 1.4\\times10^{115}"
+        },
+        {
+          "text": "Divide the candidate count by the daily throughput to get screening days, then convert days to years with 365 days per year.",
+          "math": "t = \\frac{1.4\\times10^{195}}{10^{4}\\ \\mathrm{day}^{-1}} = 1.4\\times10^{191}\\ \\mathrm{days} = \\frac{1.4\\times10^{191}}{365} \\approx 3.8\\times10^{188}\\ \\mathrm{years}"
+        }
+      ],
+      "answer": "(a) 3.65 × 10^7 variants per campaign; (b) L_max = 5 residues (20^5 = 3.2 × 10^6 fits, 20^6 = 6.4 × 10^7 does not); (c) N = 20^150 ≈ 1.4 × 10^195 sequences, about 1.4 × 10^115 times the ~10^80 atoms in the universe; (d) ≈1.4 × 10^191 days ≈ 3.8 × 10^188 years of exhaustive screening.",
+      "units": "variants (counts); residues for L; days and years for screening time",
+      "verification": [
+        "Back-substitution for (b): 1.301 × 6 = 7.806 > 7.562 = log10(3.65 × 10^7), so a 6-residue peptide would need 6.4 × 10^7/10^4 = 6400 days ≈ 17.5 years — longer than the 10-year campaign — confirming L = 5 as the maximum.",
+        "Per-residue check: each residue multiplies the space by 20, i.e. adds 1.301 decades. 5 residues give 6.5 decades (3.2 × 10^6 ✓); 150 residues give 195.2 decades (1.4 × 10^195 ✓).",
+        "Sanity check: the exhaustive screening time (3.8 × 10^188 years) is astronomically larger than the age of the universe (≈1.4 × 10^10 years), which is exactly the point of the discovery-vs-engineering framing."
+      ],
+      "commonMistakes": [
+        "Writing 20^150 = 1.4 × 10^150: every residue adds 1.301 to the exponent, so the exponent is 195, not 150.",
+        "Using the DNA alphabet n = 4 for a protein: 4^150 = 10^90 is five orders of magnitude too small — proteins use 20 amino acids.",
+        "Reporting the screening time in days and forgetting the 365-day conversion to years, or forgetting to divide the candidate count by the daily throughput at all."
+      ],
+      "alternatives": [
+        "Get N without logarithms: 20^150 = (2 × 10)^150 = 2^150 × 10^150 with 2^150 = 1.427 × 10^45, so N = 1.427 × 10^195 — the same value.",
+        "Find L_max by direct multiplication instead of logs: write out 20^5 = 3.2 × 10^6 and 20^6 = 6.4 × 10^7 and compare both with the 3.65 × 10^7 budget."
+      ],
+      "topicIds": ["ai-in-biology-framing"],
+      "formulaIds": ["bio6-f-ai-in-biology-framing-sequence-space"]
+    },
+    {
+      "id": "bio6-e-ai-in-biology-framing-3",
+      "category": "Entropy of a non-uniform genome: why real sequence data compresses",
+      "title": "Bits per base in an AT-rich genome and the storage saving",
+      "difficulty": "hard",
+      "prompt": "The genome of the malaria parasite Plasmodium falciparum is 2.3 × 10^7 bases long and strongly AT-rich: 40 % of the bases are A, 40 % T, 10 % C and 10 % G. (a) What is the Shannon entropy H of one base, in bits? (b) How many bits of information does the whole genome hold, and how many bytes is that? (c) How many bytes would the same genome need if every base were stored in a fixed 2-bit code, and what percentage saving does entropy coding give? (d) How many gigabytes are needed to store 500 such genomes?",
+      "given": [
+        "Genome length L = 2.3 × 10^7 bases",
+        "Base frequencies: A = 0.40, T = 0.40, C = 0.10, G = 0.10",
+        "Alphabet size |Σ| = 4",
+        "Number of genomes stored: 500 (haploid)",
+        "1 byte = 8 bits; 1 GB = 10^9 bytes"
+      ],
+      "recognise": "The wording gives base frequencies and asks for bits per base, bits, bytes, or a compression saving — that is Shannon entropy H = -Σ p log2 p, the refinement of the uniform case I = L log2|Σ|.",
+      "concepts": [
+        "Shannon entropy of a non-uniform base distribution replaces the uniform 2 bits per base",
+        "Entropy per base must lie between 1 and 2 bits for a 4-letter alphabet",
+        "Real genomes compress because their base frequencies are non-uniform; 2 bits per base is only an upper bound",
+        "Bit-level accounting of a sequencing data bank"
+      ],
+      "steps": [
+        {
+          "text": "Use the Shannon entropy of the base distribution. Because A and T share one frequency and C and G the other, the sum collapses to two terms, each doubled.",
+          "math": "H = -\\sum_{i=1}^{4} p_i\\log_2 p_i = -\\left(2\\times 0.40\\log_2 0.40 + 2\\times 0.10\\log_2 0.10\\right)"
+        },
+        {
+          "text": "Evaluate the two logarithms: log2 0.40 = -1.322 and log2 0.10 = -3.322. The minus signs cancel the negative logarithms, giving H = 0.8 × 1.322 + 0.2 × 3.322.",
+          "math": "H = 0.8\\times 1.322 + 0.2\\times 3.322 = 1.0575 + 0.6644 = 1.722\\ \\mathrm{bits/base}"
+        },
+        {
+          "text": "Multiply by the genome length for the total information, then convert bits to bytes.",
+          "math": "I = 2.3\\times10^{7}\\times 1.722 = 3.96\\times10^{7}\\ \\mathrm{bits},\\qquad S = \\frac{3.96\\times10^{7}}{8} = 4.95\\times10^{6}\\ \\mathrm{bytes} = 4.95\\ \\mathrm{MB}"
+        },
+        {
+          "text": "Compare with the fixed 2-bit-per-base code used for uniform data, and express the difference as a percentage saving relative to that fixed code.",
+          "math": "S_{\\mathrm{2\\,bit}} = \\frac{2.3\\times10^{7}\\times 2}{8} = 5.75\\times10^{6}\\ \\mathrm{bytes},\\qquad \\mathrm{saving} = \\frac{5.75-4.95}{5.75}\\times 100\\% = 13.9\\%"
+        },
+        {
+          "text": "Scale up to the 500-genome bank.",
+          "math": "S_{\\mathrm{bank}} = 500\\times 4.95\\times10^{6} = 2.48\\times10^{9}\\ \\mathrm{bytes} = 2.48\\ \\mathrm{GB}"
+        }
+      ],
+      "answer": "(a) H = 1.722 bits per base, below the 2-bit uniform maximum; (b) 3.96 × 10^7 bits ≈ 4.95 × 10^6 bytes = 4.95 MB per genome; (c) a fixed 2-bit code needs 5.75 MB, so entropy coding saves 13.9 %; (d) 500 genomes need 2.48 × 10^9 bytes ≈ 2.48 GB.",
+      "units": "bits per base; bits; bytes (MB, GB)",
+      "verification": [
+        "Range check: for a 4-letter alphabet H must lie between 1 and 2 bits per base, and an AT-rich 40/10/10/40 genome must sit close to the 1-bit limit of a two-symbol alphabet; H = 1.722 satisfies both.",
+        "Independent route: H = log2 4 - D(p‖uniform) with D = 2[0.40 log2 1.6 + 0.10 log2 0.4] = 0.278 bits, so H = 2 - 0.278 = 1.722 bits per base — identical to the direct sum.",
+        "Cross-check against the uniform formula: 2.3 × 10^7 bases × 2 bits = 4.6 × 10^7 bits, and 3.96 × 10^7/4.6 × 10^7 = 0.861 = 1.722/2, so the entropy figure is exactly H/2 of the fixed-code figure."
+      ],
+      "commonMistakes": [
+        "Dropping the minus sign in H = -Σ p log2 p, or dropping the factor 2 on the paired A/T and C/G terms, which gives 0.861 instead of 1.722.",
+        "Using log10 instead of log2: log10 0.40 = -0.398 and log10 0.10 = -1 give H = 0.518 decimal digits, not bits; divide by log10 2 = 0.301 to convert back to bits.",
+        "Thinking a skewed genome needs more storage: entropy coding only shrinks the file — the uniform 2-bit figure is the upper bound and is never exceeded."
+      ],
+      "alternatives": [
+        "Use the relative-entropy route (H = log2 4 - D) instead of summing four separate p log2 p terms.",
+        "Work in bytes per base from the start: 1.722 bits/base ÷ 8 = 0.215 bytes per base, so 2.3 × 10^7 × 0.215 = 4.95 × 10^6 bytes for the genome."
+      ],
+      "topicIds": ["ai-in-biology-framing"],
+      "formulaIds": ["bio6-f-ai-in-biology-framing-genome-information"]
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "exam": {
+    "lede": "BIO1 is examined by a graded 2-hour multiple-choice paper (80% of the final grade). The published exam list is a topic map - 5 quantitative bullets (Q1-Q5), 12 conceptual ones (C1-C12) - not a model paper; the EX1 exercise sheet (13 items, BIO1-01...13, plus 4 discussion parts) is the closest thing to practice, and every formula it needs is on the lecture slides.",
+    "focus": [
+      {
+        "title": "Transport processes (diffusion, flow, capillarity)",
+        "priority": "high",
+        "detail": "Name the transport cells use and why; move between them for one job.",
+        "evidence": "1 exam entry (C11) + 9 exercise items (BIO1-06...13 + 4b) = 10; 7 items ask for a comparison (01, 04, 06, 07, 08, 10, 13).",
+        "topicIds": [
+          "diffusion",
+          "osmosis",
+          "capillarity-and-flow"
+        ]
+      },
+      {
+        "title": "Diffusion: Fick's law, Stokes-Einstein, swim vs wait",
+        "priority": "high",
+        "detail": "Turn distance and D into a time; get D from Stokes-Einstein; decide when swimming beats waiting.",
+        "evidence": "2 exam entries (Q1, C12) + 6 exercise items (BIO1-06...10 + 2 bonus) = 8; Stokes-Einstein (BIO1-08) and read-off (BIO1-10) add 1 each.",
+        "topicIds": [
+          "diffusion"
+        ]
+      },
+      {
+        "title": "Order-of-magnitude estimation",
+        "priority": "high",
+        "detail": "Every exercise item is an estimate: round to 1 significant figure, state the dominant assumption.",
+        "evidence": "All 13 exercise items are framed as estimates (sheet header); 3 check against a real value (BIO1-01 body weight, BIO1-12 xylem width, BIO1-13 measured 0.5 mm/s); 0 exam entries.",
+        "topicIds": [
+          "diffusion",
+          "electrostatics",
+          "osmosis",
+          "capillarity-and-flow",
+          "energy-and-dissipation"
+        ]
+      },
+      {
+        "title": "Energy storage: membrane capacitor and ATP budget",
+        "priority": "high",
+        "detail": "Model the membrane as a plate capacitor (C, V, Q, E); turn kcal per day into ATP moles and grams.",
+        "evidence": "Charge separation: 1 exam entry (Q5) + 5 exercise items (BIO1-02...05 + 1b v) = 6; energy storage: 2 exam entries (Q5, C6) + 3 exercise items = 5; ATP stoichiometry: 1 exam entry (C5) + 3 exercise items = 4.",
+        "topicIds": [
+          "electrostatics",
+          "energy-and-dissipation"
+        ]
+      },
+      {
+        "title": "Osmotic pressure and cell tonicity",
+        "priority": "high",
+        "detail": "Convert % w/w brine to molar particle concentration, then \\(\\Pi=cRT\\); predict hyper-, iso- and hypotonic effects.",
+        "evidence": "1 exam entry (Q2) + 1 exercise item (BIO1-11) = 2; osmoregulation adds the 3b discussion; turgor pressure (C9) is named but never quantified.",
+        "topicIds": [
+          "osmosis"
+        ]
+      },
+      {
+        "title": "Poiseuille flow and Jurin's law",
+        "priority": "high",
+        "detail": "Mean velocity and flow rate in a tube; invert Jurin's law for the radius that lifts water 100 m.",
+        "evidence": "Poiseuille: 1 exam entry (Q3) + 1 exercise item (BIO1-13) = 2. Jurin: 1 exam entry (Q4) + 1 exercise item (BIO1-12) = 2. Reynolds number (p-67): 0 exam entries, 0 exercise items.",
+        "topicIds": [
+          "capillarity-and-flow"
+        ]
+      },
+      {
+        "title": "Steady state, dissipation and the entropy budget",
+        "priority": "medium",
+        "detail": "Separate equilibrium from steady state; explain dissipative structures and why life needs an energy flux.",
+        "evidence": "Dissipative structures (C10) and forms of energy (C6): 1 exam entry each, 0 exercise items; gap 2 calls C10 the highest pure-recall risk.",
+        "topicIds": [
+          "energy-and-dissipation"
+        ]
+      },
+      {
+        "title": "What is life, and where it can live",
+        "priority": "medium",
+        "detail": "Characteristics of living systems, requirements for life, why viruses are not alive, water's properties, the RNA-world argument.",
+        "evidence": "Characteristics: 2 exam entries (C3, C8) + 0 exercise items = 2; requirements (C2), viruses (C3), water (C1), RNA world (C7): 1 exam entry each, 0 exercise items each.",
+        "topicIds": [
+          "what-is-life",
+          "water",
+          "origin-of-life"
+        ]
+      },
+      {
+        "title": "Physical constraints on life and biomimicry",
+        "priority": "medium",
+        "detail": "What physics fixes (size, gravity, diffusion, energy density), the allometric law, what engineers can copy.",
+        "evidence": "1 exam entry (C8) + 0 exercise items; allometric scaling Y=Y0*M^b sits on slide p-69 only: 0 exam entries, 0 exercise items.",
+        "topicIds": [
+          "physical-constraints-and-biomimicry"
+        ]
+      },
+      {
+        "title": "Course organisation, tracks and project menus",
+        "priority": "low",
+        "detail": "Four tracks, the 80/40 grade split, project menus; nothing in the exam list or exercise sheet tests them.",
+        "evidence": "0 exam entries and 0 exercise items in both the exam list and the EX1 sheet; the numbers available are organisational (9 departments, 4 tracks, 80%/40%).",
+        "topicIds": [
+          "bioengineering-course"
+        ]
+      }
+    ],
+    "questionTypes": [
+      {
+        "title": "Order-of-magnitude estimate checked against a real value",
+        "priority": "high",
+        "type": "Calculation",
+        "detail": "Estimate from given constants, then compare with a measured or biological value (body mass, xylem width, measured flow speed).",
+        "approach": [
+          "Convert to SI first: kcal to kJ, nm to m, % w/w to kg/L",
+          "One line of arithmetic, then round to 1 significant figure",
+          "Compare with the real value and say whether the model can explain it"
+        ],
+        "exampleIds": [
+          "bio1-e-diffusion-1",
+          "bio1-e-osmosis-1",
+          "bio1-e-capillarity-and-flow-1"
+        ]
+      },
+      {
+        "title": "Chain of supplied formulas",
+        "priority": "high",
+        "type": "Calculation",
+        "detail": "One formula's output feeds the next: area to C to Q to E to ATP count; concentration to particles to pressure.",
+        "approach": [
+          "Write the chain (A to C to Q to E) before computing anything",
+          "Use only the constants printed on the sheet",
+          "Check units at every arrow: m, F, C, J, mol"
+        ],
+        "exampleIds": [
+          "bio1-example-capacitor",
+          "bio1-e-electrostatics-2",
+          "bio1-e-electrostatics-3"
+        ]
+      },
+      {
+        "title": "Compare two systems and say which wins",
+        "priority": "high",
+        "type": "Combination",
+        "detail": "Two scenarios costed against each other - swim vs wait, 20 nm vs 100 um, protein vs neurotransmitter, capillary vs aorta - then a verdict.",
+        "approach": [
+          "Compute the same quantity for both cases",
+          "Compare times, distances or energies directly, not the raw numbers",
+          "Name the physical reason and quote the crossover distance"
+        ],
+        "exampleIds": [
+          "bio1-e-diffusion-2",
+          "bio1-e-diffusion-3",
+          "bio1-e-capillarity-and-flow-3"
+        ]
+      },
+      {
+        "title": "Explain a mechanism in words",
+        "priority": "high",
+        "type": "Conceptual",
+        "detail": "The 12 conceptual bullets C1-C12 ask for a mechanism or a reason, with no numbers attached.",
+        "approach": [
+          "One sentence per bullet, as a mechanism: cause then effect",
+          "Anchor it in the module's four agreed characteristics of life",
+          "Use the module's own words: steady state, out of equilibrium, dissipative structure"
+        ],
+        "exampleIds": [
+          "bio1-e-what-is-life-1",
+          "bio1-e-what-is-life-3",
+          "bio1-e-origin-of-life-2",
+          "bio1-e-physical-constraints-and-biomimicry-1"
+        ]
+      },
+      {
+        "title": "Read a number off a plot",
+        "priority": "medium",
+        "type": "Interpretation",
+        "detail": "A value must be extracted from a rendered graph, not a printed table, then used in the answer.",
+        "approach": [
+          "Find the crossing of the two curves",
+          "Read both axes there, quoting about 1 significant figure (gap 9)",
+          "Feed the read-off value into the follow-up calculation"
+        ],
+        "exampleIds": [
+          "bio1-e-diffusion-3"
+        ]
+      },
+      {
+        "title": "Multiple-choice discrimination",
+        "priority": "high",
+        "type": "Multiple choice",
+        "detail": "The paper is graded 2-hour multiple choice and the wording differs from the exam list (gap 1); distractors are near-misses of the right number.",
+        "approach": [
+          "Check units and the factor of two before committing",
+          "If two options differ by two, decide which particle count is meant and say so",
+          "Treat the exam list as a topic map, not as the paper"
+        ],
+        "exampleIds": [
+          "bio1-e-osmosis-2",
+          "bio1-e-water-2",
+          "bio1-e-energy-and-dissipation-2"
+        ]
+      }
+    ],
+    "traps": [
+      {
+        "title": "Factor of two in osmotic pressure",
+        "detail": "Each NaCl unit gives 2 ions, so \\(\\Pi=cRT\\) needs the particle concentration, not the formula-unit molarity. The exam list does not specify; state the assumption, since a grader may accept either factor if it is stated (gap 5)."
+      },
+      {
+        "title": "150 mM KCl is 150 mM K+ but 300 mM particles",
+        "detail": "BIO1-02 and BIO1-04 only work if the 150 mM is read as K+; the 'one excess negative ion in how many' ratio collapses if you use the particle count (gap 6)."
+      },
+      {
+        "title": "The 1/2 in the capacitor, and 'per mole' ATP",
+        "detail": "Stored energy is \\(E=CV^2/2=QV/2\\); the 1/2 is dropped constantly. 30 kJ is per mole of ATP, not per ATP molecule, and 507 g/mol is the ATP molar mass (BIO1-01, BIO1-05)."
+      },
+      {
+        "title": "kcal must become kJ first",
+        "detail": "BIO1-01: 1 kcal = 4.184 kJ, then about half the budget to ATP, then 30 kJ/mol, then 507 g/mol, then compare with the ~50 g of ATP in the body. Skipping the first step shifts the answer by ~4x."
+      },
+      {
+        "title": "Recompute, do not rescale, when D changes",
+        "detail": "\\(t=x^2/(2D)\\) needs x in m and D in m^2/s. A protein ~10x larger has ~10x smaller D because R is in the denominator of Stokes-Einstein (BIO1-08)."
+      },
+      {
+        "title": "Capillary radius in metres; Poiseuille d^4 and 32 vs 128",
+        "detail": "Jurin's law needs r0 (not the diameter) in metres with cos(theta) = 1; flow rate uses d^4/128 while mean velocity uses d/32, and 3000 Pa per cm must become Pa per metre (BIO1-12, BIO1-13)."
+      },
+      {
+        "title": "Read-off precision, and items never practised",
+        "detail": "The swim/diffuse crossover (~25-30 um, ~0.8-0.9 s) is read off a render, so beyond ~1 significant figure is not defensible (gap 9). Turgor pressure (C9), dissipative structures (C10) and Turing patterns (C12) have no exercise item at all (gap 2), and the 4 discussion parts have no answer key (gap 4). Deriving from first principles: 0 items, so apply the given formula rather than re-derive it."
+      },
+      {
+        "title": "Forgetting that the membrane is a sphere",
+        "detail": "The area of a sphere is A = 4πr² = πd², but many people reach for πr². Exercise 1 states that the cell is a sphere of 10 µm diameter, so the radius is 5 µm and the surface area comes from the sphere, not the disc. Get the exponent right and sanity-check the area against the cell you are describing."
+      },
+      {
+        "title": "Comparing the measured and the predicted capillary flow speed",
+        "detail": "Exercise 5 asks for the average flow speed in m/s and then says \"the measured value is 0.5 mm/s — comment on the\" difference. The expected answer comments on the discrepancy rather than hiding it: the Poiseuille ideal treats the vessel as a uniform pipe of Newtonian fluid, while real capillaries carry erythrocytes that deform, occupy a fraction of the cross-section, and push against the wall, so the ideal estimate is an upper bound on the speed and the non-ideal flow reduces it."
+      }
+    ]
+  }
+}

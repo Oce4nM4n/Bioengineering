@@ -1,0 +1,178 @@
+{
+  "practice": [
+    {
+      "id": "bio3-q-antibodies-and-antivenom-1",
+      "question": "A saw-scaled viper (Echis carinatus) can inject up to 140 mg of venom in a single bite, and the LD50 of this venom is 0.35 mg per kg of body weight (the dose that kills half the subjects). (a) At the LD50 dose, what total body mass does one full bite correspond to? (b) How many adults of 72 kg body mass could that one bite kill with 50% probability? (c) How many mice of 24 g body mass? (d) How much venom would have to be delivered to give exactly the LD50 dose to an animal of 600 kg body mass, and can one bite do that?",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "(a) 400 kg of body mass; (b) 5 adults of 72 kg; (c) 16 666 mice of 24 g (about 1.7 x 10^4); (d) 210 mg of venom would be needed for a 600 kg animal, but one 140 mg bite is not enough - it covers only 400 kg.",
+      "solutionSteps": [
+        {
+          "text": "Turn the venom mass of one bite into the body mass it is lethal for by dividing by the LD50 per kg; the mg of venom cancel and kg of body mass remain.",
+          "math": "m_{\\mathrm{lethal}} = \\frac{m_{\\mathrm{venom}}}{\\mathrm{LD}_{50}} = \\frac{140\\;\\mathrm{mg}}{0.35\\;\\mathrm{mg\\,kg^{-1}}} = 400\\;\\mathrm{kg}"
+        },
+        {
+          "text": "Divide that body mass by the mass of one adult; only whole animals can be killed, so round down, not up.",
+          "math": "N_{\\mathrm{adults}} = \\left\\lfloor \\frac{400\\;\\mathrm{kg}}{72\\;\\mathrm{kg}} \\right\\rfloor = \\left\\lfloor 5.56 \\right\\rfloor = 5"
+        },
+        {
+          "text": "Convert the mouse mass to kg so the units match, then divide and round down again.",
+          "math": "N_{\\mathrm{mice}} = \\left\\lfloor \\frac{400\\;\\mathrm{kg}}{0.024\\;\\mathrm{kg}} \\right\\rfloor = \\left\\lfloor 16666.7 \\right\\rfloor = 16\\,666"
+        },
+        {
+          "text": "Invert the relation to size a dose for one animal: venom required equals the LD50 per kg times the body mass.",
+          "math": "m_{\\mathrm{venom}} = \\mathrm{LD}_{50}\\,m_{\\mathrm{body}} = 0.35\\;\\mathrm{mg\\,kg^{-1}} \\times 600\\;\\mathrm{kg} = 210\\;\\mathrm{mg}"
+        },
+        {
+          "text": "Compare with what one bite delivers: 140 mg is less than the 210 mg required, so a single bite cannot reach the LD50 dose for a 600 kg animal.",
+          "math": "\\frac{140\\;\\mathrm{mg}}{0.35\\;\\mathrm{mg\\,kg^{-1}}} = 400\\;\\mathrm{kg} < 600\\;\\mathrm{kg}"
+        }
+      ],
+      "note": "The trap is treating the LD50 as a dose for one animal: it is quoted per kg, so the bite must first become a body mass, and the victim count is then rounded DOWN (5 adults at 72 kg get 0.39 mg/kg, above the LD50; a 6th would pull it to 0.32 mg/kg, below it).",
+      "topicIds": [
+        "antibodies-and-antivenom"
+      ],
+      "formulaIds": [
+        "bio3-f-antibodies-and-antivenom-ld50-victim-count"
+      ]
+    },
+    {
+      "id": "bio3-q-antibodies-and-antivenom-2",
+      "question": "An eastern diamondback rattlesnake (Crotalus adamanteus) can inject up to 300 mg of venom per bite but in the field delivers only 35 % of that yield. Its venom has the composition given below (molar mass in kDa and mass share in %): metalloproteases 60 kDa / 24.0 %; serine proteases 32 kDa / 14.0 %; phospholipase A2 15 kDa / 6.0 %; disintegrins 10 kDa / 16.0 %; lectins 30 kDa / 15.0 %; non-relevant material 25.0 % (no molar mass). You treat the patient with a pooled equine IgG antivenom: 4 IgG molecules are needed per toxin molecule, IgG is 150 kDa = 150 000 g/mol, and one vial holds 1 g of antibody. (a) What is the average molar mass of the relevant toxins? (b) How many moles of toxin were injected? (c) How many grams of IgG are needed? (d) How many vials should be given? (e) Two what-ifs: (i) the snake had delivered its full 300 mg maximum, and (ii) the theoretical 1:2 antibody-to-toxin ratio were used instead of the conservative 4:1. In each case, how much antibody and how many vials?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) 34.5 kDa, i.e. 3.45 x 10^4 g/mol; (b) 3.04 x 10^-6 mol of toxin injected; (c) 1.83 g of IgG; (d) 2 vials of 1 g; (e)(i) 5.22 g = 6 vials if the full 300 mg were delivered; (e)(ii) 0.91 g = 1 vial at the theoretical 1:2 ratio, which the course rules out because antibody is lost in the body before it reaches the toxin.",
+      "solutionSteps": [
+        {
+          "text": "Add the shares of the five toxin classes; the 25 % non-relevant material is not toxin and has no molar mass, so the weighted average is normalised over 75 %, not 100 %.",
+          "math": "w_{\\mathrm{rel}} = 100\\% - 25\\% = 75\\%"
+        },
+        {
+          "text": "Take the mass-weighted average molar mass of the toxin classes.",
+          "math": "\\bar{M} = \\frac{60(24) + 32(14) + 15(6) + 10(16) + 30(15)}{75} = \\frac{2588}{75} = 34.5\\;\\mathrm{kDa} = 3.45 \\times 10^{4}\\;\\mathrm{g\\,mol^{-1}}"
+        },
+        {
+          "text": "Use the venom actually injected: the snake delivers only 35 % of its 300 mg maximum.",
+          "math": "m_{\\mathrm{inj}} = 0.35 \\times 300\\;\\mathrm{mg} = 105\\;\\mathrm{mg} = 0.105\\;\\mathrm{g}"
+        },
+        {
+          "text": "Convert that venom mass into moles of toxin with the average molar mass.",
+          "math": "n_{\\mathrm{toxin}} = \\frac{0.105\\;\\mathrm{g}}{3.45 \\times 10^{4}\\;\\mathrm{g\\,mol^{-1}}} = 3.04 \\times 10^{-6}\\;\\mathrm{mol}"
+        },
+        {
+          "text": "Apply the neutralisation stoichiometry (4 IgG per toxin) and convert antibody moles into mass with M = 150 000 g/mol.",
+          "math": "m_{\\mathrm{IgG}} = 4 \\times 3.04 \\times 10^{-6}\\;\\mathrm{mol} \\times 1.5 \\times 10^{5}\\;\\mathrm{g\\,mol^{-1}} = 1.83\\;\\mathrm{g}"
+        },
+        {
+          "text": "Divide by the vial content and round up: a partial vial cannot be given.",
+          "math": "N_{\\mathrm{vials}} = \\left\\lceil \\frac{1.83\\;\\mathrm{g}}{1\\;\\mathrm{g}} \\right\\rceil = 2"
+        },
+        {
+          "text": "What-if (i): the dose scales linearly with the venom mass, so 300 mg instead of 105 mg needs 2.9 times more antibody and therefore 6 vials.",
+          "math": "m_{\\mathrm{IgG}} = 4 \\times \\frac{0.300\\;\\mathrm{g}}{3.45 \\times 10^{4}\\;\\mathrm{g\\,mol^{-1}}} \\times 1.5 \\times 10^{5}\\;\\mathrm{g\\,mol^{-1}} = 5.22\\;\\mathrm{g} \\;\\Rightarrow\\; N = \\left\\lceil 5.22 \\right\\rceil = 6"
+        },
+        {
+          "text": "What-if (ii): the theoretical 1:2 ratio halves the antibody mass and gives 1 vial, but it is never reached in practice because antibody is lost in the body, so 4:1 is the ratio used.",
+          "math": "m_{\\mathrm{IgG}} = 2 \\times 3.04 \\times 10^{-6}\\;\\mathrm{mol} \\times 1.5 \\times 10^{5}\\;\\mathrm{g\\,mol^{-1}} = 0.91\\;\\mathrm{g} \\;\\Rightarrow\\; N = \\left\\lceil 0.91 \\right\\rceil = 1"
+        }
+      ],
+      "note": "Three classic errors live here: dividing the weighted molar mass by 100 instead of 75, using 300 mg instead of the 105 mg delivered, and using the theoretical 1:2 ratio. Round the vial count UP, never down.",
+      "topicIds": [
+        "antibodies-and-antivenom"
+      ],
+      "formulaIds": [
+        "bio3-f-antibodies-and-antivenom-antivenom-vial-dose"
+      ]
+    },
+    {
+      "id": "bio3-q-antibodies-and-antivenom-3",
+      "question": "A laboratory mouse carries the heavy-chain variable-region locus on chromosome 14 with 40 V, 25 D and 6 J segments, the kappa light-chain locus on chromosome 2 with 30 V and 5 J segments, and the lambda light-chain locus on chromosome 22 with 35 V and 5 J segments. (a) Explain how random V(D)J recombination generates antibody diversity: state which segments each chain uses and on which chromosome, and give the number of distinct heavy-chain variable regions, of distinct light-chain variable regions, and of distinct antibody specificities (assume every heavy chain can pair with every light chain). (b) Explain how junctional diversity adds to this, and where somatic hypermutation and affinity maturation sit in the sequence of events. (c) Explain why class switch recombination from IgM to IgG, IgA or IgE does not create a new specificity, and what it does change.",
+      "type": "Explanation",
+      "difficulty": "medium",
+      "answer": "(a) The heavy chain (chromosome 14) uses one V, one D and one J segment: 40 x 25 x 6 = 6000 heavy-chain variable regions. Light chains use V and J only (no D): kappa (chromosome 2) 30 x 5 = 150 and lambda (chromosome 22) 35 x 5 = 175, so 325 light-chain variable regions. One specificity is one heavy chain plus one light chain, so 6000 x 325 = 1 950 000, about 2 x 10^6 specificities. (b) Junctional diversity: errors in joining the segments (extra or lost nucleotides at the V-D, D-J and V-J junctions) multiply the germline combinations; if each of the three joining sites adds a factor of 10 the repertoire grows to about 1.95 x 10^9. Somatic hypermutation and affinity maturation act only later: after a B cell with some affinity has been selected it multiplies, its variable-region genes mutate at a rate far above normal, and the clones that bind more tightly are selected again, so affinity climbs over successive rounds. (c) Class switch recombination rearranges only the heavy-chain constant region to a downstream C gene, leaving the variable region and its specificity untouched, so the number of specificities stays at about 2 x 10^6; what changes is the effector function (complement activation, Fc-receptor binding) and the tissue distribution.",
+      "solutionSteps": [
+        {
+          "text": "The heavy chain needs a D segment as well as V and J, and the three choices are independent, so the counts multiply.",
+          "math": "N_{\\mathrm{heavy}} = 40 \\times 25 \\times 6 = 6000"
+        },
+        {
+          "text": "Light chains have no D segment; kappa and lambda are alternative light chains, so their counts add.",
+          "math": "N_{\\kappa} = 30 \\times 5 = 150, \\quad N_{\\lambda} = 35 \\times 5 = 175, \\quad N_{\\mathrm{light}} = 150 + 175 = 325"
+        },
+        {
+          "text": "A specificity is one heavy chain paired with one light chain, so the two independent counts multiply.",
+          "math": "N_{\\mathrm{Ab}} = 6000 \\times 325 = 1\\,950\\,000 \\approx 2 \\times 10^{6}"
+        },
+        {
+          "text": "Junctional diversity multiplies the germline combinations: there are two heavy-chain junctions (V-D, D-J) and one light-chain junction (V-J), and a factor of 10 at each would give a 10^3 increase.",
+          "math": "N_{\\mathrm{Ab}}' = 1.95 \\times 10^{6} \\times 10 \\times 10 \\times 10 = 1.95 \\times 10^{9}"
+        },
+        {
+          "text": "Somatic hypermutation and affinity maturation act after the first selection: the chosen B cell multiplies, its variable-region genes mutate far above the normal rate, and the tighter binders are selected again, so affinity rises each round.",
+          "math": "\\mathrm{affinity}_{n+1} > \\mathrm{affinity}_{n}"
+        },
+        {
+          "text": "Class switch recombination swaps only the heavy-chain constant gene, so the specificity count is unchanged while each specificity gains four possible effector classes.",
+          "math": "N_{\\mathrm{specificities}} = N_{\\mathrm{Ab}}\\;(\\text{unchanged}), \\quad N_{\\mathrm{classes}} = 4"
+        }
+      ],
+      "note": "Two traps: kappa and lambda counts add but heavy and light counts multiply (a light chain never pairs with a light chain), and class switching does not make new specificities - it changes only the effector function and tissue distribution.",
+      "topicIds": [
+        "antibodies-and-antivenom"
+      ],
+      "formulaIds": []
+    },
+    {
+      "id": "bio3-q-antibodies-and-antivenom-4",
+      "question": "A biotech company claims: 'A camelid nanobody (VHH, 12 kDa) is 12.5 times smaller than an equine IgG (150 kDa), so our recombinant antivenom needs 12.5 times less antibody mass for the same bite, and one 0.05 g vial of our product replaces 12.5 vials of the 1 g equine product.' A green mamba (Dendroaspis angusticeps) can inject up to 120 mg of venom per bite but delivers only 60 % of that yield. Its venom: three-finger toxins 8 kDa / 20 %; phospholipase A2 14 kDa / 10 %; metalloproteases 55 kDa / 25 %; cytotoxins 30 kDa / 15 %; non-relevant material 30 % (no molar mass). The nanobody formulation uses 6 VHH molecules per toxin molecule (each VHH has a single binding site); the equine product uses 4 IgG molecules per toxin molecule. (a) What is the average molar mass of the relevant toxins? (b) How many moles of toxin were injected? (c) How many grams of VHH and how many grams of IgG would be needed for this bite? (d) How many vials of each product? (e) Evaluate the company's claim, stating what is right and what is wrong.",
+      "type": "Interpretation",
+      "difficulty": "hard",
+      "answer": "(a) 30.4 kDa, i.e. 3.04 x 10^4 g/mol; (b) 2.37 x 10^-6 mol of toxin; (c) 0.171 g of VHH (1.42 x 10^-5 mol) versus 1.42 g of IgG (9.49 x 10^-6 mol); (d) 4 nanobody vials of 0.05 g versus 2 equine vials of 1 g; (e) the claim is not supported. 12.5 is only the molar-mass ratio 150/12; the real mass ratio also carries the stoichiometry ratio, (4/6) x (150/12) = 8.3, because a single-site VHH needs 6 molecules per toxin where bivalent IgG needs 4. The vial claim fails too: a 0.05 g vial holds 20 times less antibody than a 1 g vial, so this bite needs 4 nanobody vials, not 1, and they replace 2 equine vials rather than 12.5. What the product genuinely gains is 8.3-fold less antibody mass per patient, plus recombinant and batch-consistent manufacture without immunised animals, less immunogenicity and better tissue penetration.",
+      "solutionSteps": [
+        {
+          "text": "Only the four toxin classes count; the 30 % non-relevant material is not toxin, so the weighted average is normalised over 70 %.",
+          "math": "w_{\\mathrm{rel}} = 100\\% - 30\\% = 70\\%"
+        },
+        {
+          "text": "Mass-weighted average molar mass of the four toxin classes.",
+          "math": "\\bar{M} = \\frac{8(20) + 14(10) + 55(25) + 30(15)}{70} = \\frac{2125}{70} = 30.4\\;\\mathrm{kDa} = 3.04 \\times 10^{4}\\;\\mathrm{g\\,mol^{-1}}"
+        },
+        {
+          "text": "Venom actually injected: 60 % of the 120 mg maximum.",
+          "math": "m_{\\mathrm{inj}} = 0.60 \\times 120\\;\\mathrm{mg} = 72\\;\\mathrm{mg} = 0.072\\;\\mathrm{g}"
+        },
+        {
+          "text": "Moles of toxin injected.",
+          "math": "n_{\\mathrm{toxin}} = \\frac{0.072\\;\\mathrm{g}}{3.04 \\times 10^{4}\\;\\mathrm{g\\,mol^{-1}}} = 2.37 \\times 10^{-6}\\;\\mathrm{mol}"
+        },
+        {
+          "text": "Nanobody product: 6 single-site VHH of 12 kDa per toxin molecule.",
+          "math": "m_{\\mathrm{VHH}} = 6 \\times 2.37 \\times 10^{-6}\\;\\mathrm{mol} \\times 1.2 \\times 10^{4}\\;\\mathrm{g\\,mol^{-1}} = 0.171\\;\\mathrm{g}"
+        },
+        {
+          "text": "Equine product: 4 bivalent IgG of 150 kDa per toxin molecule.",
+          "math": "m_{\\mathrm{IgG}} = 4 \\times 2.37 \\times 10^{-6}\\;\\mathrm{mol} \\times 1.5 \\times 10^{5}\\;\\mathrm{g\\,mol^{-1}} = 1.42\\;\\mathrm{g}"
+        },
+        {
+          "text": "Vial counts for the stated vial contents, rounded up.",
+          "math": "N_{\\mathrm{VHH}} = \\left\\lceil \\frac{0.171\\;\\mathrm{g}}{0.05\\;\\mathrm{g}} \\right\\rceil = 4, \\quad N_{\\mathrm{IgG}} = \\left\\lceil \\frac{1.42\\;\\mathrm{g}}{1\\;\\mathrm{g}} \\right\\rceil = 2"
+        },
+        {
+          "text": "Test the mass claim: 12.5 is the molar-mass ratio alone; the true mass ratio also includes the stoichiometry ratio, so it is 8.3, not 12.5.",
+          "math": "\\frac{m_{\\mathrm{IgG}}}{m_{\\mathrm{VHH}}} = \\frac{4}{6} \\times \\frac{150}{12} = 8.3"
+        },
+        {
+          "text": "Test the vial claim: the vial number is set by the vial content, not by molecular size, and a 0.05 g nanobody vial carries 20 times less antibody than a 1 g equine vial.",
+          "math": "\\frac{1\\;\\mathrm{g}}{0.05\\;\\mathrm{g}} = 20, \\quad N_{\\mathrm{VHH}} = 4 \\;\\mathrm{vials} \\;\\mathrm{replace}\\; 2 \\;\\mathrm{equine\\ vials}, \\;\\mathrm{not}\\; 1 \\;\\mathrm{for}\\; 12.5"
+        }
+      ],
+      "note": "The trap is the claim's two half-truths: molecular size sets the mass ratio only if both products use the same number of molecules per toxin, and vial counts follow from vial content, not from molecular mass. State the assumptions (60 % yield, 70 % relevant share, single-site versus bivalent stoichiometry) before doing the arithmetic.",
+      "topicIds": [
+        "antibodies-and-antivenom"
+      ],
+      "formulaIds": [
+        "bio3-f-antibodies-and-antivenom-antivenom-vial-dose"
+      ]
+    }
+  ]
+}

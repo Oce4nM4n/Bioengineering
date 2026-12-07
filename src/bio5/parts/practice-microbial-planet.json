@@ -1,0 +1,67 @@
+{
+  "practice": [
+    {
+      "id": "bio5-q-microbial-planet-1",
+      "question": "Earth is 4.6 billion years old and for roughly the first 3.8 billion years only microbial life existed. (a) In what sense do all other life forms depend on microorganisms today? (b) What did the early atmosphere look like when the first cells multiplied, and from where did those cells get their carbon, their energy and their electrons? (c) What changed when cyanobacteria appeared, and why could eukaryotes, plants and animals only follow afterwards?",
+      "type": "Explanation",
+      "difficulty": "easy",
+      "answer": "(a) Microbes run the global material and energy cycles (nutrient cycling, soil fertility) and support plant and human health, and they hold Earth's largest and most adaptable gene pool, so other life forms both depend on them and inherit their chemistry. (b) The atmosphere was anoxic (N2, CO2, CH4, no O2), so no O2 was available to oxidise biomolecules. The first cells were chemolithoautotrophs - carbon from CO2, energy and electrons from inorganic donors (H2, H2S, Fe2+) - and anoxygenic phototrophs that harvested light without splitting water. Prokaryotes accept more than 20 terminal electron acceptors. (c) Cyanobacteria split water, releasing O2 and slowly oxygenating the atmosphere to 20% O2; only then could the far more energy-yielding aerobic metabolism, and with it eukaryotes, algae, vascular plants and animals, evolve.",
+      "solutionSteps": [
+        {"text": "Place the microbial-only era on Earth's timeline.", "math": "t = \\frac{3.8}{4.6}\\times 100\\% = 83\\% \\text{ of Earth's history}"},
+        {"text": "Early atmosphere and the metabolism of the first cells: carbon source, energy source, electron donors, no O2.", "math": "\\text{atmosphere: } N_2,\\ CO_2,\\ CH_4\\ (\\text{no } O_2);\\quad \\text{carbon: } CO_2;\\quad \\text{energy/electrons: } H_2,\\ H_2S,\\ Fe^{2+}\\ \\text{or light without water splitting}"},
+        {"text": "The O2 step and the metabolic flexibility behind the anoxic era; those genes are still the resource bioengineering mines.", "math": "\\text{cyanobacteria: } H_2O \\rightarrow O_2;\\qquad 20\\%\\,O_2;\\qquad > 20\\ \\text{terminal electron acceptors};\\qquad 70\\text{-}90\\% \\text{ of biosynthetic-gene-cluster chemistry still unknown}"}
+      ],
+      "note": "Classic mistake: 'life began only after oxygen' - Earth was microbial-only for ~3.8 Gyr; the exam wants CO2 named as the carbon source and H2, H2S, Fe2+ or light as the energy/electron source.",
+      "topicIds": ["microbial-planet"]
+    },
+    {
+      "id": "bio5-q-microbial-planet-2",
+      "question": "A fluorescence census counts 5 000 cells in each of two hot-spring microbial mats. Mat P (orange, high temperature) contains 4 000, 600 and 400 cells of three morphotypes; Mat Q (white, cooler) contains 2 000, 1 800 and 1 200 cells of three morphotypes. (a) Compute the Shannon index H of each mat. (b) Compute Pielou's evenness E = H / ln S for each mat. (c) Both mats have the same richness S = 3 and the same total of 5 000 cells. Which mat is more diverse, and what does the comparison show about richness alone as a measure of diversity?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "H_P = 0.635 and H_Q = 1.077 (dimensionless); E_P = 0.578 and E_Q = 0.980 (dimensionless). Mat Q is the more diverse and more even community: equal richness and equal total cell number can hide completely different abundance distributions, so richness alone is not diversity.",
+      "solutionSteps": [
+        {"text": "Convert counts to fractions of each mat's 5 000 cells; proportions must sum to 1.", "math": "p_P = (0.80,\\ 0.12,\\ 0.08),\\ \\sum p_P = 1.00;\\quad p_Q = (0.40,\\ 0.36,\\ 0.24),\\ \\sum p_Q = 1.00"},
+        {"text": "Shannon sum for mat P, natural logarithm.", "math": "H_P = -\\left(0.80\\ln 0.80 + 0.12\\ln 0.12 + 0.08\\ln 0.08\\right) = 0.1785 + 0.2544 + 0.2021 = 0.6350"},
+        {"text": "Same for mat Q.", "math": "H_Q = -\\left(0.40\\ln 0.40 + 0.36\\ln 0.36 + 0.24\\ln 0.24\\right) = 0.3665 + 0.3678 + 0.3425 = 1.0768"},
+        {"text": "Normalise by the maximum the richness allows, then compare.", "math": "H_{\\max} = \\ln 3 = 1.0986;\\quad E_P = \\frac{0.6350}{1.0986} = 0.578;\\quad E_Q = \\frac{1.0768}{1.0986} = 0.980;\\quad H_Q - H_P = 0.4418 > 0"}
+      ],
+      "note": "The trap: 'diversity = number of species'. Here S = 3 and N = 5 000 in both mats, yet H is 0.64 versus 1.08; also use ln, not log10, and proportions, not counts.",
+      "topicIds": ["microbial-planet"],
+      "formulaIds": ["bio5-f-microbial-planet-shannon-diversity"]
+    },
+    {
+      "id": "bio5-q-microbial-planet-3",
+      "question": "A recombinant strain with a doubling time of 20 min is grown in a stirred-tank reactor that runs for exactly 240 min (4 h), inoculated with 5.0 x 10^4 cells; every cell divides into two and all daughters survive. (a) How many doublings take place during the run and how many cells are in the reactor at harvest? (b) Starting from a single cell, how many doublings are needed to reach the 'a billion cells become visible' threshold of 10^9 cells, how many whole doublings must pass to exceed it, and how long does that take at a 20 min doubling time? (c) The reactor is re-run with a ten times smaller inoculum, 5.0 x 10^3 cells: how many doublings are needed to reach the same harvest count as in (a), and how much longer must the reactor run? (d) A fresh reactor must contain 10^9 cells (a visible culture) after a further 5 doublings (100 min). What inoculum size must be transferred in?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) 12 doublings; N = 5.0 x 10^4 x 2^12 = 2.048 x 10^8 cells. (b) n = log2(10^9) = 29.9, so 30 whole doublings (after 29 doublings 5.37 x 10^8 cells, after 30 there are 1.074 x 10^9 cells); 30 x 20 min = 600 min = 10 h. (c) n = log2(2.048 x 10^8 / 5.0 x 10^3) = log2(40960) = 15.32, i.e. 16 whole doublings; the run must go from 240 min to 320 min, i.e. 80 min longer (66 min if the doubling count is not rounded up). (d) N_0 = 10^9 x 2^-5 = 3.125 x 10^7 cells (3.13 x 10^7 cells).",
+      "solutionSteps": [
+        {"text": "Convert run time into doublings with the doubling time g.", "math": "n = \\frac{t}{g} = \\frac{240\\ \\mathrm{min}}{20\\ \\mathrm{min}} = 12\\ \\text{doublings}"},
+        {"text": "Apply the binary-fission relation to the inoculum.", "math": "N = N_0 \\cdot 2^{n} = 5.0\\times 10^4 \\times 2^{12} = 5.0\\times 10^4 \\times 4096 = 2.048\\times 10^8\\ \\text{cells}"},
+        {"text": "Visibility threshold: invert with a base-2 logarithm, then check whole generations and the time.", "math": "n = \\log_2\\!\\left(\\frac{10^9}{1}\\right) = \\frac{\\ln 10^9}{\\ln 2} = \\frac{20.7233}{0.6931} = 29.90;\\quad 2^{29} = 5.37\\times 10^8 < 10^9;\\quad 2^{30} = 1.074\\times 10^9 > 10^9;\\quad t = 30 \\times 20\\ \\mathrm{min} = 600\\ \\mathrm{min} = 10\\ \\mathrm{h}"},
+        {"text": "A ten times smaller inoculum needs extra doublings to reach the same harvest count.", "math": "n = \\log_2\\!\\left(\\frac{2.048\\times 10^8}{5.0\\times 10^3}\\right) = \\log_2(40960) = 15.32 \\Rightarrow 16\\ \\text{whole doublings};\\quad \\Delta t = (16-12)\\times 20\\ \\mathrm{min} = 80\\ \\mathrm{min}"},
+        {"text": "Back-calculate the inoculum for a visible harvest after 5 more doublings.", "math": "N_0 = N \\cdot 2^{-n} = 10^9 \\times 2^{-5} = \\frac{10^9}{32} = 3.125\\times 10^7\\ \\text{cells}"}
+      ],
+      "note": "The trap: log10(10^9) = 9 is not a generation count - the per-generation factor is 2, so n = log2(10^9) = 29.9, i.e. 30 whole doublings. A smaller inoculum does not slow the doubling rate, it only adds generations.",
+      "topicIds": ["microbial-planet"],
+      "formulaIds": ["bio5-f-microbial-planet-binary-fission-doublings"]
+    },
+    {
+      "id": "bio5-q-microbial-planet-4",
+      "question": "An anaerobic digester sludge is characterised in two ways. (a) Plating on standard aerobic agar gives 4.0 x 10^4 CFU per mL of sludge, while microscopy gives 2.4 x 10^6 cells per mL: by what factor do the plate counts underestimate the cell number, is that factor inside the module's quoted 10 or 100 fold band, and what fraction of cells is culturable? (b) An amplicon survey of the same sludge detects 470 distinct taxa, of which 210 are supported by a single read and 70 by exactly two reads: estimate the total number of taxa with the Chao1 estimator and give the fraction of the estimated community that was missed. (c) A colleague argues: 'the total is 60 times the colony count, so multiply the relative abundances from the sequencing run by 60 to get absolute cell numbers per taxon.' Why is that wrong? (d) Name two consequences for running the digester that follow from the fact that a plate supplies one medium, one temperature, one pH, one oxygen level and one waiting time.",
+      "type": "Interpretation",
+      "difficulty": "hard",
+      "answer": "(a) The plate underestimates the cell number by 2.4 x 10^6 / 4.0 x 10^4 = 60 fold, inside the quoted 10-100 fold band; the culturable fraction is 1/60 = 1.7%. (b) S_Chao1 = 470 + 210^2/(2 x 70) = 470 + 315 = 785 taxa, so 315 taxa (40.1%) were missed. (c) Sequencing gives proportions, not absolute counts, and the 60-fold factor belongs to the culturable subset under one set of lab conditions: the plate over-represents fast generalists and misses anaerobes, so one common factor cannot convert relative abundances into absolute numbers; absolute counts need calibration (spike-in, flow cytometry or qPCR against the total). (d) The plate says nothing about the strictly anaerobic methanogens that run the digester, since they die in oxygen on aerobic agar, so process function must be assessed with DNA-based or anaerobic methods; and the cultured subset over-represents fast generalists, so colony counts and colony composition are a biased picture, and process control set on them (antibiotic dosing, pH set-point) would rest on a non-representative population.",
+      "solutionSteps": [
+        {"text": "Divide the microscopy count by the colony count for the plate-count anomaly factor; invert it for the culturable fraction.", "math": "\\frac{2.4\\times 10^6\\ \\text{cells mL}^{-1}}{4.0\\times 10^4\\ \\text{CFU mL}^{-1}} = 60;\\qquad \\text{culturable fraction} = \\frac{4.0\\times 10^4}{2.4\\times 10^6} = \\frac{1}{60} = 1.7\\%"},
+        {"text": "Apply Chao1 with taxon counts (not read counts) for the singletons and doubletons.", "math": "S_{\\mathrm{Chao1}} = S_{\\mathrm{obs}} + \\frac{f_1^2}{2 f_2} = 470 + \\frac{210^2}{2 \\times 70} = 470 + \\frac{44\\,100}{140} = 470 + 315 = 785\\ \\text{taxa}"},
+        {"text": "Express the undetected part as a fraction of the estimate; then separate what sequencing gives from what it does not give.", "math": "\\frac{785 - 470}{785} = \\frac{315}{785} = 0.401 = 40.1\\%;\\qquad p_i = \\frac{n_i}{\\sum_j n_j}\\ \\text{needs a calibrated } N\\ \\text{ for absolute } n_i"},
+        {"text": "Map the mechanism - the plate as a filter - onto the digester: one set of conditions cannot grow an anaerobic community.", "math": "\\text{filter: } 1\\ \\text{medium},\\ 1\\ T,\\ 1\\ \\text{pH},\\ 1\\ O_2\\ \\text{level},\\ 1\\ \\text{waiting time}\\ \\Rightarrow 98.3\\%\\ \\text{of cells never form a colony}"}
+      ],
+      "note": "Two traps: the plate count is not merely '10-100 fold off' - it also biases composition, so colony proportions cannot stand for sample proportions; and in Chao1, f_1 and f_2 count taxa, not reads, with the factor 2 kept.",
+      "topicIds": ["microbial-planet"],
+      "formulaIds": ["bio5-f-microbial-planet-chao1-richness"]
+    }
+  ]
+}

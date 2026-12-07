@@ -1,0 +1,411 @@
+[
+  {
+    "id": "central-dogma",
+    "title": "Central dogma: DNA, RNA and protein",
+    "priority": "medium",
+    "summary": "DNA→RNA→protein information flow: the double helix, replication, transcription, why cells keep both DNA and RNA, and the module's learning objectives.",
+    "prerequisites": [],
+    "sources": [
+      "s-01.md",
+      "s-02.md",
+      "s-03.md",
+      "s-05.md",
+      "s-07.md",
+      "s-10.md",
+      "s-16.md"
+    ],
+    "absorbs": [
+      "Module framing, learning objectives, and genotype vs phenotype",
+      "The central dogma and the structure of DNA",
+      "Excursion: DNA origami and nanoscale self-assembly",
+      "DNA replication: mechanism, speed, accuracy",
+      "Transcription: mechanism and the chemistry of RNA",
+      "Why both DNA and RNA: stability, half-life, fidelity",
+      "Module summaries and take-home messages"
+    ],
+    "evidence": "Q2, Q3, Q7 and Q8 test it (4 of 23 exam items) but no exercise item covers it, so medium; the site must supply the mechanism explanations.",
+    "formulaIds": [
+      "bio2-f-central-dogma-codon-count",
+      "bio2-f-central-dogma-duplex-base-composition"
+    ],
+    "exampleIds": [
+      "bio2-e-central-dogma-1",
+      "bio2-e-central-dogma-2",
+      "bio2-e-central-dogma-3"
+    ],
+    "calculatorIds": [
+      "seqspace-codon"
+    ],
+    "simIds": [],
+    "examIds": [
+      "bio2-q-central-dogma-1",
+      "bio2-q-central-dogma-2",
+      "bio2-q-central-dogma-3",
+      "bio2-q-central-dogma-4"
+    ]
+  },
+  {
+    "id": "chromatin-epigenetics",
+    "title": "Chromatin, DNA compaction and epigenetics",
+    "priority": "medium",
+    "summary": "Charged DNA packed with histones into nucleosomes, euchromatin vs heterochromatin, and methylation and histone acetylation switching genes on and off.",
+    "prerequisites": [
+      "central-dogma"
+    ],
+    "sources": [
+      "s-02.md",
+      "s-07.md",
+      "s-10.md"
+    ],
+    "absorbs": [
+      "DNA as a polyelectrolyte: compaction and chromatin",
+      "Epigenetics: methylation, histone modification and acetylation"
+    ],
+    "evidence": "3 of 46 items touch it: Q4 (how DNA is compacted to fit the nucleus), Q15 (epigenetic modifications) and exercise B13 (packing DNA into a 10 µm nucleus, the ×125 density gain); concept-only in the exam list, so medium.",
+    "formulaIds": [
+      "bio2-f-chromatin-epigenetics-compaction-ratio",
+      "bio2-f-chromatin-epigenetics-density-gain"
+    ],
+    "exampleIds": [
+      "bio2-e-chromatin-epigenetics-1",
+      "bio2-e-chromatin-epigenetics-2",
+      "bio2-e-chromatin-epigenetics-3"
+    ],
+    "calculatorIds": [],
+    "simIds": [
+      "dna-compaction"
+    ],
+    "examIds": [
+      "bio2-q-chromatin-epigenetics-1",
+      "bio2-q-chromatin-epigenetics-2",
+      "bio2-q-chromatin-epigenetics-3",
+      "bio2-q-chromatin-epigenetics-4"
+    ]
+  },
+  {
+    "id": "translation-proofreading",
+    "title": "Translation, the ribosome and kinetic proofreading",
+    "priority": "medium",
+    "summary": "The ribosome reads mRNA and builds amino-acid chains, the 20 residues in four chemical classes, mRNA vaccines, and the free-energy cost of proof reading.",
+    "prerequisites": [
+      "central-dogma"
+    ],
+    "sources": [
+      "s-05.md",
+      "s-06.md"
+    ],
+    "absorbs": [
+      "Translation: the ribosome, the 20 amino acids, and mRNA vaccines",
+      "Decoding specificity and kinetic proof reading"
+    ],
+    "evidence": "Q9 (translation, ribosome) and Q11 (kinetic proof reading) are 2 of 23 exam items, both qualitative; the exam-analysis gap list names proof reading slides-only, so medium.",
+    "formulaIds": [
+      "bio2-f-translation-proofreading-boltzmann-selectivity",
+      "bio2-f-translation-proofreading-kinetic-error-rate"
+    ],
+    "exampleIds": [
+      "bio2-e-translation-proofreading-1",
+      "bio2-e-translation-proofreading-2",
+      "bio2-e-translation-proofreading-3"
+    ],
+    "calculatorIds": [],
+    "simIds": [
+      "proofreading-fidelity"
+    ],
+    "examIds": [
+      "bio2-q-translation-proofreading-1",
+      "bio2-q-translation-proofreading-2",
+      "bio2-q-translation-proofreading-3",
+      "bio2-q-translation-proofreading-4"
+    ]
+  },
+  {
+    "id": "genetic-code",
+    "title": "The genetic code and the size of the sequence space",
+    "priority": "high",
+    "summary": "4³ = 64 codons on 20 amino acids, degeneracy and the three stop codons, encoding a peptide as DNA, and counting DNA and protein sequence space.",
+    "prerequisites": [
+      "central-dogma",
+      "translation-proofreading"
+    ],
+    "sources": [
+      "s-05.md",
+      "s-06.md",
+      "s-16.md",
+      "s-17.md"
+    ],
+    "absorbs": [
+      "The genetic code: 4^3 = 64 and the codon table",
+      "Exercise Q1: encoding a peptide with DNA",
+      "Exercise Q3: the size of the sequence space"
+    ],
+    "evidence": "The exam-analysis counts 6 items touching the codon table (A2, A4, Q10, B01, B06, 1a) and 6 touching sequence space (A1, A4, B01, B07, B08, B09); A2 and A4 are quantitative exam items, so high.",
+    "formulaIds": [
+      "bio2-f-genetic-code-codon-space",
+      "bio2-f-genetic-code-sequence-space",
+      "bio2-f-genetic-code-synonymous-sequences"
+    ],
+    "exampleIds": [
+      "bio2-e-genetic-code-1",
+      "bio2-e-genetic-code-2",
+      "bio2-e-genetic-code-3"
+    ],
+    "calculatorIds": [
+      "seqspace-codon"
+    ],
+    "simIds": [],
+    "examIds": [
+      "bio2-q-genetic-code-1",
+      "bio2-q-genetic-code-2",
+      "bio2-q-genetic-code-3",
+      "bio2-q-genetic-code-4"
+    ]
+  },
+  {
+    "id": "reading-frames-orfs",
+    "title": "Reading frames and open reading frames",
+    "priority": "high",
+    "summary": "Three reading frames per strand and six for dsDNA, scanning a printed sequence for ORFs by hand, and the probability that chance produces one.",
+    "prerequisites": [
+      "genetic-code"
+    ],
+    "sources": [
+      "s-06.md",
+      "s-16.md",
+      "s-17.md"
+    ],
+    "absorbs": [
+      "Reading frames and open reading frames",
+      "Exercise Q2: how often does chance produce an ORF?"
+    ],
+    "evidence": "6 items touch frames and ORFs (A3, B02, B03, B04, B05, B06) and 5 touch chance-ORF probability (A3, B02, B03, B04, B05); A3 asks how many ORFs a given length of dsDNA has, so high.",
+    "formulaIds": [
+      "bio2-f-reading-frames-orfs-orf-probability",
+      "bio2-f-reading-frames-orfs-orf-length-and-frames"
+    ],
+    "exampleIds": [
+      "bio2-e-reading-frames-orfs-1",
+      "bio2-e-reading-frames-orfs-2",
+      "bio2-e-reading-frames-orfs-3"
+    ],
+    "calculatorIds": [
+      "orf-finder-chance"
+    ],
+    "simIds": [],
+    "examIds": [
+      "bio2-q-reading-frames-orfs-1",
+      "bio2-q-reading-frames-orfs-2",
+      "bio2-q-reading-frames-orfs-3",
+      "bio2-q-reading-frames-orfs-4"
+    ]
+  },
+  {
+    "id": "information-content-of-cell",
+    "title": "Information content of a cell: genome to metabolome",
+    "priority": "high",
+    "summary": "Bytes needed to describe a cell (genome, transcriptome, proteome, metabolome), genome size across organisms, DNA as a storage medium, Landauer's floor on erasing a bit.",
+    "prerequisites": [
+      "central-dogma",
+      "genetic-code"
+    ],
+    "sources": [
+      "s-03.md",
+      "s-04.md",
+      "s-10.md",
+      "s-17.md"
+    ],
+    "absorbs": [
+      "Exercise Q4: the information content of a cell",
+      "Genome size and the information content of a genome",
+      "DNA as an information-storage medium",
+      "The energy of information: Landauer's limit and DNA erasure"
+    ],
+    "evidence": "Largest cluster in the exam-analysis: genome size touches 12 items (A3, A5, A6, B04, B05, B10, B11, B12, B13, 4aD, 4f, 4g), information in bits/bytes 9, proteome 5, transcriptome 4, metabolome 4; A5 and A6 are calculations, so high.",
+    "formulaIds": [
+      "bio2-f-information-content-of-cell-layer-bits",
+      "bio2-f-information-content-of-cell-dna-density",
+      "bio2-f-information-content-of-cell-copy-number-concentration"
+    ],
+    "exampleIds": [
+      "bio2-e-information-content-of-cell-1",
+      "bio2-e-information-content-of-cell-2",
+      "bio2-e-information-content-of-cell-3"
+    ],
+    "calculatorIds": [
+      "cell-information-budget"
+    ],
+    "simIds": [],
+    "examIds": [
+      "bio2-q-information-content-of-cell-1",
+      "bio2-q-information-content-of-cell-2",
+      "bio2-q-information-content-of-cell-3",
+      "bio2-q-information-content-of-cell-4"
+    ]
+  },
+  {
+    "id": "gene-regulation",
+    "title": "Gene regulation: operons, the lac operon and regulons",
+    "priority": "medium",
+    "summary": "Positive and negative control, the lac operon truth table for lactose and glucose, eukaryotic regulation in six stages, transcription factors, regulons, operon clustering.",
+    "prerequisites": [
+      "central-dogma"
+    ],
+    "sources": [
+      "s-07.md",
+      "s-08.md",
+      "s-09.md",
+      "s-10.md",
+      "s-11.md"
+    ],
+    "absorbs": [
+      "Why regulate? Positive and negative control",
+      "The lac operon: two independent regulatory elements",
+      "Eukaryotic gene regulation: six stages, initiation, regulons",
+      "Co-regulation, regulons, and predicting regulatory effects",
+      "Why are genes clustered as operons?"
+    ],
+    "evidence": "Q12, Q13 and Q14 are qualitative exam items and no exercise item backs them; the exam-analysis gap list names the lac operon and transcription factors slides-only, so medium.",
+    "formulaIds": [
+      "bio2-f-gene-regulation-lac-operon-and-gate",
+      "bio2-f-gene-regulation-lac-operon-output"
+    ],
+    "exampleIds": [
+      "bio2-e-gene-regulation-1",
+      "bio2-e-gene-regulation-2",
+      "bio2-e-gene-regulation-3"
+    ],
+    "calculatorIds": [],
+    "simIds": [
+      "lac-operon-state"
+    ],
+    "examIds": [
+      "bio2-q-gene-regulation-1",
+      "bio2-q-gene-regulation-2",
+      "bio2-q-gene-regulation-3",
+      "bio2-q-gene-regulation-4"
+    ]
+  },
+  {
+    "id": "pcr-sequencing",
+    "title": "PCR and DNA sequencing",
+    "priority": "high",
+    "summary": "PCR cycles and exponential amplification, sequencing by synthesis, nanopore long reads, the falling cost of reading a genome, and who should hold your genetic data.",
+    "prerequisites": [
+      "central-dogma"
+    ],
+    "sources": [
+      "s-03.md",
+      "s-04.md"
+    ],
+    "absorbs": [
+      "PCR: amplifying DNA",
+      "DNA sequencing: three generations and the cost collapse",
+      "Third-generation nanopore sequencing and long reads",
+      "Who should hold your genetic data? Privacy and public cohorts"
+    ],
+    "evidence": "Q5 asks for the PCR principle plus a simple calculation of exponential amplification (quantitative, so high) and Q6 covers sequencing by synthesis and nanopore; no exercise item covers either, so the site must supply worked PCR maths.",
+    "formulaIds": [
+      "bio2-f-pcr-sequencing-amplification",
+      "bio2-f-pcr-sequencing-cycles-for-target"
+    ],
+    "exampleIds": [
+      "bio2-e-pcr-sequencing-1",
+      "bio2-e-pcr-sequencing-2",
+      "bio2-e-pcr-sequencing-3"
+    ],
+    "calculatorIds": [
+      "pcr-amplification"
+    ],
+    "simIds": [],
+    "examIds": [
+      "bio2-q-pcr-sequencing-1",
+      "bio2-q-pcr-sequencing-2",
+      "bio2-q-pcr-sequencing-3",
+      "bio2-q-pcr-sequencing-4"
+    ]
+  },
+  {
+    "id": "dna-editing-tools",
+    "title": "Recombinant DNA, cloning vectors and CRISPR-Cas",
+    "priority": "medium",
+    "summary": "Cut-and-paste with restriction enzymes and ligase, cloning vectors, blue-white screening and transformation, then CRISPR-Cas9 targeting, its Nobel Prize, approved therapies and germline ethics.",
+    "prerequisites": [
+      "pcr-sequencing",
+      "gene-regulation"
+    ],
+    "sources": [
+      "s-11.md",
+      "s-12.md",
+      "s-13.md"
+    ],
+    "absorbs": [
+      "Recombinant DNA: requirements, isolation workflow and the chemistry of joining",
+      "Cloning vectors, blue-white screening and transformation",
+      "CRISPR/Cas9 mechanism: from CRISPR array to a cut target",
+      "CRISPR/Cas as a routine tool, and the 2020 Nobel Prize",
+      "CRISPR applications and the first FDA-approved gene therapies",
+      "Germline editing, He Jiankui and the CCR5 delta 32 affair"
+    ],
+    "evidence": "Q17 (what is CRISPR-Cas and what is it used for) is the only exam item and the exam-analysis gap list names CRISPR slides-only; the recombinant-DNA and vector half is slide material that no exam question touches, so medium.",
+    "formulaIds": [
+      "bio2-f-dna-editing-tools-crispr-guide-specificity",
+      "bio2-f-dna-editing-tools-restriction-site-frequency"
+    ],
+    "exampleIds": [
+      "bio2-e-dna-editing-tools-1",
+      "bio2-e-dna-editing-tools-2",
+      "bio2-e-dna-editing-tools-3"
+    ],
+    "calculatorIds": [],
+    "simIds": [
+      "recognition-specificity"
+    ],
+    "examIds": [
+      "bio2-q-dna-editing-tools-1",
+      "bio2-q-dna-editing-tools-2",
+      "bio2-q-dna-editing-tools-3",
+      "bio2-q-dna-editing-tools-4"
+    ]
+  },
+  {
+    "id": "applied-biotech",
+    "title": "Cell factories, GMOs and synthetic biology",
+    "priority": "low",
+    "summary": "Engineered cells as factories for insulin and enzymes, transgenic crops such as golden rice, engineered organisms in food and materials, synthetic biology as an engineering discipline.",
+    "prerequisites": [
+      "dna-editing-tools",
+      "gene-regulation"
+    ],
+    "sources": [
+      "s-13.md",
+      "s-14.md",
+      "s-15.md",
+      "s-16.md"
+    ],
+    "absorbs": [
+      "Cell factories: engineered microorganisms as industrial producers",
+      "GMOs and transgenic crops: golden rice and salt tolerance",
+      "Engineered organisms in food and materials",
+      "Synthetic biology: whole-pathway engineering and its foundations"
+    ],
+    "evidence": "No item in the 23 exam questions or the 23 exercise-sheet items (B01-B18, 1a, 4aD, 4dD, 4f, 4g) touches cell factories, GMOs or synthetic biology, so low; the slides cover it and it still gets a page.",
+    "formulaIds": [
+      "bio2-f-applied-biotech-orf-probability",
+      "bio2-f-applied-biotech-chance-orfs-in-genome"
+    ],
+    "exampleIds": [
+      "bio2-e-applied-biotech-1",
+      "bio2-e-applied-biotech-2",
+      "bio2-e-applied-biotech-3"
+    ],
+    "calculatorIds": [
+      "orf-finder-chance"
+    ],
+    "simIds": [],
+    "examIds": [
+      "bio2-q-applied-biotech-1",
+      "bio2-q-applied-biotech-2",
+      "bio2-q-applied-biotech-3"
+    ]
+  }
+]

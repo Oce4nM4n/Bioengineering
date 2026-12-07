@@ -1,0 +1,140 @@
+{
+  "formulas": [
+    {
+      "id": "bio4-f-sources-of-genetic-variability-gwas-z-test",
+      "name": "GWAS Z-test for a SNP association",
+      "priority": "high",
+      "latex": "Z = \\frac{\\hat{\\beta}}{\\mathrm{SE}(\\hat{\\beta})}, \\quad P = 2\\,\\Phi(-|Z|)",
+      "summary": "Turns the estimated effect of a SNP and its standard error into a Z statistic and the two-sided probability of seeing an effect that large if the SNP had no effect.",
+      "variables": [
+        {"symbol": "Z", "name": "Z-statistic for the SNP", "unit": "1", "description": "How many standard errors the estimated effect lies away from zero."},
+        {"symbol": "\\hat{\\beta}", "name": "Estimated effect of the SNP (regression coefficient)", "unit": "1", "description": "Estimated change in the trait, or in the log-odds of disease, per extra copy of the allele."},
+        {"symbol": "\\mathrm{SE}(\\hat{\\beta})", "name": "Standard error of the effect estimate", "unit": "1", "description": "Standard deviation of the estimated effect over repeated samples of the cohort."},
+        {"symbol": "P", "name": "Two-sided p-value", "unit": "1", "description": "Probability of a result at least as extreme as the observed one if the SNP truly has no effect."},
+        {"symbol": "\\Phi", "name": "Standard normal cumulative distribution function", "unit": "1", "description": "Area under the standard normal curve below a given value, read from a normal table."},
+        {"symbol": "2", "name": "Two-tailed multiplier", "unit": "1", "description": "Constant that doubles the one-sided tail probability because the test is two-sided."}
+      ],
+      "whenToUse": "A question gives an effect estimate and its standard error for a SNP and asks whether the SNP is associated with the trait, or asks for the p-value or the height of the peak.",
+      "recognise": [
+        "\"effect estimate\", \"regression coefficient\", \"odds ratio\" or \"standard error\" quoted for a SNP",
+        "\"is this SNP significantly associated with the trait?\" or \"what is the p-value?\""
+      ],
+      "rearrangements": [
+        {"for": "P", "latex": "P = 2\\,\\Phi(-|Z|) = 2\\left(1 - \\Phi(|Z|)\\right)", "note": "the normal-table form; use it when you have a Z but no table for the tail"},
+        {"for": "\\hat{\\beta}", "latex": "\\hat{\\beta} = Z \\cdot \\mathrm{SE}(\\hat{\\beta})", "note": "recovers the effect size when you know the Z and the standard error"},
+        {"for": "Z", "latex": "|Z| = \\Phi^{-1}\\left(1 - \\frac{P}{2}\\right)", "note": "turns a reported p-value back into the Z that produced it"}
+      ],
+      "assumptions": [
+        "Cases and controls are independent samples from the same population, and the SNP is not simply a marker of population structure.",
+        "The effect estimate is approximately normally distributed, so the normal Z is a good stand-in for the t statistic.",
+        "The SNP has two alleles and the genotype is coded additively (0, 1 or 2 copies of the effect allele).",
+        "The resulting p-value is per SNP; any genome-wide claim needs the multiple-testing correction."
+      ],
+      "workedExample": {
+        "question": "A GWAS finds a SNP with effect estimate 0.18 cm per allele and standard error 0.06 cm. What is Z, what is the two-sided p-value, and at what height would the SNP sit on a Manhattan plot?",
+        "steps": [
+          "Z = effect estimate / standard error = 0.18 / 0.06 = 3.0",
+          "P = 2Φ(-|Z|) = 2Φ(-3.0) = 2 × 0.00135 = 0.0027",
+          "Manhattan height = -log10(0.0027) = 2.57"
+        ],
+        "answer": "Z = 3.0, P = 0.0027, Manhattan height ≈ 2.6, far below the genome-wide line (height ≈ 7.3)"
+      },
+      "commonMistakes": [
+        "Using Φ(|Z|) instead of 2Φ(-|Z|): that is the one-sided probability and halves the p-value.",
+        "Reading the p-value as the chance that the SNP has no effect: it is the chance of the data given no effect.",
+        "Forgetting that the two tails are needed: Φ(|Z|) + Φ(-|Z|) = 1, so 2Φ(-|Z|) = 2(1 - Φ(|Z|))."
+      ],
+      "topicIds": ["sources-of-genetic-variability"]
+    },
+    {
+      "id": "bio4-f-sources-of-genetic-variability-manhattan-bonferroni",
+      "name": "Manhattan plot height and genome-wide significance threshold",
+      "priority": "high",
+      "latex": "H = -\\log_{10} P, \\quad P_{\\mathrm{thr}} = \\frac{\\alpha}{m}",
+      "summary": "Converts a p-value into the height at which it is drawn on a Manhattan plot and gives the Bonferroni threshold a peak must clear to count as a genome-wide hit.",
+      "variables": [
+        {"symbol": "H", "name": "Manhattan plot height", "unit": "1", "description": "Minus log10 of the p-value, so a peak of height 4 means P = 10⁻⁴."},
+        {"symbol": "P", "name": "p-value of the SNP", "unit": "1", "description": "Probability of a result this extreme if the SNP has no effect."},
+        {"symbol": "P_{\\mathrm{thr}}", "name": "Genome-wide significance threshold", "unit": "1", "description": "Smallest p-value that still survives the multiple-testing correction over the whole genome."},
+        {"symbol": "\\alpha", "name": "Family-wise error rate", "unit": "1", "description": "Probability of at least one false positive across the genome; conventionally 0.05."},
+        {"symbol": "m", "name": "Number of independent tests (SNPs) performed", "unit": "1", "description": "Count of genome-wide tests, about 10⁶ for a chip-based GWAS and fewer after collapsing correlated SNPs."},
+        {"symbol": "\\log_{10}", "name": "Base-10 logarithm", "unit": "1", "description": "The logarithm used on the y-axis of a Manhattan plot."}
+      ],
+      "whenToUse": "You must read a Manhattan plot, explain the red significance line, convert a peak height into a p-value, or justify why a per-test threshold of 10⁻⁴ is not genome-wide significant.",
+      "recognise": [
+        "\"Manhattan plot\", \"peak height\", \"significance line/threshold\" or \"-log10 P\"",
+        "\"how many false positives do you expect at this threshold?\""
+      ],
+      "rearrangements": [
+        {"for": "P", "latex": "P = 10^{-H}", "note": "reads the p-value off the height of a peak on the plot"},
+        {"for": "H", "latex": "H_{\\mathrm{thr}} = -\\log_{10}\\left(\\frac{\\alpha}{m}\\right)", "note": "the height at which the genome-wide significance line sits"},
+        {"for": "m", "latex": "m = \\frac{\\alpha}{P_{\\mathrm{thr}}}", "note": "how many independent tests a given threshold allows"}
+      ],
+      "assumptions": [
+        "The m tests are independent; SNPs are linked by linkage disequilibrium, so the true number of independent tests is below the SNP count and Bonferroni is conservative.",
+        "The null hypothesis of no association is true for nearly every SNP tested.",
+        "α is the genome-wide family-wise error rate, conventionally 0.05, applied once over all m tests."
+      ],
+      "workedExample": {
+        "question": "A GWAS tests 10⁶ SNPs with α = 0.05. (a) What is the genome-wide Bonferroni threshold? (b) At what height does that line sit on a Manhattan plot? (c) A SNP peaks at height 5.5: what is its p-value, and is it genome-wide significant?",
+        "steps": [
+          "(a) P_thr = α/m = 0.05 / 10⁶ = 5 × 10⁻⁸",
+          "(b) H_thr = -log10(5 × 10⁻⁸) = -(0.70 - 8) = 7.30",
+          "(c) P = 10^(-5.5) = 3.16 × 10⁻⁶; since 3.16 × 10⁻⁶ > 5 × 10⁻⁸ the SNP is not genome-wide significant"
+        ],
+        "answer": "(a) 5 × 10⁻⁸; (b) height ≈ 7.3; (c) P ≈ 3.2 × 10⁻⁶, significant at 10⁻⁴ but not genome-wide"
+      },
+      "commonMistakes": [
+        "Reading a height of 4 as p = 4: the axis is -log10 P, so height 4 means P = 10⁻⁴.",
+        "Treating the slide's 10⁻⁴ line as genome-wide significance: at 10⁻⁴ with 10⁶ SNPs you expect about 100 false positives (10⁻⁴ × 10⁶).",
+        "Plotting log10 P instead of -log10 P, which turns strong hits into downward spikes."
+      ],
+      "topicIds": ["sources-of-genetic-variability"]
+    },
+    {
+      "id": "bio4-f-sources-of-genetic-variability-heritability",
+      "name": "Broad-sense heritability and the missing heritability gap",
+      "priority": "medium",
+      "latex": "h^2 = \\frac{V_G}{V_P}, \\qquad V_P = V_G + V_E",
+      "summary": "Gives the share of a trait's variance in a population that is genetic, and lets you work out how much of it a GWAS has captured and how much is still missing.",
+      "variables": [
+        {"symbol": "h^2", "name": "Broad-sense heritability", "unit": "1", "description": "Fraction of the phenotypic variance in the population that is attributable to genetic differences."},
+        {"symbol": "V_G", "name": "Genetic variance", "unit": "m²", "description": "Variance of the trait among individuals that is due to genetic differences."},
+        {"symbol": "V_P", "name": "Phenotypic variance", "unit": "m²", "description": "Total observed variance of the trait in the population studied."},
+        {"symbol": "V_E", "name": "Environmental variance", "unit": "m²", "description": "Variance of the trait due to environmental differences such as nutrition, illness and upbringing."}
+      ],
+      "whenToUse": "A question asks what fraction of a trait's variation is genetic, how much of it a GWAS has captured, or why most heritability is still described as missing.",
+      "recognise": [
+        "\"heritability\", \"h²\", or \"how much of the variance is genetic?\"",
+        "\"missing heritability\", \"180 genes\", or the slide's 10 % of variance in height"
+      ],
+      "rearrangements": [
+        {"for": "V_G", "latex": "V_G = h^2 \\cdot V_P", "note": "the genetic variance implied by a measured heritability"},
+        {"for": "V_E", "latex": "V_E = V_P - V_G = V_P(1 - h^2)", "note": "the environmental variance left once h² is known"},
+        {"for": "h^2", "latex": "h^2 = 1 - \\frac{V_E}{V_P}", "note": "form to use when the slide gives environmental and total variance"}
+      ],
+      "assumptions": [
+        "Variance splits cleanly into genetic and environmental parts, V_P = V_G + V_E, so gene-environment covariance is not counted.",
+        "Genotype and environment act independently, so the two parts of the variance can simply be added.",
+        "The population is large, the trait is measured the same way in everyone, and the environment is not confounded with genotype.",
+        "This is broad-sense heritability: V_G includes additive, dominance and epistatic effects, so it is larger than the additive-only value."
+      ],
+      "workedExample": {
+        "question": "In a cohort of adults, height has phenotypic variance V_P = 3.0 × 10⁻³ m², genetic variance V_G = 1.2 × 10⁻³ m² and environmental variance V_E = 1.8 × 10⁻³ m². (a) What is the broad-sense heritability? (b) GWAS hits explain only 30 % of V_G: what fraction of V_P do they explain, and how much heritability is missing?",
+        "steps": [
+          "Check the partition: V_G + V_E = 1.2 × 10⁻³ + 1.8 × 10⁻³ = 3.0 × 10⁻³ m² = V_P",
+          "(a) h² = V_G / V_P = 1.2 × 10⁻³ / 3.0 × 10⁻³ = 0.40 (40 %)",
+          "(b) variance captured = 0.30 × V_G = 0.30 × 1.2 × 10⁻³ = 3.6 × 10⁻⁴ m²; as a fraction of V_P: 3.6 × 10⁻⁴ / 3.0 × 10⁻³ = 0.12 (12 %)",
+          "Missing heritability = h² - 0.12 = 0.40 - 0.12 = 0.28 (28 % of V_P still unexplained)"
+        ],
+        "answer": "h² = 0.40 (40 %); GWAS explains 3.6 × 10⁻⁴ m², i.e. 12 % of V_P, leaving 28 % of V_P (0.28) as missing heritability"
+      },
+      "commonMistakes": [
+        "Confusing broad-sense with narrow-sense heritability: h² counts all genetic variance (additive, dominance, epistasis), so the narrow-sense value is smaller.",
+        "Treating heritability as a property of one individual: it describes variance in a population in a given environment, not how much of one person's height is genetic.",
+        "Reading missing heritability as an error in the experiment: it comes from rare variants, structural variants and many tiny effects that a common-SNP GWAS cannot detect."
+      ],
+      "topicIds": ["sources-of-genetic-variability"]
+    }
+  ]
+}

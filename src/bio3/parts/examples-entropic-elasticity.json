@@ -1,0 +1,216 @@
+{
+  "examples": [
+    {
+      "id": "bio3-e-entropic-elasticity-1",
+      "category": "Random-coil size and entropic spring constant of a disordered chain",
+      "title": "Coil size and entropic spring constant of a disordered polypeptide",
+      "difficulty": "medium",
+      "prompt": "A disordered polypeptide segment has a contour length L = 120 nm and a Kuhn length l = 1.5 nm. At T = 300 K it is pulled between two traps until the end-to-end distance is R = 30 nm. (a) How many Kuhn segments does the chain have, and what is the root-mean-square end-to-end distance of its free coil? (b) What is the entropic spring constant of the chain, and what holding force is needed to keep the ends at R = 30 nm? (c) How much configurational entropy does the chain lose when it is stretched from R = 0 to R = 30 nm? Give the loss in units of k_B per molecule and in J/(mol K).",
+      "given": [
+        "Contour length L = 120 nm",
+        "Kuhn length l = 1.5 nm",
+        "Temperature T = 300 K",
+        "Extension R = 30 nm",
+        "Boltzmann constant k_B = 1.38 × 10^-23 J/K",
+        "Molar gas constant R_gas = N_A k_B = 8.31 J/(mol K)"
+      ],
+      "recognise": "The question gives a contour length and a Kuhn (or persistence) length and asks for a coil size, a force or a spring constant. That is the disordered-chain statistics problem: everything follows from N = L/l, ⟨R²⟩ = N l² and f = 3k_BTR/(N l²).",
+      "concepts": [
+        "freely jointed (Kuhn) chain statistics",
+        "root-mean-square end-to-end distance of a random coil",
+        "entropic spring constant",
+        "Hookean force–extension relation",
+        "configurational entropy loss on stretching"
+      ],
+      "steps": [
+        {
+          "text": "The Kuhn length is the length of one effectively independent segment, so the number of segments follows from the contour length.",
+          "math": "N = \\frac{L}{l} = \\frac{120\\ \\mathrm{nm}}{1.5\\ \\mathrm{nm}} = 80"
+        },
+        {
+          "text": "A random walk of N steps of length l has ⟨R²⟩ = N l²; the root-mean-square coil size is its square root. (By symmetry ⟨R⟩ = 0 for a free coil, so the rms size is √⟨R²⟩.)",
+          "math": "\\langle R^{2}\\rangle = N l^{2} = 80 \\times (1.5\\ \\mathrm{nm})^{2} = 180\\ \\mathrm{nm}^{2}, \\qquad R_{\\mathrm{rms}} = \\sqrt{180\\ \\mathrm{nm}^{2}} = 13.4\\ \\mathrm{nm}"
+        },
+        {
+          "text": "The chain is an entropic spring whose stiffness comes from the loss of conformations on stretching: k_spring = 3k_BT/(N l²). Convert N l² to m² first.",
+          "math": "N l^{2} = 180\\ \\mathrm{nm}^{2} = 1.8\\times10^{-16}\\ \\mathrm{m}^{2}, \\qquad k_{\\mathrm{spring}} = \\frac{3 k_B T}{N l^{2}} = \\frac{3 \\times 1.38\\times10^{-23}\\ \\mathrm{J\\,K^{-1}} \\times 300\\ \\mathrm{K}}{1.8\\times10^{-16}\\ \\mathrm{m}^{2}} = 6.9\\times10^{-5}\\ \\mathrm{N\\,m^{-1}}"
+        },
+        {
+          "text": "The magnitude of the holding force is the Hookean force at the extension.",
+          "math": "|f| = k_{\\mathrm{spring}} R = 6.9\\times10^{-5}\\ \\mathrm{N\\,m^{-1}} \\times 30\\times10^{-9}\\ \\mathrm{m} = 2.07\\times10^{-12}\\ \\mathrm{N} = 2.1\\ \\mathrm{pN}"
+        },
+        {
+          "text": "The entropy follows from the Gaussian extension probability, which is exponential in R², so the entropy loss is proportional to R². It depends on geometry only, not on T.",
+          "math": "\\Delta S = S(R) - S(0) = -\\frac{3 k_B R^{2}}{2 N l^{2}} = -\\frac{3\\times (30\\ \\mathrm{nm})^{2}}{2 \\times 180\\ \\mathrm{nm}^{2}}\\, k_B = -7.5\\, k_B"
+        },
+        {
+          "text": "Convert to molar units by multiplying by N_A k_B.",
+          "math": "\\Delta S = -7.5 \\times 8.31\\ \\mathrm{J\\,mol^{-1}K^{-1}} = -62\\ \\mathrm{J\\,mol^{-1}K^{-1}}"
+        }
+      ],
+      "answer": "N = 80 Kuhn segments; R_rms = 13.4 nm; k_spring = 6.9 × 10^-5 N/m (69 µN/m); |f| = 2.07 × 10^-12 N = 2.1 pN at R = 30 nm; ΔS = -7.5 k_B per molecule = -62 J/(mol K).",
+      "units": "N (pN) for the force; N/m for the spring constant; nm for the coil size; J/(mol K) for the entropy",
+      "verification": [
+        "Dimensional check: k_B T/(N l²) = (J K^-1 × K)/m² = J/m² = N/m, so 6.9 × 10^-5 N/m is indeed a stiffness.",
+        "Back-substitution: 6.9 × 10^-5 N/m × 30 × 10^-9 m = 2.07 × 10^-12 N, the quoted force.",
+        "Regime and order of magnitude: R/L = 30/120 = 0.25 < 1, so the Gaussian form is valid; a 13 nm coil for a 120 nm disordered chain and a 2 pN force are the sizes seen in single-molecule tweezers, and ½ k R² = 3.1 × 10^-20 J = 19 kJ/mol is the size of typical loop-closure energies of small disordered domains."
+      ],
+      "commonMistakes": [
+        "Treating the contour length as the coil size: the coil is only 13 nm long because ⟨R²⟩ = N l², not N L².",
+        "Expecting ⟨R⟩ = R_rms: a random coil has ⟨R⟩ = 0 by symmetry; the rms size is √⟨R²⟩ = l√N.",
+        "Dropping the factor 3 in k_spring = 3k_BT/(N l²) makes the quoted force 3× too small.",
+        "Writing the entropy loss as proportional to R; the Gaussian probability is exponential in R², so the loss is quadratic in R."
+      ],
+      "alternatives": [
+        "Force without the spring constant: |f| = 3 k_BTR/(N l²) = 3 × 1.38e-23 × 300 × 30e-9 / 1.8e-16 = 2.07 × 10^-12 N.",
+        "Coil size directly from l√N = 1.5 nm × √80 = 13.4 nm, and molar entropy from N_A k_B = 8.31 J/(mol K) instead of converting via ΔG = -TΔS."
+      ],
+      "topicIds": ["entropic-elasticity"],
+      "formulaIds": ["bio3-f-entropic-elasticity-entropic-force"]
+    },
+    {
+      "id": "bio3-e-entropic-elasticity-2",
+      "category": "Comparing single- and double-stranded DNA stiffness",
+      "title": "Holding forces for ssDNA and dsDNA of equal contour length",
+      "difficulty": "medium",
+      "prompt": "Two DNA molecules of the same contour length L = 500 nm are compared: a double-stranded molecule with persistence length p_ds = 50 nm and a single-stranded molecule with persistence length p_ss = 2.5 nm. At T = 298 K each is stretched between two traps until the end-to-end distance is R = 200 nm. (a) How many Kuhn segments does each molecule have, and what is N l² for each? (b) What holding force does each molecule need at R = 200 nm? (c) By what factor must the contour length of the single-stranded molecule be increased so that it needs the same force as the double-stranded one at the same extension?",
+      "given": [
+        "Contour length of both molecules L = 500 nm",
+        "dsDNA persistence length p_ds = 50 nm",
+        "ssDNA persistence length p_ss = 2.5 nm",
+        "Extension R = 200 nm",
+        "Temperature T = 298 K",
+        "Boltzmann constant k_B = 1.38 × 10^-23 J/K",
+        "Kuhn length l = 2p"
+      ],
+      "recognise": "The question names two DNA molecules with different persistence lengths and asks for forces, or for how many times larger one force is. That is the ssDNA-versus-dsDNA comparison: only the segment length (and hence N l² = 2Lp) changes between the molecules, while R, k_B and T are shared.",
+      "concepts": [
+        "Kuhn length l = 2p",
+        "number of Kuhn segments N = L/l",
+        "N l² = 2Lp for a chain of given contour length",
+        "entropic force f = 3k_BTR/(N l²)",
+        "stiffness ratio between ssDNA and dsDNA"
+      ],
+      "steps": [
+        {
+          "text": "The Kuhn length is twice the persistence length for both molecules.",
+          "math": "l_{\\mathrm{ds}} = 2p_{\\mathrm{ds}} = 100\\ \\mathrm{nm}, \\qquad l_{\\mathrm{ss}} = 2p_{\\mathrm{ss}} = 5\\ \\mathrm{nm}"
+        },
+        {
+          "text": "The number of independent segments follows from the contour length and the Kuhn length; the double strand is much stiffer and therefore much more coarsely segmented.",
+          "math": "N_{\\mathrm{ds}} = \\frac{L}{l_{\\mathrm{ds}}} = \\frac{500\\ \\mathrm{nm}}{100\\ \\mathrm{nm}} = 5, \\qquad N_{\\mathrm{ss}} = \\frac{L}{l_{\\mathrm{ss}}} = \\frac{500\\ \\mathrm{nm}}{5\\ \\mathrm{nm}} = 100"
+        },
+        {
+          "text": "The combination entering the force is N l² = (L/l) l² = L l = 2Lp, which also shows at once how the two molecules differ.",
+          "math": "N_{\\mathrm{ds}} l_{\\mathrm{ds}}^{2} = 5 \\times (100\\ \\mathrm{nm})^{2} = 5\\times10^{4}\\ \\mathrm{nm}^{2} = 5\\times10^{-14}\\ \\mathrm{m}^{2}, \\qquad N_{\\mathrm{ss}} l_{\\mathrm{ss}}^{2} = 100 \\times (5\\ \\mathrm{nm})^{2} = 2.5\\times10^{3}\\ \\mathrm{nm}^{2} = 2.5\\times10^{-15}\\ \\mathrm{m}^{2}"
+        },
+        {
+          "text": "Insert the double strand into the entropic force; R, k_B and T are identical for the two molecules, so only N l² distinguishes them.",
+          "math": "|f_{\\mathrm{ds}}| = \\frac{3 k_B T R}{N_{\\mathrm{ds}} l_{\\mathrm{ds}}^{2}} = \\frac{3 \\times 1.38\\times10^{-23}\\ \\mathrm{J\\,K^{-1}} \\times 298\\ \\mathrm{K} \\times 200\\times10^{-9}\\ \\mathrm{m}}{5\\times10^{-14}\\ \\mathrm{m}^{2}} = 4.93\\times10^{-14}\\ \\mathrm{N} = 49\\ \\mathrm{fN}"
+        },
+        {
+          "text": "Same calculation for the single strand.",
+          "math": "|f_{\\mathrm{ss}}| = \\frac{3 k_B T R}{N_{\\mathrm{ss}} l_{\\mathrm{ss}}^{2}} = \\frac{3 \\times 1.38\\times10^{-23} \\times 298 \\times 200\\times10^{-9}}{2.5\\times10^{-15}} = 9.87\\times10^{-13}\\ \\mathrm{N} = 0.99\\ \\mathrm{pN}"
+        },
+        {
+          "text": "The force ratio is therefore the inverse ratio of N l², and because N l² = 2Lp it equals the ratio of persistence lengths.",
+          "math": "\\frac{f_{\\mathrm{ss}}}{f_{\\mathrm{ds}}} = \\frac{N_{\\mathrm{ds}} l_{\\mathrm{ds}}^{2}}{N_{\\mathrm{ss}} l_{\\mathrm{ss}}^{2}} = \\frac{5\\times10^{-14}}{2.5\\times10^{-15}} = 20 = \\frac{p_{\\mathrm{ds}}}{p_{\\mathrm{ss}}} = \\frac{50}{2.5}"
+        },
+        {
+          "text": "For equal forces at equal extension the two molecules must have the same N l², i.e. the same product L p, so the single strand needs a proportionally longer contour length.",
+          "math": "L_{\\mathrm{ss,new}} p_{\\mathrm{ss}} = L_{\\mathrm{ds}} p_{\\mathrm{ds}} \\quad\\Rightarrow\\quad L_{\\mathrm{ss,new}} = L_{\\mathrm{ds}} \\frac{p_{\\mathrm{ds}}}{p_{\\mathrm{ss}}} = 500\\ \\mathrm{nm} \\times 20 = 10\\ \\mu\\mathrm{m}"
+        }
+      ],
+      "answer": "dsDNA: N = 5 segments, N l² = 5.0 × 10^4 nm², |f| = 4.93 × 10^-14 N = 49 fN. ssDNA: N = 100 segments, N l² = 2.5 × 10^3 nm², |f| = 9.87 × 10^-13 N = 0.99 pN. The single strand needs 20× the force; to match the double strand's force its contour length must be 10 µm, i.e. 20× longer.",
+      "units": "N (fN, pN) for the forces; nm² for N l²; nm (µm) for the contour length",
+      "verification": [
+        "Two routes to the ratio agree: from the segment numbers 5.0 × 10^4/2.5 × 10^3 = 20, and from the persistence lengths alone p_ds/p_ss = 50/2.5 = 20.",
+        "Back-substitution: 3 × 1.38e-23 J/K × 298 K × 200e-9 m / 2.5e-15 m² = 9.87e-13 N, the quoted ssDNA force.",
+        "Dimensional check: k_B T R/(N l²) = J × m/m² = J/m = N.",
+        "Regime and scale: R/L = 200/500 = 0.4 < 1, so the Gaussian form applies to both; 49 fN for double-stranded DNA and ≈1 pN for single-stranded DNA at a 200 nm extension are the magnitudes seen in tweezers experiments."
+      ],
+      "commonMistakes": [
+        "Cancelling N between the two molecules: N differs (5 versus 100) because l differs, and it is N l² = 2Lp that enters the force.",
+        "Using the persistence length where the Kuhn length belongs: l = 2p, so 50 nm → 100 nm and 2.5 nm → 5 nm; using p directly changes N l² by a factor 4 and the force ratio by 4.",
+        "Assuming a longer single strand is stiffer per unit length: the force scales as 1/(2Lp), so the contour length must be raised twenty-fold to compensate for the small persistence length.",
+        "Reporting a negative force when the question asks how large a holding force is needed; the restoring force is negative, the holding force is a positive magnitude."
+      ],
+      "alternatives": [
+        "Skip N and l entirely: N l² = 2Lp gives 5.0 × 10^4 nm² and 2.5 × 10^3 nm² directly.",
+        "Get the single-strand force from the double-strand force: f_ss = f_ds p_ds/p_ss = 49 fN × 20 = 0.99 pN; check part (c) with N' = 10000/5 = 2000 and N' l² = 2000 × 25 nm² = 5.0 × 10^4 nm², identical to the dsDNA."
+      ],
+      "topicIds": ["entropic-elasticity"],
+      "formulaIds": ["bio3-f-entropic-elasticity-entropic-force", "bio3-f-entropic-elasticity-ss-vs-ds-dna-force"]
+    },
+    {
+      "id": "bio3-e-entropic-elasticity-3",
+      "category": "Free-energy cost and temperature dependence of stretching",
+      "title": "Entropy, free energy and work when a disordered chain is stretched",
+      "difficulty": "hard",
+      "prompt": "A disordered protein domain is a Gaussian chain of N = 150 Kuhn segments of Kuhn length l = 1.0 nm (contour length L = 150 nm). It is stretched quasistatically between two traps from a coiled state to an end-to-end distance R = 20 nm. (a) How much configurational entropy does the chain lose? (b) At T = 300 K, what is the free-energy change of the chain and how much work does the apparatus do on it? (c) The same stretch is repeated at T = 77 K: what are the entropy change, the free-energy change and the holding force at R = 20 nm?",
+      "given": [
+        "Number of Kuhn segments N = 150",
+        "Kuhn length l = 1.0 nm",
+        "Contour length L = 150 nm",
+        "Extension R = 20 nm",
+        "Temperature T = 300 K, and T = 77 K for part (c)",
+        "Boltzmann constant k_B = 1.38 × 10^-23 J/K",
+        "Avogadro number N_A = 6.02 × 10^23 mol^-1"
+      ],
+      "recognise": "The question asks about entropy, free energy or work when a disordered chain is stretched, and how these change with temperature. The key is that the entropy loss comes from the Gaussian extension probability P(R) ∝ exp(-3R²/2Nl²), and the holding force is f = T ∂S/∂R.",
+      "concepts": [
+        "entropy loss on stretching a Gaussian chain",
+        "free-energy change at constant temperature",
+        "work done in a reversible quasistatic stretch",
+        "temperature dependence of the entropic force",
+        "Hookean entropic spring"
+      ],
+      "steps": [
+        {
+          "text": "Only the combination N l² enters the statistics, so compute it once in both nm² and m².",
+          "math": "N l^{2} = 150 \\times (1.0\\ \\mathrm{nm})^{2} = 150\\ \\mathrm{nm}^{2} = 1.5\\times10^{-16}\\ \\mathrm{m}^{2}"
+        },
+        {
+          "text": "The entropy loss follows from the Gaussian probability of the extension. It is quadratic in R and depends on geometry only, so it is the same at every temperature.",
+          "math": "\\Delta S = S(R) - S(0) = -\\frac{3 k_B R^{2}}{2 N l^{2}} = -\\frac{3\\times (20\\ \\mathrm{nm})^{2}}{2\\times 150\\ \\mathrm{nm}^{2}}\\, k_B = -4\\, k_B = -5.5\\times10^{-23}\\ \\mathrm{J\\,K^{-1}}"
+        },
+        {
+          "text": "At constant temperature the free-energy change is ΔG = -T ΔS; multiply by N_A to state it per mole of chains.",
+          "math": "\\Delta G_{300} = -T\\Delta S = 300\\ \\mathrm{K} \\times 4 \\times 1.38\\times10^{-23}\\ \\mathrm{J\\,K^{-1}} = 1.66\\times10^{-20}\\ \\mathrm{J} = 1.66\\times10^{-20}\\times6.02\\times10^{23}\\ \\mathrm{J\\,mol^{-1}} = 10.0\\ \\mathrm{kJ\\,mol^{-1}}"
+        },
+        {
+          "text": "The holding force is the entropic force; the stiffness follows from the same N l² and scales with T.",
+          "math": "k_{\\mathrm{spring}} = \\frac{3 k_B T}{N l^{2}} = \\frac{3\\times1.38\\times10^{-23}\\times300}{1.5\\times10^{-16}} = 8.28\\times10^{-5}\\ \\mathrm{N\\,m^{-1}}, \\qquad |f| = k_{\\mathrm{spring}} R = 8.28\\times10^{-5}\\times20\\times10^{-9} = 1.66\\times10^{-12}\\ \\mathrm{N} = 1.66\\ \\mathrm{pN}"
+        },
+        {
+          "text": "For a reversible quasistatic stretch of a Hookean spring the work done is the area under the force–extension line, ½ f R, and it must equal ΔG. This is an independent check on part (b).",
+          "math": "W = \\int_0^R f\\, dR = \\frac{1}{2} k_{\\mathrm{spring}} R^{2} = \\frac{1}{2}\\times8.28\\times10^{-5}\\times(20\\times10^{-9})^{2} = 1.66\\times10^{-20}\\ \\mathrm{J} = 1.66\\times10^{-20}\\times6.02\\times10^{23}\\ \\mathrm{J\\,mol^{-1}} = 10.0\\ \\mathrm{kJ\\,mol^{-1}} = \\Delta G_{300}"
+        },
+        {
+          "text": "Repeat at 77 K: the entropy loss is unchanged because it is purely geometric, while the free energy and the force both scale with T.",
+          "math": "\\Delta S = -4\\, k_B, \\qquad \\Delta G_{77} = 77\\times4\\times1.38\\times10^{-23} = 4.25\\times10^{-21}\\ \\mathrm{J} = 4.25\\times10^{-21}\\times6.02\\times10^{23}\\ \\mathrm{J\\,mol^{-1}} = 2.56\\ \\mathrm{kJ\\,mol^{-1}}, \\qquad |f_{77}| = \\frac{3 k_B\\times77\\times20\\times10^{-9}}{1.5\\times10^{-16}} = 4.25\\times10^{-13}\\ \\mathrm{N} = 0.425\\ \\mathrm{pN}"
+        }
+      ],
+      "answer": "ΔS = -4 k_B per molecule (-5.5 × 10^-23 J/K, i.e. -33 J/(mol K)). At 300 K: ΔG = 1.66 × 10^-20 J = 10.0 kJ/mol, work done = 1.66 × 10^-20 J, and the holding force at R = 20 nm is |f| = 1.66 × 10^-12 N = 1.66 pN. At 77 K: ΔS is still -4 k_B, ΔG = 4.25 × 10^-21 J = 2.56 kJ/mol, and |f| = 4.25 × 10^-13 N = 0.425 pN.",
+      "units": "J/K per molecule and J/(mol K) for the entropy; J (kJ/mol) for the free energy and the work; N (pN) for the force",
+      "verification": [
+        "Two independent routes to the free energy agree: ΔG = -TΔS = 1.66 × 10^-20 J and ΔG = ½ k_spring R² = 1.66 × 10^-20 J; equivalently W = ½ f R = ½ × 1.66 × 10^-12 × 20 × 10^-9 = 1.66 × 10^-20 J.",
+        "Back-substitution of the entropy relation: f = T ∂S/∂R = 300 × 3 × 1.38e-23 × 20e-9 / 1.5e-16 = 1.66 × 10^-12 N, the quoted force.",
+        "Dimensional check: k_B T R²/(N l²) = J × m²/m² = J, so ΔG is an energy per molecule.",
+        "Order of magnitude: 10 kJ/mol is the size of typical loop-closure and folding energies of small disordered domains, and 1.7 pN at a 20 nm extension is a realistic single-molecule force; cooling to 77 K reduces force and free energy by the same factor 77/300 = 0.26 while the entropy loss is untouched."
+      ],
+      "commonMistakes": [
+        "Writing ΔG = ΔS, i.e. treating the entropy loss as an energy; the free energy needs the factor T (ΔG = -TΔS).",
+        "Using W = f R instead of W = ½ f R; because the force starts at zero and grows linearly, f R is twice the work done (2 × 1.66 × 10^-20 J here).",
+        "Assuming the entropy loss depends on temperature; ΔS = -3k_BR²/(2Nl²) depends only on geometry, so cooling leaves ΔS unchanged but cuts ΔG and the force in proportion to T.",
+        "Expecting a warmer chain to be easier to stretch; f ∝ k_B T, so warming makes the chain stiffer and the holding force larger."
+      ],
+      "alternatives": [
+        "Get ΔG from the work integral W = ½ k R² instead of from -TΔS; the two must agree (both 1.66 × 10^-20 J at 300 K).",
+        "Get the force directly from |f| = 3k_BTR/(N l²) = 3 × 1.38e-23 × 300 × 20e-9 / 1.5e-16 = 1.66e-12 N, skipping the spring constant."
+      ],
+      "topicIds": ["entropic-elasticity"],
+      "formulaIds": ["bio3-f-entropic-elasticity-entropic-force"]
+    }
+  ]
+}

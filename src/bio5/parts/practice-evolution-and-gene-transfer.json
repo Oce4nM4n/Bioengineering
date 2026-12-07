@@ -1,0 +1,70 @@
+{
+  "practice": [
+    {
+      "id": "bio5-q-evolution-and-gene-transfer-1",
+      "question": "A strain needs a plasmid-borne beta-lactamase gene. (a) Name the four mechanisms by which DNA moves between bacterial cells and, for each, state what moves the DNA or what must be present. (b) Explain why gaining the gene by horizontal gene transfer (HGT) is much faster for the cell than evolving the same resistance by mutation, and state whether the transfer is directed by need.",
+      "type": "Explanation",
+      "difficulty": "easy",
+      "answer": "(a) Conjugation: live cell-to-cell contact via a pilus passes the plasmid; Transformation: the cell takes up free exogenous DNA from the environment; Transduction: a bacteriophage carries DNA from one cell into another; Gene transfer agents (GTAs): virus-like particles encoded in the prokaryote's own genome move DNA between cells. (b) HGT delivers an already working gene in one event, so the cell skips the many generations of random mutation plus selection needed to evolve the function de novo. The transfer is not directed by need: it needs a chance contact, a free DNA molecule or a phage infection, and selection afterwards sorts whatever arrived.",
+      "solutionSteps": [
+        {"text": "Sort the four routes by what physically carries the DNA.", "math": "\\text{Conjugation: contact + pilus}\\quad \\text{Transformation: free DNA}\\quad \\text{Transduction: phage}\\quad \\text{GTAs: encoded particles}"},
+        {"text": "Compare the two routes to resistance: de novo mutation needs many independent draws each generation, while one transfer event delivers a ready-made gene.", "math": "\\text{de novo: }M=N\\mu\\ \\text{mutants per generation},\\quad P=1-(1-\\mu)^{n}\\ll 1;\\quad \\text{HGT: }1\\ \\text{event}"},
+        {"text": "Check directedness: neither mutation nor transfer responds to need, only selection sorts the variants that exist.", "math": "\\mu\\ \\text{random w.r.t. need},\\quad \\text{selection acts only if }s>1"}
+      ],
+      "note": "Trap: mixing up conjugation with transduction, or calling GTAs phages (they are encoded by the prokaryote itself), and assuming HGT is directed - only selection is.",
+      "topicIds": ["evolution-and-gene-transfer"],
+      "formulaIds": ["bio5-f-evolution-and-gene-transfer-mutation-supply"]
+    },
+    {
+      "id": "bio5-q-evolution-and-gene-transfer-2",
+      "question": "A soil bacterium has generation time g = 12 min and mutation rate mu = 5 x 10^-8 per cell per generation. It starts as N0 = 5 x 10^5 cells and grows exponentially for 6 h. (a) How many generations pass in 6 h? (b) What is the population size after 6 h? (c) How many new mutants per generation are expected at that point? (d) What is the probability that a given lineage has accumulated a mutation by then? (e) A hypermutator strain with mu = 1 x 10^-5 per cell per generation supplies how many times more new mutants per generation than the wild type at the same population size?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) n = 30 generations; (b) N = 5.37 x 10^14 cells; (c) M = 2.68 x 10^7 new mutants per generation; (d) P = 1.5 x 10^-6 per lineage, about 1 in 6.7 x 10^5 lineages; (e) 200-fold more new mutants per generation.",
+      "solutionSteps": [
+        {"text": "One generation is one doubling; convert the generation time to hours and count the doublings.", "math": "g=12\\,\\text{min}=0.2\\,\\text{h},\\quad n=\\frac{t}{g}=\\frac{6\\,\\text{h}}{0.2\\,\\text{h}}=30\\ \\text{generations}"},
+        {"text": "Each doubling doubles the population.", "math": "N=N_0\\,2^{n}=5\\times 10^{5}\\times 2^{30}=5\\times 10^{5}\\times 1.074\\times 10^{9}=5.37\\times 10^{14}\\ \\text{cells}"},
+        {"text": "Every cell can mutate once per generation, so the mutant supply is N mu.", "math": "M=N\\mu=5.37\\times 10^{14}\\times 5\\times 10^{-8}=2.68\\times 10^{7}\\ \\text{mutants per generation}"},
+        {"text": "A lineage mutates at least once in n generations with probability 1-(1-mu)^n; n mu is tiny so the limit applies.", "math": "P=1-(1-5\\times 10^{-8})^{30}\\approx n\\mu=30\\times 5\\times 10^{-8}=1.5\\times 10^{-6}"},
+        {"text": "At the same population size the supply scales with the rate, so the hypermutator factor is the rate ratio.", "math": "\\frac{M_{\\text{hyper}}}{M_{\\text{WT}}}=\\frac{1\\times 10^{-5}}{5\\times 10^{-8}}=200"}
+      ],
+      "note": "Trap: mu is per cell per generation, so the population enters only through M = N mu; and do not swap the two mu's - the dimensionless mutation probability versus the specific growth rate mu_g = 0.693/g in h^-1.",
+      "topicIds": ["evolution-and-gene-transfer"],
+      "formulaIds": ["bio5-f-evolution-and-gene-transfer-mutation-supply"]
+    },
+    {
+      "id": "bio5-q-evolution-and-gene-transfer-3",
+      "question": "A culture contains a resistant mutant at one cell in 4 x 10^7 cells (p0 = 2.5 x 10^-8). After the antibiotic is added, the resistant cells grow 40% faster than the sensitive ones (s = 1.4) and the culture grows with specific growth rate mu_g = 0.28 h^-1. (a) By what factor are the odds of resistance multiplied after 40 h of selection? (b) What fraction of the population is resistant after that time? (c) How long does resistance need to reach 50% of the population? (d) If the mutant had been 10^4-fold rarer (p0 = 2.5 x 10^-12), how much longer would part (c) take?",
+      "type": "Calculation",
+      "difficulty": "hard",
+      "answer": "(a) The odds are multiplied by e^4.48 = 88.2; (b) p = 2.2 x 10^-6, i.e. about 2.2 resistant cells per 10^6 cells; (c) about 156 h (6.5 days) to reach 50% resistant; (d) about 82 h (3.4 days) longer, i.e. about 239 h in total.",
+      "solutionSteps": [
+        {"text": "Selection multiplies the odds, and the exponent is the fitness advantage (s-1) times the growth rate, not s and not the mutation rate.", "math": "\\frac{p_t}{1-p_t}=\\frac{p_0}{1-p_0}\\,e^{(s-1)\\mu_g t},\\qquad (s-1)\\mu_g=(1.4-1)\\times 0.28=0.112\\ \\text{h}^{-1}"},
+        {"text": "(a) Odds multiplier after 40 h of selection.", "math": "E=(s-1)\\mu_g t=0.112\\times 40=4.48,\\qquad e^{E}=e^{4.48}=88.2"},
+        {"text": "(b) Convert the multiplied odds back into a frequency.", "math": "\\frac{p_t}{1-p_t}=2.5\\times 10^{-8}\\times 88.2=2.21\\times 10^{-6},\\quad p_t=\\frac{2.21\\times 10^{-6}}{1+2.21\\times 10^{-6}}=2.21\\times 10^{-6}"},
+        {"text": "(c) At 50% the odds equal 1, so solve the odds form for time.", "math": "t=\\frac{\\ln\\!\\left[\\frac{p_t(1-p_0)}{p_0(1-p_t)}\\right]}{(s-1)\\mu_g}=\\frac{\\ln\\!\\left[\\frac{0.5(1-2.5\\times 10^{-8})}{2.5\\times 10^{-8}\\times 0.5}\\right]}{0.112}=\\frac{\\ln(4\\times 10^{7})}{0.112}=\\frac{17.50}{0.112}=156\\ \\text{h}"},
+        {"text": "(d) Only p0 changes and ln(p0) enters additively, so the extra time is ln(10^4) over the same rate.", "math": "\\Delta t=\\frac{\\ln(2.5\\times 10^{-8}/2.5\\times 10^{-12})}{0.112}=\\frac{\\ln(10^{4})}{0.112}=\\frac{9.21}{0.112}=82\\ \\text{h}"}
+      ],
+      "note": "Trap: the exponent is (s-1) mu_g - writing e^{s mu_g t} breaks the neutral case s = 1 - and p0 must be a fraction (2.5 x 10^-8, not 1).",
+      "topicIds": ["evolution-and-gene-transfer"],
+      "formulaIds": ["bio5-f-evolution-and-gene-transfer-selection-on-resistance"]
+    },
+    {
+      "id": "bio5-q-evolution-and-gene-transfer-4",
+      "question": "An antibiotic is added to a culture at log10(CFU) = 9.0. The count falls to log10(CFU) = 7.0 after 0.5 h and to 6.5 at t = 4 h, when the antibiotic is removed; the count then climbs at 0.2 log10 units per hour. Single-cell tracking of 120 cells shows 9 that regrow once the drug is gone. (a) What is the kill rate in the first 0.5 h and over the following 3.5 h, and how many times slower is the second phase? (b) What is the total log10 reduction when the drug is removed, and what fraction of the starting CFU is still culturable? (c) What fraction of the tracked cells were persisters, and how does that compare with the CFU fraction in (b)? (d) How long after drug removal does the count climb back to its starting value, and why can the bulk curve look flat while the culture still relapses?",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "(a) 4.0 log10 units per hour in the first 0.5 h and 0.14 log10 units per hour over hours 0.5-4, so the slow phase kills 28-fold slower per hour; (b) L = 2.5 log10 units, so 3.2 x 10^-3 of the starting CFU (0.32%, about 3.2 x 10^6 of 10^9 CFU) is still culturable; (c) f_p = 9/120 = 7.5% of the tracked cells, about 24-fold higher than the 0.32% CFU fraction; (d) the count climbs back to 9.0 about 12.5 h after removal. The bulk curve is an average: most cells are killed fast and stay flat, while a minority of phenotypic persisters survive the exposure and regrow once the drug is gone, so the mean plateaus while the tail seeds the relapse. Persisters carry no resistance mutation.",
+      "solutionSteps": [
+        {"text": "Kill rate is the loss of log10 CFU per hour; a biphasic curve needs one rate per phase.", "math": "k_{\\text{fast}}=\\frac{9.0-7.0}{0.5\\ \\text{h}}=4.0\\ \\log_{10}\\text{-units}\\,\\text{h}^{-1},\\quad k_{\\text{slow}}=\\frac{7.0-6.5}{3.5\\ \\text{h}}=0.143\\ \\log_{10}\\text{-units}\\,\\text{h}^{-1}"},
+        {"text": "The slow phase kills this many times slower per hour, which is why the curve bends.", "math": "\\frac{k_{\\text{fast}}}{k_{\\text{slow}}}=\\frac{4.0}{0.143}=28"},
+        {"text": "Total reduction is a difference of logs and the surviving fraction is 10^-L.", "math": "L=9.0-6.5=2.5,\\quad \\frac{N_t}{N_0}=10^{-2.5}=3.16\\times 10^{-3}\\;(0.32\\%),\\quad N_t=10^{9}\\times 3.16\\times 10^{-3}=3.16\\times 10^{6}\\ \\text{CFU}"},
+        {"text": "The persister fraction is counted per single-cell trajectory, not per CFU, and is therefore much larger than the CFU survivor fraction.", "math": "f_p=\\frac{9}{120}=0.075=7.5\\%,\\quad \\frac{f_p}{N_t/N_0}=\\frac{0.075}{0.00316}\\approx 24"},
+        {"text": "Recovery must undo the same 2.5 log10 units at the measured regrowth rate.", "math": "t=\\frac{2.5\\ \\log_{10}\\text{-units}}{0.2\\ \\log_{10}\\text{-units}\\,\\text{h}^{-1}}=12.5\\ \\text{h}"}
+      ],
+      "note": "Trap: the plateau is not 'dead' - regrowth is invisible in the bulk average; and persisters are phenotypic survivors, so 7.5% regrowing is not a 7.5% mutation rate.",
+      "topicIds": ["evolution-and-gene-transfer"],
+      "formulaIds": ["bio5-f-evolution-and-gene-transfer-kill-curve-and-persisters"]
+    }
+  ]
+}

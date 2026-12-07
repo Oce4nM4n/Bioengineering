@@ -1,0 +1,95 @@
+{
+  "examList": {
+    "sourceFile": "List_exam_questions_BIO5.pdf",
+    "title": "List of possible exam problems",
+    "date": "",
+    "note": "27020 Bioengineering (Polytechnical Foundation) BIO 05 - AI and big data in biology Note: The actual exam questions are not going to be the same, word for word, as the ones listed below! The points below are meant as an orientation which aspects of the lecture and exercises can be tested in the exam.",
+    "groups": [
+      {
+        "title": "Possible exam problems",
+        "items": [
+          {
+            "id": "ex-q01",
+            "label": "1.",
+            "text": "DeepMind's AlphaFold is known for its breakthrough in which area?"
+          },
+          {
+            "id": "ex-q02",
+            "label": "2.",
+            "text": "Which data type often requires AI and big data techniques for analysis in proteomics?"
+          },
+          {
+            "id": "ex-q03",
+            "label": "3.",
+            "text": "How do neural networks help in predicting protein structures?"
+          },
+          {
+            "id": "ex-q04",
+            "label": "4.",
+            "text": "Why is big data crucial for protein-protein interaction studies?"
+          },
+          {
+            "id": "ex-q05",
+            "label": "5.",
+            "text": "Which of the following databases is commonly used for retrieving protein structures for AI modeling?"
+          },
+          {
+            "id": "ex-q06",
+            "label": "6.",
+            "text": "Which of the following best describes the main challenge of protein folding that AI aims to tackle?"
+          },
+          {
+            "id": "ex-q07",
+            "label": "7.",
+            "text": "What feature do many deep learning models in protein science leverage for sequence pattern recognition?"
+          },
+          {
+            "id": "ex-q08",
+            "label": "8.",
+            "text": "Which of the following statements best describes the relationship between Artificial Intelligence (AI), Machine Learning (ML), and Deep Learning (DL)?"
+          },
+          {
+            "id": "ex-q09",
+            "label": "9.",
+            "text": "Transfer learning, a method where pre-trained models are fine-tuned for a new task, has been adapted in protein prediction tasks. What's the main advantage of this approach?"
+          },
+          {
+            "id": "ex-q10",
+            "label": "10.",
+            "text": "What is a potential pitfall when training AI models on protein databases that have bias towards well-studied proteins?"
+          },
+          {
+            "id": "ex-q11",
+            "label": "11.",
+            "text": "Which of the following statements accurately differentiates between Supervised, Unsupervised, and Reinforcement Learning?"
+          },
+          {
+            "id": "ex-q12",
+            "label": "12.",
+            "text": "Which of the following best describes Neural Networks in the context of Machine Learning?"
+          },
+          {
+            "id": "ex-q13",
+            "label": "13.",
+            "text": "Which of the following best describes the phenomenon of overfitting in machine learning models?"
+          },
+          {
+            "id": "ex-q14",
+            "label": "14.",
+            "text": "In machine learning, why is data typically split into training, validation, and test sets?"
+          },
+          {
+            "id": "ex-q15",
+            "label": "15.",
+            "text": "In the context of deep learning, particularly in models like Transformers, what role does the \"attention\" mechanism play?"
+          },
+          {
+            "id": "ex-q16",
+            "label": "16.",
+            "text": "In the context of deep learning, how does the \"denoising diffusion\" model operate?"
+          }
+        ]
+      }
+    ]
+  }
+}

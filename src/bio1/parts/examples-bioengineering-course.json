@@ -1,0 +1,94 @@
+{"examples": [
+{"id": "bio1-e-bioengineering-course-1",
+"category": "Grade construction from component grades",
+"title": "Final grade of 27020 from exam and poster",
+"difficulty": "easy",
+"prompt": "The 2 h final exam of 27020 Bioengineering counts 80 % of the final grade and the poster with the presentation counts 40 %. A student scores 8.5 on the exam and 7.0 on the poster with the presentation, both on the 10-point scale. (a) What final grade G is reported? (b) What is the largest final grade the course could ever report, and why is it not 10?",
+"given": ["Exam weight 80 %, project weight 40 %", "Exam grade 8.5 (10-point)", "Poster-plus-presentation grade 7.0 (10-point)"],
+"recognise": "Two component grades plus the printed weights 80 % and 40 %, asking for the final grade: a weighted sum, not a 100 % pie.",
+"concepts": ["Component weights sum to 120 %", "Grade scale reaches 12, not 10"],
+"steps": [
+{"text": "Convert printed percentages to fractions of one; the weights belong to separate components and deliberately do not sum to 1.", "math": "w_{exam} = 80/100 = 0.80,\\quad w_{project} = 40/100 = 0.40"},
+{"text": "Multiply each component grade by its own weight.", "math": "C_{exam} = 0.80 \\times 8.5 = 6.8,\\quad C_{project} = 0.40 \\times 7.0 = 2.8"},
+{"text": "Add the contributions; both components at the top grade 10 give the largest final grade, so G is a grade, not a percentage.", "math": "G = 6.8 + 2.8 = 9.6,\\quad 0 \\le G \\le 0.80 \\times 10 + 0.40 \\times 10 = 12.0"}
+],
+"answer": "G = 9.6 on the 10-point component scale (6.8 exam + 2.8 poster); the largest reportable final grade is 12.0.",
+"units": "grade points on the 10-point component scale",
+"verification": [
+"Back-substitution: 0.80 × 8.5 + 0.40 × 7.0 = 6.8 + 2.8 = 9.6.",
+"Range: minimum 0, maximum 12.0, so 9.6 lies in [0, 12] and a final grade near 10 is plausible."
+],
+"commonMistakes": [
+"Treating 80 % + 40 % = 120 % as a pie and making the poster the remaining 20 %.",
+"Renormalising to 80/120 and 40/120 and averaging: that gives 8.0, not 9.6.",
+"Adding unweighted (8.5 + 7.0 = 15.5) or reading 9.6 as 96 %."
+],
+"alternatives": [
+"Keep percentages: G = (80 % × 8.5 + 40 % × 7.0)/100 % = (680 + 280)/100 % = 9.6.",
+"G = 1.2 × G_wavg with G_wavg = 960/120 = 8.0, so 1.2 × 8.0 = 9.6."
+],
+"topicIds": ["bioengineering-course"],
+"formulaIds": ["bio1-f-bioengineering-course-grade-weights"]},
+{"id": "bio1-e-bioengineering-course-2",
+"category": "Pass rule and enrolment eligibility",
+"title": "Missed the enrolment window: a perfect exam is not enough",
+"difficulty": "medium",
+"prompt": "Track self-enrolment in 27020 Bioengineering opens 7.9.2026 at 17:00 and closes 14.9.2026 at 13:00, first come first served, with 80 students allowed in each of BED, MIM and ENV. A student tries to enrol in ENV on 15.9.2026 at 09:00, after the window closed. They complete the mandatory assignments and take the 2 h final exam, scoring the top grade 10, but have no project, poster or presentation. (a) What final grade is reported? (b) Do they pass 27020?",
+"given": ["Enrolment window 7.9.2026 17:00 to 14.9.2026 13:00", "Attempted enrolment 15.9.2026 09:00 (ENV, cap 80)", "Exam weight 80 %, project weight 40 %; exam grade 10 (10-point)", "No project: g_project = 0, project not passed"],
+"recognise": "Asks whether the course is passed when one of the two outputs is missing or failed: a logical AND of two pass flags.",
+"concepts": ["Enrolment deadline is a hard gate that removes the project", "Pass rule as a logical AND"],
+"steps": [
+{"text": "Compare attempt with deadline: the attempt is 20 h after the window shut, so there is no track and no project; the cap acts only inside the window.", "math": "\\Delta t = 20\\ \\mathrm{h} > 0 \\Rightarrow \\text{no project}"},
+{"text": "No poster and no presentation means no project grade, so the project contribution is zero.", "math": "g_{project} = 0 \\Rightarrow C_{project} = 0.40 \\times 0 = 0"},
+{"text": "Scale the exam grade by its weight and add the zero contribution.", "math": "G = 0.80 \\times 10 + 0.40 \\times 0 = 8.0"},
+{"text": "Apply the pass rule: exam passed (E = 1), project not passed (R = 0), and both are required.", "math": "P = E \\cdot R = 1 \\times 0 = 0"}
+],
+"answer": "G = 8.0 on the 10-point scale and P = 0: the student does not pass 27020, because the missed window removed the project and exam and project must each be passed.",
+"units": "grade points on the 10-point scale; P is dimensionless (1 = passed, 0 = failed)",
+"verification": [
+"Back-substitution: E = 1 and R = 0 give P = 0; of the four combinations only (1,1) gives 1.",
+"Grade bound: without a project the grade cannot exceed 0.80 × 10 = 8.0 of the 12.0 points the 120 % weighting can deliver."
+],
+"commonMistakes": [
+"Treating the missing project as the remaining 20 % of a pie, so the student would pass with 8.0; the rule is an AND, not a weighted sum.",
+"Thinking a perfect exam compensates for the missing project; it does not, and it caps the grade at 8.0.",
+"Forgetting the mandatory assignments: no weight, but the exam may not be taken without them."
+],
+"alternatives": [
+"Argue from the maximum: the grade is at most 8.0 of 12.0 points and 4.0 points cannot be earned, the same conclusion as P = 0.",
+"Enumerate the four flag combinations; only (1,1) passes, so passing the exam alone is never enough."
+],
+"topicIds": ["bioengineering-course"],
+"formulaIds": ["bio1-f-bioengineering-course-pass-rule", "bio1-f-bioengineering-course-grade-weights"]},
+{"id": "bio1-e-bioengineering-course-3",
+"category": "Project menu counting and track capacity",
+"title": "Twenty topics, three capped tracks, forty groups",
+"difficulty": "medium",
+"prompt": "After six shared weeks 27020 Bioengineering splits into four parallel tracks (BED, MIM, NEURO, ENV), each with a project menu of five numbered topics. A cap of 80 students is printed for BED, MIM and ENV, first come first served; no cap is printed for NEURO. Projects are done in interdisciplinary groups of 6 students. (a) How many distinct project topics do the four menus offer? (b) How many students can the tracks that print a cap seat, and how many complete groups of 6 does that allow? (c) Why is 320 students not defensible for the whole course?",
+"given": ["Tracks with a project menu: 4 (BED, MIM, NEURO, ENV)", "Project topics per menu: 5", "Printed cap per capped track: 80 students (BED, MIM, ENV); NEURO cap not printed", "Project group size: 6 students"],
+"recognise": "How many topics the menus hold, how many students the capped tracks can seat, or how many groups that makes: counts that multiply tracks by items per track.",
+"concepts": ["Four tracks, four five-topic menus", "Printed cap applies to three tracks only", "Converting a student count into groups of six"],
+"steps": [
+{"text": "Multiply tracks by topics per menu, since all four menus are the same size.", "math": "N_{topics} = n_{tracks} \\cdot n_{menu} = 4 \\times 5 = 20"},
+{"text": "Count only the tracks whose cap is printed (BED, MIM, ENV) and multiply by the cap per track.", "math": "N_{capped} = n_{capped} \\cdot c = 3 \\times 80 = 240\\ \\text{students}"},
+{"text": "Convert seated students into complete groups of 6 by dividing the pooled student count by the group size.", "math": "n_{groups} = \\frac{240}{6} = 40"},
+{"text": "Check by another route: 80 = 6 × 13 + 2 per track gives 39 groups plus 6 spares forming one more, so 39 + 1 = 40. NEURO adds seats that are not printed, so 4 × 80 = 320 is unsupported.", "math": "80 = 6 \\times 13 + 2,\\quad 3 \\times 13 + 1 = 40,\\quad N_{total} = 240 + N_{NEURO} \\ge 240"}
+],
+"answer": "20 distinct project topics across the four menus; 240 students seated in the three capped tracks, exactly 40 complete groups of 6; course-wide capacity is 240 plus the unprinted NEURO capacity, so 240 is a lower bound and 320 is not supported.",
+"units": "dimensionless counts (topics, students, project groups)",
+"verification": [
+"Back-substitution: 40 groups × 6 students per group = 240 students, the same as 3 × 80 = 240 seats.",
+"Integer check: 240 ÷ 6 = 40 with no remainder, consistent with 80 = 6 × 13 + 2 per capped track and the 6 spares pooling into one extra group."
+],
+"commonMistakes": [
+"Adding a NEURO cap of 80 to get 320 seats: 80 is printed for BED, MIM and ENV only, so the course total is a lower bound.",
+"Reading the six shared weeks (BIO 1–BIO 6) as six tracks or six menus; there are four tracks with four menus of five topics each.",
+"Confusing the four sub-courses inside a track with the five project topics in its menu, or saying twelve departments contribute to 27020 when nine do."
+],
+"alternatives": [
+"Build the group count from the per-track division and the leftover pool (13 full groups per capped track plus one pooled group from the 6 spares): 39 + 1 = 40, the same result.",
+"Bound the seat count from below rather than assuming a cap: with NEURO unprinted the course can seat at least 240 students, and nothing beyond that is supported."
+],
+"topicIds": ["bioengineering-course"],
+"formulaIds": ["bio1-f-bioengineering-course-menu-counts"]}
+]}

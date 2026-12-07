@@ -1,0 +1,235 @@
+{
+  "examList": {
+    "sourceFile": "BIO1_exam_questions.pdf",
+    "title": "List of possible exam problems from BIO1",
+    "date": "31.8.2026",
+    "note": "Note: The actual exam questions are not going to be the same, word for word, as the ones listed below! The points below are meant as an orientation which aspects of the lecture and exercises can be tested in the exam.",
+    "groups": [
+      {
+        "title": "Important physical concept with which you need to be able to work quantitatively, and which are treated in detail in the exercises",
+        "items": [
+          {
+            "id": "ex-i01",
+            "label": "1.",
+            "text": "Diffusion"
+          },
+          {
+            "id": "ex-i02",
+            "label": "2.",
+            "text": "Osmotic pressure"
+          },
+          {
+            "id": "ex-i03",
+            "label": "3.",
+            "text": "Pressure-driven flow (laminar)"
+          },
+          {
+            "id": "ex-i04",
+            "label": "4.",
+            "text": "Capillarity"
+          },
+          {
+            "id": "ex-i05",
+            "label": "5.",
+            "text": "Electrostatic potential and energy stored in charge separation"
+          }
+        ]
+      },
+      {
+        "title": "Important concepts with which you need to be familiar as well",
+        "items": [
+          {
+            "id": "ex-i01",
+            "label": "1.",
+            "text": "Why is water important for life? What properties make it so special?"
+          },
+          {
+            "id": "ex-i02",
+            "label": "2.",
+            "text": "What are requirements for life as we know it?"
+          },
+          {
+            "id": "ex-i03",
+            "label": "3.",
+            "text": "What are the basic characteristics of living systems and why are viruses often not considered alive?"
+          },
+          {
+            "id": "ex-i04",
+            "label": "4.",
+            "text": "What are examples of how living organisms can generate large scale geological structures?"
+          },
+          {
+            "id": "ex-i05",
+            "label": "5.",
+            "text": "What is the role of ATP? How much of it are we producing? Be able to perform simple stoichiometric calculations of energy conversion."
+          },
+          {
+            "id": "ex-i06",
+            "label": "6.",
+            "text": "What forms of energy does life use and how is energy stored in live cells?"
+          },
+          {
+            "id": "ex-i07",
+            "label": "7.",
+            "text": "What is an argument for the RNA-world hypothesis of the origin of life?"
+          },
+          {
+            "id": "ex-i08",
+            "label": "8.",
+            "text": "Which basic properties of living systems are constrained by physical laws."
+          },
+          {
+            "id": "ex-i09",
+            "label": "9.",
+            "text": "What is turgor pressure?"
+          },
+          {
+            "id": "ex-i10",
+            "label": "10.",
+            "text": "Why are dissipative structures relevant for understanding life?"
+          },
+          {
+            "id": "ex-i11",
+            "label": "11.",
+            "text": "What kind of transport processes exist in living systems and why?"
+          },
+          {
+            "id": "ex-i12",
+            "label": "12.",
+            "text": "How can diffusion lead to pattern formation?"
+          }
+        ]
+      }
+    ]
+  },
+  "exercises": {
+    "sourceFile": "Exercises_BIO1_Autumn2026.pdf",
+    "header": "BIO1 – The physical principles of life 27020 Bioengineering · Exercises · Autumn 2026 How to work with these exercises • These are order-of-magnitude estimates. One or two significant figures is all that is expected. • Every part marked with an arrow has a matching question in the DTU Learn quiz. Work out the number here, then enter it there. • Parts without an arrow are discussion questions. There is no single number to find — discuss them in your group. • All the formulas you need are either given below or on the lecture slides. Constants • Avogadro's number NA = 6.02 · 10²³ mol⁻¹ ; gas constant R = NA·kB = 8.314 J mol⁻¹ K⁻¹ • Elementary charge e = 1.60 · 10⁻¹⁹ C ; vacuum permittivity ε₀ = 8.85 · 10⁻¹² F/m • Boltzmann constant kB = 1.38 · 10⁻²³ J/K ; kBT ≈ 4.1 · 10⁻²¹ J at room temperature • Water: viscosity η = 1.0 · 10⁻³ Pa s ; surface tension γ = 0.073 N/m ; density ρ = 1000 kg/m³ ; • g = 9.81 m/s²",
+    "questions": [
+      {
+        "number": 1,
+        "title": "The energy budget of a cell",
+        "intro": "",
+        "parts": [
+          {
+            "label": "1a",
+            "title": "How much ATP do you make in a day?",
+            "text": "Your body runs on ATP. Here you estimate how much of it you have to make every day. Given: • You take up 2000 kcal of energy per day (1 kcal = 4.184 kJ). • About half of that energy is used to make ATP. • Making one mole of ATP from ADP and phosphate costs about 30 kJ. • The molar mass of ATP is 507 g/mol. Task: Calculate the mass of ATP your body produces per day. Compare it with your own body weight. Your body only contains about 50 g of ATP at any moment — how can it then produce that much per day?",
+            "quiz": [
+              "BIO1-01"
+            ],
+            "id": "ex-1-a"
+          },
+          {
+            "label": "1b",
+            "title": "The cell membrane as a capacitor",
+            "text": "A cell holds a small excess of negative charge on the inside of its membrane, and a matching positive charge on the outside. This gives a voltage across the membrane of about −70 mV. We model this as a plate capacitor (Figure 1): the two \"plates\" are the inner and outer surfaces of the membrane, and the lipid bilayer between them is the insulator. Figure 1: Plate capacitor. Charges of equal size but opposite sign sit on two plates of area A, separated by an insulator of thickness d and permittivity ε₀εr. Given: • The cell is a sphere of 10 µm diameter. • All the salt inside it is KCl at a concentration of 150 mM. • Membrane thickness d = 5 nm, relative permittivity εr = 5. • Membrane voltage V = −70 mV. Formulas (see the slide \"Energy stored in charge separation\"): capacitance C = ε₀ εr A / d, charge Q = C V, stored energy E = Q V / 2. Work through the following steps: i. How many potassium ions are inside the cell? ii. How many excess negative charges have to sit on the inner surface of the membrane to give a voltage of −70 mV? (First find the area A, then C, then Q, then divide by the elementary charge.) iii. Roughly one negative ion in how many is this excess charge? (Compare your answers to i and ii.) iv. How many ATP molecules could be made from the energy stored in this charge separation? v. Discuss: what is the advantage of storing energy as a membrane potential rather than as ATP?",
+            "quiz": [
+              "BIO1-02",
+              "BIO1-03",
+              "BIO1-04",
+              "BIO1-05"
+            ],
+            "id": "ex-1-b"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title": "How far does diffusion get you?",
+        "intro": "Neurotransmitters are small molecules used to send signals, for example from a nerve cell to a muscle cell. Their diffusion coefficient is about D = 10⁻⁹ m²/s. Useful: the time needed to diffuse a distance x is roughly t ≈ x² / (2D).",
+        "parts": [
+          {
+            "label": "2a",
+            "title": "Two distances",
+            "text": "How long does a dopamine molecule need to diffuse across: • the gap between two brain cells (the synaptic cleft, about 20 nm)? • a whole nerve cell (about 100 µm across)?",
+            "quiz": [
+              "BIO1-06",
+              "BIO1-07"
+            ],
+            "id": "ex-2-a"
+          },
+          {
+            "label": "2b",
+            "title": "A bigger molecule",
+            "text": "A typical protein has a diameter about 10 times larger than a dopamine molecule. Use the Stokes–Einstein relation D = kBT / (6πηR) to find its diffusion coefficient, and then the time it needs for the same two distances.",
+            "quiz": [
+              "BIO1-08"
+            ],
+            "id": "ex-2-b"
+          },
+          {
+            "label": "2c",
+            "title": "From brain to leg",
+            "text": "You decide to kick a football, and your brain releases a spike of neurotransmitters. If those molecules had to diffuse all the way from your brain to your leg (about 1 m), how long would it take? Is this how your brain actually talks to your leg? If not, how does it do it?",
+            "quiz": [
+              "BIO1-09"
+            ],
+            "id": "ex-2-c"
+          },
+          {
+            "label": "2d",
+            "title": "Should a bacterium swim or wait?",
+            "text": "A bacterium sits in a region with little food. There is more food some distance away. It has two options: swim there, or stay put and wait for the food molecules to diffuse to it. Swimming only pays off if the bacterium arrives before diffusion has evened out the difference anyway. Given: • Swimming speed v = 30 µm/s, so the distance swum after time t is x = v t. • Food diffuses with D = 500 µm²/s, so the typical distance a food molecule spreads in time t is x = √(2 D t). Task: Using Python, plot both distances against time in the same figure. Read off where the two curves cross, and calculate that crossing point. Above which distance does swimming pay off? Bonus (harder): How many glucose molecules must be waiting at the destination for the trip to be worth the effort? Assume the bacterium is a sphere of radius R = 1 µm and that all the energy it spends goes into overcoming drag. The drag force is F = 6πηRv and the power needed is P = F v. One glucose molecule yields 38 ATP, and one ATP is worth about 20 kBT.",
+            "quiz": [
+              "BIO1-10"
+            ],
+            "id": "ex-2-d"
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "title": "Life in saturated brine",
+        "intro": "Some organisms live in saturated salt solutions. Water inside their cells has a strong tendency to flow out, into the surrounding brine. Figure 2: Algal blooms turn a salt lake in China red and purple.",
+        "parts": [
+          {
+            "label": "3a",
+            "title": "How strong is the pull?",
+            "text": "Calculate the osmotic pressure of a saturated NaCl solution at 25 °C, assuming it behaves as an ideal solution. Given: • The solution is 26.3 % NaCl by weight and has a density of 1.202 kg/L. • The molar mass of NaCl is 58.44 g/mol. • Osmotic pressure: Π = c R T, where c is the concentration of dissolved particles. • Careful: each NaCl unit gives two ions in solution.",
+            "quiz": [
+              "BIO1-11"
+            ],
+            "id": "ex-3-a"
+          },
+          {
+            "label": "3b",
+            "title": "How do they survive it?",
+            "text": "Discuss how microorganisms living under such conditions (for example in the Dead Sea) can cope.",
+            "quiz": [],
+            "id": "ex-3-b"
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "title": "How tall can a tree be?",
+        "intro": "The coastal redwoods of Northern California grow to well over 100 m. What limits their height is the need to get water all the way to the top. Capillary action is one of the processes involved.",
+        "parts": [
+          {
+            "label": "4a",
+            "title": "How thin would the capillaries have to be?",
+            "text": "Jurin's law gives the height h that a liquid rises in a capillary of radius r₀: h = 2 γ cos Θ / (ρ g r₀) Given: • Assume a very hydrophilic surface, i.e. a contact angle Θ ≈ 0, so cos Θ = 1. • Water: γ = 0.073 N/m, ρ = 1000 kg/m³, g = 9.81 m/s². Task: Calculate the capillary radius that would be needed to raise water by 100 m. The water channels in a tree (the xylem) are a few micrometres wide — what does your result tell you?",
+            "quiz": [
+              "BIO1-12"
+            ],
+            "id": "ex-4-a"
+          },
+          {
+            "label": "4b",
+            "title": "What else is going on?",
+            "text": "Discuss which other physical processes help move water up a very tall tree.",
+            "quiz": [],
+            "id": "ex-4-b"
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "title": "Blood flow in a capillary",
+        "intro": "Here you estimate how fast blood moves through one of the thinnest blood vessels in your body. Given: • Capillary diameter d = 5 µm. • The pressure drops by about 3000 Pa per cm along the capillary. • Use the viscosity of water, η = 10⁻³ Pa s. • Average flow velocity: v = Δp d² / (32 η l). You get this by dividing the average flow rate from the lecture slide by the cross-sectional area A = π (d/2)². Task: Calculate the average flow speed in m/s. The measured value is 0.5 mm/s — comment on the difference. → Quiz question BIO1-13",
+        "parts": []
+      }
+    ]
+  }
+}

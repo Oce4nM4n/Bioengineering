@@ -1,0 +1,334 @@
+{
+  "examList": {
+    "sourceFile": "BIO3_exam_questions.pdf",
+    "title": "List of possible exam problems from BIO3",
+    "date": "14.9.2026",
+    "note": "Note: The actual exam questions are not going to be the same, word for word, as the ones listed below! The points below are meant as an orientation which aspects of the lecture and exercises can be tested in the exam.",
+    "groups": [
+      {
+        "title": "Important concepts you need to be able to apply to concrete problems. These are (almost) all covered in the exercises",
+        "items": [
+          {
+            "id": "ex-i01",
+            "label": "1.",
+            "text": "Be able to perform simple calculations of amino acid sequence diversity and size of sequence space of peptides."
+          },
+          {
+            "id": "ex-i02",
+            "label": "2.",
+            "text": "Be able to analyse simple enzymatic energy landscapes"
+          },
+          {
+            "id": "ex-i03",
+            "label": "3.",
+            "text": "Be able to perform simple stoichiometric calculations of protein interactions and enzymatic conversions"
+          },
+          {
+            "id": "ex-i04",
+            "label": "4.",
+            "text": "Be able to compare the forces required to stretch (bio-)polymers under different conditions"
+          },
+          {
+            "id": "ex-i05",
+            "label": "5.",
+            "text": "Be able to estimate the entropy change of protein folding as a function of protein size (from lecture slide 9)"
+          },
+          {
+            "id": "ex-i06",
+            "label": "6.",
+            "text": "Be able to calculate molecular weight and charge of simple peptides."
+          },
+          {
+            "id": "ex-i07",
+            "label": "7.",
+            "text": "Be able to convert a peptide sequence into an HP sequence"
+          }
+        ]
+      },
+      {
+        "title": "Other concepts you need to know about qualitatively",
+        "items": [
+          {
+            "id": "ex-i01",
+            "label": "1.",
+            "text": "Know what primary, secondary, tertiary and quaternary structure of proteins are"
+          },
+          {
+            "id": "ex-i02",
+            "label": "2.",
+            "text": "Recognize an amino acid and know the principal functional groups of amino acids (acidic, basic, aromatic, aliphatic)"
+          },
+          {
+            "id": "ex-i03",
+            "label": "3.",
+            "text": "What are the favourable and unfavourable interactions and energetic contributions that determine protein folding? What is the protein folding problem?"
+          },
+          {
+            "id": "ex-i04",
+            "label": "4.",
+            "text": "What are intrinsically disordered proteins?"
+          },
+          {
+            "id": "ex-i05",
+            "label": "5.",
+            "text": "What are examples of protein misfolding/aggregation diseases?"
+          },
+          {
+            "id": "ex-i06",
+            "label": "6.",
+            "text": "What is allostery?"
+          },
+          {
+            "id": "ex-i07",
+            "label": "7.",
+            "text": "How do voltage-gated ion channels work and what are their roles?"
+          },
+          {
+            "id": "ex-i08",
+            "label": "8.",
+            "text": "What are enzymes and in what ways are they superior to non-biological catalysts?"
+          },
+          {
+            "id": "ex-i09",
+            "label": "9.",
+            "text": "What is directed evolution and how is it used to improve enzymes?"
+          },
+          {
+            "id": "ex-i10",
+            "label": "10.",
+            "text": "What are antibodies and what are their roles in biology and their applications?"
+          },
+          {
+            "id": "ex-i11",
+            "label": "11.",
+            "text": "What are nanobodies and why are they better suited for some applications than classical antibodies?"
+          },
+          {
+            "id": "ex-i12",
+            "label": "12.",
+            "text": "What is the key idea of protein display technologies, such as phage display? What are these protein display technologies mostly used for?"
+          },
+          {
+            "id": "ex-i13",
+            "label": "13.",
+            "text": "What is proteomics and what experimental method is it mostly based on?"
+          },
+          {
+            "id": "ex-i14",
+            "label": "14.",
+            "text": "What are the advantages and disadvantages of chemical synthesis and recombinant production of proteins? What is genetic code expansion?"
+          },
+          {
+            "id": "ex-i15",
+            "label": "15.",
+            "text": "How are proteins degraded in living cells and how can this be used for drug development?"
+          },
+          {
+            "id": "ex-i16",
+            "label": "16.",
+            "text": "What is self-assembly and what is its role in biology? Be able to give some examples for structures that form through self-assembly."
+          },
+          {
+            "id": "ex-i17",
+            "label": "17.",
+            "text": "Be able to give some examples for sourcing of food proteins that can be more sustainable than meat."
+          }
+        ]
+      }
+    ]
+  },
+  "exercises": {
+    "sourceFile": "Exercises_BIO3_Autumn2026.pdf",
+    "header": "BIO3 – Proteins 27020 Bioengineering · Exercises · Autumn 2026 How to work with these exercises • These are estimates. One or two significant figures is all that is expected. • Every part marked with an arrow has a matching question in the DTU Learn quiz. Work out the answer here, then enter it there. • Parts without an arrow are discussion questions. Discuss them in your group. • A few parts ask you to look something up or to make your own assumptions. That is deliberate — it is the kind of quantitative reasoning you will need in the final project. Useful numbers • At room temperature, RT ≈ 2.5 kJ/mol and kBT ≈ 4.1 · 10⁻²¹ J ≈ 2.5 kJ/mol per mole. • Avogadro's number NA = 6.02 · 10²³ mol⁻¹. • Molar mass of ammonia NH₃ = 17 g/mol. Molar mass of water = 18.015 g/mol.",
+    "questions": [
+      {
+        "number": 1,
+        "title": "Energetics of enzyme catalysis",
+        "intro": "(Question courtesy of Prof. Peter Westh) A substrate S is converted into a product P. Without an enzyme, the net reaction is simply S→P with a first-order rate constant k_uncat. With the enzyme, experiments suggest the mechanism E + S ⇌ ES ⇌ EP ⇌ E + P where the second step (ES ⇌ EP) is the chemical conversion itself, with rate constants k₂ forward and k₋₂ backward. The experiments also gave the energy diagram in Fig. 1. Fig. 1: Energy diagram for the enzyme reaction. Note that enzymes always catalyse a reaction in both directions — that is what the double arrows mean. In this question we look at both directions of the second step.",
+        "parts": [
+          {
+            "label": "1a",
+            "title": "Which step is the slowest?",
+            "text": "Using Fig. 1, identify the rate-limiting step for the conversion of S to P, and explain why. Hint: the slowest step is the one that has to climb the highest activation barrier, i.e. the largest step upwards from a valley to the next peak.",
+            "quiz": [
+              "BIO3-01"
+            ],
+            "id": "ex-1-a"
+          },
+          {
+            "label": "1b",
+            "title": "Which direction is faster?",
+            "text": "Which rate constant is larger, k₂ or k₋₂? Explain your answer using the diagram.",
+            "quiz": [],
+            "id": "ex-1-b"
+          },
+          {
+            "label": "1c",
+            "title": "By how much?",
+            "text": "Estimate how many times larger the larger of the two rate constants is. Given: • The forward barrier ΔG‡cat (which is ΔG‡₂) is 10 kJ/mol. • From Fig. 1, the barrier in the reverse direction is roughly 2.5 times higher, i.e. about 25 kJ/mol. • A rate constant depends on its barrier as k ∝ exp(−ΔG‡/RT), with RT ≈ 2.5 kJ/mol. Hint: take the ratio of the two rate constants — the prefactors cancel and you are left with a single exponential.",
+            "quiz": [
+              "BIO3-02"
+            ],
+            "id": "ex-1-c"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title": "Entropic elasticity of biomolecules",
+        "intro": "A long, flexible polymer resists being stretched, not because any bond is being strained, but because a stretched chain has far fewer possible conformations than a coiled one. The restoring force is therefore entropic. The force needed to hold the two ends of such a polymer at an average end-to-end distance R is f = − kBT · 3R / (N l²) where l is the Kuhn length (the length of one effectively independent segment) and N is the number of such segments in the chain. Two things you need: • The Kuhn length is twice the persistence length. • N is the contour length divided by the Kuhn length.",
+        "parts": [
+          {
+            "label": "2a",
+            "title": "Stretching single- versus double-stranded DNA",
+            "text": "A piece of double-stranded DNA with a contour length of 10 µm and a persistence length of 50 nm is stretched from its equilibrium end-to-end distance of about 0 to an end-to-end distance of 5 µm. This requires a force of 6 · 10⁻¹⁴ N = 60 fN. A piece of single-stranded DNA has the same contour length of 10 µm but a persistence length of only 2.2 nm. How many times larger is the force needed to stretch it by the same amount? Hint: R, kB and T are the same in both cases, so only the factor N l² changes. Work it out for each molecule and take the ratio.",
+            "quiz": [
+              "BIO3-03"
+            ],
+            "id": "ex-2-a"
+          },
+          {
+            "label": "2b",
+            "title": "Turning up the temperature",
+            "text": "What happens in such a stretching experiment if the temperature is increased?",
+            "quiz": [
+              "BIO3-04"
+            ],
+            "id": "ex-2-b"
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "title": "Nitrogen fixation: enzyme versus industry",
+        "intro": "Enzymes are remarkable molecular machines: some catalyse at ambient conditions reactions that we can only run as complex, energy-intensive industrial processes. Here we compare one such pair. Nitrogenase is the only enzyme that can convert atmospheric nitrogen, N₂ — a very inert gas — into ammonia, NH₃. Plants can only take up nitrogen in soluble form, and the microorganisms that carry nitrogenase live in symbiosis with plants, supplying them with soluble nitrogen in exchange for nutrients.",
+        "parts": [
+          {
+            "label": "3a",
+            "title": "Why is Haber–Bosch so energy-hungry?",
+            "text": "Humanity still fixes most of its nitrogen through the Haber–Bosch process: N₂ + 3 H₂ → 2 NH₃ It uses an iron-based catalyst (the Mittasch catalyst), consumes more than 30 GJ per ton of NH₃, and accounts for about 1% of world energy production. The hydrogen comes largely from natural gas, so the process also emits a lot of CO₂. Discuss: the formation of ammonia from N₂ and H₂ is both exothermic and exergonic, so why does it take so much energy? Why is the reaction run at high temperature, and what is thermodynamically problematic about that?",
+            "quiz": [],
+            "id": "ex-3-a"
+          },
+          {
+            "label": "3b",
+            "title": "Which is more energy efficient?",
+            "text": "Biological ammonia production runs at ambient pressure and temperature (though without oxygen), catalysed by nitrogenase: N₂ + 8 H⁺ + 16 MgATP + 8 e⁻ → 2 NH₃ + H₂ + 16 MgADP + 16 Pᵢ Compare the energy cost per mole of ammonia for the two routes. Given: • Haber–Bosch: 30 GJ per ton of NH₃. The molar mass of NH₃ is 17 g/mol. • Nitrogenase: 16 ATP per 2 molecules of ammonia, i.e. 8 ATP per ammonia. • One ATP releases about 12 kBT, and kBT ≈ 2.5 kJ/mol.",
+            "quiz": [
+              "BIO3-05",
+              "BIO3-06"
+            ],
+            "id": "ex-3-b"
+          },
+          {
+            "label": "3c",
+            "title": "How much catalyst would you need?",
+            "text": "Industrial and enzymatic nitrogen fixation have something in common: both use an iron catalyst — the Mittasch catalyst in one case, the molybdenum–iron cluster of nitrogenase in the other. Their activity per unit mass is also surprisingly similar, about 30 000 µmol of ammonia per gram of catalyst per hour in both cases (Rapson et al., Catalysts 2022). How much catalyst (or nitrogenase) would you need to produce 1 ton of ammonia per hour? Discuss: the industrial catalyst is only active at the surface of its particles, and the enzyme only at its active centre. How would you increase the activity per unit mass in each case?",
+            "quiz": [
+              "BIO3-07"
+            ],
+            "id": "ex-3-c"
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "title": "Neutralising venom toxins with antivenom",
+        "intro": "(Question courtesy of Prof. Andreas Laustsen) Snake venoms are complex cocktails of toxic proteins. To neutralise one you need to know how toxic the venom is, how much of it was injected, and how many toxin molecules that corresponds to. A Puff Adder, Bitis arietans. You are on safari in Africa. While trying to photograph a lion in the distance you step on a Puff Adder and are bitten.",
+        "parts": [
+          {
+            "label": "4a",
+            "title": "How dangerous is one bite?",
+            "text": "Given: • The Puff Adder injects up to 290 mg of toxin per bite. • The LD₅₀ is 0.389 mg per kg of body weight. (LD₅₀ is the dose at which half the subjects die.) How many 80 kg people could one bite theoretically kill with 50% probability? And how many 25 g mice? Hint: first work out the total body mass that 290 mg of toxin corresponds to at the LD₅₀ dose.",
+            "quiz": [
+              "BIO3-08",
+              "BIO3-09"
+            ],
+            "id": "ex-4-a"
+          },
+          {
+            "label": "4b",
+            "title": "How much antivenom do you need?",
+            "text": "You make it to the hospital. Antivenom is expensive, so the doctors need to know how many vials to give you. The dose is based on the average mass of the toxins in the venom. The venom composition of the Puff Adder: SVMPs SVSPs PLA₂s Disintegrins Lectins Non-relevant Molecular weight 50 30 14 9.5 28 – (kDa) Composition (%) 38.46 19.48 4.3 17.8 13.2 6.76 Also given: • A Puff Adder normally injects only 50% of its maximum venom yield. • 4 antibody molecules are needed per toxin molecule to neutralise it. • The molar mass of an IgG antibody is 150 kDa = 150 000 g/mol. • One vial of antivenom contains 1 gram of antibodies. How many vials should the doctors give you? Work through it in three steps: • Find the average molar mass of the relevant toxins, weighting each class by its share of the venom. The 6.76% that is non-relevant does not count as toxin, so divide by 93.24 rather than by 100. • Work out how many moles of toxin were actually injected, then how many moles of antibody are needed, then their mass. • Round up to whole vials. Note: in principle one antibody could neutralise two toxin molecules, since it has two identical binding sites. That 1:2 ratio is never reached in practice — antibody is lost in the body, among other reasons — so the conservative 4:1 ratio is used here.",
+            "quiz": [
+              "BIO3-10",
+              "BIO3-11"
+            ],
+            "id": "ex-4-b"
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "title": "Creating improved proteins",
+        "intro": "",
+        "parts": [
+          {
+            "label": "5a",
+            "title": "A faster lipase for washing powder",
+            "text": "You join Novonesis as an enzyme engineer. Your task is to improve a lipase (a fat-degrading enzyme) used in washing powder, so that it works faster at room temperature and the washing can be done at a lower temperature. Which approach would you use, and how would you go about it?",
+            "quiz": [
+              "BIO3-12"
+            ],
+            "id": "ex-5-a"
+          },
+          {
+            "label": "5b",
+            "title": "An antibody that binds at low pH",
+            "text": "You join Novo Nordisk as an antibody engineer. You need an antibody that binds human insulin at pH 4 with high affinity. You already have one that binds insulin tightly at pH 7 but only weakly at pH 4. What do you do?",
+            "quiz": [
+              "BIO3-13"
+            ],
+            "id": "ex-5-b"
+          },
+          {
+            "label": "5c",
+            "title": "How big must the library be?",
+            "text": "The binding region of the antibody contains 25 amino acids. • How large would the library have to be to contain every possible single point mutation in this region? • And every possible double mutant? Hint: at each position, 19 other amino acids can replace the original one. For double mutants, first count how many pairs of positions there are, remembering that the pair (3, 7) is the same as (7, 3).",
+            "quiz": [
+              "BIO3-14",
+              "BIO3-15"
+            ],
+            "id": "ex-5-c"
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "title": "Generic properties of proteins",
+        "intro": "",
+        "parts": [
+          {
+            "label": "6a",
+            "title": "The HP model",
+            "text": "One of the simplest models of protein folding energetics is the HP model, in which there are only two kinds of amino acid: hydrophobic (H) and polar (P). Translate the following peptide into the HP model: Y W E D K F R L Make sure you understand which properties of an amino acid make it hydrophobic or polar. In the exam you may be given only the chemical structure of a peptide, with no amino acid labels, and still be expected to write down the HP sequence.",
+            "quiz": [
+              "BIO3-16"
+            ],
+            "id": "ex-6-a"
+          },
+          {
+            "label": "6b",
+            "title": "How long a peptide can you synthesise?",
+            "text": "In chemical peptide synthesis, each amino acid coupling step has a yield of about 99%. The yield of correct full-length peptide after n couplings is therefore 0.99ⁿ. • How long can a peptide be if you want more than 50% of the product to be the correct sequence? • How many different peptide species could in principle be present in the final mixture? Hint: for the second part, note that at every coupling step each growing chain either receives its amino acid or does not.",
+            "quiz": [
+              "BIO3-17",
+              "BIO3-18"
+            ],
+            "id": "ex-6-b"
+          },
+          {
+            "label": "6c",
+            "title": "A peptide in the mass spectrometer",
+            "text": "A mass spectrometer does not measure the mass of a peptide directly, but its mass-to-charge ratio m/z. Consider the peptide F G K A E L measured at very acidic pH, where everything that can be protonated is protonated. Given the molar masses of the free amino acids: • F = 165.192 · G = 75.067 · K = 146.19 · A = 89.094 · E = 147.130 · L = 131.175 g/mol Work through it in three steps: • Mass: add up the free amino acids, then subtract one water molecule (18.015 g/mol) for every peptide bond formed. • Charge: at very acidic pH, work out which groups carry a positive charge. Remember the termini as well as the side chains. • Add the mass of the extra protons, then divide mass by charge.",
+            "quiz": [
+              "BIO3-19",
+              "BIO3-20"
+            ],
+            "id": "ex-6-c"
+          }
+        ]
+      }
+    ]
+  }
+}

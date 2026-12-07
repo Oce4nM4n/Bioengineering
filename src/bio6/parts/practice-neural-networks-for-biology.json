@@ -1,0 +1,88 @@
+{
+  "practice": [
+    {
+      "id": "bio6-q-neural-networks-for-biology-1",
+      "question": "An autoencoder compresses DNA fragments without labels. Each fragment is 15 bases long and is encoded one-hot over the four bases A, C, G, T, so it is a vector of 15 x 4 = 60 numbers (dimensionless). The encoder squeezes each fragment into a latent code of 12 numbers and the decoder rebuilds a full 60-number vector. For one validation fragment the decoder returns exactly 2 substituted bases (a correct letter replaced by a different one, nothing inserted or deleted) and the other 13 exactly right. (a) What are the compression ratio rho and the compression factor c? (b) What is the squared reconstruction error e of this fragment? (c) What is the mean squared error per input entry? (d) Is the compression lossless, and what does that show about what the autoencoder learned?",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "(a) rho = 0.2, c = 5 (5-fold smaller code). (b) e = 4 (dimensionless). (c) MSE per input entry = 0.0667. (d) Lossy: 48 of the 60 numbers are discarded, so exact recovery is impossible; only what the network could reproduce survives.",
+      "solutionSteps": [
+        {
+          "text": "Input size, code size, ratio and inverse.",
+          "math": "n_{\\mathrm{input}} = 15 \\cdot 4 = 60,\\quad n_{\\mathrm{latent}} = 12,\\quad \\rho = \\frac{12}{60} = 0.2,\\quad c = \\frac{60}{12} = 5"
+        },
+        {
+          "text": "A substituted base makes two one-hot entries wrong.",
+          "math": "\\Delta e = (1-0)^2 + (0-1)^2 = 2,\\quad e = 2 \\cdot 2 + 13 \\cdot 0 = 4"
+        },
+        {
+          "text": "Error per entry; numbers the bottleneck drops.",
+          "math": "\\mathrm{MSE} = \\frac{4}{60} = 0.0667,\\quad \\mathrm{discarded} = 60 - 12 = 48,\\quad \\frac{48}{60} = 0.8"
+        }
+      ],
+      "note": "Trap: a substituted base costs 2, not 1 (two one-hot entries wrong); rho = 0.2 is the ratio, c = 5 the factor.",
+      "topicIds": [
+        "neural-networks-for-biology"
+      ],
+      "formulaIds": [
+        "bio6-f-neural-networks-for-biology-autoencoder-reconstruction-error"
+      ]
+    },
+    {
+      "id": "bio6-q-neural-networks-for-biology-2",
+      "question": "A multilayer perceptron labels a compound as toxic or safe from three scaled molecular descriptors. The input is x = (2, 1, 3) (dimensionless). The hidden layer has 2 neurons with ReLU, weights W1 = [[1, 0.5, -1], [-0.5, 1, 2]] and biases b1 = (0.25, -1). The output layer has 2 neurons (toxic, safe) followed by a softmax, with weights W2 = [[0.5, 1], [-1, 0.5]] and biases b2 = (0, 0.5). (a) Find the hidden activations and the two output scores. (b) Compute the two class probabilities. (c) How many free parameters (weights plus biases) does the whole network have?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) Hidden activations (0, 5); output scores (5, 3) for (toxic, safe). (b) p(toxic) = 0.881, p(safe) = 0.119 (dimensionless, sum 1). (c) 14 free parameters.",
+      "solutionSteps": [
+        {
+          "text": "Weighted sum plus bias; ReLU clips the negative.",
+          "math": "z_1 = 1(2) + 0.5(1) - 1(3) + 0.25 = -0.25,\\quad z_2 = -0.5(2) + 1(1) + 2(3) - 1 = 5,\\quad \\mathbf{h} = (0,\\; 5)"
+        },
+        {
+          "text": "Scores, then softmax normalises to probabilities.",
+          "math": "s_{\\mathrm{tox}} = 0.5(0) + 1(5) + 0 = 5,\\quad s_{\\mathrm{safe}} = -1(0) + 0.5(5) + 0.5 = 3,\\quad p_{\\mathrm{tox}} = \\frac{e^{5}}{e^{5} + e^{3}} = \\frac{148.413}{168.499} = 0.881"
+        },
+        {
+          "text": "Parameter count: weights plus biases.",
+          "math": "N = (3\\cdot 2 + 2) + (2\\cdot 2 + 2) = 8 + 6 = 14"
+        }
+      ],
+      "note": "Trap: ReLU clips z_1 = -0.25 to 0; the count must include the 4 biases.",
+      "topicIds": [
+        "neural-networks-for-biology"
+      ],
+      "formulaIds": [
+        "bio6-f-neural-networks-for-biology-mlp-forward-pass-softmax"
+      ]
+    },
+    {
+      "id": "bio6-q-neural-networks-for-biology-3",
+      "question": "A group trains two models on 200 x 200-pixel greyscale microscopy images of nuclei (grey levels 0-255, dimensionless). Model A begins with a convolutional layer of 8 filters, each 5 x 5 pixels, stride 1, no padding, one bias per filter; Model B begins with a fully connected layer taking all 200 x 200 = 40000 pixels to one output, one weight per pixel plus one bias. (a) Give the parameter count of each first layer and state by what factor they differ. (b) Model A is then applied to a 400 x 400-pixel image: does its parameter count change, and what happens to Model B's? (c) One of Model A's filters detects vertical edges: its weights are -1, 0, +1 across the three columns, the same in all three rows, bias 0, applied without flipping. The top-left 4 x 4 block of grey levels is 10 11 12 13 / 20 22 24 26 / 40 44 48 52 / 70 76 82 88. Compute the filter output at (1,1) and (2,2) and interpret the signs. (d) Explain why a CNN suits microscopy images and state one thing it gives up against a fully connected layer.",
+      "type": "Interpretation",
+      "difficulty": "hard",
+      "answer": "(a) Model A: 8 x (25 + 1) = 208 parameters; Model B: 40000 + 1 = 40001, so 192.3 times more. (b) Model A stays at 208; Model B grows to 160001, 769.2 times Model A. (c) y_{1,1} = 14 and y_{2,2} = 24 grey levels; both positive means brightness rises left to right, a vertical edge with a darker left side, stronger at (2,2). (d) Neighbouring pixels are correlated and a nucleus may appear anywhere, so one shared filter detects it wherever it is, at a cost set by the kernel size; the CNN gives up position-specific information.",
+      "solutionSteps": [
+        {
+          "text": "Each filter: K^2 weights plus one bias, reused.",
+          "math": "N_A = 8(5\\cdot 5 + 1) = 208,\\quad 196^2 \\text{ vs } 396^2 \\text{ positions per filter}"
+        },
+        {
+          "text": "Fully connected scales with image area.",
+          "math": "N_B = 200\\cdot 200 + 1 = 40001,\\quad \\frac{40001}{208} = 192.3,\\quad N_B(400\\times 400) = 160001,\\quad \\frac{160001}{208} = 769.2"
+        },
+        {
+          "text": "Right column minus left column of each 3 x 3 patch.",
+          "math": "y_{1,1} = (12 - 10) + (24 - 20) + (48 - 40) = 14,\\quad y_{2,2} = (26 - 22) + (52 - 44) + (88 - 76) = 24"
+        }
+      ],
+      "note": "Traps: sharing the weights keeps Model A at 208; the output is a signed column difference, 14 and 24 grey levels, not a sum.",
+      "topicIds": [
+        "neural-networks-for-biology"
+      ],
+      "formulaIds": [
+        "bio6-f-neural-networks-for-biology-cnn-convolution-weight-sharing"
+      ]
+    }
+  ]
+}

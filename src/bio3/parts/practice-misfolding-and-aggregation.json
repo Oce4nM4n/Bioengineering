@@ -1,0 +1,153 @@
+{
+  "practice": [
+    {
+      "id": "bio3-q-misfolding-and-aggregation-1",
+      "question": "A single point mutation in the beta-globin gene replaces a hydrophilic glutamate with a hydrophobic valine, giving haemoglobin HbS. (a) Name the residue position that is substituted and the resulting variant. (b) In 4-5 sentences, explain why this one substitution makes red blood cells sickle: say what it does to the surface of the deoxygenated tetramer, why only deoxygenated HbS polymerises, what the critical concentration does, and why the sickling curve is a sigmoid rather than a gradual line. (c) In one sentence, why does reoxygenation reverse the deformation? (d) Give one experimental observation showing that the polymerised material is ordered rather than an amorphous precipitate.",
+      "type": "Explanation",
+      "difficulty": "easy",
+      "answer": "(a) Position 6 of beta-globin, Glu6 -> Val6, giving HbS. (b) The valine places a sticky hydrophobic patch on the surface of the deoxygenated tetramer; the patch is hidden in oxygenated HbS, so only deoxy-HbS polymerises into long needle-like fibres. Above the critical tetramer concentration c* the free tetramer stays pinned near c* and all extra protein enters fibres, so the polymerised fraction rises as a steep sigmoid and cells sickle only past that threshold. Fibres bonded to neighbouring cells tug against each other and deform the membrane into a crescent. (c) Oxygenation hides the patch again, the fibres dissolve and the cell returns to its biconcave shape. (d) Birefringence under crossed polarisers (Curling Method), which requires ordered, aligned material rather than a random precipitate.",
+      "solutionSteps": [
+        {
+          "text": "Identify the mutation: position 6 of the beta-globin chain goes from glutamate (hydrophilic) to valine (hydrophobic), producing HbS. The fold is not merely destabilised; a new sticky surface patch is created.",
+          "math": "\\beta\\text{-globin}:\\ \\mathrm{Glu6} \\to \\mathrm{Val6}\\ (\\mathrm{HbS})"
+        },
+        {
+          "text": "Write the polymerisation equilibrium; a fibre nucleates further fibres, which is what makes the process cooperative.",
+          "math": "n\\,\\mathrm{HbS}(\\mathrm{deoxy}) \\rightleftharpoons [\\mathrm{HbS}]_n"
+        },
+        {
+          "text": "Apply the mass balance and the two-state limit: above the critical concentration the free tetramer stays at c* and the excess enters fibres, so the polymerised fraction is a steep function of the total concentration (sigmoid), not a gradual line.",
+          "math": "c_T = c + n[\\mathrm{HbS}]_n,\\quad c \\approx c^* \\text{ for } c_T > c^*,\\quad f_{\\mathrm{poly}} = 1 - \\frac{c^*}{c_T}"
+        },
+        {
+          "text": "State the mechanical step: fibres bonded to neighbouring cells tug against each other and deform the membrane into a crescent; only deoxy-HbS exposes the patch, so oxygenation dissolves the fibres and reverses sickling.",
+          "math": "\\mathrm{deoxy\\!-\\!HbS} \\to \\text{fibres};\\qquad \\mathrm{oxy\\!-\\!HbS} \\to \\text{no fibres}"
+        },
+        {
+          "text": "Give the order evidence: birefringence under crossed polarisers needs ordered aligned material and therefore excludes an amorphous precipitate.",
+          "math": "\\text{birefringence} \\Rightarrow \\text{ordered / fibrillar}"
+        }
+      ],
+      "note": "Traps: saying the mutation simply destabilises the fold, or that sickling is gradual. It creates a hydrophobic patch on the deoxygenated tetramer and gives a threshold (sigmoid) response.",
+      "topicIds": [
+        "misfolding-and-aggregation"
+      ],
+      "formulaIds": [
+        "bio3-f-misfolding-and-aggregation-hbs-polymerisation"
+      ]
+    },
+    {
+      "id": "bio3-q-misfolding-and-aggregation-2",
+      "question": "Deoxy-HbS polymerises into fibres above a critical tetramer concentration c* = 0.18 mM; below it essentially no fibre forms, and above it the free tetramer concentration stays pinned at c* while all extra protein goes into fibres. A sickle blood sample has a total deoxy-HbS tetramer concentration c_T = 0.75 mM, the fibres that form contain n = 40 tetramer units each, and one HbS tetramer has molar mass M = 64 500 g/mol. (i) Give the free tetramer concentration (mM), the tetramer-equivalent concentration locked in fibres (mM) and the fibre concentration (uM). (ii) What fraction of the deoxy-HbS is polymerised, and what happens if the sample is diluted to c_T = 0.12 mM? (iii) What total deoxy-HbS tetramer concentration is needed for 90% of the protein to be polymerised? (iv) Express the polymerised amount in g/L and explain why reoxygenating the cell reverses sickling.",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(i) Free deoxy-HbS tetramer 0.18 mM; 0.57 mM of tetramer equivalents in fibres; fibre concentration 14.25 uM (0.01425 mM). (ii) 76% polymerised; on dilution to c_T = 0.12 mM, which is below c* = 0.18 mM, the fibres dissolve and 0% is polymerised. (iii) c_T = 1.8 mM. (iv) 36.8 g/L of polymerised HbS; reoxygenation hides the Val6 hydrophobic patch, the fibres dissolve and the cell unsickles.",
+      "solutionSteps": [
+        {
+          "text": "Identify the regime: c_T = 0.75 mM is about four times c* = 0.18 mM, so the sharp two-state limit applies and the free tetramer is pinned at c*.",
+          "math": "c_T = 0.75\\ \\mathrm{mM} > c^* = 0.18\\ \\mathrm{mM} \\Rightarrow c = c^* = 0.18\\ \\mathrm{mM}"
+        },
+        {
+          "text": "Everything above the critical concentration is in fibres, counted as tetramer equivalents; note that free tetramers remain, so the fibre holds c_T - c*, not c_T.",
+          "math": "c_{\\mathrm{poly}} = n[\\mathrm{HbS}]_n = c_T - c = 0.75 - 0.18 = 0.57\\ \\mathrm{mM}"
+        },
+        {
+          "text": "Convert tetramer equivalents into fibres by dividing by the number of tetramers per fibre; this is a count of fibres, not of tetramers.",
+          "math": "[\\mathrm{HbS}]_n = \\frac{0.57\\ \\mathrm{mM}}{40} = 0.01425\\ \\mathrm{mM} = 14.25\\ \\mu\\mathrm{M}"
+        },
+        {
+          "text": "Fraction polymerised, and the behaviour on dilution below the threshold, where the equilibrium lies entirely to the left.",
+          "math": "f_{\\mathrm{poly}} = \\frac{0.57}{0.75} = 0.76 = 76\\%;\\quad c_T = 0.12\\ \\mathrm{mM} < c^* \\Rightarrow c_{\\mathrm{poly}} = 0,\\ f_{\\mathrm{poly}} = 0"
+        },
+        {
+          "text": "Solve the polymerised fraction for the total concentration: 90% polymerised means the free 10% equals c*, so the required total is ten times the critical concentration.",
+          "math": "\\frac{c_T - c^*}{c_T} = 0.90 \\Rightarrow 0.10\\,c_T = c^* = 0.18\\ \\mathrm{mM} \\Rightarrow c_T = 1.8\\ \\mathrm{mM}"
+        },
+        {
+          "text": "Convert the polymerised amount to mass; only the deoxygenated conformation exposes the Val6 hydrophobic patch, so oxygenation dissolves the fibres again.",
+          "math": "c_{\\mathrm{poly}} M = 0.57\\times10^{-3}\\ \\mathrm{mol\\,L^{-1}} \\times 64500\\ \\mathrm{g\\,mol^{-1}} = 36.8\\ \\mathrm{g\\,L^{-1}}"
+        }
+      ],
+      "note": "Traps: calling 0.57 mM the fibre concentration (it is tetramer equivalents, divide by n), and forgetting that free tetramer is still present above c*. Every answer is set by the excess over c*, not by the total.",
+      "topicIds": [
+        "misfolding-and-aggregation"
+      ],
+      "formulaIds": [
+        "bio3-f-misfolding-and-aggregation-hbs-polymerisation"
+      ]
+    },
+    {
+      "id": "bio3-q-misfolding-and-aggregation-3",
+      "question": "A protein solution is described by the Flory-Huggins lattice model at T = 298 K in a poor solvent, so the protein-solvent interaction parameter is chi = 3.40 (dimensionless) in both the dilute bulk solution and the interior of a condensed droplet; R = 8.314 J/(mol K). (i) For the bulk solution at protein volume fraction phi_p = 0.05 (dimensionless) and for the droplet interior at phi_p = 0.30 (dimensionless), compute the free energy of mixing per mole of lattice sites, Delta G_mix/(RT) (dimensionless) and Delta G_mix (J/mol of lattice sites), and state for each whether the solution stays one phase or demixes. (ii) Compute the critical interaction parameter chi_c (dimensionless) at each of the two volume fractions and use it to explain the two answers. (iii) Starting from dilute solution, find approximately the volume fraction at which demixing sets in, by evaluating Delta G_mix/(RT) at phi_p = 0.10, 0.13 and 0.15 and interpolating.",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(i) Bulk (phi_p = 0.05): Delta G_mix/(RT) = -0.0370, Delta G_mix = -91.7 J/mol of lattice sites, single phase. Droplet (phi_p = 0.30): Delta G_mix/(RT) = +0.1031, Delta G_mix = +255.5 J/mol of lattice sites, demixes. (ii) chi_c = 4.18 at phi_p = 0.05 and chi_c = 2.91 at phi_p = 0.30; chi = 3.40 lies between the two, so the dilute solution mixes while the droplet interior lies inside the two-phase region. (iii) Demixing sets in at phi_p about 0.13 (root 0.133).",
+      "solutionSteps": [
+        {
+          "text": "Write the mixing free energy and split it into the two entropy terms and the enthalpy term. Mixing always costs entropy; only the chi term can push the sum positive.",
+          "math": "\\frac{\\Delta G_{\\mathrm{mix}}}{RT} = \\phi_p\\ln\\phi_p + (1-\\phi_p)\\ln(1-\\phi_p) + \\chi\\phi_p(1-\\phi_p)"
+        },
+        {
+          "text": "Bulk solution: insert phi_p = 0.05 and chi = 3.40, then convert and read the sign. Negative means the bulk solution stays a single phase.",
+          "math": "\\frac{\\Delta G_{\\mathrm{mix}}}{RT} = 0.05(-2.9957) + 0.95(-0.0513) + 3.40(0.05)(0.95) = -0.1498 - 0.0487 + 0.1615 = -0.0370;\\ \\Delta G_{\\mathrm{mix}} = -0.0370(8.314)(298) = -91.7\\ \\mathrm{J\\,mol^{-1}} < 0 \\Rightarrow \\text{one phase}"
+        },
+        {
+          "text": "Droplet interior: the same chi, but the enthalpy term is now weighted by the much larger phi_p(1-phi_p), so it dominates and the sum turns positive: the droplet lies in the two-phase region.",
+          "math": "\\frac{\\Delta G_{\\mathrm{mix}}}{RT} = 0.30(-1.2040) + 0.70(-0.3567) + 3.40(0.30)(0.70) = -0.3612 - 0.2497 + 0.7140 = +0.1031;\\ \\Delta G_{\\mathrm{mix}} = +0.1031(8.314)(298) = +255.5\\ \\mathrm{J\\,mol^{-1}} > 0 \\Rightarrow \\text{demixes}"
+        },
+        {
+          "text": "Independent check via the critical chi: demixing needs chi above chi_c, and the value of chi_c depends on the volume fraction, so the same chi gives opposite verdicts in the two states (the edge of solvability).",
+          "math": "\\chi_c(\\phi_p) = -\\frac{\\phi_p\\ln\\phi_p + (1-\\phi_p)\\ln(1-\\phi_p)}{\\phi_p(1-\\phi_p)}:\\ \\chi_c(0.05) = 4.18,\\ \\chi_c(0.30) = 2.91,\\ 2.91 < 3.40 < 4.18"
+        },
+        {
+          "text": "Locate the onset of demixing by bracketing the sign change of Delta G_mix/(RT) as phi_p increases from dilute solution, then interpolate.",
+          "math": "\\phi_p = 0.10:\\ -0.0191;\\quad \\phi_p = 0.13:\\ -0.0018;\\quad \\phi_p = 0.15:\\ +0.0108\\ \\Rightarrow \\phi_p^{\\mathrm{demix}} \\approx 0.133"
+        }
+      ],
+      "note": "Traps: treating the log terms as positive (they are always negative), and expecting identical behaviour in the two states because chi is unchanged. Only the weighting phi_p(1-phi_p) of the enthalpy term distinguishes them.",
+      "topicIds": [
+        "misfolding-and-aggregation"
+      ],
+      "formulaIds": [
+        "bio3-f-misfolding-and-aggregation-lattice-mixing-free-energy"
+      ]
+    },
+    {
+      "id": "bio3-q-misfolding-and-aggregation-4",
+      "question": "A condensate-forming protein has a 240-residue intrinsically disordered region (IDR) plus a coiled-coil domain (CCD), and it is the amyloidogenic precursor of one of the aggregation diseases in the table. (a) Using chi_c = (1/2)(1 + 1/sqrt(N)), compute the critical interaction parameter for the 240-residue IDR, state the solvent quality at which it demixes, and compare with the 30-residue ABri/ADan peptide. (b) Explain in 3-4 sentences how an IDR+CCD protein recruits many partners into one droplet (hub-and-spoke), and why the droplet interior is more aggregation-prone than the surrounding solution. (c) Describe the cross-beta architecture of the resulting amyloid fibril: the orientation of the beta-strands relative to the fibril axis, the direction of the hydrogen-bond ladder, and what the fibril bundle contains. (d) For Huntington's disease, Alzheimer's disease, Parkinson's disease and Creutzfeldt-Jakob disease, name the aggregating protein, its polypeptide length in residues and whether the species is intrinsically disordered or beta-sheet rich; then state in one sentence what makes the prion case different. (e) Explain in 2-3 sentences why the beta-sheet-rich entries (transthyretin, lysozyme, prion protein) need an extra step before they can aggregate, whereas the intrinsically disordered entries (huntingtin, amyloid-beta, alpha-synuclein) do not.",
+      "type": "Interpretation",
+      "difficulty": "hard",
+      "answer": "(a) chi_c(240) = 0.532, so the IDR demixes once chi exceeds about 0.532, whereas the 30-residue ABri/ADan peptide needs chi about 0.591: long disordered chains demix at chi barely above one half, short peptides need clearly poorer solvent. (b) The IDR supplies the sticky interaction sites and the CCD the valency, so one molecule can recruit many partners into a single hub and the partners cluster (hub-and-spoke). The droplet is dense, and the local concentration inside it is high enough that the same protein-protein contacts become cheaper than protein-solvent ones, pushing the reversible liquid into an irreversible liquid-solid transition into fibrils. (c) Cross-beta: beta-strands run perpendicular to the fibril axis and hydrogen-bond to each other along the axis, so an inter-strand N-H...O=C ladder repeats the length of the fibre; the fibril is a bundle of about 10-14 twisted protofilaments. (d) Huntington's disease: huntingtin, 314-3487 residues, intrinsically disordered; Alzheimer's disease: amyloid-beta peptide, 39-42 residues, intrinsically disordered; Parkinson's disease: alpha-synuclein, 140 residues, intrinsically disordered; Creutzfeldt-Jakob disease: prion protein (PrP), 253 residues, beta-sheet rich. The prion case is different because a misfolded PrP acts as a template that converts the next molecule, so the conformation is contagious and spreads without any change of sequence. (e) The beta-sheet-rich proteins are folded, so their cross-beta sheet is hidden inside a stable fold and the tetramer must dissociate or the chain must unfold first, exposing a beta-sheet that converts into the cross-beta architecture. The intrinsically disordered species have no stable native structure, so aggregation is their default fate: they proceed by nucleation and growth, and disease appears when the aggregation rate outruns clearance.",
+      "solutionSteps": [
+        {
+          "text": "Length decides the solvent quality needed: chi_c falls towards one half as the chain gets longer, because the entropy of mixing per chain is weighted by 1/N.",
+          "math": "\\chi_c(240) = \\tfrac{1}{2}\\left(1 + \\frac{1}{\\sqrt{240}}\\right) = 0.532;\\quad \\chi_c(30) = \\tfrac{1}{2}\\left(1 + \\frac{1}{\\sqrt{30}}\\right) = 0.591"
+        },
+        {
+          "text": "Explain the recruitment architecture and the local-concentration danger: the droplet interior raises the effective concentration so that the same contacts that are reversible in the bulk become irreversible aggregation.",
+          "math": "\\phi_p^{\\mathrm{droplet}} > \\phi_p^{\\mathrm{solubility}} \\Rightarrow \\text{liquid droplet} \\to \\text{amyloid fibril}"
+        },
+        {
+          "text": "Describe the cross-beta architecture: strands perpendicular to the axis, hydrogen bonds along the axis, and a bundle of twisted protofilaments; amyloid is ordered, not a disordered mess.",
+          "math": "\\beta\\text{-strands} \\perp \\text{fibril axis};\\quad \\text{H-bond ladder} \\parallel \\text{fibril axis};\\quad 10\\text{--}14\\ \\text{protofilaments per bundle}"
+        },
+        {
+          "text": "Give the taxonomy with both extra columns: huntingtin (314-3487 residues, intrinsically disordered), amyloid-beta peptide (39-42 residues, intrinsically disordered), alpha-synuclein (140 residues, intrinsically disordered), prion protein PrP (253 residues, beta-sheet rich). The prion is contagious because the misfolded conformation templates the next molecule.",
+          "math": "\\mathrm{PrP}^{*} + \\mathrm{PrP} \\longrightarrow \\mathrm{PrP}^{*} + \\mathrm{PrP}^{*}"
+        },
+        {
+          "text": "Explain the extra step for folded beta-sheet-rich entries: the cross-beta sheet must first be exposed by dissociation or unfolding, whereas a disordered chain has nothing to lose and aggregates by nucleation and growth.",
+          "math": "\\beta\\text{-sheet rich}:\\ \\text{fold must dissociate or unfold first};\\qquad \\mathrm{IDR}:\\ \\text{nucleation and growth}"
+        }
+      ],
+      "note": "Traps: giving only the protein names and forgetting the length and structure columns of the taxonomy, and assuming a folded protein aggregates without first unfolding or dissociating.",
+      "topicIds": [
+        "misfolding-and-aggregation"
+      ],
+      "formulaIds": [
+        "bio3-f-misfolding-and-aggregation-lattice-mixing-free-energy",
+        "bio3-f-misfolding-and-aggregation-critical-chi"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "formulas": [
+    {
+      "id": "bio1-f-what-is-life-entropy-budget",
+      "name": "Second-law entropy budget of a living system",
+      "priority": "high",
+      "latex": "\\Delta S_{\\text{total}} = \\Delta S_{\\text{life}} + \\Delta S_{\\text{env}} = \\Delta S_{\\text{life}} + \\frac{Q_{\\text{out}}}{T_{\\text{env}}} \\geq 0",
+      "summary": "Checks the second law for a cell: the entropy the organism loses when it builds ordered molecules must be paid for by a larger entropy rise in the surroundings.",
+      "variables": [
+        {"symbol": "\\Delta S_{\\text{total}}", "name": "Total entropy change", "unit": "J/mol/K", "description": "Entropy change of the cell plus its surroundings per mole of substrate processed; the second law requires it to be zero or positive."},
+        {"symbol": "\\Delta S_{\\text{life}}", "name": "Entropy change of the living system", "unit": "J/mol/K", "description": "Entropy change inside the cell; negative when the cell builds ordered polymers."},
+        {"symbol": "\\Delta S_{\\text{env}}", "name": "Entropy change of the environment", "unit": "J/mol/K", "description": "Entropy gained by the surroundings as the cell releases heat and waste."},
+        {"symbol": "Q_{\\text{out}}", "name": "Heat released to the environment", "unit": "J/mol", "description": "Waste heat the cell dumps per mole of substrate; this energy carries the entropy away."},
+        {"symbol": "T_{\\text{env}}", "name": "Temperature of the environment", "unit": "K", "description": "Absolute temperature of the surroundings that receive the heat."}
+      ],
+      "whenToUse": "Whenever a question asks whether life violates the second law, or how much waste heat a cell must dump to stay out of equilibrium.",
+      "recognise": [
+        "'does life violate the second law'",
+        "'apparent second-law violation' - characteristic 2 of life",
+        "entropy of the cell compared with the entropy of the surroundings",
+        "a cell that is out of equilibrium while building ordered molecules"
+      ],
+      "rearrangements": [
+        {"for": "Q_{\\text{out}}", "latex": "Q_{\\text{out}} \\geq -T_{\\text{env}} \\Delta S_{\\text{life}}", "note": "Minimum waste heat per mole that must be released so that the total entropy change stays non-negative."},
+        {"for": "\\Delta S_{\\text{life}}", "latex": "\\Delta S_{\\text{life}} \\geq -\\Delta S_{\\text{env}} = -\\frac{Q_{\\text{out}}}{T_{\\text{env}}}", "note": "The largest entropy decrease the cell can afford for a given heat release; more ordering than this would be a real second-law violation."},
+        {"for": "\\Delta S_{\\text{env}}", "latex": "\\Delta S_{\\text{env}} \\geq -\\Delta S_{\\text{life}}", "note": "The smallest entropy rise the surroundings must show to compensate the cell."}
+      ],
+      "assumptions": [
+        "The cell is an open system: matter and energy cross its boundary, so the surroundings can absorb the entropy increase.",
+        "The surroundings act as one large reservoir at a uniform temperature T_env, so that ΔS_env = Q_out / T_env.",
+        "Heat transfer is close to reversible; irreversible transfer only makes the surroundings gain more entropy, so the budget is safer, not tighter.",
+        "All entropies are written per mole of substrate processed, so they can be added directly."
+      ],
+      "workedExample": {
+        "question": "A cell metabolises glucose at 310 K and becomes more ordered, with ΔS_life = -250 J/mol/K. It dumps waste heat into surroundings at 300 K. What is the minimum heat it must release per mole, and what is ΔS_total if it releases 90 kJ/mol?",
+        "steps": [
+          "Entropy change inside the cell: ΔS_life = -250 J/mol/K (negative - the cell gets more ordered).",
+          "Entropy gained by the surroundings: ΔS_env = Q_out / T_env = 90,000 J/mol ÷ 300 K = +300 J/mol/K.",
+          "Total: ΔS_total = ΔS_life + ΔS_env = -250 + 300 = +50 J/mol/K, which is ≥ 0, so the second law holds.",
+          "Minimum heat: Q_out ≥ -T_env ΔS_life = 300 K × 250 J/mol/K = 75,000 J/mol = 75 kJ/mol."
+        ],
+        "answer": "At least 75 kJ/mol must be released; releasing 90 kJ/mol gives ΔS_total = +50 J/mol/K, so life breaks no law."
+      },
+      "commonMistakes": [
+        "Saying life violates the second law - the total of cell plus environment never decreases; the local drop is paid for by a larger rise elsewhere.",
+        "Plugging the cell's own temperature (310 K) into Q/T - the heat is dumped into the environment, so T_env = 300 K is the right temperature.",
+        "Treating the cell as closed - seal it and the flux stops, concentrations level off and it drifts to equilibrium, which the slides call death.",
+        "Using the magnitude of ΔS_life without its sign: the condition is ΔS_life ≥ -ΔS_env, not ΔS_life ≥ ΔS_env."
+      ],
+      "topicIds": ["what-is-life"]
+    },
+    {
+      "id": "bio1-f-what-is-life-gibbs-free-energy",
+      "name": "Gibbs free energy: spontaneous, at equilibrium, or backwards",
+      "priority": "medium",
+      "latex": "\\Delta G = \\Delta H - T\\Delta S",
+      "summary": "Gives the free-energy change of a reaction at constant temperature and pressure, and so says whether it runs forward on its own (ΔG < 0), is at equilibrium (ΔG = 0) or runs backwards (ΔG > 0).",
+      "variables": [
+        {"symbol": "\\Delta G", "name": "Change in Gibbs free energy", "unit": "J/mol", "description": "Maximum non-expansion work obtainable from the reaction at constant T and p; zero at equilibrium."},
+        {"symbol": "\\Delta H", "name": "Change in enthalpy", "unit": "J/mol", "description": "Heat absorbed (positive) or released (negative) by the reaction at constant pressure."},
+        {"symbol": "T", "name": "Absolute temperature", "unit": "K", "description": "Temperature at which the reaction is run."},
+        {"symbol": "\\Delta S", "name": "Change in entropy", "unit": "J/mol/K", "description": "Entropy change of the reacting system; the TΔS term is the part that can be converted into work."}
+      ],
+      "whenToUse": "When a question asks whether equilibrium and a steady state are both free-energy minima, or at which temperature a reaction stops being spontaneous.",
+      "recognise": [
+        "'minimum in free energy'",
+        "is this reaction spontaneous at this temperature",
+        "'at what temperature' does the reaction change direction",
+        "equilibrium versus detailed balance versus steady state"
+      ],
+      "rearrangements": [
+        {"for": "T", "latex": "T = \\frac{\\Delta H}{\\Delta S}", "note": "Crossover temperature at which ΔG = 0; above it (for ΔS > 0) the reaction runs forward."},
+        {"for": "\\Delta S", "latex": "\\Delta S = \\frac{\\Delta H - \\Delta G}{T}", "note": "The entropy change implied by a given free-energy change."},
+        {"for": "\\Delta G", "latex": "\\Delta G = 0", "note": "Equilibrium criterion: only equilibrium sits at a free-energy minimum, while a living steady state runs with a finite flux and a non-zero driving force."}
+      ],
+      "assumptions": [
+        "Temperature and pressure are held constant (standard biological conditions: 298 K, p = 1 bar).",
+        "Only pressure-volume work is exchanged with the surroundings; any other work (electrical, chemical) is accounted for separately.",
+        "The reaction mixture behaves ideally enough for the tabulated ΔH and ΔS values to apply.",
+        "ΔH and ΔS are taken as roughly constant over the temperature range being considered."
+      ],
+      "workedExample": {
+        "question": "A reaction has ΔH = +30 kJ/mol and ΔS = +50 J/mol/K. Is it spontaneous at 298 K, and above which temperature is it?",
+        "steps": [
+          "Write the enthalpy in joules: ΔH = +30,000 J/mol.",
+          "At 298 K: ΔG = ΔH - TΔS = 30,000 - 298 × 50 = 30,000 - 14,900 = +15,100 J/mol.",
+          "ΔG > 0, so at 298 K the reaction does not run forward on its own; it is favoured in reverse.",
+          "The sign flips where ΔG = 0: T = ΔH/ΔS = 30,000 / 50 = 600 K."
+        ],
+        "answer": "ΔG = +15.1 kJ/mol at 298 K (not spontaneous forward); the reaction becomes spontaneous for T above 600 K."
+      },
+      "commonMistakes": [
+        "Claiming a steady state is also a free-energy minimum - only equilibrium is; a living cell keeps a flux with a finite driving force.",
+        "Adding TΔS instead of subtracting it (ΔG = ΔH - TΔS) - the sign flips the conclusion for an endothermic, entropy-increasing reaction.",
+        "Plugging °C into the TΔS product - T must be the absolute temperature in kelvin.",
+        "Reading ΔG < 0 as 'fast' - it gives the thermodynamically favoured direction, not the rate."
+      ],
+      "topicIds": ["what-is-life"]
+    }
+  ]
+}

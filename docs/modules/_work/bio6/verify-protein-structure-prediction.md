@@ -1,0 +1,35 @@
+# protein-structure-prediction — verification
+
+## Errors
+
+1. `src/bio6/parts/examples-protein-structure-prediction.json` — `bio6-e-protein-structure-prediction-1`, field "alternatives" (per-residue scoring route): "each residue contributes 25 GDT points per shell it falls into" is wrong. 25 is the percentage weight of one shell (100/4), not a per-residue GDT value. A residue contributes 100/(4N) = 1.5625 GDT points per shell it falls into, so a residue inside 4/3/2/1/0 shells contributes 6.25 / 4.6875 / 3.125 / 1.5625 / 0 points. The arithmetic written there (900/16 = 56.25) still lands on the right number only because the weights used are 16x the true per-residue values while the divisor is N instead of 4N — the stated derivation does not mean what it says.
+
+2. `src/bio6/parts/theory-protein-structure-prediction.json` — PAE figure caption: "the diagonal band is what tells you the domains are placed consistently relative to one another" is incorrect, and contradicts `bio6-q-protein-structure-prediction-4` (which states it correctly). The dark main diagonal shows that each domain's *internal* fold is reliable; the relative placement of two domains is read from the *off-diagonal* blocks between them (dark = confident, pale = uncertain). The entry on slide p-063 (s-11) is a single coherent domain, so no inter-domain placement can be read there at all.
+
+3. Same file, PAE SVG geometry: the dark green band is drawn as `<rect ... transform='rotate(-45 480 100)'/>`, which puts it on the anti-diagonal (lower-left to upper-right). Both the caption and the source (s-11 p-063: "dark green band along the main diagonal") mean the main diagonal (upper-left to lower-right). Use `rotate(45 480 100)` so the picture matches its caption.
+
+4. `src/bio6/parts/formulas-protein-structure-prediction.json` — `bio6-f-protein-structure-prediction-sequence-and-conformation-space`, variable "20", description: "(4^3 = 61 sense + 3 stop)" is a malformed identity; 4^3 is 64, and 61 + 3 = 64. Should read "4^3 = 64 = 61 sense + 3 stop" (the worked example in the same card writes it correctly).
+
+5. Same formula card, worked example steps 4 and 5: "5.15 × 10^38 / 3.156 × 10^7 = 1.63 × 10^31 years" and "1.63 × 10^31 / 1.38 × 10^10 = 1.2 × 10^21 times older" divide by the mantissa only, as written. Should be 5.15 × 10^38 / (3.156 × 10^7) and 1.63 × 10^31 / (1.38 × 10^10). The quoted results are correct.
+
+## Checks passed
+
+- GDT formula card worked example (10 residues, displacements 0.5…9.0 Å): recounted every residue into every shell — n_1 = 2, n_2 = 4, n_4 = 6, n_8 = 9; P = 20, 40, 60, 90 %; GDT = 210/4 = 52.5. Correct.
+- Worked example `bio6-e-protein-structure-prediction-1` (16 residues): n_1 = 4, n_2 = 7, n_4 = 11, n_8 = 14 (residue 9 at exactly 2.0 Å inside; residues 14 at 9.3 Å and 15 at 10.2 Å outside all shells). Tally route 36/64 × 100 = 56.25; mean-of-percentages route (25 + 43.75 + 68.75 + 87.5)/4 = 225/4 = 56.25; both agree, and 56.25 < 57 is right.
+- Practice `bio6-q-protein-structure-prediction-1` (14 residues): n = 3, 6, 9, 13; P = 21.43, 42.86, 64.29, 92.86 %; sum 221.44 / 4 = 55.36, and (3+6+9+13)/(4×14) × 100 = 55.36. Placement 30 < 55.36 < 57 < 87 correct.
+- Sequence/conformation card worked example (303 nt): n = (303−3)/3 = 100; 20^100 = 1.27e130; 3^100 = 5.15e47; × 1 ns = 5.15e38 s = 1.63e31 yr = 1.18e21 × (1.38e10 yr). Correct.
+- `bio6-e-protein-structure-prediction-2` (150 residues, 10 ps per conformation): log10(3^150) = 71.57 → 3.70e71 conformations; 20^150 = 1.43e195 proteins; t = 3.7e60 s = 1.17e53 yr = 8.5e42 × universe; threshold 3^n = 4.36e28 → n = 60.03, and 3^60 → 1.34e10 yr (below 1.38e10) vs 3^61 → 4.03e10 yr (above), so 61 residues. Cross-check 3^89 = 2.9e42 and 4.03e10 × 2.9e42 = 1.17e53 yr consistent.
+- Practice `bio6-q-protein-structure-prediction-2` (543 nt): n = 543/3 − 1 = 180; 20^180 = 1.53e234; 3^180 = 7.61e85; × 1 ns = 7.61e76 s = 2.41e69 yr = 1.75e59 × universe. Correct.
+- Medians/means in `bio6-e-protein-structure-prediction-3`: medians P 47, Q 61, R 57, S 40 (Q wins; R's 88/80 do not carry it); sums 239/307/325/198 → means 47.8/61.4/65.0/39.6, so the mean ranks R first. pLDDT: 190/220 = 86.4 % above 70, 20/220 = 9.1 % below 50, band split 68.2 + 18.2 + 4.5 + 9.1 = 100 %.
+- Practice `bio6-q-protein-structure-prediction-4`: 190/240 = 79.2 % above 70, 20/240 = 8.3 % below 50, 30/240 = 12.5 %; GDT_max with one 120-residue domain wholly misplaced = (4×240 − 4×120)/(4×240) × 100 = 50; 0.61 × 240 ≈ 146. Correct.
+- Benchmark numbers: 34/41/34/30/30/41 (CASP7–CASP12), 57 (CASP13), 87 (CASP14), and 57−41 = 16, 87−57 = 30, 100−87 = 13 all match s-10. Re-derived every bar height in the theory SVG from its gridline geometry (0 at y=240, 100 at y=20): 34.1, 40.9, 34.1, 30.0, 30.0, 40.9, 56.8, 86.8 — reproduces the stated values.
+- Source fidelity: four-lobed surface / three architectures / seven function icons / "WHO WOULD WIN?" prion PrP^Sc / four levels of organisation (s-09); codon grid layout, 3 red stops in the (U,A) and (U,G) cells, single blue AUG = Met (s-11 p-061); "~200 million proteins" (p-062); pLDDT legend thresholds and colours, PAE axes "Target residue" / "Expected position-wise (Aligned) error" 1→N, dark diagonal / pale off-diagonal (p-063); transformer abstract numbers 12 h → 0.5 h on 8 GPUs, 28.4 / 41.8 BLEU, >2 BLEU, 3.5 days on eight GPUs (s-10 p-060); poll ID 118-309-615 and all four stems with intended answers B, B, A, B (s-11, s-12) — all supported.
+- Units: Å thresholds and nm/ps/s conversions (1 ps = 1e-12 s, 10 ps = 1e-11 s, 1 ns = 1e-9 s, 1 yr = 3.156e7 s) are consistent throughout; GDT stated as a dimensionless 0–100 score; percentages vs. counts not mixed.
+
+## Not verifiable
+
+- Whether the four polls' *audience* votes support the stated answers. The results slides render only "###%" / "##.##%" (s-11 p-065, s-12 p-067/069/071), so no vote share is recoverable; s-12 records the lecture's stated intent for the transformer question (B) and the 3D-structure question (A) only, and the notes state the correct option for polls 1 and 2 is not determinable from the pages.
+- The E9 exam-list item and the description of transfer learning (pre-train on known structures, fine-tune for a target and its evolutionary relatives). The survey notes cover slides only and never mention transfer learning; the theory itself flags this, so the claim cannot be checked against the source.
+- The true slide bar heights: no GDT value is printed on the slides, only read off gridlines (s-10). The site's SVG reproduces the notes' rounded readings exactly, but values finer than ≈34/41/30/57/87 are not recoverable.
+- The "about 3 (φ, ψ) basins per residue" constant and the constants 1.38e10 yr (age of universe) and 3.156e7 s/yr are not from the slides; the theory labels the first as intuition and the other two are taken as given.
+- The "Protein generation" section (p-072) is a title-only divider in the notes, so the theory's forward pointer to generative sequence/structure design is plausible but not documented.

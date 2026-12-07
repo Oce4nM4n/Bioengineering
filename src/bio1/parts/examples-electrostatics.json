@@ -1,0 +1,198 @@
+{
+  "examples": [
+    {
+      "id": "bio1-e-electrostatics-1",
+      "category": "ATP budget and turnover",
+      "title": "Is ATP a store or a turnover?",
+      "difficulty": "medium",
+      "prompt": "A cultured mammalian cell has a cytoplasmic volume of 2.0 pL and an ATP concentration of 1.0 mM. Its ATP synthase produces ATP at 2 × 10⁸ molecules per second. (a) How many ATP molecules are in the cell's ATP pool, and what is the mass of that pool? (b) How often is the pool replaced (turnover rate and turnover time)? (c) How much ATP (moles and mass) does the cell make in one hour, and what does that cost in energy? (d) Express the hourly energy as a power and judge whether it is plausible for one cell.",
+      "given": [
+        "Cytoplasmic volume 2.0 pL = 2.0 × 10⁻¹² L",
+        "ATP concentration 1.0 mM = 1.0 × 10⁻³ mol/L",
+        "ATP synthesis rate 2 × 10⁸ molecules per second per cell",
+        "Molar mass of ATP 507 g/mol; ATP cost ΔG = 30 kJ/mol = 3.0 × 10⁴ J/mol; N_A = 6.02 × 10²³ mol⁻¹"
+      ],
+      "recognise": "'How much ATP does the cell make', 'pool', 'turnover', 'energy per hour' → moles = concentration × volume, molecules = moles × N_A, energy = moles × 30 kJ/mol.",
+      "concepts": [
+        "ATP is a turnover pool, not a store",
+        "moles ↔ molecules ↔ mass",
+        "energy cost per mole of ATP",
+        "power = energy per time"
+      ],
+      "steps": [
+        {
+          "text": "Pool in moles: concentration times cytoplasmic volume.",
+          "math": "n=cV=(1.0\\times10^{-3}\\,\\mathrm{mol/L})(2.0\\times10^{-12}\\,\\mathrm{L})=2.0\\times10^{-15}\\,\\mathrm{mol}"
+        },
+        {
+          "text": "Same pool in molecules and in grams.",
+          "math": "N=nN_A=(2.0\\times10^{-15})(6.02\\times10^{23})=1.2\\times10^{9};\\quad m=nM=(2.0\\times10^{-15})(507)=1.0\\times10^{-12}\\,\\mathrm{g}"
+        },
+        {
+          "text": "Turnover: production rate over pool size; turnover time is its reciprocal.",
+          "math": "r_{\\mathrm{to}}=\\frac{R_{\\mathrm{syn}}}{N_{\\mathrm{pool}}}=\\frac{2\\times10^{8}\\,\\mathrm{s^{-1}}}{1.2\\times10^{9}}=0.17\\,\\mathrm{s^{-1}},\\quad t_{\\mathrm{to}}=\\frac{1}{r_{\\mathrm{to}}}=6.0\\,\\mathrm{s}"
+        },
+        {
+          "text": "One hour of production, in molecules, moles and grams.",
+          "math": "N_h=(2\\times10^{8})(3600)=7.2\\times10^{11},\\quad n_h=\\frac{N_h}{N_A}=1.2\\times10^{-12}\\,\\mathrm{mol},\\quad m_h=n_hM=6.1\\times10^{-10}\\,\\mathrm{g}"
+        },
+        {
+          "text": "Energy = moles × 30 kJ/mol; divide by the hour for the power spent on ATP.",
+          "math": "E_h=n_h\\Delta G=(1.2\\times10^{-12})(3.0\\times10^{4}\\,\\mathrm{J/mol})=3.6\\times10^{-8}\\,\\mathrm{J},\\quad P=\\frac{E_h}{3600\\,\\mathrm{s}}=1.0\\times10^{-11}\\,\\mathrm{W}"
+        }
+      ],
+      "answer": "Pool: 1.2 × 10⁹ ATP molecules ≈ 1.0 pg. Turnover: 0.17 pool-refills per second, turnover time 6.0 s. Per hour: 7.2 × 10¹¹ molecules = 1.2 × 10⁻¹² mol = 6.1 × 10⁻¹⁰ g of ATP, costing 3.6 × 10⁻⁸ J, i.e. 1.0 × 10⁻¹¹ W.",
+      "units": "molecules, g, s⁻¹, J per hour, W",
+      "verification": [
+        "Back-substitution: pool ÷ rate = 1.2 × 10⁹ ÷ (2 × 10⁸ s⁻¹) = 6.0 s, and 3600 s ÷ 6.0 s = 600 pool-refills per hour, matching the mass ratio 6.1 × 10⁻¹⁰ g ÷ 1.0 × 10⁻¹² g = 600.",
+        "Second route to the mass: m = EM/ΔG = (3.6 × 10⁻¹¹ kJ)(507 g/mol)/(30 kJ/mol) = 6.1 × 10⁻¹⁰ g, same as from the molecule count.",
+        "Benchmark: 10¹³ cells × 10⁻¹¹ W each is 100–300 W, the right order for a resting adult."
+      ],
+      "commonMistakes": [
+        "Reporting moles where molecules are asked for: 2.0 × 10⁻¹⁵ mol is 1.2 × 10⁹ molecules, a factor N_A.",
+        "Reading the 1 pg pool as a store: the cell makes about 600 pool-refills per hour.",
+        "Mixing kJ and J: ΔG = 30 kJ/mol = 3.0 × 10⁴ J/mol; the error is 1000×."
+      ],
+      "alternatives": [
+        "Per-molecule route: each ATP costs ΔG/N_A = 5.0 × 10⁻²⁰ J, so 7.2 × 10¹¹ × 5.0 × 10⁻²⁰ J = 3.6 × 10⁻⁸ J per hour."
+      ],
+      "topicIds": ["electrostatics"],
+      "formulaIds": ["bio1-f-electrostatics-atp-budget"]
+    },
+    {
+      "id": "bio1-e-electrostatics-2",
+      "category": "Membrane capacitor at a larger scale",
+      "title": "How much energy does a 1 cm axon store?",
+      "difficulty": "medium",
+      "prompt": "A nerve axon is modelled as a cylinder of radius 0.5 µm and length 1.0 cm, with a 5 nm lipid bilayer of relative permittivity ε_r = 5 and a membrane potential of −70 mV. (a) What is the membrane surface area? (b) What is the membrane capacitance, and how much charge does it separate? (c) How many excess negative charges sit on the inner surface? (d) How much energy is stored, in joules and in units of k_BT? (e) How many ATP molecules could that energy make? (f) A spherical cell of 10 µm diameter with the same membrane stores 6.8 × 10⁻¹⁵ J — explain the factor of 100 between the two.",
+      "given": [
+        "Axon radius 0.5 µm = 5 × 10⁻⁷ m, length 1.0 cm = 1.0 × 10⁻² m (cylinder)",
+        "Membrane thickness d = 5 nm = 5 × 10⁻⁹ m, ε_r = 5, ε₀ = 8.85 × 10⁻¹² F/m",
+        "Membrane potential V = −70 mV = −0.070 V; e = 1.60 × 10⁻¹⁹ C; k_BT = 4.1 × 10⁻²¹ J",
+        "Membrane voltage magnitude used in the formulas below: 0.070 V",
+        "ATP cost 30 kJ/mol = 3.0 × 10⁴ J/mol; N_A = 6.02 × 10²³ mol⁻¹"
+      ],
+      "recognise": "'The membrane as a capacitor', 'excess charge', 'stored energy' plus a geometry → A → C = ε₀ε_r A/d → Q = C|V| → N = Q/e → E = ½C|V|² → ATP.",
+      "concepts": [
+        "membrane as parallel-plate capacitor",
+        "membrane area sets the capacitance",
+        "energy per unit membrane area",
+        "gradient energy converted to ATP"
+      ],
+      "steps": [
+        {
+          "text": "Surface area of the cylindrical axon; the end caps (2πr² = 1.6 × 10⁻¹² m²) are negligible.",
+          "math": "A=2\\pi r L=2\\pi(5\\times10^{-7}\\,\\mathrm{m})(1.0\\times10^{-2}\\,\\mathrm{m})=3.14\\times10^{-8}\\,\\mathrm{m^2}"
+        },
+        {
+          "text": "Capacitance from the parallel-plate formula, with d the bilayer thickness.",
+          "math": "C=\\frac{\\varepsilon_0\\varepsilon_r A}{d}=\\frac{(8.85\\times10^{-12})(5)(3.14\\times10^{-8})}{5\\times10^{-9}}=2.78\\times10^{-10}\\,\\mathrm{F}=278\\,\\mathrm{pF}"
+        },
+        {
+          "text": "Charge separated by the membrane (magnitude): Q = C|V|.",
+          "math": "Q=C|V|=(2.78\\times10^{-10}\\,\\mathrm{F})(0.070\\,\\mathrm{V})=1.95\\times10^{-11}\\,\\mathrm{C}"
+        },
+        {
+          "text": "Number of excess negative charges on the inner surface.",
+          "math": "N_{\\mathrm{excess}}=\\frac{Q}{e}=\\frac{1.95\\times10^{-11}\\,\\mathrm{C}}{1.60\\times10^{-19}\\,\\mathrm{C}}=1.2\\times10^{8}"
+        },
+        {
+          "text": "Stored energy (the ½ is the average voltage during charging), expressed in k_BT.",
+          "math": "E=\\frac{1}{2}C|V|^2=\\frac{1}{2}(2.78\\times10^{-10}\\,\\mathrm{F})(0.070\\,\\mathrm{V})^2=6.8\\times10^{-13}\\,\\mathrm{J},\\quad \\frac{E}{k_BT}=\\frac{6.8\\times10^{-13}}{4.1\\times10^{-21}}=1.7\\times10^{8}"
+        },
+        {
+          "text": "ATP molecules that this energy could buy.",
+          "math": "N_{\\mathrm{ATP}}=\\frac{E N_A}{\\Delta G}=\\frac{(6.8\\times10^{-13}\\,\\mathrm{J})(6.02\\times10^{23}\\,\\mathrm{mol^{-1}})}{3.0\\times10^{4}\\,\\mathrm{J/mol}}=1.4\\times10^{7}"
+        },
+        {
+          "text": "Explain the comparison: energy per unit area is fixed by the membrane and the voltage, so only the area differs between the two cells.",
+          "math": "\\frac{E}{A}=\\frac{1}{2}\\frac{\\varepsilon_0\\varepsilon_r |V|^2}{d}=2.2\\times10^{-5}\\,\\mathrm{J/m^2},\\quad \\frac{A_{\\mathrm{axon}}}{A_{\\mathrm{sphere}}}=\\frac{3.14\\times10^{-8}}{3.14\\times10^{-10}}=100"
+        }
+      ],
+      "answer": "A = 3.1 × 10⁻⁸ m²; C = 2.8 × 10⁻¹⁰ F (278 pF); Q = 1.9 × 10⁻¹¹ C; N_excess = 1.2 × 10⁸; E = 6.8 × 10⁻¹³ J = 1.7 × 10⁸ k_BT; about 1.4 × 10⁷ ATP molecules — 100× the spherical cell because its membrane area is 100× larger.",
+      "units": "m², F, C, charges, J, ATP molecules",
+      "verification": [
+        "Energy by two routes: ½C|V|² = 6.8 × 10⁻¹³ J and ½|Q|V = 0.5 × 1.95 × 10⁻¹¹ × 0.070 = 6.8 × 10⁻¹³ J agree.",
+        "Per-area energy 2.2 × 10⁻⁵ J/m² × 3.14 × 10⁻¹⁰ m² (10 µm sphere) = 6.9 × 10⁻¹⁵ J, matching the stated 6.8 × 10⁻¹⁵ J, so the factor of 100 is consistent.",
+        "ATP count: 6.8 × 10⁻¹³ J ÷ 3.0 × 10⁴ J/mol = 2.3 × 10⁻¹⁷ mol, times 6.02 × 10²³ mol⁻¹ = 1.4 × 10⁷ molecules."
+      ],
+      "commonMistakes": [
+        "Using πr² for the axon's membrane area — a cylinder's lateral area is 2πrL.",
+        "Writing the potential as 70 V instead of 0.070 V: E goes as V², so the error is 10⁶.",
+        "Dropping ε_r = 5, or using the axon radius as d instead of the 5 nm bilayer thickness.",
+        "Omitting the ½ in E = ½C|V|²."
+      ],
+      "alternatives": [
+        "Start from the surface charge density: σ = ε_r ε₀|V|/d = 6.2 × 10⁻⁴ C/m², then Q = σA and N = Q/e."
+      ],
+      "topicIds": ["electrostatics"],
+      "formulaIds": ["bio1-f-electrostatics-excess-charge", "bio1-f-electrostatics-atp-budget"]
+    },
+    {
+      "id": "bio1-e-electrostatics-3",
+      "category": "Excess charge: how rare, and how it scales with cell size",
+      "title": "Rare excess charge and its scaling with cell radius",
+      "difficulty": "hard",
+      "prompt": "A spherical cell of radius 4 µm has a 5 nm membrane with ε_r = 5 and a membrane potential of −70 mV; its cytoplasm contains KCl at 150 mM. (a) How many K⁺ ions are inside the cell? (b) How many excess negative charges must sit on the inner membrane surface, and what is the surface charge density? (c) How many K⁺ ions does each excess charge correspond to, and how much membrane area does each excess charge occupy? (d) The cell doubles its radius, everything else unchanged. How do the number of excess charges, the number of K⁺ ions and their ratio change? (e) How much energy is stored in the membrane, and how many ATP molecules could it pay for?",
+      "given": [
+        "Cell radius 4 µm = 4 × 10⁻⁶ m (sphere)",
+        "Membrane thickness d = 5 nm = 5 × 10⁻⁹ m, ε_r = 5, ε₀ = 8.85 × 10⁻¹² F/m",
+        "Membrane potential V = −70 mV = −0.070 V",
+        "Membrane voltage magnitude used in the formulas below: 0.070 V",
+        "Internal KCl concentration 150 mM = 0.150 mol/L (fully dissociated)",
+        "e = 1.60 × 10⁻¹⁹ C; N_A = 6.02 × 10²³ mol⁻¹; k_BT = 4.1 × 10⁻²¹ J; ATP cost 30 kJ/mol = 3.0 × 10⁴ J/mol"
+      ],
+      "recognise": "Counting the bulk ions, counting the excess surface charges, then dividing one by the other: ion count versus excess-charge comparison.",
+      "concepts": [
+        "ions inside a sphere: n = cV, N = nN_A",
+        "excess surface charge: Q = C|V| and N_excess = Q/e",
+        "surface charge density σ = Q/A = ε_r ε₀|V|/d",
+        "area scales as r² but ion count as r³"
+      ],
+      "steps": [
+        {
+          "text": "Bulk ions: sphere volume, then moles and molecules (one K⁺ per KCl).",
+          "math": "V=\\frac{4}{3}\\pi r^3=\\frac{4}{3}\\pi(4\\times10^{-6}\\,\\mathrm{m})^3=2.68\\times10^{-16}\\,\\mathrm{m^3}=2.68\\times10^{-13}\\,\\mathrm{L},\\quad n=cV=0.150\\times2.68\\times10^{-13}=4.02\\times10^{-14}\\,\\mathrm{mol},\\quad N_{\\mathrm{K^+}}=nN_A=2.42\\times10^{10}"
+        },
+        {
+          "text": "Membrane area and capacitance of the spherical cell.",
+          "math": "A=4\\pi r^2=4\\pi(4\\times10^{-6}\\,\\mathrm{m})^2=2.01\\times10^{-10}\\,\\mathrm{m^2},\\quad C=\\frac{\\varepsilon_0\\varepsilon_r A}{d}=\\frac{(8.85\\times10^{-12})(5)(2.01\\times10^{-10})}{5\\times10^{-9}}=1.78\\times10^{-12}\\,\\mathrm{F}"
+        },
+        {
+          "text": "Excess charge (magnitude) and the number of excess negative charges on the inner surface.",
+          "math": "Q=C|V|=(1.78\\times10^{-12}\\,\\mathrm{F})(0.070\\,\\mathrm{V})=1.25\\times10^{-13}\\,\\mathrm{C},\\quad N_{\\mathrm{excess}}=\\frac{Q}{e}=\\frac{1.25\\times10^{-13}}{1.60\\times10^{-19}}=7.8\\times10^{5}"
+        },
+        {
+          "text": "Surface charge density, then rarity and the membrane area each excess charge occupies.",
+          "math": "\\sigma=\\frac{Q}{A}=\\frac{1.25\\times10^{-13}\\,\\mathrm{C}}{2.01\\times10^{-10}\\,\\mathrm{m^2}}=6.2\\times10^{-4}\\,\\mathrm{C/m^2}=\\frac{\\varepsilon_r\\varepsilon_0 |V|}{d},\\quad \\frac{N_{\\mathrm{K^+}}}{N_{\\mathrm{excess}}}=\\frac{2.42\\times10^{10}}{7.8\\times10^{5}}=3.1\\times10^{4},\\quad \\frac{e}{\\sigma}=2.6\\times10^{-16}\\,\\mathrm{m^2}=260\\,\\mathrm{nm^2}"
+        },
+        {
+          "text": "Doubling the radius: area grows as r² so charge grows ×4, volume grows as r³ so the ion count grows ×8, so the excess charge becomes twice as rare.",
+          "math": "N'_{\\mathrm{excess}}=4N_{\\mathrm{excess}}=3.1\\times10^{6},\\quad N'_{\\mathrm{K^+}}=8N_{\\mathrm{K^+}}=1.94\\times10^{11},\\quad \\frac{N'_{\\mathrm{K^+}}}{N'_{\\mathrm{excess}}}=6.2\\times10^{4}"
+        },
+        {
+          "text": "Energy stored in the membrane, and the ATP it could pay for.",
+          "math": "E=\\frac{1}{2}C|V|^2=\\frac{1}{2}(1.78\\times10^{-12})(0.070)^2=4.4\\times10^{-15}\\,\\mathrm{J}=1.1\\times10^{6}\\,k_BT,\\quad N_{\\mathrm{ATP}}=\\frac{E N_A}{\\Delta G}=\\frac{(4.4\\times10^{-15})(6.02\\times10^{23})}{3.0\\times10^{4}}=8.7\\times10^{4}"
+        }
+      ],
+      "answer": "(a) 2.4 × 10¹⁰ K⁺ ions; (b) 7.8 × 10⁵ excess charges with σ = 6.2 × 10⁻⁴ C/m²; (c) about 1 excess charge per 3.1 × 10⁴ K⁺ ions, each occupying ≈ 260 nm² of membrane (≈ 16 nm spacing); (d) excess charges ×4, K⁺ ions ×8, so the excess is twice as rare (1 in 6.2 × 10⁴); (e) 4.4 × 10⁻¹⁵ J = 1.1 × 10⁶ k_BT, enough for ≈ 8.7 × 10⁴ ATP molecules.",
+      "units": "ions, charges, C/m², nm², J, ATP molecules",
+      "verification": [
+        "Back-substitute the voltage: |V| = Q/C = 1.25 × 10⁻¹³ C ÷ 1.78 × 10⁻¹² F = 0.070 V, and the energy from two routes: ½C|V|² = ½|Q|V = 4.4 × 10⁻¹⁵ J.",
+        "Scaling check: area ∝ r² so Q ∝ r² (×4 when r doubles) while the ion count ∝ r³ (×8), so the ratio changes by exactly 2, as found.",
+        "Magnitude check: one ion spread over 1 nm² would give e/1 nm² = 0.16 C/m², far more than 6.2 × 10⁻⁴ C/m², so each excess charge must occupy hundreds of nm² — consistent with 260 nm²."
+      ],
+      "commonMistakes": [
+        "Confusing radius and diameter: the volume scales as r³, so the ion count would be wrong by 8×.",
+        "Comparing moles of KCl (4.0 × 10⁻¹⁴ mol) with the number of excess charges: convert with N_A first.",
+        "Using πr² instead of 4πr² for the membrane area of a sphere.",
+        "Assuming the ratio stays fixed as the cell grows: it does not, because area grows as r² but the ion count as r³."
+      ],
+      "alternatives": [
+        "Compute the surface charge density first (σ = ε_r ε₀|V|/d = 6.2 × 10⁻⁴ C/m²), then Q = σA and N = Q/e — the same numbers with less arithmetic."
+      ],
+      "topicIds": ["electrostatics"],
+      "formulaIds": ["bio1-f-electrostatics-ion-count", "bio1-f-electrostatics-excess-charge"]
+    }
+  ]
+}

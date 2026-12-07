@@ -1,0 +1,210 @@
+{
+  "examples": [
+    {
+      "id": "bio3-e-protein-engineering-1",
+      "category": "Mutant library size (combinatorial design)",
+      "title": "How large must the antibody library be when only some positions may vary?",
+      "difficulty": "medium",
+      "prompt": "You design a phage-display library for an antibody that must bind a target without being recognised by the human immune system. The randomised binding region is 22 amino acids long. At 16 of the positions you allow any of the other 19 standard amino acids to be substituted, but at the remaining 6 positions you restrict the substitution to a pre-selected set of 5 amino acids. How many distinct single point mutants does this design contain? How many distinct double mutants (one substitution at each of two different positions)? And how many distinct sequences does the library contain in total, including the unchanged parent sequence?",
+      "given": [
+        "Length of the randomised binding region: L = 22 residues",
+        "Positions allowing any of the 19 other standard amino acids: 16 positions",
+        "Positions restricted to a fixed set of alternative amino acids: 6 positions, with 5 allowed replacements each",
+        "Number of standard amino acids: 20 (the wild-type residue itself is not an alternative)"
+      ],
+      "recognise": "The wording 'how large must the library be to contain every single/double point mutant of a binding region of known length' signals the library-size formula. If every position allows the same number of replacements, use N_single = L n_alt and N_double = C(L,2) n_alt^2; if the allowance differs between positions you must split the positions into groups and add the groups.",
+      "concepts": [
+        "A library is a set of distinct sequences, so each sequence must be counted exactly once",
+        "A double mutant is one substitution at each of two different positions; the pair of positions is unordered",
+        "Position-dependent substitution counts turn one pair count into three pair classes",
+        "The unchanged parent sequence contributes one extra member to the total"
+      ],
+      "steps": [
+        {
+          "text": "Sort the positions into groups by how many replacements each allows. Positions with different allowances cannot be lumped together, because a pair of positions contributes the product of the two allowances, not the square of one common number.",
+          "math": "L = 16 + 6,\\qquad n_1 = 19\\ (16\\ \\text{positions}),\\qquad n_2 = 5\\ (6\\ \\text{positions})"
+        },
+        {
+          "text": "Single mutants: each position contributes one mutant per allowed replacement, so add the contributions of the two groups.",
+          "math": "N_{\\mathrm{single}} = 16 \\times 19 + 6 \\times 5 = 304 + 30 = 334"
+        },
+        {
+          "text": "Double mutants: split the position pairs into three kinds - two flexible positions, one flexible plus one restricted, and two restricted positions - and count each kind separately.",
+          "math": "N_{\\mathrm{double}} = \\binom{16}{2} 19^2 + (16 \\times 6)(19 \\times 5) + \\binom{6}{2} 5^2"
+        },
+        {
+          "text": "Evaluate the three pair classes: 120 pairs of flexible positions, 96 mixed pairs and 15 pairs of restricted positions.",
+          "math": "N_{\\mathrm{double}} = 120 \\times 361 + 96 \\times 95 + 15 \\times 25 = 43\\,320 + 9\\,120 + 375 = 52\\,815"
+        },
+        {
+          "text": "Add the single mutants, the double mutants and the single unchanged parent sequence to get the size of the library you must build.",
+          "math": "N_{\\mathrm{total}} = N_{\\mathrm{single}} + N_{\\mathrm{double}} + 1 = 334 + 52\\,815 + 1 = 53\\,150"
+        }
+      ],
+      "answer": "334 single point mutants, 52,815 double mutants, and 53,150 distinct sequences in the library (including the parent).",
+      "units": "sequences (dimensionless counts)",
+      "verification": [
+        "Independent route for position-dependent allowances: N_double = [(sum_i n_i)^2 - sum_i n_i^2]/2 = [334^2 - (16 x 361 + 6 x 25)]/2 = (111,556 - 5,926)/2 = 52,815, the same as the three-class count.",
+        "Order-of-magnitude check: the unconstrained sequence space is 20^22 = 4.2 x 10^28 sequences, so a library of 5.3 x 10^4 covers a tiny, deliberately restricted slice of it - exactly the point of restricting six positions to five replacements each.",
+        "Parent check: without the unchanged parent the total would be 53,149; the parent is a physical clone in the library, so it is added once."
+      ],
+      "commonMistakes": [
+        "Treating all 22 positions as having 19 alternatives (22 x 19 = 418 singles and C(22,2) x 361 = 83,251 doubles) ignores the six restricted positions and inflates the estimate.",
+        "Counting mixed position pairs as ordered (16 x 6 x 2 = 192 pairs) double-counts every mixed pair, because (flexible, restricted) and (restricted, flexible) are the same mutant.",
+        "Using 20 alternatives per position; the wild-type residue is not an alternative at its own position.",
+        "Reading a double mutant as two different amino acids at one position; a double mutant has one substitution at each of two different positions."
+      ],
+      "alternatives": [
+        "Use the general identity N_double = [(sum_i n_i)^2 - sum_i n_i^2]/2 with sum n_i = 334 and sum n_i^2 = 5,926, which gives 52,815 without splitting the pairs into classes.",
+        "If the full double-mutant space is too large, sample it: 10,000 clones cover 10,000/52,815 = 19% of it, so each given double mutant is present with 19% probability - a design choice rather than an error."
+      ],
+      "topicIds": ["protein-engineering"],
+      "formulaIds": ["bio3-f-protein-engineering-library-size"]
+    },
+    {
+      "id": "bio3-e-protein-engineering-2",
+      "category": "Directed-evolution screening: hit probability and library sizing",
+      "title": "How big a mutagenesis screen for a 95% chance of one improved clone?",
+      "difficulty": "medium",
+      "prompt": "A team wants to evolve a lipase that accepts a bulky synthetic ester. They build a random-mutagenesis library in which every clone carries three point substitutions, giving 5.0 x 10^5 independent clones, and screen all clones with a high-throughput activity assay; 25 clones show the desired new activity. (a) What is the per-clone probability p that a random mutant shows the new activity? (b) How many improved clones should you expect in the 5.0 x 10^5-clone library, and what is the probability that the library contains at least one? (c) How large must the library be so that you are 95% certain of finding at least one improved clone? (d) Making and screening one clone costs 0.40 euro; what does the smallest such library cost, and how many improved clones does it contain on average?",
+      "given": [
+        "Library size screened: N = 5.0 x 10^5 clones",
+        "Clones with the desired phenotype found: 25 clones",
+        "Confidence required for finding at least one hit: 95% (1 - P_target = 0.05)",
+        "Cost per clone made and screened: 0.40 euro per clone",
+        "Three random point substitutions per clone (the mutation rate is fixed by the method)"
+      ],
+      "recognise": "Phrases like 'how many improved variants will I find', 'how big must the library be', 'probability of finding a binder' and 'most variants are neutral or detrimental' signal the directed-evolution hit arithmetic N p and 1 - (1-p)^N. If a measured hit count is given, p = hits/N; if a confidence level is given, invert the probability expression for N.",
+      "concepts": [
+        "Per-clone improvement probability p is rare, so the library must satisfy N p much greater than 1",
+        "N p is an expected count of improved clones; 1 - (1-p)^N is the probability of at least one - different quantities",
+        "Inverting the probability expression gives the library size needed for a chosen confidence",
+        "Cost per clone caps the practical library size, which is why high-throughput screening matters"
+      ],
+      "steps": [
+        {
+          "text": "Estimate the per-clone hit probability from the screen result: the fraction of screened clones that showed the phenotype.",
+          "math": "p = \\frac{25}{5.0 \\times 10^{5}} = 5.0 \\times 10^{-5}"
+        },
+        {
+          "text": "Expected number of improved clones in the library that was actually screened - an expected count, not a probability.",
+          "math": "N_{\\mathrm{hits}} = N p = (5.0 \\times 10^{5})(5.0 \\times 10^{-5}) = 25"
+        },
+        {
+          "text": "Probability that the library contains at least one improved clone; for small p, (1-p)^N = exp(N ln(1-p)) is close to exp(-N p).",
+          "math": "P_{\\mathrm{hit}} = 1 - (1-p)^{N} \\approx 1 - e^{-25} = 1 - 1.4 \\times 10^{-11} \\approx 1"
+        },
+        {
+          "text": "Library size for 95% confidence of at least one hit: set 1 - (1-p)^N = 0.95 and take logarithms; ln(1-p) is negative, so the ratio of two negative numbers is positive.",
+          "math": "(1-p)^{N} = 0.05 \\Rightarrow N = \\frac{\\ln 0.05}{\\ln (1-p)} = \\frac{-2.99573}{-5.000125 \\times 10^{-5}} = 59\\,913.1"
+        },
+        {
+          "text": "Round up to a whole number of clones and check the expected yield of that minimal library.",
+          "math": "N_{\\min} = \\left\\lceil 59\\,913.1 \\right\\rceil = 59\\,914\\ \\text{clones},\\qquad N p = 59\\,914 \\times 5.0 \\times 10^{-5} = 3.0"
+        },
+        {
+          "text": "Multiply by the cost per clone to see whether the minimal library is affordable at high-throughput screening prices.",
+          "math": "\\text{Cost} = 59\\,914 \\times 0.40\\ \\text{euro} = 2.40 \\times 10^{4}\\ \\text{euro}"
+        }
+      ],
+      "answer": "p = 5.0 x 10^-5 per clone; 25 improved clones expected in the 5.0 x 10^5-clone library, with probability of at least one hit ~ 1 - 1.4 x 10^-11 (essentially certain); the smallest library with 95% confidence of at least one hit is 59,914 clones (~6.0 x 10^4), costing ~2.40 x 10^4 euro and containing about 3 improved clones on average.",
+      "units": "clones (dimensionless counts); cost in euro",
+      "verification": [
+        "Back-substitution: (1 - 5.0 x 10^-5)^{59914} = exp(-2.99577) = 0.0500, so P_hit = 1 - 0.0500 = 0.950, exactly the target confidence.",
+        "Approximation cross-check: using |ln(1-p)| ~ p gives N = 2.99573/5.0 x 10^-5 = 59,914.6, i.e. the same library to within one clone (59,915 vs 59,914), a 0.002% difference.",
+        "Order-of-magnitude check: 6 x 10^4 clones at 0.40 euro each is ~2.4 x 10^4 euro for one plate-scale screen, whereas the full 5 x 10^5-clone library costs 2.0 x 10^5 euro; since p is now measured, the smaller focused library is the sensible next step.",
+        "Sanity of the hit count: with N p = 3 in the minimal library the design yields several improved clones to work with, not a single lucky one."
+      ],
+      "commonMistakes": [
+        "Reading N p = 25 as a probability; it is an expected number of improved clones, while the probability of at least one hit is 1 - (1-p)^N.",
+        "Treating p as 'the fraction of the library that improves' and dividing 25 by 25; p is per clone, and the fraction of the library that improves is N p.",
+        "Confusing the two library sizes: N_min = 1/p = 2.0 x 10^4 clones gives one expected hit, a much weaker requirement than 95% confidence (59,914 clones).",
+        "Confusing screening with selection: screening assays every clone, while selection keeps only clones whose phenotype is linked to survival, which is what phage display provides."
+      ],
+      "alternatives": [
+        "If the target is instead a required number of improved clones (say at least 20), use N = N_hits/p directly: N = 20/(5.0 x 10^-5) = 4.0 x 10^5 clones, which also gives N p = 20.",
+        "Get the same 59,914 from the approximation P_hit ~ 1 - e^{-N p}: N = -ln(1 - P_target)/p = 2.99573/5.0 x 10^-5 = 59,914.6, indistinguishable at the precision of the input data."
+      ],
+      "topicIds": ["protein-engineering"],
+      "formulaIds": ["bio3-f-protein-engineering-library-hits"]
+    },
+    {
+      "id": "bio3-e-protein-engineering-3",
+      "category": "Kinetic performance of an engineered enzyme (Arrhenius budget)",
+      "title": "How much barrier must be removed, and can the fold pay for it?",
+      "difficulty": "hard",
+      "prompt": "A washing-powder enzyme must be redesigned to work at 50 degrees Celsius (323 K). Measurements on the wild-type enzyme give k = 4.0 x 10^-3 s^-1 at 300 K and k = 4.0 x 10^-2 s^-1 at 350 K. (a) Determine the activation energy E_a of the wild-type enzyme. (b) What is the wild-type rate constant at 323 K? (c) The new variant must be 25 times faster than the wild type at 323 K: by how much must the activation energy be lowered, and what is the activation energy of the variant? (d) The mutation that lowers the barrier also removes two backbone hydrogen bonds worth 20-25 kJ/mol each. Is this an acceptable trade, and what does it imply for the design?",
+      "given": [
+        "Wild-type rate constant at 300 K: k1 = 4.0 x 10^-3 s^-1",
+        "Wild-type rate constant at 350 K: k2 = 4.0 x 10^-2 s^-1",
+        "Target operating temperature: T = 323 K (50 degrees C)",
+        "Required speed-up of the variant over the wild type at 323 K: 25-fold",
+        "Gas constant: R = 8.314 J/(mol K)",
+        "Energy value of one backbone hydrogen bond: 20-25 kJ/mol; two are removed"
+      ],
+      "recognise": "Two rate constants at two temperatures, or a speed-up factor at a given temperature, are the signature of the Arrhenius relation k = A e^{-E_a/(RT)}. The two-temperature form gives E_a; the fixed-temperature form gives the barrier change needed for a given k2/k1. Wording about 'works faster at room temperature', 'lower operating temperature' or 'how much must the activation energy change' points here.",
+      "concepts": [
+        "Arrhenius behaviour: k = A e^{-E_a/(RT)} with a temperature-independent pre-exponential factor A",
+        "Two-temperature form of the Arrhenius equation, equivalent to the slope of a ln k against 1/T plot",
+        "At fixed temperature a rate ratio fixes a barrier difference: k2/k1 = exp(-Delta E_a/(RT))",
+        "Catalytic gain and folding stability compete for the same protein, so barrier lowering must be paid for in stability"
+      ],
+      "steps": [
+        {
+          "text": "Divide the two Arrhenius equations so that A cancels; this is the two-temperature form, which extracts the barrier of the unmutated enzyme.",
+          "math": "\\frac{k_2}{k_1} = \\exp\\!\\left[-\\frac{E_a}{R}\\left(\\frac{1}{T_2} - \\frac{1}{T_1}\\right)\\right] \\Rightarrow E_a = R\\,\\frac{\\ln(k_2/k_1)}{1/T_1 - 1/T_2}"
+        },
+        {
+          "text": "Insert the data: the rate rises by a factor of 10 between 300 K and 350 K, and the reciprocal temperatures differ by 4.762 x 10^-4 K^-1.",
+          "math": "\\ln\\frac{k_2}{k_1} = \\ln 10 = 2.30259,\\qquad \\frac{1}{300} - \\frac{1}{350} = 3.33333 \\times 10^{-3} - 2.85714 \\times 10^{-3} = 4.76190 \\times 10^{-4}\\ \\mathrm{K}^{-1}"
+        },
+        {
+          "text": "Evaluate E_a, keeping R in J/(mol K) so the result comes out in J/mol.",
+          "math": "E_a = \\frac{8.314 \\times 2.30259}{4.76190 \\times 10^{-4}} = 4.020 \\times 10^{4}\\ \\mathrm{J/mol} = 40.2\\ \\mathrm{kJ/mol}"
+        },
+        {
+          "text": "Get the pre-exponential factor from one measurement, so that the rate at the target temperature can be computed without further assumptions about A.",
+          "math": "A = k_1 e^{E_a/(RT_1)} = 4.0 \\times 10^{-3} \\times e^{40200/(8.314 \\times 300)} = 4.0 \\times 10^{-3} \\times e^{16.118} = 4.0 \\times 10^{4}\\ \\mathrm{s}^{-1}"
+        },
+        {
+          "text": "Predict the wild-type rate at the target temperature 323 K.",
+          "math": "k(323\\ \\mathrm{K}) = 4.0 \\times 10^{4} \\times e^{-40200/(8.314 \\times 323)} = 4.0 \\times 10^{4} \\times e^{-14.971} = 1.26 \\times 10^{-2}\\ \\mathrm{s}^{-1}"
+        },
+        {
+          "text": "At one fixed temperature the rate ratio is fixed by the barrier difference, so the barrier of the variant follows from the required 25-fold speed-up.",
+          "math": "\\frac{k_2}{k_1} = e^{-\\Delta E_a/(RT)} \\Rightarrow \\Delta E_a = RT\\ln\\frac{k_2}{k_1} = (8.314 \\times 323) \\times \\ln 25 = 2.685 \\times 10^{3} \\times 3.2189 = 8.64 \\times 10^{3}\\ \\mathrm{J/mol}"
+        },
+        {
+          "text": "Subtract the removed barrier from the wild-type barrier to get the variant's activation energy, and its rate at 323 K.",
+          "math": "E_{a,\\mathrm{variant}} = 40.2 - 8.6 = 31.6\\ \\mathrm{kJ/mol},\\qquad k_{\\mathrm{variant}} = 25 \\times 1.26 \\times 10^{-2} = 0.315\\ \\mathrm{s}^{-1}"
+        },
+        {
+          "text": "Price the mutation in stability currency: two hydrogen bonds at 20-25 kJ/mol each worsen the folding free energy by 40-50 kJ/mol, which at 323 K is 15-19 kT, so the folded-to-unfolded population ratio falls by e^14.9 to e^18.6 - about five times the catalytic gain.",
+          "math": "\\frac{\\Delta G}{RT} = \\frac{40\\ \\text{to}\\ 50\\ \\mathrm{kJ/mol}}{2.685\\ \\mathrm{kJ/mol}} = 14.9\\ \\text{to}\\ 18.6,\\qquad e^{-14.9}\\ \\text{to}\\ e^{-18.6} = 3.4 \\times 10^{-7}\\ \\text{to}\\ 8.2 \\times 10^{-9}"
+        }
+      ],
+      "answer": "E_a(wild type) = 40.2 kJ/mol with A = 4.0 x 10^4 s^-1; the wild-type rate at 323 K is 1.26 x 10^-2 s^-1; the variant must lower the barrier by 8.6 kJ/mol, giving E_a(variant) = 31.6 kJ/mol and k = 0.315 s^-1 at 323 K. The two lost hydrogen bonds destabilise the fold by 40-50 kJ/mol, roughly five times the catalytic gain, so compensating interactions are needed.",
+      "units": "kJ/mol for the activation energies; s^-1 for rate constants",
+      "verification": [
+        "Back-substitution into the Arrhenius equation at 350 K: k = 4.0 x 10^4 x e^{-40200/(8.314 x 350)} = 4.0 x 10^4 x 1.00 x 10^-6 = 4.0 x 10^-2 s^-1, the measured value.",
+        "Dimension check: R T ln(k2/k1) has units J/(mol K) x K x 1 = J/mol, matching the 8.64 kJ/mol barrier difference; the same E_a must also reproduce the rate ratio 10 between the two measured temperatures.",
+        "Cross-check in the slides' units: one factor of e costs RT = 2.685 kJ/mol at 323 K, so 8.64 kJ/mol = 3.22 factors of e and e^{3.22} = 25, the required speed-up.",
+        "Order-of-magnitude plausibility: a turnover of 0.3 s^-1 (one product every ~3 s) is normal for a washing-powder enzyme, and a 40 kJ/mol barrier is a normal range for a serine hydrolase.",
+        "Stability arithmetic: 40-50 kJ/mol divided by RT = 2.685 kJ/mol gives 15-19 kT, so the folded state loses a factor of 3 x 10^6 to 1 x 10^8 in relative population - far more than the 25-fold rate gain can pay for."
+      ],
+      "commonMistakes": [
+        "Using 50 degrees C instead of 323 K in the Arrhenius equation; T must be absolute temperature.",
+        "Mixing energy units: E_a in kJ/mol must be paired with R = 0.008314 kJ/(mol K), or E_a in J/mol with R = 8.314 J/(mol K); mixing them makes the barrier 1000 times too large or too small.",
+        "Getting the sign of Delta E_a wrong: k2/k1 = exp(-Delta E_a/(RT)), so a faster enzyme needs a LOWER barrier and Delta E_a = RT ln(k2/k1) is the positive amount to remove.",
+        "Confusing the two-temperature form with the fixed-temperature form: the first carries 1/T1 - 1/T2 and extracts E_a, the second carries a barrier difference at one temperature.",
+        "Forgetting that the barrier gain must be paid for in stability: the 40-50 kJ/mol of lost hydrogen bonds dwarfs the 8.6 kJ/mol catalytic gain, so a destabilised, largely unfolded mutant would otherwise result."
+      ],
+      "alternatives": [
+        "Get k(323 K) without ever forming A: k(323) = k(300) exp[-E_a/R (1/323 - 1/300)] = 4.0 x 10^-3 x e^{1.148} = 1.26 x 10^-2 s^-1, the same answer.",
+        "Get the variant's barrier from the pre-exponential form instead: E_a = RT ln(A/k_target) with k_target = 0.315 s^-1 and A = 4.0 x 10^4 s^-1 gives 31.5 kJ/mol, matching 31.6 kJ/mol within rounding of A and of the wild-type rate."
+      ],
+      "topicIds": ["protein-engineering"],
+      "formulaIds": ["bio3-f-protein-engineering-arrhenius"]
+    }
+  ]
+}

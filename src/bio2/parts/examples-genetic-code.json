@@ -1,0 +1,119 @@
+{"examples":[
+{
+"id":"bio2-e-genetic-code-1",
+"category":"alternative-code-design",
+"title":"Minimal codon length for a five-base code",
+"difficulty":"medium",
+"prompt":"A cell-free peptide synthesis system uses a synthetic nucleotide with 5 distinguishable bases (A, B, C, D, E). The code must distinguish the 20 standard proteinogenic amino acids plus one stop signal, and no codon may carry two meanings. (a) Shortest codon length that works? (b) How many codons does that code contain, and how many slots are left once the 21 meanings each take one codon? (c) Could 2-base codons work? What is the smallest alphabet size that would let 2-base codons carry all 21 meanings? (d) How many codons does the natural 4-base triplet code hold, and what is the average number of codons per meaning in it?",
+"given":[
+"Alphabet: 5 bases (A, B, C, D, E)",
+"Meanings to distinguish: 20 amino acids + 1 stop signal = 21",
+"Natural code: 4 bases, 3 bases per codon"
+],
+"recognise":"How long a codon must be, or how many codons a code over A bases holds — capacity, not translation.",
+"concepts":[
+"A length-k code over A bases distinguishes A^k symbols",
+"k_min = ceil(log_A N_aa); spare slots are degeneracy"
+],
+"steps":[
+{"text":"20 amino acids plus the stop are 21 distinct outputs to code for.","math":"N_{\\mathrm{aa}} = 20 + 1 = 21"},
+{"text":"Test powers of 5: one base gives 5 codes, two give 25.","math":"5^1 = 5 < 21, \\; 5^2 = 25 \\geq 21 \\;\\Rightarrow\\; k_{\\min} = 2"},
+{"text":"Confirm with the logarithmic form of the rule.","math":"k_{\\min} = \\lceil \\log_5 21 \\rceil = \\lceil 1.891 \\rceil = 2"},
+{"text":"Count codons and spare slots, then 2-base codons and the natural code.","math":"N_{\\mathrm{codons}} = 5^2 = 25,\\; N_{\\mathrm{spare}} = 25 - 21 = 4,\\; A_{\\min} = \\lceil \\sqrt{21} \\rceil = 5,\\; 4^3/21 = 3.05"}
+],
+"answer":"2 bases per codon; 25 codons with 4 slots spare; 2-base codons need an alphabet of at least 5 bases; the natural 4-base triplet code has 64 codons, about 3.05 codons per meaning.",
+"units":"1",
+"verification":[
+"Bracketed: 5^1 = 5 < 21 fails, 5^2 = 25 >= 21 works, so 2 is minimal; 21 meanings need at least 21 codes, so 25 leaves 4 spare (16%).",
+"Same rule with A = 4: 4^2 = 16 < 21 so the natural code needs 3 bases, and 4^3 = 64 codes give 64/21 = 3.05 per meaning."
+],
+"commonMistakes":[
+"Rounding log_A N down (k = 1): a 1-base code holds only 5 codes.",
+"Coding 20 meanings instead of 21 (spare count 5, not 4); rejecting 25 > 21 codes — degeneracy is allowed, ambiguity is not."
+],
+"alternatives":[
+"Bracket k by testing powers of 5 (5, 25, 125) instead of taking a logarithm."
+],
+"topicIds":["genetic-code"],
+"formulaIds":["bio2-f-genetic-code-codon-space"]
+},
+{
+"id":"bio2-e-genetic-code-2",
+"category":"sequence-space-size",
+"title":"Peptide library versus DNA library: how big is each space?",
+"difficulty":"medium",
+"prompt":"A company generates a random peptide library of 8-residue peptides, each residue drawn independently from the 20 standard proteinogenic amino acids. (a) How many distinct peptides? (b) The library is built as DNA: one codon per residue plus one stop codon, so each construct is 27 nucleotides long on the coding strand. How many distinct DNA constructs of that length exist, and how many times larger is the DNA library than the peptide library? (c) How many bits to name one peptide and one DNA construct? (d) Why is the DNA library so much bigger than the set of peptides it expresses, and on average how many DNA constructs encode each peptide?",
+"given":[
+"Peptide: 8 residues per construct",
+"Amino acid alphabet: 20; DNA alphabet: 4 bases (A, T, G, C), 2 bits per nucleotide",
+"DNA construct length: 27 nucleotides (8 codons of 3 bases + 1 stop codon of 3 bases)"
+],
+"recognise":"Counts distinct sequences of a given length, or compares DNA space with protein space — match the alphabet size (4 or 20) and the length in positions.",
+"concepts":[
+"Sequence space N = A^n",
+"Protein space grows faster per position (20 > 4)",
+"Bits: log2 N, so 2 per nucleotide and 4.32 per amino acid"
+],
+"steps":[
+{"text":"The peptide library is length-8 strings over a 20-letter alphabet.","math":"N_{\\mathrm{peptide}} = 20^8 = 2.56 \\times 10^{10}"},
+{"text":"The DNA library is length-27 strings over a 4-letter alphabet; write it as a power of two.","math":"N_{\\mathrm{DNA}} = 4^{27} = 2^{54} \\approx 1.80 \\times 10^{16}"},
+{"text":"Divide the spaces, cancelling powers of two since 20^8 = 2^8 times 10^8.","math":"\\frac{4^{27}}{20^8} = \\frac{2^{54}}{2^8 \\cdot 10^8} = \\frac{2^{46}}{10^8} = 7.04 \\times 10^5"},
+{"text":"Convert to bits; the gap exists because 61 sense codons over 20 amino acids give 3.05 codons per residue, and the stop codon adds a factor 3.","math":"\\log_2 N_{\\mathrm{peptide}} = 8 \\log_2 20 = 34.6 \\approx 35\\;\\text{bits},\\; \\log_2 N_{\\mathrm{DNA}} = 27 \\times 2 = 54\\;\\text{bits},\\; \\overline{N} = \\frac{61^8 \\times 3}{20^8} = 2.25 \\times 10^4"}
+],
+"answer":"20^8 = 2.56 × 10^10 distinct peptides; 4^27 = 2^54 ≈ 1.80 × 10^16 distinct DNA constructs, so the DNA library is 7.04 × 10^5 times larger; one peptide needs 35 bits, one DNA construct 54 bits; on average each peptide is encoded by about 2.25 × 10^4 DNA sequences.",
+"units":"1",
+"verification":[
+"Independent route: 4^27 = 2^54 = 1.80144 × 10^16 and 20^8 = 256 × 10^8 = 2.56 × 10^10; 1.80144 × 10^16 / 2.56 × 10^10 = 7.04 × 10^5.",
+"Bit check: 34 bits give 2^34 = 1.72 × 10^10 < 2.56 × 10^10 peptides, so 35 bits is the minimum fixed-length code, while 54 bits give exactly the 2^54 = 1.80 × 10^16 DNA strings."
+],
+"commonMistakes":[
+"Using 4 for the peptide library or 20 for the DNA library.",
+"Comparing 20^8 with 4^8 — the construct is 27 nucleotides, not 24, because of the stop codon."
+],
+"alternatives":[
+"Work in bits throughout: 8 × 4.32 = 34.6 bits against 27 × 2 = 54 bits, so the ratio is 2^19.4 ≈ 7.0 × 10^5."
+],
+"topicIds":["genetic-code"],
+"formulaIds":["bio2-f-genetic-code-sequence-space","bio2-f-genetic-code-codon-space"]
+},
+{
+"id":"bio2-e-genetic-code-3",
+"category":"translation-and-synonymous-variants",
+"title":"Translating a construct and counting its synonymous DNA variants",
+"difficulty":"hard",
+"prompt":"A synthetic construct has the coding strand 5′-ATG AAA TTC ATA TAC ACT TTG TAA-3′ (24 nucleotides, 8 triplets). (a) Translate it with the standard genetic code, giving the residue per triplet, and say whether the final triplet is translated. (b) How many distinct DNA sequences encode this same peptide if any of the three stop codons may be used? (c) How many if the stop codon is fixed in advance as TAA? (d) The construct sits in a random library of all 24-nucleotide DNA sequences: what fraction of that library translates to this peptide, and how many random 24-mers give one expected hit?",
+"given":[
+"Coding strand 5′-ATG AAA TTC ATA TAC ACT TTG TAA-3′, 24 nucleotides in 8 triplets",
+"Standard genetic code in DNA letters (T replaces U); 64 triplets = 61 sense codons + 3 stops",
+"Codon choices per residue: Met 1, Lys 2, Phe 2, Ile 3, Tyr 2, Thr 4, Leu 6; stop 3"
+],
+"recognise":"Gives a nucleotide sequence and asks for the protein, then for how many DNA sequences give the same protein — read triplet by triplet, then multiply per-residue codon counts.",
+"concepts":[
+"Translation is a triplet lookup in a fixed frame",
+"Degeneracy: 1 codon (Met) to 6 codons (Leu) per amino acid",
+"Independent choices multiply; the stop codon contributes a factor 3"
+],
+"steps":[
+{"text":"Split into triplets and read each off the DNA codon table (T in place of U).","math":"\\text{ATG AAA TTC ATA TAC ACT TTG TAA} \\to \\text{Met Lys Phe Ile Tyr Thr Leu Stop}"},
+{"text":"Look up the codon count per residue; the degeneracy sits in the third base.","math":"\\text{Met 1, Lys 2, Phe 2, Ile 3, Tyr 2, Thr 4, Leu 6, stop 3}"},
+{"text":"Multiply the residue choices and then the stop codon; positions are independent.","math":"N_{\\mathrm{pep}} = 1 \\cdot 2 \\cdot 2 \\cdot 3 \\cdot 2 \\cdot 4 \\cdot 6 = 576,\\; N_{\\mathrm{DNA}} = 576 \\cdot 3 = 1728"},
+{"text":"With a prescribed stop codon the factor 3 drops out, leaving the residue choices only.","math":"N = 1 \\cdot 2 \\cdot 2 \\cdot 3 \\cdot 2 \\cdot 4 \\cdot 6 = 576"},
+{"text":"Take the peptide's share of the 24-nucleotide space, then invert for the library size.","math":"\\frac{1728}{4^{24}} = \\frac{27}{2^{42}} = 6.14 \\times 10^{-12},\\; N_{\\mathrm{library}} = \\frac{2^{42}}{27} = 1.63 \\times 10^{11}"}
+],
+"answer":"Peptide Met-Lys-Phe-Ile-Tyr-Thr-Leu followed by a stop (the stop triplet is not translated); 1728 distinct DNA sequences encode the peptide with any stop codon and 576 with the stop fixed as TAA; that is 6.14 × 10^-12 of the 4^24 = 2.81 × 10^14 possible 24-mers, so about 1.63 × 10^11 random 24-mers give one expected hit.",
+"units":"1",
+"verification":[
+"Multiply back: (6.14 × 10^-12)(2.81 × 10^14) = 1.73 × 10^3, the 1728 count of step 3 to three significant figures.",
+"Group the factors instead: 1 · 2 · 2 · 3 · 2 · 4 · 6 · 3 = 2^6 × 3^3 = 12^3 = 1728, and 1728 / 3 = 576 matches the fixed-stop count."
+],
+"commonMistakes":[
+"Leaving out the stop codon: the seven residues alone give 576, while all sequences encoding the peptide give 576 × 3 = 1728.",
+"Using 4 codons per residue as if the code were non-degenerate (Met has 1, Ile 3), or adding the counts (1 + 2 + 2 + 3 + 2 + 4 + 6 = 20) instead of multiplying them."
+],
+"alternatives":[
+"Group the factors as 2^6 × 3^3 = 12^3 = 1728 and divide by 3 for a fixed stop."
+],
+"topicIds":["genetic-code"],
+"formulaIds":["bio2-f-genetic-code-synonymous-sequences","bio2-f-genetic-code-sequence-space"]
+}
+]}

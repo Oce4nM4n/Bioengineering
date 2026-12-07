@@ -1,0 +1,104 @@
+{
+  "formulas": [
+    {
+      "id": "bio2-f-gene-regulation-lac-operon-and-gate",
+      "name": "Lac operon expression rule (two-input AND gate)",
+      "priority": "high",
+      "latex": "\\text{High lac expression} \\iff (L > 0) \\land (G = 0)",
+      "summary": "Gives the condition for high transcription of the lac operon: lactose present and glucose absent.",
+      "variables": [
+        {"symbol": "L", "name": "Lactose in the medium", "unit": "mM", "description": "Concentration of lactose available to the cell; the slides print L = 0 or L > 0 as state notation and L = 0 means no lactose."},
+        {"symbol": "G", "name": "Glucose in the medium", "unit": "mM", "description": "Concentration of glucose in the medium; G = 0 means glucose is absent, so cAMP rises and cAMP-CRP activates the operon."},
+        {"symbol": "0", "name": "Absence threshold", "unit": "mM", "description": "Zero concentration of the sugar, the value the slides print as L = 0 or G = 0 to mark that sugar as absent."}
+      ],
+      "whenToUse": "Whenever you are asked when the lac operon is expressed, must fill the lactose/glucose table, or must explain why lactose alone does not switch the operon on fully.",
+      "recognise": [
+        "\"When will the lac operon be expressed?\"",
+        "the \"High expression?\" column of the four-row table",
+        "lactose present AND glucose absent",
+        "two-input AND gate or truth table",
+        "why Low and not Off"
+      ],
+      "rearrangements": [
+        {"for": "the high-expression output", "latex": "\\mathbf{1}_{\\text{High}} = \\mathbf{1}_{L > 0} \\cdot \\mathbf{1}_{G = 0}", "note": "Product form: score each of the four table rows numerically, each factor being 1 or 0."},
+        {"for": "L", "latex": "\\text{High lac expression} \\Rightarrow L > 0", "note": "Lactose is necessary but not sufficient for high expression."},
+        {"for": "G", "latex": "\\text{High lac expression} \\Rightarrow G = 0", "note": "Glucose must be absent; this is the arm students forget."}
+      ],
+      "assumptions": [
+        "L and G are the sugar concentrations in the growth medium, with 0 meaning the sugar is absent.",
+        "L > 0 means lactose is present, so allolactose can form and release the repressor (allolactose, not lactose, is the inducer).",
+        "G = 0 means glucose is absent, so cAMP rises and the cAMP-CRP complex binds the CAP site.",
+        "The repressor/operator arm and the CAP site arm act independently, which is what makes the operon an AND gate.",
+        "Wild-type E. coli with a functional lac repressor, CRP and lac promoter."
+      ],
+      "workedExample": {
+        "question": "A culture of E. coli grows in 2 mM lactose and 5 mM glucose. (a) Is the operon highly expressed? (b) The same culture is moved to 2 mM lactose and 0 mM glucose: what is the output now? (c) What is the output in 0 mM lactose and 5 mM glucose?",
+        "steps": [
+          "(a) L = 2 mM > 0, so the lactose gate is 1 (allolactose releases the repressor). G = 5 mM > 0, so G = 0 is false and the glucose gate is 0. Product 1 x 0 = 0, so no high expression: the operon is weakly on, i.e. Low.",
+          "(b) L = 2 mM > 0 gives gate 1 and G = 0 mM makes G = 0 true, so the glucose gate is 1. Product 1 x 1 = 1, so high expression: the repressor is off and cAMP-CRP sits at the CAP site.",
+          "(c) L = 0 mM makes the lactose gate 0 and G = 5 mM makes the glucose gate 0: product 0 x 0 = 0, so not high. The active repressor blocks RNA polymerase at the operator, so the output is Off."
+        ],
+        "answer": "(a) Low (not high), (b) High, (c) Off."
+      },
+      "commonMistakes": [
+        "Lactose alone is not enough: with lactose and glucose both present the operon is Low, because glucose keeps cAMP low and CRP inactive.",
+        "Calling lactose the inducer: allolactose, a lactose derivative, is what binds the repressor.",
+        "Reading Low as Off: with both sugars present polymerase still binds the lac promoter weakly, so some enzyme is made.",
+        "Swapping cAMP and CRP: cAMP is the second messenger that binds CRP to form the activator.",
+        "Writing the rule with OR instead of AND: both inputs are required."
+      ],
+      "topicIds": ["gene-regulation"]
+    },
+    {
+      "id": "bio2-f-gene-regulation-lac-operon-output",
+      "name": "Lac operon output from the two regulatory arms (Off / Low / High)",
+      "priority": "high",
+      "latex": "\\text{Output} = \\begin{cases} \\text{Off} & L = 0 \\\\ \\text{Low} & L > 0 \\land G > 0 \\\\ \\text{High} & L > 0 \\land G = 0 \\end{cases}",
+      "summary": "Maps the lactose and glucose state of the medium onto the lac operon output Off, Low or High.",
+      "variables": [
+        {"symbol": "\\text{Output}", "name": "Transcription state of the lac operon", "unit": "1", "description": "One of Off, Low or High: Off means the repressor blocks polymerase, Low means weak polymerase binding without the activator, High means the activator is at the CAP site and the repressor is released."},
+        {"symbol": "L", "name": "Lactose in the medium", "unit": "mM", "description": "Concentration of lactose available to the cell; L = 0 means no lactose, so the active repressor stays on the operator."},
+        {"symbol": "G", "name": "Glucose in the medium", "unit": "mM", "description": "Concentration of glucose in the medium; G = 0 means glucose is absent, so cAMP-CRP binds the CAP site and polymerase is recruited."},
+        {"symbol": "0", "name": "Absence threshold", "unit": "mM", "description": "Zero concentration of the sugar, the value the slides print as L = 0 or G = 0 to mark that sugar as absent."}
+      ],
+      "whenToUse": "When you must state whether the operon is Off, Low or High in a given medium and justify it with the repressor arm and the cAMP-CRP activator arm.",
+      "recognise": [
+        "\"Off\", \"Low\" or \"High\" output",
+        "the four-row lactose/glucose table",
+        "what does the repressor do and what does the CAP site do",
+        "two independent regulatory elements",
+        "why the operon is only weakly on when glucose is present"
+      ],
+      "rearrangements": [
+        {"for": "Output", "latex": "\\text{Off}: L = 0; \\quad \\text{Low}: L > 0,\\, G > 0; \\quad \\text{High}: L > 0,\\, G = 0", "note": "The exam-style list: one line per output state, easiest to copy into the table."},
+        {"for": "the high-expression condition", "latex": "\\text{High} \\iff (L > 0) \\land (G = 0)", "note": "Boolean form; every other combination gives Low or Off."},
+        {"for": "the repressor arm alone", "latex": "\\text{Operator occupied} \\iff L = 0", "note": "Negative arm on its own: with no lactose the repressor dimer sits on the operator and polymerase is deflected away."},
+        {"for": "the activator arm alone", "latex": "\\text{CAP site occupied} \\iff G = 0", "note": "Positive arm on its own: only when glucose is absent is cAMP high enough for cAMP-CRP to bind the CAP site."}
+      ],
+      "assumptions": [
+        "The two regulatory elements are independent: the repressor/operator senses lactose, the CAP site senses glucose.",
+        "L > 0 implies allolactose is formed and inactivates the repressor; allolactose, not lactose, is the inducer.",
+        "G > 0 keeps cAMP low so CRP stays inactive, the CAP site stays empty and polymerase binds the lac promoter only weakly (Low, not Off).",
+        "Wild-type E. coli with functional lacI, crp and lac promoter, no deletion of the CAP site.",
+        "The rule gives only the state Off, Low or High, not a numerical transcription rate."
+      ],
+      "workedExample": {
+        "question": "Three cultures: A has 1 mM lactose and 0 mM glucose, B has 1 mM lactose and 10 mM glucose, C has 0 mM lactose and 10 mM glucose. Give the lac operon output in each and name the element that decides it.",
+        "steps": [
+          "A: L = 1 mM > 0, so the repressor arm is on (allolactose binds the repressor and it leaves the operator); G = 0 mM, so the activator arm is on (cAMP-CRP binds the CAP site and recruits polymerase). Both arms on: 1 and 1 -> High.",
+          "B: L = 1 mM > 0, so the repressor still leaves the operator; G = 10 mM > 0, so cAMP is low, CRP is inactive and the CAP site is empty - polymerase binds the lac promoter only weakly. One arm on, one arm off: Low, not Off.",
+          "C: L = 0 mM, so the repressor arm is off and the active repressor dimer blocks the operator; the value of G changes nothing here. Off."
+        ],
+        "answer": "A: High, B: Low, C: Off."
+      },
+      "commonMistakes": [
+        "Calling the lactose-plus-glucose case Off: it is Low, because polymerase still binds the promoter weakly.",
+        "Saying glucose acts through the repressor: glucose is sensed by the cAMP-CRP/CAP arm, the repressor senses lactose.",
+        "Putting the CAP site next to the operator: it lies upstream of the promoter, where cAMP-CRP recruits polymerase.",
+        "Confusing CRP with the lac repressor: CRP is the cAMP receptor protein, a different protein from the lac repressor.",
+        "Saying the repressor degrades mRNA: it occupies the operator before transcription starts."
+      ],
+      "topicIds": ["gene-regulation"]
+    }
+  ]
+}

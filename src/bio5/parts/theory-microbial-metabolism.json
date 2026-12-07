@@ -1,0 +1,115 @@
+{
+  "theory": [
+    {
+      "topicId": "microbial-metabolism",
+      "title": "How microbes get energy and carbon, and the carbon cycle",
+      "blocks": [
+        {
+          "type": "p",
+          "html": "<b>Two questions, not one.</b> Every microbe needs (i) a source of energy and (ii) a source of carbon, and the two are independent. Energy comes from photosynthesis, fermentation or respiration - and respiration splits into aerobic and anaerobic depending on which molecule takes the electrons at the end (slide p-47). Carbon comes either from CO<sub>2</sub> (autotrophy) or from ready-made organic compounds (heterotrophy). So a cell may be phototrophic and heterotrophic at the same time, or chemotrophic and autotrophic."
+        },
+        {
+          "type": "list",
+          "title": "Three routes to energy (the examiner's three)",
+          "items": [
+            "Photosynthesis - light drives electrons through a transport chain; the energy is stored as a proton motive force and then as ATP. Water (or H<sub>2</sub>S) is the electron donor, so O<sub>2</sub> is released; CO<sub>2</sub> is the carbon source of photoautotrophs.",
+            "Fermentation - no external acceptor and no transport chain. The cell reduces its own substrate (pyruvate to lactate or to ethanol) to balance redox, and pays for ATP by substrate-level phosphorylation: about 2 ATP per glucose.",
+            "Respiration - the substrate is oxidised and its electrons are handed to a chain; the released energy becomes a proton motive force, ATP synthase makes ATP, and the carbon leaves as CO<sub>2</sub>. Aerobic with O<sub>2</sub>, anaerobic with something else."
+          ]
+        },
+        {
+          "type": "p",
+          "html": "<b>Why respiration beats fermentation.</b> The blue box on the slide, 'Electron transport / Proton motive force', sits between the organic compound and the ATP. Electrons from the substrate are passed step by step to the terminal acceptor; each step releases energy, which is used to pump H<sup>+</sup> across the membrane. The resulting H<sup>+</sup> gradient is the stored energy - ATP synthase lets H<sup>+</sup> flow back and makes ATP from ADP + P<sub>i</sub>. Fermentation skips all of this, so only substrate-level phosphorylation is available. Respiration also oxidises the substrate completely to CO<sub>2</sub>, so far more electrons are harvested per molecule of sugar."
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox='0 0 760 400' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Microbial energy and carbon metabolism' style='max-width:100%;height:auto;font-family:system-ui,sans-serif'>\n<defs><marker id='ar' markerWidth='9' markerHeight='9' refX='7' refY='3' orient='auto'><path d='M0,0 L7,3 L0,6 z' fill='#2b5f9e'/></marker></defs>\n<g stroke='#2b5f9e' stroke-width='1.6' fill='none' marker-end='url(#ar)'>\n<path d='M300,25 L212,25'/><path d='M460,25 L596,25'/><path d='M380,42 L380,62'/><path d='M360,112 L360,136'/><path d='M360,170 L360,179'/><path d='M480,88 L536,88'/><path d='M566,106 L566,155 L600,155 L600,178'/><path d='M295,232 L200,300 L162,318'/><path d='M236,100 L110,100 L110,326'/><path d='M228,346 L576,346'/>\n</g>\n<rect x='300' y='8' width='160' height='34' rx='4' fill='#f3c48c' stroke='#b98b4e'/>\n<text x='380' y='29' text-anchor='middle' font-size='12' fill='#17324d'>Organic compound</text>\n<text x='150' y='29' text-anchor='middle' font-size='12' fill='#17324d'>Fermentation</text>\n<text x='528' y='16' text-anchor='middle' font-size='9' fill='#5a6b7d'>carbon flow in respirations</text>\n<rect x='600' y='8' width='90' height='34' rx='4' fill='#cfe3f7' stroke='#6f9fc9'/>\n<text x='645' y='29' text-anchor='middle' font-size='12' fill='#17324d'>CO<sub>2</sub></text>\n<rect x='240' y='66' width='240' height='46' rx='4' fill='#cfe3f7' stroke='#6f9fc9'/>\n<text x='360' y='86' text-anchor='middle' font-size='11' fill='#17324d'>Electron transport /</text>\n<text x='360' y='102' text-anchor='middle' font-size='11' fill='#17324d'>Proton motive force</text>\n<rect x='270' y='140' width='180' height='30' rx='4' fill='#cfe3f7' stroke='#6f9fc9'/>\n<text x='360' y='160' text-anchor='middle' font-size='11' fill='#17324d'>Organic e<sup>-</sup> acceptors</text>\n<ellipse cx='360' cy='210' rx='95' ry='30' fill='#ffffff' stroke='#c0392b' stroke-width='1.6'/>\n<text x='360' y='214' text-anchor='middle' font-size='12' fill='#17324d'>Anaerobic respiration</text>\n<rect x='540' y='78' width='52' height='28' rx='4' fill='#cfe3f7' stroke='#6f9fc9'/>\n<text x='566' y='97' text-anchor='middle' font-size='12' fill='#17324d'>O<sub>2</sub></text>\n<ellipse cx='600' cy='210' rx='95' ry='30' fill='#ffffff' stroke='#c0392b' stroke-width='1.6'/>\n<text x='600' y='214' text-anchor='middle' font-size='12' fill='#17324d'>Aerobic respiration</text>\n<text x='150' y='332' text-anchor='middle' font-size='11' fill='#17324d'>Electron acceptors</text>\n<text x='150' y='352' text-anchor='middle' font-size='11' fill='#17324d'>S<sup>0</sup>, NO<sub>3</sub><sup>-</sup>, SO<sub>4</sub><sup>2-</sup></text>\n<rect x='60' y='330' width='80' height='32' rx='4' fill='#cfe3f7' stroke='#6f9fc9'/>\n<text x='100' y='351' text-anchor='middle' font-size='12' fill='#17324d'>ATP</text>\n<path d='M145,346 l10,-13 l10,26 l10,-26 l10,26 l10,-26 l10,26 l10,-13' fill='none' stroke='#c0392b' stroke-width='1.8'/>\n<rect x='580' y='330' width='130' height='34' rx='4' fill='#bfe3c4' stroke='#5f9e6d'/>\n<text x='645' y='351' text-anchor='middle' font-size='12' fill='#17324d'>Biosynthesis</text>\n</svg>",
+          "caption": "Slide p-47: one organic compound has three fates - fermentation, or electron transport (proton motive force) into aerobic or anaerobic respiration - yielding ATP that is spent on biosynthesis; respired carbon leaves as CO2."
+        },
+        {
+          "type": "equation",
+          "latex": "\\mathrm{C_6H_{12}O_6 + 6\\,O_2 \\rightarrow 6\\,CO_2 + 6\\,H_2O} + \\text{ATP}",
+          "caption": "Aerobic respiration overall: glucose is oxidised, O2 is reduced to water, and the released energy is banked as ATP (about 30-32 ATP per glucose in the classical accounting)."
+        },
+        {
+          "type": "equation",
+          "latex": "\\Delta G^{\\circ\\prime} = -\\,nF\\,\\Delta E^{\\circ\\prime}",
+          "caption": "Free energy released by a redox reaction grows with the number of electrons transferred (n) and with the reduction-potential gap between donor and acceptor. That is why the identity of the terminal acceptor sets the ATP yield of anaerobic respiration."
+        },
+        {
+          "type": "table",
+          "head": ["Route", "Terminal electron acceptor", "Reduced to", "Where you find it"],
+          "rows": [
+            ["Aerobic respiration", "O<sub>2</sub>", "H<sub>2</sub>O", "anywhere O<sub>2</sub> reaches"],
+            ["Anaerobic respiration", "NO<sub>3</sub><sup>-</sup>", "NO<sub>2</sub><sup>-</sup> / N<sub>2</sub>", "anoxic soil, sewage, gut"],
+            ["Anaerobic respiration", "SO<sub>4</sub><sup>2-</sup>", "H<sub>2</sub>S", "marine sediments, sulphate-reducing biofilms"],
+            ["Anaerobic respiration", "S<sup>0</sup>", "H<sub>2</sub>S", "anoxic water and soil"],
+            ["Anaerobic respiration", "Fe<sup>3+</sup>", "Fe<sup>2+</sup>", "iron-rich sediments"],
+            ["Anaerobic respiration", "CO<sub>2</sub>", "CH<sub>4</sub>", "methanogens: rumen, rice paddies, waste"]
+          ],
+          "caption": "Anaerobic respiration has more than 20 possible terminal acceptors (Fe3+, SO4^2-, NO3- etc. on slide p-47). The best acceptor is the one with the highest reduction potential - which is why O2 wins, and why methanogenesis, at the bottom of the ladder, is the least profitable."
+        },
+        {
+          "type": "p",
+          "html": "<b>The carbon axis.</b> Autotrophs fix CO<sub>2</sub> into their own organic molecules - cyanobacteria, algae, and many bacteria and archaea that oxidise H<sub>2</sub>, H<sub>2</sub>S, Fe<sup>2+</sup> or NH<sub>3</sub> for energy. Heterotrophs take carbon ready-made: sugars, amino acids, and so most of what we eat. Naming the energy source and the carbon source independently gives the four familiar combinations - photoautotroph, photoheterotroph, chemoautotroph, chemoheterotroph. Humans are chemoheterotrophs that also need O<sub>2</sub>: one narrow corner of a space with hundreds of occupied boxes. That is the sense in which the slide calls humans 'primitive' compared with microbes - the chemistry, not the complexity."
+        },
+        {
+          "type": "equation",
+          "latex": "6\\,CO_2 + 6\\,H_2O \\xrightarrow{h\\nu} C_6H_{12}O_6 + 6\\,O_2",
+          "caption": "Photosynthesis overall: light lifts electrons from water, the carbon of CO2 is fixed into carbohydrate, and O2 is released."
+        },
+        {
+          "type": "quote",
+          "html": "A biogeochemical cycle is the ways in which an element - or compound such as water - moves between its various living and nonliving forms and locations in the biosphere.",
+          "cite": "Slide bio5 p-20, Beneficial microbes - biogeochemical cycle(s)"
+        },
+        {
+          "type": "table",
+          "head": ["Slide p-20 label", "What the pool holds", "How carbon moves"],
+          "rows": [
+            ["Atmospheric CO<sub>2</sub>", "inorganic carbon, gas", "fixed by plants, algae and autotrophs; returned by respiration, decomposition and burning"],
+            ["Dissolved CO<sub>2</sub>", "inorganic carbon in water", "diffuses down from the atmosphere; taken up by algae and autotrophs"],
+            ["Land plants", "organic carbon", "fix CO2, then eaten by animals and microbes"],
+            ["Aquatic plants and algae", "organic carbon", "fix dissolved CO2, then eaten by aquatic animals"],
+            ["Animals and microorganisms", "organic carbon", "the biological pump: into detritus, humus, sediments"],
+            ["Humus", "decomposed organic carbon in soil", "soil formation; the slow pool"],
+            ["Fossil fuels", "buried organic carbon", "very slow return to the atmosphere by combustion"],
+            ["Earth's crust, rock formation", "inorganic carbon in rock", "slowest loop; carbon returns over geological time"]
+          ],
+          "caption": "The cut-away carbon cycle on the slide carries no numeric fluxes or units - only the topology of the pools (Pearson, 2006). Carbon also moves through the sediments by 'death and mineralization', and a 'human activities' arrow injects carbon into the atmosphere."
+        },
+        {
+          "type": "p",
+          "html": "<b>Microbes are the engine of the cycle.</b> The arrows on the carbon-cycle slide are biochemistry, not physics. Microbes perform the decomposer step (land plants and animals and microorganisms to humus), the mineralisation step that returns CO<sub>2</sub> to the atmosphere, methanogenesis in anoxic settings (CO<sub>2</sub> to CH<sub>4</sub>), and methanotrophy where CH<sub>4</sub> meets O<sub>2</sub>. Without them carbon would pile up as dead organic matter. Slow pools - humus, fossil fuels, rock - return carbon over centuries to millions of years; the biological loop returns it in months. This is the answer to 'what do microorganisms do for the planet' (exercise Q2, BIOS-10)."
+        },
+        {
+          "type": "note",
+          "title": "Key takeaway",
+          "variant": "key",
+          "html": "Energy source (photosynthesis / fermentation / respiration, aerobic or anaerobic) and carbon source (CO<sub>2</sub> autotrophy vs organic heterotrophy) are two independent choices. The terminal electron acceptor decides aerobic vs anaerobic respiration and the size of the ATP yield; the microbes running these reactions are what move carbon around the planet."
+        },
+        {
+          "type": "note",
+          "title": "Classic mistakes",
+          "variant": "mistake",
+          "html": "<ul><li>Confusing energy source with carbon source. Photosynthesis is an energy source; autotrophy is a carbon source. A heterotrophic bacterium can be phototrophic (light for energy, organic carbon for growth); a chemoautotroph gets energy from H<sub>2</sub> or Fe<sup>2+</sup> and carbon from CO<sub>2</sub>.</li><li>Calling fermentation anaerobic respiration. Fermentation has no external acceptor and no electron transport chain; anaerobic respiration has both, and a terminal acceptor other than O<sub>2</sub>.</li><li>Assuming anaerobic means no ATP. Anaerobic respiration makes ATP, just less of it, because the redox-potential gap is smaller.</li><li>Thinking CO<sub>2</sub> autotrophy means photosynthesis only. Chemolithoautotrophs do it with no light at all - that is how the first cells on Earth lived.</li></ul>"
+        },
+        {
+          "type": "note",
+          "title": "What the examiner asks",
+          "variant": "exam",
+          "html": "Exercise Q4 (quiz BIOS-13): 'All microorganisms need both energy and carbon. Describe the main energy-providing processes that microorganisms can use.' Hint on the sheet: 'there are three broad routes, and one of them splits into two depending on which molecule accepts the electrons at the end.' Answer in that order - photosynthesis; fermentation; respiration (aerobic with O<sub>2</sub>, anaerobic with any of more than 20 alternative acceptors: Fe<sup>3+</sup>, SO<sub>4</sub><sup>2-</sup>, NO<sub>3</sub><sup>-</sup>, S<sup>0</sup>, CO<sub>2</sub>). Related items: Q1c (BIOS-09) suggest a microbiological process that limits methane emissions - methanotrophy, or capturing CH<sub>4</sub> and oxidising it. Q3 (BIOS-11/12) the first multiplying cells were anaerobic chemotrophic autotrophs, using H<sub>2</sub> and reduced minerals for energy and CO<sub>2</sub> for carbon. Q2 (BIOS-10) what microbes do for the planet: they run the biogeochemical cycles."
+        },
+        {
+          "type": "details",
+          "title": "Going deeper: counting ATP, and why methanogens live at the bottom",
+          "html": "Every pair of electrons that travels from donor to acceptor releases free energy in proportion to the difference in reduction potentials; the chain spends part of it pumping protons, and a fixed proton stoichiometry (about 3 H<sup>+</sup> per ATP in the classical accounting) fixes the ATP yield. One glucose carries 24 electrons to 6 O<sub>2</sub> in full aerobic oxidation but yields only 2 in fermentation, so the ~30-32 versus 2 ATP gap follows from the electrons, not from cleverness. Anaerobic acceptors sit at lower potentials than O<sub>2</sub>, so the yield shrinks roughly in the order O<sub>2</sub> > NO<sub>3</sub><sup>-</sup> > SO<sub>4</sub><sup>2-</sup> > CO<sub>2</sub>/CH<sub>4</sub>. Consequence: methanogens need a very low-potential donor (H<sub>2</sub>, acetate) and so live only in strictly anoxic, energy-poor niches - which is why the reaction on slide p-48/p-49, \\(CO_2 + 4\\,H_2 \\rightarrow CH_4 + 2\\,H_2O\\), is thermodynamically marginal and needs continuous gas supply: the DTU pilot bioreactor, vessel labelled 'TBR1', is fed CO<sub>2</sub>, syngas and H<sub>2</sub>."
+        },
+        {
+          "type": "p",
+          "html": "<b>Connections.</b> This slide sits after the systematics block (Woese's rRNA clock and the three domains - the same branching that placed methanogens with the Archaea) and before the applied material: industrial redox chemistry (p-48, microbes turning CO<sub>2</sub> and syngas into CH<sub>4</sub> for gas turbines), microbially influenced corrosion (p-56, anaerobic sulfate reduction inside a biofilm), self-healing bio-concrete (p-62), and waste-water methanogenesis. The biofilm material that follows extends this picture: a diffusion-limited slab on a surface creates anaerobic zones underneath, so one biofilm stacks sulphate-reducing, sulphide-oxidising and aerobic heterotrophs in depth - the spatial form of the acceptor ladder above."
+        }
+      ]
+    }
+  ]
+}

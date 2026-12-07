@@ -1,0 +1,110 @@
+{
+  "formulas": [
+    {
+      "id": "bio4-f-biodiversity-and-mass-extinction-standing-biomass",
+      "name": "Standing biomass from productivity and turnover",
+      "priority": "high",
+      "latex": "B_{\\mathrm{standing}} \\approx \\frac{P}{\\lambda}",
+      "summary": "Standing biomass (living mass present at one moment) from productivity and turnover rate.",
+      "variables": [
+        {"symbol": "B_{\\mathrm{standing}}", "name": "Standing biomass", "unit": "Gt C", "description": "Mass of living material present at any instant; 1 Gt C = 10^15 g of carbon."},
+        {"symbol": "P", "name": "Productivity", "unit": "Gt C/yr", "description": "Rate at which new living material is produced."},
+        {"symbol": "\\lambda", "name": "Turnover rate", "unit": "yr^{-1}", "description": "Fraction of the standing stock replaced per year; 1/λ is the turnover time."}
+      ],
+      "whenToUse": "Why plant biomass (450 Gt C) dwarfs animal biomass (2 Gt C), and comparing taxa that differ in turnover.",
+      "recognise": ["standing biomass versus productivity", "why plants hold 450 Gt C and animals 2 Gt C", "turnover rate or turnover time"],
+      "rearrangements": [
+        {"for": "P", "latex": "P = B_{\\mathrm{standing}}\\,\\lambda", "note": "Productivity from a known standing stock and turnover rate."},
+        {"for": "\\lambda", "latex": "\\lambda = \\frac{P}{B_{\\mathrm{standing}}}", "note": "Turnover rate from productivity and standing stock."},
+        {"for": "\\tau = 1/\\lambda", "latex": "\\tau = \\frac{1}{\\lambda} = \\frac{B_{\\mathrm{standing}}}{P}", "note": "Mean turnover time in years."}
+      ],
+      "assumptions": [
+        "Steady state: production balances losses, so P and λ are constant over the averaging period.",
+        "All gains and losses are captured by P and λ; nothing is imported or exported.",
+        "P and λ are both per year, so the quotient has mass units; all taxa are expressed as carbon."
+      ],
+      "workedExample": {
+        "question": "A grassland has productivity P = 2.0 Gt C/yr and turnover rate λ = 0.4 /yr. What is its standing biomass? What would an equally productive woodland with λ = 0.02 /yr hold?",
+        "steps": ["Grassland: B = P/λ = 2.0 Gt C/yr ÷ 0.4 yr^{-1} = 5.0 Gt C.", "Woodland: B = 2.0 Gt C/yr ÷ 0.02 yr^{-1} = 100 Gt C.", "λ is 20× smaller in the woodland, so the standing stock is 20× larger at identical productivity."],
+        "answer": "Grassland 5.0 Gt C; woodland 100 Gt C of carbon."
+      },
+      "commonMistakes": [
+        "Multiplying P by λ instead of dividing: B = P×λ gives Gt C/yr², not a mass.",
+        "Mixing standing biomass with productivity, which have different units and answer different questions.",
+        "Using a turnover time in years where the rate λ per year belongs, which inverts the result."
+      ],
+      "topicIds": ["biodiversity-and-mass-extinction"]
+    },
+    {
+      "id": "bio4-f-biodiversity-and-mass-extinction-background-extinction-rate",
+      "name": "Background extinction rate, cumulative loss and excess factor",
+      "priority": "high",
+      "latex": "r_{\\mathrm{bg}} = \\frac{2\\ \\text{species}}{10^{6}\\ \\text{species}\\cdot\\text{yr}} = 2\\times 10^{-6}\\ \\text{yr}^{-1}, \\qquad L_{\\mathrm{bg}} = r_{\\mathrm{bg}}\\,\\Delta t \\times 100\\%",
+      "summary": "Turns the background extinction rate into the cumulative percentage of species expected to be lost over an interval, so it can be compared with observed loss.",
+      "variables": [
+        {"symbol": "r_{\\mathrm{bg}}", "name": "Background extinction rate", "unit": "yr^{-1}", "description": "Fraction of the species pool lost per year without human pressure."},
+        {"symbol": "2", "name": "Background species loss", "unit": "species", "description": "Slide constant: species lost per year per million species."},
+        {"symbol": "10^{6}", "name": "Reference species pool", "unit": "species", "description": "One million species, the pool the rate is quoted against."},
+        {"symbol": "\\Delta t", "name": "Time interval", "unit": "yr", "description": "Period over which loss accumulates."},
+        {"symbol": "L_{\\mathrm{bg}}", "name": "Cumulative background loss", "unit": "%", "description": "Expected percentage of the species pool lost over the interval."}
+      ],
+      "whenToUse": "Comparing the modern cumulative extinction data of Ceballos et al. with the background rate and stating how many times above background the loss is.",
+      "recognise": ["background rate of 2 species per million species per year", "how many times above background is the observed loss", "cumulative extinctions as % of IUCN-evaluated species"],
+      "rearrangements": [
+        {"for": "r_{\\mathrm{bg}}", "latex": "r_{\\mathrm{bg}} = \\frac{L_{\\mathrm{obs}}}{100\\%\\cdot\\Delta t}", "note": "Observed rate implied by a cumulative percentage loss."},
+        {"for": "\\Delta t", "latex": "\\Delta t = \\frac{L_{\\mathrm{bg}}}{100\\%\\cdot r_{\\mathrm{bg}}}", "note": "Years at the background rate needed for a given loss."},
+        {"for": "F", "latex": "F = \\frac{L_{\\mathrm{obs}}}{L_{\\mathrm{bg}}}", "note": "Excess factor: observed loss over background expectation."}
+      ],
+      "assumptions": [
+        "The IUCN-evaluated pool is representative, so its percentage lost stands for the percentage lost overall.",
+        "The background rate is constant over the interval and contains no human-driven losses.",
+        "Observed and background values share time window and denominator before being divided."
+      ],
+      "workedExample": {
+        "question": "Using the slide background rate of 2 species per 10^6 species per year, what cumulative loss does it predict for 1500-2000 (500 yr), and how many times background is the 2.05 % mammal loss since 1500?",
+        "steps": ["Background loss over 500 yr: 500 yr × (2/10^6 per yr) × 100% = (1000/10^6) × 100% = 0.10 % of species lost.", "Observed mammal loss in the 1900-2010 panel: L_obs = 2.05 %.", "Excess factor F = 2.05 % ÷ 0.10 % = 20.5, i.e. about 20× the background rate."],
+        "answer": "Expected background loss 0.10 % over 500 yr; the 2.05 % mammal loss is about 20× background."
+      },
+      "commonMistakes": [
+        "Reading 2 species per million per year as 2 % per year; it is 2 × 10^-6 per year.",
+        "Comparing 2.05 % directly with the number 2; both values must share units and denominator.",
+        "Ignoring that the 0.10 % background line refers to 1500-2000 while 2.05 % is the 1900-2010 mammal value."
+      ],
+      "topicIds": ["biodiversity-and-mass-extinction"]
+    },
+    {
+      "id": "bio4-f-biodiversity-and-mass-extinction-biodiversity-leakage-net",
+      "name": "Biodiversity leakage: net effect of restoration and market response",
+      "priority": "medium",
+      "latex": "N_{\\mathrm{net}} = N_{\\mathrm{domestic}} + N_{\\mathrm{leakage}} = N_{\\mathrm{domestic}} - |N_{\\mathrm{leakage}}|",
+      "summary": "Combines the local biodiversity gain from restoring land with the market-leakage loss elsewhere to give the net effect on vertebrate extinctions avoided.",
+      "variables": [
+        {"symbol": "N_{\\mathrm{net}}", "name": "Net effect", "unit": "1", "description": "Count of vertebrate extinctions avoided, normalised per 1000 km² of farmland restored; positive is a gain."},
+        {"symbol": "N_{\\mathrm{domestic}}", "name": "Domestic gain", "unit": "1", "description": "Local gain inside the country that restores the land, per 1000 km²; positive."},
+        {"symbol": "N_{\\mathrm{leakage}}", "name": "Market leakage", "unit": "1", "description": "Loss in other countries whose production replaces the forgone output, per 1000 km²; negative."}
+      ],
+      "whenToUse": "Judging whether a land-restoration programme is a net benefit, or whether the market response cancels the local gain.",
+      "recognise": ["biodiversity leakage", "net effect of restoring farmland", "vertebrate extinctions avoided per 1000 km²"],
+      "rearrangements": [
+        {"for": "N_{\\mathrm{domestic}}", "latex": "N_{\\mathrm{domestic}} = N_{\\mathrm{net}} - N_{\\mathrm{leakage}}", "note": "Local gain needed to offset a given leakage."},
+        {"for": "N_{\\mathrm{leakage}}", "latex": "N_{\\mathrm{leakage}} = N_{\\mathrm{net}} - N_{\\mathrm{domestic}}", "note": "Leakage implied by a stated net result and local gain."}
+      ],
+      "assumptions": [
+        "Both bars refer to the same 1000 km² restored, time horizon and metric.",
+        "Leakage scales roughly linearly with area restored, so one set of coefficients applies to any programme size.",
+        "Domestic gain and leakage act on the same quantity (vertebrate extinctions avoided), so they can be added."
+      ],
+      "workedExample": {
+        "question": "Restoring 1000 km² of soy land in Brazil gives a local gain of +0.10 and leakage of −0.02 vertebrate extinctions avoided per 1000 km²; the UK arable-land case gives no visible local gain and leakage of −0.03. What is the net effect in each case?",
+        "steps": ["Brazil: N_net = (+0.10) + (−0.02) = +0.08 vertebrate extinctions avoided per 1000 km² restored.", "UK: N_net = (0) + (−0.03) = −0.03 vertebrate extinctions avoided per 1000 km² restored.", "In Brazil leakage is smaller than the local gain, so the programme is net positive; in the UK leakage is not offset by any local gain."],
+        "answer": "Brazil +0.08 vertebrate extinctions avoided per 1000 km² (net gain); UK −0.03 per 1000 km² (net loss)."
+      },
+      "commonMistakes": [
+        "Adding leakage as a positive number (+0.10 + 0.02 = +0.12) and hiding the loss; the leakage bar is negative.",
+        "Inventing a domestic gain for the UK because the slide is about conservation; no positive UK bar is printed.",
+        "Reading the axis as percentages; it counts extinctions avoided per 1000 km² and runs from 0.1 down to −0.04."
+      ],
+      "topicIds": ["biodiversity-and-mass-extinction"]
+    }
+  ]
+}

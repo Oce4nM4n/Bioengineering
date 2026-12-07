@@ -1,0 +1,157 @@
+{
+  "practice": [
+    {
+      "id": "bio2-q-reading-frames-orfs-1",
+      "question": "A single-stranded DNA molecule is 225 nucleotides (nt) long and is written out 5'->3'. (a) When the strand is read in frame 1 (the first base read is base 1), how many complete codons are there and how many bases are left over? (b) Repeat the count for frame 2 (the first base read is base 2) and for frame 3 (the first base read is base 3). (c) The molecule is in fact double-stranded. How many reading frames must be searched to find every possible open reading frame (ORF), and why? (d) An ORF begins with an ATG whose first base is at position 35 of this strand and ends with the first in-frame stop codon (TAA, TAG or TGA), whose first base is at position 119. How many amino acids (aa) does it encode, how many nucleotides does it occupy including the stop codon, over which positions does it run, and in which of the three forward frames does it lie?",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "(a) 75 complete codons and 0 bases left over; (b) frame 2: 74 complete codons with 2 bases left over, frame 3: 74 complete codons with 1 base left over; (c) 6 reading frames - three triplet offsets per strand times two strands, the reverse strand being read as its reverse complement 5'->3'; (d) 28 amino acids, an ORF of 87 nucleotides including the stop codon, running from position 35 to position 121, in frame 2.",
+      "solutionSteps": [
+        {
+          "text": "Split each frame's available bases into triplets. Frame 1 uses all 225 bases, frame 2 skips base 1 (224 bases left), frame 3 skips bases 1 and 2 (223 bases left).",
+          "math": "\\text{frame 1}: 225 = 3 \\times 75 + 0, \\quad \\text{frame 2}: 224 = 3 \\times 74 + 2, \\quad \\text{frame 3}: 223 = 3 \\times 74 + 1"
+        },
+        {
+          "text": "A double-stranded molecule carries genes on either strand, and each strand can be read in three triplet offsets, so all six frames must be searched; the reverse strand is read as its reverse complement 5'->3'.",
+          "math": "N_{\\text{frames}} = 3\\ \\text{per strand} \\times 2\\ \\text{strands} = 6"
+        },
+        {
+          "text": "The start and the stop lie in the same frame, so their positions differ by a whole number of codons: 119 - 35 = 84 nucleotides = 28 triplets. The stop codon is not translated, so it adds no amino acid.",
+          "math": "n = \\frac{j - i}{3} = \\frac{119 - 35}{3} = 28\\ \\text{amino acids}"
+        },
+        {
+          "text": "The ORF runs from the start codon through the stop codon inclusive, so it is 28 translated codons plus one stop codon, 87 nucleotides, ending at base 121 - well inside the 225-nt molecule.",
+          "math": "L_{\\text{ORF}} = 3(n + 1) = 3 \\times 29 = 87\\ \\text{nt}, \\qquad i + L_{\\text{ORF}} - 1 = 35 + 87 - 1 = 121 \\le 225"
+        },
+        {
+          "text": "The frame follows from the offset of the start: 34 bases precede the ATG and 34 mod 3 = 1, so one base is skipped before each codon, which is frame 2.",
+          "math": "\\text{frame} = (i - 1) \\bmod 3 + 1 = 34 \\bmod 3 + 1 = 2"
+        }
+      ],
+      "note": "The trap is double counting the stop: it occupies three nucleotides of DNA but adds no amino acid, so 87 nt give 28 residues, not 29. A second trap is using 75 codons for all three frames - frames 2 and 3 each lose a codon to the offset.",
+      "topicIds": [
+        "reading-frames-orfs"
+      ],
+      "formulaIds": [
+        "bio2-f-reading-frames-orfs-orf-length-and-frames"
+      ]
+    },
+    {
+      "id": "bio2-q-reading-frames-orfs-2",
+      "question": "A 2.5 x 10^6 base pair (2.5 Mbp) bacterial genome is treated as random DNA: each base is A, T, G or C with equal probability, drawn independently, and the standard genetic code holds (64 codons, one start codon ATG, three stop codons TAA, TAG and TGA). Introns and genome-edge effects are ignored, and both strands are searched. (a) What is the probability that a given codon position starts an ORF of exactly 45 amino acids (aa)? (b) How many such ORFs would this genome contain by chance? (c) What is the probability of an ORF of exactly 120 aa at a given position, and how many chance ORFs of 120 aa does the genome contain? (d) On ORF evidence alone, which of the two lengths could be used to call a sequence a protein-coding gene, and why?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) P(45) = (1/64)(61/64)^44 (3/64) = 8.9 x 10^-5, about 1 in 11 300; (b) E(45) = 5.0 x 10^6 x 8.9 x 10^-5 = 4.4 x 10^2, i.e. about 440 chance ORFs of 45 aa; (c) P(120) = (1/64)(61/64)^119 (3/64) = 2.4 x 10^-6 and E(120) = 5.0 x 10^6 x 2.4 x 10^-6 = about 12 chance ORFs; (d) neither, on ORF evidence alone: about 440 chance hits make a 45-residue ORF meaningless and even 120 residues is expected about a dozen times by chance. Only ORFs long enough that fewer than one is expected by chance in the whole genome (here about 172 aa and more) can be called genes from their ORF alone.",
+      "solutionSteps": [
+        {
+          "text": "Build the probability from three factors: the first codon must be ATG (1 of 64), the next n-1 codons must not be stops (61 of 64 each), and the codon after the last amino acid must be a stop (3 of 64). For 45 aa there are 44 internal codons, because the stop is extra and is not translated.",
+          "math": "P(n) = \\frac{1}{64}\\left(\\frac{61}{64}\\right)^{n-1}\\frac{3}{64}, \\qquad P(45) = \\frac{1}{64}\\left(\\frac{61}{64}\\right)^{44}\\frac{3}{64}"
+        },
+        {
+          "text": "Evaluate: (61/64)^44 = 0.12095 and (1/64)(3/64) = 7.324 x 10^-4, so P(45) = 8.86 x 10^-5.",
+          "math": "P(45) = 7.324 \\times 10^{-4} \\times 0.12095 = 8.86 \\times 10^{-5}"
+        },
+        {
+          "text": "Count the candidate start positions: 2.5 x 10^6 base pairs, one start per base pair, on both strands, then multiply by the per-position probability.",
+          "math": "N = 2\\,L_{\\text{genome}} = 2 \\times 2.5 \\times 10^{6} = 5.0 \\times 10^{6}, \\qquad E(45) = 5.0 \\times 10^{6} \\times 8.86 \\times 10^{-5} = 4.4 \\times 10^{2}"
+        },
+        {
+          "text": "For 120 aa there are 119 internal codons: (61/64)^119 = 3.302 x 10^-3, so the per-position probability falls by a factor of about 37 and the expected genome count falls to about a dozen.",
+          "math": "P(120) = 7.324 \\times 10^{-4}\\left(\\frac{61}{64}\\right)^{119} = 7.324 \\times 10^{-4} \\times 3.302 \\times 10^{-3} = 2.42 \\times 10^{-6}, \\qquad E(120) = 5.0 \\times 10^{6} \\times 2.42 \\times 10^{-6} = 12.1"
+        },
+        {
+          "text": "Interpret: every extra residue multiplies the per-position probability by 61/64, and the genome offers 5.0 x 10^6 starting positions, so the expected number of chance ORFs decays by the same factor per residue added.",
+          "math": "\\frac{E(n+1)}{E(n)} = \\frac{61}{64} = 0.953"
+        }
+      ],
+      "note": "The traps: writing the exponent as n instead of n-1 (the stop is not translated, so 45 residues means 44 internal codons), using 3/64 instead of 61/64 for the internal codons, and forgetting the factor of 2 for the two strands, which halves every genome count.",
+      "topicIds": [
+        "reading-frames-orfs"
+      ],
+      "formulaIds": [
+        "bio2-f-reading-frames-orfs-orf-probability"
+      ]
+    },
+    {
+      "id": "bio2-q-reading-frames-orfs-3",
+      "question": "A 5.0 x 10^6 base pair (5.0 Mbp) bacterial genome is modelled as random DNA: bases independent and uniform, standard code with 64 codons, one start codon ATG and three stop codons, no introns, both strands searched, genome-edge effects ignored. (a) Derive the probability P(n) that a given codon position starts an ORF of n amino acids (aa), stating why the exponent is n-1 and why the three factors multiply. (b) Derive the expected number E(n) of such chance ORFs in the whole genome and state where the factor of 2 enters. (c) Find, by solving for n and then checking the two neighbouring lengths, the smallest ORF length for which the genome is expected to contain fewer than one chance ORF; give that length in aa and the corresponding ORF length in nucleotides (nt) including the stop codon. (d) By inverting the formula, find the smallest genome length for which one chance ORF of 90 aa is expected, and state how many chance ORFs of 90 aa the 5.0 Mbp genome contains.",
+      "type": "Derivation",
+      "difficulty": "hard",
+      "answer": "(a) P(n) = (1/64)(61/64)^(n-1)(3/64): codon 1 is ATG (1 of 64), the next n-1 codons must not be stops (61 of 64 each), and codon n+1 must be a stop (3 of 64); the codon choices are independent so the probabilities multiply, and the stop is not translated, so it sits outside the n residues and there are n-1 internal codons; (b) E(n) = 2 L_genome P(n) = 1.0 x 10^7 P(n), because each of the 5.0 x 10^6 base pairs offers one candidate start on each of the two strands; (c) the threshold is 187 aa: E(186) = 1.02 and E(187) = 0.97, so an ORF of 187 aa or more is not expected by chance, and it occupies 3 x 188 = 564 nt including the stop codon; (d) L_genome = 1/(2 P(90)) = 4.9 x 10^4 base pairs, about 49 kb, and the 5.0 Mbp genome therefore contains about 1.0 x 10^2 (102) chance ORFs of 90 aa.",
+      "solutionSteps": [
+        {
+          "text": "Set out the three codon conditions for an ORF of n residues: codon 1 is ATG, codons 2 to n (n-1 of them) must not be stops, and codon n+1 must be a stop. Random bases make the codons independent, so the joint probability is the product of the three factors.",
+          "math": "P(n) = P(\\text{ATG})\\,P(\\text{non-stop})^{n-1}\\,P(\\text{stop}) = \\frac{1}{64}\\left(\\frac{61}{64}\\right)^{n-1}\\frac{3}{64}"
+        },
+        {
+          "text": "Rewrite it for calculation; the per-residue decay factor and its logarithm are what let us invert the formula later.",
+          "math": "P(n) = 7.324 \\times 10^{-4}\\left(\\frac{61}{64}\\right)^{n-1}, \\qquad \\frac{61}{64} = 0.953125, \\quad \\ln\\left(\\frac{61}{64}\\right) = -0.048009"
+        },
+        {
+          "text": "The genome offers one candidate start per base pair on each strand, so the expected number of chance ORFs of that length is 2 L_genome P(n); the factor of 2 is the two strands, since a gene may be encoded in either direction.",
+          "math": "E(n) = 2\\,L_{\\text{genome}}\\,P(n) = 2 \\times 5.0 \\times 10^{6} \\times 7.324 \\times 10^{-4}\\left(\\frac{61}{64}\\right)^{n-1} = 7.324 \\times 10^{3}\\left(\\frac{61}{64}\\right)^{n-1}"
+        },
+        {
+          "text": "The threshold is where E(n) drops below 1, i.e. where P(n) falls below 1/(2 L_genome) = 1.0 x 10^-7. Take logarithms to solve for n.",
+          "math": "n_{\\min} = 1 + \\frac{\\ln\\left(P \\cdot 64^{2}/3\\right)}{\\ln\\left(61/64\\right)} = 1 + \\frac{\\ln\\left(1.0 \\times 10^{-7} \\times 4096/3\\right)}{-0.048009} = 186.4"
+        },
+        {
+          "text": "Round up to a whole number of residues and check the two neighbouring lengths by direct substitution: 186 aa still gives slightly more than one chance ORF, 187 aa gives slightly less.",
+          "math": "E(186) = 1.02 > 1, \\qquad E(187) = 0.97 < 1 \\Rightarrow n_{\\min} = 187\\ \\text{amino acids}"
+        },
+        {
+          "text": "The ORF runs from the start codon through the stop codon inclusive, so 187 residues plus the stop occupy 188 codons.",
+          "math": "L_{\\text{ORF}} = 3(n_{\\min} + 1) = 3 \\times 188 = 564\\ \\text{nt}"
+        },
+        {
+          "text": "For 90 aa there are 89 internal codons; set E = 1 and solve for the genome length, then evaluate E for the 5.0 Mbp genome.",
+          "math": "P(90) = 7.324 \\times 10^{-4} \\times 1.394 \\times 10^{-2} = 1.021 \\times 10^{-5}, \\qquad L_{\\text{genome}} = \\frac{1}{2\\,P(90)} = \\frac{1}{2.043 \\times 10^{-5}} = 4.9 \\times 10^{4}\\ \\text{bp}, \\qquad E(90) = 1.0 \\times 10^{7} \\times 1.021 \\times 10^{-5} = 102"
+        }
+      ],
+      "note": "The traps: rounding the threshold down (186 aa still gives E slightly above 1, so 186 is not short enough), and treating E as a count of ORFs in the genome when it is a count of start positions - multiply by the genome length and by 2 for the two strands, never by the ORF length.",
+      "topicIds": [
+        "reading-frames-orfs"
+      ],
+      "formulaIds": [
+        "bio2-f-reading-frames-orfs-orf-probability"
+      ]
+    },
+    {
+      "id": "bio2-q-reading-frames-orfs-4",
+      "question": "An ORF-finder searches all six frames of a 3.5 x 10^6 base pair (3.5 Mbp) bacterial genome and treats every stretch from an ATG to the first in-frame stop as a candidate ORF. It reports 512 ORFs that encode exactly 45 amino acids (aa), 11 ORFs that encode exactly 120 aa, and 3 ORFs that encode exactly 240 aa. Use the random-DNA chance model (one start codon ATG out of 64 codons, three stop codons out of 64, both strands searched, introns ignored). (a) How many chance ORFs of each of the three lengths does the genome contain? (b) For each group, say whether the observed count is consistent with chance or demands another explanation, and justify with the numbers. (c) Explain the mechanism, in terms of codon statistics, why chance can easily produce a short ORF but essentially never a long one. (d) Explain why an ORF is only a candidate gene, and name two further observations that would be needed before calling one a protein-coding gene.",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "(a) with 2 x 3.5 x 10^6 = 7.0 x 10^6 candidate start positions, E(45) = 7.0 x 10^6 x 8.86 x 10^-5 = 6.2 x 10^2 (about 620), E(120) = 7.0 x 10^6 x 2.42 x 10^-6 = 1.7 x 10^1 (about 17), and E(240) = 7.0 x 10^6 x 7.61 x 10^-9 = 5.3 x 10^-2 (about 0.05); (b) the 45 aa group (512 observed against about 620 expected) is entirely consistent with chance and is therefore no evidence of genes, the 120 aa group (11 observed against about 17 expected) is also consistent with chance so a single 120 aa ORF is still not proof, and the 240 aa group (3 observed against about 0.05 expected, about 57 times more than chance) cannot be chance, so those three are real protein-coding genes; (c) ATG itself is rare (1 of 64) and a stop appears with probability 3/64 = 0.047 per codon, so a stop-free run from a random start lasts on average 64/3 = 21 codons, and each further residue multiplies the chance by 61/64 = 0.953, so the expected number of chance ORFs falls geometrically with length and drops below 1 in this genome at about 179 aa; (d) an ORF only shows that a stop-free stretch happens to begin with ATG in one of the six frames - it says nothing about transcription or translation, the ATG may not even be used as a start. Two further observations would be needed, for example evidence of transcription (RNA-seq reads over the ORF) plus a promoter and ribosome-binding site upstream of the ATG, or direct detection of the encoded protein by mass spectrometry.",
+      "solutionSteps": [
+        {
+          "text": "Convert each per-position probability into a per-genome count: 2 x 3.5 x 10^6 = 7.0 x 10^6 candidate start positions, times P(45) = 8.86 x 10^-5, P(120) = 2.42 x 10^-6 and P(240) = 7.61 x 10^-9.",
+          "math": "E(45) = 7.0 \\times 10^{6} \\times 8.86 \\times 10^{-5} = 6.2 \\times 10^{2}, \\quad E(120) = 7.0 \\times 10^{6} \\times 2.42 \\times 10^{-6} = 1.7 \\times 10^{1}, \\quad E(240) = 7.0 \\times 10^{6} \\times 7.61 \\times 10^{-9} = 5.3 \\times 10^{-2}"
+        },
+        {
+          "text": "Compare observed with expected. The two short groups sit at or below their chance expectation, so chance alone accounts for them; the 240 aa group is far above what chance allows.",
+          "math": "\\frac{512}{620} = 0.83, \\qquad \\frac{11}{17} = 0.65, \\qquad \\frac{3}{0.053} = 57 \\gg 1"
+        },
+        {
+          "text": "Mechanism: in random DNA a codon is a stop with probability 3/64 = 0.047, so a stop-free run from a random start position lasts on average 1/(3/64) = 21 codons; an ATG is itself rare (1/64), and every extra residue multiplies the probability by 61/64 = 0.953, so the expected number of chance ORFs falls geometrically and its tail is negligible.",
+          "math": "\\left\\langle \\text{codons before a stop} \\right\\rangle = \\frac{1}{3/64} = \\frac{64}{3} = 21.3, \\qquad \\frac{E(n+1)}{E(n)} = \\frac{61}{64} = 0.953"
+        },
+        {
+          "text": "The same decay tells you where chance runs out in this genome: the expected count falls below one at about 179 aa, so a 240 aa ORF is impossible by chance while a 45 aa one is routine.",
+          "math": "E(179) = 0.997 < 1, \\qquad E(178) = 1.05 > 1"
+        },
+        {
+          "text": "An ORF is only a candidate gene: it records that a stop-free stretch happens to begin with ATG in one of the six frames, but says nothing about expression, and the ATG may not be used as a start at all. Confirmation needs, for example, transcript evidence (RNA-seq reads over the ORF) plus a promoter and ribosome-binding site upstream of the ATG, or detection of the encoded protein by mass spectrometry.",
+          "math": "\\text{ATG and no in-frame stop} \\ \\neq \\ \\text{transcribed and translated}"
+        }
+      ],
+      "note": "The trap is judging an ORF by its length alone: 11 ORFs of 120 aa look impressive but are fewer than the roughly 17 expected by chance, while the three 240 aa ORFs cannot be chance. The other trap is forgetting the factor of 2 for the two strands when turning a per-position probability into a per-genome count.",
+      "topicIds": [
+        "reading-frames-orfs"
+      ],
+      "formulaIds": [
+        "bio2-f-reading-frames-orfs-orf-probability",
+        "bio2-f-reading-frames-orfs-orf-length-and-frames"
+      ]
+    }
+  ]
+}

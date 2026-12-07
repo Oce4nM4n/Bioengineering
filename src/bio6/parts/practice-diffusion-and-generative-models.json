@@ -1,0 +1,155 @@
+{
+  "practice": [
+    {
+      "id": "bio6-q-diffusion-and-generative-models-1",
+      "question": "A diffusion model generates 2D images of a bacterial colony on a plate. Pixel values are dimensionless and scaled to unit variance. The schedule adds a constant noise variance beta = 0.15 at every step, so after t steps the signal factor is bar alpha_t = (1 - 0.15)^t = 0.85^t. (a) Find the smallest integer t for which the noise variance (1 - bar alpha_t) is larger than the signal variance bar alpha_t. (b) At that level, give bar alpha_t, the signal weight sqrt(bar alpha_t) and the noise weight sqrt(1 - bar alpha_t). (c) A clean pixel x_0 = 1.2 is corrupted at that level with the standard-normal draw epsilon = -0.5. Find the corrupted pixel x_t, and find the network's clean-pixel estimate if it returns epsilon_theta = -0.2.",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "(a) t = 5 steps. (b) bar alpha_5 = 0.4437, signal weight 0.6661, noise weight 0.7459. (c) x_5 = 0.4264 (dimensionless); the clean-pixel estimate is 0.8641, i.e. 0.3359 below the true 1.200.",
+      "solutionSteps": [
+        {
+          "text": "Set the crossover: noise dominates as soon as the signal factor falls below 0.5, so solve for t.",
+          "math": "1-0.85^t > 0.85^t \\;\\Rightarrow\\; 0.85^t < 0.5 \\;\\Rightarrow\\; t > \\frac{\\ln 0.5}{\\ln 0.85} = 4.265 \\;\\Rightarrow\\; t = 5"
+        },
+        {
+          "text": "Check the neighbouring level, then take the square roots of the signal and noise factors.",
+          "math": "\\bar\\alpha_4 = 0.5220 > 0.5,\\quad \\bar\\alpha_5 = 0.4437 < 0.5;\\qquad \\sqrt{\\bar\\alpha_5} = 0.6661,\\quad \\sqrt{1-\\bar\\alpha_5} = \\sqrt{0.5563} = 0.7459"
+        },
+        {
+          "text": "Corrupt the clean pixel to that level in one shot; because every step is Gaussian, t steps compose into a single draw.",
+          "math": "x_5 = 0.6661\\times 1.2 + 0.7459\\times(-0.5) = 0.7993 - 0.3729 = 0.4264"
+        },
+        {
+          "text": "Invert the corruption with the predicted noise to get the clean-pixel estimate used during sampling.",
+          "math": "\\hat{x}_0 = \\frac{x_5-\\sqrt{1-\\bar\\alpha_5}\\,\\epsilon_\\theta}{\\sqrt{\\bar\\alpha_5}} = \\frac{0.4264-0.7459\\times(-0.2)}{0.6661} = \\frac{0.5756}{0.6661} = 0.8641"
+        },
+        {
+          "text": "Express the pixel error as the noise error amplified by the ratio of the two weights.",
+          "math": "\\hat{x}_0-x_0 = \\sqrt{\\frac{1-\\bar\\alpha_5}{\\bar\\alpha_5}}\\,(\\epsilon-\\epsilon_\\theta) = 1.1197\\times(-0.3) = -0.3359"
+        }
+      ],
+      "note": "The trap: bar alpha_t is a product over t steps, so it must be exponentiated, and the crossing to 'more noise than signal' happens only at t = 5, not at t = 4.",
+      "topicIds": [
+        "diffusion-and-generative-models"
+      ],
+      "formulaIds": [
+        "bio6-f-diffusion-and-generative-models-forward-diffusion"
+      ]
+    },
+    {
+      "id": "bio6-q-diffusion-and-generative-models-2",
+      "question": "A student argues that the denoising network should predict the clean image x_0 directly, because at large noise levels x_0 is what we finally want, and that this costs nothing. The forward model is x_t = sqrt(bar alpha_t) x_0 + sqrt(1 - bar alpha_t) epsilon, with bar alpha_t = 0.80 at one noise level and bar alpha_t = 0.20 at another. (a) Write down the conditional distribution of the clean pixel x_0 given the noisy pixel x_t, and its variance, at both levels. (b) Use the two variances to explain why predicting the added noise is the better-conditioned regression target, and how a noise-prediction error enters the reconstructed clean sample. (c) Explain what in the reverse (denoising) step makes two runs from the same start point produce different images, and what a DDIM sampler changes.",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "(a) Given x_t, the clean pixel is Gaussian with variance (1 - bar alpha_t)/bar alpha_t: 0.25 at bar alpha_t = 0.80 and 4.00 at bar alpha_t = 0.20, a factor of 16 between levels, whereas the noise target epsilon has variance 1 at every level. (b) The x_0 target is therefore high-variance and tiny at high noise, so a fixed MSE budget is spent mostly on irreducible noise; predicting epsilon keeps the target at unit variance everywhere, and the error enters the reconstruction as sqrt((1 - bar alpha_t)/bar alpha_t) times the noise error, 0.5 times at bar alpha_t = 0.80 but 2.0 times at 0.20. (c) The reverse step adds a fresh draw sigma_t z, so repeated runs differ; DDIM sets z = 0 and re-uses the model on a sub-sequence of timesteps, making the chain reproducible at the cost of diversity.",
+      "solutionSteps": [
+        {
+          "text": "Invert the forward model: the observed noisy pixel pins down the clean pixel only up to the noise that was added.",
+          "math": "x_0 = \\frac{x_t-\\sqrt{1-\\bar\\alpha_t}\\,\\epsilon}{\\sqrt{\\bar\\alpha_t}} \\;\\Rightarrow\\; q(x_0\\mid x_t) = \\mathcal{N}\\!\\left(\\frac{x_t}{\\sqrt{\\bar\\alpha_t}},\\;\\frac{1-\\bar\\alpha_t}{\\bar\\alpha_t}\\right)"
+        },
+        {
+          "text": "Evaluate that conditional variance at the two levels.",
+          "math": "\\bar\\alpha_t = 0.80:\\ \\frac{0.20}{0.80} = 0.25;\\qquad \\bar\\alpha_t = 0.20:\\ \\frac{0.80}{0.20} = 4.00"
+        },
+        {
+          "text": "Contrast with the noise target, whose variance does not change with the level.",
+          "math": "\\epsilon\\sim\\mathcal{N}(0,1):\\ \\mathrm{Var}(\\epsilon) = 1\\ \\text{at every level};\\qquad \\frac{4.00}{0.25} = 16"
+        },
+        {
+          "text": "Track the prediction error into the reconstructed clean sample.",
+          "math": "\\hat{x}_0-x_0 = \\sqrt{\\frac{1-\\bar\\alpha_t}{\\bar\\alpha_t}}\\,(\\epsilon-\\epsilon_\\theta) = 0.5\\,(\\epsilon-\\epsilon_\\theta)\\ (\\bar\\alpha_t=0.80),\\quad 2.0\\,(\\epsilon-\\epsilon_\\theta)\\ (\\bar\\alpha_t=0.20)"
+        },
+        {
+          "text": "Identify the stochastic term in the reverse step and the DDIM change.",
+          "math": "x_{t-1} = \\frac{1}{\\sqrt{\\alpha_t}}\\left(x_t-\\frac{\\beta_t}{\\sqrt{1-\\bar\\alpha_t}}\\,\\epsilon_\\theta\\right)+\\sigma_t z \\;\\Rightarrow\\; \\Delta x_{t-1} = \\sigma_t \\Delta z;\\quad z = 0 \\text{ in DDIM}"
+        }
+      ],
+      "note": "The trap: the x_0 target is not merely 'smaller' at high noise; given x_t its conditional variance is (1 - bar alpha_t)/bar alpha_t and blows up as bar alpha_t goes to zero, so a unit-variance noise target is the well-scaled choice.",
+      "topicIds": [
+        "diffusion-and-generative-models"
+      ],
+      "formulaIds": [
+        "bio6-f-diffusion-and-generative-models-forward-diffusion",
+        "bio6-f-diffusion-and-generative-models-reverse-step"
+      ]
+    },
+    {
+      "id": "bio6-q-diffusion-and-generative-models-3",
+      "question": "RFdiffusion generates a protein binder starting from a single Gaussian draw N(0,1). Explain the mechanism. (a) What does the forward (noising) tier do, and why does it need no training? (b) What does the reverse (generative) tier do, and where does RoseTTAFold enter? (c) What does the self-conditioning loop X_{t-1} -> RF -> X_0 -> inpaint(X_0, X_0 + epsilon) -> X_{t-1} actually do? (d) Name the four conditioning regimes RFdiffusion supports besides unconditional generation, giving for each the conditioning object and the result. (e) Why must the structure predictor guide every single reverse step instead of filtering only the final structure?",
+      "type": "Explanation",
+      "difficulty": "medium",
+      "answer": "(a) The forward tier adds Gaussian noise along a fixed schedule until the structure is indistinguishable from noise; it has no learned parameters because the training pairs can be generated for free from real structures. (b) The reverse tier starts from X_T ~ N(0,1) and repeatedly subtracts the network's predicted noise to step down one noise level until X_0 is reached; RoseTTAFold takes the noised structure and returns the clean structure prediction that the denoiser is steered towards. (c) RoseTTAFold predicts X_0 from X_{t-1}, the prediction is re-noised with a fresh epsilon (inpaint(X_0, X_0 + epsilon)) to the next noise level, and X_0 itself is fed back to the next step as extra conditioning, so the network always knows what it predicted one step earlier and the trajectory cannot wander. (d) Symmetric Noise (a C2-symmetric bundle) -> C2-symmetric oligomers; Binding Target (the target structure) -> binder design; Functional Motif (a fixed motif) -> motif scaffolding; Symmetric Motif (a symmetric motif) -> symmetric scaffolding. (e) The chain must land on a physically plausible protein, not an arbitrary coordinate blob; guidance at every step steers the whole path, whereas a final filter would merely discard trajectories that wandered into non-physical conformations.",
+      "solutionSteps": [
+        {
+          "text": "Forward tier: a fixed, hand-chosen Gaussian schedule with no learned parameters, so the noised training pairs cost nothing to make.",
+          "math": "x_t = \\sqrt{\\bar\\alpha_t}\\,x_0 + \\sqrt{1-\\bar\\alpha_t}\\,\\epsilon,\\qquad \\mathcal{L}(\\theta) = \\mathbb{E}_{x_0,\\epsilon,t}\\left[\\lVert \\epsilon-\\epsilon_\\theta(x_t,t)\\rVert^2\\right]"
+        },
+        {
+          "text": "Reverse tier: run from pure noise down one level at a time, subtracting the predicted noise each step.",
+          "math": "X_T \\sim \\mathcal{N}(0,1),\\qquad x_{t-1} = \\frac{1}{\\sqrt{\\alpha_t}}\\left(x_t-\\frac{\\beta_t}{\\sqrt{1-\\bar\\alpha_t}}\\,\\epsilon_\\theta(x_t,t)\\right)+\\sigma_t z"
+        },
+        {
+          "text": "RoseTTAFold's job: read the noised structure and return the clean structure prediction that steers the denoiser; the re-noised prediction is carried to the next level and X_0 is fed back.",
+          "math": "X_{t-1} \\xrightarrow{\\ \\mathrm{RF}\\ } X_0 \\xrightarrow{\\ \\mathrm{inpaint}(X_0,\\,X_0+\\epsilon)\\ } X_{t-1}"
+        },
+        {
+          "text": "Conditioning regimes: one model and one Gaussian start point, four conditioning objects besides the unconditional case.",
+          "math": "\\text{Symmetric Noise}\\to\\text{symmetric oligomers};\\ \\text{Binding Target}\\to\\text{binders};\\ \\text{Functional Motif}\\to\\text{scaffolds};\\ \\text{Symmetric Motif}\\to\\text{symmetric scaffolds}"
+        },
+        {
+          "text": "Guidance must act at every step of the chain, not as a final filter, because the target is a physical structure rather than any coordinate blob.",
+          "math": "X_T \\to X_{t-1} \\to \\cdots \\to X_0,\\qquad \\text{one RF call per reverse step, } T \\text{ steps per design}"
+        }
+      ],
+      "note": "The trap: the generative direction is X_T -> X_0, the forward noising is untrained and fixed, and self-conditioning means the previous step's X_0 prediction is re-noised and fed back, not that the model simply repeats itself.",
+      "topicIds": [
+        "diffusion-and-generative-models"
+      ],
+      "formulaIds": [
+        "bio6-f-diffusion-and-generative-models-forward-diffusion",
+        "bio6-f-diffusion-and-generative-models-reverse-step"
+      ]
+    },
+    {
+      "id": "bio6-q-diffusion-and-generative-models-4",
+      "question": "A diffusion model generates protein backbone coordinates in a dimensionless, unit-variance scaled space. The schedule is beta_1 = 0.15, beta_2 = 0.25, beta_3 = 0.35, so alpha_t = 1 - beta_t and bar alpha_t is the product of the (1 - beta_s) factors; the step noise scale is sigma_t = sqrt(beta_t). A clean coordinate x_0 = 1.00 was corrupted to level 3 with the standard-normal draw epsilon = 0.40. The denoiser returns epsilon_theta(x_3, 3) = 0.25 at level 3 and epsilon_theta(x_2, 2) = 0.55 at level 2, and the sampler draws z_3 = -0.40 and z_2 = 0.80. (a) Find x_3. (b) Find the clean-coordinate estimate that the level-3 prediction gives, and its error against the true x_0. (c) Take one reverse step from level 3 to level 2 with z_3 = -0.40. (d) Take one reverse step from level 2 to level 1 with z_2 = 0.80. (e) Repeat steps (c) and (d) with z = 0 (a deterministic sampler), find x_1 in that case, and the gap to the stochastic value.",
+      "type": "Calculation",
+      "difficulty": "hard",
+      "answer": "(a) x_3 = 0.9498. (b) The clean-coordinate estimate is 1.1783, i.e. 0.1783 above the true x_0 = 1.000. (c) x_2 = 0.7997. (d) x_1 = 1.0597. (e) With z = 0 the chain gives x_2 = 1.0363 and x_1 = 0.9329, which is 0.1267 below the stochastic value; the gap is exactly the propagated fresh randomness.",
+      "solutionSteps": [
+        {
+          "text": "Build the cumulative factors and take the roots that the reverse step needs.",
+          "math": "\\bar\\alpha_2 = 0.85\\times 0.75 = 0.6375,\\quad \\bar\\alpha_3 = 0.6375\\times 0.65 = 0.414375;\\quad \\sqrt{1-\\bar\\alpha_3} = 0.76526,\\ \\sqrt{1-\\bar\\alpha_2} = 0.60208,\\ \\sqrt{\\alpha_3} = 0.80623,\\ \\sqrt{\\alpha_2} = 0.86603,\\ \\sigma_3 = 0.59161,\\ \\sigma_2 = 0.5"
+        },
+        {
+          "text": "Rebuild the level-3 sample from the clean coordinate and the true draw; this is the state the denoiser sees.",
+          "math": "x_3 = \\sqrt{0.414375}\\times 1.00 + \\sqrt{0.585625}\\times 0.40 = 0.64372 + 0.30610 = 0.94982"
+        },
+        {
+          "text": "Invert the corruption with the level-3 prediction to get the clean-coordinate estimate, and compare it with the truth.",
+          "math": "\\hat{x}_0 = \\frac{0.94982-0.76526\\times 0.25}{0.64372} = 1.17832,\\quad \\hat{x}_0-x_0 = \\sqrt{\\frac{1-\\bar\\alpha_3}{\\bar\\alpha_3}}(\\epsilon-\\epsilon_\\theta) = 1.18881\\times 0.15 = +0.17832"
+        },
+        {
+          "text": "Run the first reverse step: subtract the predicted noise with weight beta_3/sqrt(1 - bar alpha_3), rescale by 1/sqrt(alpha_3), then add the fresh draw.",
+          "math": "x_2 = \\frac{0.94982-0.45736\\times 0.25}{0.80623} + 0.59161\\times(-0.40) = 1.03629 - 0.23664 = 0.79965"
+        },
+        {
+          "text": "Run the second reverse step with the level-2 prediction.",
+          "math": "x_1 = \\frac{0.79965-0.41523\\times 0.55}{0.86603} + 0.5\\times 0.80 = 0.65965 + 0.40000 = 1.05965"
+        },
+        {
+          "text": "Repeat both steps with z = 0 for a deterministic sampler; the gap to the stochastic run must equal the propagated fresh randomness.",
+          "math": "x_2(z=0) = 1.03629,\\quad x_1(z=0) = \\frac{1.03629-0.41523\\times 0.55}{0.86603} = 0.93290;\\quad x_1-x_1(z=0) = \\frac{\\sigma_3 z_3}{\\sqrt{\\alpha_2}}+\\sigma_2 z_2 = \\frac{-0.23664}{0.86603}+0.4 = 0.12675"
+        }
+      ],
+      "note": "The trap: the chain runs from level t down to t-1, the 1/sqrt(alpha_t) prefactor must not be dropped, and the fresh term sigma_t z is exactly what makes two runs differ; removing it is the DDIM choice, not an oversight.",
+      "topicIds": [
+        "diffusion-and-generative-models"
+      ],
+      "formulaIds": [
+        "bio6-f-diffusion-and-generative-models-forward-diffusion",
+        "bio6-f-diffusion-and-generative-models-reverse-step"
+      ]
+    }
+  ]
+}

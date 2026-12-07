@@ -1,0 +1,110 @@
+{
+  "theory": [
+    {
+      "topicId": "diffusion-and-generative-models",
+      "title": "Denoising diffusion and generative design",
+      "blocks": [
+        {
+          "type": "p",
+          "html": "Generative AI does not retrieve: the prompt “Person walking through New York” sits beside a child’s-crayon picture that shares none of the prompt’s literal content, and the Midjourney gallery shows the same idea as style breadth and anachronistic mash-ups (a woman surfing; an Einstein-like man beside a gold sports car). So the model must synthesise a new sample. The method behind every modern image model — and behind RFdiffusion — is to never predict the sample directly. A fixed, known corruption process adds Gaussian noise to a real sample, a little more, a little more, until it is indistinguishable from pure noise; that direction needs no learning, because you can generate the training pairs yourself. The reverse direction, from noise back to a clean image, is what the network learns."
+        },
+        {
+          "type": "equation",
+          "latex": "q(x_t \\mid x_{t-1}) = \\mathcal{N}\\!\\left(\\sqrt{1-\\beta_t}\\,x_{t-1},\\,\\beta_t I\\right), \\qquad x_t = \\sqrt{1-\\beta_t}\\,x_{t-1} + \\sqrt{\\beta_t}\\,\\epsilon_t,\\quad \\epsilon_t \\sim \\mathcal{N}(0,I)",
+          "caption": "One forward (noising) step: keep a fraction sqrt(1-beta_t) of the signal and add sqrt(beta_t) worth of noise."
+        },
+        {
+          "type": "p",
+          "html": "Because every step is Gaussian, the composition of \\(t\\) steps is still Gaussian, so you can jump from a clean sample to any noise level in one shot instead of simulating \\(t\\) steps. With \\(\\bar\\alpha_t=\\prod_{s=1}^{t}(1-\\beta_s)\\), the signal is scaled by \\(\\sqrt{\\bar\\alpha_t}\\) and the noise by \\(\\sqrt{1-\\bar\\alpha_t}\\). As \\(t\\) grows, \\(1-\\bar\\alpha_t\\) grows and the signal term vanishes, so at \\(t=T\\) the sample is pure noise. Training then picks a random \\(t\\), corrupts a real image to that level, and asks the network to predict the noise that was added: one model covering every level, from almost-clean to almost-pure."
+        },
+        {
+          "type": "equation",
+          "latex": "x_t = \\sqrt{\\bar\\alpha_t}\\,x_0 + \\sqrt{1-\\bar\\alpha_t}\\,\\epsilon, \\qquad \\mathcal{L}(\\theta) = \\mathbb{E}_{x_0,\\epsilon,t}\\left[\\lVert \\epsilon - \\epsilon_\\theta\\left(\\sqrt{\\bar\\alpha_t}x_0 + \\sqrt{1-\\bar\\alpha_t}\\epsilon,\\; t\\right)\\rVert^2\\right]",
+          "caption": "Closed-form noising to any level t, and the training loss: the network predicts the noise that was added."
+        },
+        {
+          "type": "p",
+          "html": "The model is written \\(\\epsilon_\\theta(x_t,t)\\): given the current noisy sample and the noise level, it predicts which noise was added. Predicting the noise rather than the clean image is deliberate — the target has unit variance at every noise level, so the regression task is equally hard everywhere, whereas \\(x_0\\) shrinks and turns high-variance as \\(t\\) grows. The sample is recovered by an affine correction that removes the predicted noise and rescales the signal; sampling means applying that correction \\(T\\) times."
+        },
+        {
+          "type": "equation",
+          "latex": "x_{t-1} = \\frac{1}{\\sqrt{\\alpha_t}}\\left(x_t - \\frac{\\beta_t}{\\sqrt{1-\\bar\\alpha_t}}\\,\\epsilon_\\theta(x_t,t)\\right) + \\sigma_t z, \\qquad z \\sim \\mathcal{N}(0,I)",
+          "caption": "One reverse (generative) step: subtract the predicted noise, rescale the signal, add a little fresh randomness."
+        },
+        {
+          "type": "list",
+          "title": "The denoising loop, step by step",
+          "items": [
+            "Start from pure noise \\(x_T \\sim N(0,I)\\) — for RFdiffusion a single Gaussian draw.",
+            "At step \\(t\\) give the network the current sample and the noise level \\(t\\); it returns \\(\\epsilon_\\theta(x_t,t)\\).",
+            "Subtract that predicted noise with the closed-form reverse formula and rescale the signal term.",
+            "Add a little fresh randomness \\(z\\) (or take a deterministic DDIM step) so two runs do not give the same image.",
+            "Repeat for \\(T\\) steps to land on \\(x_0\\); in RFdiffusion RoseTTAFold guides every single step."
+          ]
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox=\"0 0 470 155\" style=\"max-width:100%;height:auto\" role=\"img\" aria-label=\"Denoising chain: five image states from RGB static to a sharp cat, with a predicted-noise tile subtracted at each of the four transitions\"><defs><pattern id=\"st\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\"><rect width=\"8\" height=\"8\" fill=\"#15151a\"/><rect x=\"0\" y=\"0\" width=\"3\" height=\"3\" fill=\"#8fa\"/><rect x=\"4\" y=\"0\" width=\"3\" height=\"3\" fill=\"#a58\"/><rect x=\"0\" y=\"4\" width=\"3\" height=\"3\" fill=\"#89a\"/><rect x=\"4\" y=\"4\" width=\"3\" height=\"3\" fill=\"#a85\"/></pattern><marker id=\"ar\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 6 3 0 6z\" fill=\"#333\"/></marker><g id=\"nd\"><circle r=\"9\" fill=\"#1f6fd0\"/><path d=\"M-4 0h8\" stroke=\"#fff\" stroke-width=\"2\"/></g><g id=\"cat\"><path d=\"M-13 7 L-13 -7 L-4 -1 L4 -1 L13 -7 L13 7 Z\" fill=\"#2b2b33\"/><circle cx=\"-5\" cy=\"3\" r=\"2\" fill=\"#fff\"/><circle cx=\"5\" cy=\"3\" r=\"2\" fill=\"#fff\"/></g></defs><g font-family=\"sans-serif\" font-size=\"9\" fill=\"#222\"><text x=\"168\" y=\"12\" text-anchor=\"middle\">Step</text><text x=\"4\" y=\"50\">image</text><text x=\"4\" y=\"112\" font-size=\"7\">Predicted</text><text x=\"4\" y=\"121\" font-size=\"7\">noise</text><rect x=\"50\" y=\"26\" width=\"56\" height=\"56\" fill=\"url(#st)\"/><rect x=\"140\" y=\"26\" width=\"56\" height=\"56\" fill=\"#4d4d57\"/><rect x=\"230\" y=\"26\" width=\"56\" height=\"56\" fill=\"#8a8a95\"/><rect x=\"320\" y=\"26\" width=\"56\" height=\"56\" fill=\"#a8a8b2\"/><rect x=\"410\" y=\"26\" width=\"56\" height=\"56\" fill=\"#c9c9d2\"/><use href=\"#cat\" x=\"168\" y=\"54\" opacity=\".15\"/><use href=\"#cat\" x=\"258\" y=\"54\" opacity=\".35\"/><use href=\"#cat\" x=\"348\" y=\"54\" opacity=\".7\"/><use href=\"#cat\" x=\"438\" y=\"54\"/><g font-size=\"9\" text-anchor=\"middle\" fill=\"#333\"><text x=\"168\" y=\"22\">2</text><text x=\"258\" y=\"22\">3</text><text x=\"348\" y=\"22\">4</text><text x=\"438\" y=\"22\">5</text></g><path d=\"M106 54h34\" stroke=\"#333\" marker-end=\"url(#ar)\"/><path d=\"M196 54h34\" stroke=\"#333\" marker-end=\"url(#ar)\"/><path d=\"M286 54h34\" stroke=\"#333\" marker-end=\"url(#ar)\"/><path d=\"M376 54h34\" stroke=\"#333\" marker-end=\"url(#ar)\"/><use href=\"#nd\" x=\"123\" y=\"54\"/><use href=\"#nd\" x=\"213\" y=\"54\"/><use href=\"#nd\" x=\"303\" y=\"54\"/><use href=\"#nd\" x=\"393\" y=\"54\"/><rect x=\"108\" y=\"118\" width=\"30\" height=\"26\" fill=\"url(#st)\"/><rect x=\"198\" y=\"118\" width=\"30\" height=\"26\" fill=\"url(#st)\"/><rect x=\"288\" y=\"118\" width=\"30\" height=\"26\" fill=\"url(#st)\"/><rect x=\"378\" y=\"118\" width=\"30\" height=\"26\" fill=\"url(#st)\"/><path d=\"M123 118V63\" stroke=\"#888\"/><path d=\"M213 118V63\" stroke=\"#888\"/><path d=\"M303 118V63\" stroke=\"#888\"/><path d=\"M393 118V63\" stroke=\"#888\"/></g></svg>",
+          "caption": "The slide's denoising chain: 5 image states in the top row (pure RGB static → faint ghost cat → grainy cat → clean cat → sharp cat) with step numbers 1–4 printed above the 2nd–5th tiles, and 4 “Predicted noise” tiles tucked under the gaps, each subtracted at its transition through the blue “−” node."
+        },
+        {
+          "type": "p",
+          "html": "RFdiffusion transplants the idea from pixels to protein structure. The forward (noising) tier starts from one Gaussian draw \\(N(0,1)\\) and runs rightwards through five noised states \\(X_1 \\dots X_5\\), ending at a folded “Protein Structure”; the reverse (generative) tier runs leftwards from \\(X_T\\) back to \\(X_0\\). The coupling to structure prediction is what makes it work: a RoseTTAFold block turns the input sequence into a structure, converts it to RoseTTAFold coordinates, and a denoising model uses those coordinates as the guidance that turns a noised structure into a predicted structure."
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox=\"0 0 520 150\" style=\"max-width:100%;height:auto\" role=\"img\" aria-label=\"RFdiffusion flow: forward noising from N(0,1) through X1 to X5 to a protein structure, and a reverse generative chain from X_T to X_0 guided by RoseTTAFold\"><defs><marker id=\"ar2\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 6 3 0 6z\" fill=\"#333\"/></marker></defs><g font-family=\"sans-serif\" font-size=\"9\" fill=\"#222\"><text x=\"4\" y=\"14\" font-weight=\"bold\">Forward (noising)</text><circle cx=\"36\" cy=\"36\" r=\"17\" fill=\"#eceff1\" stroke=\"#607d8b\"/><text x=\"36\" y=\"39\" text-anchor=\"middle\" font-size=\"8\">N(0,1)</text><path d=\"M54 36h16\" stroke=\"#333\" marker-end=\"url(#ar2)\"/><g stroke=\"#455a64\"><rect x=\"74\" y=\"24\" width=\"44\" height=\"24\" fill=\"#b0bec5\"/><rect x=\"126\" y=\"24\" width=\"44\" height=\"24\" fill=\"#8fa9ad\"/><rect x=\"178\" y=\"24\" width=\"44\" height=\"24\" fill=\"#6f969b\"/><rect x=\"230\" y=\"24\" width=\"44\" height=\"24\" fill=\"#4f838a\"/><rect x=\"282\" y=\"24\" width=\"44\" height=\"24\" fill=\"#2f7078\"/></g><text x=\"200\" y=\"60\" text-anchor=\"middle\" font-size=\"8\">X₁ … X₅</text><path d=\"M328 36h14\" stroke=\"#333\" marker-end=\"url(#ar2)\"/><rect x=\"346\" y=\"24\" width=\"112\" height=\"24\" fill=\"#00796b\"/><text x=\"402\" y=\"40\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"8\">Protein Structure</text><text x=\"4\" y=\"92\" font-weight=\"bold\">Reverse (generative)</text><rect x=\"420\" y=\"78\" width=\"46\" height=\"24\" fill=\"#00796b\"/><text x=\"443\" y=\"94\" text-anchor=\"middle\" fill=\"#fff\">Xₜ</text><path d=\"M420 90h-14\" stroke=\"#333\" marker-end=\"url(#ar2)\"/><rect x=\"214\" y=\"74\" width=\"192\" height=\"34\" fill=\"#e0f2f1\" stroke=\"#00796b\"/><text x=\"310\" y=\"88\" text-anchor=\"middle\">RFdiffusion</text><text x=\"310\" y=\"100\" text-anchor=\"middle\" font-size=\"8\">Noised structure → RF → Predicted structure</text><path d=\"M214 90h-16\" stroke=\"#333\" marker-end=\"url(#ar2)\"/><rect x=\"146\" y=\"78\" width=\"52\" height=\"24\" fill=\"#00796b\"/><text x=\"172\" y=\"94\" text-anchor=\"middle\" fill=\"#fff\">X₀</text><rect x=\"214\" y=\"122\" width=\"192\" height=\"22\" fill=\"#fff3e0\" stroke=\"#ef6c00\"/><text x=\"310\" y=\"136\" text-anchor=\"middle\" font-size=\"8\">RoseTTAFold: input sequence → structure</text><path d=\"M310 122v-14\" stroke=\"#333\" marker-end=\"url(#ar2)\"/></g></svg>",
+          "caption": "RFdiffusion flow diagram: forward noising left to right from N(0,1) through X₁…X₅ to “Protein Structure”; reverse generative right to left from Xₜ to X₀, with RoseTTAFold (input sequence → structure → RoseTTAFold coordinates) feeding the denoising model and the RFdiffusion box (noised structure → RF → predicted structure)."
+        },
+        {
+          "type": "equation",
+          "latex": "X_{t-1} \\xrightarrow{\\ \\mathrm{RF}\\ } X_0 \\xrightarrow{\\ \\mathrm{inpaint}(X_0,\\,X_0+\\epsilon)\\ } X_{t-1} \\qquad \\text{(self-conditioning)}",
+          "caption": "The single RFdiffusion step as printed on the slide, with the self-conditioning loop drawn back on itself."
+        },
+        {
+          "type": "p",
+          "html": "Read the loop as: the model takes the current noised structure, RoseTTAFold (RF) predicts the clean structure \\(X_0\\), the prediction is re-noised — inpainted with a fresh \\(\\epsilon\\) to give \\(X_0+\\epsilon\\) — and carried to the next noise level, while \\(X_0\\) itself is fed back to the next step as extra conditioning. The network therefore always knows what it predicted one step earlier, which is what keeps the trajectory from wandering. The same idea is told as three stages: random unstructured noise, iterative denoising guided by RoseTTAFold’s protein knowledge, and final assembly into a realistic protein-like ribbon."
+        },
+        {
+          "type": "table",
+          "head": ["Conditioning regime", "Conditioning object", "Generated result"],
+          "rows": [
+            ["Unconditional", "none — pure N(0,1) start", "a structure from scratch (the Xₜ → X₀ chain)"],
+            ["Symmetric oligomers", "Symmetric Noise: a C₂-symmetric bundle", "C₂-symmetric oligomers (four coloured structures)"],
+            ["Binder design", "Binding Target: the structure to be bound", "binders that wrap the target"],
+            ["Motif scaffolding", "Functional Motif: a fixed functional motif", "a scaffold holding the motif"],
+            ["Symmetric scaffolding", "Symmetric Motif: a symmetric motif", "a symmetric scaffold around it"]
+          ],
+          "caption": "RFdiffusion Panel B: one model and one Gaussian start point, four conditioning objects."
+        },
+        {
+          "type": "note",
+          "title": "Key takeaway",
+          "variant": "key",
+          "html": "A diffusion model is a learned inverse of a noise-addition process: train by predicting the noise you added, sample by subtracting it repeatedly — in pixels for images, in coordinates for proteins with RoseTTAFold as the guide."
+        },
+        {
+          "type": "note",
+          "title": "Classic mistakes",
+          "variant": "mistake",
+          "html": "(1) Saying the network predicts the image or structure itself — it predicts the noise \\(\\epsilon\\), and the sample comes out of the reverse formula. (2) Thinking forward noising is trained — it is a fixed Gaussian schedule with no parameters. (3) Thinking sampling is deterministic — fresh randomness \\(z\\) is added each step (or a deterministic DDIM schedule is used), so two runs differ. (4) Forgetting that self-conditioning means the previous step’s \\(X_0\\) prediction is fed back in. (5) Running the chain backwards: the generative direction is \\(X_T \\rightarrow X_0\\), not \\(X_0 \\rightarrow X_T\\)."
+        },
+        {
+          "type": "note",
+          "title": "What the examiner asks",
+          "variant": "exam",
+          "html": "“Describe the denoising-diffusion idea and why it works” (predict the noise, subtract it, repeat; training pairs are free and one model covers all noise levels). “Sketch the RFdiffusion forward and reverse processes and say what RoseTTAFold contributes” (N(0,1) → X₁…X₅ → Protein Structure forward; Xₜ → X₀ reverse; RF supplies the structural prior). “Name the conditioning regimes” (unconditional, symmetric oligomers, binder design, motif scaffolding, symmetric scaffolding). “Explain self-conditioning” (re-noise the predicted X₀ and feed it back). “Why does RFdiffusion need a structure predictor at all?” (the reverse chain must land on a physically plausible protein, not an arbitrary coordinate blob; RF supplies that prior at every step)."
+        },
+        {
+          "type": "details",
+          "title": "Deeper: why the forward kernel is chosen this way, and what DDIM changes",
+          "html": "The forward kernel is picked so that (i) it composes in closed form and (ii) its reverse is a Gaussian step whose mean is a smooth function of \\(x_t\\), so a neural network can fit it; the ELBO behind the simple MSE loss decomposes into a term matching the reverse process to the true posterior plus a divergence between the forward posterior and the model’s reverse distribution, and in practice the noise-prediction MSE tracks it well. Sampling speed: DDPM needs one network call per step; DDIM re-uses the model on a sub-sequence of timesteps, so a good sample comes in tens rather than hundreds of steps, at the cost of diversity. In RFdiffusion the noise is added to coordinates (and to the internal representation RoseTTAFold reads), and self-conditioning re-uses the last predicted structure — which is why the output is a structure RoseTTAFold itself would score highly: the guidance is applied at every step, not as a final filter."
+        },
+        {
+          "type": "p",
+          "html": "Coming from the earlier sections, this is the third use of one pattern: AlphaFold predicts one structure from one sequence, while diffusion turns prediction into generation — the network is no longer asked “what is the fold?” but “how do I walk from noise to a fold that meets my constraints?”, which is exactly what a design problem needs. The payoff comes on the next slides: de novo designed proteins that neutralise lethal snake venom toxins, and a mimibinder route that replaces a 6-month hybridoma antibody-discovery workflow with 1 month, a 6× speed-up. RFdiffusion itself is Watson et al., <em>Nature</em> 620, 1089–1100 (2023), published 11 July 2023 — one of the papers behind the 2024 Nobel Prize in Chemistry shared by Baker, Hassabis and Jumper."
+        }
+      ]
+    }
+  ]
+}

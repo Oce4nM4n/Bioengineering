@@ -1,0 +1,162 @@
+{
+  "examples": [
+    {
+      "id": "bio3-e-protein-machines-and-allostery-1",
+      "category": "Ion channels: reversal potential (Nernst equation)",
+      "title": "Reversal potential of a calcium-selective channel",
+      "difficulty": "medium",
+      "prompt": "A calcium-selective channel protein sits in a muscle cell membrane at 25 °C. The cytosol has [Ca2+]in = 100 nM and the extracellular fluid [Ca2+]out = 1.0 mM. (a) What is the reversal potential E_Ca of the channel, given as a membrane potential with the inside taken relative to the outside? (b) After the channel opens and the extracellular free Ca2+ falls to 0.50 mM, what is the new reversal potential and how far has it moved? (c) While the membrane potential is -60 mV (inside negative), does Ca2+ flow inward or outward, and what is the net electrochemical driving force for inward movement in kJ/mol?",
+      "given": [
+        "Temperature 25 °C: RT = 2.5 kJ/mol = 2500 J/mol",
+        "Faraday constant F = 96 485 C/mol",
+        "Calcium valence z = +2",
+        "[Ca2+]out = 1.0 mM before the channel opens",
+        "[Ca2+]in = 100 nM",
+        "[Ca2+]out = 0.50 mM after the channel opens",
+        "Membrane potential in (c): Δψ = -60 mV, inside minus outside"
+      ],
+      "recognise": "Concentrations on both sides of a membrane plus a question about the voltage at which the current changes sign, or about which way an ion flows at a given voltage, is a Nernst / reversal-potential problem. A double charge (Ca2+) or an anion (Cl-) signals that z must be carried through.",
+      "concepts": [
+        "Nernst equation: the voltage at which electrical and chemical driving forces cancel",
+        "the ratio must be out/in and the voltage is defined as inside minus outside",
+        "valence enters as 1/z, so a divalent ion needs half the voltage of a monovalent one",
+        "the sign of the driving force gives the direction of ion flow"
+      ],
+      "steps": [
+        {"text": "Set up the Nernst equation with Δψ = inside minus outside and the ratio out/in.", "math": "E_{\\mathrm{Ca}} = \\Delta\\psi = \\frac{RT}{zF}\\ln\\frac{[\\mathrm{Ca}^{2+}]_{\\mathrm{out}}}{[\\mathrm{Ca}^{2+}]_{\\mathrm{in}}}"},
+        {"text": "Evaluate the thermal voltage once so it can be reused.", "math": "\\frac{RT}{F} = \\frac{2500\\ \\mathrm{J\\,mol^{-1}}}{96485\\ \\mathrm{C\\,mol^{-1}}} = 0.02591\\ \\mathrm{V} = 25.91\\ \\mathrm{mV}"},
+        {"text": "Put both concentrations in the same unit and take the ratio: 1.0 mM = 1000 nM, so the ratio is 10.", "math": "\\frac{1000\\ \\mathrm{nM}}{100\\ \\mathrm{nM}} = 10,\\quad \\ln 10 = 2.3026"},
+        {"text": "Insert z = +2, so the voltage is half what a monovalent cation would need for the same tenfold ratio.", "math": "E_{\\mathrm{Ca}} = \\frac{25.91}{2}\\ \\mathrm{mV}\\times 2.3026 = 12.96\\ \\mathrm{mV}\\times 2.3026 = +29.8\\ \\mathrm{mV}"},
+        {"text": "For the new extracellular concentration the ratio halves; use ln 2 = 0.6931, so ln 5 = 1.6094.", "math": "E'_{\\mathrm{Ca}} = 12.96\\ \\mathrm{mV}\\times 1.6094 = +20.9\\ \\mathrm{mV}"},
+        {"text": "The shift is the difference of the two potentials; halving the ratio costs about 9 mV because log10 2 = 0.301.", "math": "\\Delta E = 20.9 - 29.8 = -9.0\\ \\mathrm{mV},\\quad 29.8\\ \\mathrm{mV}\\times 0.301 = 9.0\\ \\mathrm{mV}"},
+        {"text": "Compare the actual voltage with the reversal potential, and write the driving force for inward movement as chemical plus electrical term.", "math": "\\Delta G_{\\mathrm{in}} = RT\\ln\\frac{[\\mathrm{Ca}^{2+}]_{\\mathrm{in}}}{[\\mathrm{Ca}^{2+}]_{\\mathrm{out}}} + zF\\Delta\\psi = 2500(-2.3026) + 2\\times 96485(-0.060) = -5756 - 11578 = -1.73\\times10^{4}\\ \\mathrm{J\\,mol^{-1}}"},
+        {"text": "Collect the three results; the negative driving force means Ca2+ moves inward, because the inside is far more negative than the reversal potential.", "math": "E_{\\mathrm{Ca}} = +29.8\\ \\mathrm{mV};\\quad E'_{\\mathrm{Ca}} = +20.9\\ \\mathrm{mV};\\quad \\Delta E = -9.0\\ \\mathrm{mV};\\quad \\Delta G_{\\mathrm{in}} = -17.3\\ \\mathrm{kJ\\,mol^{-1}}"}
+      ],
+      "answer": "(a) E_Ca = +29.8 mV (about +30 mV). (b) E'_Ca = +20.9 mV, a shift of -9.0 mV. (c) Ca2+ flows inward, with a net driving force of -17.3 kJ/mol for inward movement.",
+      "units": "mV for the reversal potentials; kJ/mol for the driving force",
+      "verification": [
+        "Substitute back: at Δψ = +29.8 mV the electrical term zFΔψ = 2 x 96 485 x 0.0298 = +5751 J/mol cancels the chemical term -5756 J/mol (equal within the rounding of 29.8 mV), so the net driving force is zero exactly as it must be at the reversal potential.",
+        "Magnitude check: a monovalent ion should give 59 mV per decade at 25 °C, so for z = 2 a tenfold ratio must give about 29.5 mV; the 29.8 mV found agrees, and half the ratio must cost 29.8 x log10 2 = 9.0 mV, which is the shift obtained.",
+        "Dimension check: RT/(zF) is (J/mol)/(C/mol) = J/C = V, so the result is a voltage; both driving-force terms are J/mol."
+      ],
+      "commonMistakes": [
+        "Forgetting z: the answer for Ca2+ is halved, +29.8 mV, not +59.6 mV for the same tenfold ratio.",
+        "Using in/out instead of out/in, which flips the sign of the reversal potential.",
+        "Not converting 1.0 mM and 100 nM to the same unit before taking the ratio (a 1000-fold error).",
+        "Calling E_Ca the resting potential of the cell: it belongs to one perfectly selective ion, while a real cell leaks and permeates several ions (GHK instead).",
+        "Reading a negative driving force as 'no flow': the sign gives the direction of spontaneous flow."
+      ],
+      "alternatives": [
+        "Base-10 shortcut: for z = 2, Δψ = (59/2) log10([out]/[in]) mV gives 29.5 mV and 29.5 x 0.699 = 20.6 mV, the same within the rounding of the 59 mV constant.",
+        "Split the driving force into its two physical parts: the chemical term -5.76 kJ/mol pushes Ca2+ outwards (inside is tenfold depleted) while the electrical term -11.58 kJ/mol pulls it inwards (inside negative); the sum is -17.3 kJ/mol inward."
+      ],
+      "topicIds": ["protein-machines-and-allostery"],
+      "formulaIds": ["bio3-f-protein-machines-and-allostery-nernst-reversal-potential", "bio3-f-protein-machines-and-allostery-pump-free-energy"]
+    },
+    {
+      "id": "bio3-e-protein-machines-and-allostery-2",
+      "category": "Rotary motors: proton motive force and the ATP budget",
+      "title": "Can the proton gradient pay for ATP synthesis?",
+      "difficulty": "hard",
+      "prompt": "An ATP synthase sits in the plasma membrane of a bacterium at 25 °C. The proton concentrations are [H+]out = 80 nM and [H+]in = 20 nM, and the membrane potential is -150 mV (inside negative). The F0 c-ring has 8 c-subunits, so one rotation translocates 8 protons while the F1 head makes 3 ATP. In this bacterium the hydrolysis of ATP to ADP + Pi has ΔG = -45 kJ/mol. (a) How much free energy is released per mole of H+ entering through F0? (b) How many protons are needed per ATP and how much free energy does the gradient deliver per mole of ATP? (c) Is the gradient energetically enough to make ATP at this stoichiometry, and how much ATP is made when 10 mmol of protons enter the cell?",
+      "given": [
+        "Temperature 25 °C: RT = 2.5 kJ/mol = 2500 J/mol",
+        "Faraday constant F = 96 485 C/mol; H+ has z = +1",
+        "[H+]out = 80 nM, [H+]in = 20 nM",
+        "Δψ = -150 mV, inside minus outside",
+        "c-ring: 8 c-subunits; F1 head: 3 ATP per full rotation",
+        "ΔG of ATP hydrolysis in this bacterium = -45 kJ/mol"
+      ],
+      "recognise": "A proton gradient plus a membrane voltage, with a question about how much energy is available or whether ATP synthesis is affordable, is the proton motive force / transport free-energy calculation applied to ATP synthase. A c-ring stoichiometry is the hint that protons must be converted into ATP.",
+      "concepts": [
+        "proton motive force = chemical part + electrical part of the H+ gradient",
+        "ATP synthase harvests the free energy released when protons flow down their gradient",
+        "protons per ATP = c-ring stoichiometry divided by the number of catalytic sites",
+        "the motor runs only if the gradient supplies more free energy than ATP synthesis requires"
+      ],
+      "steps": [
+        {"text": "Set up the transport free energy for H+ moving outside to inside with Δψ = inside minus outside.", "math": "\\Delta G = RT\\ln\\frac{[\\mathrm{H}^{+}]_{\\mathrm{in}}}{[\\mathrm{H}^{+}]_{\\mathrm{out}}} + zF\\Delta\\psi,\\quad z = +1"},
+        {"text": "Chemical term: protons are fourfold more concentrated outside, so the chemical gradient opposes inward movement.", "math": "2500\\times\\ln\\frac{20}{80} = 2500\\times(-1.3863) = -3.47\\times10^{3}\\ \\mathrm{J\\,mol^{-1}}"},
+        {"text": "Electrical term: the negative inside attracts H+ inward, so it adds to the driving force.", "math": "(+1)(96485\\ \\mathrm{C\\,mol^{-1}})(-0.150\\ \\mathrm{V}) = -1.447\\times10^{4}\\ \\mathrm{J\\,mol^{-1}}"},
+        {"text": "Add the two parts; the total is negative, so H+ flowing inward releases free energy.", "math": "\\Delta G = -3.47\\times10^{3} - 1.447\\times10^{4} = -1.794\\times10^{4}\\ \\mathrm{J\\,mol^{-1}} = -17.9\\ \\mathrm{kJ\\,mol^{-1}}"},
+        {"text": "Convert protons to ATP with the ring stoichiometry: one rotation = 8 protons = 3 ATP.", "math": "\\frac{8}{3} = 2.67\\ \\mathrm{H}^{+}\\mathrm{/ATP};\\quad 17.94\\ \\mathrm{kJ\\,mol^{-1}}\\times\\frac{8}{3} = 47.8\\ \\mathrm{kJ\\,mol^{-1}}\\ \\mathrm{per\\ mol\\ ATP}"},
+        {"text": "Compare with the energy ATP synthesis needs (hydrolysis reversed): 47.8 kJ/mol available against 45 kJ/mol required, so the gradient alone suffices, with a small surplus.", "math": "\\Delta G_{\\mathrm{synth}} = +45\\ \\mathrm{kJ\\,mol^{-1}},\\quad 47.8 - 45 = +2.8\\ \\mathrm{kJ\\,mol^{-1}}"},
+        {"text": "For 10 mmol of protons the stoichiometry fixes the ATP amount, and the energy released equals the energy stored in that ATP.", "math": "n_{\\mathrm{ATP}} = 10\\ \\mathrm{mmol}\\times\\frac{3}{8} = 3.75\\ \\mathrm{mmol};\\quad 0.010\\ \\mathrm{mol}\\times 17.94\\ \\mathrm{kJ\\,mol^{-1}} = 0.179\\ \\mathrm{kJ};\\quad 0.00375\\ \\mathrm{mol}\\times 45\\ \\mathrm{kJ\\,mol^{-1}} = 0.169\\ \\mathrm{kJ}"},
+        {"text": "Collect the budget: energy per proton inward, protons per ATP, energy delivered per ATP, and the ATP obtained from 10 mmol of protons.", "math": "\\Delta G_{\\mathrm{H}^{+}} = -17.9\\ \\mathrm{kJ\\,mol^{-1}};\\quad 2.67\\ \\mathrm{H}^{+}\\mathrm{/ATP};\\quad 47.8\\ \\mathrm{kJ\\,mol^{-1}}\\ \\mathrm{per\\ mol\\ ATP};\\quad n_{\\mathrm{ATP}} = 3.75\\ \\mathrm{mmol}"}
+      ],
+      "answer": "(a) 17.9 kJ/mol released per mole of H+ entering. (b) 8/3 = 2.67 protons per ATP, delivering 47.8 kJ/mol per mole of ATP. (c) Yes: 47.8 kJ/mol exceeds the 45 kJ/mol required (surplus 2.8 kJ/mol), and 10 mmol of protons makes 3.75 mmol of ATP.",
+      "units": "kJ/mol for the free energies; mmol ATP for (c)",
+      "verification": [
+        "The energetic and stoichiometric routes agree: 10 mmol H+ releases 179 J, and 3.75 mmol ATP at 47.8 kJ/mol stores 0.00375 x 47 836 = 179 J, the same number.",
+        "Magnitude check: 1 F x 0.15 V = 14.5 kJ/mol per charge, the right order for a 150 mV bacterial membrane potential, and it dominates the 3.5 kJ/mol chemical part, consistent with the voltage being the main driver of bacterial ATP synthase.",
+        "Reverse calculation: 45 / 17.9 = 2.51 protons would be the thermodynamic minimum per ATP, so the ring's 2.67 protons per ATP runs at about 2.51/2.67 = 94 % of the limit."
+      ],
+      "commonMistakes": [
+        "Putting the ratio in as out/in, which flips the chemical term and gives a positive value where the inward flow should release energy.",
+        "Using outside minus inside for Δψ, which turns the electrical term positive and hides the inward driving force.",
+        "Mixing kJ/mol with C/mol x mV without converting mV to V (a factor of 1000).",
+        "Comparing 17.9 kJ/mol per proton with 45 kJ/mol per ATP without multiplying by the 8/3 protons per ATP.",
+        "Treating the free energy as a transport rate, and assuming a universal protons-per-ATP number instead of the organism's c-ring stoichiometry."
+      ],
+      "alternatives": [
+        "Work in volts: pmf = (RT/F) ln([out]/[in]) - Δψ = 35.9 mV + 150 mV = 185.9 mV, and the energy per proton is F x pmf = 96 485 x 0.1859 V = 17.9 kJ/mol.",
+        "Work backwards from ATP: 45 kJ/mol divided by 17.9 kJ/mol per proton needs 2.51 protons per ATP, fewer than the 2.67 the ring uses, so the gradient suffices."
+      ],
+      "topicIds": ["protein-machines-and-allostery"],
+      "formulaIds": ["bio3-f-protein-machines-and-allostery-pump-free-energy"]
+    },
+    {
+      "id": "bio3-e-protein-machines-and-allostery-3",
+      "category": "Allostery: cooperative binding and the Bohr effect",
+      "title": "Bohr shift in a trout haemoglobin",
+      "difficulty": "easy",
+      "prompt": "The haemoglobin of a trout has a half-saturation oxygen pressure P50 = 1.5 kPa at pH 7.8 with a Hill coefficient n = 2.2. In working muscle the pH falls to 6.8 and the Bohr shift raises P50 to 3.0 kPa while n stays 2.2. (a) What fraction of the O2-binding sites is saturated at pO2 = 4.0 kPa at pH 7.8? (b) What is the saturation at the same 4.0 kPa at pH 6.8? (c) How many extra O2 molecules does one haemoglobin tetramer (4 haem groups) release when the pH falls from 7.8 to 6.8? (d) What oxygen partial pressure gives 90 % saturation at pH 6.8?",
+      "given": [
+        "P50 at pH 7.8 = 1.5 kPa",
+        "P50 at pH 6.8 = 3.0 kPa (Bohr shift)",
+        "Hill coefficient n = 2.2 at both pH values",
+        "Oxygen partial pressure in (a) and (b) = 4.0 kPa",
+        "Haemoglobin is a tetramer with 4 haem groups",
+        "Target saturation in (d) = 90 %"
+      ],
+      "recognise": "A question about what fraction of binding sites carries ligand on a sigmoid (cooperative) curve is a Hill-equation problem: n and P50 are the two parameters. If pH is said to change the curve, the parameter that moves is P50, not n and not the number of haem groups.",
+      "concepts": [
+        "Hill equation for cooperative binding in an oligomer",
+        "P50 is the ligand pressure at half saturation and is what the Bohr effect moves",
+        "the Bohr effect shifts the curve to the right at low pH by stabilising the T state; n and the number of haems do not change",
+        "a saturation difference converts into O2 molecules unloaded per tetramer"
+      ],
+      "steps": [
+        {"text": "Write the Hill equation with the ratio pO2/P50 so the pressure unit cancels.", "math": "\\theta = \\frac{(p_{\\mathrm{O}_2}/P_{50})^{n}}{1+(p_{\\mathrm{O}_2}/P_{50})^{n}}"},
+        {"text": "At pH 7.8 the ratio is 4.0/1.5 = 2.667; raise it to n = 2.2.", "math": "(2.667)^{2.2} = e^{2.2\\times 0.9808} = e^{2.1578} = 8.65"},
+        {"text": "Insert that into the Hill equation.", "math": "\\theta_{7.8} = \\frac{8.65}{1+8.65} = 0.896"},
+        {"text": "At pH 6.8 the same oxygen pressure now sits below the new P50, so the ratio is smaller and the curve has moved to the right.", "math": "\\left(\\frac{4.0}{3.0}\\right)^{2.2} = e^{2.2\\times 0.2877} = e^{0.6329} = 1.883,\\quad \\theta_{6.8} = \\frac{1.883}{1+1.883} = 0.653"},
+        {"text": "The saturation drop is the oxygen unloaded; multiply by the four haem groups to get O2 molecules per tetramer.", "math": "\\Delta\\theta = 0.896 - 0.653 = 0.243,\\quad \\Delta n_{\\mathrm{O}_2} = 4\\times 0.243 = 0.97 \\approx 1\\ \\mathrm{O}_2\\ \\mathrm{per\\ tetramer}"},
+        {"text": "For 90 % saturation invert the Hill equation.", "math": "p_{\\mathrm{O}_2} = 3.0\\ \\mathrm{kPa}\\times\\left(\\frac{0.90}{0.10}\\right)^{1/2.2} = 3.0\\times 9^{0.4545} = 3.0\\times 2.715 = 8.15\\ \\mathrm{kPa}"},
+        {"text": "Collect the results: the low-pH curve sits to the right, so the same oxygen pressure saturates fewer sites and oxygen is unloaded.", "math": "\\theta_{7.8} = 0.896;\\quad \\theta_{6.8} = 0.653;\\quad 0.97 \\approx 1\\ \\mathrm{O}_2\\ \\mathrm{per\\ tetramer};\\quad p_{90\\%} = 8.15\\ \\mathrm{kPa}"}
+      ],
+      "answer": "(a) θ = 0.896 (about 90 % of the sites saturated) at pH 7.8. (b) θ = 0.653 (65 %) at pH 6.8. (c) About one extra O2 per tetramer (4 x 0.243 = 0.97). (d) pO2 = 8.1 kPa gives 90 % saturation at pH 6.8.",
+      "units": "fractional saturation (dimensionless) and kPa",
+      "verification": [
+        "Substitute back: with pO2/P50 = 2.667 and (2.667)^2.2 = 8.65, θ = 8.65/9.65 = 0.896; and by definition θ = 0.5 exactly when pO2 = P50.",
+        "Physical check: a Bohr shift must release oxygen, not take it up. At the same pO2 the low-pH curve is to the right, so saturation is lower (0.653 vs 0.896), i.e. oxygen is delivered where the muscle is acidic.",
+        "Magnitude check: the 0.243 saturation drop over 4 sites is 0.97 O2 per tetramer, about one whole O2, the right size for a Bohr shift of this magnitude.",
+        "Cross-check (d): at pO2 = 8.15 kPa the ratio is 2.717, its 2.2 power is 9.02, and θ = 9.02/10.02 = 0.900."
+      ],
+      "commonMistakes": [
+        "Reading n as the number of binding sites: haemoglobin has 4 sites but n is an empirical fit (2.2 here) because the subunits are not independent.",
+        "Claiming the Bohr effect changes n or the number of haems: it moves P50 by stabilising the T state.",
+        "Confusing P50 with the current pO2 and putting P50 into the numerator of the ratio.",
+        "Explaining the low-pH shift as denaturation or as H+ competing at the haem site: the mechanism is allosteric.",
+        "Taking the sign of the saturation difference the wrong way and concluding that oxygen is taken up at low pH.",
+        "Assuming myoglobin is cooperative too: it is a single chain with n = 1 and a plain hyperbola."
+      ],
+      "alternatives": [
+        "Use the log-linear form ln(θ/(1-θ)) = n ln(pO2/P50): L = 2.158 at pH 7.8 gives θ = e^L/(1+e^L) = 0.896 and L = 0.633 at pH 6.8 gives 0.653, the same numbers; this is the form in which n is fitted from data.",
+        "Treat the Bohr shift as a factor: P50 doubled, so (pO2/P50) fell by a factor 2 and the saturation term fell by 2^2.2 = 4.6 (8.65 to 1.88), reproducing the second saturation."
+      ],
+      "topicIds": ["protein-machines-and-allostery"],
+      "formulaIds": ["bio3-f-protein-machines-and-allostery-hill-cooperative-binding"]
+    }
+  ]
+}

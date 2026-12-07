@@ -1,0 +1,144 @@
+{
+  "practice": [
+    {
+      "id": "bio6-q-omics-and-big-data-1",
+      "question": "A bacterium has a single chromosome of N = 4.6 x 10^6 bases whose base composition is A 25%, C 25%, G 35%, T 15%. Use log base 2 and 1 MB = 10^6 bytes. (a) What is the Shannon entropy H per base of this genome? (b) How many bits of information does the genome hold, and how many MB does that need? (c) A storage pipeline instead stores every base in a fixed 2-bit code. How many bits and MB does that need, and how much larger is it than the entropy-coded size? (d) What fraction of the fixed-width code carries no information about this genome?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) H = 1.9406 bits/base. (b) I = N H = 8.93 x 10^6 bits = 1.12 MB (1.116 x 10^6 bytes). (c) Fixed 2-bit code: 9.2 x 10^6 bits = 1.15 MB, i.e. 2.73 x 10^5 bits = 34.1 kB (about 3.0%) more than entropy coding. (d) (2 - 1.9406)/2 = 2.97% of the fixed-width code is redundant.",
+      "solutionSteps": [
+        {
+          "text": "Entropy of the four-base alphabet; the two bases at 0.25 can be paired into one term.",
+          "math": "H=-\\big[2\\times0.25\\log_2 0.25+0.35\\log_2 0.35+0.15\\log_2 0.15\\big]=1.0000+0.5301+0.4105=1.9406\\ \\text{bits/base}"
+        },
+        {
+          "text": "Total information = sequence length times entropy per base, then bits to bytes.",
+          "math": "I=NH=4.6\\times10^{6}\\times1.9406=8.93\\times10^{6}\\ \\text{bits},\\qquad \\frac{I}{8}=1.116\\times10^{6}\\ \\text{bytes}=1.12\\ \\text{MB}"
+        },
+        {
+          "text": "Fixed-width storage ignores the composition and spends 2 bits on every base.",
+          "math": "I_{\\text{fixed}}=2N=9.2\\times10^{6}\\ \\text{bits}=1.15\\ \\text{MB}"
+        },
+        {
+          "text": "The gap between the two codes is the redundancy that the skewed composition creates.",
+          "math": "\\Delta I=9.2\\times10^{6}-8.927\\times10^{6}=2.73\\times10^{5}\\ \\text{bits}=34.1\\ \\text{kB},\\qquad \\frac{\\Delta I}{2N}=\\frac{2-1.9406}{2}=2.97\\%"
+        },
+        {
+          "text": "Sanity check: a four-letter alphabet cannot exceed log2 4 = 2 bits/base, and a skewed GC-rich genome must fall below 2.",
+          "math": "H<\\log_2 4=2\\ \\text{bits/base},\\qquad H=1.9406"
+        }
+      ],
+      "note": "Trap: 4.6 x 10^6 base pairs of a circular chromosome still hold 4.6 x 10^6 bases for information purposes, but read the question's N; and do not use log10 or forget the minus sign.",
+      "topicIds": [
+        "omics-and-big-data"
+      ],
+      "formulaIds": [
+        "bio6-f-omics-and-big-data-shannon-entropy"
+      ]
+    },
+    {
+      "id": "bio6-q-omics-and-big-data-2",
+      "question": "A targeted metabolomics assay reports one metabolite at 250 micromol/L with a per-measurement standard deviation of 24 micromol/L. (a) What is the standard error of the mean for n = 16 replicate measurements? (b) How many replicate measurements are needed to reach a standard error of 1.5 micromol/L at that same noise level? (c) A more stable internal standard lowers the per-measurement standard deviation to 3 micromol/L. With n = 16 replicates what standard error does that give, and how does that compare with the 256-replicate result in (b)? (d) How many replicates at the original noise level would be needed to match the standard error from (c)?",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "(a) SE = 24/sqrt(16) = 6.0 micromol/L. (b) n = (24/1.5)^2 = 256 replicates. (c) SE = 3/sqrt(16) = 0.75 micromol/L, which is half the 1.5 micromol/L reached with 16x more replicates (error factor 0.125 versus 0.25). (d) n = (24/0.75)^2 = 1024 replicates.",
+      "solutionSteps": [
+        {
+          "text": "Standard error of the mean from the measured noise and the current replicate count.",
+          "math": "\\mathrm{SE}=\\frac{\\sigma}{\\sqrt{n}}=\\frac{24\\ \\mu\\mathrm{mol/L}}{\\sqrt{16}}=\\frac{24}{4}=6.0\\ \\mu\\mathrm{mol/L}"
+        },
+        {
+          "text": "Rearrange the standard error for n: squaring gives n = (sigma/SE)^2.",
+          "math": "n=\\left(\\frac{24\\ \\mu\\mathrm{mol/L}}{1.5\\ \\mu\\mathrm{mol/L}}\\right)^{2}=16^{2}=256\\ \\text{replicates}"
+        },
+        {
+          "text": "Check by back-substitution: 256 replicates give SE = 24/sqrt(256) = 1.5 micromol/L.",
+          "math": "\\frac{24\\ \\mu\\mathrm{mol/L}}{\\sqrt{256}}=\\frac{24}{16}=1.5\\ \\mu\\mathrm{mol/L}"
+        },
+        {
+          "text": "Noise enters the standard error linearly while n enters only as its square root, so compare the two levers of precision.",
+          "math": "\\mathrm{SE}'=\\frac{3\\ \\mu\\mathrm{mol/L}}{\\sqrt{16}}=0.75\\ \\mu\\mathrm{mol/L},\\qquad \\frac{\\mathrm{SE}(16n)}{\\mathrm{SE}(n)}=\\frac{1}{\\sqrt{16}}=0.25,\\quad \\frac{\\mathrm{SE}(\\sigma/8)}{\\mathrm{SE}(\\sigma)}=\\frac{3}{24}=0.125"
+        },
+        {
+          "text": "Matching the quieter-assay error at the original noise level costs 1024 replicates.",
+          "math": "n=\\left(\\frac{24\\ \\mu\\mathrm{mol/L}}{0.75\\ \\mu\\mathrm{mol/L}}\\right)^{2}=32^{2}=1024\\ \\text{replicates}"
+        }
+      ],
+      "note": "Exam skill: state the two scalings explicitly - 16x more replicates give only a 4x better error (1/sqrt(16) = 0.25), while 8x less noise gives an 8x better error. Also: averaging removes random noise, not systematic bias, and correlated replicates make the effective n smaller than the counted n.",
+      "topicIds": [
+        "omics-and-big-data"
+      ],
+      "formulaIds": [
+        "bio6-f-omics-and-big-data-standard-error-scaling"
+      ]
+    },
+    {
+      "id": "bio6-q-omics-and-big-data-3",
+      "question": "A cohort of 2400 patients is measured on three omics layers: a risk variant V (present/absent), a protein P (high/low) and a metabolite M (high/low). 40% of the patients carry V. Among V carriers 70% have high P; among non-carriers 20% have high P. Among high-P patients 60% have high M; among low-P patients 15% have high M. (a) Write the chain-rule factorisation of the joint distribution of the three layers and state the assumption that makes it usable. (b) How many patients are positive on all three layers? (c) Compute p(M high | V) and p(M high | not V) by summing over the hidden protein layer, and the likelihood ratio of M for V carriers versus non-carriers. (d) What is p(V | M high), and how does it compare with the 40% prior? (e) A colleague multiplies the marginals p(V) p(M high) and gets 0.132 for p(V and M high). Explain the error and give the correct value. (f) When does combining the layers over-count evidence, and what is the right mechanism for why combining them helps at all?",
+      "type": "Interpretation",
+      "difficulty": "hard",
+      "answer": "(a) p(V,P,M) = p(V) p(P | V) p(M | P), usable because the metabolite layer is taken to be independent of V once the protein layer is given (all three layers measured on the same patients). (b) 2400 x 0.40 x 0.70 x 0.60 = 403.2, i.e. about 403 patients. (c) p(M high | V) = 0.70 x 0.60 + 0.30 x 0.15 = 0.465; p(M high | not V) = 0.20 x 0.60 + 0.80 x 0.15 = 0.24; LR = 0.465/0.24 = 1.94. (d) p(M high) = 0.33, so p(V | M high) = 0.186/0.33 = 0.564, i.e. 56% against a 40% prior. (e) The product of marginals (0.40 x 0.33 = 0.132, 317 patients) assumes V and M are independent; they are not, because V acts on M through P. The correct joint is p(V, M high) = 0.40 x 0.465 = 0.186, i.e. 446 patients. (f) Combining over-counts when the layers are not conditionally independent given the cascade - e.g. both readouts are driven by the same upstream factor or share measurement noise - so the product of likelihood ratios counts the same evidence twice. Combining helps because different modalities capture complementary biological processes at different scales: the chain-rule factorisation lets each measured layer constrain the hidden ones, so evidence adds in the log-likelihood and the joint is sharper than any single layer.",
+      "solutionSteps": [
+        {
+          "text": "Factorise the joint along the causal cascade sequence -> protein -> metabolite.",
+          "math": "p(V,P,M)=p(V)\\,p(P\\mid V)\\,p(M\\mid P)"
+        },
+        {
+          "text": "Count the triple-positive group: the whole product along the cascade.",
+          "math": "n(V,P^{+},M^{+})=2400\\times0.40\\times0.70\\times0.60=403.2\\ \\text{patients}"
+        },
+        {
+          "text": "Marginalise the hidden protein layer for each variant group.",
+          "math": "p(M^{+}\\mid V)=0.70\\times0.60+0.30\\times0.15=0.465,\\qquad p(M^{+}\\mid\\neg V)=0.20\\times0.60+0.80\\times0.15=0.24"
+        },
+        {
+          "text": "Likelihood ratio of the metabolite readout for carriers versus non-carriers.",
+          "math": "\\mathrm{LR}_{M}=\\frac{0.465}{0.24}=1.94"
+        },
+        {
+          "text": "Bayes: the prior-weighted joint, over the marginal of the metabolite layer.",
+          "math": "p(M^{+})=0.40\\times0.465+0.60\\times0.24=0.33,\\qquad p(V\\mid M^{+})=\\frac{0.40\\times0.465}{0.33}=\\frac{0.186}{0.33}=0.564"
+        },
+        {
+          "text": "The colleague's product of marginals assumes independence across the cascade; check both numbers in patients as well.",
+          "math": "p(V)p(M^{+})=0.40\\times0.33=0.132\\neq p(V,M^{+})=0.40\\times0.465=0.186"
+        }
+      ],
+      "note": "Trap: the layers are not independent - the product of marginals under-counts the true joint (0.132 versus 0.186, 317 versus 446 patients). Also do not reverse the cascade and do not treat the factorisation as saying the layers are measured without noise.",
+      "topicIds": [
+        "omics-and-big-data"
+      ],
+      "formulaIds": [
+        "bio6-f-omics-and-big-data-multiomics-factorisation"
+      ]
+    },
+    {
+      "id": "bio6-q-omics-and-big-data-4",
+      "question": "Answer with mechanisms, not slogans. (a) Modern biology is called a big-data science not because its datasets are huge. Give the reason the exam expects, and explain why 'the data are simply very large' is rejected. (b) The human genome is 3 x 10^9 letters of code and only about 2% of it encodes proteins. How many letters encode proteins, how many do not, and why is predicting regulation from sequence (as AlphaGenome does) the natural next step? (c) A consumer ancestry report assigns a person percentages for several reference populations, and the same person's result changed when the company updated its reference database. Explain why this is not a broken measurement, and what it says about the limits of omics answers. (d) Why does combining genomics, proteomics and imaging improve disease modelling, and what is the wrong reason people give?",
+      "type": "Explanation",
+      "difficulty": "medium",
+      "answer": "(a) Because understanding biology requires integrating heterogeneous, multi-scale data types with different statistical properties (different units, noise levels, resolutions, sparsity). Volume alone is rejected because no single layer explains a phenotype, so more of the same data adds little; the rejected options were 'datasets exceed engineering datasets' and 'most data are unstructured images'. (b) 0.02 x 3 x 10^9 = 6 x 10^7 letters encode proteins; 3 x 10^9 - 6 x 10^7 = 2.94 x 10^9 letters (98%) are non-coding and set when and where genes are active. Sequencing is solved, interpretation is not, so models that predict gene expression and locate regulatory elements from sequence attack the 98%, and the bottleneck has moved from producing sequence to interpreting it. (c) The report is a model output, not a direct measurement: the percentages come from comparing the person's sequence against reference populations in the database, so the partition of a latent ancestry profile depends on the reference set and its weights. Updating the references re-estimates the same unchanged genome against a different population panel. An omics answer is therefore only as good as its reference population, and the numbers are estimates with uncertainty, not properties of the person. (d) Different modalities capture complementary biological processes occurring at different scales; the joint factorises as a marginal times conditionals, so each measured layer constrains the hidden ones (descriptive integration first, predictive machine learning second). The wrong reason is that the modalities cancel each other's noise - that was the rejected poll option; complementary measurements add evidence, they do not average away error.",
+      "solutionSteps": [
+        {
+          "text": "(b) Split the genome into coding and non-coding letters from the 2% figure.",
+          "math": "N_{\\text{protein}}=0.02\\times3\\times10^{9}=6\\times10^{7}\\ \\text{letters},\\qquad N_{\\text{non-coding}}=3\\times10^{9}-6\\times10^{7}=2.94\\times10^{9}\\ \\text{letters}\\,(98\\%)"
+        },
+        {
+          "text": "(c) The ancestry percentages are an estimate conditioned on a reference set, so they are not a direct measurement of the person.",
+          "math": "p(\\text{ancestry}\\mid\\text{reference database}),\\qquad \\text{change database}\\ \\Rightarrow\\ \\text{change estimate}"
+        },
+        {
+          "text": "(d) The gain from integration is conditional evidence, not noise cancellation: each layer multiplies in a likelihood ratio.",
+          "math": "\\mathrm{LR}_{\\text{joint}}=\\mathrm{LR}_{1}\\times\\mathrm{LR}_{2}\\ \\text{only if the layers are conditionally independent given the phenotype}"
+        }
+      ],
+      "note": "Exam skill: the polls test the mechanism - heterogeneity and multimodality (1), complementarity at different scales (2), stochastic interactions across coupled spatial and temporal scales (3). Never answer 'the datasets are huge', and never quote poll percentages (they render as placeholders).",
+      "topicIds": [
+        "omics-and-big-data"
+      ],
+      "formulaIds": [
+        "bio6-f-omics-and-big-data-multiomics-factorisation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,424 @@
+[
+  {
+    "id": "bioengineering-course",
+    "title": "Course, tracks and project menus",
+    "priority": "low",
+    "summary": "Course 27020 / BIO 1: DTU scope, 9 contributing departments, 80% exam + 40% project, 4 tracks (BED, MIM, NeuroRobotics, ENV), 5 project topics per track, 6 learning objectives.",
+    "prerequisites": [],
+    "sources": [
+      "s-01.md",
+      "s-02.md",
+      "s-03.md",
+      "s-04.md",
+      "s-05.md",
+      "s-06.md"
+    ],
+    "absorbs": [
+      "What is bioengineering? Scope, breadth and the DTU landscape",
+      "Course identity, aims and the teaching approach",
+      "Course organisation: contributing departments and the four-track split",
+      "Course calendar, assessment and poster evaluation",
+      "BED and MIM track introductions",
+      "NeuroRobotics track: from brain and neurons to neuromorphic hardware",
+      "Environmental Bioengineering: curriculum and the anaerobic microbiome",
+      "Candidate project topics across the four tracks",
+      "BIO1 lecture plan and learning objectives"
+    ],
+    "evidence": "No exam-list entry and no EX1 item touches course admin; all 5 quantitative + 12 conceptual exam entries and 13 exercise items sit in the BIO1 physics, so low priority.",
+    "formulaIds": [
+      "bio1-f-bioengineering-course-grade-weights",
+      "bio1-f-bioengineering-course-pass-rule",
+      "bio1-f-bioengineering-course-menu-counts"
+    ],
+    "exampleIds": [
+      "bio1-e-bioengineering-course-1",
+      "bio1-e-bioengineering-course-2",
+      "bio1-e-bioengineering-course-3"
+    ],
+    "calculatorIds": [],
+    "simIds": [],
+    "examIds": [
+      "bio1-q-bioengineering-course-1",
+      "bio1-q-bioengineering-course-2",
+      "bio1-q-bioengineering-course-3",
+      "bio1-q-bioengineering-course-4"
+    ]
+  },
+  {
+    "id": "what-is-life",
+    "title": "What is life, where does it live, how do we look for it?",
+    "priority": "medium",
+    "summary": "NASA definition, 8 candidate systems, 4 agreed characteristics of living systems, 3 conditions for life, habitable zone, extreme habitats, Mars, exoplanets, mass extinctions.",
+    "prerequisites": [],
+    "sources": [
+      "s-06.md",
+      "s-07.md",
+      "s-08.md",
+      "s-09.md",
+      "s-10.md"
+    ],
+    "absorbs": [
+      "What is life? Eight candidate systems and the NASA definition",
+      "Characteristics of living systems",
+      "Necessary conditions for life and the habitable zone",
+      "Where life lives: extreme habitats and liquid water in the Martian crust",
+      "Searching for life beyond Earth: exoplanet biosignatures and the 2025 Mars paper",
+      "The resilience of life and the record of mass extinctions"
+    ],
+    "evidence": "Exam list C2 (requirements for life) and C3 (characteristics of living systems): 2 conceptual entries, 0 exercise items, so medium.",
+    "formulaIds": [
+      "bio1-f-what-is-life-entropy-budget",
+      "bio1-f-what-is-life-gibbs-free-energy"
+    ],
+    "exampleIds": [
+      "bio1-e-what-is-life-1",
+      "bio1-e-what-is-life-2",
+      "bio1-e-what-is-life-3"
+    ],
+    "calculatorIds": [
+      "bio1-free-energy-budget"
+    ],
+    "simIds": [],
+    "examIds": [
+      "bio1-q-what-is-life-1",
+      "bio1-q-what-is-life-2",
+      "bio1-q-what-is-life-3",
+      "bio1-q-what-is-life-4"
+    ]
+  },
+  {
+    "id": "energy-and-dissipation",
+    "title": "Energy sources, steady state and dissipation",
+    "priority": "medium",
+    "summary": "4 harvested energy sources (light, pyrite FeS2, organics, gradients), what cells spend energy on, equilibrium vs steady state poll, Prigogine dissipative structures, England entropy production.",
+    "prerequisites": [
+      "what-is-life"
+    ],
+    "sources": [
+      "s-06.md",
+      "s-07.md",
+      "s-09.md"
+    ],
+    "absorbs": [
+      "Energy sources life can harvest from the environment",
+      "Equilibrium versus steady state (live poll)",
+      "What living systems spend energy on",
+      "Autocatalysis, self-replication and why life developed"
+    ],
+    "evidence": "Exam list C6 (forms of energy, storage in cells) and C10 (dissipative structures): 2 conceptual entries, 0 exercise items; exam-analysis flags the equilibrium-vs-steady-state poll as the highest pure-recall risk.",
+    "formulaIds": [
+      "bio1-f-energy-and-dissipation-capacitor-energy",
+      "bio1-f-energy-and-dissipation-entropy-production"
+    ],
+    "exampleIds": [
+      "bio1-e-energy-and-dissipation-1",
+      "bio1-e-energy-and-dissipation-2",
+      "bio1-e-energy-and-dissipation-3"
+    ],
+    "calculatorIds": [
+      "bio1-atp-budget",
+      "bio1-free-energy-budget"
+    ],
+    "simIds": [],
+    "examIds": [
+      "bio1-q-energy-and-dissipation-1",
+      "bio1-q-energy-and-dissipation-2",
+      "bio1-q-energy-and-dissipation-3",
+      "bio1-q-energy-and-dissipation-4"
+    ]
+  },
+  {
+    "id": "water",
+    "title": "Water: polarity, solvent power and the density anomaly",
+    "priority": "medium",
+    "summary": "Polarity and solvent power, high surface tension and viscosity, density anomaly peaking at 4 C so ice floats; supplies gamma = 0.073 N/m, eta = 1.0e-3 Pa s, rho = 1000 kg/m3 to the physics exercises.",
+    "prerequisites": [
+      "what-is-life"
+    ],
+    "sources": [
+      "s-08.md"
+    ],
+    "absorbs": [
+      "Water: polarity, solvent power and the density anomaly"
+    ],
+    "evidence": "Exam list C1 (why water is important for life): 1 conceptual entry, 0 exercise items, so medium; the constants feed BIO1-12 and BIO1-13.",
+    "formulaIds": [
+      "bio1-f-water-jurin",
+      "bio1-f-water-density",
+      "bio1-f-water-dipole"
+    ],
+    "exampleIds": [
+      "bio1-e-water-1",
+      "bio1-e-water-2",
+      "bio1-e-water-3"
+    ],
+    "calculatorIds": [
+      "bio1-capillary-rise"
+    ],
+    "simIds": [],
+    "examIds": [
+      "bio1-q-water-1",
+      "bio1-q-water-2",
+      "bio1-q-water-3",
+      "bio1-q-water-4"
+    ]
+  },
+  {
+    "id": "origin-of-life",
+    "title": "Origin of life: abiogenesis, Miller and the RNA world",
+    "priority": "medium",
+    "summary": "Abiogenesis vs panspermia, 4.1-Ga zircon with high 13C/12C, Miller 1953 spark discharge, RNA world with catalytic 30S ribosome, life as geological force (O2 rise, reefs, coal).",
+    "prerequisites": [
+      "what-is-life",
+      "energy-and-dissipation"
+    ],
+    "sources": [
+      "s-08.md",
+      "s-09.md",
+      "s-10.md",
+      "s-11.md"
+    ],
+    "absorbs": [
+      "The origin of life: abiogenesis, panspermia and the 4.1-Ga evidence",
+      "Life as a geological force: how life has remade Earth",
+      "Prebiotic chemistry: the Miller experiment",
+      "The RNA world and the structure of RNA"
+    ],
+    "evidence": "Exam list C7 (argument for the RNA-world hypothesis) and C4 (large-scale geological structures): 2 conceptual entries, 0 exercise items; exam-analysis notes C7 has never been practised.",
+    "formulaIds": [
+      "bio1-f-origin-of-life-carbon-isotope-ratio",
+      "bio1-f-origin-of-life-autocatalytic-growth"
+    ],
+    "exampleIds": [
+      "bio1-e-origin-of-life-1",
+      "bio1-e-origin-of-life-2",
+      "bio1-e-origin-of-life-3"
+    ],
+    "calculatorIds": [],
+    "simIds": [],
+    "examIds": [
+      "bio1-q-origin-of-life-1",
+      "bio1-q-origin-of-life-2",
+      "bio1-q-origin-of-life-3",
+      "bio1-q-origin-of-life-4"
+    ]
+  },
+  {
+    "id": "electrostatics",
+    "title": "Energy storage in cells: ATP, gradients and the membrane capacitor",
+    "priority": "high",
+    "summary": "3 energy stores (ion gradients, fat/starch, ATP/NADH), ATP synthase, membrane as parallel-plate capacitor: C = eps0*eps_r*A/d, V = Q/C, E = C*V^2/2, plus EX1 Q1.",
+    "prerequisites": [
+      "energy-and-dissipation",
+      "water"
+    ],
+    "sources": [
+      "s-06.md",
+      "s-07.md",
+      "s-14.md"
+    ],
+    "absorbs": [
+      "Energy storage, conversion and the membrane as a capacitor",
+      "Exercise sheet EX1: ATP energy budget, membrane capacitor and diffusion distances"
+    ],
+    "evidence": "Exam Q5 (electrostatic potential and energy stored in charge separation) + 5 of the 13 EX1 arrow items BIO1-01 to BIO1-05 + the 1b v discussion; exam-analysis counts membrane potential / charge-separation energy at 6 (1 exam + 5 exercise), the sheet's largest cluster.",
+    "formulaIds": [
+      "bio1-capacitor",
+      "bio1-f-electrostatics-atp-budget",
+      "bio1-f-electrostatics-ion-count",
+      "bio1-f-electrostatics-excess-charge"
+    ],
+    "exampleIds": [
+      "bio1-example-capacitor",
+      "bio1-e-electrostatics-1",
+      "bio1-e-electrostatics-2",
+      "bio1-e-electrostatics-3"
+    ],
+    "calculatorIds": [
+      "bio1-membrane-capacitor",
+      "bio1-atp-budget"
+    ],
+    "simIds": [],
+    "examIds": [
+      "bio1-q-electrostatics-1",
+      "bio1-q-electrostatics-2",
+      "bio1-q-electrostatics-3",
+      "bio1-q-electrostatics-4"
+    ]
+  },
+  {
+    "id": "diffusion",
+    "title": "Diffusion: Fick's law, Stokes-Einstein and swimming vs waiting",
+    "priority": "high",
+    "summary": "Fick's law j = -D dc/dx, Stokes-Einstein D = kB*T/(6*pi*eta*r), distance sqrt(2*D*t) and time t = x^2/(2*D), bacterium swim-or-wait crossover plot, reaction-diffusion Turing patterns.",
+    "prerequisites": [
+      "energy-and-dissipation",
+      "water"
+    ],
+    "sources": [
+      "s-11.md",
+      "s-14.md"
+    ],
+    "absorbs": [
+      "Diffusion: Fick's law and the Stokes–Einstein relation",
+      "Reaction–diffusion and Turing patterns"
+    ],
+    "evidence": "Exam Q1 (diffusion, quantitative, 'treated in detail in the exercises') and C12 (pattern formation) + BIO1-06 to BIO1-10 and the 2 bonus: 6 exercise items, the most of any topic; exam-analysis totals diffusion at 8 (2 exam + 6 exercise).",
+    "formulaIds": [
+      "bio1-diffusion-time",
+      "bio1-f-diffusion-fick-law",
+      "bio1-f-diffusion-stokes-einstein",
+      "bio1-f-diffusion-swim-vs-wait"
+    ],
+    "exampleIds": [
+      "bio1-e-diffusion-1",
+      "bio1-e-diffusion-2",
+      "bio1-e-diffusion-3"
+    ],
+    "calculatorIds": [
+      "bio1-diffusion-time"
+    ],
+    "simIds": [
+      "bio1-diffusion-vs-swimming",
+      "bio1-surface-to-volume",
+      "bio1-flow-regimes",
+      "bio1-turing-pattern"
+    ],
+    "examIds": [
+      "bio1-q-diffusion-neurotransmitter",
+      "bio1-q-diffusion-1",
+      "bio1-q-diffusion-2",
+      "bio1-q-diffusion-3",
+      "bio1-q-diffusion-4"
+    ]
+  },
+  {
+    "id": "osmosis",
+    "title": "Osmosis, osmotic pressure and cell tonicity",
+    "priority": "high",
+    "summary": "Pi = c*R*T from ideal-gas analogy p = (n/V)*R*T, RBC and plant cells in hyper-, iso- and hypotonic media, turgor pressure, osmotic pressure of saturated NaCl (2 ions per NaCl).",
+    "prerequisites": [
+      "water",
+      "diffusion"
+    ],
+    "sources": [
+      "s-08.md",
+      "s-14.md"
+    ],
+    "absorbs": [
+      "Osmosis, osmotic pressure and cell tonicity"
+    ],
+    "evidence": "Exam Q2 (osmotic pressure, quantitative) + BIO1-11 (26.3 % w/w, 1.202 kg/L, 58.44 g/mol, 25 C) + the 3b halophile discussion; C9 turgor pressure is named but never quantified.",
+    "formulaIds": [
+      "bio1-f-osmosis-ideal",
+      "bio1-f-osmosis-u-tube",
+      "bio1-f-osmosis-solute-fraction"
+    ],
+    "exampleIds": [
+      "bio1-e-osmosis-1",
+      "bio1-e-osmosis-2",
+      "bio1-e-osmosis-3"
+    ],
+    "calculatorIds": [
+      "bio1-osmotic-pressure"
+    ],
+    "simIds": [
+      "bio1-cell-tonicity"
+    ],
+    "examIds": [
+      "bio1-q-osmosis-1",
+      "bio1-q-osmosis-2",
+      "bio1-q-osmosis-3",
+      "bio1-q-osmosis-4"
+    ]
+  },
+  {
+    "id": "capillarity-and-flow",
+    "title": "Capillarity and pressure-driven flow",
+    "priority": "high",
+    "summary": "Transport of matter/energy/information and the speed ranking; Jurin h = 2*gamma*cos(theta)/(rho*g*r0) and the redwood problem; Poiseuille Q = pi*dp*d^4/(128*eta*l) from aorta to capillary; Reynolds regimes.",
+    "prerequisites": [
+      "water",
+      "diffusion"
+    ],
+    "sources": [
+      "s-11.md",
+      "s-12.md",
+      "s-14.md"
+    ],
+    "absorbs": [
+      "Transport in living systems: matter, energy and information",
+      "Capillarity and Jurin's law: how high water can climb",
+      "Reynolds number: the three flow regimes of life",
+      "Pressure-driven flow: Poiseuille flow and the circulation"
+    ],
+    "evidence": "Exam Q3 (pressure-driven laminar flow) and Q4 (capillarity) + BIO1-12 and BIO1-13 + C11 (transport processes); the Reynolds number has 0 exam and 0 exercise items, so it stays inside this page.",
+    "formulaIds": [
+      "bio1-f-capillarity-and-flow-jurin",
+      "bio1-f-capillarity-and-flow-poiseuille",
+      "bio1-f-capillarity-and-flow-reynolds"
+    ],
+    "exampleIds": [
+      "bio1-e-capillarity-and-flow-1",
+      "bio1-e-capillarity-and-flow-2",
+      "bio1-e-capillarity-and-flow-3"
+    ],
+    "calculatorIds": [
+      "bio1-capillary-rise",
+      "bio1-poiseuille-flow"
+    ],
+    "simIds": [
+      "bio1-flow-regimes"
+    ],
+    "examIds": [
+      "bio1-q-capillarity-and-flow-1",
+      "bio1-q-capillarity-and-flow-2",
+      "bio1-q-capillarity-and-flow-3",
+      "bio1-q-capillarity-and-flow-4"
+    ]
+  },
+  {
+    "id": "physical-constraints-and-biomimicry",
+    "title": "Physical constraints on life and what engineers can learn",
+    "priority": "medium",
+    "summary": "Bounds from gravity, diffusion, energy density (1 barrel of oil = 5.7 tonnes of wood) and allometric Y = Y0*M^b; 5 sensed signal classes; biomimicry, bottom-up vs top-down engineering, 17 SDGs.",
+    "prerequisites": [
+      "diffusion",
+      "capillarity-and-flow"
+    ],
+    "sources": [
+      "s-10.md",
+      "s-11.md",
+      "s-12.md",
+      "s-13.md"
+    ],
+    "absorbs": [
+      "Physical constraints on life: energy density, size and allometric scaling",
+      "Sensing the physical world: five classes of signal",
+      "What engineers can learn from biology, and the future of human evolution",
+      "Take-home messages, break slide and course admin"
+    ],
+    "evidence": "Exam C8 (which properties of living systems are constrained by physical laws): 1 conceptual entry, 0 exercise items, so medium; Y = Y0*M^b has 0 exam and 0 exercise items, so its numbers are background only.",
+    "formulaIds": [
+      "bio1-f-physical-constraints-and-biomimicry-allometric-law",
+      "bio1-f-physical-constraints-and-biomimicry-size-limit-scaling",
+      "bio1-f-physical-constraints-and-biomimicry-poiseuille-flow"
+    ],
+    "exampleIds": [
+      "bio1-e-physical-constraints-and-biomimicry-1",
+      "bio1-e-physical-constraints-and-biomimicry-2",
+      "bio1-e-physical-constraints-and-biomimicry-3"
+    ],
+    "calculatorIds": [],
+    "simIds": [
+      "bio1-flow-regimes",
+      "bio1-turing-pattern"
+    ],
+    "examIds": [
+      "bio1-q-physical-constraints-and-biomimicry-1",
+      "bio1-q-physical-constraints-and-biomimicry-2",
+      "bio1-q-physical-constraints-and-biomimicry-3",
+      "bio1-q-physical-constraints-and-biomimicry-4"
+    ]
+  }
+]

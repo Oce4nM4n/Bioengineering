@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+.package-lock.json
+
+# OS
+.DS_Store
+
+# Source PDFs (not committed — extracted content lives in src/_shared/data/)
+*.pdf
+*.pptx
+
+# Build scratch / temporary work
+.work/
+build_test*.js
+check-braces*.js

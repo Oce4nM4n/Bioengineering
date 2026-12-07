@@ -1,0 +1,109 @@
+{
+  "formulas": [
+    {
+      "id": "bio5-f-omics-and-microbiomes-average-gene-length",
+      "name": "Average gene length from genome size and gene count",
+      "priority": "high",
+      "latex": "\\bar{L}_{\\text{gene}} = \\frac{L_{\\text{genome}}}{n_{\\text{genes}}}",
+      "summary": "Gives the mean length of the genes on a genome by dividing the total genome length by the number of genes.",
+      "variables": [
+        {"symbol": "\\bar{L}_{\\text{gene}}", "name": "average gene length", "unit": "1", "description": "Mean number of base pairs per gene (bp); a base-pair count is dimensionless, so the unit is 1."},
+        {"symbol": "L_{\\text{genome}}", "name": "genome length", "unit": "1", "description": "Total length of the genome counted in base pairs (bacteria: 5 mio bp = 5 x 10^6 bp)."},
+        {"symbol": "n_{\\text{genes}}", "name": "number of genes", "unit": "1", "description": "Number of genes on the genome (bacteria: approx 4000-5000); a pure count, so dimensionless."}
+      ],
+      "whenToUse": "When a question hands you a genome size in base pairs and a gene count and asks for the average gene size, or asks you to work the slide's own 5 mio bp / 4000-5000 genes numbers into a gene length.",
+      "recognise": ["\"average gene length\" or \"how long is a gene\"", "a genome size in Mbp or bp given together with a number of genes", "\"how many genes fit in a bacterial genome\"", "5 mio base pairs and approx 4000-5000 genes quoted together"],
+      "rearrangements": [
+        {"for": "L_{\\text{genome}}", "latex": "L_{\\text{genome}} = n_{\\text{genes}} \\cdot \\bar{L}_{\\text{gene}}", "note": "Total genome length implied by a gene count and an average gene length."},
+        {"for": "n_{\\text{genes}}", "latex": "n_{\\text{genes}} = \\frac{L_{\\text{genome}}}{\\bar{L}_{\\text{gene}}}", "note": "Gene count implied by a genome length and an average gene length (the reverse of the slide's numbers)."}
+      ],
+      "assumptions": ["Every gene counted is part of the genome length used, i.e. no large intergenic or repeat regions are counted as genes.", "Gene lengths are similar enough that the mean is representative.", "Genome length and gene count refer to the same organism and the same annotation.", "The genome is haploid for the count, so no ploidy factor is needed."],
+      "workedExample": {
+        "question": "A bacterium has a genome of 5.0 x 10^6 bp and 4500 genes. What is the average gene length?",
+        "steps": [
+          "Step 1: L_gene = L_genome / n_genes = 5.0 x 10^6 bp / 4500 genes.",
+          "Step 2: 5,000,000 / 4500 = 1111.1 bp.",
+          "Step 3: In kbp: 1111.1 / 1000 = 1.11 kbp. Slide check: 5 x 10^6 / 5000 = 1000 bp = 1.0 kbp and 5 x 10^6 / 4000 = 1250 bp = 1.25 kbp."
+        ],
+        "answer": "About 1110 bp, i.e. 1.11 kbp (slide range 1.0-1.25 kbp)."
+      },
+      "commonMistakes": [
+        "Dividing gene count by genome length instead of the other way round, which gives 4500 / 5 x 10^6 and no sensible answer.",
+        "Treating 5 mio bp as 5 x 10^3 bp; the result must land near 1000 bp, not near 5 bp per gene.",
+        "Quoting a single value when 4000-5000 genes gives a range: 1.0 kbp (at 5000 genes) to 1.25 kbp (at 4000 genes)."
+      ],
+      "topicIds": ["omics-and-microbiomes"]
+    },
+    {
+      "id": "bio5-f-omics-and-microbiomes-number-of-doublings",
+      "name": "Number of binary-fission doublings and generation time",
+      "priority": "high",
+      "latex": "n = \\log_{2}\\left(\\frac{N}{N_0}\\right), \\qquad g = \\frac{t}{n}",
+      "summary": "Computes how many binary-fission doublings turn a starting population N0 into a measured population N, and the generation time g if the elapsed time t is known.",
+      "variables": [
+        {"symbol": "n", "name": "number of doublings (generations)", "unit": "1", "description": "Number of rounds of binary fission; one cell becomes 2, 4, 8 and so on."},
+        {"symbol": "N", "name": "population at time t", "unit": "cells", "description": "Cell number in the sample after the growth interval (the slide's series ends at 10^9 cells per ml)."},
+        {"symbol": "N_0", "name": "starting population", "unit": "cells", "description": "Cell number at the start of the interval; 1 cell for the slide's lab route."},
+        {"symbol": "g", "name": "generation time", "unit": "h", "description": "Time for one cell to become two cells (10-20 min for vibrios, 20-50 h for Pelagibacter)."},
+        {"symbol": "t", "name": "elapsed time", "unit": "h", "description": "Time spent growing between N0 and N."}
+      ],
+      "whenToUse": "When a question gives starting and final cell numbers (or asks how many doublings reach a visible billion cells) or gives an elapsed time plus a generation time and asks how much growth happened.",
+      "recognise": ["\"how many generations/doublings\"", "\"one cell is invisible, a billion cells become visible\"", "a final cell number such as 10^9 cells", "\"generation time\" with a growth time", "1 -> 2 -> 4 -> 8 ... growth series"],
+      "rearrangements": [
+        {"for": "N", "latex": "N = N_0 \\cdot 2^{n}", "note": "Cell number reached after n doublings; use this to check a log2 answer (2^29.9 is about 10^9)."},
+        {"for": "N_0", "latex": "N_0 = \\frac{N}{2^{n}}", "note": "Starting population needed to reach N cells in n doublings."},
+        {"for": "t", "latex": "t = n \\cdot g", "note": "Elapsed time for n doublings when the generation time is constant over the interval."}
+      ],
+      "assumptions": ["Growth is by binary fission only, so every division doubles the population exactly.", "The generation time g is constant over the interval (exponential phase).", "No cells die, are lost or are removed by sampling during the interval.", "N and N0 are comparable total counts of the same population in the same volume."],
+      "workedExample": {
+        "question": "A culture starts from a single cell and grows by binary fission with a generation time of 20 min. How many doublings are needed to reach 10^9 cells, and how long does that take?",
+        "steps": [
+          "Step 1: n = log2(N / N0) = log2(10^9 / 1) = 9 x log2(10) = 9 x 3.3219 = 29.9 doublings.",
+          "Step 2: g = 20 min = 20/60 h = 0.333 h, so t = n x g = 29.9 x 0.333 h = 9.97 h.",
+          "Step 3: Check: 2^29.9 is about 1.07 x 10^9 / 1.07 is about 1.0 x 10^9 cells, as required."
+        ],
+        "answer": "About 29.9 (roughly 30) doublings, taking about 9.97 h, i.e. roughly 10 h."
+      },
+      "commonMistakes": [
+        "Using log10 instead of log2, which gives 9 instead of 29.9 doublings; binary fission needs base 2.",
+        "Forgetting that a doubling means 1 -> 2, so 10^9 cells is about 30 doublings, not 10^9 divisions.",
+        "Mixing units in t = n x g (minutes times hours); convert g and t to the same unit first."
+      ],
+      "topicIds": ["omics-and-microbiomes"]
+    },
+    {
+      "id": "bio5-f-omics-and-microbiomes-plate-count-anomaly",
+      "name": "Great plate count anomaly: fold difference and culturable fraction",
+      "priority": "medium",
+      "latex": "F = \\frac{N_{\\text{total}}}{N_{\\text{colonies}}}",
+      "summary": "Computes the fold factor by which the total cell count of a sample exceeds the number of cells that grow as colonies on the plate (the culturable fraction is 1/F).",
+      "variables": [
+        {"symbol": "F", "name": "plate count anomaly factor", "unit": "1", "description": "Fold difference between total cells and colony-forming units; the slide says it is often 10 or 100."},
+        {"symbol": "N_{\\text{total}}", "name": "total cell count", "unit": "cells", "description": "Cells in the sample counted by microscopy or by DNA-based methods."},
+        {"symbol": "N_{\\text{colonies}}", "name": "colony count (CFU)", "unit": "cells", "description": "Cells that formed visible colonies under the lab conditions provided (colony-forming units)."}
+      ],
+      "whenToUse": "When a question gives a plate count and a microscopy or DNA-based count and asks how much of the community was culturable, or asks you to state the 10-or-100-fold great plate count anomaly numerically.",
+      "recognise": ["\"great plate count anomaly\"", "a plate count given together with a microscopy or DNA-based total count", "\"how many are culturable\" or \"what fraction grows on a plate\"", "the 10 or 100 fold wording from the slide"],
+      "rearrangements": [
+        {"for": "N_{\\text{total}}", "latex": "N_{\\text{total}} = F \\cdot N_{\\text{colonies}}", "note": "Total cells implied when the fold factor and the colony count are given."},
+        {"for": "N_{\\text{colonies}}", "latex": "N_{\\text{colonies}} = \\frac{N_{\\text{total}}}{F}", "note": "Expected colony count when the total count and the fold factor are given."}
+      ],
+      "assumptions": ["Both counts refer to the same sample and are expressed per the same volume (or as totals of the same sample).", "Each colony arises from one culturable cell (colony forming unit), so colonies approximate culturable cells.", "The plate conditions (medium, temperature, atmosphere) are the same for every comparison.", "No cells were killed or lost between the direct count and plating."],
+      "workedExample": {
+        "question": "A soil sample gives 1.2 x 10^8 colonies on a plate, while microscopy and DNA-based methods count 1.2 x 10^10 cells. What is the plate count anomaly factor and what fraction is culturable?",
+        "steps": [
+          "Step 1: F = N_total / N_colonies = (1.2 x 10^10) / (1.2 x 10^8) = 100.",
+          "Step 2: Culturable fraction = 1 / F = 1/100 = 0.01 = 1%.",
+          "Step 3: Non-culturable cells = 99% of the population, which is why sequencing is needed to see them."
+        ],
+        "answer": "F = 100-fold, so only about 1% of the cells is culturable (99% is not)."
+      },
+      "commonMistakes": [
+        "Inverting the ratio and reporting a factor below 1; the total count is always the larger one, so F is 10-100 or more.",
+        "Reading the anomaly as a 10 or 100 percent difference; it is a factor of 10 or 100 (100% = 2x, 1000% = 11x).",
+        "Treating the plate count as a census of the community; media select for a fast-growing minority, so the plate is a biased sample."
+      ],
+      "topicIds": ["omics-and-microbiomes"]
+    }
+  ]
+}

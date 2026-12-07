@@ -1,0 +1,145 @@
+{
+  "practice": [
+    {
+      "id": "bio4-q-viruses-1",
+      "question": "Six viruses are examined: bacteriophage T4, adenovirus, African swine fever virus (ASF virus), HIV, a +ssRNA virus and a -ssRNA virus. (a) For each, give the Baltimore group (I-VII), the genome in the virion, the route by which host ribosomes obtain an mRNA, and the viral enzyme it must encode. (b) The host offers DNA->RNA, DNA->DNA and RNA->protein but no RNA->RNA and no RNA->DNA: explain why the -ssRNA virion must carry an RNA-dependent RNA polymerase (RdRp) inside the particle while the +ssRNA virion need not. (c) Explain why HIV is group VI rather than an ordinary RNA virus, and what reverse transcription buys it.",
+      "type": "Explanation",
+      "difficulty": "easy",
+      "answer": "(a) T4 and adenovirus: group I, dsDNA in the virion, host RNA polymerase transcribes it, no Baltimore-required enzyme. ASF virus: group III, dsRNA kept in the capsid, capsid RdRp transcribes +mRNA, must encode RdRp. +ssRNA virus: group IV, the genome is mRNA, translated on entry, must encode RdRp (replication only). -ssRNA virus: group V, -ssRNA genome, virion-delivered RdRp makes +mRNA first, must encode RdRp and carry it. HIV: group VI, ssRNA-RT; RT copies the RNA into dsDNA, which integrates as a provirus and is transcribed by host RNA polymerase; must encode reverse transcriptase and integrase. (b) A -ssRNA genome has the opposite polarity to mRNA: ribosomes cannot read it and no host enzyme makes mRNA from it, so the virion must deliver an RdRp to transcribe +mRNA and replicate the genome. A +ssRNA genome is already mRNA, so ribosomes translate it on entry and the first viral protein made is the RdRp; both viruses encode the polymerase, only the -ssRNA virus packages it. (c) Group VI is defined by reverse transcription: the host has no RNA->DNA enzyme, so HIV brings its own RT, and with integrase its dsDNA integrates into the host chromosome as a provirus copied with the host and inherited by daughter cells, making the infection permanent; the provirus itself is read out by host RNA polymerase and ribosomes.",
+      "solutionSteps": [
+        {
+          "text": "Classify from the genome in the virion, not from host or disease.",
+          "math": "\\text{T4, adenovirus: I};\\ \\text{ASF: III};\\ +\\mathrm{ssRNA}: IV;\\ -\\mathrm{ssRNA}: V;\\ \\text{HIV: VI}"
+        },
+        {
+          "text": "Pair each class with its route to mRNA and its required enzyme (none, RdRp or RT).",
+          "math": "I:\\ \\text{host RNA pol};\\ III:\\ \\mathrm{RdRp};\\ IV:\\ \\mathrm{RdRp}\\ (\\text{replication});\\ V:\\ \\mathrm{RdRp}\\ (\\text{in virion});\\ VI:\\ \\mathrm{RT}"
+        },
+        {
+          "text": "Reason from the host's missing routes: ribosomes read +RNA only.",
+          "math": "-\\mathrm{ssRNA}\\ \\xrightarrow{\\mathrm{RdRp}} +\\mathrm{RNA};\\quad +\\mathrm{ssRNA}\\ \\xrightarrow{\\text{host ribosome}} \\mathrm{protein}"
+        },
+        {
+          "text": "Define group VI by reverse transcription and integration.",
+          "math": "\\mathrm{RNA}\\xrightarrow{\\mathrm{RT}}\\mathrm{dsDNA}\\xrightarrow{\\mathrm{integrase}}\\mathrm{provirus}\\xrightarrow{\\text{host RNA pol}} +\\mathrm{RNA}"
+        }
+      ],
+      "note": "Trap: taking the Baltimore class from the host or disease instead of the genome in the virion, and reading +ssRNA vs -ssRNA as a sign difference rather than 'can or cannot be translated as it stands'. Always pair the class with the route to mRNA and the enzyme it must encode.",
+      "topicIds": [
+        "viruses"
+      ]
+    },
+    {
+      "id": "bio4-q-viruses-2",
+      "question": "Sera from 12 vaccinated people each neutralise 50 % of wild-type SARS-CoV-2 at serum dilution 1:640, but the same sera reach 50 % neutralisation of Omicron BA.1 only at 1:40. A second cohort of convalescent sera shows a 20-fold shift against Omicron and neutralises wild type at 1:3 000. (a) What is the fold-dilution shift F of the vaccinated cohort against Omicron, and what fraction of the wild-type neutralising activity survives? (b) At what dilution do the convalescent sera reach 50 % neutralisation of Omicron? (c) Which cohort keeps the most neutralising activity against Omicron, and by what factor? (d) The slides plot log10 F on a 0-5 axis: where do these two cohorts sit, and how does that compare with the printed 4.4x (vaccinated) and 30.5x (Delta-convalescent) values?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) F = 640/40 = 16; only 1/16 = 6.25 % of the wild-type neutralising activity survives, so Omicron needs 16 times as much serum, i.e. 16 times as much neutralising antibody. (b) d_Omicron = 3 000/20 = 150, a dilution of 1:150. (c) The vaccinated cohort keeps the more activity: 1/16 = 6.25 % against 1/20 = 5 %, a ratio 20/16 = 1.25-fold more neutralising activity. (d) log10 16 = 1.20 and log10 20 = 1.30, both in the low 0-1.5 band where the slides place the Omicron samples; the printed values give log10 4.4 = 0.64 and log10 30.5 = 1.48, the same band.",
+      "solutionSteps": [
+        {
+          "text": "Read each endpoint as the dilution denominator d.",
+          "math": "d_{\\mathrm{WT}} = 640,\\quad d_{\\mathrm{Omicron}} = 40"
+        },
+        {
+          "text": "Divide the denominators: an escaped variant needs the serum less diluted, so d_variant is smaller and F > 1.",
+          "math": "F = \\frac{d_{\\mathrm{WT}}}{d_{\\mathrm{Omicron}}} = \\frac{640}{40} = 16"
+        },
+        {
+          "text": "Turn F into residual activity: the surviving neutralising fraction is 1/F.",
+          "math": "\\frac{1}{F} = \\frac{1}{16} = 0.0625 = 6.25\\%"
+        },
+        {
+          "text": "Invert the relation for the convalescent cohort, whose F = 20 is given.",
+          "math": "d_{\\mathrm{Omicron}} = \\frac{d_{\\mathrm{WT}}}{F} = \\frac{3000}{20} = 150 \\Rightarrow 1{:}150"
+        },
+        {
+          "text": "Compare cohorts by residual activity, i.e. by the inverse of each shift, not by F itself.",
+          "math": "\\frac{1/16}{1/20} = \\frac{20}{16} = 1.25"
+        },
+        {
+          "text": "Place both shifts on the log10 axis the slides plot and benchmark against the printed values.",
+          "math": "\\log_{10} 16 = 1.20;\\quad \\log_{10} 20 = 1.30;\\quad \\log_{10} 4.4 = 0.64;\\quad \\log_{10} 30.5 = 1.48"
+        }
+      ],
+      "note": "Trap: inverting the fold shift - for an escaped variant F = d_WT/d_variant > 1 because the serum must be used LESS diluted (1:40, not 1:640). Never mix dilution ratios with concentration ratios in one quotient.",
+      "topicIds": [
+        "viruses"
+      ],
+      "formulaIds": [
+        "bio4-f-viruses-ec50-fold-shift"
+      ]
+    },
+    {
+      "id": "bio4-q-viruses-3",
+      "question": "Three genomes are sequenced: (i) a small ssDNA virus with 10 protein-coding genes in 15 000 bp; (ii) a large dsDNA bacteriophage with 25 protein-coding genes in 60 000 bp; (iii) a giant Mimivirus-like virus with 950 protein-coding genes in 2 600 000 bp. Use 1 bp = 3.4 x 10^-10 m and a mean coding-sequence length of 1 200 bp. On the slide's plot, free-living bacteria run from about 650 genes at 0.55 Mb to 10 000 genes at 10 Mb. (a) Give the genome length in metres and the coding-gene density (genes per Mb) of the three viruses and of the bacterial low end, and comment on what the densities say. (b) The phage genome is 45 000 bp longer than the ssDNA virus genome but carries only 15 more genes: how much of that extra length is new coding sequence, how much non-coding DNA, and what does that explain about the horizontal green streaks on the plot? (c) Explain why the viral band sits at 10^0-10^1 genes while bacteria sit at 10^3-10^4, and why Mimivirus breaks the viral pattern.",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "(a) 5.1 x 10^-6 m, 2.04 x 10^-5 m and 8.84 x 10^-4 m (0.88 mm); densities 667, 417 and 365 coding genes per Mb, against 650/0.55 = 1 182 genes per Mb for the bacterial low end. The densities are within about a factor of three of each other, so viruses are not packed less efficiently than bacteria: what separates them is the total gene count, because a virus encodes only what the host cannot supply. (b) The 45 000 extra bp contain 15 x 1 200 = 18 000 bp of new coding sequence and 27 000 bp of non-coding DNA (the phage is 50 % non-coding at this coding length, the ssDNA virus 20 %); the horizontal streaks are therefore genomes that lengthened without gaining genes, the extra length being non-coding DNA. (c) Viruses need no ribosomes, energy metabolism, membrane synthesis or DNA repair, so they encode only genome replication, capsid and entry: 10^0-10^1 genes. Bacteria must encode all of that themselves, hence 600-10 000 genes. Mimivirus carries much of its own translation machinery, so it reaches about 1 000 genes and 3-3.5 Mb, above the viral band and outside the bacterial cloud.",
+      "solutionSteps": [
+        {
+          "text": "Convert each genome to metres, counting the duplex once.",
+          "math": "L_X = 15000 \\times 3.4 \\times 10^{-10}\\ \\mathrm{m} = 5.1 \\times 10^{-6}\\ \\mathrm{m};\\quad L_Y = 60000 \\times 3.4 \\times 10^{-10}\\ \\mathrm{m} = 2.04 \\times 10^{-5}\\ \\mathrm{m};\\quad L_G = 2.6 \\times 10^{6}\\ \\times 3.4 \\times 10^{-10}\\ \\mathrm{m} = 8.84 \\times 10^{-4}\\ \\mathrm{m}"
+        },
+        {
+          "text": "Divide coding genes by genome length; 1 Mb of DNA is 3.4 x 10^-4 m, not 10^-6 m.",
+          "math": "\\rho_{\\mathrm{Mb}} = \\frac{N_{\\mathrm{genes}}}{L}\\times 3.4 \\times 10^{-4}\\ \\mathrm{m/Mb} \\Rightarrow 667,\\; 417,\\; 365;\\quad \\frac{650}{0.55} = 1182\\ \\mathrm{gene/Mb}"
+        },
+        {
+          "text": "Compare the densities with the bacterial value before reading anything into them.",
+          "math": "\\frac{1182}{667} = 1.77,\\quad \\frac{1182}{365} = 3.24"
+        },
+        {
+          "text": "Spend the extra length on coding sequence at 1 200 bp per gene and see what is left over.",
+          "math": "25 \\times 1200 = 30\\,000\\ \\mathrm{bp}\\ \\text{coding};\\quad 60000 - 30000 = 30\\,000\\ \\mathrm{bp}\\ \\text{non-coding};\\quad 45\\,000 = 18\\,000\\ \\text{coding} + 27\\,000\\ \\text{non-coding}"
+        },
+        {
+          "text": "Test what the giant virus's length could hold at the smallest virus's density.",
+          "math": "2.6\\ \\mathrm{Mb} \\times 667\\ \\mathrm{gene/Mb} = 1733\\ \\mathrm{genes} > 950"
+        }
+      ],
+      "note": "Trap: counting both strands of the duplex (doubles base pairs but not genome length), reading the horizontal streaks as extra genes - they are extra non-coding DNA - and assuming viruses must be far less gene-dense than bacteria. Density is similar; the difference is total gene count and what the host lends.",
+      "topicIds": [
+        "viruses"
+      ],
+      "formulaIds": [
+        "bio4-f-viruses-genome-economy"
+      ]
+    },
+    {
+      "id": "bio4-q-viruses-4",
+      "question": "(a) Contrast the lytic and lysogenic cycles of a temperate phage and name the trigger that switches a lysogenic cell back to the lytic route. (b) T4 expresses early genes then late genes; explain why that order is forced. (c) Walk the HIV cycle from virion entry to budding of new particles, marking each step HOST or VIRAL, and explain why only integrated DNA is inherited with the host genome. (d) The BA.1 spike map carries 26 legible substitutions, more than 20 clustered in the RBD/RBM, the rest isolated on NTD, S1/S2 junction, S2 and the stalk. Five of six neutralising monoclonal antibodies (S2M11, ab8, ab1, 4-8, 4A6) fall from 100 % neutralisation of wild type to about 0 % against Omicron, while S309 stays at about 100 %. Explain structurally why Omicron escapes most antibodies yet still binds ACE2 and stays infectious, and what the data imply about S309's binding site; the same escape is quantified as fold shifts in EC50 of 4.4x (vaccinated sera) and 30.5x (Delta-convalescent sera) against Omicron.",
+      "type": "Explanation",
+      "difficulty": "hard",
+      "answer": "(a) Lytic: the injected DNA takes over the host, the host chromosome is digested and its nucleotides recycled, phage DNA is replicated and phage proteins made, virions assembled, the cell lyses and new phages are released. Lysogenic: the injected DNA integrates into the host chromosome as a prophage and is copied with the host at every division, so the virus is inherited like a gene and spreads silently; host stress or DNA damage (SOS response) makes the prophage excise and switch to lytic. (b) Early genes are made first because they supply what the late genes need: an early T4 RNA polymerase to read the late promoters, an early DNA polymerase to copy the genome, and nucleases that digest and recycle the host chromosome; late structural proteins (capsid, tail, base plate, fibres, lysis enzyme) cannot be made until that rebuilt transcription/translation machinery exists - a forced cascade. (c) FUSION of the enveloped virion with the target-cell membrane (VIRAL envelope protein); REVERSE TRANSCRIPTION of the RNA into dsDNA in the nucleus (VIRAL enzyme - the host has no RNA->DNA enzyme); INTEGRATION as a provirus (VIRAL integrase); TRANSCRIPTION of the provirus by HOST RNA polymerase; TRANSLATION of viral mRNAs by HOST ribosomes; ASSEMBLY and BUDDING of new particles. Only the integrated proviral DNA is copied with the host chromosome and passed to daughter cells; cytoplasmic RNA is not inherited, so reverse transcription plus integration is what makes the infection permanent. (d) Most neutralising antibodies bind the RBM, the same spike face that engages human ACE2, so the >20 substitutions clustered in the RBD/RBM can abolish antibody recognition while leaving receptor binding and infectivity intact - neutralisation and affinity are separable, and escape is decided by where the substitutions sit, not how many there are (26 legible overall, but only the RBD/RBM cluster matters). S309 survives because its epitope lies outside the substituted RBM face, on a conserved part of the spike, so it still neutralises Omicron at about 100 %. Quantitatively, F = 30.5 versus 4.4: Omicron needs 30.5 times as much Delta-convalescent serum but only 4.4 times as much vaccinated serum.",
+      "solutionSteps": [
+        {
+          "text": "Set the two phage routes against each other and name the switch signal.",
+          "math": "\\text{lytic:}\\ \\mathrm{DNA} \\to \\mathrm{replicate} \\to \\mathrm{assemble} \\to \\mathrm{lyse} \\to \\mathrm{release};\\quad \\text{lysogenic:}\\ \\mathrm{DNA} \\to \\mathrm{prophage} \\to \\mathrm{copied\\ with\\ host} \\xrightarrow{\\text{stress/DNA damage}} \\text{lytic}"
+        },
+        {
+          "text": "Explain the forced order of the two T4 gene waves: early genes make the polymerase that reads the late promoters.",
+          "math": "\\text{early: RNA pol, DNA pol, nucleases};\\quad \\text{late: capsid, tail, base plate, fibres, lysozyme}"
+        },
+        {
+          "text": "Mark the HIV steps host or viral; the host supplies only DNA->RNA and RNA->protein.",
+          "math": "\\mathrm{RNA}\\xrightarrow{\\mathrm{RT}\\ (\\text{viral})}\\mathrm{dsDNA}\\xrightarrow{\\mathrm{integrase}\\ (\\text{viral})}\\mathrm{provirus}\\xrightarrow{\\text{host RNA pol}}\\mathrm{RNA}\\xrightarrow{\\text{host ribosome}}\\mathrm{protein}"
+        },
+        {
+          "text": "Connect the structural clustering to the antibody data: the antibodies' epitope is the receptor's own binding face, so escape does not have to cost affinity.",
+          "math": "\\text{RBM}\\ \\equiv\\ \\text{ACE2-binding face};\\quad 26\\ \\mathrm{substitutions},\\ >20\\ \\mathrm{in\\ RBD/RBM}"
+        },
+        {
+          "text": "Read the quantitative escape and rank the cohorts by residual activity (inverse of the shift).",
+          "math": "\\frac{1}{4.4} = 23\\% \\quad\\mathrm{vs}\\quad \\frac{1}{30.5} = 3.3\\%;\\quad \\frac{30.5}{4.4} = 6.9"
+        }
+      ],
+      "note": "Trap: reading the 10 numbered callouts on the phage life-cycle slide as a sequence (the numbering is not the cycle order: lysogenic 4->5->6, lytic 9->10->8->7), and reading Omicron escape as 'more mutations' - it is where they sit. Exam skill: label every step of a viral cycle HOST or VIRAL.",
+      "topicIds": [
+        "viruses"
+      ],
+      "formulaIds": [
+        "bio4-f-viruses-ec50-fold-shift"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "formulas": [
+    {
+      "id": "bio2-f-pcr-sequencing-amplification",
+      "name": "PCR exponential amplification",
+      "priority": "high",
+      "latex": "N_n = N_0\\,(1+E)^n, \\qquad N_n \\approx N_0\\,2^{n} \\text{ for } E = 1",
+      "summary": "Computes how many copies of the target amplicon are present after n PCR cycles, starting from N_0 target duplexes at per-cycle efficiency E.",
+      "variables": [
+        {"symbol": "N_n", "name": "Amplicon copies after n cycles", "unit": "molecules", "description": "Number of target duplexes in the tube once n cycles are finished; this is the quantity the reaction is designed to make large."},
+        {"symbol": "N_0", "name": "Starting template copies", "unit": "molecules", "description": "Number of target duplexes present at cycle 0; one starting duplex gives the 2^n count."},
+        {"symbol": "E", "name": "PCR efficiency per cycle", "unit": "1", "description": "Fraction of the molecules present at the start of a cycle that get copied; E = 1 is ideal and real reactions run below it."},
+        {"symbol": "1", "name": "Unity term in (1+E)", "unit": "1", "description": "The parent duplex that survives the cycle (the 1), to which E new copies are added, so each cycle multiplies the count by (1+E)."},
+        {"symbol": "2", "name": "Ideal doubling factor per cycle", "unit": "1", "description": "At E = 1 every molecule present is copied once per cycle, so the count doubles: 1, 2, 4, 8."},
+        {"symbol": "n", "name": "Number of PCR cycles", "unit": "1", "description": "One cycle is denature, anneal, extend; the copy count is multiplied by (1+E) in each."}
+      ],
+      "whenToUse": "Any exam question asking how many copies of a target you get after n cycles, or why the number doubles each cycle (exam Q5).",
+      "recognise": ["how many copies of the target after n cycles", "exponential amplification", "why does the count double every cycle", "2^n", "copies after 30 cycles"],
+      "rearrangements": [
+        {"for": "n", "latex": "n = \\frac{\\ln\\left(N_n / N_0\\right)}{\\ln\\left(1+E\\right)}", "note": "Cycles needed to go from N_0 to N_n copies; at E = 1 this is n = log_2(N_n/N_0)."},
+        {"for": "N_0", "latex": "N_0 = \\frac{N_n}{(1+E)^n}", "note": "How many starting template copies are needed to end with N_n molecules after n cycles."},
+        {"for": "E", "latex": "E = \\left(\\frac{N_n}{N_0}\\right)^{1/n} - 1", "note": "The per-cycle efficiency implied by a measured copy number (qPCR-style back-calculation)."}
+      ],
+      "assumptions": [
+        "Every cycle runs to completion, so all molecules present at the start of a cycle are copied.",
+        "Efficiency E is the same in every cycle and does not decay as primers and dNTPs are used up (before the plateau).",
+        "Both primer sites are present, so the amplified product is only the stretch between the two primers, not the whole genome.",
+        "The template is double-stranded at cycle 0, so every molecule can act as a template straight away."
+      ],
+      "workedExample": {
+        "question": "A diagnostic PCR starts from 1 target duplex and runs 30 cycles with a polymerase that copies every template in every cycle (E = 1). How many copies of the amplicon are in the tube at the end?",
+        "steps": [
+          "Every cycle copies every molecule present, so the count doubles: 1, 2, 4, 8, ...",
+          "After n cycles the count is N_n = N_0 * 2^n, so N_30 = 1 * 2^30.",
+          "2^30 = 1024 * 1024 * 1024 = 1 073 741 824, i.e. 1.07 * 10^9 copies.",
+          "Cross-check against the slide: the ideal figure quoted for 30 cycles is 1.07 * 10^9 copies."
+        ],
+        "answer": "1.07 * 10^9 amplicon molecules (1 073 741 824 copies)"
+      },
+      "commonMistakes": [
+        "Reading 2^n as the number of cycles or of bases: it is the number of amplicon molecules.",
+        "Assuming the ideal 2^n holds in a real tube: at 90 % efficiency 30 cycles give 1.9^30 = 2.3 * 10^8 copies, about 5-fold fewer than 1.07 * 10^9, and the curve plateaus once primers and dNTPs run out.",
+        "Claiming PCR copies the whole genome: it copies only the region between the two primers, and only if both primer sites are present.",
+        "Forgetting that only the target between the primers doubles, so the count is amplicon copies and not genome copies."
+      ],
+      "topicIds": ["pcr-sequencing"]
+    },
+    {
+      "id": "bio2-f-pcr-sequencing-cycles-for-target",
+      "name": "PCR cycles needed to reach a target copy number",
+      "priority": "medium",
+      "latex": "n = \\frac{\\ln\\left(N_t / N_0\\right)}{\\ln\\left(1+E\\right)} = \\frac{\\log_{10}\\left(N_t / N_0\\right)}{\\log_{10}\\left(1+E\\right)}",
+      "summary": "Gives the number of PCR cycles needed to amplify a target from N_0 starting copies up to N_t copies at per-cycle efficiency E.",
+      "variables": [
+        {"symbol": "N_t", "name": "Target copy number", "unit": "molecules", "description": "Number of amplicon copies the reaction must reach, for example 10^6 copies for cloning or a detection threshold."},
+        {"symbol": "N_0", "name": "Starting template copies", "unit": "molecules", "description": "Number of target duplexes present at cycle 0 in the reaction tube."},
+        {"symbol": "E", "name": "PCR efficiency per cycle", "unit": "1", "description": "Fraction of the molecules present at the start of a cycle that get copied; E = 1 is ideal, real PCR typically runs at 0.9."},
+        {"symbol": "1", "name": "Unity term in (1+E)", "unit": "1", "description": "The parent duplex that survives the cycle (the 1), to which E new copies are added, so each cycle multiplies the count by (1+E)."},
+        {"symbol": "10", "name": "Base of the decimal logarithm", "unit": "1", "description": "The log base cancels in the ratio, so ln and log10 give exactly the same number of cycles."},
+        {"symbol": "n", "name": "Number of cycles required", "unit": "1", "description": "Whole denature, anneal, extend cycles; a fraction of a cycle cannot be run, so the result is rounded up."}
+      ],
+      "whenToUse": "When the question gives a desired copy number or a detection threshold and asks how many cycles to run, or asks how much starting template is needed.",
+      "recognise": ["how many cycles are needed", "how many cycles to get 10^6 copies", "threshold cycle or detection limit", "how much template do I have to add", "what efficiency did this PCR run at"],
+      "rearrangements": [
+        {"for": "N_t", "latex": "N_t = N_0\\,(1+E)^n", "note": "The copy number actually present after n cycles; use it to check that the target was reached."},
+        {"for": "N_0", "latex": "N_0 = \\frac{N_t}{(1+E)^n}", "note": "Starting template copies needed to hit the target within a fixed number of cycles, i.e. how much sample to add."},
+        {"for": "E", "latex": "E = \\left(\\frac{N_t}{N_0}\\right)^{1/n} - 1", "note": "The per-cycle efficiency implied by an observed copy number, as back-calculated from a qPCR standard curve."}
+      ],
+      "assumptions": [
+        "Efficiency is constant over all cycles and the reaction is not limited by primers, dNTPs or polymerase before the target is reached.",
+        "Only the amplicon between the two primers is counted, and both primer sites are present in the template.",
+        "The count must be a whole number of cycles, so the calculated value is rounded up.",
+        "Growth is exponential from the first cycle, i.e. there is no significant lag phase."
+      ],
+      "workedExample": {
+        "question": "A cloning PCR must give at least 10^6 copies of a target fragment. The template is present at 10 copies in the reaction and the polymerase runs at 90 % efficiency (E = 0.9). How many cycles are needed?",
+        "steps": [
+          "Set the amplification formula equal to the target: N_t = N_0 (1+E)^n gives 10^6 = 10 * 1.9^n.",
+          "Divide by N_0 = 10: 1.9^n = 10^6 / 10 = 10^5 = 100 000.",
+          "Take logarithms: n = ln(10^5) / ln(1.9) = 11.5129 / 0.64185 = 17.94.",
+          "Round up to a whole cycle: n = 18 cycles.",
+          "Check: 10 * 1.9^18 = 10 * 1.041 * 10^5 = 1.04 * 10^6 copies, while 17 cycles would give only 10 * 5.48 * 10^4 = 5.5 * 10^5 copies."
+        ],
+        "answer": "18 cycles (17.94 calculated), giving about 1.04 * 10^6 copies"
+      },
+      "commonMistakes": [
+        "Rounding down to 17 cycles: the requirement is at least 10^6 copies, and 17 cycles fall short.",
+        "Taking the log of N_t alone instead of the ratio N_t/N_0, which counts cycles from a single molecule (log2(10^6) is about 20) rather than from the template actually present.",
+        "Mixing log bases, e.g. ln(N_t/N_0) divided by log10(1+E); both logarithms must have the same base.",
+        "Ignoring efficiency: at E = 1 the same target needs log2(10^5) = 16.6, i.e. 17 cycles, so a lower efficiency adds cycles here and much more in long runs."
+      ],
+      "topicIds": ["pcr-sequencing"]
+    }
+  ]
+}

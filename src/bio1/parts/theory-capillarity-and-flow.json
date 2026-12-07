@@ -1,0 +1,104 @@
+{
+  "theory": [
+    {
+      "topicId": "capillarity-and-flow",
+      "title": "Capillarity and pressure-driven flow",
+      "blocks": [
+        {
+          "type": "p",
+          "html": "Life is a non-equilibrium state, so matter, energy and information must keep moving. Diffusion (previous page) is the slow, thermal way; over mm–m you need bulk flow, which biology gets from capillarity (surface tension) and pressure-driven flow (a pressure difference), with molecular motors coming later. The class poll ranks the three by speed."
+        },
+        {
+          "type": "p",
+          "html": "Water wets glass and xylem (adhesion beats cohesion), so the meniscus is concave. Surface tension \\(\\gamma\\) acting along the contact line pulls it up, with vertical component \\(2\\pi r_0\\gamma\\cos\\theta\\); the column stops when that balances the weight of the liquid lifted, ρgπr₀²h. Cancelling πr₀ gives Jurin's law: the rise does not depend on how much liquid is present, and it doubles when the radius halves."
+        },
+        {
+          "type": "equation",
+          "latex": "h = \\frac{2\\gamma\\cos\\theta}{\\rho\\, g\\, r_0}",
+          "caption": "Jurin's law (slide 66; exercise 4a): capillary-rise height h in a tube of radius r₀, with γ the surface tension, θ the contact angle, ρ the density and g the gravitational acceleration."
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox='0 0 300 140' width='100%' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Three capillaries of different diameter in a vessel of water; the narrowest holds the highest column'><rect x='20' y='72' width='260' height='56' fill='#d6ecfa' stroke='#5c7185' stroke-width='1.5'/><g fill='#d6ecfa' stroke='#5c7185' stroke-width='1.5'><rect x='45' y='14' width='14' height='114'/><rect x='139' y='38' width='26' height='90'/><rect x='223' y='54' width='44' height='74'/></g><g fill='#7fbde4'><rect x='47' y='16' width='10' height='112'/><rect x='141' y='40' width='22' height='88'/><rect x='225' y='56' width='40' height='72'/></g><text x='26' y='68' font-size='12' fill='#123'>H₂O</text></svg>",
+          "caption": "Slide 66: three capillaries of different diameter in a vessel of water (H₂O); the narrowest holds the highest column — the 1/r₀ law made visible."
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox='0 0 300 172' width='100%' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Water height against capillary diameter: a dark blue curve falling from about 14 millimetres at 2 to 3 millimetres diameter to about 1 millimetre at 16 millimetres'><path d='M45 20V145H285' fill='none' stroke='#5c7185' stroke-width='1.5'/><g stroke='#9aa7b4'><path d='M45 109h5M45 74h5M45 38h5M45 20h5M105 145v-5M165 145v-5M225 145v-5M285 145v-5'/></g><g font-size='10' fill='#333'><text x='41' y='159'>0</text><text x='161' y='159'>8</text><text x='278' y='159'>16</text><text x='20' y='148'>0</text><text x='16' y='77'>8</text><text x='10' y='23'>14</text><text x='95' y='168' font-size='11'>Capillary Diameter (mm)</text><text x='4' y='14' font-size='11'>Water Height (mm)</text></g><path d='M82 20C95 58 108 80 130 98S190 122 285 136' fill='none' stroke='#1f5fa8' stroke-width='2.5'/><path d='M45 45C60 35 75 26 86 16' fill='none' stroke='#b9c6d4' stroke-width='2.5'/></svg>",
+          "caption": "Slide 66's graph: x-axis 'Capillary Diameter (mm)' 0–16, y-axis 'Water Height (mm)' 0–14, ticked every 2 mm. The dark blue curve starts near 14 mm at a diameter of roughly 2–3 mm and decays asymptotically towards ~1 mm at 16 mm; the pale curve leaves the top of the plot at roughly 2–3 mm. The legend text is too small to read, so the two series cannot be named."
+        },
+        {
+          "type": "details",
+          "title": "Exercise 4a: how thin would the tree's capillaries have to be?",
+          "html": "Coastal redwoods grow to well over 100 m, and what limits them is getting water to the top. Jurin's law with θ = 0 (so cosθ = 1), γ = 0.073 N/m, ρ = 1000 kg/m³ and g = 9.81 m/s² asks which radius would lift water 100 m: r₀ = 2γ/(ρgh) = 0.146/(1000 × 9.81 × 100) = 1.5 × 10⁻⁷ m ≈ 0.15 µm, a diameter of ~0.3 µm. The xylem channels are a few micrometres wide (r ≈ 1–2 µm), and even a 1 µm-radius tube lifts water only ~15 m. Capillarity alone is two orders of magnitude short and would need a tube ten times narrower than the xylem itself. The remaining work is done by transpiration pull — evaporation at the leaves generating negative pressure that pulls a continuous column up by cohesion-tension — with root pressure and osmotic pressure in the xylem helping. That is the answer to discussion question 4b."
+        },
+        {
+          "type": "p",
+          "html": "When rapid transport over large distances is needed, pressure-driven flow is the method of choice, and the heart muscle supplies the pressure. The wall holds the fluid still (no slip) while the middle moves fastest — the parabolic profile of laminar Poiseuille flow. Balancing viscous drag against the pressure gradient fixes that profile at each radius; integrating it across the cross-section is what puts the 1/8 and the 128 into the flow-rate formula."
+        },
+        {
+          "type": "equation",
+          "latex": "Q = \\frac{\\pi\\,\\Delta p\\, d^{4}}{128\\,\\eta\\, l}",
+          "caption": "Hagen–Poiseuille flow rate (slide 68): Q is the volume flow rate, Δp the pressure difference along a tube of diameter d and length l, and η the dynamic viscosity."
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox='0 0 300 172' width='100%' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Tube with a parabolic velocity profile: arrows longest on the axis and shortest at the wall, P1 and P2 at the ends and Q along the axis'><rect x='30' y='42' width='240' height='106' rx='53' fill='#f3f6fb' stroke='#5c7185' stroke-width='1.5'/><g stroke='#2d7fb8' stroke-width='3' stroke-linecap='round'><path d='M45 56h14M45 73h30M45 95h56M45 117h30M45 134h14'/></g><g fill='#2d7fb8'><path d='M59 56l-7-4v8zM75 73l-7-4v8zM101 95l-7-4v8zM75 117l-7-4v8zM59 134l-7-4v8z'/></g><g font-size='12' fill='#123'><text x='28' y='34'>P₁</text><text x='252' y='34'>P₂</text><text x='248' y='56'>η</text><text x='106' y='90' fill='#c0392b'>Q</text><text x='144' y='170'>L</text></g><path d='M30 158h240' stroke='#5c7185' stroke-width='1'/></svg>",
+          "caption": "Slide 68's Hagen–Poiseuille figure: a tube of length L carrying the parabolic velocity profile (arrows longest on the axis, shortest at the wall), with P₁ and P₂ across the tube and the bulk flow Q along the axis."
+        },
+        {
+          "type": "p",
+          "html": "The fourth power is the engineering point: at fixed Δp, halving the diameter cuts the flow sixteenfold, halving the length doubles it, doubling the viscosity halves it. That is why the circulation is a branching tree and not one big pipe — one aorta cannot push enough volume through a single tube, but it can split into millions of parallel capillaries whose combined cross-section is far larger, while each short branch loses only a little pressure."
+        },
+        {
+          "type": "table",
+          "head": ["Blood vessel", "Inner radius (mm)", "Right-hand column of the slide table"],
+          "rows": [
+            ["Aorta", "10", "3000"],
+            ["Artery", "4", "500"],
+            ["Vein", "3–4", "1000"],
+            ["Main artery branches", "3–4", "150"],
+            ["Terminal arterioles", "1–2", "60"],
+            ["Terminal venules", "2–3", "150"],
+            ["Veins", "1–2", "0.7"],
+            ["Venules", "0.5–1", "0.7"],
+            ["Capillaries", "0.022", "0.01"]
+          ],
+          "caption": "Slide 68's vessel table. The third column is headed 'Regnolds Number' but is not legible; these are the adjacent numbers, which fall by about five orders of magnitude from aorta (3000) to capillary (0.01)."
+        },
+        {
+          "type": "equation",
+          "latex": "Re = \\frac{\\rho\\, u\\, L}{\\eta}",
+          "caption": "Reynolds number (slide 67): inertial forces over viscous forces, with ρ the density, u the flow speed, L the characteristic length scale and η the dynamic viscosity."
+        },
+        {
+          "type": "p",
+          "html": "Slide 67's three regimes, drawn as flow past a sphere: Re ≪ 10 — smooth streamlines hugging the sphere, no wake, laminar, mixing happens only through diffusion and is inefficient over large length scales; Re > 10–1000 — the streamlines separate into a train of alternating vortices that do mix material; Re 400–20,000 — a wide chaotic wake, turbulent flow with periodic eddy shedding. The body is a Reynolds gradient: the vessel table puts the aorta at 3000 and the capillary at 0.01, so the aorta is inertia-dominated (Poiseuille's laminar law does not strictly apply there) while every capillary is far below 10. The slide's key message: 'Flow in living systems is often governed by low Reynolds numbers – laminar flow'. At low Re a swimmer cannot coast — the Stokes drag F = 6πηRu must be paid for continuously — hence the fish-versus-bacterium and swim-or-wait exercises."
+        },
+        {
+          "type": "details",
+          "title": "Exercise 5: blood flow in a 5 µm capillary",
+          "html": "Given d = 5 µm, a pressure drop of about 3000 Pa per cm (so L = 10⁻² m) and η = 10⁻³ Pa·s: Q = π Δp d⁴/(128 η l) = π × 3000 × (5 × 10⁻⁶)⁴/(128 × 10⁻³ × 10⁻²) = 4.6 × 10⁻¹⁵ m³/s. With A = π(d/2)² = 1.96 × 10⁻¹¹ m² the mean speed is v = Q/A = 2.3 × 10⁻⁴ m/s = 0.23 mm/s, against a measured 0.5 mm/s — a factor of about two. The gap is the discussion part of the question: blood is a suspension of cells, not water, and its viscosity is several times higher than water's, which would push the prediction lower still; but in small vessels the cells migrate towards the axis and leave a cell-free layer at the wall (the Fahraeus–Lindqvist effect), so the effective viscosity falls. Capillaries are also not rigid straight tubes, and Δp is not constant along them."
+        },
+        {
+          "type": "note",
+          "title": "Classic errors",
+          "variant": "mistake",
+          "html": "<b>Radius versus diameter.</b> Jurin's law takes the radius r₀, Poiseuille takes the diameter d, and the d⁴ makes that distinction expensive. <b>The printed velocity formula.</b> The exercise sheet gives v = Δp·d/(32 η L), but Δp·d/(ηL) has units of 1/s, a rate, not a velocity; dividing Q by A = π(d/2)² gives the consistent form v = Δp·d²/(32 η L). <b>Poiseuille in the aorta.</b> It is a laminar law, and the slide's own table puts the aorta at 3000. <b>Capillarity without wetting.</b> If θ > 90° then cosθ < 0 and the liquid is pushed down, not up."
+        },
+        {
+          "type": "note",
+          "title": "What the examiner asks",
+          "variant": "exam",
+          "html": "(i) The capillary radius needed to lift water 100 m, and why that is too small for a tree (exercise 4a and 4b). (ii) The mean blood speed in a 5 µm capillary and the comparison with the measured 0.5 mm/s (exercise 5). (iii) The d⁴ effect: at fixed Δp, what happens to Q when the radius halves, and why that dictates the shape of the vessel tree. (iv) The speed ranking polled in class over mm–cm scales: diffusion, pressure-driven flow, molecular motors. The slides' poll was never populated (all three options read 0%), so argue it from the physics: diffusion is slowest, since t ∝ x²/D and 1 mm takes ~10³ s; a self-propelled swimmer or motor at ~30 µm/s covers 1 mm in ~30 s; pressure-driven flow covers 1 mm in ~2 s at the 0.5 mm/s measured in a capillary. Ranking: diffusion, then molecular motors, then pressure-driven flow. The slide's own key message: 'Pressure driven flow is necessary to supply complex large organs with nutrients and oxygen at a high enough rate to perform rapid movement etc.'"
+        },
+        {
+          "type": "note",
+          "title": "The one-line version",
+          "variant": "key",
+          "html": "Surface tension lifts a column by h = 2γcosθ/(ρ g r₀), which falls as 1/r₀ and so only works over microns; a pressure difference drives Q = π Δp d⁴/(128 η l), which rises steeply with diameter and is the only way to feed an organ over centimetres to metres; the Reynolds number decides whether that flow is laminar (capillaries, 0.01) or turbulence-dominated (aorta, 3000)."
+        }
+      ]
+    }
+  ]
+}

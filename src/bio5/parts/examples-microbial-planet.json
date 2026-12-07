@@ -1,0 +1,146 @@
+{
+  "examples": [
+    {
+      "id": "bio5-e-microbial-planet-1",
+      "category": "Diversity index: richness, evenness and Shannon H",
+      "title": "Two soil cores, one census, different diversity",
+      "difficulty": "medium",
+      "prompt": "A DNA-based survey of two soil cores counts 10 000 cells in each. Core A (undisturbed): 4 000, 3 000, 2 000 and 1 000 cells in 4 taxa. Core B (rewetted): 4 600, 2 000, 2 000, 1 000 and 400 cells in 5 taxa. (a) Compute the Shannon index H of each core. (b) Compute Pielou's evenness E = H / ln S for each core. (c) Which core is more diverse, and does that also settle which core is more even?",
+      "given": [
+        "Core A: 10 000 cells, 4 taxa: 4 000, 3 000, 2 000, 1 000 cells",
+        "Core B: 10 000 cells, 5 taxa: 4 600, 2 000, 2 000, 1 000, 400 cells",
+        "H = -sum(p_i ln p_i) with p_i = n_i / N; E = H / ln S"
+      ],
+      "recognise": "Cell counts per taxon plus 'how diverse is this community' is a Shannon index problem; the slide defines diversity as how many microbes are present and in what proportions.",
+      "concepts": [
+        "H combines richness S and evenness p_i in one number",
+        "Only dimensionless proportions enter the sum",
+        "H_max = ln S bounds H; E = H/ln S measures evenness"
+      ],
+      "steps": [
+        {"text": "Convert counts to fractions of each core's 10 000 cells; the proportions must sum to 1.", "math": "p_A = (0.40,\\ 0.30,\\ 0.20,\\ 0.10),\\quad \\sum p_A = 1.00"},
+        {"text": "Same for core B, which has one extra taxon.", "math": "p_B = (0.46,\\ 0.20,\\ 0.20,\\ 0.10,\\ 0.04),\\quad \\sum p_B = 1.00"},
+        {"text": "Apply the Shannon sum to core A with the natural logarithm.", "math": "H_A = -(0.40\\ln 0.40 + 0.30\\ln 0.30 + 0.20\\ln 0.20 + 0.10\\ln 0.10) = 0.3665+0.3612+0.3219+0.2303 = 1.2799"},
+        {"text": "Apply it to core B; the two 2 000-cell taxa contribute twice.", "math": "H_B = -(0.46\\ln 0.46 + 2\\times 0.20\\ln 0.20 + 0.10\\ln 0.10 + 0.04\\ln 0.04) = 0.3572+0.6438+0.2303+0.1288 = 1.3600"},
+        {"text": "Find the maximum diversity each richness allows, then normalise H by it to get evenness.", "math": "H_{\\max,A} = \\ln 4 = 1.3863,\\quad H_{\\max,B} = \\ln 5 = 1.6094;\\quad E_A = \\frac{1.2799}{1.3863} = 0.923,\\quad E_B = \\frac{1.3600}{1.6094} = 0.845"},
+        {"text": "Compare: core B wins on diversity, core A on evenness, so the two rankings differ.", "math": "H_B - H_A = 1.3600 - 1.2799 = 0.0801 > 0,\\qquad E_A - E_B = 0.923 - 0.845 = 0.078 > 0"}
+      ],
+      "answer": "H_A = 1.28 and H_B = 1.36 (dimensionless); evenness E_A = 0.92 and E_B = 0.85. Core B is the more diverse core (H_B > H_A), but core A is the more even community (E_A > E_B).",
+      "units": "1 (dimensionless)",
+      "verification": [
+        "Bound check: H must not exceed ln S — 1.2799 ≤ 1.3863 and 1.3600 ≤ 1.6094; both proportion sets sum to 1.00.",
+        "Independent count route H = ln N - (1/N) sum(n_i ln n_i): core A gives 9.21034 - 79304.9/10000 = 1.27985; core B gives 9.21034 - 78503.5/10000 = 1.35999.",
+        "Sanity: a one-taxon community gives H = 0, and core B's H sits close to ln 5 because its five taxa are nearly balanced."
+      ],
+      "commonMistakes": [
+        "Plugging counts instead of proportions into the sum gives a meaningless, non-comparable number.",
+        "Using log10 instead of ln makes H too small by a factor 2.303 (core A would read 0.56).",
+        "Calling core B the more even community because it has more taxa; E_B = 0.845 < E_A = 0.923 since one taxon holds 46%.",
+        "Comparing H of samples with different richness without reporting S or E; a higher H can come from richer or from more even communities."
+      ],
+      "alternatives": [
+        "Rank by E instead of H when the question asks about evenness; this reverses the ranking.",
+        "Report an effective richness H' = e^H: 3.60 taxa for core A and 3.90 for core B."
+      ],
+      "topicIds": ["microbial-planet"],
+      "formulaIds": ["bio5-f-microbial-planet-shannon-diversity"]
+    },
+    {
+      "id": "bio5-e-microbial-planet-2",
+      "category": "Binary fission: population doublings and inoculum sizing",
+      "title": "Sizing an inoculum from a shake flask to a 200 L fermenter",
+      "difficulty": "medium",
+      "prompt": "A recombinant E. coli culture starts with N_0 = 4.0 x 10^5 cells and divides by binary fission (two daughters per division) with doubling time g = 40 min. (a) How many doublings are needed to reach the 'a billion cells become visible' threshold of 10^9 cells, and how many whole doublings must pass for the count to exceed 10^9? (b) How many cells are present after 8 doublings (320 min)? (c) A 200 L production fermenter must contain 10^13 cells at harvest after exactly 25 doublings. What inoculum size is needed?",
+      "given": [
+        "N_0 = 4.0 x 10^5 cells (shake flask)",
+        "Visibility threshold: 10^9 cells",
+        "Doubling time g = 40 min",
+        "Harvest target: 10^13 cells after 25 doublings (200 L fermenter)",
+        "Growth relation: N = N_0 * 2^n"
+      ],
+      "recognise": "'How many generations or doublings to reach 10^9 cells', or 'what inoculum do I need', is the binary-fission relation N = N_0 * 2^n with a base-2 logarithm.",
+      "concepts": [
+        "Each round doubles the whole population, so n counts population rounds",
+        "n = log2(N/N_0) needs a base-2 logarithm",
+        "Solved backwards: N_0 = N * 2^-n; n = t/g links doublings to time"
+      ],
+      "steps": [
+        {"text": "Invert the growth relation; the factor per generation is 2, so the logarithm must be base 2.", "math": "N = N_0 \\cdot 2^{n}\\quad\\Rightarrow\\quad n = \\log_2\\!\\left(\\frac{N}{N_0}\\right) = \\frac{\\ln(N/N_0)}{\\ln 2}"},
+        {"text": "Insert the inoculum and the 10^9-cell threshold.", "math": "n = \\log_2\\!\\left(\\frac{10^9}{4.0\\times 10^5}\\right) = \\log_2(2500) = \\frac{7.8240}{0.6931} = 11.29"},
+        {"text": "Only whole rounds exist, so check the cell count after 11 and after 12 doublings.", "math": "N(11) = 4.0\\times 10^5\\times 2^{11} = 8.192\\times 10^8 < 10^9;\\quad N(12) = 4.0\\times 10^5\\times 2^{12} = 1.6384\\times 10^9 > 10^9"},
+        {"text": "Part (b): after 8 doublings (8 x 40 min = 320 min) multiply the inoculum by 2^8.", "math": "N = 4.0\\times 10^5\\times 2^8 = 4.0\\times 10^5\\times 256 = 1.024\\times 10^8\\ \\text{cells}"},
+        {"text": "Part (c): isolate N_0 in the same relation and evaluate 2^25 as a number.", "math": "N_0 = N \\cdot 2^{-n} = 10^{13}\\times 2^{-25} = \\frac{10^{13}}{33\\,554\\,432} = 2.98\\times 10^5\\ \\text{cells}"},
+        {"text": "Check forwards: 25 doublings of that inoculum must reproduce the harvest target.", "math": "N = 2.98\\times 10^5\\times 2^{25} = 2.98\\times 10^5\\times 33\\,554\\,432 = 9.999\\times 10^{12} \\approx 1.00\\times 10^{13}\\ \\text{cells}"}
+      ],
+      "answer": "(a) 11.29 doublings, so 12 whole doublings to exceed 10^9 cells; (b) N = 1.024 x 10^8 cells after 320 min; (c) inoculum N_0 = 2.98 x 10^5 cells.",
+      "units": "cells (doublings are dimensionless)",
+      "verification": [
+        "Log-base cross-check: log2(2500) = log10(2500) x 3.32193 = 3.39794 x 3.32193 = 11.2877, the same as the natural-log route.",
+        "Time consistency: 8 x 40 min = 320 min for part (b), and 11.29 x 40 min = 452 min for part (a); 12 whole doublings = 480 min.",
+        "Back-substitution of (c): 2.98 x 10^5 x 2^25 = 9.999 x 10^12, the 10^13-cell target. Since 2^25 = 3.36 x 10^7, the culture still amplifies by about 7 orders of magnitude.",
+        "Order of magnitude: a 10^13-cell harvest needs an inoculum of order 3 x 10^5 cells, i.e. smaller than the 4 x 10^5-cell shake flask but with a longer run."
+      ],
+      "commonMistakes": [
+        "log10(2500) = 3.40 is not the generation count; the per-generation factor is 2, so n = log2(2500) = 11.29.",
+        "Stopping at 11.29 doublings: after 11 there are only 8.192 x 10^8 cells, so 12 whole doublings are needed to be above 10^9.",
+        "Counting only the founding cell's divisions; the population grows 2^11-fold, not 11-fold.",
+        "Inverting (c) the wrong way (N_0 = N x 2^25 gives 3.4 x 10^20 cells, bigger than the harvest itself)."
+      ],
+      "alternatives": [
+        "Use the exponential form N(t) = N_0 e^(mu t) with mu = 0.693/g = 0.01733 min^-1: 4.0 x 10^5 x e^(0.01733 x 320) = 1.024 x 10^8 for part (b).",
+        "Check (c) with logs: n = log2(10^13 / 2.98 x 10^5) = log2(3.356 x 10^7) = 25.0, confirming the inoculum."
+      ],
+      "topicIds": ["microbial-planet"],
+      "formulaIds": ["bio5-f-microbial-planet-binary-fission-doublings"]
+    },
+    {
+      "id": "bio5-e-microbial-planet-3",
+      "category": "Estimating richness without culturing: Chao1 and the plate count anomaly",
+      "title": "Chao1 richness of a marine sediment sample and the culturable fraction",
+      "difficulty": "medium",
+      "prompt": "A DNA-based survey of coastal marine sediment returns 850 distinct bacterial taxa; 310 of them are supported by a single read and 95 by exactly two reads. In parallel, 1.2 x 10^4 cells per mL of the same sediment form colonies on standard aerobic agar, while microscopy gives 6.0 x 10^5 cells per mL. (a) Estimate the total number of taxa with the Chao1 estimator. (b) What share of the estimated community did the survey miss, and what does that say about the rare tail? (c) By what factor do the plate counts underestimate the number of cells, and is that factor inside the quoted 10-100 fold range?",
+      "given": [
+        "S_obs = 850 taxa",
+        "f_1 = 310 taxa seen once; f_2 = 95 taxa seen twice",
+        "Plate count = 1.2 x 10^4 CFU per mL of sediment",
+        "Total by microscopy = 6.0 x 10^5 cells per mL",
+        "Chao1 estimator: S_Chao1 = S_obs + f_1^2/(2 f_2)"
+      ],
+      "recognise": "Observed richness plus counts of taxa seen once and twice, with 'how many taxa are really there', points to the Chao1 estimator; colony counts set against total counts is the great plate count anomaly.",
+      "concepts": [
+        "Observed richness undercounts, because rare taxa are missed",
+        "The correction f_1^2/(2 f_2) grows with the square of the singleton count",
+        "f_1 and f_2 count taxa, not cells or reads",
+        "Plating is a filter: one medium, temperature, pH and O2 level, so plates miss cells and bias proportions"
+      ],
+      "steps": [
+        {"text": "Compute the correction term; f_1 and f_2 are taxon counts, not cell counts.", "math": "\\frac{f_1^2}{2 f_2} = \\frac{310^2}{2\\times 95} = \\frac{96\\,100}{190} = 505.8"},
+        {"text": "Add the correction to the observed richness to estimate the total taxa.", "math": "S_{\\mathrm{Chao1}} = S_{\\mathrm{obs}} + \\frac{f_1^2}{2 f_2} = 850 + 505.8 = 1355.8 \\approx 1356\\ \\text{taxa}"},
+        {"text": "Express the undetected part as a fraction of the estimated total.", "math": "\\frac{S_{\\mathrm{Chao1}} - S_{\\mathrm{obs}}}{S_{\\mathrm{Chao1}}} = \\frac{505.8}{1355.8} = 0.373"},
+        {"text": "Benchmark against the module's KS-domain sediment (Chao 9 500-9 800): this sample is of the same order but less diverse.", "math": "\\frac{9\\,500}{1356} \\approx 7.0,\\qquad \\frac{9\\,800}{1356} \\approx 7.2"},
+        {"text": "Divide the total cell count by the colony count for the fold difference.", "math": "\\frac{6.0\\times 10^5\\ \\text{cells mL}^{-1}}{1.2\\times 10^4\\ \\text{CFU mL}^{-1}} = 50"},
+        {"text": "Locate the factor in the quoted band and note the culturable fraction.", "math": "10 < 50 < 100 \\;\\Rightarrow\\; \\text{factor inside the range},\\qquad \\text{culturable fraction} = \\frac{1}{50} = 2\\%"}
+      ],
+      "answer": "(a) S_Chao1 = 1356 taxa (about 506 more than the 850 observed); (b) about 37% of the estimated community was missed, so the rare tail is still unresolved; (c) plate counts underestimate the cell number by a factor of 50, inside the 10-100 fold range.",
+      "units": "1 (taxa; dimensionless counts and folds)",
+      "verification": [
+        "Sensitivity: cutting f_2 from 95 to 47 would raise the correction from 506 to 96100/94 = 1022 taxa, roughly double — the estimate is dominated by the rare tail, which is why the richest samples carry the largest error bars.",
+        "Order of magnitude: 310 of the 850 observed taxa are singletons (36% of observed taxa), and the correction adds 505.8/850 = 60% of the observed count, as expected for such an unresolved tail.",
+        "Plate count consistency: 6.0 x 10^5 / 1.2 x 10^4 = 50 exactly, and 50 lies between 10 and 100 as the slide states. Only 2% of cells cultured, so colony composition cannot stand in for the sample's proportions.",
+        "Sanity on the ranking: 9500-9800 > 1356, so the module's richest sediment samples must have a much smaller correction relative to their observed richness."
+      ],
+      "commonMistakes": [
+        "Using cell counts instead of taxon counts in f_1 and f_2.",
+        "Dropping the factor 2: the correction becomes 96100/95 = 1012 and the total 1862 taxa, double the correct value.",
+        "Dividing the colony count by the total gives 0.02 instead of the fold factor 50.",
+        "Treating 50-fold as a pure number: only 2% of cells cultured, so the cultured subset is biased and its diversity does not describe the sample."
+      ],
+      "alternatives": [
+        "Use the bias-corrected form S_obs + f_1(f_1-1)/(2(f_2+1)) = 850 + 310 x 309/192 = 1349 taxa, 0.5% below the plain estimator.",
+        "Work from the culturable fraction: 1.2 x 10^4 / 6.0 x 10^5 = 2% culturable, so the total is 1/0.02 = 50 times the colony count."
+      ],
+      "topicIds": ["microbial-planet"],
+      "formulaIds": ["bio5-f-microbial-planet-chao1-richness"]
+    }
+  ]
+}

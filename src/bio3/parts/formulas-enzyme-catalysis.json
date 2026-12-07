@@ -1,0 +1,96 @@
+{
+  "formulas": [
+    {
+      "id": "bio3-f-enzyme-catalysis-barrier-rate",
+      "name": "Rate constant from an activation barrier (Arrhenius / transition-state theory)",
+      "priority": "high",
+      "latex": "k = A\\,\\exp\\!\\left(-\\frac{\\Delta G^{\\ddagger}}{RT}\\right)",
+      "summary": "Turns an activation barrier into a rate constant, and lets two steps be compared by taking the ratio of their barriers.",
+      "variables": [
+        {"symbol": "k", "name": "rate constant of the step", "unit": "Hz", "description": "First-order rate constant (s^-1) of the elementary step."},
+        {"symbol": "A", "name": "pre-exponential factor", "unit": "Hz", "description": "Collision and orientation prefactor; it cancels when two steps are compared."},
+        {"symbol": "\\Delta G^{\\ddagger}", "name": "activation free energy", "unit": "kJ/mol", "description": "Barrier from the preceding valley (e.g. ES) up to the transition-state peak."},
+        {"symbol": "R", "name": "gas constant", "unit": "J/mol/K", "description": "8.314 J/(mol K); R T = 2.5 kJ/mol at room temperature."},
+        {"symbol": "T", "name": "absolute temperature", "unit": "K", "description": "298 K at room temperature, where R T = 2.5 kJ/mol."}
+      ],
+      "whenToUse": "When a question gives barriers in kJ/mol and asks how much faster one step or one direction is (exercise 1b-1c), or asks what a catalyst does to the rate.",
+      "recognise": ["'how many times larger is the rate constant'", "barriers in kJ/mol given together with R T = 2.5 kJ/mol", "'which direction is faster', k2 versus k-2"],
+      "rearrangements": [
+        {"for": "ratio of two rate constants", "latex": "\\frac{k_2}{k_{-2}} = \\exp\\!\\left(\\frac{\\Delta G^{\\ddagger}_{-2} - \\Delta G^{\\ddagger}_{2}}{RT}\\right)", "note": "Prefactors cancel; this is the form wanted in 1c."},
+        {"for": "barrier difference from a rate ratio", "latex": "\\Delta G^{\\ddagger}_{-2} - \\Delta G^{\\ddagger}_{2} = RT\\,\\ln\\!\\left(\\frac{k_2}{k_{-2}}\\right)", "note": "Turns a measured rate ratio into a barrier difference."},
+        {"for": "barrier change behind a slowdown factor", "latex": "\\Delta\\Delta G^{\\ddagger} = RT\\,\\ln\\!\\left(\\frac{k_{\\mathrm{slow}}}{k_{\\mathrm{fast}}}\\right)", "note": "Every extra 2.5 kJ/mol of barrier is one factor of e = 2.7."}
+      ],
+      "assumptions": ["One rate-limiting step with a single dominant transition state.", "The prefactors of the two steps are comparable, so they cancel in the ratio.", "Barriers are measured from the preceding valley, not from the reactants.", "T is constant and the barrier itself does not change with T."],
+      "workedExample": {
+        "question": "The forward barrier of ES to EP is 10 kJ/mol and the reverse barrier is 25 kJ/mol, with R T = 2.5 kJ/mol. How many times larger is k2 than k-2?",
+        "steps": ["k2/k-2 = exp((25 - 10)/2.5) = exp(6) = 4.03 × 10^2.", "15 kJ/mol = 6 × 2.5 kJ/mol, i.e. six factors of e = 2.718 each.", "To one significant figure: 4 × 10^2."],
+        "answer": "k2 is about 400 times larger than k-2 (e^6 = 403), so the forward step ES to EP is the faster one."
+      },
+      "commonMistakes": ["Putting the smaller barrier in the numerator: the larger barrier gives the smaller rate constant, so the ratio uses reverse minus forward barrier.", "Expecting a factor of 2 per 2.5 kJ/mol; each 2.5 kJ/mol is one factor of e = 2.7, and 15 kJ/mol is e^6 = 400.", "Measuring the ES to EP barrier from the E + S level instead of from the ES valley."],
+      "topicIds": ["enzyme-catalysis"]
+    },
+    {
+      "id": "bio3-f-enzyme-catalysis-energy-per-mole-ammonia",
+      "name": "Energy cost per mole of ammonia: Haber-Bosch versus nitrogenase",
+      "priority": "high",
+      "latex": "E_{\\mathrm{HB}} = \\frac{E_{\\mathrm{ton}}\\,M_{\\mathrm{NH_3}}}{m_{\\mathrm{ton}}}, \\qquad E_{\\mathrm{Nase}} = \\frac{n_{\\mathrm{ATP}}}{n_{\\mathrm{NH_3}}}\\,q_{\\mathrm{ATP}}\\,k_B T",
+      "summary": "Puts both ammonia routes on the same scale of kJ of energy per mole of NH3 produced.",
+      "variables": [
+        {"symbol": "E_{\\mathrm{HB}}", "name": "energy cost of Haber-Bosch per mole of NH3", "unit": "kJ/mol", "description": "Total plant energy divided by moles of ammonia made."},
+        {"symbol": "E_{\\mathrm{ton}}", "name": "energy consumed per ton of ammonia", "unit": "J", "description": "30 GJ per ton for the industrial route."},
+        {"symbol": "M_{\\mathrm{NH_3}}", "name": "molar mass of ammonia", "unit": "g/mol", "description": "17 g/mol."},
+        {"symbol": "m_{\\mathrm{ton}}", "name": "mass of one ton of ammonia", "unit": "g", "description": "10^6 g per ton."},
+        {"symbol": "E_{\\mathrm{Nase}}", "name": "energy cost of nitrogenase per mole of NH3", "unit": "kJ/mol", "description": "Energy paid in ATP hydrolysis per mole of ammonia."},
+        {"symbol": "n_{\\mathrm{ATP}}", "name": "moles of ATP hydrolysed", "unit": "mol", "description": "16 ATP per 2 mol NH3, i.e. 8 ATP per NH3."},
+        {"symbol": "n_{\\mathrm{NH_3}}", "name": "moles of ammonia produced", "unit": "mol", "description": "The amount of NH3 made over which the ATP is counted."},
+        {"symbol": "q_{\\mathrm{ATP}}", "name": "energy per ATP in units of kBT", "unit": "1", "description": "q_ATP = 12; one ATP hydrolysis releases about 12 kBT."},
+        {"symbol": "k_B", "name": "Boltzmann constant per mole (numerically R)", "unit": "J/mol/K", "description": "k_B T = 2.5 kJ/mol at room temperature."},
+        {"symbol": "T", "name": "absolute temperature", "unit": "K", "description": "298 K at room temperature."}
+      ],
+      "whenToUse": "When a question gives energy per ton of NH3 for Haber-Bosch and ATP per NH3 for nitrogenase and asks which route is more energy efficient (exercise 3b).",
+      "recognise": ["'which is more energy efficient'", "energy per ton of NH3 given as 30 GJ", "16 ATP per 2 NH3 with 12 kBT per ATP"],
+      "rearrangements": [
+        {"for": "moles of ammonia in one ton", "latex": "n_{\\mathrm{NH_3}} = \\frac{m_{\\mathrm{ton}}}{M_{\\mathrm{NH_3}}}", "note": "The conversion step behind the per-mole energy."},
+        {"for": "ATP needed for a given energy budget", "latex": "n_{\\mathrm{ATP}} = \\frac{E_{\\mathrm{Nase}}\\,n_{\\mathrm{NH_3}}}{q_{\\mathrm{ATP}}\\,k_B T}", "note": "How many ATP a target energy costs."},
+        {"for": "ratio of the two routes", "latex": "\\frac{E_{\\mathrm{HB}}}{E_{\\mathrm{Nase}}} = \\frac{E_{\\mathrm{ton}}\\,M_{\\mathrm{NH_3}}\\,n_{\\mathrm{NH_3}}}{m_{\\mathrm{ton}}\\,n_{\\mathrm{ATP}}\\,q_{\\mathrm{ATP}}\\,k_B T}", "note": "How many times more energy the plant route spends."}
+      ],
+      "assumptions": ["The 30 GJ per ton already includes the heating and compression cost of the plant.", "Nitrogenase cost counts ATP hydrolysis only (12 kBT each), not the cost of making the ATP.", "One ton = 10^6 g and M(NH3) = 17 g/mol.", "Both routes are compared per mole of NH3 delivered, not per mole of nitrogen."],
+      "workedExample": {
+        "question": "Haber-Bosch uses 30 GJ per ton of NH3; nitrogenase uses 16 ATP per 2 NH3, with 12 kBT per ATP and kBT = 2.5 kJ/mol. Compare the two energy costs per mole of ammonia.",
+        "steps": ["Moles of NH3 in one ton: 10^6 g / 17 g/mol = 5.88 × 10^4 mol.", "Haber-Bosch: 30 × 10^9 J / 5.88 × 10^4 mol = 5.10 × 10^5 J/mol = 510 kJ/mol.", "Nitrogenase: (16 ATP / 2 NH3) × 12 × 2.5 kJ/mol = 8 × 30 = 240 kJ/mol.", "Ratio: 510 / 240 ≈ 2.1."],
+        "answer": "Haber-Bosch about 510 kJ per mol NH3, nitrogenase about 240 kJ per mol NH3, so the biological route costs about half the energy (about 2.1 times more efficient)."
+      },
+      "commonMistakes": ["Dividing the 30 GJ by 10^3 kg without converting to grams, or using 17 kg/mol.", "Using 16 ATP per ammonia instead of 8 (the 16 ATP are for 2 NH3).", "Forgetting to multiply 12 kBT by the molar value of kBT (2.5 kJ/mol)."],
+      "topicIds": ["enzyme-catalysis"]
+    },
+    {
+      "id": "bio3-f-enzyme-catalysis-catalyst-mass",
+      "name": "Catalyst mass needed for a target production rate",
+      "priority": "medium",
+      "latex": "m_{\\mathrm{cat}} = \\frac{n_{\\mathrm{NH_3}}}{a} = \\frac{\\dot{m}_{\\mathrm{NH_3}}}{M_{\\mathrm{NH_3}}\\,a}",
+      "summary": "Sizes the amount of catalyst (iron or nitrogenase) needed to make a given mass of ammonia per hour.",
+      "variables": [
+        {"symbol": "m_{\\mathrm{cat}}", "name": "mass of catalyst required", "unit": "g", "description": "Total catalyst that must be present in the reactor."},
+        {"symbol": "n_{\\mathrm{NH_3}}", "name": "ammonia produced per hour", "unit": "µmol", "description": "The hourly amount of NH3 to be made."},
+        {"symbol": "a", "name": "activity of the catalyst per unit mass", "unit": "µmol/g/h", "description": "30 000 µmol of NH3 per gram of catalyst per hour for both routes."},
+        {"symbol": "\\dot{m}_{\\mathrm{NH_3}}", "name": "mass flow rate of ammonia produced", "unit": "g/h", "description": "Mass of NH3 made per hour."},
+        {"symbol": "M_{\\mathrm{NH_3}}", "name": "molar mass of ammonia", "unit": "g/mol", "description": "17 g/mol."}
+      ],
+      "whenToUse": "When a question gives a production target (tons of NH3 per hour) and a catalyst activity per gram per hour and asks how much catalyst is needed (exercise 3c).",
+      "recognise": ["'how much catalyst would you need'", "activity given as µmol per gram per hour", "a production target in tons per hour"],
+      "rearrangements": [
+        {"for": "amount of ammonia from a mass flow", "latex": "n_{\\mathrm{NH_3}} = \\frac{\\dot{m}_{\\mathrm{NH_3}}}{M_{\\mathrm{NH_3}}}", "note": "Convert g/h to mol/h (or µmol/h) before dividing by the activity."},
+        {"for": "activity needed for a given catalyst mass", "latex": "a = \\frac{\\dot{m}_{\\mathrm{NH_3}}}{M_{\\mathrm{NH_3}}\\,m_{\\mathrm{cat}}}", "note": "What to optimise, since only surface sites are active."},
+        {"for": "production rate from a catalyst charge", "latex": "\\dot{m}_{\\mathrm{NH_3}} = M_{\\mathrm{NH_3}}\\,a\\,m_{\\mathrm{cat}}", "note": "Output of a reactor holding m_cat of catalyst."}
+      ],
+      "assumptions": ["The quoted activity (30 000 µmol/g/h) applies to both the Mittasch iron and the MoFe nitrogenase.", "One ton = 10^6 g and M(NH3) = 17 g/mol.", "Steady state, with all of the catalyst's activity realised and no deactivation or replacement losses."],
+      "workedExample": {
+        "question": "Both the Mittasch iron catalyst and the nitrogenase MoFe cluster make about 30 000 µmol of NH3 per gram of catalyst per hour. How much catalyst is needed to make 1 ton of NH3 per hour?",
+        "steps": ["Hourly amount: 10^6 g / 17 g/mol = 5.88 × 10^4 mol = 5.88 × 10^10 µmol per hour.", "m_cat = 5.88 × 10^10 µmol/h / (3.0 × 10^4 µmol/g/h) = 1.96 × 10^6 g.", "1.96 × 10^6 g = 1.96 tonnes."],
+        "answer": "About 2 × 10^6 g, i.e. roughly 2 tonnes of catalyst for every ton of ammonia produced per hour, the same for the industrial and the biological catalyst."
+      },
+      "commonMistakes": ["Using mol instead of µmol in the division, which is wrong by a factor of 10^6.", "Skipping the molar-mass conversion from tons of NH3 to mol.", "Assuming the enzyme needs far less catalyst because it is selective; per unit mass the two are similar, and only surface sites are active."],
+      "topicIds": ["enzyme-catalysis"]
+    }
+  ]
+}

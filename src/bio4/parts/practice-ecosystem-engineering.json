@@ -1,0 +1,155 @@
+{
+  "practice": [
+    {
+      "id": "bio4-q-ecosystem-engineering-1",
+      "question": "In the insectary cage experiment (Hammond et al., Nature Communications 2021) a CRISPR Aqp3-GFP gene drive was released at low and at medium frequency into caged Anopheles mosquitoes, with untreated control cages. In the treated cages the frequency of Aqp3-GFP rose sigmoidally from 0 to 1.0 over roughly days 50 to 200 on a day axis running from -60 to 350, while egg counts held at about 1200-1400 eggs for the first 150-200 days and then fell steeply to about 0; the control cages kept about 1200-1400 eggs and a female frequency near 0.5 throughout the record. (a) By about which day had the drive reached fixation in the treated cages, and how many mosquito generations is that at a generation time of 10 days per generation? (b) Explain why the Aqp3-GFP frequency curve is S-shaped rather than a straight line. (c) Did the population crash happen before or after the drive reached fixation, and why does that matter for the design of the release? (d) State one thing this experiment did not demonstrate.",
+      "type": "Interpretation",
+      "difficulty": "easy",
+      "answer": "(a) Fixation at about day 200, i.e. about 20 generations after release at day 0, or 15 generations over the visible rise from day 50 to day 200 (200 days / 10 days per generation = 20 generations). (b) The S-shape follows from the frequency-dependent gain Delta p = c p(1-p): the gain is nearly zero when the drive is rare (p close to 0), maximal at c/4 when p = 0.5, and nearly zero again as p approaches 1 because few wild-type copies are left to convert. (c) The crash follows fixation: the drive fixes around day 200 and the female frequency and egg count collapse only in the last third of the record (after roughly day 230). The Aqp3 payload is needed for egg production, so the drive fixes in the population it sterilises; the frequency curve and the demographic crash are separate events, which is why the release must be planned as a containment problem. (d) It did not demonstrate eradication in the wild, or any effect on malaria transmission: the mosquitoes were in insectary cages, so the 241 million estimated malaria cases in 2020 are untouched by this result.",
+      "solutionSteps": [
+        {
+          "text": "Read the end of the sigmoid off the Aqp3-GFP panel: the curve saturates at 1.0 at about day 200, so that is the fixation day.",
+          "math": "\\tau_{\\text{fix}} \\approx 200\\ \\text{days} \\Rightarrow n = \\frac{200\\ \\text{days}}{10\\ \\text{days per generation}} = 20\\ \\text{generations}"
+        },
+        {
+          "text": "The visible rise itself spans days 50 to 200, i.e. the 15 generations over which the frequency travels from near 0 to near 1.",
+          "math": "\\Delta \\tau = 200 - 50 = 150\\ \\text{days} \\Rightarrow \\frac{150}{10} = 15\\ \\text{generations}"
+        },
+        {
+          "text": "The shape of the curve is set by the frequency dependence of the per-generation gain, not by the release rate: the gain vanishes at both ends of the frequency range and peaks in the middle.",
+          "math": "\\Delta p = c\\,p(1-p) \\Rightarrow \\Delta p = 0\\ \\text{at}\\ p = 0\\ \\text{or}\\ p = 1,\\quad \\Delta p_{\\max} = \\frac{c}{4}\\ \\text{at}\\ p = 0.5"
+        },
+        {
+          "text": "Order the two events by reading the panels: egg counts and female frequency stay at control level until the drive is common, and the collapse appears only in the last third of the -60 to 350 day axis, i.e. after fixation.",
+          "math": "\\tau_{\\text{fix}} \\approx 200\\ \\text{days} < \\tau_{\\text{collapse}} \\approx 230\\ \\text{days}"
+        },
+        {
+          "text": "State the limit of the evidence: this is a contained cage experiment, so it shows drive fixation and population suppression, not field extinction or any change in malaria transmission.",
+          "math": "\\text{cage experiment} \\neq \\text{field eradication}"
+        }
+      ],
+      "note": "Trap: drive fixation and population collapse are two different events and the cage experiment is not a field trial. Second trap: the S-shape comes from p(1-p), so a drive released rare creeps slowly - a low release frequency does not mean a fast sweep.",
+      "topicIds": [
+        "ecosystem-engineering"
+      ],
+      "formulaIds": [
+        "bio4-f-ecosystem-engineering-gene-drive-transmission",
+        "bio4-f-ecosystem-engineering-gene-drive-sweep-time"
+      ]
+    },
+    {
+      "id": "bio4-q-ecosystem-engineering-2",
+      "question": "A CRISPR gene-drive cassette (H1, Cas9, gRNA, payload gene, H2) is crossed with wild-type Anopheles mosquitoes in the insectary. Out of 250 offspring of drive heterozygotes, 220 inherit the drive allele, so the measured transmission rate is t = 0.88. The drive is then released into a cage at drive allele frequency p = 0.30. (a) What conversion efficiency c does this measured transmission rate imply? (b) How much does the drive allele frequency change in one generation of random mating, and what is the frequency after that generation? (c) Is the per-generation gain larger at p = 0.30, at p = 0.50 or at p = 0.80? Give the gain at each of the three frequencies.",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) c = 0.76 (76% of cut wild-type homologs are repaired as drive copies). (b) The one-generation gain is Delta p = 0.1596 of the gene copies, so the frequency rises from 0.30 to 0.4596, i.e. about 0.46 after one generation. (c) The gain is largest at p = 0.50 (0.19 per generation), intermediate at p = 0.30 (0.1596 per generation) and smallest at p = 0.80 (0.1216 per generation).",
+      "solutionSteps": [
+        {
+          "text": "Convert the offspring counts into the measured transmission rate, the observable the experiment gives.",
+          "math": "t = \\frac{220}{250} = 0.88"
+        },
+        {
+          "text": "Invert the transmission relation to get the conversion efficiency; the Mendelian baseline of 1/2 is always inside the transmission rate, so c is obtained by doubling t and subtracting one.",
+          "math": "c = 2t - 1 = 2(0.88) - 1 = 0.76"
+        },
+        {
+          "text": "Apply the one-generation gain at the release frequency: c times the copies that carry the drive times the wild-type copies still open for conversion.",
+          "math": "\\Delta p = c\\,p(1-p) = 0.76 \\times 0.30 \\times 0.70 = 0.1596\\ \\text{per generation}"
+        },
+        {
+          "text": "Add the increment to the release frequency to get the frequency after one generation.",
+          "math": "p_1 = p + \\Delta p = 0.30 + 0.1596 = 0.4596 \\approx 0.46"
+        },
+        {
+          "text": "Compare the gain at the three candidate frequencies; the p(1-p) factor peaks at p = 0.5 and the two off-centre values are symmetric about it.",
+          "math": "\\Delta p(0.30) = 0.1596,\\quad \\Delta p(0.50) = \\frac{0.76}{4} = 0.19,\\quad \\Delta p(0.80) = 0.76 \\times 0.80 \\times 0.20 = 0.1216"
+        },
+        {
+          "text": "Independent check via gamete frequencies: random mating at release gives p squared drive homozygotes and 2p(1-p) heterozygotes, and each heterozygote transmits the drive with probability t.",
+          "math": "p_1 = p^2 + 2p(1-p)t = 0.09 + 0.42 \\times 0.88 = 0.4596"
+        }
+      ],
+      "note": "Trap: 0.88 is the transmission rate, not the conversion efficiency (c = 2t - 1 = 0.76), and transmission can never fall below 0.5 in this model. Second trap: Delta p is the increment, not the new frequency.",
+      "topicIds": [
+        "ecosystem-engineering"
+      ],
+      "formulaIds": [
+        "bio4-f-ecosystem-engineering-gene-drive-transmission"
+      ]
+    },
+    {
+      "id": "bio4-q-ecosystem-engineering-3",
+      "question": "A population-suppression gene drive with conversion efficiency c = 0.80 is released at drive allele frequency p0 = 0.10 into a caged Anopheles population whose generation time is 10 days per generation. The programme needs the drive at frequency 0.85. (a) How many generations does the logistic sweep model need to reach 0.85, and how many days is that? (b) Stepping the frequency one generation at a time, in which generation does the drive first pass 0.85, and how many days is that? (c) Instead of releasing at 0.10, which release frequency would reach 0.85 in exactly 4 generations in the same model? (d) The published cage experiment is a separate case: the Aqp3-GFP frequency rose from about 0.05 at day 50 to about 0.95 at day 200. What conversion efficiency does that observed rise imply?",
+      "type": "Calculation",
+      "difficulty": "hard",
+      "answer": "(a) 4.91 generations, i.e. 49.1 days at 10 days per generation. (b) The stepped curve first passes 0.85 at generation 6, i.e. 60 days; generation 5 gives 0.830 and generation 6 gives 0.943. (c) A release frequency of about 0.188 (19%) instead of 0.10 would reach 0.85 in 4 generations. (d) The observed cage rise implies c = 0.39, i.e. an effective conversion efficiency well below the 0.80 assumed for the planning case.",
+      "solutionSteps": [
+        {
+          "text": "Solve the logistic sweep relation for the number of generations n needed to reach the target frequency from the release frequency.",
+          "math": "n = \\frac{1}{c}\\ln\\left(\\frac{p^*(1-p_0)}{p_0(1-p^*)}\\right) = \\frac{1}{0.80}\\ln\\left(\\frac{0.85 \\times 0.90}{0.10 \\times 0.15}\\right) = \\frac{\\ln 51}{0.80} = \\frac{3.9318}{0.80} = 4.91\\ \\text{generations}"
+        },
+        {
+          "text": "Convert the time to days with the generation time of the species.",
+          "math": "\\tau = 4.91 \\times 10\\ \\text{days per generation} = 49.1\\ \\text{days}"
+        },
+        {
+          "text": "The closed form treats each generation's jump as continuous, so step the exact recursion to find the true crossing.",
+          "math": "p_1 = 0.172,\\ p_2 = 0.286,\\ p_3 = 0.449,\\ p_4 = 0.647,\\ p_5 = 0.830,\\ p_6 = 0.943"
+        },
+        {
+          "text": "Generation 5 is still below the target and generation 6 is above it, so the discrete curve crosses at generation 6, which is later than the optimistic closed form.",
+          "math": "p_5 = 0.830 < 0.85 < p_6 = 0.943 \\Rightarrow n = 6\\ \\text{generations} = 60\\ \\text{days}"
+        },
+        {
+          "text": "Invert the sweep relation for the release frequency: set p(n) = p* and solve for p0.",
+          "math": "p_0 = \\frac{p^*}{e^{cn}(1-p^*) + p^*} = \\frac{0.85}{e^{0.80 \\times 4} \\times 0.15 + 0.85} = \\frac{0.85}{4.5299} = 0.188"
+        },
+        {
+          "text": "Estimate the conversion efficiency implied by the observed cage rise: the 150 days from day 50 to day 200 are 15 generations, and the frequency travels from 0.05 to 0.95 over them.",
+          "math": "c = \\frac{1}{n}\\ln\\left(\\frac{p^*(1-p_0)}{p_0(1-p^*)}\\right) = \\frac{1}{15}\\ln\\left(\\frac{0.95 \\times 0.95}{0.05 \\times 0.05}\\right) = \\frac{\\ln 361}{15} = \\frac{5.8889}{15} = 0.39"
+        }
+      ],
+      "note": "Trap: n counts generations, not days, and the continuous closed form is an optimistic bound on the discrete recursion (4.9 versus 6 generations here). Second trap: a rare release creeps, so the release frequency controls how fast the sweep starts.",
+      "topicIds": [
+        "ecosystem-engineering"
+      ],
+      "formulaIds": [
+        "bio4-f-ecosystem-engineering-gene-drive-sweep-time",
+        "bio4-f-ecosystem-engineering-gene-drive-transmission"
+      ]
+    },
+    {
+      "id": "bio4-q-ecosystem-engineering-4",
+      "question": "(a) A woolly mammoth is to be re-created. Explain why the hard part is ecological rather than genetic: name the four ecosystem processes the re-created animal would have to restore and say what each one does. (b) Which living animal would carry the thylacine embryo and which would carry the dodo embryo, and what other technology might be needed instead of a surrogate? (c) Why can behaviour and the microbiome not be restored together with the genome? (d) Contrast selective breeding with CRISPR editing: what is changed in each, how long does each take, and how does the February 2024 EU ruling decide which edited plants fall outside genetic-engineering regulation?",
+      "type": "Explanation",
+      "difficulty": "medium",
+      "answer": "(a) Four processes: large migrating groups moved nutrients, changing landscape-scale patterns of productivity; trampling facilitated leaf-litter decay and compacted soils, changing decomposition and nutrient cycling; decreased snow pack, causing reductions in ground temperature; heavy animals crushed delicate vegetation such as moss, allowing growth of palatable grass and herbs. Restoring the genome restores none of these, and the original habitats may no longer exist or may no longer support the role. (b) The dunnart (T. thalacinoides, closest living relative) carries the thylacine embryo; the Nicobar pigeon carries the dodo embryo (dodo extinct ca. 1690). Alternatively an artificial womb may have to be developed, since the extinct genome itself must be carried. (c) The genome supplies the sequence, not the developmental environment, the learned behaviour and the associated microbial community; behaviour and microbiome have to be rebuilt from scratch, and the original ecological setting is gone. (d) Selective breeding selects among existing phenotypic variation and lets Darwinian selection plus recombination act over many generations (maize from teosinte took about 10,000 years), whereas CRISPR editing changes the genotype directly in one step, in one generation. The February 2024 EU ruling draws the line at the mechanism: if traditional breeding could have produced the same plant, it falls outside genetic-engineering regulation, so CRISPR-edited crops and transgenic crops sit in different legal boxes, with patents and labels still disputed.",
+      "solutionSteps": [
+        {
+          "text": "Name the four ecosystem processes from the mammoth infographic; each is a physical effect of a large herbivore on the landscape, not a genetic trait.",
+          "math": "4\\ \\text{processes}:\\ \\text{nutrient migration},\\ \\text{trampling and compaction},\\ \\text{snow and ground temperature},\\ \\text{vegetation composition}"
+        },
+        {
+          "text": "Link each process to its consequence for ecosystem function: productivity patterns, decomposition and nutrient cycling, ground temperature, and the balance of moss against palatable grass and herbs.",
+          "math": "\\text{ecosystem function} \\neq \\text{genome sequence}"
+        },
+        {
+          "text": "Name the surrogate carriers for the two cloning projects; the extinct genome must be carried, so a close living relative or an artificial womb is needed.",
+          "math": "\\text{surrogates}:\\ \\text{dunnart for the thylacine},\\ \\text{Nicobar pigeon for the dodo}"
+        },
+        {
+          "text": "Explain why behaviour and microbiome are a separate problem: the genome is only the sequence, whereas the behavioural repertoire and the associated microbial community must be re-established, and the original habitat may be gone.",
+          "math": "\\text{genome} \\neq \\text{behaviour} \\neq \\text{microbiome}"
+        },
+        {
+          "text": "Contrast the two genetic levers and the regulatory line: breeding changes which phenotypes set the next generation over thousands of years, CRISPR edits the genotype in a single generation, and the EU draws the regulatory boundary at what breeding could have achieved.",
+          "math": "\\text{breeding}:\\ 10\\,000\\ \\text{years},\\ \\text{many generations} \\qquad \\text{CRISPR}:\\ 1\\ \\text{generation}\\qquad \\text{if breeding could make it} \\Rightarrow \\text{not regulated as GE}"
+        }
+      ],
+      "note": "Trap: de-extinction restores a genome, not a behaviour or a microbiome, and the surrogate carrier is a separate engineering problem (dunnart for the thylacine, Nicobar pigeon for the dodo). Second trap: the EU line is drawn at the mechanism, not at the word CRISPR.",
+      "topicIds": [
+        "ecosystem-engineering"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "formulas": [
+    {
+      "id": "bio1-f-water-jurin",
+      "name": "Jurin's law: capillary rise",
+      "priority": "high",
+      "latex": "h = \\frac{2\\gamma\\cos\\theta}{\\rho g r_0}",
+      "summary": "Computes how high a liquid column climbs in a narrow tube, from the balance of surface tension against gravity.",
+      "variables": [
+        {"symbol": "h", "name": "rise height", "unit": "m", "description": "Height the liquid reaches above the flat surface of the reservoir outside the tube."},
+        {"symbol": "\\gamma", "name": "surface tension", "unit": "N/m", "description": "Surface tension of the liquid; 0.073 N/m for water at 20 °C, lower at higher temperature."},
+        {"symbol": "\\cos\\theta", "name": "contact angle factor", "unit": "1", "description": "Cosine of the contact angle between the meniscus and the tube wall; about 1 for water in clean glass (θ near 0°), 0 for a non-wetting tube."},
+        {"symbol": "\\rho", "name": "density of the liquid", "unit": "kg/m³", "description": "Density of the rising liquid; 1000 kg/m³ for liquid water, about 1025 kg/m³ for seawater."},
+        {"symbol": "g", "name": "gravitational acceleration", "unit": "m/s²", "description": "Standard gravity, 9.81 m/s²."},
+        {"symbol": "r_0", "name": "inner radius of the tube", "unit": "m", "description": "Internal radius of the capillary; the rise is inversely proportional to it."}
+      ],
+      "whenToUse": "Whenever a question asks how high water climbs in a tube, or asks for the tube radius that will lift a liquid a given height (quiz BI01-12).",
+      "recognise": ["'how high does the water rise or climb in the tube'", "'what capillary radius lifts water 100 m'", "a drawing of a meniscus in a narrow tube", "surface tension, radius and density given, height asked"],
+      "rearrangements": [
+        {"for": "r_0", "latex": "r_0 = \\frac{2\\gamma\\cos\\theta}{\\rho g h}", "note": "Tube radius needed to lift the liquid a stated height - the form the quiz uses."},
+        {"for": "\\gamma", "latex": "\\gamma = \\frac{\\rho g h r_0}{2\\cos\\theta}", "note": "Surface tension back-calculated from a measured rise."},
+        {"for": "\\rho", "latex": "\\rho = \\frac{2\\gamma\\cos\\theta}{g h r_0}", "note": "Density of the liquid from the height it reaches in a tube."}
+      ],
+      "assumptions": [
+        "The upward surface-tension force 2πr_0 γ cos θ exactly balances the weight ρ g π r_0² h of the lifted column.",
+        "The tube is narrow: r_0 well below the capillary length of water, about 2.7 mm.",
+        "The liquid wets the wall, so θ is near 0° and cos θ = 1 for clean glass, and the meniscus is taken as spherical.",
+        "ρ and γ are the values at the experiment temperature and are constant; the liquid is pure and at rest."
+      ],
+      "workedExample": {
+        "question": "A clean glass capillary must lift water 100 m. With γ = 0.073 N/m, ρ = 1000 kg/m³, g = 9.81 m/s² and complete wetting (cos θ = 1), what internal radius is needed?",
+        "steps": [
+          "Rearrange for the radius: r_0 = 2γ cos θ / (ρ g h) = 2(0.073)(1) / (1000 × 9.81 × 100).",
+          "Numerator 2 × 0.073 = 0.146 N/m; denominator 1000 × 9.81 × 100 = 9.81 × 10⁵ N/m³.",
+          "r_0 = 0.146 / (9.81 × 10⁵) = 1.49 × 10⁻⁷ m.",
+          "Check: h = 0.146 / (1000 × 9.81 × 1.49 × 10⁻⁷) = 0.146 / (1.462 × 10⁻³) = 99.9 m ≈ 100 m."
+        ],
+        "answer": "r_0 ≈ 1.5 × 10⁻⁷ m = 0.15 µm, a bore of about 0.3 µm."
+      },
+      "commonMistakes": [
+        "Losing the factor 2: the meniscus supplies a Laplace pressure 2γ/r_0, so the numerator is 2γ cos θ, not γ cos θ.",
+        "Using the diameter instead of the inner radius; doubling r_0 halves the rise.",
+        "Taking cos θ = 1 for any tube; on a waxed tube θ exceeds 90°, the rise reverses and h is negative.",
+        "Using ρ = 1000 kg/m³ for seawater (about 1025 kg/m³) or for ice (about 917 kg/m³)."
+      ],
+      "topicIds": ["water"]
+    },
+    {
+      "id": "bio1-f-water-density",
+      "name": "Density of water and the density anomaly",
+      "priority": "medium",
+      "latex": "\\rho = \\frac{m}{V}",
+      "summary": "Gives mass per unit volume, which for water is the property behind the 4 °C maximum and the fact that ice floats.",
+      "variables": [
+        {"symbol": "\\rho", "name": "density", "unit": "kg/m³", "description": "Mass per unit volume; 1000 kg/m³ for liquid water at 4 °C, 917 kg/m³ for ice at 0 °C."},
+        {"symbol": "m", "name": "mass", "unit": "kg", "description": "Mass of the water or ice sample."},
+        {"symbol": "V", "name": "volume", "unit": "m³", "description": "Volume occupied by the sample at the stated temperature."}
+      ],
+      "whenToUse": "Use it when asked how heavy a volume of water is, or when comparing liquid water with ice - the density anomaly is why a lake freezes from the top down and why ice floats.",
+      "recognise": ["'what is the mass of this volume of water'", "'why does ice float' or 'why does a pond freeze from the surface down'", "'water has its highest density at 4 °C'", "a question asking whether ice or liquid water is denser"],
+      "rearrangements": [
+        {"for": "m", "latex": "m = \\rho V", "note": "Mass of a stated volume; multiply the volume by the density of that phase."},
+        {"for": "V", "latex": "V = \\frac{m}{\\rho}", "note": "Volume occupied by a stated mass; divide by the density of that phase."}
+      ],
+      "assumptions": [
+        "The state and temperature are stated: liquid water is 1000 kg/m³ at 4 °C (999.8 kg/m³ at 20 °C), ice 917 kg/m³ at 0 °C; density is temperature dependent.",
+        "Volumes are measured at the stated temperature, since thermal expansion is exactly what creates the anomaly.",
+        "The sample is pure water; dissolved salt raises the density (seawater about 1025 kg/m³).",
+        "For floating ice, the ice is free to float and is supported by buoyancy alone in water at 4 °C."
+      ],
+      "workedExample": {
+        "question": "A 10.0 cm cube of ice (density 917 kg/m³) floats in a lake at 4 °C (density 1000 kg/m³). What fraction of the cube lies above the water surface?",
+        "steps": [
+          "Volume of the cube: V = (0.100 m)³ = 1.00 × 10⁻³ m³; mass: m = 917 × 1.00 × 10⁻³ = 0.917 kg.",
+          "Buoyancy balance: m = ρ_water V_sub, so V_sub = 0.917 kg / 1000 kg/m³ = 9.17 × 10⁻⁴ m³.",
+          "Fraction submerged = 9.17 × 10⁻⁴ / (1.00 × 10⁻³) = 0.917, so 91.7 % is under water and 8.3 % sticks out.",
+          "In linear terms 8.3 % of 10.0 cm is 0.83 cm of freeboard above the surface."
+        ],
+        "answer": "About 8.3 % of the cube's volume (roughly 8.3 mm of the 10 cm side) lies above the water."
+      },
+      "commonMistakes": [
+        "Saying ice is denser than liquid water; ice is 917 kg/m³ against 1000 kg/m³, so it floats and a pond freezes from the top down.",
+        "Saying water is densest at 0 °C; the maximum is at 4 °C, and 0 °C is where it freezes.",
+        "Applying ρ = 1000 kg/m³ to ice; that constant is for liquid water only.",
+        "Assuming density falls monotonically with temperature; liquid water contracts down to 4 °C and then expands from 4 °C to 0 °C."
+      ],
+      "topicIds": ["water"]
+    },
+    {
+      "id": "bio1-f-water-dipole",
+      "name": "Dipole moment of the water molecule",
+      "priority": "medium",
+      "latex": "\\mu = q\\,d",
+      "summary": "Quantifies how polar a molecule is: the partial charge multiplied by the distance over which it is separated.",
+      "variables": [
+        {"symbol": "\\mu", "name": "dipole moment", "unit": "C m", "description": "Permanent dipole moment of the molecule; 1.85 D for water, and 1 D = 3.336 × 10⁻³⁰ C m."},
+        {"symbol": "q", "name": "partial charge", "unit": "C", "description": "The partial charge on one end of the molecule (δ+ on the hydrogens, δ− on oxygen); a fraction of e = 1.602 × 10⁻¹⁹ C."},
+        {"symbol": "d", "name": "charge separation", "unit": "m", "description": "Distance between the centres of the positive and negative partial charge, a fraction of a nanometre for water."}
+      ],
+      "whenToUse": "Use it when you must quantify or justify the polarity of water - how strong the δ+ / δ− separation is, and hence why water solvates ions and hydrogen-bonds.",
+      "recognise": ["'why is water polar' or 'how polar is water'", "the slide diagram with δ+ on the H side and δ− on the O", "a dipole moment given in Debye", "'shared electron pairs' and 'non-bonding electron pairs'"],
+      "rearrangements": [
+        {"for": "q", "latex": "q = \\frac{\\mu}{d}", "note": "Partial charge implied by a measured dipole moment and a geometry."},
+        {"for": "d", "latex": "d = \\frac{\\mu}{q}", "note": "Effective charge separation for a given dipole moment."}
+      ],
+      "assumptions": [
+        "The molecule is modelled as two opposite point charges separated by d (the rigid-dipole approximation).",
+        "The charges are partial: the molecule is neutral overall, so the two δ+ ends and the δ− centre sum to zero.",
+        "The geometry (bond angle 104.5°, O–H length 0.096 nm) is rigid and taken from the gas phase.",
+        "Hydrogen bonding and polarisation in the liquid shift the effective dipole, so the gas-phase value 1.85 D is the reference."
+      ],
+      "workedExample": {
+        "question": "Water's dipole moment is 1.85 D and 1 D = 3.336 × 10⁻³⁰ C m. Modelling the molecule as two opposite partial charges separated by d = 0.10 nm, what is the partial charge q in coulomb and in units of the elementary charge?",
+        "steps": [
+          "Convert to SI: μ = 1.85 × 3.336 × 10⁻³⁰ = 6.17 × 10⁻³⁰ C m.",
+          "Solve for the charge: q = μ / d = 6.17 × 10⁻³⁰ C m / (1.0 × 10⁻¹⁰ m) = 6.17 × 10⁻²⁰ C.",
+          "In elementary charges: 6.17 × 10⁻²⁰ / (1.602 × 10⁻¹⁹) = 0.385 e.",
+          "Since the two hydrogens carry it, the oxygen carries about 2 × 0.385 = 0.77 e negative."
+        ],
+        "answer": "q ≈ 6.2 × 10⁻²⁰ C ≈ 0.39 e per hydrogen, so the oxygen carries about −0.77 e in this model."
+      },
+      "commonMistakes": [
+        "Treating δ+ and δ− as whole charges (H⁺ and O²⁻); they are partial charges of a neutral molecule, of order 0.4 e.",
+        "Using μ = q l with l the O–H bond length; the two bond dipoles of a bent molecule add vectorially, μ = 2 q l cos(θ/2) with θ = 104.5°.",
+        "Leaving the answer in Debye; 1 D = 3.336 × 10⁻³⁰ C m, so 1.85 D = 6.17 × 10⁻³⁰ C m.",
+        "Forgetting that a dipole is a vector; in CO₂ the two bond dipoles cancel, in water they do not because the molecule is bent."
+      ],
+      "topicIds": ["water"]
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "formulas": [
+    {
+      "id": "bio4-f-viruses-ec50-fold-shift",
+      "name": "Neutralisation EC50 and the fold-dilution shift of antibody escape",
+      "priority": "high",
+      "latex": "\\mathrm{EC}_{50,\\text{variant}} = F \\times \\mathrm{EC}_{50,\\text{WT}}, \\qquad F = \\frac{d_{\\text{WT}}}{d_{\\text{variant}}} \\quad (\\mathrm{EC}_{50}\\ \\text{read as a serum dilution } 1:d)",
+      "summary": "Quantifies how much more serum or antibody is needed to neutralise 50 % of a variant virus than of wild type.",
+      "variables": [
+        {"symbol": "\\mathrm{EC}_{50,\\text{WT}}", "name": "Wild-type neutralisation endpoint", "unit": "1", "description": "The serum dilution 1:d at which 50 % of wild-type virus is neutralised."},
+        {"symbol": "\\mathrm{EC}_{50,\\text{variant}}", "name": "Variant neutralisation endpoint", "unit": "1", "description": "The same for the variant; a smaller d means more concentrated serum is needed."},
+        {"symbol": "d", "name": "Dilution denominator", "unit": "1", "description": "Serum used at 1:d; a larger d means weaker serum."},
+        {"symbol": "F", "name": "Fold-dilution shift", "unit": "1", "description": "F = 1 means no escape, F > 1 means escape; the slide plots its logarithm."},
+        {"symbol": "n", "name": "Number of sera tested", "unit": "1", "description": "8 convalescent, 27-29 vaccinated sera in the slide's table."}
+      ],
+      "whenToUse": "When a question asks how much an antibody or a serum has lost potency against Omicron or another variant, or asks to compare vaccinated with convalescent sera.",
+      "recognise": [
+        "'Fold shift in EC50' or 'fold-dilution shift' - the number that compares variant with wild type.",
+        "Pairs such as 30.5x and 4.4x on the slide - 30.5 is Delta-convalescent sera against Omicron, 4.4 is vaccinated sera.",
+        "'How much more serum is needed' - F times more."
+      ],
+      "rearrangements": [
+        {"for": "F", "latex": "F = \\frac{\\mathrm{EC}_{50,\\text{variant}}}{\\mathrm{EC}_{50,\\text{WT}}} = \\frac{d_{\\text{WT}}}{d_{\\text{variant}}}", "note": "The same fold shift read from serum or antibody concentrations; never mix the two conventions in one quotient."},
+        {"for": "d_{\\text{variant}}", "latex": "d_{\\text{variant}} = \\frac{d_{\\text{WT}}}{F}", "note": "The serum dilution at which the variant reaches 50 % neutralisation."},
+        {"for": "the antibody titre", "latex": "F = \\frac{C_{\\text{variant}}}{C_{\\text{WT}}}", "note": "Ratio of neutralising antibody needed, equal to F; the variant needs F times more."}
+      ],
+      "assumptions": [
+        "Both endpoints come from the same assay, the same virus stock and the same read-out, so the only difference is the variant's spike.",
+        "Neutralisation is read at 50 % inhibition of infection, not at 50 % of another end-point.",
+        "The same serum or antibody is compared between variant and wild type (paired comparison).",
+        "F is a ratio of dilutions or of concentrations, not an absolute titre - the slide plots the logarithm of the ratio.",
+        "Escape is judged by loss of antibody recognition only; receptor binding may be unaffected, because most neutralising antibodies hit the same RBM face that touches ACE2."
+      ],
+      "workedExample": {
+        "question": "Sera from vaccinated people give 50 % neutralisation of wild-type SARS-CoV-2 at a serum dilution of 1:800, but against Omicron BA.1 the same sera reach 50 % only at 1:182. (a) What is the fold-dilution shift F for Omicron? (b) A Delta-convalescent serum needs 30.5-fold more serum against Omicron than against Delta; if it is 1:1200 against Delta, what dilution against Omicron does it reach?",
+        "steps": [
+          "(a) F = d_WT / d_Omicron = 800/182 = 4.40. The serum must be about 4.4 times more concentrated to neutralise Omicron, i.e. Omicron needs 4.4 times more neutralising antibody than wild type.",
+          "(b) d_Omicron = d_Delta / F = 1200/30.5 = 39.3, i.e. a dilution of about 1:39.",
+          "Check: 1200/39.3 = 30.5, so the Omicron sample is 30.5-fold more concentrated than the Delta sample, as required."
+        ],
+        "answer": "(a) F = 4.4; (b) 1:39 (d = 39.3), a 30.5-fold shift."
+      },
+      "commonMistakes": [
+        "Inverting the fold: for an escaped variant the serum must be used LESS diluted (or at higher concentration) to reach 50 % neutralisation, so F is d_WT / d_variant when dilutions are quoted.",
+        "Reading F as an antibody concentration rather than a fold change of dilutions, and mixing the two in one quotient.",
+        "Reading escape as 'more mutations': it is where the mutations sit - more than 20 substitutions cluster in the RBD/RBM, the face that neutralising antibodies touch.",
+        "Treating 30.5x as the vaccinated-serum figure: that is the Delta-convalescent value, the vaccinated value is 4.4x."
+      ],
+      "topicIds": ["viruses"]
+    },
+    {
+      "id": "bio4-f-viruses-genome-economy",
+      "name": "Genome economy: coding genes per unit genome length",
+      "priority": "medium",
+      "latex": "\\rho = \\frac{N_{\\text{genes}}}{L_{\\text{genome}}}, \\qquad L_{\\text{genome}} = N_{\\text{bp}} \\times 3.4 \\times 10^{-10}\\ \\mathrm{m}",
+      "summary": "Compares how many protein-coding genes a genome carries per unit of genome length, which is what separates a virus (about 10^0-10^1 genes in 10^3-10^5 bp) from a bacterium and from Mimivirus.",
+      "variables": [
+        {"symbol": "\\rho", "name": "Gene density", "unit": "1", "description": "Protein-coding genes per metre of genome; the slide's axis is genes per micrometre (multiply by 10^-6), and genes per megabase is rho times 3.4 x 10^-4 m/Mb."},
+        {"symbol": "N_{\\text{genes}}", "name": "Number of protein-coding genes", "unit": "1", "description": "Coding genes only, not transcripts or predicted ORFs."},
+        {"symbol": "L_{\\text{genome}}", "name": "Genome length along one strand", "unit": "m", "description": "The genome length, counted once even though the genome is duplex."},
+        {"symbol": "N_{\\text{bp}}", "name": "Genome length in base pairs", "unit": "1", "description": "The number printed on the slide's log-log plots."},
+        {"symbol": "3.4 \\times 10^{-10}", "name": "Length of one base pair", "unit": "m", "description": "0.34 nm, the spacing between base pairs in a duplex."}
+      ],
+      "whenToUse": "When a question asks why a virus carries so few genes, why its genome is small, or why Mimivirus breaks the pattern - the answer is gene density and what the virus does not have to encode.",
+      "recognise": [
+        "'Why do viruses have small genomes and few genes' - the slide's log-log plots put viruses at 10^3-10^5 bp with 10^0-10^1 genes.",
+        "'Mimivirus' - about 1,000-1,100 genes in about 3-3.5 Mb because it carries much of its own translation machinery.",
+        "'How many genes per kb' or a genome-size-versus-gene-count plot - compute the density first."
+      ],
+      "rearrangements": [
+        {"for": "L_{\\text{genome}}", "latex": "L_{\\text{genome}} = \\frac{N_{\\text{genes}}}{\\rho}", "note": "Genome length implied by a gene count at a given density."},
+        {"for": "N_{\\text{genes}}", "latex": "N_{\\text{genes}} = \\rho \\times L_{\\text{genome}}", "note": "How many coding genes a genome of that length can hold at that density."},
+        {"for": "genes per megabase", "latex": "\\rho_{\\text{Mb}} = \\rho \\times 3.4 \\times 10^{-4}\\ \\mathrm{m/Mb}", "note": "1 Mb of DNA is 10^6 bp = 3.4 x 10^-4 m, so genes per megabase are rho times that length; the slide's own axis is genes per micrometre, for example 1.03 genes per um for Mimivirus."}
+      ],
+      "assumptions": [
+        "Genome length is the length of one strand; a duplex has twice the bases but the same genome length.",
+        "Gene density says nothing about function: extra length adds non-coding DNA, which is what the horizontal streaks on the slide show.",
+        "The comparison uses the same measure for every organism: coding genes, not total ORFs or transcripts.",
+        "A low density in a virus reflects what it borrows from the host (ribosomes, energy metabolism, membrane synthesis, DNA repair), not a defective genome."
+      ],
+      "workedExample": {
+        "question": "A small DNA virus has 10 protein-coding genes in a 10^5 bp genome; Mimivirus has 1,050 genes in a 3.0 x 10^6 bp genome. Using 1 bp = 3.4 x 10^-10 m, what is the gene density of each and which is more gene-dense?",
+        "steps": [
+          "Small virus: L = 10^5 x 3.4 x 10^-10 m = 3.4 x 10^-5 m; rho = 10 / (3.4 x 10^-5) = 2.94 x 10^5 genes per m = 0.29 genes per um, that is 100 genes per Mb.",
+          "Mimivirus: L = 3.0 x 10^6 x 3.4 x 10^-10 m = 1.02 x 10^-3 m; rho = 1050 / (1.02 x 10^-3) = 1.03 x 10^6 genes per m = 1.03 genes per um, that is 350 genes per Mb.",
+          "Ratio: 1.03 x 10^6 / 2.94 x 10^5 = 3.5, so Mimivirus is about 3.5 times more gene-dense - it has to fit translation machinery of its own into the same kind of genome."
+        ],
+        "answer": "0.29 genes per um (100 genes per Mb) for the small virus and 1.03 genes per um (350 genes per Mb) for Mimivirus: Mimivirus is about 3.5 times more gene-dense."
+      },
+      "commonMistakes": [
+        "Counting both strands of the genome, which doubles the base pairs but not the genome length.",
+        "Reading the horizontal streaks on the log-log plot as extra genes - they are extra non-coding DNA.",
+        "Treating Mimivirus as a contradiction: it carries much of its own translation machinery, which is why its density is higher.",
+        "Comparing viral gene counts with bacterial ones without adjusting for genome length, when the point of the comparison is the density."
+      ],
+      "topicIds": ["viruses"]
+    },
+    {
+      "id": "bio4-f-viruses-virion-surface-area",
+      "name": "Virion surface area and the 'larger than a football' claim",
+      "priority": "low",
+      "latex": "A = 4 \\pi r^{2} = \\pi d^{2}, \\qquad A_{\\text{spiked}} = 4 \\pi r^{2} + N_{\\text{spike}} A_{\\text{spike}}",
+      "summary": "Computes the exposed surface area of a spherical virion, before and after the spikes and projections that make an enveloped particle present so much surface to receptors and antibodies.",
+      "variables": [
+        {"symbol": "A", "name": "Exposed surface area of the virion", "unit": "m²", "description": "Total surface a particle presents to the outside world."},
+        {"symbol": "r", "name": "Radius of the virion", "unit": "nm", "description": "Half the diameter."},
+        {"symbol": "d", "name": "Diameter of the virion", "unit": "nm", "description": "d = 2r; the slide's micrographs carry 50, 60 and 100 nm scale bars."},
+        {"symbol": "N_{\\text{spike}}", "name": "Number of spikes or projections", "unit": "1", "description": "Count of surface projections on an enveloped particle."},
+        {"symbol": "A_{\\text{spike}}", "name": "Exposed area added by one spike", "unit": "m²", "description": "The extra area each projection contributes."},
+        {"symbol": "\\pi", "name": "Circle constant", "unit": "1", "description": "3.1416."}
+      ],
+      "whenToUse": "When a question asks how large a virion is relative to something familiar, or how much surface an enveloped spiky particle presents to receptors and antibodies.",
+      "recognise": [
+        "'Surface area' or 'larger than a football' - the caption on the negative-sense ssRNA virion panel.",
+        "A scale bar in nm on the virus micrographs (50 nm, 60 nm, 100 nm) - convert with A = pi d^2.",
+        "'How much bigger is the surface than a smooth sphere' - add the spikes."
+      ],
+      "rearrangements": [
+        {"for": "d", "latex": "d = \\sqrt{\\frac{A}{\\pi}}", "note": "Diameter implied by a required surface area."},
+        {"for": "r", "latex": "r = \\sqrt{\\frac{A}{4 \\pi}}", "note": "Radius implied by a required surface area."},
+        {"for": "the ratio between two particles", "latex": "\\frac{A_{2}}{A_{1}} = \\left(\\frac{d_{2}}{d_{1}}\\right)^{2}", "note": "Doubling the diameter quadruples the surface a virus presents to the immune system."}
+      ],
+      "assumptions": [
+        "The virion is treated as a sphere of diameter d; real particles are not perfect spheres.",
+        "The football comparison is qualitative: the slide prints only a 50 nm scale bar, so no football dimension can be read off it.",
+        "Spikes are counted as adding exposed area without changing the particle's overall radius.",
+        "Surface area is a per-particle quantity; multiply by the particle number for a total."
+      ],
+      "workedExample": {
+        "question": "Two enveloped virions are drawn at 50 nm and 100 nm diameter. What is the exposed surface area of each (smooth sphere), and how much more surface does the larger one present?",
+        "steps": [
+          "Small: d = 50 nm = 5 x 10^-8 m, so A = pi d^2 = pi (5 x 10^-8 m)^2 = pi x 2.5 x 10^-15 m^2 = 7.85 x 10^-15 m^2.",
+          "Large: d = 100 nm = 1 x 10^-7 m, so A = pi (1 x 10^-7 m)^2 = pi x 1 x 10^-14 m^2 = 3.14 x 10^-14 m^2.",
+          "Ratio = 3.14 x 10^-14 / 7.85 x 10^-15 = 4.0 - a doubled diameter quadruples the surface (A scales with d^2), before any spikes are added."
+        ],
+        "answer": "7.85 x 10^-15 m² for the 50 nm particle and 3.14 x 10^-14 m² for the 100 nm particle; the larger presents four times the surface."
+      },
+      "commonMistakes": [
+        "Using r instead of d in A = pi d^2 and getting a factor of four too little area.",
+        "Forgetting that the smooth-sphere value is only the baseline: each spike adds exposed area on top of it.",
+        "Treating the football comparison as a calculation - the slide gives only a scale bar, so the claim is qualitative.",
+        "Confusing surface area with volume, which scales with d^3 rather than d^2."
+      ],
+      "topicIds": ["viruses"]
+    }
+  ]
+}

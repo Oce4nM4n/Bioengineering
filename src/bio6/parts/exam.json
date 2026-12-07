@@ -1,0 +1,206 @@
+{
+  "exam": {
+    "lede": "BIO6's exam is mostly multiple choice plus short 'why/how' justification: of the 16 listed exam items, 9 are MC, 6 conceptual and 1 discussion, and not one asks for arithmetic or a derivation. This page is ordered by how often each concept is actually hit, using the counts in the exam-analysis concept table (30 items read: 16 exam-list items E1-E16 plus 14 live polls P01-P14), then by the recurring question shapes, then by the traps that cost marks.",
+    "focus": [
+      {
+        "title": "Protein structure prediction, AlphaFold and CASP",
+        "priority": "high",
+        "detail": "Why folding was hard (non-local atomic interactions over a vast conformational search space), what AlphaFold changed, how to read GDT, where predicted structures live (PDB / AlphaFold DB, ~200 million proteins), and what a structure unlocks (rational design of binding-interface molecules).",
+        "evidence": "7 of the 30 analysed items (E1, E3, E5, E6, P10, P11, P12): structure prediction/AlphaFold n=3, folding search space n=2, structure databases n=1, statistical learning captures implicit physics n=1, structure to rational design n=1.",
+        "topicIds": ["protein-structure-prediction"]
+      },
+      {
+        "title": "Training, validation and why biology is hard for AI",
+        "priority": "high",
+        "detail": "Why data are split into train/validation/test and what k-fold cross-validation does (5 validation folds + 1 held-out test block); overfitting as learning dataset-specific noise; the five reasons biology resists AI (noisy data, few labels, expensive experiments, high dimensionality, physics constraints).",
+        "evidence": "5 of the 30 items (E13, E14, P05, P06, P09): overfitting/generalisation n=2, train/val/test split and cross-validation n=1, why biology is hard for AI n=2.",
+        "topicIds": ["model-training-and-validation"]
+      },
+      {
+        "title": "Neural networks and the architectures used on biological data",
+        "priority": "high",
+        "detail": "Where NNs sit inside ML; MLP, CNN (microscopy images), RNN (DNA to transcription-factor binding), graph convolution (PPI graphs) and autoencoder (sequence to latent to reconstruction); the pattern-recognition argument for sequences and structures.",
+        "evidence": "4 of the 30 items (E3, E7, E12, P07): neural networks n=3, sequence/structure pattern recognition n=2.",
+        "topicIds": ["neural-networks-for-biology"]
+      },
+      {
+        "title": "Omics, multiomics and why biology is big data",
+        "priority": "high",
+        "detail": "The omics families and why 'big data' means heterogeneous multi-scale integration rather than volume; why combining genomics, proteomics and imaging helps disease modelling; multiomics feeding predictive biology and MoleculeNet (QM9 133,885 compounds, SAMPL 437,829).",
+        "evidence": "4 of the 30 items (E2, E4, P03, P04): omics taxonomy/proteomics n=3, big-data heterogeneity n=3, PPI networks n=1, multiomics integration n=1.",
+        "topicIds": ["omics-and-big-data"]
+      },
+      {
+        "title": "AI contains ML contains DL, learning paradigms and transfer learning",
+        "priority": "high",
+        "detail": "The set-containment taxonomy, supervised vs unsupervised vs reinforcement learning, supervised learning as search over parameter space minimising prediction error, and what transfer learning and fine-tuning buy for protein prediction.",
+        "evidence": "4 of the 30 items (E8, E9, E11, P08): AI/ML/DL taxonomy n=1, transfer learning n=1, learning paradigms n=2, supervised learning as optimisation n=1. The skills table marks E8 and E11 as its only 2 'compare two taxonomies' items.",
+        "topicIds": ["ml-foundations-and-methods"]
+      },
+      {
+        "title": "Transformers and the role of attention",
+        "priority": "medium",
+        "detail": "Self-attention over distant positions, the encoder-decoder stack with positional encoding and multi-head attention, why it suits protein sequences, and the reported speed-up (12 h to 0.5 h on 8 GPUs, BLEU 28.4 / 41.8).",
+        "evidence": "2 of the 30 items (E15, P13): attention/Transformers n=2. One or two items makes this a medium topic under the 3+ rule, so master the mechanism rather than the architecture diagram.",
+        "topicIds": ["transformers-and-attention"]
+      },
+      {
+        "title": "Framing, ethics and the outlook",
+        "priority": "medium",
+        "detail": "AI turning biology from discovery into engineering (DNA as a 3-billion-character codebase; applications map of 3 capabilities, 4 domains, 7 PROTEIN tasks); dataset bias from structure databases skewed to well-studied proteins; the four risks (AI-designed pathogens, data privacy, bias in medical AI, accessibility); quantum platforms (>1000 qubits) as outlook.",
+        "evidence": "4 of the 30 items (P01, P02, E10, P14), spread over two medium topics: AI-in-biology framing n=2 (P01, P02) and quantum computing / ethics / outlook n=2 (E10, P14). Both are 1-2 item topics, so both are medium under the 3+ rule; E10 is the only exam-list discussion item.",
+        "topicIds": ["ai-in-biology-framing", "quantum-computing-ethics-and-outlook"]
+      },
+      {
+        "title": "Denoising diffusion and generative design",
+        "priority": "medium",
+        "detail": "Forward noising from \\(N(0,1)\\) with \\(X_1 \\to X_2 \\to \\cdots \\to X_5\\); the reverse generative step \\(X_T \\to \\cdots \\to X_0\\) that estimates and subtracts noise; self-conditioning by re-noising the prediction; the same idea behind RFdiffusion design.",
+        "evidence": "1 of the 30 items (E16, conceptual: 'how a denoising diffusion model operates'); the exam list carries no RFdiffusion-specific item.",
+        "topicIds": ["diffusion-and-generative-models"]
+      },
+      {
+        "title": "De novo design and its path to therapeutics",
+        "priority": "low",
+        "detail": "RFdiffusion / ProteinMPNN / AlphaFold2 filtering loop; hybridoma 6 months vs in-silico Mimibinder 1 month; venom binder survival 100/100/60/80 % at 1:10 and 1:5; A375 confluence ~375-420 % untreated vs ~55-65 % CAR-T treated.",
+        "evidence": "0 of the 16 exam-list items: exam-analysis records 'Zero exam-list coverage for de novo design/RFdiffusion (E16 generic only)'. Nearest poll is P12 (structure to rational design, n=1). Lowest priority.",
+        "topicIds": ["de-novo-design-and-therapeutics"]
+      }
+    ],
+    "questionTypes": [
+      {
+        "title": "Multiple choice on a named fact or a best-statement stem",
+        "priority": "high",
+        "type": "Multiple choice",
+        "detail": "9 of the 16 exam items (E1, E2, E5, E6, E7, E8, E11, E12, E13) are MC with no option sets printed, and 11 of the 14 polls are four-option. Stems name a target ('which database', 'which feature', 'what pitfall') that the slides never state in that form.",
+        "approach": [
+          "Read the stem for the exact noun it asks for: database, feature, paradigm, pitfall.",
+          "Match the option to the slide that actually exists: omics hub s-02, AlphaFold DB screenshot s-11, one-hot vs continuous panel s-06, the ten deep-learning tips s-08.",
+          "Eliminate any option that contradicts a stated fact, for example AI contains ML contains DL, GDT on a 0-100 scale, 5 validation folds plus 1 test block.",
+          "If two options survive, pick the one the lecture used, not the one that sounds sharper."
+        ],
+        "exampleIds": [
+          "bio6-e-ml-foundations-and-methods-1",
+          "bio6-e-protein-structure-prediction-1",
+          "bio6-e-omics-and-big-data-1",
+          "bio6-e-neural-networks-for-biology-1",
+          "bio6-e-model-training-and-validation-1",
+          "bio6-e-transformers-and-attention-1"
+        ]
+      },
+      {
+        "title": "Conceptual: why does it work, and why is it hard",
+        "priority": "high",
+        "type": "Conceptual",
+        "detail": "6 of the 16 exam items are conceptual (E3, E4, E9, E14, E15, E16) and the skills table puts 7 items under 'explain a mechanism or give a reason', adding the discussion item E10; 3 of the 14 polls are open.",
+        "approach": [
+          "Name the mechanism in one sentence: attention links distant positions, overfitting is learned dataset-specific noise, diffusion predicts and subtracts noise, cross-validation rotates the held-out fold.",
+          "Give the reason in biological terms: stochasticity across coupled scales, non-local interactions, complementary modalities.",
+          "Anchor it with one number or artefact: GDT 57 at CASP13 and 87 at CASP14, 5 validation folds plus 1 test block, 5 reasons biology is hard."
+        ],
+        "exampleIds": [
+          "bio6-e-diffusion-and-generative-models-1",
+          "bio6-e-diffusion-and-generative-models-2",
+          "bio6-e-ai-in-biology-framing-1",
+          "bio6-e-quantum-computing-ethics-and-outlook-1",
+          "bio6-e-transformers-and-attention-2",
+          "bio6-e-model-training-and-validation-2"
+        ]
+      },
+      {
+        "title": "Combination: joining two halves of the module",
+        "priority": "medium",
+        "type": "Combination",
+        "detail": "Items tagged with two concept rows in the frequency table: E3 (neural networks plus structure prediction), E4 (big data plus PPI networks), P04 (omics plus multiomics), P11 (AlphaFold plus implicit physics). Answer must chain both halves.",
+        "approach": [
+          "Name both halves explicitly before answering: method then biological payoff, or data then model.",
+          "State the link in one clause, for example attention over distant residues, or integrating modalities that capture complementary scales.",
+          "Close with the consequence the lecture drew: faster search, better coverage, structure to rational design."
+        ],
+        "exampleIds": [
+          "bio6-e-neural-networks-for-biology-2",
+          "bio6-e-neural-networks-for-biology-3",
+          "bio6-e-omics-and-big-data-2",
+          "bio6-e-omics-and-big-data-3",
+          "bio6-e-protein-structure-prediction-3",
+          "bio6-e-ai-in-biology-framing-3"
+        ]
+      },
+      {
+        "title": "Interpretation: reading a figure off a slide",
+        "priority": "medium",
+        "type": "Interpretation",
+        "detail": "0 of the 16 exam-list items is a graph-reading item, but exam-analysis says to drill these anyway: the CASP GDT bar chart, the underfit / good-fit / overfit scatter, the learning-rate and early-stopping curves, and the A375 confluence time course.",
+        "approach": [
+          "Identify the axis before reading: GDT is median free-modelling accuracy on 0-100; time course axis is 0-80 h with data to ~66 h.",
+          "Read the trend, not just the value: flat pre-deep-learning band then two step changes.",
+          "State the comparison the figure makes, for example learning rate too low vs too high vs good, or treated vs untreated confluence."
+        ],
+        "exampleIds": [
+          "bio6-e-protein-structure-prediction-2",
+          "bio6-e-model-training-and-validation-3",
+          "bio6-e-neural-networks-for-biology-2",
+          "bio6-e-de-novo-design-and-therapeutics-1"
+        ]
+      },
+      {
+        "title": "Calculation: rare, and only as recall of printed numbers",
+        "priority": "low",
+        "type": "Calculation",
+        "detail": "0 of the 30 items ask for arithmetic: the skills row 'interpret a graph, calculate, estimate order of magnitude, derive' reads 'none in the list'. The module's numbers are recall targets: GDT ~34/41/34/30/30/41/57/87, QM9 133,885, SAMPL 437,829, 12 h to 0.5 h, BLEU 28.4 / 41.8, >1000 qubits, ~200 million proteins, 64 codons with 3 STOP, 106,970 ligands.",
+        "approach": [
+          "Treat every number as a memorised constant with its unit attached, not as an input to a formula; no formula is printed for GDT or for the loss curves.",
+          "Quote approximate values as approximate (GDT gridline reads) and attribute abstract-sourced numbers (BLEU, training time).",
+          "If a question truly needs arithmetic, check the units first: 0-100 versus fraction, percent versus ratio."
+        ],
+        "exampleIds": [
+          "bio6-e-diffusion-and-generative-models-3",
+          "bio6-e-de-novo-design-and-therapeutics-2",
+          "bio6-e-quantum-computing-ethics-and-outlook-2",
+          "bio6-e-ai-in-biology-framing-2"
+        ]
+      }
+    ],
+    "traps": [
+      {
+        "title": "Wiring up the wrong question set",
+        "detail": "The exam list file is named List_exam_questions_BIO5.txt and headed 'BIO 05 - AI and big data in biology' while the module is BIO6 / M06 and the real BIO5 is microbiology. Use the 16-item BIO6 list; no BIO6 exercise sheet exists at all."
+      },
+      {
+        "title": "Answering a stem the slides never stated",
+        "detail": "E2, E5, E7 and E10 name a target ('which proteomics data type', 'which database', 'which feature', 'what pitfall') that is not stated in that form anywhere. Answers are inferred from the nearest anchor: omics hub s-02, AlphaFold DB screenshot s-11, one-hot/continuous encoding panel s-06, ten deep-learning tips s-08. Choose the option the slide supports, not a novel term."
+      },
+      {
+        "title": "Presenting gridline reads and abstract numbers as measurements",
+        "detail": "GDT 34, 41, 30, 57 and 87 are read off the CASP bar chart's gridlines and are approximate. BLEU 28.4 and 41.8 and the 12 h to 0.5 h training-time cut come from the 'Attention Is All You Need' abstract only, not from a module run."
+      },
+      {
+        "title": "Quoting poll results that never rendered",
+        "detail": "Every Vevox result slide shows ###% / ##.##% and a ### / ###.### participant badge; p-024 and p-025 never render, P09's results body is empty, and p-064 and p-066 show 0 % on all options. No claim such as 'the audience answered X' is supportable; only the lecturer's stated intent survives."
+      },
+      {
+        "title": "Confusing MC stems with printed option sets",
+        "detail": "No option sets are printed for any of the 9 MC stems and no poll has a printed key, so option-level marking is ambiguous. Any practice item you write for yourself must carry options plus a key, and the 14 polls are not an exercise sheet (11 four-option, 3 open, none asking for a computed quantity)."
+      },
+      {
+        "title": "Running diffusion backwards",
+        "detail": "The forward process adds noise (\\(X_1 \\to X_2 \\to \\cdots \\to X_5\\) starting from \\(N(0,1)\\)); the generative process runs the other way (\\(X_T \\to \\cdots \\to X_0\\)), estimating and subtracting noise at each step, with self-conditioning re-noising the prediction. Never say the model adds noise to build a structure."
+      },
+      {
+        "title": "Mixing the scales: GDT, pLDDT, PAE, BLEU",
+        "detail": "GDT is median free-modelling accuracy on 0-100 (not a fraction or a percentage of folds); pLDDT bands are >90, 70-90, 50-70, <50 per residue; PAE is a pairwise residue matrix; BLEU is a translation score. Keep pLDDT and PAE apart: one is per-residue confidence, the other pairwise."
+      },
+      {
+        "title": "Dropping units, ratios and normalisations",
+        "detail": "6 months to 1 month is a 6x elapsed-time speed-up, not a 6x better binder; survival is 100/100/60/80 % at toxin:binder 1:10 and 1:5; A375 confluence is normalised to 100 % at t=0, so ~375 % and ~420 % (untreated) versus ~55-65 % (CAR-T) are growth from baseline; 106,970 ligands produce 1000 peptides, top-20 to ELISA; 44 minibinders; effector:target 1:1 and 0.5:1."
+      },
+      {
+        "title": "Over-investing in zero-coverage material",
+        "detail": "Exam-analysis lists zero exam-list coverage for RFdiffusion specifics, MoleculeNet benchmarks, AlphaGenome (28 January 2026), quantum computing (>1000 qubits), the hybrid peptide pipeline, CAR-T and snakebite antitoxin, the codon table (64 codons, 3 STOP) and pLDDT/PAE. Learn the headline constant and move on."
+      },
+      {
+        "title": "Flattening the taxonomies",
+        "detail": "AI, ML and DL are nested sets, not peer labels: DL is a sub-field of ML, ML of AI. The three learning paradigms (supervised, unsupervised, reinforcement learning) are siblings inside ML, not a hierarchy, and cross-validation is a resampling scheme, not a fourth paradigm. E8 and E11 are exactly the two comparison items."
+      }
+    ]
+  }
+}

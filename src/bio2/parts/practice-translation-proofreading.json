@@ -1,0 +1,150 @@
+{
+  "practice": [
+    {
+      "id": "bio2-q-translation-proofreading-1",
+      "question": "The 20 amino acids of proteins fall into four chemical property classes: hydrophobic, hydrophilic, charged and aromatic/polar. Four side chains are given here: (a) -CH(CH3)2 (valine), (b) -CH2-OH (serine), (c) -CH2-COO⁻ (aspartate), (d) -CH2- attached to a fused indole ring (tryptophan). For each side chain, name the property class it belongs to and say whether it will be buried in the core of a folded globular protein or lie on its water-exposed surface. Give one reason for each placement.",
+      "type": "Interpretation",
+      "difficulty": "easy",
+      "answer": "(a) Valine: hydrophobic; buried in the core, packed against other nonpolar side chains and away from water, because the group has no polar or charged part. (b) Serine: hydrophilic; on the surface, where its -OH can hydrogen-bond with water. (c) Aspartate: charged (negative); on the surface, where the carboxylate makes ionic contacts (salt bridges) with a positively charged side chain. (d) Tryptophan: aromatic/polar; usually at the buried interface, where the flat indole ring stacks with other aromatic rings and the ring N-H donates a hydrogen bond.",
+      "solutionSteps": [
+        {
+          "text": "Classify from the functional group in the side chain, not from its size; only then does the position in the folded protein follow.",
+          "math": "\\text{hydrophobic} \\mid \\text{hydrophilic} \\mid \\text{charged} \\mid \\text{aromatic/polar}"
+        },
+        {
+          "text": "(a) Only C-C and C-H bonds: no hydrogen-bond donor or acceptor and no charge, so the side chain is hydrophobic and is pushed into the core where it makes van der Waals contacts.",
+          "math": "\\text{(a) no O, N or S, no charge} \\Rightarrow \\text{hydrophobic} \\Rightarrow \\text{core}"
+        },
+        {
+          "text": "(b) The hydroxyl is both a hydrogen-bond donor and an acceptor, so the side chain is hydrophilic and stays on the surface, where it can bond with water.",
+          "math": "\\text{(b) } -\\mathrm{OH} \\Rightarrow \\text{hydrophilic} \\Rightarrow \\text{surface}"
+        },
+        {
+          "text": "(c) The carboxylate carries a formal negative charge, so the side chain is charged; charged groups stay on the surface and form ionic contacts.",
+          "math": "\\text{(c) } -\\mathrm{COO}^{-} \\Rightarrow \\text{charged} \\Rightarrow \\text{surface, ionic contact}"
+        },
+        {
+          "text": "(d) The indole is a large aromatic ring with an N-H donor, so the side chain is aromatic/polar and is usually found at the interface, buried enough to stack with other rings.",
+          "math": "\\text{(d) indole ring, aromatic and polar} \\Rightarrow \\text{aromatic/polar} \\Rightarrow \\text{buried interface}"
+        }
+      ],
+      "note": "Trap: judging the class by size (tryptophan is big but is aromatic/polar, not hydrophobic) or by position; deduce the class first. Exam skill: given a structural formula, name one of the four property classes.",
+      "topicIds": [
+        "translation-proofreading"
+      ]
+    },
+    {
+      "id": "bio2-q-translation-proofreading-2",
+      "question": "At a ribosome's decoding site the cognate tRNA binds more tightly than the near-cognate tRNA by ΔG = ε_correct - ε_incorrect = 0.15 eV, at T = 300 K with k_B = 8.617 × 10⁻⁵ eV/K. (a) If selection were by equilibrium binding alone, what ratio of correct to incorrect tRNA would this give? (b) What fraction of the selected tRNAs would then be wrong? (c) What binding free-energy difference would equilibrium binding have to supply to reach an error rate of 1 in 10⁴ (P_err = 10⁻⁴)? (d) The measured difference for the codon-anticodon interaction is about 0.0001 eV. What ratio and what wrong fraction does that give, and what does the comparison tell you about where the ribosome's specificity comes from?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) about 330 : 1 correct to incorrect (3.3 × 10²); (b) P_err = 1/(1 + 331) = 3.0 × 10⁻³, about 0.3 % wrong; (c) ΔG = 0.238 eV would be needed; (d) 1.004 : 1 and about 50 % wrong, so equilibrium binding alone gives no useful discrimination - the specificity must come from geometric and kinetic selection, not from binding energy.",
+      "solutionSteps": [
+        {
+          "text": "Convert the temperature into the thermal energy that every Boltzmann factor is measured against.",
+          "math": "k_B T = (8.617 \\times 10^{-5}\\ \\mathrm{eV/K})(300\\ \\mathrm{K}) = 0.02585\\ \\mathrm{eV}"
+        },
+        {
+          "text": "Apply Boltzmann statistics to the two bound states: the population ratio is fixed by the free-energy difference alone.",
+          "math": "\\frac{P_{\\mathrm{correct}}}{P_{\\mathrm{incorrect}}} = \\exp\\!\\left(\\frac{\\Delta G}{k_B T}\\right) = \\exp\\!\\left(\\frac{0.15\\ \\mathrm{eV}}{0.02585\\ \\mathrm{eV}}\\right) = \\exp\\!(5.80) \\approx 3.3 \\times 10^{2}"
+        },
+        {
+          "text": "Convert the ratio into the fraction that is wrong; the two states exhaust the bound population, so it is 1/(1 + ratio) and not 1/ratio.",
+          "math": "P_{\\mathrm{err}} = \\frac{1}{1 + 331} = 3.0 \\times 10^{-3} \\approx 0.3\\%"
+        },
+        {
+          "text": "Invert the relation for (c): an error rate of 10⁻⁴ demands a correct:incorrect ratio of (1 - P_err)/P_err = 9999, and the corresponding energy is k_B T times the logarithm of that ratio.",
+          "math": "\\Delta G = k_B T \\ln\\!\\left(\\frac{1 - P_{\\mathrm{err}}}{P_{\\mathrm{err}}}\\right) = (0.02585\\ \\mathrm{eV})\\ln\\!(9999) = (0.02585\\ \\mathrm{eV})(9.210) = 0.238\\ \\mathrm{eV}"
+        },
+        {
+          "text": "Insert the measured difference for (d): it is far too small to select anything, which is exactly why the slide has to look for another mechanism.",
+          "math": "\\exp\\!\\left(\\frac{0.0001\\ \\mathrm{eV}}{0.02585\\ \\mathrm{eV}}\\right) = 1.004, \\qquad P_{\\mathrm{err}} = \\frac{1}{1 + 1.004} = 0.50"
+        }
+      ],
+      "note": "Two traps: the wrong fraction is 1/(1 + ratio), not 1/ratio (it is fatal when the ratio is about 1), and the required 0.238 eV is what equilibrium binding would need, not a measured value. Exam skill: turn a selectivity into an energy and back.",
+      "topicIds": [
+        "translation-proofreading"
+      ],
+      "formulaIds": [
+        "bio2-f-translation-proofreading-boltzmann-selectivity"
+      ]
+    },
+    {
+      "id": "bio2-q-translation-proofreading-3",
+      "question": "The ribosome's decoding site must pick the correct tRNA out of many near-cognate ones, yet the binding free energy of a codon-anticodon pair differs between correct and incorrect tRNA by only about 0.0001 eV. Explain, as a mechanism, where the ribosome's specificity actually comes from. Your answer must: (a) show why an equilibrium binding (Boltzmann) picture cannot be the answer, quoting the 0.1 eV that base-pair hydrogen bonding is predicted to give and the correct:incorrect ratio it would buy; (b) explain the geometric check of the anticodon-codon pair, using the AAG/AAC example from the slides; (c) describe how kinetic proof reading adds further specificity - the high-energy intermediate, the sign of the coupling term, and the two reactions at which the wrong building block can detach; (d) state the rate inequality expressing that the committing step must outrun the escape step, with the values annotated on the slide; and (e) state what the additional accuracy costs.",
+      "type": "Explanation",
+      "difficulty": "medium",
+      "answer": "(a) Equilibrium binding would give P_c/P_i = exp(ΔG/k_B T); with ΔG = 0.1 eV and k_B T ≈ 0.026 eV at 298 K this is exp(3.85) ≈ 47 : 1, i.e. only about 2 % of selected tRNAs would be wrong, and with the measured 0.0001 eV it is ≈ 1.004 : 1, about 50 % wrong; binding energy therefore cannot be the source of specificity. (b) The decoding centre checks geometry, not just energy: a near-cognate anticodon differing in one base (AAC instead of AAG) still hydrogen-bonds, but cannot adopt the geometry the A site requires, so it is rejected even though its binding energy is nearly the same. (c) Kinetic proof reading: the reaction is coupled to an exergonic process (ε < 0, hydrolysis of GTP to GDP + Pi), which creates a high-energy intermediate; because the reaction now runs through an intermediate, the wrong building block has two points at which it can detach - reactions 1 and 3 - so the error rate is the product of two escape probabilities, (k_off/k_pep) × (k_c/k_cat), and each extra intermediate multiplies the discrimination. (d) k_pep/k_cat ≫ k_off/k_cat, with the annotated values 10² and 10⁻⁶, so the committing peptide-bond-forming step outruns the escape step by 10²/10⁻⁶ = 10⁸. (e) The high-energy intermediate costs free energy: a lower error rate is paid for with chemical energy, so low error rates do not come for free.",
+      "solutionSteps": [
+        {
+          "text": "Test the equilibrium hypothesis with the Boltzmann relation: the ratio of bound fractions is fixed by the free-energy difference alone, so a small ΔG can only buy a small discrimination.",
+          "math": "\\frac{P_{\\mathrm{correct}}}{P_{\\mathrm{incorrect}}} = \\exp\\!\\left(\\frac{\\Delta G}{k_B T}\\right), \\qquad k_B T = (8.617 \\times 10^{-5}\\ \\mathrm{eV/K})(298\\ \\mathrm{K}) \\approx 0.026\\ \\mathrm{eV}"
+        },
+        {
+          "text": "Insert the two differences from the slide: the value hydrogen bonding is predicted to give, and the value actually measured.",
+          "math": "\\exp\\!\\left(\\frac{0.1\\ \\mathrm{eV}}{0.026\\ \\mathrm{eV}}\\right) = \\exp\\!(3.85) \\approx 47, \\qquad \\exp\\!\\left(\\frac{0.0001\\ \\mathrm{eV}}{0.026\\ \\mathrm{eV}}\\right) = 1.004"
+        },
+        {
+          "text": "Geometric check: the A site verifies the three-dimensional fit of the anticodon-codon helix, so a one-base mismatch (AAC against AAG) is rejected on shape rather than on energy.",
+          "math": "\\text{AAG accepted} \\qquad \\text{AAC rejected on geometry, not on energy}"
+        },
+        {
+          "text": "Kinetic proof reading: coupling to an exergonic process creates a high-energy intermediate, so the wrong building block can leave at two points - reactions 1 and 3 - and the error rate becomes a product of escape probabilities.",
+          "math": "P_{\\mathrm{err}} = \\frac{k_{\\mathrm{off}}}{k_{\\mathrm{pep}}} \\times \\frac{k_{c}}{k_{\\mathrm{cat}}}, \\qquad \\varepsilon < 0"
+        },
+        {
+          "text": "State the slide's inequality with its annotated values; both ratios are referred to the same k_cat, so the statement is simply k_pep ≫ k_off, here by a factor of 10⁸.",
+          "math": "\\frac{k_{\\mathrm{pep}}}{k_{\\mathrm{cat}}} = 10^{2} \\gg \\frac{k_{\\mathrm{off}}}{k_{\\mathrm{cat}}} = 10^{-6}, \\qquad \\frac{k_{\\mathrm{pep}}}{k_{\\mathrm{off}}} = \\frac{10^{2}}{10^{-6}} = 10^{8}"
+        }
+      ],
+      "note": "Traps: presenting the Boltzmann factor as the ribosome's mechanism (it is the picture the slide shows failing), swapping 0.1 eV (predicted by base-pair H-bonding) with 0.0001 eV (measured), and claiming proof reading is free - the intermediate is made with GTP hydrolysis, ε < 0.",
+      "topicIds": [
+        "translation-proofreading"
+      ],
+      "formulaIds": [
+        "bio2-f-translation-proofreading-kinetic-error-rate",
+        "bio2-f-translation-proofreading-boltzmann-selectivity"
+      ]
+    },
+    {
+      "id": "bio2-q-translation-proofreading-4",
+      "question": "A ribosome proof-reads a near-cognate tRNA at two checkpoints: the wrong aminoacyl-tRNA escapes the A site before commitment at k_off = 0.40 s⁻¹ while the committing peptide-bond-forming step runs at k_pep = 2.0 × 10³ s⁻¹; the second checkpoint removes the non-committed aminoacyl group at k_c = 5.0 × 10⁻³ s⁻¹ while the catalytic peptidyl-transferase step runs at k_cat = 200 s⁻¹. The ribosome builds a 400-residue protein at 15 amino acids per second. (a) Show that the error rate per amino acid is the product of two escape probabilities and give its value. (b) How many wrong residues does the average such protein carry, and what fraction of the proteins made are free of errors? (c) A mutant abolishes the exergonic coupling (ε < 0), so the high-energy intermediate is never formed and the second checkpoint disappears. What is then the error rate per amino acid, how many wrong residues does the average protein carry, and what fraction of proteins carry at least one error? (d) How many wrong residues does one ribosome make per hour in the mutant and in the wild type? (e) Name the two reactions of the proof-reading scheme at which the wrong building block can detach, and state what the lost intermediate was made with.",
+      "type": "Calculation",
+      "difficulty": "hard",
+      "answer": "(a) P_err = (k_off/k_pep)(k_c/k_cat) = (2.0 × 10⁻⁴)(2.5 × 10⁻⁵) = 5.0 × 10⁻⁹ per amino acid, a total discrimination of 2.0 × 10⁸. (b) 400 × 5.0 × 10⁻⁹ = 2.0 × 10⁻⁶ wrong residues per protein, so about 0.999998 of proteins are error-free (one mistranslated protein in 5.0 × 10⁵). (c) With the second checkpoint gone, P_err = k_off/k_pep = 2.0 × 10⁻⁴ per amino acid, i.e. 400 × 2.0 × 10⁻⁴ = 0.080 wrong residues per protein on average, and the fraction of proteins carrying at least one error is 1 - (1 - 2.0 × 10⁻⁴)⁴⁰⁰ ≈ 0.077, i.e. about 7.7 % (roughly 1 protein in 13). (d) Wild type: (15 residues/s)(3600 s)(5.0 × 10⁻⁹) = 2.7 × 10⁻⁴ wrong residues per hour, i.e. about one error per 3700 h per ribosome; mutant: (15 residues/s)(3600 s)(2.0 × 10⁻⁴) = 10.8 wrong residues per hour. (e) Reactions 1 and 3; the intermediate was made by coupling the reaction to an exergonic process (ε < 0), the hydrolysis of GTP to GDP + Pi, which is what pays for the extra accuracy.",
+      "solutionSteps": [
+        {
+          "text": "First checkpoint: the escape flux over the committing flux; its reciprocal is the specificity of that checkpoint.",
+          "math": "p_1 = \\frac{k_{\\mathrm{off}}}{k_{\\mathrm{pep}}} = \\frac{0.40\\ \\mathrm{s}^{-1}}{2.0 \\times 10^{3}\\ \\mathrm{s}^{-1}} = 2.0 \\times 10^{-4}, \\qquad D_1 = \\frac{k_{\\mathrm{pep}}}{k_{\\mathrm{off}}} = 5.0 \\times 10^{3}"
+        },
+        {
+          "text": "Second checkpoint: here the wrong aminoacyl group is removed by the water-releasing hydrolysis step, so the discrimination is the catalytic step over that step.",
+          "math": "p_2 = \\frac{k_{c}}{k_{\\mathrm{cat}}} = \\frac{5.0 \\times 10^{-3}\\ \\mathrm{s}^{-1}}{200\\ \\mathrm{s}^{-1}} = 2.5 \\times 10^{-5}, \\qquad D_2 = \\frac{k_{\\mathrm{cat}}}{k_{c}} = 4.0 \\times 10^{4}"
+        },
+        {
+          "text": "A near-miss only makes an error if it escapes both checkpoints (reactions 1 and 3), so multiply the two escape probabilities - adding them would lose five orders of magnitude of accuracy.",
+          "math": "P_{\\mathrm{err}} = p_1 p_2 = (2.0 \\times 10^{-4})(2.5 \\times 10^{-5}) = 5.0 \\times 10^{-9}, \\qquad D_{\\mathrm{total}} = D_1 D_2 = 2.0 \\times 10^{8}"
+        },
+        {
+          "text": "Propagate the per-amino-acid error rate to the finished protein: multiply by the number of residues, and the fraction of proteins with at least one error is one minus the error-free fraction.",
+          "math": "\\langle N_{\\mathrm{wrong}} \\rangle = 400 \\times 5.0 \\times 10^{-9} = 2.0 \\times 10^{-6}, \\qquad P(\\text{error-free}) = 1 - 2.0 \\times 10^{-6} \\approx 0.999998"
+        },
+        {
+          "text": "Mutant: without the exergonic coupling there is no high-energy intermediate, so only the first checkpoint remains.",
+          "math": "P_{\\mathrm{err}}^{\\mathrm{mut}} = \\frac{k_{\\mathrm{off}}}{k_{\\mathrm{pep}}} = 2.0 \\times 10^{-4}, \\qquad \\langle N_{\\mathrm{wrong}} \\rangle = 400 \\times 2.0 \\times 10^{-4} = 0.080"
+        },
+        {
+          "text": "Fraction of mutant proteins carrying at least one error, and the hourly error output of one ribosome in each case.",
+          "math": "P(\\geq 1\\ \\text{error}) = 1 - (1 - 2.0 \\times 10^{-4})^{400} = 1 - 0.9231 = 0.077, \\qquad (15\\ \\mathrm{s}^{-1})(3600\\ \\mathrm{s})(5.0 \\times 10^{-9}) = 2.7 \\times 10^{-4}\\ \\mathrm{h}^{-1}, \\quad (15\\ \\mathrm{s}^{-1})(3600\\ \\mathrm{s})(2.0 \\times 10^{-4}) = 10.8\\ \\mathrm{h}^{-1}"
+        }
+      ],
+      "note": "Traps: adding the two escape probabilities instead of multiplying them, and thinking that the error rate per amino acid is what matters for a protein - it must be multiplied by the chain length. Exam skill: propagate a rate to the level of the finished product.",
+      "topicIds": [
+        "translation-proofreading"
+      ],
+      "formulaIds": [
+        "bio2-f-translation-proofreading-kinetic-error-rate"
+      ]
+    }
+  ]
+}

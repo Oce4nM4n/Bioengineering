@@ -1,0 +1,412 @@
+[
+  {
+    "id": "mutation-and-genetic-code",
+    "title": "Point mutations, mutagens, DNA repair and gene expression",
+    "priority": "high",
+    "summary": "Base change to protein effect, mutagens, the three repair pathways, TF gradients and gene expression.",
+    "prerequisites": [],
+    "sources": [
+      "s-04.md",
+      "s-05.md"
+    ],
+    "absorbs": [
+      "Point mutations: transitions, transversions and protein-level consequences",
+      "Chemical and radiation mutagens",
+      "Biological mutagens: transposons, viruses and bacteria",
+      "DNA repair: proofreading, mismatch repair, excision repair",
+      "Development: morphogen gradients and the French flag"
+    ],
+    "evidence": "Q1 is the list's only calculation question; Q7 (mutagens, repair) and Q8 (mutation to gene expression) also hit it — 3 of 24 questions plus the single compute skill; mutation/nucleotide change counts 4 (Q1, Q6, Q7, Q8).",
+    "formulaIds": [
+      "bio4-f-mutation-and-genetic-code-morphogen-threshold",
+      "bio4-f-mutation-and-genetic-code-reading-frame",
+      "bio4-f-mutation-and-genetic-code-carbon14-decay"
+    ],
+    "exampleIds": [
+      "bio4-e-mutation-and-genetic-code-1",
+      "bio4-e-mutation-and-genetic-code-2",
+      "bio4-e-mutation-and-genetic-code-3"
+    ],
+    "calculatorIds": [
+      "mutation-effect-calculator"
+    ],
+    "simIds": [],
+    "examIds": [
+      "bio4-q-mutation-and-genetic-code-1",
+      "bio4-q-mutation-and-genetic-code-2",
+      "bio4-q-mutation-and-genetic-code-3",
+      "bio4-q-mutation-and-genetic-code-4"
+    ]
+  },
+  {
+    "id": "darwinian-framework",
+    "title": "Darwin's framework: variation, inheritance, selection, gene pool",
+    "priority": "high",
+    "summary": "Darwin's pillars, alleles and gene pool, finch beaks/BMP4, peppered moth, convergence, Luria-Delbrück, clinical antibiotic resistance.",
+    "prerequisites": [
+      "mutation-and-genetic-code"
+    ],
+    "sources": [
+      "s-03.md",
+      "s-04.md",
+      "s-05.md"
+    ],
+    "absorbs": [
+      "Darwin's framework and the gene pool",
+      "Phenotypic variation and speciation: Darwin's finches and BMP4",
+      "Natural selection in the field: peppered moth and convergent evolution",
+      "Luria-Delbrück: is mutation random?",
+      "Antibiotic resistance in a clinical isolate"
+    ],
+    "evidence": "4 exam-list questions (Q4 conditions for evolution, Q5 allele/gene pool, Q8 mutation to gene expression, Q13 convergent evolution); exam-analysis flags the Luria-Delbrück scatter and clinical MIC timeline as priority-0 course content.",
+    "formulaIds": [
+      "bio4-f-darwinian-framework-hardy-weinberg",
+      "bio4-f-darwinian-framework-selection-change",
+      "bio4-f-darwinian-framework-fluctuation-test"
+    ],
+    "exampleIds": [
+      "bio4-e-darwinian-framework-1",
+      "bio4-e-darwinian-framework-2",
+      "bio4-e-darwinian-framework-3"
+    ],
+    "calculatorIds": [
+      "gene-pool-and-selection-calculator"
+    ],
+    "simIds": [],
+    "examIds": [
+      "bio4-q-darwinian-framework-1",
+      "bio4-q-darwinian-framework-2",
+      "bio4-q-darwinian-framework-3",
+      "bio4-q-darwinian-framework-4"
+    ]
+  },
+  {
+    "id": "sources-of-genetic-variability",
+    "title": "Sources of genetic variability: mutation, recombination, HGT, duplication, GWAS",
+    "priority": "high",
+    "summary": "Mutation, recombination, HGT, genome duplication and pseudogenes, GWAS mapping SNPs to traits and missing heritability.",
+    "prerequisites": [
+      "mutation-and-genetic-code",
+      "darwinian-framework"
+    ],
+    "sources": [
+      "s-04.md",
+      "s-06.md"
+    ],
+    "absorbs": [
+      "Sources of genetic variability: mutation, recombination, horizontal gene transfer",
+      "Large-scale genomic change: duplication, rearrangement, pseudogenes and the globin tree",
+      "GWAS and the missing heritability problem"
+    ],
+    "evidence": "4 exam-list questions (Q6 diversity, Q9 duplication, Q10 HGT, Q11 GWAS); recombination and HGT count 2 each (Q6, Q10), duplication/pseudogenes 2 (Q6, Q9); Q11 is one of 3 derive and 5 interpret-a-dataset questions (Manhattan plot, p = 10^-4, 180 genes, 10% of height variance).",
+    "formulaIds": [
+      "bio4-f-sources-of-genetic-variability-gwas-z-test",
+      "bio4-f-sources-of-genetic-variability-manhattan-bonferroni",
+      "bio4-f-sources-of-genetic-variability-heritability"
+    ],
+    "exampleIds": [
+      "bio4-e-sources-of-genetic-variability-1",
+      "bio4-e-sources-of-genetic-variability-2",
+      "bio4-e-sources-of-genetic-variability-3"
+    ],
+    "calculatorIds": [
+      "gwas-and-heritability-calculator"
+    ],
+    "simIds": [],
+    "examIds": [
+      "bio4-q-sources-of-genetic-variability-1",
+      "bio4-q-sources-of-genetic-variability-2",
+      "bio4-q-sources-of-genetic-variability-3",
+      "bio4-q-sources-of-genetic-variability-4"
+    ]
+  },
+  {
+    "id": "molecular-phylogenetics",
+    "title": "Tree of life, rRNA alignments, molecular clocks and LUCA",
+    "priority": "medium",
+    "summary": "Time-scaled tree of life and LUCA; rRNA alignments and the Needleman-Wunsch matrix into distance trees and dated divergence.",
+    "prerequisites": [
+      "darwinian-framework"
+    ],
+    "sources": [
+      "s-02.md"
+    ],
+    "absorbs": [
+      "The tree of life and the LUCA reconstruction",
+      "Comparing sequences and dating divergence: rRNA, alignments, molecular clocks"
+    ],
+    "evidence": "2 exam-list questions (Q2 alignments to phylogenetic trees, Q3 evidence for LUCA); Q2 is one of only 3 derive-skill questions and rests on scoring match +1, mismatch -1, gap -1 and clock anchors 1.8, 3.4, 20.0 MY.",
+    "formulaIds": [
+      "bio4-f-molecular-phylogenetics-needleman-wunsch",
+      "bio4-f-molecular-phylogenetics-molecular-clock"
+    ],
+    "exampleIds": [
+      "bio4-e-molecular-phylogenetics-1",
+      "bio4-e-molecular-phylogenetics-2",
+      "bio4-e-molecular-phylogenetics-3"
+    ],
+    "calculatorIds": [
+      "alignment-and-clock-calculator",
+      "needleman-wunsch-calculator"
+    ],
+    "simIds": [],
+    "examIds": [
+      "bio4-q-molecular-phylogenetics-1",
+      "bio4-q-molecular-phylogenetics-2",
+      "bio4-q-molecular-phylogenetics-3",
+      "bio4-q-molecular-phylogenetics-4"
+    ]
+  },
+  {
+    "id": "viruses",
+    "title": "Viruses: information flow, life cycles, phages and immune escape",
+    "priority": "high",
+    "summary": "Baltimore classes, RT and RdRp routes, viral genome economy, phage anatomy and lytic/lysogenic cycles, phage display, HIV, Omicron escape.",
+    "prerequisites": [
+      "mutation-and-genetic-code"
+    ],
+    "sources": [
+      "s-07.md",
+      "s-08.md",
+      "s-09.md"
+    ],
+    "absorbs": [
+      "Viruses: molecular parasites, Baltimore classes, information flow and genome economy",
+      "Bacteriophages: anatomy, gene expression, life cycles and phage display",
+      "Phage therapy and biofilm intervention",
+      "Eukaryotic viruses: the HIV cycle and Omicron antibody escape",
+      "Omicron immune escape"
+    ],
+    "evidence": "3 exam-list questions (Q14 central-dogma extensions, one of only 3 derive-skill questions; Q15 lytic vs lysogenic cycle; Q16 retrovirus and HIV cycle); Omicron EC50 fold-shifts up to 30.5x and phage display/therapy are exam-analysis priority-0 course content.",
+    "formulaIds": [
+      "bio4-f-viruses-ec50-fold-shift",
+      "bio4-f-viruses-genome-economy",
+      "bio4-f-viruses-virion-surface-area"
+    ],
+    "exampleIds": [
+      "bio4-e-viruses-1",
+      "bio4-e-viruses-2",
+      "bio4-e-viruses-3"
+    ],
+    "calculatorIds": [],
+    "simIds": [
+      "immune-escape-simulator"
+    ],
+    "examIds": [
+      "bio4-q-viruses-1",
+      "bio4-q-viruses-2",
+      "bio4-q-viruses-3",
+      "bio4-q-viruses-4"
+    ]
+  },
+  {
+    "id": "laboratory-evolution",
+    "title": "Laboratory evolution: Dallinger, Lenski LTEE, directed evolution, ALE",
+    "priority": "medium",
+    "summary": "Dallinger's 1880-1886 ramp, the 12-population LTEE, directed-evolution cycle with fitness and stability landscapes, ALE, LacZ optimum, de novo multicellularity.",
+    "prerequisites": [
+      "darwinian-framework",
+      "sources-of-genetic-variability"
+    ],
+    "sources": [
+      "s-09.md",
+      "s-10.md"
+    ],
+    "absorbs": [
+      "Laboratory evolution: Dallinger and the Lenski LTEE",
+      "Directed evolution: fitness landscapes, stability and thermophiles",
+      "Adaptive laboratory evolution (ALE)",
+      "Optimality of protein expression (LacZ)",
+      "De novo evolution of multicellularity"
+    ],
+    "evidence": "Q12 (ALE and directed evolution) names ALE, directed evolution, fitness landscapes and the LTEE, and exam-analysis attaches dG_f -3/-4 kcal/mol, 12 populations at 1%/day and Dallinger 15 to 70 °C to it; 5 candidate headings here.",
+    "formulaIds": [
+      "bio4-f-laboratory-evolution-generations-per-transfer",
+      "bio4-f-laboratory-evolution-mutation-accumulation-rate",
+      "bio4-f-laboratory-evolution-folding-free-energy-shift"
+    ],
+    "exampleIds": [
+      "bio4-e-laboratory-evolution-1",
+      "bio4-e-laboratory-evolution-2",
+      "bio4-e-laboratory-evolution-3"
+    ],
+    "calculatorIds": [],
+    "simIds": [
+      "selection-search-simulator"
+    ],
+    "examIds": [
+      "bio4-q-laboratory-evolution-1",
+      "bio4-q-laboratory-evolution-2",
+      "bio4-q-laboratory-evolution-3",
+      "bio4-q-laboratory-evolution-4"
+    ]
+  },
+  {
+    "id": "biodiversity-and-mass-extinction",
+    "title": "Biodiversity, biomass distribution and the sixth mass extinction",
+    "priority": "medium",
+    "summary": "8.7 M species and 99% extinction, Earth biomass in Gt C, the sixth mass extinction, ecosystem services, 25 hotspots, biodiversity leakage.",
+    "prerequisites": [],
+    "sources": [
+      "s-01.md",
+      "s-11.md",
+      "s-12.md",
+      "s-13.md"
+    ],
+    "absorbs": [
+      "Biodiversity: how much life is there, and how do we know?",
+      "Why ecology for engineers (module roadmap, part II)",
+      "Biomass distribution on Earth",
+      "Biodiversity loss: from human arrival to the sixth mass extinction",
+      "The value of biodiversity: ecosystem services, discovery and hotspots",
+      "Biodiversity leakage and the market"
+    ],
+    "evidence": "Q17 (biomass, sixth mass extinction) is one of the 5 interpret-a-dataset questions: 450/70/12/7/4/2/0.2 Gt C and a background rate of 2 species per million species per year; Q19 tests leakage (+0.10 domestic vs -0.02/-0.03 per 1000 km²); prompts E2, E3, E4 add 3 more.",
+    "formulaIds": [
+      "bio4-f-biodiversity-and-mass-extinction-standing-biomass",
+      "bio4-f-biodiversity-and-mass-extinction-background-extinction-rate",
+      "bio4-f-biodiversity-and-mass-extinction-biodiversity-leakage-net"
+    ],
+    "exampleIds": [
+      "bio4-e-biodiversity-and-mass-extinction-1",
+      "bio4-e-biodiversity-and-mass-extinction-2",
+      "bio4-e-biodiversity-and-mass-extinction-3"
+    ],
+    "calculatorIds": [],
+    "simIds": [
+      "planetary-pressure-simulator"
+    ],
+    "examIds": [
+      "bio4-q-biodiversity-and-mass-extinction-1",
+      "bio4-q-biodiversity-and-mass-extinction-2",
+      "bio4-q-biodiversity-and-mass-extinction-3"
+    ]
+  },
+  {
+    "id": "ecosystem-engineering",
+    "title": "Engineering ecosystems: gene drives, de-extinction, breeding, genetic engineering",
+    "priority": "high",
+    "summary": "Gene drives above 50% transmission with Anopheles cages, de-extinction as ecological engineering, maize/Brassica breeding, 2024 EU plant-GE rules.",
+    "prerequisites": [
+      "darwinian-framework",
+      "biodiversity-and-mass-extinction"
+    ],
+    "sources": [
+      "s-03.md",
+      "s-13.md",
+      "s-14.md"
+    ],
+    "absorbs": [
+      "Artificial selection: maize and Brassica",
+      "De-extinction as ecological engineering",
+      "Gene drives: mechanism, spread and a malaria application",
+      "Bioengineering agriculture: technology maturity and regulation"
+    ],
+    "evidence": "4 exam-list questions (Q18 gene drive, Q20, Q21 de-extinction, Q24 genetic engineering vs breeding); Q18 is one of the 5 interpret-a-dataset questions (allele frequency to fixation; 241 M malaria cases and 627 000 deaths in 2020); prompts E5, E6 also land here.",
+    "formulaIds": [
+      "bio4-f-ecosystem-engineering-gene-drive-transmission",
+      "bio4-f-ecosystem-engineering-gene-drive-sweep-time"
+    ],
+    "exampleIds": [
+      "bio4-e-ecosystem-engineering-1",
+      "bio4-e-ecosystem-engineering-2",
+      "bio4-e-ecosystem-engineering-3"
+    ],
+    "calculatorIds": [],
+    "simIds": [
+      "gene-drive-sweep-simulator"
+    ],
+    "examIds": [
+      "bio4-q-ecosystem-engineering-1",
+      "bio4-q-ecosystem-engineering-2",
+      "bio4-q-ecosystem-engineering-3",
+      "bio4-q-ecosystem-engineering-4"
+    ]
+  },
+  {
+    "id": "agriculture-and-planetary-cycles",
+    "title": "Agriculture and the planetary cycles: nitrogen and methane",
+    "priority": "medium",
+    "summary": "Haber-Bosch and fertiliser take-over of the nitrogen cycle with eutrophication; the agricultural methane budget and its 9 ± 2 year lifetime.",
+    "prerequisites": [
+      "biodiversity-and-mass-extinction"
+    ],
+    "sources": [
+      "s-14.md"
+    ],
+    "absorbs": [
+      "Agriculture and the nitrogen cycle",
+      "Methane and agriculture"
+    ],
+    "evidence": "2 exam-list questions (Q22 nitrogen and eutrophication, Q23 agricultural methane), both in the 5 interpret-a-dataset list, with nitrogen fluxes in x10^9 mol per year (marine denitrification 17.0, Haber-Bosch 3.3) and a methane budget of 592 vs 571 TgCH4 in 2017.",
+    "formulaIds": [
+      "bio4-f-agriculture-and-planetary-cycles-methane-one-box-budget",
+      "bio4-f-agriculture-and-planetary-cycles-n-flux-unit-conversion"
+    ],
+    "exampleIds": [
+      "bio4-e-agriculture-and-planetary-cycles-1",
+      "bio4-e-agriculture-and-planetary-cycles-2",
+      "bio4-e-agriculture-and-planetary-cycles-3"
+    ],
+    "calculatorIds": [],
+    "simIds": [
+      "planetary-pressure-simulator"
+    ],
+    "examIds": [
+      "bio4-q-agriculture-and-planetary-cycles-1",
+      "bio4-q-agriculture-and-planetary-cycles-2",
+      "bio4-q-agriculture-and-planetary-cycles-3",
+      "bio4-q-agriculture-and-planetary-cycles-4"
+    ]
+  },
+  {
+    "id": "designing-biology-and-governance",
+    "title": "Designing biology: computation, synthetic life and governance",
+    "priority": "low",
+    "summary": "Genetic algorithms and the NASA antenna, JCVI's 107 kb synthetic genome, AI-designed phages, BCI and SMN1 gene therapy, gain-of-function policy, governance polls.",
+    "prerequisites": [
+      "laboratory-evolution",
+      "ecosystem-engineering"
+    ],
+    "sources": [
+      "s-01.md",
+      "s-06.md",
+      "s-07.md",
+      "s-08.md",
+      "s-09.md",
+      "s-11.md",
+      "s-14.md",
+      "s-15.md"
+    ],
+    "absorbs": [
+      "Module framing, learning objectives and roadmap",
+      "Bioengineering human health: brain-computer interfaces, gene therapy and ICU data",
+      "Synthetic life and AI-designed viruses",
+      "Gain-of-function research: science, policy and ethics",
+      "Genetic algorithms: representation, selection and crossover",
+      "Governance: do we want these technologies?",
+      "Take-home messages and course logistics"
+    ],
+    "evidence": "0 exam-list questions name this material; exam-analysis lists the synthetic minimal genome, AI-designed phages and genetic algorithms under 'exam priority 0 but real course content'. Only the unnumbered prompts E1 (gain of function) and E7 (net positive or negative) touch it.",
+    "formulaIds": [
+      "bio4-f-designing-biology-and-governance-ga-selection-mutation",
+      "bio4-f-designing-biology-and-governance-crossover-design-space"
+    ],
+    "exampleIds": [
+      "bio4-e-designing-biology-and-governance-1",
+      "bio4-e-designing-biology-and-governance-2",
+      "bio4-e-designing-biology-and-governance-3"
+    ],
+    "calculatorIds": [],
+    "simIds": [
+      "gene-drive-sweep-simulator",
+      "selection-search-simulator"
+    ],
+    "examIds": [
+      "bio4-q-designing-biology-and-governance-1",
+      "bio4-q-designing-biology-and-governance-2",
+      "bio4-q-designing-biology-and-governance-3",
+      "bio4-q-designing-biology-and-governance-4"
+    ]
+  }
+]

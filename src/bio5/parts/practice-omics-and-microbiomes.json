@@ -1,0 +1,112 @@
+{
+  "practice": [
+    {
+      "id": "bio5-q-omics-and-microbiomes-1",
+      "question": "A soil metagenome is assembled and binned into 6 metagenomic assembled genomes (MAGs) with a combined length of 2.7 x 10^7 bp that carry 24 000 genes in total. (a) What is the mean gene length across the binned genomes? (b) A single bacterial genome is quoted as 5 x 10^6 bp with 4000-5000 genes. How many times larger is the combined community sequence than one such genome, and does your mean gene length fall inside the 1.0-1.25 kbp band implied by the slide's own numbers?",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "(a) 1125 bp per gene (1.13 kbp); (b) 5.4 times larger than one genome, and 1.125 kbp lies inside the 1.0-1.25 kbp band.",
+      "solutionSteps": [
+        {
+          "text": "The binned community is one sequence pool with one gene pool, so mean gene length = total sequence divided by total gene count.",
+          "math": "\\bar{L}_{\\text{gene}} = \\frac{L_{\\text{total}}}{n_{\\text{genes}}} = \\frac{2.7 \\times 10^{7}\\ \\mathrm{bp}}{24000\\ \\text{genes}} = 1125\\ \\mathrm{bp}"
+        },
+        {
+          "text": "Compare the community total with one bacterial genome of 5 x 10^6 bp.",
+          "math": "\\frac{2.7 \\times 10^{7}\\ \\mathrm{bp}}{5 \\times 10^{6}\\ \\mathrm{bp}} = 5.4"
+        },
+        {
+          "text": "The slide's own numbers give the band 5 x 10^6 bp / 5000 genes up to 5 x 10^6 bp / 4000 genes; 1125 bp is inside it.",
+          "math": "\\frac{5 \\times 10^{6}}{5000} = 1000\\ \\mathrm{bp} \\le 1125\\ \\mathrm{bp} \\le \\frac{5 \\times 10^{6}}{4000} = 1250\\ \\mathrm{bp}"
+        }
+      ],
+      "note": "The trap: 2.7 x 10^7 bp is a community total, so it must be divided by the community gene count, not by the 4000-5000 genes of one genome.",
+      "topicIds": ["omics-and-microbiomes"],
+      "formulaIds": ["bio5-f-omics-and-microbiomes-average-gene-length"]
+    },
+    {
+      "id": "bio5-q-omics-and-microbiomes-2",
+      "question": "A stool sample is diluted 10^-4 and 0.50 mL of the dilution is spread on agar, giving 192 colonies. DAPI staining of the undiluted sample counts 3.84 x 10^8 cells per mL. (a) What is the colony-forming-unit density of the undiluted sample in CFU per mL? (b) What is the plate count anomaly factor F, and what percentage of the cells is culturable? (c) How many cells per mL does culturing miss, and what CFU per mL would you have expected if the same sample had shown only a 10-fold anomaly?",
+      "type": "Calculation",
+      "difficulty": "medium",
+      "answer": "(a) 3.84 x 10^6 CFU/mL; (b) F = 100-fold, so 1% of the cells is culturable; (c) 3.80 x 10^8 cells/mL are missed, and a 10-fold anomaly would have given 3.84 x 10^7 CFU/mL.",
+      "solutionSteps": [
+        {
+          "text": "Turn the plate into a concentration of the diluted sample: 192 colonies in 0.50 mL.",
+          "math": "C_{\\text{dil}} = \\frac{192\\ \\mathrm{CFU}}{0.50\\ \\mathrm{mL}} = 384\\ \\mathrm{CFU/ml}"
+        },
+        {
+          "text": "Undo the 10^-4 dilution to get the undiluted sample.",
+          "math": "C_{\\text{orig}} = 384\\ \\mathrm{CFU/ml} \\times 10^{4} = 3.84 \\times 10^{6}\\ \\mathrm{CFU/ml}"
+        },
+        {
+          "text": "Anomaly factor = direct count over colony count; cells/ml over CFU/ml cancels, so F is dimensionless and must exceed 1.",
+          "math": "F = \\frac{N_{\\text{total}}}{N_{\\text{colonies}}} = \\frac{3.84 \\times 10^{8}\\ \\mathrm{cells/ml}}{3.84 \\times 10^{6}\\ \\mathrm{CFU/ml}} = 100"
+        },
+        {
+          "text": "Culturable fraction is 1/F, missed cells are the difference of the two counts, and a 10-fold anomaly means dividing the direct count by 10.",
+          "math": "\\frac{1}{F} = 0.01 = 1\\% ,\\quad N_{\\text{missed}} = 3.84 \\times 10^{8} - 3.84 \\times 10^{6} = 3.80 \\times 10^{8}\\ \\mathrm{cells/ml},\\quad C_{10} = \\frac{3.84 \\times 10^{8}}{10} = 3.84 \\times 10^{7}\\ \\mathrm{CFU/ml}"
+        }
+      ],
+      "note": "The trap: \"10 or 100 fold\" is a fold factor, not a percentage, and the 10^-4 dilution must be undone before the plate count is compared with the direct count.",
+      "topicIds": ["omics-and-microbiomes"],
+      "formulaIds": ["bio5-f-omics-and-microbiomes-plate-count-anomaly"]
+    },
+    {
+      "id": "bio5-q-omics-and-microbiomes-3",
+      "question": "A culture started from one cell becomes visible at about 10^9 cells per mL. (a) How many binary-fission doublings does that take? (b) Using a generation time of 15 min for a vibrio and 30 h for Pelagibacter, both taken from the slide's ranges, how long does each species need to reach 10^9 cells per mL? (c) How many times longer does Pelagibacter need, and can it reach the threshold inside 48 h of laboratory time?",
+      "type": "Estimation",
+      "difficulty": "medium",
+      "answer": "(a) 29.9 doublings, i.e. about 30; (b) the vibrio needs 7.5 h and Pelagibacter 897 h, about 37 days; (c) Pelagibacter needs 120 times longer and cannot reach 10^9 cells/mL in 48 h, while the vibrio easily can.",
+      "solutionSteps": [
+        {
+          "text": "Each doubling doubles the population, so the number of doublings is a base-2 logarithm.",
+          "math": "n = \\log_{2}\\left(\\frac{10^{9}}{1}\\right) = 9 \\times 3.3219 = 29.9\\ \\text{doublings}"
+        },
+        {
+          "text": "Elapsed time = doublings x generation time; convert the vibrio's minutes to hours.",
+          "math": "t_{\\text{vibrio}} = 29.9 \\times 15\\ \\mathrm{min} = 449\\ \\mathrm{min} = 7.48\\ \\mathrm{h}"
+        },
+        {
+          "text": "The same doubling count applies to Pelagibacter, whose generation time is already in hours.",
+          "math": "t_{\\text{Pelagibacter}} = 29.9 \\times 30\\ \\mathrm{h} = 897\\ \\mathrm{h} = 37.4\\ \\mathrm{days}"
+        },
+        {
+          "text": "The time ratio equals the generation-time ratio, and 897 h far exceeds 48 h.",
+          "math": "\\frac{897\\ \\mathrm{h}}{7.48\\ \\mathrm{h}} = 120 ,\\quad 897\\ \\mathrm{h} > 48\\ \\mathrm{h}"
+        }
+      ],
+      "note": "The trap: log10 gives 9, which counts decades and not divisions, and t = n x g only works once the generation time and the time are in the same unit.",
+      "topicIds": ["omics-and-microbiomes"],
+      "formulaIds": ["bio5-f-omics-and-microbiomes-number-of-doublings"]
+    },
+    {
+      "id": "bio5-q-omics-and-microbiomes-4",
+      "question": "A stool sample from a patient with recurrent Clostridium difficile infection is profiled three ways. Shotgun metagenomics gives 2.6 x 10^9 bp of assembled sequence binned into 380 MAGs, one of which carries a complete butyrate-production pathway, and 16S metataxonomics shows Escherichia at 0.4% relative abundance. Metatranscriptomics detects no transcript from the butyrate genes, and metabolomics finds 5 umol/L butyrate in the faecal water against 100 umol/L in a healthy donor. Plating the same sample on standard agar gives counts 100-fold below the DAPI count. (a) Which result shows that the butyrate genes are present, and which shows whether they are working? (b) What can and cannot you conclude about butyrate production in this patient? (c) Explain the mechanism by which metagenomics counts the cells that agar misses. (d) How does metagenomics turn a stool transplant into a monitored treatment? Name the four workflow steps and the two delivery routes.",
+      "type": "Interpretation",
+      "difficulty": "hard",
+      "answer": "(a) Metagenomics with MAG binning (and metataxonomics for who is there) shows the genes are present; metatranscriptomics and metabolomics show whether they are working. (b) You can conclude that the pathway genes and Escherichia are present and that the patient is making little butyrate (5 umol/L versus 100 umol/L, no transcripts, low metabolite). You cannot conclude from the metagenome alone that the pathway is expressed or active, because DNA can come from dormant or dead cells. (c) All DNA in the sample is extracted and sequenced without culturing; reads are assembled into contigs and binned by coverage, tetranucleotide composition and strain-typical marker genes into MAGs, so the ~99% of cells that standard media do not grow is still counted; the plate is a biased sample because media select for a fast-growing minority. (d) Four steps: stool from a healthy donor, processing, pills or liquid, delivery into the gut; two delivery routes: nasal/duodenal tube and colonoscopy, both ending in the colon. Metagenomics then tests whether the donor microbiome establishes, tracks the changes over time and identifies the key species responsible for success.",
+      "solutionSteps": [
+        {
+          "text": "Separate genotype from activity: the MAG proves the pathway is present, the missing transcripts and the low metabolite prove it is not being expressed here.",
+          "math": "\\text{MAG with pathway genes} \\Rightarrow \\text{genes present} ,\\quad \\text{no transcript} \\Rightarrow \\text{not expressed} ,\\quad 5\\ \\mu\\mathrm{mol/L} \\ll 100\\ \\mu\\mathrm{mol/L}"
+        },
+        {
+          "text": "Quantify how much of the community the plate misses.",
+          "math": "F = \\frac{N_{\\text{total}}}{N_{\\text{colonies}}} = 100 \\Rightarrow \\frac{1}{F} = 0.01 = 1\\%\\ \\text{culturable} ,\\quad 99\\%\\ \\text{seen only by sequencing}"
+        },
+        {
+          "text": "The mechanism behind the counting: sequence every DNA molecule in the sample, assemble, then bin by coverage, tetranucleotide composition and marker genes, so a genome is reconstructed without ever isolating a cell.",
+          "math": "\\text{reads} \\to \\text{contigs} \\to \\text{binning} \\to \\text{MAGs},\\quad L_{\\text{MAGs}} = 2.6 \\times 10^{9}\\ \\mathrm{bp} \\gg 0.01 \\times 2.6 \\times 10^{9}\\ \\mathrm{bp}"
+        },
+        {
+          "text": "FMT workflow: donor stool to processing to pills or liquid to delivery, with two routes that both end in the colon.",
+          "math": "\\text{donor stool} \\to \\text{processing} \\to \\text{pills/liquid} \\to \\text{delivery};\\quad \\text{routes: nasal/duodenal tube, colonoscopy}"
+        }
+      ],
+      "note": "The trap: DNA presence is not activity, and a MAG is a consensus reconstruction, not an isolated cell; exam habit is to name which omics layer answers which question.",
+      "topicIds": ["omics-and-microbiomes"],
+      "formulaIds": ["bio5-f-omics-and-microbiomes-plate-count-anomaly"]
+    }
+  ]
+}

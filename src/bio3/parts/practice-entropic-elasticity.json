@@ -1,0 +1,149 @@
+{
+  "practice": [
+    {
+      "id": "bio3-q-entropic-elasticity-1",
+      "question": "A disordered polypeptide segment has a contour length L = 200 nm and a Kuhn length l = 2.0 nm. At T = 298 K it is pulled between two traps to an end-to-end distance R = 40 nm. (a) How many Kuhn segments does the chain have, and what is the root-mean-square end-to-end distance of its free coil? (b) What is the entropic spring constant of the chain? (c) What holding force is needed to keep the ends at R = 40 nm? (d) How much configurational entropy does the chain lose when it is stretched from R = 0 to R = 40 nm, in k_B per molecule and in J/(mol K)? Use k_B = 1.38 x 10^-23 J/K and R_gas = 8.31 J/(mol K).",
+      "type": "Calculation",
+      "difficulty": "easy",
+      "answer": "N = 100 segments; R_rms = 20 nm; k_spring = 3.08 x 10^-5 N/m = 0.031 pN/nm; |f| = 1.23 x 10^-12 N = 1.23 pN at R = 40 nm; entropy loss Delta S = -6 k_B per molecule = -50 J/(mol K).",
+      "solutionSteps": [
+        {
+          "text": "One Kuhn segment has length l, so the number of independent segments follows from the contour length.",
+          "math": "N = \\frac{L}{l} = \\frac{200\\ \\mathrm{nm}}{2.0\\ \\mathrm{nm}} = 100"
+        },
+        {
+          "text": "A random walk of N steps of length l has <R^2> = N l^2, so the coil is far shorter than the contour length.",
+          "math": "\\langle R^{2}\\rangle = N l^{2} = 100 \\times (2.0\\ \\mathrm{nm})^{2} = 400\\ \\mathrm{nm}^{2}, \\qquad R_{\\mathrm{rms}} = \\sqrt{400\\ \\mathrm{nm}^{2}} = 20\\ \\mathrm{nm}"
+        },
+        {
+          "text": "The chain is an entropic spring with stiffness 3 k_B T/(N l^2); convert N l^2 to m^2 first.",
+          "math": "N l^{2} = 4.0\\times10^{-16}\\ \\mathrm{m}^{2}, \\qquad k_{\\mathrm{spring}} = \\frac{3 k_B T}{N l^{2}} = \\frac{3 \\times 1.38\\times10^{-23} \\times 298}{4.0\\times10^{-16}} = 3.08\\times10^{-5}\\ \\mathrm{N\\,m^{-1}}"
+        },
+        {
+          "text": "The holding force is the Hookean force at the extension.",
+          "math": "|f| = k_{\\mathrm{spring}} R = 3.08\\times10^{-5}\\ \\mathrm{N\\,m^{-1}} \\times 40\\times10^{-9}\\ \\mathrm{m} = 1.23\\times10^{-12}\\ \\mathrm{N} = 1.23\\ \\mathrm{pN}"
+        },
+        {
+          "text": "The Gaussian probability is exponential in R^2, so the entropy loss is quadratic in R and depends on geometry only.",
+          "math": "\\Delta S = -\\frac{3 k_B R^{2}}{2 N l^{2}} = -\\frac{3\\times (40\\ \\mathrm{nm})^{2}}{2\\times 400\\ \\mathrm{nm}^{2}}\\, k_B = -6\\, k_B = -6 \\times 8.31 = -50\\ \\mathrm{J\\,mol^{-1}K^{-1}}"
+        }
+      ],
+      "note": "Trap: 200 nm is the contour length, not the coil size (the coil is 20 nm, since <R^2> = N l^2), and the factor 3 in k_spring = 3 k_B T/(N l^2) must not be dropped.",
+      "topicIds": [
+        "entropic-elasticity"
+      ],
+      "formulaIds": [
+        "bio3-f-entropic-elasticity-entropic-force"
+      ]
+    },
+    {
+      "id": "bio3-q-entropic-elasticity-2",
+      "question": "The Gaussian end-to-end distribution of a freely jointed chain of N Kuhn segments of Kuhn length l is P(R) = (3/(2 pi N l^2))^(3/2) exp(-3 R^2/(2 N l^2)), and the entropy of a given extension is S(R) = k_B ln P(R) + C. (a) Write the entropy of the stretched state relative to the coiled state and say, in one sentence, why the coefficient of R^2 is negative. (b) Show by differentiation that the force needed to hold the chain at extension R is f = -3 k_B T R/(N l^2), and read off the entropic spring constant. (c) State how the magnitude of the holding force scales with temperature, with extension, with the number of segments and with the segment length, and explain in words why the chain resists stretching even though no bond is strained. (d) Under what condition on R is the Hookean description valid, and what happens to the physics when that condition fails?",
+      "type": "Derivation",
+      "difficulty": "medium",
+      "answer": "(a) S(R) - S(0) = -3 k_B R^2/(2 N l^2); the coefficient is negative because a stretched chain is exponentially less probable and hence has fewer accessible conformations, so S falls. (b) With F = -T S, f = -dF/dR = T dS/dR = -3 k_B T R/(N l^2), i.e. a Hookean spring with k_spring = 3 k_B T/(N l^2). (c) |f| is proportional to T, to R, to 1/N and to 1/l^2. The chain resists stretching purely statistically: pulling the ends apart sweeps away the many low-extension conformations and keeps only the few nearly-stretched ones, so the number of microstates and hence S drop; no bond is deformed, which is why the force vanishes as T approaches 0 K. (d) The Gaussian form holds for R << L; near full extension the random-walk statistics break down, the entropy is nearly spent and the elasticity becomes enthalpic (stretching covalent bonds and base stacking), so the force is no longer proportional to T.",
+      "solutionSteps": [
+        {
+          "text": "Take the logarithm of the probability and subtract the coiled value; the prefactor and the constant C cancel because they do not depend on R.",
+          "math": "S(R) - S(0) = k_B \\ln \\frac{P(R)}{P(0)} = -\\frac{3 k_B R^{2}}{2 N l^{2}}"
+        },
+        {
+          "text": "At constant temperature the free energy is F = -T S, so the restoring force is f = -dF/dR = T dS/dR; differentiating the entropy gives a force linear in R.",
+          "math": "f = -\\frac{\\partial F}{\\partial R} = T\\frac{\\partial S}{\\partial R} = -\\frac{3 k_B T R}{N l^{2}} = -k_{\\mathrm{spring}} R, \\qquad k_{\\mathrm{spring}} = \\frac{3 k_B T}{N l^{2}}"
+        },
+        {
+          "text": "Collect the scalings: the force grows with temperature and with extension, and falls with the number of segments and with the square of the segment length.",
+          "math": "|f| \\propto T, \\qquad |f| \\propto R, \\qquad |f| \\propto \\frac{1}{N}, \\qquad |f| \\propto \\frac{1}{l^{2}}"
+        },
+        {
+          "text": "Mechanism: the entropy falls because stretching removes conformations, so the chain pulls back without any bond being strained; the entropic force is proportional to T and disappears at absolute zero.",
+          "math": "S(R) - S(0) = -\\frac{3 k_B R^{2}}{2 N l^{2}} < 0 \\quad \\text{for}\\ R > 0"
+        },
+        {
+          "text": "Validity: the Gaussian (freely jointed, no excluded volume) result requires the chain to be far from full extension; beyond that the elasticity is enthalpic.",
+          "math": "R \\ll L \\quad \\text{(Gaussian, entropic)}, \\qquad R \\to L: \\quad \\text{enthalpic, bond stretching}"
+        }
+      ],
+      "note": "The exam skill is the mechanism: no bond is strained, the force is purely entropic and therefore proportional to k_B T, and it vanishes at 0 K. Students who 'derive' a Hookean law and stop have not answered the mechanism.",
+      "topicIds": [
+        "entropic-elasticity"
+      ],
+      "formulaIds": [
+        "bio3-f-entropic-elasticity-entropic-force"
+      ]
+    },
+    {
+      "id": "bio3-q-entropic-elasticity-3",
+      "question": "A double-stranded DNA molecule and a single-stranded DNA molecule each have a contour length L = 1000 nm. Their persistence lengths are p_ds = 50 nm and p_ss = 3.0 nm. At T = 298 K each is stretched between two traps to an end-to-end distance R = 300 nm. (a) How many Kuhn segments does each molecule have, and what is N l^2 for each? (b) What holding force does each molecule need? (c) By what factor do the two forces differ, and why does that factor equal the ratio of the persistence lengths rather than something involving N? (d) The coil size of each molecule is l sqrt(N): which of the two forces in (b) is the more trustworthy, and why?",
+      "type": "Interpretation",
+      "difficulty": "medium",
+      "answer": "(a) dsDNA: l = 100 nm, N = 10, N l^2 = 1.0 x 10^5 nm^2 = 1.0 x 10^-13 m^2. ssDNA: l = 6.0 nm, N = 167, N l^2 = 6.0 x 10^3 nm^2 = 6.0 x 10^-15 m^2. (b) |f_ds| = 3.70 x 10^-14 N = 37 fN; |f_ss| = 6.17 x 10^-13 N = 0.62 pN. (c) The single strand needs 16.7 times more force, f_ss/f_ds = 16.7 = p_ds/p_ss = 50/3.0. N does not cancel between the two molecules, because N = L/l changes when l changes; the only combination that matters is N l^2 = (L/l) l^2 = L l = 2 L p, and with equal L this is proportional to p. (d) The double-strand value (37 fN) is the trustworthy one: its coil size is 100 nm x sqrt(10) = 316 nm, so R = 300 nm is roughly its own natural size and the Gaussian law is barely stretched beyond equilibrium. The single-strand value is an extrapolation to R = 300 nm, about 3.9 times its own coil size of 6.0 nm x sqrt(167) = 78 nm, where the chain is far from its Gaussian regime and the true force is larger than 0.62 pN.",
+      "solutionSteps": [
+        {
+          "text": "The Kuhn length is twice the persistence length for both molecules, and the number of independent segments is N = L/l.",
+          "math": "l_{\\mathrm{ds}} = 2p_{\\mathrm{ds}} = 100\\ \\mathrm{nm},\\quad N_{\\mathrm{ds}} = \\frac{1000\\ \\mathrm{nm}}{100\\ \\mathrm{nm}} = 10; \\qquad l_{\\mathrm{ss}} = 2p_{\\mathrm{ss}} = 6.0\\ \\mathrm{nm},\\quad N_{\\mathrm{ss}} = \\frac{1000\\ \\mathrm{nm}}{6.0\\ \\mathrm{nm}} = 167"
+        },
+        {
+          "text": "Only the combination N l^2 = L l = 2 L p enters the force, so compute it directly in m^2 (1 nm^2 = 10^-18 m^2).",
+          "math": "N_{\\mathrm{ds}} l_{\\mathrm{ds}}^{2} = 10 \\times (100\\ \\mathrm{nm})^{2} = 1.0\\times10^{5}\\ \\mathrm{nm}^{2} = 1.0\\times10^{-13}\\ \\mathrm{m}^{2}, \\qquad N_{\\mathrm{ss}} l_{\\mathrm{ss}}^{2} = 167 \\times (6.0\\ \\mathrm{nm})^{2} = 6.0\\times10^{3}\\ \\mathrm{nm}^{2} = 6.0\\times10^{-15}\\ \\mathrm{m}^{2}"
+        },
+        {
+          "text": "Insert each molecule in f = 3 k_B T R/(N l^2) at 298 K with R = 300 nm; the numerator is common.",
+          "math": "|f_{\\mathrm{ds}}| = \\frac{3\\times1.38\\times10^{-23}\\times298\\times300\\times10^{-9}}{1.0\\times10^{-13}} = 3.70\\times10^{-14}\\ \\mathrm{N} = 37\\ \\mathrm{fN}, \\qquad |f_{\\mathrm{ss}}| = \\frac{3.70\\times10^{-27}}{6.0\\times10^{-15}} = 6.17\\times10^{-13}\\ \\mathrm{N} = 0.62\\ \\mathrm{pN}"
+        },
+        {
+          "text": "The force ratio is the inverse ratio of N l^2, and since N l^2 = 2 L p with the same L for both, it is just the ratio of persistence lengths.",
+          "math": "\\frac{f_{\\mathrm{ss}}}{f_{\\mathrm{ds}}} = \\frac{N_{\\mathrm{ds}} l_{\\mathrm{ds}}^{2}}{N_{\\mathrm{ss}} l_{\\mathrm{ss}}^{2}} = \\frac{1.0\\times10^{-13}}{6.0\\times10^{-15}} = 16.7 = \\frac{p_{\\mathrm{ds}}}{p_{\\mathrm{ss}}} = \\frac{50}{3.0}"
+        },
+        {
+          "text": "Compare the extension with each molecule's own coil size: the stiff strand is near its natural size, the floppy strand is far past it.",
+          "math": "R_{\\mathrm{rms,ds}} = l_{\\mathrm{ds}}\\sqrt{N_{\\mathrm{ds}}} = 100\\ \\mathrm{nm}\\times\\sqrt{10} = 316\\ \\mathrm{nm}, \\qquad R_{\\mathrm{rms,ss}} = l_{\\mathrm{ss}}\\sqrt{N_{\\mathrm{ss}}} = 6.0\\ \\mathrm{nm}\\times\\sqrt{167} = 78\\ \\mathrm{nm}"
+        }
+      ],
+      "note": "Traps: l = 2p, not p (using p changes N l^2 by a factor 4), N does not cancel between the two molecules, and the correct benchmark is each chain's own coil size, not the contour length.",
+      "topicIds": [
+        "entropic-elasticity"
+      ],
+      "formulaIds": [
+        "bio3-f-entropic-elasticity-entropic-force",
+        "bio3-f-entropic-elasticity-ss-vs-ds-dna-force"
+      ]
+    },
+    {
+      "id": "bio3-q-entropic-elasticity-4",
+      "question": "A disordered protein domain is a Gaussian chain of N = 200 Kuhn segments of Kuhn length l = 1.2 nm (contour length L = 240 nm). It is stretched quasistatically between two traps from a coiled state to an end-to-end distance R = 24 nm. (a) How much configurational entropy does the chain lose, and why is that number independent of temperature? (b) At T = 300 K, what is the free-energy change of the chain, the work done on it by the apparatus, and the holding force at R = 24 nm? (c) The same stretch is repeated at 600 K: how do the free-energy change, the work and the holding force change, and why does the entropy loss not change? (d) Explain why a real chain pulled to R close to its contour length can no longer be modelled as an entropic spring, and what then determines the force.",
+      "type": "Explanation",
+      "difficulty": "hard",
+      "answer": "(a) Delta S = -3 k_B R^2/(2 N l^2) = -3 k_B per molecule = -4.14 x 10^-23 J/K = -25 J/(mol K). It is temperature-independent because it is a purely geometric consequence of how many conformations are lost, not of the thermal energy available. (b) At 300 K: Delta G = -T Delta S = 1.24 x 10^-20 J = 7.5 kJ/mol; the work done on the chain is the area under the Hookean force-extension line, W = (1/2) |f| R = 1.24 x 10^-20 J, equal to Delta G; the holding force is |f| = 1.03 x 10^-12 N = 1.03 pN. (c) At 600 K the entropy loss is still -3 k_B, while Delta G doubles to 2.48 x 10^-20 J = 15.0 kJ/mol, the work doubles to 2.48 x 10^-20 J, and the force doubles to 2.06 pN, because Delta G = -T Delta S and f = T dS/dR are both proportional to T. (d) As R approaches L the chain is nearly fully extended: the Gaussian distribution no longer describes it, the entropy is nearly exhausted, and the remaining restoring force is enthalpic, set by the stretching of covalent bonds and of base stacking, so it no longer scales with T.",
+      "solutionSteps": [
+        {
+          "text": "Compute the only combination that enters the Gaussian statistics, in both nm^2 and m^2.",
+          "math": "N l^{2} = 200 \\times (1.2\\ \\mathrm{nm})^{2} = 288\\ \\mathrm{nm}^{2} = 2.88\\times10^{-16}\\ \\mathrm{m}^{2}"
+        },
+        {
+          "text": "The entropy loss follows from the Gaussian probability, which is exponential in R^2, so the loss is quadratic in R and purely geometric: it contains no T.",
+          "math": "\\Delta S = -\\frac{3 k_B R^{2}}{2 N l^{2}} = -\\frac{3\\times (24\\ \\mathrm{nm})^{2}}{2\\times 288\\ \\mathrm{nm}^{2}}\\, k_B = -3\\, k_B = -4.14\\times10^{-23}\\ \\mathrm{J\\,K^{-1}} = -25\\ \\mathrm{J\\,mol^{-1}K^{-1}}"
+        },
+        {
+          "text": "At constant temperature the free-energy change is Delta G = -T Delta S, and a reversible quasistatic stretch does the same amount of work on the chain.",
+          "math": "\\Delta G_{300} = -T\\Delta S = 300\\ \\mathrm{K}\\times 3\\times1.38\\times10^{-23}\\ \\mathrm{J\\,K^{-1}} = 1.24\\times10^{-20}\\ \\mathrm{J} = 7.5\\ \\mathrm{kJ\\,mol^{-1}}"
+        },
+        {
+          "text": "The holding force is the entropic force; the stiffness follows from the same N l^2 and the work is the area under the straight force-extension line, which must equal Delta G.",
+          "math": "k_{\\mathrm{spring}} = \\frac{3 k_B T}{N l^{2}} = 4.28\\times10^{-5}\\ \\mathrm{N\\,m^{-1}}, \\quad |f| = k_{\\mathrm{spring}} R = 1.03\\times10^{-12}\\ \\mathrm{N} = 1.03\\ \\mathrm{pN}, \\quad W = \\frac{1}{2}|f| R = 1.24\\times10^{-20}\\ \\mathrm{J} = \\Delta G_{300}"
+        },
+        {
+          "text": "Doubling the temperature leaves the statistics untouched but multiplies both the free energy and the force, since both carry a factor T.",
+          "math": "\\Delta S = -3\\, k_B \\quad (\\text{unchanged}), \\qquad \\Delta G_{600} = 600\\times3\\times1.38\\times10^{-23} = 2.48\\times10^{-20}\\ \\mathrm{J} = 15.0\\ \\mathrm{kJ\\,mol^{-1}}, \\qquad |f_{600}| = 2.06\\ \\mathrm{pN}"
+        }
+      ],
+      "note": "Traps: Delta S is not an energy (Delta G needs the factor T); the work is (1/2) f R, not f R, because the force starts at zero; and the entropy loss does not depend on T even though Delta G and the force do.",
+      "topicIds": [
+        "entropic-elasticity"
+      ],
+      "formulaIds": [
+        "bio3-f-entropic-elasticity-entropic-force"
+      ]
+    }
+  ]
+}

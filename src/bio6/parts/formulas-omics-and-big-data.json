@@ -1,0 +1,144 @@
+{
+  "formulas": [
+    {
+      "id": "bio6-f-omics-and-big-data-shannon-entropy",
+      "name": "Shannon entropy per base and genome information content",
+      "priority": "high",
+      "latex": "H=-\\sum_{i\\in\\{A,C,G,T\\}}p_i\\log_b p_i,\\qquad I=N\\,H",
+      "summary": "Computes the information carried by one DNA base (entropy in bits) and the total information I stored in a genome of N bases.",
+      "variables": [
+        {"symbol": "H", "name": "Entropy per base", "unit": "1", "description": "Shannon entropy of the base distribution, in bits per base."},
+        {"symbol": "p_i", "name": "Probability of base i", "unit": "1", "description": "Probability that a position holds base i; the four probabilities sum to 1."},
+        {"symbol": "i", "name": "Base index", "unit": "1", "description": "Index running over the alphabet A, C, G, T."},
+        {"symbol": "A,C,G,T", "name": "DNA alphabet", "unit": "1", "description": "The four nucleotide bases the entropy sum runs over."},
+        {"symbol": "b", "name": "Logarithm base", "unit": "1", "description": "Base of the logarithm; b = 2 gives bits, b = e gives nats."},
+        {"symbol": "N", "name": "Genome length", "unit": "1", "description": "Number of bases in the sequence, 3 x 10^9 for the human haploid genome."},
+        {"symbol": "I", "name": "Total information content", "unit": "1", "description": "Information stored in the whole genome, measured in bits."}
+      ],
+      "whenToUse": "When a question asks how much information a genome holds, how many bits one base stores, or how much storage a sequence needs.",
+      "recognise": [
+        "'how much information does a genome hold' or 'bits per base' -> entropy H",
+        "'how many MB or GB does the sequence need' -> I = N H",
+        "'maximum information when all four bases are equally likely' -> log2 4 = 2 bits/base"
+      ],
+      "rearrangements": [
+        {"for": "I", "latex": "I=N\\,H", "note": "Total information from entropy per base and sequence length."},
+        {"for": "H", "latex": "H=\\frac{I}{N}", "note": "Entropy per base when total information and length are known."}
+      ],
+      "assumptions": [
+        "Bases are independent, so N positions hold N times the single-base entropy.",
+        "The alphabet is exactly the four DNA bases.",
+        "b = 2 so the entropy is in bits (natural log gives nats).",
+        "N is known; for the human genome N = 3 x 10^9 bases."
+      ],
+      "workedExample": {
+        "question": "A human haploid genome is N = 3 x 10^9 bases. (a) How much information does it hold if every base is equally likely? (b) A sample is 30% A, 30% C, 20% G, 20% T - what entropy per base and total information does that imply?",
+        "steps": [
+          "(a) Uniform: H = -4 x (0.25 x log2 0.25) = -4 x (0.25 x (-2)) = 2 bits/base.",
+          "(a) Total: I = N H = 3 x 10^9 x 2 = 6 x 10^9 bits; 6 x 10^9 / 8 = 7.5 x 10^8 bytes = 750 MB.",
+          "(b) Biased: H = -[2 x (0.30 x log2 0.30) + 2 x (0.20 x log2 0.20)] = -[2 x (0.30 x -1.737) + 2 x (0.20 x -2.322)] = 1.042 + 0.929 = 1.971 bits/base.",
+          "(b) Total: I = 3 x 10^9 x 1.971 = 5.91 x 10^9 bits = 739 MB, about 11 MB less than (a) because the bias makes positions redundant (0.029 bits/base x 3 x 10^9 = 8.7 x 10^7 bits)."
+        ],
+        "answer": "(a) 2 bits/base -> 6 x 10^9 bits = 750 MB. (b) 1.971 bits/base -> 5.91 x 10^9 bits = 739 MB."
+      },
+      "commonMistakes": [
+        "Using log10: the uniform genome then gives 0.301 digits/base, not the slide's 2 bits/base.",
+        "Dropping the minus sign, which makes the entropy negative.",
+        "Counting 4^N possible genomes instead of the information in one genome.",
+        "Using 2N for a diploid genome when N = 3 x 10^9 is the haploid length; the per-base entropy does not change."
+      ],
+      "topicIds": ["omics-and-big-data"]
+    },
+    {
+      "id": "bio6-f-omics-and-big-data-standard-error-scaling",
+      "name": "Standard error of a mean: scaling with sample size and with noise",
+      "priority": "high",
+      "latex": "\\mathrm{SE}(\\bar{x})=\\frac{\\sigma}{\\sqrt{n}}",
+      "summary": "Computes the uncertainty of a mean measurement and how it falls with more samples (as 1/sqrt(n)) or with less measurement noise (linearly in sigma).",
+      "variables": [
+        {"symbol": "\\mathrm{SE}", "name": "Standard error of the mean", "unit": "nM", "description": "Uncertainty of the sample mean, in the unit of the measured quantity."},
+        {"symbol": "\\bar{x}", "name": "Sample mean", "unit": "nM", "description": "Mean of the n replicate measurements."},
+        {"symbol": "\\sigma", "name": "Standard deviation of one measurement", "unit": "nM", "description": "Spread of individual measurements, i.e. the assay noise level."},
+        {"symbol": "n", "name": "Number of independent samples", "unit": "1", "description": "How many replicate measurements are averaged."}
+      ],
+      "whenToUse": "When a question asks how precise an omics or assay estimate is, or whether to spend effort on more replicates or on a quieter instrument.",
+      "recognise": [
+        "'how many samples or replicates do I need for a given precision' -> solve n = (sigma/SE)^2",
+        "'how much does 10x more data help' -> SE(10n)/SE(n) = 1/sqrt(10) = 0.32",
+        "'how much does 10x less noise help' -> SE(sigma/10)/SE(sigma) = 0.1"
+      ],
+      "rearrangements": [
+        {"for": "n", "latex": "n=\\left(\\frac{\\sigma}{\\mathrm{SE}}\\right)^{2}", "note": "How many samples are needed to reach a target standard error."},
+        {"for": "\\sigma", "latex": "\\sigma=\\mathrm{SE}\\sqrt{n}", "note": "Noise level implied by a measured standard error at a known sample size."}
+      ],
+      "assumptions": [
+        "Samples are independent and identically distributed; correlated replicates inflate the SE.",
+        "sigma is known or well estimated; for small n use a t-based interval instead.",
+        "n is large enough for the normal approximation behind the mean.",
+        "The spread is random noise; systematic bias is not reduced by averaging."
+      ],
+      "workedExample": {
+        "question": "A proteomics assay measures a protein with a per-measurement sigma of 2.0 nM. (a) What is the standard error with n = 25 samples? (b) How many samples are needed to halve that error? (c) What sigma gives SE = 0.20 nM at n = 25?",
+        "steps": [
+          "(a) SE = sigma/sqrt(n) = 2.0/sqrt(25) = 2.0/5 = 0.40 nM.",
+          "(b) Halving SE means sqrt(n) must double, so n = 4 x 25 = 100 samples; check SE = 2.0/sqrt(100) = 2.0/10 = 0.20 nM.",
+          "(c) sigma = SE x sqrt(n) = 0.20 x 5 = 1.0 nM, i.e. 10x less noise (error x 0.1) beats 10x more samples (error x 0.32)."
+        ],
+        "answer": "(a) 0.40 nM. (b) 100 samples - a 4x cost for a 2x better error. (c) sigma = 1.0 nM."
+      },
+      "commonMistakes": [
+        "Expecting 10x more samples to give 10x better precision: it gives 1/sqrt(10) = 0.32x.",
+        "Treating a 10x noise reduction as a 0.32x error: noise enters linearly, so it gives 0.1x.",
+        "Ignoring correlation between replicates, which makes the effective n smaller than the counted n.",
+        "Using sigma/sqrt(n) as the spread of the data instead of the uncertainty of the mean."
+      ],
+      "topicIds": ["omics-and-big-data"]
+    },
+    {
+      "id": "bio6-f-omics-and-big-data-multiomics-factorisation",
+      "name": "Chain-rule factorisation of the multiomics joint distribution",
+      "priority": "medium",
+      "latex": "p(\\text{genes},\\text{proteins},\\text{metabolites})=p(\\text{genes})\\,p(\\text{proteins}\\mid\\text{genes})\\,p(\\text{metabolites}\\mid\\text{proteins})",
+      "summary": "Splits the joint distribution of the omics layers into one marginal and two conditionals, which is how multiomics data are integrated and then predicted.",
+      "variables": [
+        {"symbol": "p(\\text{genes},\\text{proteins},\\text{metabolites})", "name": "Joint distribution of the three layers", "unit": "1", "description": "Probability that a sample has a given gene, protein and metabolite state at once."},
+        {"symbol": "p(\\text{genes})", "name": "Marginal of the gene layer", "unit": "1", "description": "Probability distribution of the genetic layer on its own."},
+        {"symbol": "p(\\text{proteins}\\mid\\text{genes})", "name": "Protein layer given genes", "unit": "1", "description": "Conditional probability of the protein state given the gene state."},
+        {"symbol": "p(\\text{metabolites}\\mid\\text{proteins})", "name": "Metabolite layer given proteins", "unit": "1", "description": "Conditional probability of the metabolite state given the protein state."}
+      ],
+      "whenToUse": "When a question asks why combining genomics, proteomics and other modalities improves modelling, or how a joint multiomics model is turned into a prediction.",
+      "recognise": [
+        "'why does combining genomics, proteomics and imaging improve disease modelling' -> layers are conditional, not independent",
+        "'joint distribution of the omics layers' or 'data integration' -> chain-rule factorisation",
+        "'descriptive biology (data integration) then predictive biology (machine learning)' -> factorise first, predict second"
+      ],
+      "rearrangements": [
+        {"for": "p(\\text{metabolites}\\mid\\text{proteins})", "latex": "p(\\text{metabolites}\\mid\\text{proteins})=\\frac{p(\\text{genes},\\text{proteins},\\text{metabolites})}{p(\\text{genes})\\,p(\\text{proteins}\\mid\\text{genes})}", "note": "Reads the metabolite layer off the joint model by conditioning out the layers above it."},
+        {"for": "p(\\text{proteins}\\mid\\text{genes})", "latex": "p(\\text{proteins}\\mid\\text{genes})=\\frac{p(\\text{genes},\\text{proteins},\\text{metabolites})}{p(\\text{genes})\\,p(\\text{metabolites}\\mid\\text{proteins})}", "note": "Same move for the protein layer, used to infer a hidden layer from the measured ones."}
+      ],
+      "assumptions": [
+        "The cascade order is causal: sequence fixes transcript, transcript fixes protein, protein fixes metabolite.",
+        "Conditional independence: the metabolite layer depends on the protein layer only once the gene layer is given.",
+        "All layers are measured on the same samples so the joint distribution is defined.",
+        "The factorisation is a modelling prior; each layer is still a noisy, partly hidden view of the one above."
+      ],
+      "workedExample": {
+        "question": "In a cohort of 1000 patients, 60% carry variant A; 80% of variant-A patients have high protein and 30% of variant-B patients do; 90% of high-protein and 10% of low-protein patients have high metabolite. How many patients have variant A, high protein and high metabolite?",
+        "steps": [
+          "Variant A with high protein: 1000 x 0.60 x 0.80 = 480 patients.",
+          "Of those, high metabolite: 480 x 0.90 = 432 patients.",
+          "Full product: 1000 x 0.60 x 0.80 x 0.90 = 432 patients, the same answer.",
+          "Consistency check with the rearranged form: p(B, high, high) = 1000 x 0.40 x 0.30 x 0.90 = 108 patients, so p(protein = high) = (432 + 108)/1000 = 0.60 and p(metabolite = high | protein = high) = 0.54/0.60 = 0.90, exactly the conditional given."
+        ],
+        "answer": "432 patients, i.e. 43.2% of the cohort."
+      },
+      "commonMistakes": [
+        "Assuming the layers are independent, p(g)p(p)p(m), which throws away the dependence that makes integration work.",
+        "Adding the conditionals instead of multiplying them; the chain rule is a product of conditional probabilities.",
+        "Reversing the cascade (proteins to genes); the slide runs sequence to transcript to protein to metabolite.",
+        "Reading the factorisation as saying each layer is measured without noise; every layer is a noisy partial view."
+      ],
+      "topicIds": ["omics-and-big-data"]
+    }
+  ]
+}

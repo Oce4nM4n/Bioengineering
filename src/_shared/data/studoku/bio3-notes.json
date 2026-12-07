@@ -1,0 +1,129 @@
+{
+  "source": "Studoku — BIO3 Module 3 exercise notes: Proteins, Folding, Polymer Physics, Enzymes, Interactions, Nanobodies",
+  "module": "BIO3",
+  "title": "BIO3 Module 3 — Proteins, Folding, Interactions, Nanobodies, and Self-Assembly",
+  "sections": [
+    {
+      "heading": "BIO3 exam problem types",
+      "content": "The exercise notes list the concrete skills students must be able to apply to exam problems: perform simple calculations of amino acid sequence diversity of peptides; analyze simple enzymatic energy landscapes; perform simple stoichiometric calculations of protein interactions; compare the forces needed to stretch (bio-)polymers under different conditions; and estimate the entropy change of protein folding as a function of protein size. Qualitatively, students must know the four major biomolecule classes, what drives protein folding, what intrinsically disordered proteins are, examples of misfolding and aggregation diseases, allostery, how enzymes work, directed evolution versus rational design, antibodies and nanobodies, protein display technologies, proteomics by mass spectrometry, chemical versus recombinant protein production, targeted protein degradation, self-assembly, and sustainable protein sources.",
+      "formulas": [
+        "20^L amino acid sequences for a peptide of length L",
+        "folding entropy change scales with protein size"
+      ],
+      "keyTerms": ["sequence diversity", "enzymatic energy landscape", "stoichiometry", "polymer stretching", "folding entropy", "biomolecule classes"]
+    },
+    {
+      "heading": "The four classes of biomolecules",
+      "content": "There are four major classes of biomolecules: proteins (complex, versatile nanoscale machines that perform cellular functions such as selective transport and energy conversion), carbohydrates (structure and energy storage), nucleic acids (genetic information), and lipids (structure and energy storage).",
+      "formulas": [],
+      "keyTerms": ["proteins", "carbohydrates", "nucleic acids", "lipids", "biomolecule classes"]
+    },
+    {
+      "heading": "Protein folding: forces and energy landscape",
+      "content": "Proteins fold into their three-dimensional shape on very short timescales because of the sum of many weak, non-covalent interactions. These favorable interactions are partly counter-balanced by the entropy loss the polypeptide chain undergoes when it folds, and the hydrophobic effect is largely an entropic effect of water. The free-energy landscape is funnel-like, guiding the protein toward its native fold. The energetic contributions include unfavorable loss of chain entropy, favorable gain of water entropy from hydrophobic collapse, and favorable enthalpy from hydrogen bonds, van der Waals interactions, and ionic interactions. Overall, folding increases water entropy while decreasing chain entropy — it does not maximize total entropy.",
+      "formulas": [],
+      "keyTerms": ["protein folding", "non-covalent interactions", "chain entropy", "hydrophobic effect", "water entropy", "free-energy landscape", "funnel model", "native state", "enthalpy", "hydrogen bonds", "van der Waals", "ionic interactions"]
+    },
+    {
+      "heading": "Intrinsically disordered proteins (IDPs)",
+      "content": "Not all proteins fold into a stable structure on their own. Intrinsically disordered proteins adopt random-coil, polymer-like shapes in solution and fold only when they bind a partner. Up to half of eukaryotic proteins contain disordered regions. Folded proteins are associated with functions such as catalysis and transport, whereas IDPs are associated with signaling and regulation, can bind many different partners, and often fold upon binding. Their sizes scale as expected for polymers in a good solvent such as water.",
+      "formulas": [],
+      "keyTerms": ["intrinsically disordered proteins", "IDP", "random coil", "fold-upon-binding", "signaling", "regulation", "good solvent", "eukaryotic proteins"]
+    },
+    {
+      "heading": "Protein misfolding and aggregation diseases",
+      "content": "Loss of protein solubility can cause disease through loss of function and/or a toxic gain of function. Solubility is the concentration of protein in equilibrium with its solid or aggregated form. Misfolding creates deviant interactions that start aggregation — proteins clump together inside or outside cells. Examples include the amyloid cascade, in which amyloid-beta (a cleavage product of amyloid precursor protein) forms extracellular plaques and tau forms intracellular fibrils in neurons, and sickle cell disease, caused by a single point mutation in hemoglobin (E6V: hydrophilic glutamate to hydrophobic valine) that makes hemoglobin aggregate into long fibrils, deform red blood cells, block vessels, and shorten cell lifetimes. Therapies include small molecules binding sickle hemoglobin, hydroxyurea to induce fetal hemoglobin, and gene therapy. Liquid-liquid phase separation (LLPS) — spontaneous formation of dense protein droplets in a dilute solution — is thought to create membraneless organelles, but high concentrations inside droplets can favor irreversible aggregation and fibril formation; it is driven by weak interactions where protein-protein contacts beat protein-solvent interactions, balanced against the entropy of mixing.",
+      "formulas": [],
+      "keyTerms": ["protein solubility", "aggregation", "amyloid cascade", "amyloid-beta", "tau", "plaques", "sickle cell disease", "E6V mutation", "hemoglobin", "hydrophobic valine", "liquid-liquid phase separation", "LLPS", "membraneless organelles", "chi parameter", "entropy of mixing", "gene therapy", "hydroxyurea"]
+    },
+    {
+      "heading": "Allostery and cooperativity",
+      "content": "Allostery — the 'second secret of life' — is the regulation of a protein by an effector molecule binding at a site other than the active site, often mediated by structural changes that give two states with different ligand affinities. Cooperativity is a special type of allosteric control: binding of one molecule increases (positive cooperativity) or decreases (negative cooperativity) the affinity for a second molecule. Most proteins, notably enzymes, are allosterically controlled, so signaling molecules or the substrate itself can change protein activity. A designed example is glucose-sensitive insulin, in which a macrocycle and a glucose analogue are attached to insulin; without much glucose the two moieties interact and sterically hinder receptor binding, while external glucose out-competes the intramolecular interaction, making receptor affinity depend on glucose concentration.",
+      "formulas": [],
+      "keyTerms": ["allostery", "allosteric regulation", "effector", "active site", "cooperativity", "positive cooperativity", "negative cooperativity", "ligand affinity", "glucose-sensitive insulin", "steric hindrance"]
+    },
+    {
+      "heading": "Enzymes: catalysis and biotechnology",
+      "content": "Enzymes are catalytic proteins that control essentially all biochemical reactions in a cell. Their advantages over non-biological catalysts are high specificity, selectivity, and kinetic control, at the cost of being expensive to make and fragile. Enzymes lower the activation energy barrier without changing the overall driving force of the reaction, accelerating reactions by many orders of magnitude. They work by binding the substrate and facilitating a specific reaction, for example by weakening a chemical bond; metal ions in active centers extend the range of accessible chemistries. Carbonic anhydrase performs up to 600,000 reactions per second and is a target for carbon-capture engineering. Nitrogenase is a multi-enzyme complex with several metal centers that reduces elemental nitrogen to a water-soluble compound; despite the reaction being spontaneous, it needs an energy input, and before Haber–Bosch it was essentially the only significant source of biologically available nitrogen. Biotechnological uses include promiscuous hydrolases for green hydrogen production, CO2 capture, plastic/cellulose/alginate degradation, complex sugars and biofuels, and stain removal; cellulase acts on solid cellulose to release glucose for biomass utilization; naturally evolved PETases degrade PET plastic and are being engineered for recycling; carbonic anhydrase is used in enzymatic self-healing concrete and carbon capture.",
+      "formulas": [],
+      "keyTerms": ["enzyme", "catalyst", "activation energy", "specificity", "selectivity", "kinetic control", "metal centers", "carbonic anhydrase", "nitrogenase", "nitrogen fixation", "hydrolase", "cellulase", "PETase", "biotechnology", "carbon capture", "self-healing concrete"]
+    },
+    {
+      "heading": "Directed evolution versus rational design",
+      "content": "Enzymes can be improved either by rational design — informed sequence changes based on mechanistic and structural understanding, sometimes aided by computer simulations — or by directed evolution, which uses random variation and selection. Most sequence variants are neutral or detrimental, but some improve function; destabilization must be counteracted. Directed evolution usually starts from a novel activity that is already weakly present in the wild type and selects for a useful level of activity in a new reaction. Successful improvements include thermal stability, binding affinity, and catalytic activity on natural and non-natural substrates.",
+      "formulas": [],
+      "keyTerms": ["rational design", "directed evolution", "random variation", "selection", "neutral variants", "destabilization", "weak starting activity", "thermal stability", "binding affinity", "catalytic activity"]
+    },
+    {
+      "heading": "Antibodies",
+      "content": "Antibodies are large glycoproteins that selectively bind molecular signatures on pathogen surfaces with high affinity, neutralizing the pathogen directly or targeting it for degradation. Antibody diversity is partly genome-encoded and partly generated by a higher-than-normal mutation rate producing random sequence diversity. Mechanisms include V(D)J recombination — randomly combining variable-region gene segments for more than 10^7 combinations, further enhanced by joining errors — and somatic hypermutation with affinity maturation, where selected antibodies accumulate random point mutations and higher-affinity binders are selected. Applications include qualitative protein detection (Western blot: gel electrophoresis, transfer to a membrane, probe-based identification), in vivo tissue staining, disease diagnostics, and therapeutics, including monoclonal antibodies tested against neurodegenerative diseases (with risks such as brain swelling, bleeding, and inflammation reactions).",
+      "formulas": [],
+      "keyTerms": ["antibody", "glycoprotein", "epitope", "neutralization", "V(D)J recombination", "somatic hypermutation", "affinity maturation", "Western blot", "gel electrophoresis", "monoclonal antibody", "diagnostics", "therapeutics"]
+    },
+    {
+      "heading": "Nanobodies",
+      "content": "Nanobodies are single-domain antibodies found only in camelids, originally discovered in a student lab practical. At about 15 kDa they are small, stable against proteases and low pH (potentially allowing oral application), penetrate tissues well, and are renally excreted when free. They are promising for diagnostic and therapeutic applications, including imaging and targeting of pathogens, and have been proposed, for example, for use in pig feed to combat antibiotic resistance.",
+      "formulas": [],
+      "keyTerms": ["nanobody", "VHH", "camelid", "single-domain antibody", "protease stability", "low pH stability", "tissue penetration", "renal excretion", "oral application", "imaging", "targeting"]
+    },
+    {
+      "heading": "Protein display technologies (phage display)",
+      "content": "The core challenge of exploring protein sequence space is that information and function are separated: DNA is easy to sequence but proteins are the end point of the central dogma and harder to read out. Protein display links genotype and phenotype so that sequence information can be retrieved after a selection process — variations are made in genotype space and function is evaluated in phenotype space, keeping a permanent DNA-to-protein link. In phage display, the phage DNA encodes the antibody of interest while the phage surface displays the antibody protein; bacteria amplify the phages. An example application is generating antibodies against snake venom (black mamba dendrotoxin neutralization) in vitro instead of using antibodies from immunized animals.",
+      "formulas": [],
+      "keyTerms": ["protein display", "genotype-phenotype link", "sequence space", "selection", "phage display", "bacteria amplification", "in vitro antibody generation", "snake venom", "dendrotoxin"]
+    },
+    {
+      "heading": "Proteomics and mass spectrometry",
+      "content": "Proteomics identifies proteins in complex mixtures by comparison with databases, and determines the sequences of proteins not in databases by assembling them from short fragments. Bottom-up proteomics digests the sample with proteases, chromatographically isolates the peptides, and fragments them further inside the mass spectrometer. Top-down proteomics injects intact proteins directly, making it easier to distinguish similar protein isoforms. In mass spectrometry, molecules are ionized and transferred to the gas phase, where only ions of a particular mass-to-charge ratio (m/z) reach the detector; masses are determined from series of ions with different charges and the same mass, and ions can be fragmented further by collision with inert gas. Sequencing single protein molecules is not yet possible: there is no way to amplify proteins, single molecules give too little signal, and nanopore-based first steps are still far from full sequencing capability.",
+      "formulas": [],
+      "keyTerms": ["proteomics", "mass spectrometry", "m/z", "bottom-up proteomics", "top-down proteomics", "protease digestion", "chromatography", "fragmentation", "protein isoforms", "single-molecule protein sequencing", "nanopore"]
+    },
+    {
+      "heading": "Chemical synthesis versus recombinant production",
+      "content": "Proteins can be made by chemical synthesis (for example solid-phase synthesis) or recombinantly in living organisms or extracts using the ribosome's biochemistry. Chemical synthesis allows unnatural amino acids but is efficient only up to about 50 amino acids, whereas recombinant expression produces long proteins cheaply and at scale. The genetic code can be expanded beyond the 20 natural amino acids by introducing an orthogonal tRNA and synthetase from another organism — synthetases can be evolved by directed evolution to attach non-natural amino acids — typically by reassigning a redundant codon, with the amber stop codon being the rarest; attempts have also been made to add extra bases and base pairs or change nucleic acid chemistry altogether.",
+      "formulas": [],
+      "keyTerms": ["chemical peptide synthesis", "solid-phase synthesis", "unnatural amino acids", "recombinant expression", "orthogonal tRNA", "synthetase", "genetic code expansion", "non-natural amino acids", "amber stop codon", "additional base pairs"]
+    },
+    {
+      "heading": "Targeting misbehaving proteins: ubiquitin, proteasome, PROTAC",
+      "content": "When a protein is damaged or no longer needed, it is tagged with multiple copies of the small protein ubiquitin, a signal that it should be degraded by the large molecular machine called the proteasome; the amino acids are then recycled, making the process close to a circular economy. PROTACs are small bi-functional drug molecules that bring a target protein together with the ubiquitination machinery so the target is sent to the proteasome. PROTACs are a novel drug modality, with many candidates in clinical trials, mostly against cancer, since cancer cells express different protein patterns than healthy cells.",
+      "formulas": [],
+      "keyTerms": ["ubiquitin", "ubiquitination", "proteasome", "protein degradation", "amino acid recycling", "PROTAC", "bi-functional molecule", "cancer therapy"]
+    },
+    {
+      "heading": "Self-assembly in biology",
+      "content": "Self-assembly is the process by which molecules adopt a defined arrangement without external guidance or management; folding is intramolecular self-assembly. It relies on many weak, non-covalent, reversible interactions that constantly form and break, allowing the system to find the thermodynamically most stable state. Biological systems organize themselves bottom-up, with the structures to be formed encoded in the molecules' chemical properties. Examples include virus capsid assembly, protein filaments, lipid bilayer formation, ribosome formation, and cellular filamentous networks. Amyloid fibrils are supramolecular homopolymers of proteins held together by hydrogen bonds and other non-covalent interactions, with remarkable order and mechanical properties, and biology uses the amyloid state for functional purposes. Applications include amyloid-fibril films for wastewater treatment (protein nucleophilic groups bind toxic metal ions such as lead, mercury, and uranium), plant proteins as sustainable plastic alternatives, aquaporins for selective water purification, and spider silk — only economically viable via recombinant production in microorganisms, since spinning conditions are hard to mimic, with microfluidics holding the most potential.",
+      "formulas": [],
+      "keyTerms": ["self-assembly", "intramolecular self-assembly", "weak non-covalent interactions", "thermodynamically stable state", "bottom-up organization", "virus capsid", "lipid bilayer", "ribosome", "amyloid fibril", "wastewater treatment", "plant proteins", "plastic substitute", "aquaporin", "spider silk", "recombinant production", "microfluidics"]
+    },
+    {
+      "heading": "Sustainable protein sources",
+      "content": "Rising demand for animal proteins drives deforestation and human-made climate change through methane emissions. More sustainable food-protein alternatives include cultured meat cells, recombinantly produced animal proteins from microorganisms, fungal proteins (mycoproteins), and insect protein.",
+      "formulas": [],
+      "keyTerms": ["animal protein", "deforestation", "methane emissions", "cultured meat", "mycoprotein", "fungal protein", "insect protein", "sustainable food"]
+    },
+    {
+      "heading": "From digital DNA to analog protein function",
+      "content": "The digital information of DNA increases greatly in complexity once it reaches the functional protein level. The information content and information-processing ability of a living cell cannot be understood from DNA alone — the rest of the cellular structures and components must be considered too.",
+      "formulas": [],
+      "keyTerms": ["digital information", "analog protein function", "cellular complexity", "DNA alone is insufficient"]
+    }
+  ],
+  "examLogic": [
+    "Amino acid sequence diversity scales as 20^L, so even small proteins explore astronomical sequence space and only a tiny fraction of sequences fold into functional structures (e.g. 20^100 for a 100 aa protein).",
+    "Protein folding balances many weak non-covalent interactions against chain entropy loss; the hydrophobic effect is mainly an entropic effect of water, and the funnel-shaped free-energy landscape explains fast folding despite huge sequence space.",
+    "IDPs are disordered alone, fold on binding, occur in up to half of eukaryotic proteins, and are linked to signaling and regulation.",
+    "Misfolding and aggregation cause loss of function and/or toxic gain of function: amyloid-beta plaques and tau fibrils in neurodegeneration, sickle cell disease from the E6V hemoglobin mutation, and LLPS-driven membraneless organelles that can trigger irreversible aggregation.",
+    "Allostery means regulation by effector binding away from the active site, often via two structural states with different affinities; cooperativity (positive or negative) is a special case where one ligand changes affinity for the next.",
+    "Enzymes lower activation energy without changing reaction driving force, giving specificity, selectivity, and rate accelerations of many orders of magnitude; examples are carbonic anhydrase (~600,000 reactions/s) and nitrogenase (N2 reduction needing energy input).",
+    "Directed evolution starts from weak pre-existing activity and selects improved variants while managing destabilization; rational design requires structural and mechanistic understanding.",
+    "Antibody diversity comes from V(D)J recombination (>10^7 combinations), joining errors, somatic hypermutation, and affinity maturation; applications include Western blot, diagnostics, and therapeutics.",
+    "Nanobodies are camelid single-domain antibodies (~15 kDa): small, protease- and acid-stable, tissue-penetrating, potentially oral, useful for imaging and targeting.",
+    "Display technologies (phage display) link genotype to phenotype so selected proteins can be traced back to their DNA.",
+    "Mass spectrometry measures m/z; bottom-up proteomics digests first while top-down analyzes intact proteins better for isoforms; single-molecule protein sequencing does not yet exist.",
+    "Chemical synthesis reaches ~50 aa and allows unnatural amino acids; recombinant production makes long proteins cheaply; code expansion uses orthogonal tRNA/synthetase pairs and redundant codons such as the amber stop codon.",
+    "Ubiquitin tags proteins for proteasomal degradation with amino-acid recycling; PROTACs recruit target proteins to the ubiquitination machinery as a new drug modality (mainly cancer).",
+    "Self-assembly uses weak reversible non-covalent interactions to reach the thermodynamic minimum; examples are capsids, filaments, bilayers, ribosomes, and amyloid fibrils, with applications in water purification, bioplastics, and silk.",
+    "Sustainable alternatives to meat include cultured meat, recombinant animal proteins, mycoproteins, and insect protein, motivated by deforestation and methane emissions."
+  ]
+}

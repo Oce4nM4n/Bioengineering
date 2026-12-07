@@ -1,0 +1,88 @@
+{
+  "theory": [
+    {
+      "topicId": "designing-biology-and-governance",
+      "title": "Designing biology: computation, synthetic life and governance",
+      "blocks": [
+        {
+          "type": "p",
+          "html": "Designing biology means running evolution's search under our own control. Mutation supplies the raw material and selection sorts it (Luria–Delbrück; the antibiotic-resistance timeline); the applications half of the roadmap pushes that into three moves — computing the design (genetic algorithms), writing a genome (JCVI synthetic life), generating a genome with a model (AI-designed phages) — and each raises the governance question the module closes on: gain-of-function policy, clinical use, public consent. The ecology half then pushes the same tools onto whole ecosystems: gene drives, de-extinction, engineered crops."
+        },
+        {
+          "type": "list",
+          "title": "Genetic algorithm: what it needs",
+          "items": [
+            "Genetic representation: each candidate solution is a chromosome of genes (the slide uses 6 binary genes).",
+            "Fitness function: a scalar score; without it, selection has nothing to sort.",
+            "A population, not one candidate: the population is what escapes a local optimum.",
+            "Selection proportional to fitness, then crossover, then mutation. The price is speed — many fitness evaluations — but hill climbing and gradient descent stall on rugged, non-differentiable landscapes."
+          ]
+        },
+        {
+          "type": "equation",
+          "latex": "P(x_i)=\\frac{f(x_i)}{\\sum_j f(x_j)}\\qquad p_{\\mathrm{mut}}=\\frac{n_{\\mathrm{mut}}}{N_{\\mathrm{genes}}}",
+          "caption": "Fitness-proportional selection and mutation rate: crossover only reshuffles existing genes, so mutation is the only source of new alleles."
+        },
+        {
+          "type": "table",
+          "head": ["Operator", "Parents (6 genes)", "Offspring", "Cut points"],
+          "rows": [
+            ["One point", "0 0 1 1 0 0 | 1 0 0 1 1 1", "0 0 1 1 1 1 | 1 0 0 1 0 0", "after gene 4"],
+            ["Two point", "0 0 1 1 0 0 | 1 0 0 1 1 1", "0 0 1 1 1 0 | 1 0 0 1 0 1", "after genes 3 and 5"],
+            ["Uniform", "0 0 0 1 0 0 | 1 0 1 1 1 1", "1 0 0 1 0 1 | 0 0 1 1 1 0", "independent per gene"]
+          ],
+          "caption": "Slide Fig. 4.1 (Sastry, Goldberg & Kendall, 2014): the three crossover operators on 6-bit chromosomes."
+        },
+        {
+          "type": "figure",
+          "html": "<svg viewBox='0 0 300 130' role='img' aria-label='Evolved NASA ST5 antenna with a 2 cm scale bar'><rect width='300' height='130' fill='#e9f1e2'/><rect y='104' width='300' height='26' fill='#cfe0bf'/><rect x='108' y='78' width='15' height='28' rx='3' fill='#b8860b'/><path d='M115 78C138 52 132 20 156 25c20 4 8 25 38 25h50' fill='none' stroke='#98a2ad' stroke-width='3'/><rect x='16' y='112' width='80' height='7' fill='#111'/><text x='14' y='108' font-size='10'>0</text><text x='52' y='108' font-size='10'>1</text><text x='90' y='108' font-size='10'>2 cm</text></svg>",
+          "caption": "The 2006 NASA ST5 spacecraft antenna — a bent wire on a small post — was found by an evolutionary computer-design program to give the best radiation pattern: an 'evolved antenna'. The photo's scale bar spans 2 cm."
+        },
+        {
+          "type": "p",
+          "html": "Artificial life runs two programmes. Top-down asks what is essential for life: delete parts of a working genome, test whether the cell still grows. JCVI did this with <i>Mycoplasma</i> mycoides — in 2010 a 107 kb genome (JCVI-syn1.0) was chemically synthesised and, transplanted into a recipient cell, supported cell growth; a design–build–test cycle over about half of that genome cut it to 531 kb and 475 genes (JCVI-syn3.0), keeping transcription and translation and leaving 149 genes of unknown function (Nature, 2 June 2016; Science, 25 May 2016). Bottom-up instead tries to make life emerge: open-ended evolution of a self-replicating chemical system in a vessel."
+        },
+        {
+          "type": "details",
+          "title": "Bottom-up: open-ended evolution (skippable)",
+          "html": "Spatial panel: a vessel of solvent, fed by a 'Master' shuttling in blocks, nutrients and energy; a replicating system inside; a metabolic-recycling arrow back into the vessel; an energy wedge leaving the top right; waste inside. Temporal panel: replicating system → mutation → self-replication → natural selection → evolution, ending in novel structures and a robot-like design — the designer's goal as the endpoint of an open-ended process."
+        },
+        {
+          "type": "p",
+          "html": "Generative design replaces crossover with a trained model. In 2025 a genome language model wrote coherent bacteriophage genomes that were synthesised and shown to infect and kill resistant strains of bacteria — Nature's headline: 'Scientists used AI to write coherent viral genomes, using them to synthesize bacteriophages capable of killing resistant strains of bacteria' (Nature, 4 August 2025, Vol 643 Issue 8411, DOI 10.1038/s41586-025-09337-6; news 19 September 2025: 'the world's first AI-designed viruses a step towards AI-generated life'). The logic is a GA's with a learned proposal distribution: the model proposes genomes, biology supplies the filter — a genome counts only if the phage it encodes really infects and kills."
+        },
+        {
+          "type": "p",
+          "html": "Designing for a patient is the applied face of the same idea. The Neuralink brain–computer interface is a coin-sized implant that records neural activity and decodes it into commands (Reuters, 30 January 2024); spinal muscular atrophy is instead treated by in-vivo gene therapy for the disease gene SMN1 — loss of SMN kills motor neurons, so muscle atrophies (CTV News, 1 September 2023; the schematic contrasts a healthy neuron with 'Normal muscle' against one with shrunken dendrites and 'Atrophied muscle'). Both sit on the slide's line between curing disease and enhancing healthy individuals."
+        },
+        {
+          "type": "note",
+          "title": "Classic mistakes",
+          "variant": "mistake",
+          "html": "A GA is not a model of biology: it optimises the fitness function <em>you</em> wrote, so it can find a proxy-good solution that is useless in the organism. A synthetic genome is not life from non-life: JCVI-syn1.0 worked only because a live recipient cell supplied cytoplasm and translation machinery. And the polls are questions, not data — every Vevox readout is 0 % before voting or the literal placeholder '##.##%' afterwards, so no vote share may be quoted."
+        },
+        {
+          "type": "p",
+          "html": "Gain-of-function research is where design meets governance head on. In 2011 two teams independently made bird-flu viruses transmissible between ferrets, 'almost synonymous to respiratory transmissibility between humans'. The case for it: understanding how future pandemics arise. The case against: a pandemic on the scale of the Spanish flu, which killed 50–100 million people. NIH funding was halted in 2014, with a call for a voluntary moratorium and a 1-year risk analysis, and approved to resume in 2019 after the two halted projects passed the N.Y.C. review process."
+        },
+        {
+          "type": "details",
+          "title": "Governance: the two live polls and the closing slide",
+          "html": "Poll 1 (Vevox session 129-101-018): 'Do you think Gain of Function Research on pathogenic viruses is justified?' — (1) 'No, the risks outweigh the gains by far.' (2) 'Yes, we need to be prepared as much as we possibly can for the next pandemic.' (3) 'Yes, but only if the public knows exactly where this is being done and what exactly.' (4) an empty slot. Poll 2: 'How do you think that biotechnology as presented to you in the last 4 weeks is a net positive or net negative for humanity?' — benefits outweigh downsides; risks outweigh benefits; still undecided. The closing slide asks whether we want and need de-extinction, gene drives, artificial embryos and genetic engineering of crops, and answers that understanding comes before deciding."
+        },
+        {
+          "type": "note",
+          "title": "What the examiner asks",
+          "variant": "exam",
+          "html": "(a) How does a GA search a fitness landscape, and why can crossover not by itself create new alleles? (b) Explain the JCVI design–build–test cycle and why the 149 genes of unknown function could not simply be deleted. (c) Contrast top-down and bottom-up artificial life. (d) Why is an AI-designed bacteriophage genome still subject to an evolutionary filter? (e) Give the gain-of-function timeline (2011, 2014, 2019) and both sides of the argument. (f) How should such biotechnology be governed?"
+        },
+        {
+          "type": "note",
+          "title": "One-line takeaway",
+          "variant": "key",
+          "html": "We can now run evolution's search ourselves — computationally, chemically, with AI — but every designed genome must still pass a biological filter, and every tool that passes raises the same question: understand first, decide as a society."
+        }
+      ]
+    }
+  ]
+}
