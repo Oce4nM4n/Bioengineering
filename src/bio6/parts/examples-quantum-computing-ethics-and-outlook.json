@@ -63,6 +63,9 @@
       "formulaIds": [
         "bio6-f-quantum-computing-ethics-and-outlook-circuit-success-probability"
       ],
+      "examIds": [
+        "ex-q10"
+      ],
       "polls": [
         {
           "id": "P14",
@@ -150,6 +153,9 @@
       "formulaIds": [
         "bio6-f-quantum-computing-ethics-and-outlook-qubit-state-and-measurement"
       ],
+      "examIds": [
+        "ex-q10"
+      ],
       "polls": [
         {
           "id": "P14",
@@ -235,6 +241,9 @@
         "quantum-computing-ethics-and-outlook"
       ],
       "formulaIds": [],
+      "examIds": [
+        "ex-q10"
+      ],
       "polls": [
         {
           "id": "P14",

@@ -63,8 +63,16 @@
         "Work on a 1 mol basis instead of 100 g (0.0142 g and 0.9858 g); only atom counts enter, so R is unchanged.",
         "Fold the fractionation into one line for part (c): N(13C) = N_total x R/(1+R)."
       ],
-      "topicIds": ["origin-of-life"],
-      "formulaIds": ["bio1-f-origin-of-life-carbon-isotope-ratio"]
+      "topicIds": [
+        "origin-of-life"
+      ],
+      "formulaIds": [
+        "bio1-f-origin-of-life-carbon-isotope-ratio"
+      ],
+      "examIds": [
+        "ex-i16",
+        "ex-i07"
+      ]
     },
     {
       "id": "bio1-e-origin-of-life-2",
@@ -129,8 +137,16 @@
         "Use base-10 logarithms: t* = 2.3026 x log10([A]_0/[B]_0)/(r_B - r_A) = 2.3026 x 4/1.25 x 10^-5 = 7.37 x 10^5 s.",
         "Convert the rates to per hour (r_A = 0.036 h^-1, r_B = 0.081 h^-1): t* = 9.2103/(0.081 - 0.036) h^-1 = 204.7 h = 8.53 days."
       ],
-      "topicIds": ["origin-of-life"],
-      "formulaIds": ["bio1-f-origin-of-life-autocatalytic-growth"]
+      "topicIds": [
+        "origin-of-life"
+      ],
+      "formulaIds": [
+        "bio1-f-origin-of-life-autocatalytic-growth"
+      ],
+      "examIds": [
+        "ex-i16",
+        "ex-i07"
+      ]
     },
     {
       "id": "bio1-e-origin-of-life-3",
@@ -195,7 +211,13 @@
         "Get p(H2) directly instead of via the total pressure: p(H2) = n(H2)RT/V = 0.40 x 8.314 x 300/0.0200 = 4.99 x 10^4 Pa, identical to x(H2) x P.",
         "Check the yield in mass instead of moles: glycine is 24.022/75.07 = 32 % carbon by mass, so 1.2 mg of glycine contains 3.8 x 10^-4 g of carbon out of 0.10 mol x 12.011 g/mol = 1.20 g of carbon, the same 3.2 x 10^-4 fraction."
       ],
-      "topicIds": ["origin-of-life"]
+      "topicIds": [
+        "origin-of-life"
+      ],
+      "examIds": [
+        "ex-i16",
+        "ex-i07"
+      ]
     }
   ]
 }

@@ -167,7 +167,8 @@
       "bio5-q-carbon-and-climate-4"
     ],
     "examListIds": ["ex-i06"],
-    "exerciseIds": ["BIO5-07", "BIO5-08", "BIO5-09"]
+    "exerciseIds": ["BIO5-07", "BIO5-08", "BIO5-09"],
+    "neverPractised": true
   },
   {
     "id": "microbial-planet",
@@ -212,7 +213,8 @@
       "bio5-q-microbial-planet-4"
     ],
     "examListIds": ["ex-i01"],
-    "exerciseIds": ["BIO5-10", "BIO5-11", "BIO5-12"]
+    "exerciseIds": ["BIO5-10", "BIO5-11", "BIO5-12"],
+    "neverPractised": true
   },
   {
     "id": "omics-and-microbiomes",
@@ -256,7 +258,8 @@
       "bio5-q-omics-and-microbiomes-4"
     ],
     "examListIds": ["ex-i10", "ex-i11"],
-    "exerciseIds": []
+    "exerciseIds": [],
+    "neverPractised": true
   },
   {
     "id": "biofilms",

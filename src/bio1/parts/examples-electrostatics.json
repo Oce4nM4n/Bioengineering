@@ -56,8 +56,15 @@
       "alternatives": [
         "Per-molecule route: each ATP costs ΔG/N_A = 5.0 × 10⁻²⁰ J, so 7.2 × 10¹¹ × 5.0 × 10⁻²⁰ J = 3.6 × 10⁻⁸ J per hour."
       ],
-      "topicIds": ["electrostatics"],
-      "formulaIds": ["bio1-f-electrostatics-atp-budget"]
+      "topicIds": [
+        "electrostatics"
+      ],
+      "formulaIds": [
+        "bio1-f-electrostatics-atp-budget"
+      ],
+      "examIds": [
+        "ex-i05"
+      ]
     },
     {
       "id": "bio1-e-electrostatics-2",
@@ -125,8 +132,16 @@
       "alternatives": [
         "Start from the surface charge density: σ = ε_r ε₀|V|/d = 6.2 × 10⁻⁴ C/m², then Q = σA and N = Q/e."
       ],
-      "topicIds": ["electrostatics"],
-      "formulaIds": ["bio1-f-electrostatics-excess-charge", "bio1-f-electrostatics-atp-budget"]
+      "topicIds": [
+        "electrostatics"
+      ],
+      "formulaIds": [
+        "bio1-f-electrostatics-excess-charge",
+        "bio1-f-electrostatics-atp-budget"
+      ],
+      "examIds": [
+        "ex-i05"
+      ]
     },
     {
       "id": "bio1-e-electrostatics-3",
@@ -191,8 +206,16 @@
       "alternatives": [
         "Compute the surface charge density first (σ = ε_r ε₀|V|/d = 6.2 × 10⁻⁴ C/m²), then Q = σA and N = Q/e — the same numbers with less arithmetic."
       ],
-      "topicIds": ["electrostatics"],
-      "formulaIds": ["bio1-f-electrostatics-ion-count", "bio1-f-electrostatics-excess-charge"]
+      "topicIds": [
+        "electrostatics"
+      ],
+      "formulaIds": [
+        "bio1-f-electrostatics-ion-count",
+        "bio1-f-electrostatics-excess-charge"
+      ],
+      "examIds": [
+        "ex-i05"
+      ]
     }
   ]
 }

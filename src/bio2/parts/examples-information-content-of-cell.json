@@ -65,8 +65,27 @@
         "Genome bytes directly as N_bp/4 (four base pairs per byte): 5.0×10^6/4 = 1.25×10^6 bytes.",
         "Sum the cell in bits and convert once at the end instead of layer by layer; both routes give 2.23 × 10^6 bytes."
       ],
-      "topicIds": ["information-content-of-cell"],
-      "formulaIds": ["bio2-f-information-content-of-cell-layer-bits"]
+      "topicIds": [
+        "information-content-of-cell"
+      ],
+      "formulaIds": [
+        "bio2-f-information-content-of-cell-layer-bits"
+      ],
+      "examIds": [
+        "ex-i05",
+        "ex-i06"
+      ],
+      "quizIds": [
+        "BIO2-10",
+        "BIO2-11",
+        "BIO2-12",
+        "BIO2-13",
+        "BIO2-14",
+        "BIO2-15",
+        "BIO2-16",
+        "BIO2-17",
+        "BIO2-18"
+      ]
     },
     {
       "id": "bio2-e-information-content-of-cell-2",
@@ -139,8 +158,27 @@
         "Skip the absolute volumes and use ratios: density scales as d^-3, so cell to nucleoid is (2.0/0.5)^3 = 64 and nucleoid to SSD is (V_SSD/V_nuc) × (I_SSD/I_DNA).",
         "Work in cm³ to shrink the powers of ten: 4.19 × 10^-18 m³ = 4.19 × 10^-12 cm³, giving 2.98 × 10^17 B cm^-3 = 2.98 × 10^14 GB m^-3."
       ],
-      "topicIds": ["information-content-of-cell"],
-      "formulaIds": ["bio2-f-information-content-of-cell-dna-density"]
+      "topicIds": [
+        "information-content-of-cell"
+      ],
+      "formulaIds": [
+        "bio2-f-information-content-of-cell-dna-density"
+      ],
+      "examIds": [
+        "ex-i05",
+        "ex-i06"
+      ],
+      "quizIds": [
+        "BIO2-10",
+        "BIO2-11",
+        "BIO2-12",
+        "BIO2-13",
+        "BIO2-14",
+        "BIO2-15",
+        "BIO2-16",
+        "BIO2-17",
+        "BIO2-18"
+      ]
     },
     {
       "id": "bio2-e-information-content-of-cell-3",
@@ -213,8 +251,28 @@
         "Convert the other way: molecules per litre first (5 × 10^8 / 9 × 10^-14 = 5.6 × 10^21 molecules/L), then divide by N_A to get 9.2 × 10^-3 mol/L.",
         "Read the bits per species as a single field holding the pair (species, copy number): ceil(log2(150 × 5 × 10^8)) = ceil(log2 7.5 × 10^10) = 37 bits, the same number as 8 + 29."
       ],
-      "topicIds": ["information-content-of-cell"],
-      "formulaIds": ["bio2-f-information-content-of-cell-copy-number-concentration", "bio2-f-information-content-of-cell-layer-bits"]
+      "topicIds": [
+        "information-content-of-cell"
+      ],
+      "formulaIds": [
+        "bio2-f-information-content-of-cell-copy-number-concentration",
+        "bio2-f-information-content-of-cell-layer-bits"
+      ],
+      "examIds": [
+        "ex-i05",
+        "ex-i06"
+      ],
+      "quizIds": [
+        "BIO2-10",
+        "BIO2-11",
+        "BIO2-12",
+        "BIO2-13",
+        "BIO2-14",
+        "BIO2-15",
+        "BIO2-16",
+        "BIO2-17",
+        "BIO2-18"
+      ]
     },
     {
       "id": "bio2-e-information-content-of-cell-4",
@@ -285,8 +343,28 @@
         "Compare densities as ratios without absolute volumes: DNA is ~10⁸× flash because 750 MB fits in a 5 µm sphere while 2 TB needs 60 cm³.",
         "Work in bits throughout and convert to bytes only at the final step."
       ],
-      "topicIds": ["information-content-of-cell"],
-      "formulaIds": ["bio2-f-information-content-of-cell-dna-density", "bio2-f-information-content-of-cell-layer-bits"]
+      "topicIds": [
+        "information-content-of-cell"
+      ],
+      "formulaIds": [
+        "bio2-f-information-content-of-cell-dna-density",
+        "bio2-f-information-content-of-cell-layer-bits"
+      ],
+      "examIds": [
+        "ex-i05",
+        "ex-i06"
+      ],
+      "quizIds": [
+        "BIO2-10",
+        "BIO2-11",
+        "BIO2-12",
+        "BIO2-13",
+        "BIO2-14",
+        "BIO2-15",
+        "BIO2-16",
+        "BIO2-17",
+        "BIO2-18"
+      ]
     }
   ]
 }

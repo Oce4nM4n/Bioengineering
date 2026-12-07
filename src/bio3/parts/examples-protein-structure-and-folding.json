@@ -20,11 +20,26 @@
         "Real folding is downhill on a funnel, not a search"
       ],
       "steps": [
-        {"text": "Each residue independently has 4 options, so the chain has 4^120 microstates; use base-10 logs.", "math": "\\log_{10} N = 120\\log_{10} 4 = 120 \\times 0.60206 = 72.25 \\;\\Rightarrow\\; N = 1.77 \\times 10^{72}"},
-        {"text": "Divide the state count by the enumeration rate to get the search time.", "math": "t = \\frac{1.77 \\times 10^{72}}{1 \\times 10^{12}\\;\\mathrm{s^{-1}}} = 1.77 \\times 10^{60}\\;\\mathrm{s}"},
-        {"text": "Convert seconds to years with 1 year = 3.156 × 10^7 s.", "math": "t = \\frac{1.77 \\times 10^{60}\\;\\mathrm{s}}{3.156 \\times 10^{7}\\;\\mathrm{s\\,yr^{-1}}} = 5.6 \\times 10^{52}\\;\\mathrm{yr}"},
-        {"text": "Divide by the age of the universe to show exhaustive search is impossible.", "math": "\\frac{5.6 \\times 10^{52}\\;\\mathrm{yr}}{1.4 \\times 10^{10}\\;\\mathrm{yr}} = 4.0 \\times 10^{42}"},
-        {"text": "Invert q^n at the state count the rate allows in one hour, then round down to whole residues.", "math": "n_{\\max} = \\frac{\\ln(1 \\times 10^{12} \\times 3.6 \\times 10^{3})}{\\ln 4} = \\frac{35.82}{1.3863} = 25.8 \\;\\Rightarrow\\; n_{\\max} = 25\\;\\mathrm{residues}"}
+        {
+          "text": "Each residue independently has 4 options, so the chain has 4^120 microstates; use base-10 logs.",
+          "math": "\\log_{10} N = 120\\log_{10} 4 = 120 \\times 0.60206 = 72.25 \\;\\Rightarrow\\; N = 1.77 \\times 10^{72}"
+        },
+        {
+          "text": "Divide the state count by the enumeration rate to get the search time.",
+          "math": "t = \\frac{1.77 \\times 10^{72}}{1 \\times 10^{12}\\;\\mathrm{s^{-1}}} = 1.77 \\times 10^{60}\\;\\mathrm{s}"
+        },
+        {
+          "text": "Convert seconds to years with 1 year = 3.156 × 10^7 s.",
+          "math": "t = \\frac{1.77 \\times 10^{60}\\;\\mathrm{s}}{3.156 \\times 10^{7}\\;\\mathrm{s\\,yr^{-1}}} = 5.6 \\times 10^{52}\\;\\mathrm{yr}"
+        },
+        {
+          "text": "Divide by the age of the universe to show exhaustive search is impossible.",
+          "math": "\\frac{5.6 \\times 10^{52}\\;\\mathrm{yr}}{1.4 \\times 10^{10}\\;\\mathrm{yr}} = 4.0 \\times 10^{42}"
+        },
+        {
+          "text": "Invert q^n at the state count the rate allows in one hour, then round down to whole residues.",
+          "math": "n_{\\max} = \\frac{\\ln(1 \\times 10^{12} \\times 3.6 \\times 10^{3})}{\\ln 4} = \\frac{35.82}{1.3863} = 25.8 \\;\\Rightarrow\\; n_{\\max} = 25\\;\\mathrm{residues}"
+        }
       ],
       "answer": "1.77 × 10^72 conformations; an exhaustive search needs 1.77 × 10^60 s ≈ 5.6 × 10^52 years, about 4 × 10^42 times the age of the universe; the longest chain searchable in one hour is 25 residues (4^25 = 1.13 × 10^15 states ≈ 1.1 × 10^3 s, while 26 residues would already need 4.5 × 10^3 s ≈ 1.25 h).",
       "units": "1 (count of conformations); time in s and years; chain length in residues",
@@ -40,8 +55,23 @@
       "alternatives": [
         "Work in logs: log10 t = n log10 q − log10 r; for (d) test 4^25 = 1.13 × 10^15 (1.1 × 10^3 s, fits) against 4^26 = 4.50 × 10^15 (4.5 × 10^3 s, does not)."
       ],
-      "topicIds": ["protein-structure-and-folding"],
-      "formulaIds": ["bio3-f-protein-structure-and-folding-levinthal-state-count"]
+      "topicIds": [
+        "protein-structure-and-folding"
+      ],
+      "formulaIds": [
+        "bio3-f-protein-structure-and-folding-levinthal-state-count"
+      ],
+      "examIds": [
+        "ex-i05",
+        "ex-i07",
+        "ex-i09",
+        "ex-i10",
+        "ex-i11",
+        "ex-i12"
+      ],
+      "quizIds": [
+        "BIO3-16"
+      ]
     },
     {
       "id": "bio3-e-protein-structure-and-folding-2",
@@ -64,12 +94,30 @@
         "Folded proteins are only marginally stable, of order a kJ/mol per residue"
       ],
       "steps": [
-        {"text": "Folding collapses 3^150 unfolded microstates into one native conformation, so the chain pays n k_B ln q.", "math": "\\Delta S_{\\mathrm{folding}} = -n\\,k_B\\ln q = -150 \\times 8.314 \\times 1.0986 = -1.370 \\times 10^{3}\\;\\mathrm{J\\,mol^{-1}K^{-1}}"},
-        {"text": "Divide by n: the cost per residue is constant, so the total penalty grows linearly with chain length.", "math": "\\Delta s = \\frac{\\Delta S_{\\mathrm{folding}}}{n} = \\frac{-1.370 \\times 10^{3}}{150} = -9.13\\;\\mathrm{J\\,mol^{-1}K^{-1}}\\text{ per residue}"},
-        {"text": "Turn the entropy loss into a free-energy cost at 298 K; since ΔS < 0 the term −TΔS is positive and opposes folding.", "math": "-T\\Delta S = -(298\\;\\mathrm{K})(-1.370\\;\\mathrm{kJ\\,mol^{-1}K^{-1}}) = +408.3\\;\\mathrm{kJ\\,mol^{-1}}"},
-        {"text": "Add the enthalpic gain: the two terms nearly cancel, and divide by n for the per-residue stability.", "math": "\\Delta G = \\Delta H - T\\Delta S = -465 + 408.3 = -56.7\\;\\mathrm{kJ\\,mol^{-1}}, \\quad \\frac{-56.7}{150} = -0.38\\;\\mathrm{kJ\\,mol^{-1}}\\text{ per residue}"},
-        {"text": "The balancing (melting) temperature is where ΔG = 0, i.e. where the two states are equally stable.", "math": "T_m = \\frac{\\Delta H}{\\Delta S} = \\frac{-465\\;\\mathrm{kJ\\,mol^{-1}}}{-1.370\\;\\mathrm{kJ\\,mol^{-1}K^{-1}}} = 339\\,\\mathrm{K} \\approx 66^{\\circ}\\mathrm{C}"},
-        {"text": "Compare the total stability with one hydrogen bond, and price a 10 K rise using dΔG/dT = −ΔS.", "math": "\\frac{56.7}{22.5} = 2.5\\text{ hydrogen bonds}, \\qquad \\frac{d\\Delta G}{dT} = -\\Delta S = +1.370\\;\\mathrm{kJ\\,mol^{-1}K^{-1}} \\;\\Rightarrow\\; 10\\,\\mathrm{K} \\text{ costs } 13.7\\;\\mathrm{kJ\\,mol^{-1}}"}
+        {
+          "text": "Folding collapses 3^150 unfolded microstates into one native conformation, so the chain pays n k_B ln q.",
+          "math": "\\Delta S_{\\mathrm{folding}} = -n\\,R\\ln q = -150 \\times 8.314 \\times 1.0986 = -1.370 \\times 10^{3}\\;\\mathrm{J\\,mol^{-1}K^{-1}}"
+        },
+        {
+          "text": "Divide by n: the cost per residue is constant, so the total penalty grows linearly with chain length.",
+          "math": "\\Delta s = \\frac{\\Delta S_{\\mathrm{folding}}}{n} = \\frac{-1.370 \\times 10^{3}}{150} = -9.13\\;\\mathrm{J\\,mol^{-1}K^{-1}}\\text{ per residue}"
+        },
+        {
+          "text": "Turn the entropy loss into a free-energy cost at 298 K; since ΔS < 0 the term −TΔS is positive and opposes folding.",
+          "math": "-T\\Delta S = -(298\\;\\mathrm{K})(-1.370\\;\\mathrm{kJ\\,mol^{-1}K^{-1}}) = +408.3\\;\\mathrm{kJ\\,mol^{-1}}"
+        },
+        {
+          "text": "Add the enthalpic gain: the two terms nearly cancel, and divide by n for the per-residue stability.",
+          "math": "\\Delta G = \\Delta H - T\\Delta S = -465 + 408.3 = -56.7\\;\\mathrm{kJ\\,mol^{-1}}, \\quad \\frac{-56.7}{150} = -0.38\\;\\mathrm{kJ\\,mol^{-1}}\\text{ per residue}"
+        },
+        {
+          "text": "The balancing (melting) temperature is where ΔG = 0, i.e. where the two states are equally stable.",
+          "math": "T_m = \\frac{\\Delta H}{\\Delta S} = \\frac{-465\\;\\mathrm{kJ\\,mol^{-1}}}{-1.370\\;\\mathrm{kJ\\,mol^{-1}K^{-1}}} = 339\\,\\mathrm{K} \\approx 66^{\\circ}\\mathrm{C}"
+        },
+        {
+          "text": "Compare the total stability with one hydrogen bond, and price a 10 K rise using dΔG/dT = −ΔS.",
+          "math": "\\frac{56.7}{22.5} = 2.5\\text{ hydrogen bonds}, \\qquad \\frac{d\\Delta G}{dT} = -\\Delta S = +1.370\\;\\mathrm{kJ\\,mol^{-1}K^{-1}} \\;\\Rightarrow\\; 10\\,\\mathrm{K} \\text{ costs } 13.7\\;\\mathrm{kJ\\,mol^{-1}}"
+        }
       ],
       "answer": "ΔS_folding = −1.37 × 10^3 J/(mol·K) = −9.13 J/(mol·K) per residue, costing +408.3 kJ/mol at 298 K; with ΔH = −465 kJ/mol this gives ΔG_folding(298 K) = −56.7 kJ/mol, i.e. −0.38 kJ/mol per residue, and a balancing temperature T_m = 339 K (66 °C); the folded state wins by only about 2.5 hydrogen bonds for the whole chain, and a 10 K warming already costs 13.7 kJ/mol (a quarter of the total stability).",
       "units": "kJ/(mol·K) for the entropy; kJ/mol for ΔG and the entropic cost; K for the melting temperature",
@@ -86,8 +134,24 @@
       "alternatives": [
         "Predict ΔS from the configurational model rather than from calorimetry, and use ΔG_res = −(T_m − T)|ΔS_res| to avoid ΔH and ΔS separately."
       ],
-      "topicIds": ["protein-structure-and-folding"],
-      "formulaIds": ["bio3-f-protein-structure-and-folding-folding-entropy-penalty", "bio3-f-protein-structure-and-folding-folding-free-energy"]
+      "topicIds": [
+        "protein-structure-and-folding"
+      ],
+      "formulaIds": [
+        "bio3-f-protein-structure-and-folding-folding-entropy-penalty",
+        "bio3-f-protein-structure-and-folding-folding-free-energy"
+      ],
+      "examIds": [
+        "ex-i05",
+        "ex-i07",
+        "ex-i09",
+        "ex-i10",
+        "ex-i11",
+        "ex-i12"
+      ],
+      "quizIds": [
+        "BIO3-16"
+      ]
     },
     {
       "id": "bio3-e-protein-structure-and-folding-3",
@@ -106,10 +170,22 @@
         "A high hydrophobic fraction drives aggregation rather than a soluble fold"
       ],
       "steps": [
-        {"text": "Classify each side chain by its chemistry: no polar or charged group means H, anything else means P. Gly counts as H even though its side chain is only hydrogen.", "math": "\\text{Ala, Val, Leu, Phe, Trp, Gly} \\to H, \\quad \\text{Ser, Lys, Glu} \\to P"},
-        {"text": "Read the classes off in N-to-C order to get the HP sequence.", "math": "\\text{H H H P P H P H H} \\quad (9\\,\\mathrm{residues})"},
-        {"text": "Count the H beads and divide by the chain length to get the hydrophobic fraction.", "math": "f_H = \\frac{n_H}{n} = \\frac{6}{9} = 0.67"},
-        {"text": "The two H runs (Ala–Val–Leu and Trp–Gly) already give three backbone-adjacent H-H contacts, which is where the favourable energy of the lattice fold comes from.", "math": "\\text{H-run of 3} \\Rightarrow 2\\,\\text{contacts}, \\quad \\text{H-run of 2} \\Rightarrow 1\\,\\text{contact}; \\quad 2 + 1 = 3"}
+        {
+          "text": "Classify each side chain by its chemistry: no polar or charged group means H, anything else means P. Gly counts as H even though its side chain is only hydrogen.",
+          "math": "\\text{Ala, Val, Leu, Phe, Trp, Gly} \\to H, \\quad \\text{Ser, Lys, Glu} \\to P"
+        },
+        {
+          "text": "Read the classes off in N-to-C order to get the HP sequence.",
+          "math": "\\text{H H H P P H P H H} \\quad (9\\,\\mathrm{residues})"
+        },
+        {
+          "text": "Count the H beads and divide by the chain length to get the hydrophobic fraction.",
+          "math": "f_H = \\frac{n_H}{n} = \\frac{6}{9} = 0.67"
+        },
+        {
+          "text": "The two H runs (Ala–Val–Leu and Trp–Gly) already give three backbone-adjacent H-H contacts, which is where the favourable energy of the lattice fold comes from.",
+          "math": "\\text{H-run of 3} \\Rightarrow 2\\,\\text{contacts}, \\quad \\text{H-run of 2} \\Rightarrow 1\\,\\text{contact}; \\quad 2 + 1 = 3"
+        }
       ],
       "answer": "Ala, Val, Leu, Phe, Trp and Gly are H; Ser, Lys and Glu are P, so the HP sequence is H H H P P H P H H; the hydrophobic fraction is 6/9 = 0.67. At 67% hydrophobic this peptide is too hydrophobic to remain a soluble folded molecule: the nonpolar side chains drive it towards aggregation unless they are buried in a core or covered by solvent.",
       "units": "1 (HP letters); dimensionless fraction f_H",
@@ -125,7 +201,20 @@
       "alternatives": [
         "Classify from the side chain only, ignoring the backbone, which is polar in every residue."
       ],
-      "topicIds": ["protein-structure-and-folding"]
+      "topicIds": [
+        "protein-structure-and-folding"
+      ],
+      "examIds": [
+        "ex-i05",
+        "ex-i07",
+        "ex-i09",
+        "ex-i10",
+        "ex-i11",
+        "ex-i12"
+      ],
+      "quizIds": [
+        "BIO3-16"
+      ]
     },
     {
       "id": "bio3-e-protein-structure-and-folding-4",
@@ -150,13 +239,34 @@
         "This is why folding entropy versus protein size is an exam bullet: the penalty is set by chain length alone"
       ],
       "steps": [
-        {"text": "Count the unfolded microstates: each of n residues independently offers 3 conformations, so there are 3^n unfolded conformations and exactly 1 native one.", "math": "N_{\\mathrm{unfolded}} = 3^n,\\quad N_{\\mathrm{folded}} = 1"},
-        {"text": "The entropy change is Boltzmann's constant times the log of the state ratio, with a minus sign because folding reduces the number of accessible states.", "math": "\\Delta S_{\\mathrm{folding}} = -k_B\\ln\\frac{3^n}{1} = -n\\,k_B\\ln 3\\ \\text{per molecule}"},
-        {"text": "Convert to a molar quantity by multiplying by Avogadro's number N_A, using R = N_A k_B.", "math": "\\Delta S_{\\mathrm{folding}} = -n\\,R\\ln 3\\ \\text{per mole of chains}"},
-        {"text": "Evaluate the per-residue coefficient: R ln 3 = 8.314 × 1.0986 = 9.13 J/(mol·K) per residue.", "math": "R\\ln 3 = 8.314\\ \\mathrm{J/(mol\\,K)}\\times 1.0986 = 9.13\\ \\mathrm{J/(mol\\,K)}\\text{ per residue}"},
-        {"text": "For a chain that doubles from 100 to 200 residues, the entropy penalty doubles because it is linear in n.", "math": "\\Delta S(100) = -100\\times 9.13 = -913\\ \\mathrm{J/(mol\\,K)},\\quad \\Delta S(200) = -200\\times 9.13 = -1826\\ \\mathrm{J/(mol\\,K)} = 2\\times\\Delta S(100)"},
-        {"text": "At 300 K the free-energy cost is −TΔS = +nRT ln 3. For n = 100: −TΔS = −300 × (−913 J/(mol·K)) = +274 kJ/mol.", "math": "-T\\Delta S = -(300\\ \\mathrm{K})(-913\\ \\mathrm{J/(mol\\,K)}) = +273.9\\ \\mathrm{kJ\\,mol^{-1}} \\approx +274\\ \\mathrm{kJ\\,mol^{-1}}"},
-        {"text": "Interpret: the folded state must gain at least 274 kJ/mol from hydrophobic burial, hydrogen bonds and packing just to break even against this entropy cost; real proteins are only marginally stable because these opposing terms nearly cancel.", "math": "\\Delta G_{\\mathrm{folding}} = \\Delta H - T\\Delta S,\\quad -T\\Delta S(100\\ \\mathrm{res}) \\approx +274\\ \\mathrm{kJ\\,mol^{-1}}"}
+        {
+          "text": "Count the unfolded microstates: each of n residues independently offers 3 conformations, so there are 3^n unfolded conformations and exactly 1 native one.",
+          "math": "N_{\\mathrm{unfolded}} = 3^n,\\quad N_{\\mathrm{folded}} = 1"
+        },
+        {
+          "text": "The entropy change is Boltzmann's constant times the log of the state ratio, with a minus sign because folding reduces the number of accessible states.",
+          "math": "\\Delta S_{\\mathrm{folding}} = -k_B\\ln\\frac{3^n}{1} = -n\\,k_B\\ln 3\\ \\text{per molecule}"
+        },
+        {
+          "text": "Convert to a molar quantity by multiplying by Avogadro's number N_A, using R = N_A k_B.",
+          "math": "\\Delta S_{\\mathrm{folding}} = -n\\,R\\ln 3\\ \\text{per mole of chains}"
+        },
+        {
+          "text": "Evaluate the per-residue coefficient: R ln 3 = 8.314 × 1.0986 = 9.13 J/(mol·K) per residue.",
+          "math": "R\\ln 3 = 8.314\\ \\mathrm{J/(mol\\,K)}\\times 1.0986 = 9.13\\ \\mathrm{J/(mol\\,K)}\\text{ per residue}"
+        },
+        {
+          "text": "For a chain that doubles from 100 to 200 residues, the entropy penalty doubles because it is linear in n.",
+          "math": "\\Delta S(100) = -100\\times 9.13 = -913\\ \\mathrm{J/(mol\\,K)},\\quad \\Delta S(200) = -200\\times 9.13 = -1826\\ \\mathrm{J/(mol\\,K)} = 2\\times\\Delta S(100)"
+        },
+        {
+          "text": "At 300 K the free-energy cost is −TΔS = +nRT ln 3. For n = 100: −TΔS = −300 × (−913 J/(mol·K)) = +274 kJ/mol.",
+          "math": "-T\\Delta S = -(300\\ \\mathrm{K})(-913\\ \\mathrm{J/(mol\\,K)}) = +273.9\\ \\mathrm{kJ\\,mol^{-1}} \\approx +274\\ \\mathrm{kJ\\,mol^{-1}}"
+        },
+        {
+          "text": "Interpret: the folded state must gain at least 274 kJ/mol from hydrophobic burial, hydrogen bonds and packing just to break even against this entropy cost; real proteins are only marginally stable because these opposing terms nearly cancel.",
+          "math": "\\Delta G_{\\mathrm{folding}} = \\Delta H - T\\Delta S,\\quad -T\\Delta S(100\\ \\mathrm{res}) \\approx +274\\ \\mathrm{kJ\\,mol^{-1}}"
+        }
       ],
       "answer": "The unfolded chain has 3^n microstates; folding loses ΔS_folding = −n R ln 3 = −n × 9.13 J/(mol·K) per mole of chains, or −9.13 J/(mol·K) per residue, independent of chain length. Doubling the chain from 100 to 200 residues doubles the entropy penalty (−913 → −1826 J/(mol·K)). At 300 K the free-energy cost for a 100-residue chain is −TΔS = +274 kJ/mol, so the hydrophobic driving force and other favourable interactions must supply at least this much just to make folding break even.",
       "units": "3^n is a count; ΔS in J/(mol·K); per residue J/(mol·K); −TΔS and ΔH in kJ/mol",
@@ -176,8 +286,23 @@
         "Work directly per molecule with k_B: ΔS = −n k_B ln 3 per molecule, then multiply by N_A only when a molar quantity is needed.",
         "Express the cost per residue at 300 K directly: T R ln 3 = 300 × 9.13 × 10⁻³ = 2.74 kJ/mol per residue, so a 100-residue chain pays 274 kJ/mol."
       ],
-      "topicIds": ["protein-structure-and-folding"],
-      "formulaIds": ["bio3-f-protein-structure-and-folding-folding-entropy-penalty"]
+      "topicIds": [
+        "protein-structure-and-folding"
+      ],
+      "formulaIds": [
+        "bio3-f-protein-structure-and-folding-folding-entropy-penalty"
+      ],
+      "examIds": [
+        "ex-i05",
+        "ex-i07",
+        "ex-i09",
+        "ex-i10",
+        "ex-i11",
+        "ex-i12"
+      ],
+      "quizIds": [
+        "BIO3-16"
+      ]
     }
   ]
 }

@@ -56,6 +56,9 @@
       "formulaIds": [
         "bio6-f-transformers-and-attention-scaled-dot-product"
       ],
+      "examIds": [
+        "ex-q15"
+      ],
       "polls": [
         {
           "id": "P13",
@@ -128,6 +131,9 @@
       "formulaIds": [
         "bio6-f-transformers-and-attention-multi-head"
       ],
+      "examIds": [
+        "ex-q15"
+      ],
       "polls": [
         {
           "id": "P13",
@@ -199,6 +205,9 @@
       ],
       "formulaIds": [
         "bio6-f-transformers-and-attention-positional-encoding"
+      ],
+      "examIds": [
+        "ex-q15"
       ],
       "polls": [
         {

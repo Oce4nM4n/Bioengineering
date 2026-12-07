@@ -37,12 +37,8 @@
     ],
     "calculatorIds": [],
     "simIds": [],
-    "examIds": [
-      "bio1-q-bioengineering-course-1",
-      "bio1-q-bioengineering-course-2",
-      "bio1-q-bioengineering-course-3",
-      "bio1-q-bioengineering-course-4"
-    ]
+    "examIds": [],
+    "examListIds": []
   },
   {
     "id": "what-is-life",
@@ -84,7 +80,9 @@
       "bio1-q-what-is-life-2",
       "bio1-q-what-is-life-3",
       "bio1-q-what-is-life-4"
-    ]
+    ],
+    "examListIds": ["ex-i14", "ex-i15"],
+    "neverQuantified": true
   },
   {
     "id": "energy-and-dissipation",
@@ -129,7 +127,9 @@
       "bio1-q-energy-and-dissipation-4",
       "bio1-q-energy-and-dissipation-5",
       "bio1-q-energy-and-dissipation-6"
-    ]
+    ],
+    "examListIds": ["ex-i17", "ex-i06", "ex-i10"],
+    "neverPractised": true
   },
   {
     "id": "water",
@@ -165,7 +165,8 @@
       "bio1-q-water-2",
       "bio1-q-water-3",
       "bio1-q-water-4"
-    ]
+    ],
+    "examListIds": ["ex-i13"]
   },
   {
     "id": "origin-of-life",
@@ -207,7 +208,12 @@
       "bio1-q-origin-of-life-2",
       "bio1-q-origin-of-life-3",
       "bio1-q-origin-of-life-4"
-    ]
+    ],
+    "examListIds": [
+      "ex-i16",
+      "ex-i07"
+    ],
+    "neverPractised": true
   },
   {
     "id": "electrostatics",
@@ -251,6 +257,9 @@
       "bio1-q-electrostatics-2",
       "bio1-q-electrostatics-3",
       "bio1-q-electrostatics-4"
+    ],
+    "examListIds": [
+      "ex-i05"
     ]
   },
   {
@@ -303,7 +312,12 @@
       "bio1-q-diffusion-4",
       "bio1-q-diffusion-5",
       "bio1-q-diffusion-6"
-    ]
+    ],
+    "examListIds": [
+      "ex-i01",
+      "ex-i12"
+    ],
+    "neverPractised": true
   },
   {
     "id": "osmosis",
@@ -346,6 +360,10 @@
       "bio1-q-osmosis-2",
       "bio1-q-osmosis-3",
       "bio1-q-osmosis-4"
+    ],
+    "examListIds": [
+      "ex-i02",
+      "ex-i09"
     ]
   },
   {
@@ -392,6 +410,11 @@
       "bio1-q-capillarity-and-flow-2",
       "bio1-q-capillarity-and-flow-3",
       "bio1-q-capillarity-and-flow-4"
+    ],
+    "examListIds": [
+      "ex-i03",
+      "ex-i04",
+      "ex-i11"
     ]
   },
   {
@@ -439,6 +462,9 @@
       "bio1-q-physical-constraints-and-biomimicry-2",
       "bio1-q-physical-constraints-and-biomimicry-3",
       "bio1-q-physical-constraints-and-biomimicry-4"
+    ],
+    "examListIds": [
+      "ex-i08"
     ]
   }
 ]

@@ -65,7 +65,15 @@
       "alternatives": [
         "Read the mutant sequence directly (5'-ATG AAG GCT...-3') and translate it codon by codon instead of reasoning about each single-base change separately; the two routes give the same peptide."
       ],
-      "topicIds": ["sources-of-genetic-variability"]
+      "topicIds": [
+        "sources-of-genetic-variability"
+      ],
+      "examIds": [
+        "ex-i06",
+        "ex-i09",
+        "ex-i10",
+        "ex-i11"
+      ]
     },
     {
       "id": "bio4-e-sources-of-genetic-variability-2",
@@ -133,10 +141,18 @@
         "Get each height from the threshold instead of a second logarithm: H = H_thr + log10(P_thr / P) = 7.68 + log10(2.08x10^-8 / 4.66x10^-4) = 3.33, and 7.68 + log10(2.08x10^-8 / 2.56x10^-12) = 11.59 for the other SNP.",
         "Part (d) is the rearrangement m = alpha / P_thr of the same formula used in part (a)."
       ],
-      "topicIds": ["sources-of-genetic-variability"],
+      "topicIds": [
+        "sources-of-genetic-variability"
+      ],
       "formulaIds": [
         "bio4-f-sources-of-genetic-variability-gwas-z-test",
         "bio4-f-sources-of-genetic-variability-manhattan-bonferroni"
+      ],
+      "examIds": [
+        "ex-i06",
+        "ex-i09",
+        "ex-i10",
+        "ex-i11"
       ]
     },
     {
@@ -197,8 +213,18 @@
         "Get the missing share in one step from the unexplained genetic variance over the total: (16.0 - 3.2) / 25.0 = 0.512, which skips subtracting heritabilities.",
         "Part (d) can be read as a coefficient of variation from the standard deviation, or directly as sqrt(V_P) / mean with the units cancelling in one step."
       ],
-      "topicIds": ["sources-of-genetic-variability"],
-      "formulaIds": ["bio4-f-sources-of-genetic-variability-heritability"]
+      "topicIds": [
+        "sources-of-genetic-variability"
+      ],
+      "formulaIds": [
+        "bio4-f-sources-of-genetic-variability-heritability"
+      ],
+      "examIds": [
+        "ex-i06",
+        "ex-i09",
+        "ex-i10",
+        "ex-i11"
+      ]
     }
   ]
 }

@@ -20,11 +20,26 @@
         "A local entropy decrease is paid for by a larger rise in the surroundings"
       ],
       "steps": [
-        {"text": "Write the budget; the heat reaches the seawater, so the surroundings term is Q_out/T_env at 300 K.", "math": "\\Delta S_{\\text{total}} = \\Delta S_{\\text{life}} + \\frac{Q_{\\text{out}}}{T_{\\text{env}}} \\geq 0"},
-        {"text": "For the smallest legal release set ΔS_total = 0 and solve for the heat.", "math": "Q_{\\text{out,min}} = -T_{\\text{env}}\\,\\Delta S_{\\text{life}} = 300\\ \\text{K} \\times 210\\ \\text{J/mol/K} = 63{,}000\\ \\text{J/mol} = 63\\ \\text{kJ/mol}"},
-        {"text": "Entropy gained by the seawater for the actual 80 kJ/mol release.", "math": "\\Delta S_{\\text{env}} = \\frac{80{,}000\\ \\text{J/mol}}{300\\ \\text{K}} = 266.7\\ \\text{J/mol/K}"},
-        {"text": "Add the two terms; only the total is constrained by the second law.", "math": "\\Delta S_{\\text{total}} = -210 + 266.7 = +56.7\\ \\text{J/mol/K} > 0"},
-        {"text": "For (c), the most ordering the same heat release can pay for exactly cancels the surroundings' gain.", "math": "\\Delta S_{\\text{life,min}} = -\\Delta S_{\\text{env}} = -266.7\\ \\text{J/mol/K}"}
+        {
+          "text": "Write the budget; the heat reaches the seawater, so the surroundings term is Q_out/T_env at 300 K.",
+          "math": "\\Delta S_{\\text{total}} = \\Delta S_{\\text{life}} + \\frac{Q_{\\text{out}}}{T_{\\text{env}}} \\geq 0"
+        },
+        {
+          "text": "For the smallest legal release set ΔS_total = 0 and solve for the heat.",
+          "math": "Q_{\\text{out,min}} = -T_{\\text{env}}\\,\\Delta S_{\\text{life}} = 300\\ \\text{K} \\times 210\\ \\text{J/mol/K} = 63{,}000\\ \\text{J/mol} = 63\\ \\text{kJ/mol}"
+        },
+        {
+          "text": "Entropy gained by the seawater for the actual 80 kJ/mol release.",
+          "math": "\\Delta S_{\\text{env}} = \\frac{80{,}000\\ \\text{J/mol}}{300\\ \\text{K}} = 266.7\\ \\text{J/mol/K}"
+        },
+        {
+          "text": "Add the two terms; only the total is constrained by the second law.",
+          "math": "\\Delta S_{\\text{total}} = -210 + 266.7 = +56.7\\ \\text{J/mol/K} > 0"
+        },
+        {
+          "text": "For (c), the most ordering the same heat release can pay for exactly cancels the surroundings' gain.",
+          "math": "\\Delta S_{\\text{life,min}} = -\\Delta S_{\\text{env}} = -266.7\\ \\text{J/mol/K}"
+        }
       ],
       "answer": "(a) At least 63 kJ/mol of waste heat per mol of substrate. (b) ΔS_total = +56.7 J/mol/K ≥ 0, so the second law holds and the cell violates nothing. (c) The cell could become up to 266.7 J/mol/K more ordered, i.e. ΔS_life ≥ -266.7 J/mol/K.",
       "units": "kJ/mol for the heat; J/mol/K for the entropy changes",
@@ -42,8 +57,16 @@
         "Get (a) by demanding the surroundings gain exactly |ΔS_life| = 210 J/mol/K, then Q_out = T_env·ΔS_env = 300 × 210 = 63,000 J/mol.",
         "Get (b) from the surplus-heat form ΔS_total = (Q_out - Q_out,min)/T_env = 17,000/300 = +56.7 J/mol/K."
       ],
-      "topicIds": ["what-is-life"],
-      "formulaIds": ["bio1-f-what-is-life-entropy-budget"]
+      "topicIds": [
+        "what-is-life"
+      ],
+      "formulaIds": [
+        "bio1-f-what-is-life-entropy-budget"
+      ],
+      "examIds": [
+        "ex-i14",
+        "ex-i15"
+      ]
     },
     {
       "id": "bio1-e-what-is-life-2",
@@ -65,11 +88,26 @@
         "A living steady state runs with a finite flux and ΔG ≠ 0; only equilibrium is a free-energy minimum"
       ],
       "steps": [
-        {"text": "Put the enthalpy in joules and write the free-energy relation at constant T and p.", "math": "\\Delta H = +45{,}000\\ \\text{J/mol},\\qquad \\Delta G = \\Delta H - T\\Delta S"},
-        {"text": "Evaluate at 298 K to test (a).", "math": "\\Delta G(298\\ \\text{K}) = 45{,}000 - 298 \\times 150 = 45{,}000 - 44{,}700 = +300\\ \\text{J/mol}"},
-        {"text": "For (b) set ΔG = 0 and solve for the balance temperature.", "math": "T^{*} = \\frac{\\Delta H}{\\Delta S} = \\frac{45{,}000\\ \\text{J/mol}}{150\\ \\text{J/mol/K}} = 300\\ \\text{K}"},
-        {"text": "At 310 K the entropy-driven term wins; check it by the linear form too.", "math": "\\Delta G(310\\ \\text{K}) = 45{,}000 - 310\\times150 = -1{,}500\\ \\text{J/mol} = \\Delta S\\,(T^{*}-T) = 150(300-310)"},
-        {"text": "At 298 K the cell couples the step to ATP hydrolysis; the driving forces simply add.", "math": "\\Delta G_{\\text{coupled}} = +300 + (-50{,}000) = -49{,}700\\ \\text{J/mol}"}
+        {
+          "text": "Put the enthalpy in joules and write the free-energy relation at constant T and p.",
+          "math": "\\Delta H = +45{,}000\\ \\text{J/mol},\\qquad \\Delta G = \\Delta H - T\\Delta S"
+        },
+        {
+          "text": "Evaluate at 298 K to test (a).",
+          "math": "\\Delta G(298\\ \\text{K}) = 45{,}000 - 298 \\times 150 = 45{,}000 - 44{,}700 = +300\\ \\text{J/mol}"
+        },
+        {
+          "text": "For (b) set ΔG = 0 and solve for the balance temperature.",
+          "math": "T^{*} = \\frac{\\Delta H}{\\Delta S} = \\frac{45{,}000\\ \\text{J/mol}}{150\\ \\text{J/mol/K}} = 300\\ \\text{K}"
+        },
+        {
+          "text": "At 310 K the entropy-driven term wins; check it by the linear form too.",
+          "math": "\\Delta G(310\\ \\text{K}) = 45{,}000 - 310\\times150 = -1{,}500\\ \\text{J/mol} = \\Delta S\\,(T^{*}-T) = 150(300-310)"
+        },
+        {
+          "text": "At 298 K the cell couples the step to ATP hydrolysis; the driving forces simply add.",
+          "math": "\\Delta G_{\\text{coupled}} = +300 + (-50{,}000) = -49{,}700\\ \\text{J/mol}"
+        }
       ],
       "answer": "(a) No: ΔG(298 K) = +300 J/mol, so the forward step is not favoured at standard biological temperature. (b) The sign flips at T* = 300 K; ΔG = 0 is the equilibrium point, where there is no net flux and detailed balance holds. (c) ΔG(310 K) = -1,500 J/mol = -1.5 kJ/mol, so at human cell temperature the step runs forward on its own; at 298 K coupled to ATP hydrolysis it runs at ΔG = -49,700 J/mol = -49.7 kJ/mol.",
       "units": "J/mol for the Gibbs free energies; K for the crossover temperature",
@@ -87,8 +125,16 @@
         "Find T* first from T = ΔH/ΔS and then write ΔG(T) = ΔS(T* - T) for every temperature, which gives the 298 K and 310 K values without repeated substitution.",
         "For (c) at 298 K, note that the coupling term (-50,000 J/mol) dwarfs the +300 J/mol penalty, so the coupled process must run forward."
       ],
-      "topicIds": ["what-is-life"],
-      "formulaIds": ["bio1-f-what-is-life-gibbs-free-energy"]
+      "topicIds": [
+        "what-is-life"
+      ],
+      "formulaIds": [
+        "bio1-f-what-is-life-gibbs-free-energy"
+      ],
+      "examIds": [
+        "ex-i14",
+        "ex-i15"
+      ]
     },
     {
       "id": "bio1-e-what-is-life-3",
@@ -111,10 +157,22 @@
         "Methane and oxygen together are the chemical disequilibrium a photosynthesising biosphere produces"
       ],
       "steps": [
-        {"text": "Put the enthalpy in joules and evaluate ΔG for methane oxidation at the planet's temperature.", "math": "\\Delta G = -890{,}000 - (250)(-243) = -890{,}000 + 60{,}750 = -829{,}250\\ \\text{J/mol}"},
-        {"text": "For (b), a strongly negative ΔG means CH4 and O2 cannot both survive at equilibrium; convert it to an equilibrium constant.", "math": "\\ln K = -\\frac{\\Delta G}{RT} = \\frac{829{,}250}{8.314 \\times 250} = 399 \\;\\Rightarrow\\; K \\approx 10^{173}"},
-        {"text": "For (c) compute the entropy the surroundings gain from the 600 kJ/mol of waste heat at 250 K.", "math": "\\Delta S_{\\text{env}} = \\frac{Q_{\\text{out}}}{T_{\\text{env}}} = \\frac{600{,}000\\ \\text{J/mol}}{250\\ \\text{K}} = 2{,}400\\ \\text{J/mol/K}"},
-        {"text": "Add the cell's own entropy change; the total decides whether any law is broken.", "math": "\\Delta S_{\\text{total}} = -1{,}200 + 2{,}400 = +1{,}200\\ \\text{J/mol/K} \\geq 0"}
+        {
+          "text": "Put the enthalpy in joules and evaluate ΔG for methane oxidation at the planet's temperature.",
+          "math": "\\Delta G = -890{,}000 - (250)(-243) = -890{,}000 + 60{,}750 = -829{,}250\\ \\text{J/mol}"
+        },
+        {
+          "text": "For (b), a strongly negative ΔG means CH4 and O2 cannot both survive at equilibrium; convert it to an equilibrium constant.",
+          "math": "\\ln K = -\\frac{\\Delta G}{RT} = \\frac{829{,}250}{8.314 \\times 250} = 399 \\;\\Rightarrow\\; K \\approx 10^{173}"
+        },
+        {
+          "text": "For (c) compute the entropy the surroundings gain from the 600 kJ/mol of waste heat at 250 K.",
+          "math": "\\Delta S_{\\text{env}} = \\frac{Q_{\\text{out}}}{T_{\\text{env}}} = \\frac{600{,}000\\ \\text{J/mol}}{250\\ \\text{K}} = 2{,}400\\ \\text{J/mol/K}"
+        },
+        {
+          "text": "Add the cell's own entropy change; the total decides whether any law is broken.",
+          "math": "\\Delta S_{\\text{total}} = -1{,}200 + 2{,}400 = +1{,}200\\ \\text{J/mol/K} \\geq 0"
+        }
       ],
       "answer": "(a) ΔG(250 K) = -829,250 J/mol ≈ -829 kJ/mol. (b) CH4 and O2 would react away if the atmosphere were at equilibrium, so their coexistence shows an atmosphere far from chemical equilibrium, the same signature a photosynthetic biosphere produces on Earth; it is a candidate biosignature, not proof, because non-biological processes could also sustain a disequilibrium. (c) ΔS_total = +1,200 J/mol/K ≥ 0: the organism's entropy decrease of 1,200 J/mol/K is paid for by a larger rise of 2,400 J/mol/K in its surroundings, so it breaks no law.",
       "units": "J/mol for ΔG; J/mol/K for the entropy changes",
@@ -132,8 +190,17 @@
         "For (c), use the surplus-heat form with Q_out,min = -T_env·ΔS_life = 250 × 1,200 = 300,000 J/mol, giving ΔS_total = (600,000 - 300,000)/250 = +1,200 J/mol/K.",
         "For (a), solve for the balance temperature T* = ΔH/ΔS = 3,663 K and write ΔG = ΔS(T* - T) = -243 × (3,663 - 250) ≈ -829,250 J/mol."
       ],
-      "topicIds": ["what-is-life"],
-      "formulaIds": ["bio1-f-what-is-life-gibbs-free-energy", "bio1-f-what-is-life-entropy-budget"]
+      "topicIds": [
+        "what-is-life"
+      ],
+      "formulaIds": [
+        "bio1-f-what-is-life-gibbs-free-energy",
+        "bio1-f-what-is-life-entropy-budget"
+      ],
+      "examIds": [
+        "ex-i14",
+        "ex-i15"
+      ]
     }
   ]
 }

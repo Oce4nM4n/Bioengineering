@@ -21,11 +21,26 @@
         "Inverting the relation gives the venom needed for a named animal"
       ],
       "steps": [
-        {"text": "Turn the bite into the body mass it is lethal for by dividing the venom mass by the LD50; the mg of venom cancel and kg of body mass remain.", "math": "m_{\\mathrm{lethal}} = \\frac{m_{\\mathrm{venom}}}{\\mathrm{LD}_{50}} = \\frac{175\\;\\mathrm{mg}}{0.55\\;\\mathrm{mg\\,kg^{-1}}} = 318.2\\;\\mathrm{kg}"},
-        {"text": "Divide that body mass by the mass of one adult. Only whole animals can be killed, so round down, not up.", "math": "N_{\\mathrm{adults}} = \\left\\lfloor \\frac{318.2\\;\\mathrm{kg}}{70\\;\\mathrm{kg}} \\right\\rfloor = \\left\\lfloor 4.55 \\right\\rfloor = 4"},
-        {"text": "Repeat for the mice, converting 30 g to kg first so the units match.", "math": "N_{\\mathrm{mice}} = \\left\\lfloor \\frac{318.2\\;\\mathrm{kg}}{0.030\\;\\mathrm{kg}} \\right\\rfloor = \\left\\lfloor 10606 \\right\\rfloor = 10606"},
-        {"text": "Invert the relation to size a dose for one animal: venom needed is the LD50 per kg multiplied by the body mass.", "math": "m_{\\mathrm{venom}} = \\mathrm{LD}_{50} \\times m_{\\mathrm{body}} = 0.55\\;\\mathrm{mg\\,kg^{-1}} \\times 400\\;\\mathrm{kg} = 220\\;\\mathrm{mg}"},
-        {"text": "Compare with what one bite delivers: 175 mg is less than the 220 mg required, so a single bite cannot reach the LD50 dose for a 400 kg animal.", "math": "\\frac{175\\;\\mathrm{mg}}{0.55\\;\\mathrm{mg\\,kg^{-1}}} = 318\\;\\mathrm{kg} < 400\\;\\mathrm{kg}"}
+        {
+          "text": "Turn the bite into the body mass it is lethal for by dividing the venom mass by the LD50; the mg of venom cancel and kg of body mass remain.",
+          "math": "m_{\\mathrm{lethal}} = \\frac{m_{\\mathrm{venom}}}{\\mathrm{LD}_{50}} = \\frac{175\\;\\mathrm{mg}}{0.55\\;\\mathrm{mg\\,kg^{-1}}} = 318.2\\;\\mathrm{kg}"
+        },
+        {
+          "text": "Divide that body mass by the mass of one adult. Only whole animals can be killed, so round down, not up.",
+          "math": "N_{\\mathrm{adults}} = \\left\\lfloor \\frac{318.2\\;\\mathrm{kg}}{70\\;\\mathrm{kg}} \\right\\rfloor = \\left\\lfloor 4.55 \\right\\rfloor = 4"
+        },
+        {
+          "text": "Repeat for the mice, converting 30 g to kg first so the units match.",
+          "math": "N_{\\mathrm{mice}} = \\left\\lfloor \\frac{318.2\\;\\mathrm{kg}}{0.030\\;\\mathrm{kg}} \\right\\rfloor = \\left\\lfloor 10606 \\right\\rfloor = 10606"
+        },
+        {
+          "text": "Invert the relation to size a dose for one animal: venom needed is the LD50 per kg multiplied by the body mass.",
+          "math": "m_{\\mathrm{venom}} = \\mathrm{LD}_{50} \\times m_{\\mathrm{body}} = 0.55\\;\\mathrm{mg\\,kg^{-1}} \\times 400\\;\\mathrm{kg} = 220\\;\\mathrm{mg}"
+        },
+        {
+          "text": "Compare with what one bite delivers: 175 mg is less than the 220 mg required, so a single bite cannot reach the LD50 dose for a 400 kg animal.",
+          "math": "\\frac{175\\;\\mathrm{mg}}{0.55\\;\\mathrm{mg\\,kg^{-1}}} = 318\\;\\mathrm{kg} < 400\\;\\mathrm{kg}"
+        }
       ],
       "answer": "(a) 318 kg of body mass; (b) 4 adults of 70 kg; (c) 10 606 mice of 30 g (about 1.1 x 10^4); (d) 220 mg of venom would be needed for a 400 kg animal, so one 175 mg bite is not enough.",
       "units": "kg of body mass; whole animals; mg of venom",
@@ -44,8 +59,22 @@
         "Work per victim instead of per bite: 175 mg / 70 kg = 2.50 mg/kg per adult, which is 4.55 times the LD50, so 4 adults can be covered.",
         "Do part (d) by scaling the bite: a bite covers 318 kg, so a 400 kg animal needs 400/318 = 1.26 bites, i.e. 175 mg x 1.26 = 220 mg."
       ],
-      "topicIds": ["antibodies-and-antivenom"],
-      "formulaIds": ["bio3-f-antibodies-and-antivenom-ld50-victim-count"]
+      "topicIds": [
+        "antibodies-and-antivenom"
+      ],
+      "formulaIds": [
+        "bio3-f-antibodies-and-antivenom-ld50-victim-count"
+      ],
+      "examIds": [
+        "ex-i18",
+        "ex-i19"
+      ],
+      "quizIds": [
+        "BIO3-08",
+        "BIO3-09",
+        "BIO3-10",
+        "BIO3-11"
+      ]
     },
     {
       "id": "bio3-e-antibodies-and-antivenom-2",
@@ -68,14 +97,38 @@
         "Vial counts are rounded up, because a partial vial cannot be given"
       ],
       "steps": [
-        {"text": "First find the relevant share of the venom: only the five toxin classes count, so the non-relevant 25 % is excluded from the normalising sum.", "math": "w_{\\mathrm{relevant}} = 100\\% - 25\\% = 75\\%"},
-        {"text": "Take the mass-weighted average molar mass of the five toxin classes, dividing by 75 and not by 100.", "math": "\\bar{M} = \\frac{60(25) + 28(12) + 9(20) + 13(10) + 26(8)}{75} = \\frac{2354}{75} = 31.39\\;\\mathrm{kDa} = 3.139 \\times 10^{4}\\;\\mathrm{g\\,mol^{-1}}"},
-        {"text": "Now the venom that was actually injected: the snake delivers only 40 % of its maximum yield.", "math": "m_{\\mathrm{inj}} = 0.40 \\times 300\\;\\mathrm{mg} = 120\\;\\mathrm{mg} = 0.120\\;\\mathrm{g}"},
-        {"text": "Convert that venom mass into moles of toxin with the average molar mass.", "math": "n_{\\mathrm{toxin}} = \\frac{0.120\\;\\mathrm{g}}{3.139 \\times 10^{4}\\;\\mathrm{g\\,mol^{-1}}} = 3.82 \\times 10^{-6}\\;\\mathrm{mol}"},
-        {"text": "Apply the stoichiometry of the nanobody product, then convert antibody moles into antibody mass with the VHH molar mass.", "math": "n_{\\mathrm{VHH}} = 3 \\times 3.82 \\times 10^{-6}\\;\\mathrm{mol} = 1.146 \\times 10^{-5}\\;\\mathrm{mol}, \\quad m_{\\mathrm{VHH}} = 1.146 \\times 10^{-5}\\;\\mathrm{mol} \\times 1.2 \\times 10^{4}\\;\\mathrm{g\\,mol^{-1}} = 0.138\\;\\mathrm{g}"},
-        {"text": "Divide by the vial content and round up to whole vials.", "math": "N_{\\mathrm{vials}} = \\left\\lceil \\frac{0.138\\;\\mathrm{g}}{0.10\\;\\mathrm{g}} \\right\\rceil = \\left\\lceil 1.38 \\right\\rceil = 2"},
-        {"text": "Do the same for the conventional IgG product: more molecules per toxin, but each molecule is far heavier.", "math": "m_{\\mathrm{IgG}} = 4 \\times 3.82 \\times 10^{-6}\\;\\mathrm{mol} \\times 1.5 \\times 10^{5}\\;\\mathrm{g\\,mol^{-1}} = 2.29\\;\\mathrm{g}, \\quad N_{\\mathrm{vials,IgG}} = \\left\\lceil \\frac{2.29\\;\\mathrm{g}}{1\\;\\mathrm{g}} \\right\\rceil = 3"},
-        {"text": "Compare the two products by mass. The ratio does not depend on the toxin moles: it is the stoichiometry ratio times the molar-mass ratio.", "math": "\\frac{m_{\\mathrm{IgG}}}{m_{\\mathrm{VHH}}} = \\frac{4}{3} \\times \\frac{150\\;\\mathrm{kDa}}{12\\;\\mathrm{kDa}} = 16.7"}
+        {
+          "text": "First find the relevant share of the venom: only the five toxin classes count, so the non-relevant 25 % is excluded from the normalising sum.",
+          "math": "w_{\\mathrm{relevant}} = 100\\% - 25\\% = 75\\%"
+        },
+        {
+          "text": "Take the mass-weighted average molar mass of the five toxin classes, dividing by 75 and not by 100.",
+          "math": "\\bar{M} = \\frac{60(25) + 28(12) + 9(20) + 13(10) + 26(8)}{75} = \\frac{2354}{75} = 31.39\\;\\mathrm{kDa} = 3.139 \\times 10^{4}\\;\\mathrm{g\\,mol^{-1}}"
+        },
+        {
+          "text": "Now the venom that was actually injected: the snake delivers only 40 % of its maximum yield.",
+          "math": "m_{\\mathrm{inj}} = 0.40 \\times 300\\;\\mathrm{mg} = 120\\;\\mathrm{mg} = 0.120\\;\\mathrm{g}"
+        },
+        {
+          "text": "Convert that venom mass into moles of toxin with the average molar mass.",
+          "math": "n_{\\mathrm{toxin}} = \\frac{0.120\\;\\mathrm{g}}{3.139 \\times 10^{4}\\;\\mathrm{g\\,mol^{-1}}} = 3.82 \\times 10^{-6}\\;\\mathrm{mol}"
+        },
+        {
+          "text": "Apply the stoichiometry of the nanobody product, then convert antibody moles into antibody mass with the VHH molar mass.",
+          "math": "n_{\\mathrm{VHH}} = 3 \\times 3.82 \\times 10^{-6}\\;\\mathrm{mol} = 1.146 \\times 10^{-5}\\;\\mathrm{mol}, \\quad m_{\\mathrm{VHH}} = 1.146 \\times 10^{-5}\\;\\mathrm{mol} \\times 1.2 \\times 10^{4}\\;\\mathrm{g\\,mol^{-1}} = 0.138\\;\\mathrm{g}"
+        },
+        {
+          "text": "Divide by the vial content and round up to whole vials.",
+          "math": "N_{\\mathrm{vials}} = \\left\\lceil \\frac{0.138\\;\\mathrm{g}}{0.10\\;\\mathrm{g}} \\right\\rceil = \\left\\lceil 1.38 \\right\\rceil = 2"
+        },
+        {
+          "text": "Do the same for the conventional IgG product: more molecules per toxin, but each molecule is far heavier.",
+          "math": "m_{\\mathrm{IgG}} = 4 \\times 3.82 \\times 10^{-6}\\;\\mathrm{mol} \\times 1.5 \\times 10^{5}\\;\\mathrm{g\\,mol^{-1}} = 2.29\\;\\mathrm{g}, \\quad N_{\\mathrm{vials,IgG}} = \\left\\lceil \\frac{2.29\\;\\mathrm{g}}{1\\;\\mathrm{g}} \\right\\rceil = 3"
+        },
+        {
+          "text": "Compare the two products by mass. The ratio does not depend on the toxin moles: it is the stoichiometry ratio times the molar-mass ratio.",
+          "math": "\\frac{m_{\\mathrm{IgG}}}{m_{\\mathrm{VHH}}} = \\frac{4}{3} \\times \\frac{150\\;\\mathrm{kDa}}{12\\;\\mathrm{kDa}} = 16.7"
+        }
       ],
       "answer": "(a) 31.4 kDa, i.e. 3.14 x 10^4 g/mol; (b) 3.82 x 10^-6 mol of toxin injected; (c) 1.15 x 10^-5 mol of VHH = 0.138 g; (d) 2 vials of the nanobody antivenom; (e) 2.29 g of IgG = 3 vials of the conventional product, so the IgG route needs 16.7 times more antibody mass for the same bite.",
       "units": "g/mol; mol; g; whole vials",
@@ -96,8 +149,22 @@
         "Collapse the last three steps into one line: N_vials = ceil(r m_venom M_Ab / (M-bar m_vial)) = ceil(3 x 0.120 x 1.2 x 10^4 / (3.139 x 10^4 x 0.10)) = ceil(1.38) = 2.",
         "Carry the molar masses in g/mol from the start (60 kDa = 6.0 x 10^4 g/mol): (6.0 x 10^4 x 25 + 2.8 x 10^4 x 12 + 9.0 x 10^3 x 20 + 1.3 x 10^4 x 10 + 2.6 x 10^4 x 8)/75 = 2.354 x 10^6/75 = 3.139 x 10^4 g/mol, identical."
       ],
-      "topicIds": ["antibodies-and-antivenom"],
-      "formulaIds": ["bio3-f-antibodies-and-antivenom-antivenom-vial-dose"]
+      "topicIds": [
+        "antibodies-and-antivenom"
+      ],
+      "formulaIds": [
+        "bio3-f-antibodies-and-antivenom-antivenom-vial-dose"
+      ],
+      "examIds": [
+        "ex-i18",
+        "ex-i19"
+      ],
+      "quizIds": [
+        "BIO3-08",
+        "BIO3-09",
+        "BIO3-10",
+        "BIO3-11"
+      ]
     },
     {
       "id": "bio3-e-antibodies-and-antivenom-3",
@@ -121,11 +188,26 @@
         "Class switch recombination changes only the constant region, so specificity is untouched while the effector function changes"
       ],
       "steps": [
-        {"text": "Count the heavy-chain variable regions: one V, one D and one J segment are chosen independently and combined.", "math": "N_{\\mathrm{heavy}} = 38 \\times 23 \\times 6 = 5244"},
-        {"text": "Count the light-chain variable regions: V and J only, no D segment. Kappa and lambda are alternative light chains, so their counts add.", "math": "N_{\\kappa} = 29 \\times 5 = 145, \\quad N_{\\lambda} = 31 \\times 5 = 155, \\quad N_{\\mathrm{light}} = 145 + 155 = 300"},
-        {"text": "Every specificity is one heavy chain paired with one light chain, so multiply the two independent counts.", "math": "N_{\\mathrm{Ab}} = N_{\\mathrm{heavy}} \\times N_{\\mathrm{light}} = 5244 \\times 300 = 1{,}573{,}200 \\approx 1.57 \\times 10^{6}"},
-        {"text": "Add junctional diversity: the heavy chain has two joining sites (V-D and D-J) and the light chain one, each multiplying by 10.", "math": "N_{\\mathrm{heavy}}' = 5244 \\times 10 \\times 10 = 524{,}400, \\quad N_{\\mathrm{light}}' = 300 \\times 10 = 3000, \\quad N_{\\mathrm{Ab}}' = 524{,}400 \\times 3000 = 1.57 \\times 10^{9}"},
-        {"text": "Class switch recombination only swaps the heavy-chain constant gene downstream of the variable region, so the number of distinct specificities does not change; what changes is the number of effector classes available for each specificity.", "math": "N_{\\mathrm{specificities}} = N_{\\mathrm{Ab}} = 1.57 \\times 10^{6}"}
+        {
+          "text": "Count the heavy-chain variable regions: one V, one D and one J segment are chosen independently and combined.",
+          "math": "N_{\\mathrm{heavy}} = 38 \\times 23 \\times 6 = 5244"
+        },
+        {
+          "text": "Count the light-chain variable regions: V and J only, no D segment. Kappa and lambda are alternative light chains, so their counts add.",
+          "math": "N_{\\kappa} = 29 \\times 5 = 145, \\quad N_{\\lambda} = 31 \\times 5 = 155, \\quad N_{\\mathrm{light}} = 145 + 155 = 300"
+        },
+        {
+          "text": "Every specificity is one heavy chain paired with one light chain, so multiply the two independent counts.",
+          "math": "N_{\\mathrm{Ab}} = N_{\\mathrm{heavy}} \\times N_{\\mathrm{light}} = 5244 \\times 300 = 1{,}573{,}200 \\approx 1.57 \\times 10^{6}"
+        },
+        {
+          "text": "Add junctional diversity: the heavy chain has two joining sites (V-D and D-J) and the light chain one, each multiplying by 10.",
+          "math": "N_{\\mathrm{heavy}}' = 5244 \\times 10 \\times 10 = 524{,}400, \\quad N_{\\mathrm{light}}' = 300 \\times 10 = 3000, \\quad N_{\\mathrm{Ab}}' = 524{,}400 \\times 3000 = 1.57 \\times 10^{9}"
+        },
+        {
+          "text": "Class switch recombination only swaps the heavy-chain constant gene downstream of the variable region, so the number of distinct specificities does not change; what changes is the number of effector classes available for each specificity.",
+          "math": "N_{\\mathrm{specificities}} = N_{\\mathrm{Ab}} = 1.57 \\times 10^{6}"
+        }
       ],
       "answer": "(a) 5244 heavy-chain variable regions; (b) 300 light-chain variable regions; (c) 1 573 200, i.e. about 1.57 x 10^6 distinct specificities; (d) about 1.57 x 10^9 once junctional diversity is included; (e) no, class switching leaves the specificity count at 1.57 x 10^6 while giving four effector classes (IgM, IgG, IgA, IgE).",
       "units": "dimensionless count of distinct antibodies",
@@ -146,7 +228,19 @@
         "Count the light chains first and then ask how many heavy chains each can be paired with: 300 light chains x 5244 heavy chains gives the same 1 573 200.",
         "Get part (d) directly from part (c): the three junctions contribute a factor of 10^3 in total, so 1.57 x 10^6 x 10^3 = 1.57 x 10^9."
       ],
-      "topicIds": ["antibodies-and-antivenom"]
+      "topicIds": [
+        "antibodies-and-antivenom"
+      ],
+      "examIds": [
+        "ex-i18",
+        "ex-i19"
+      ],
+      "quizIds": [
+        "BIO3-08",
+        "BIO3-09",
+        "BIO3-10",
+        "BIO3-11"
+      ]
     }
   ]
 }

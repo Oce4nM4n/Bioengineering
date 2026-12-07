@@ -56,8 +56,15 @@
         "Work per day: 2 transfers/day x log2(20) = 8.64 generations/day, so days = 6500/8.64 = 752.",
         "Use f = 2^-d: a 1 % transfer needs 6.64 doublings and a 5 % transfer 4.32, so the smaller the inoculum, the more doublings per transfer."
       ],
-      "topicIds": ["laboratory-evolution"],
-      "formulaIds": ["bio4-f-laboratory-evolution-generations-per-transfer"]
+      "topicIds": [
+        "laboratory-evolution"
+      ],
+      "formulaIds": [
+        "bio4-f-laboratory-evolution-generations-per-transfer"
+      ],
+      "examIds": [
+        "ex-i12"
+      ]
     },
     {
       "id": "bio4-e-laboratory-evolution-2",
@@ -111,8 +118,15 @@
         "Ratios only: at 20,000 generations the mutator has 5 x 45 = 225 mutations, and since it makes 5 x as many per generation it needs 20000/5 = 4000 generations to make 45.",
         "Use the rearranged form G = M/mu for the last part and mu = M/G for the first, keeping the same single lineage throughout."
       ],
-      "topicIds": ["laboratory-evolution"],
-      "formulaIds": ["bio4-f-laboratory-evolution-mutation-accumulation-rate"]
+      "topicIds": [
+        "laboratory-evolution"
+      ],
+      "formulaIds": [
+        "bio4-f-laboratory-evolution-mutation-accumulation-rate"
+      ],
+      "examIds": [
+        "ex-i12"
+      ]
     },
     {
       "id": "bio4-e-laboratory-evolution-3",
@@ -173,8 +187,15 @@
         "Work with headroom instead of absolute values: the parent has 4 kcal/mol of headroom, variant A gains 3 kcal/mol of stability (headroom 7) and variant B loses 5 (headroom -1, i.e. 1 kcal/mol past the threshold).",
         "Back-solve from the threshold: the change a mutation must supply to push the parent over the edge is dG_f = dG_threshold - dG_parent = +4 kcal/mol, so any mutation above +4 destabilises it; conversely dG_parent = dG_mut - dG_f recovers the parent."
       ],
-      "topicIds": ["laboratory-evolution"],
-      "formulaIds": ["bio4-f-laboratory-evolution-folding-free-energy-shift"]
+      "topicIds": [
+        "laboratory-evolution"
+      ],
+      "formulaIds": [
+        "bio4-f-laboratory-evolution-folding-free-energy-shift"
+      ],
+      "examIds": [
+        "ex-i12"
+      ]
     }
   ]
 }

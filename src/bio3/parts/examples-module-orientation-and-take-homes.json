@@ -48,8 +48,23 @@
         "Log both counts: log10 N_aa = 250 × 1.30103 = 325.26 and log10 N_DNA = 250 × 0.60206 = 150.52; the difference 174.74 gives the same factor.",
         "Count the extra freedom per position directly: five amino-acid choices per base position, so a 260-residue chain has 5^260 possibilities relative to a 260-base segment."
       ],
-      "topicIds": ["protein-engineering"],
-      "formulaIds": ["bio3-f-protein-engineering-sequence-space"]
+      "topicIds": [
+        "protein-engineering"
+      ],
+      "formulaIds": [
+        "bio3-f-protein-engineering-sequence-space"
+      ],
+      "examIds": [
+        "ex-i01",
+        "ex-i17",
+        "ex-i20"
+      ],
+      "quizIds": [
+        "BIO3-12",
+        "BIO3-13",
+        "BIO3-14",
+        "BIO3-15"
+      ]
     },
     {
       "id": "bio3-e-enzyme-catalysis-4",
@@ -113,8 +128,24 @@
         "Work from the complex concentration instead of V_max: [ES] = [E]_T[S]/(K_M + [S]) and v = k2[ES] give the same rate.",
         "Convert everything to µmol and mmol (K_M = 500 µmol/L, V_max = 30 µmol/(L·s), v = 18 µmol/(L·s)); the 10^-6 factors cancel exactly."
       ],
-      "topicIds": ["enzyme-catalysis"],
-      "formulaIds": ["bio3-f-enzyme-catalysis-michaelis-menten"]
+      "topicIds": [
+        "enzyme-catalysis"
+      ],
+      "formulaIds": [
+        "bio3-f-enzyme-catalysis-michaelis-menten"
+      ],
+      "examIds": [
+        "ex-i02",
+        "ex-i03",
+        "ex-i16"
+      ],
+      "quizIds": [
+        "BIO3-01",
+        "BIO3-02",
+        "BIO3-05",
+        "BIO3-06",
+        "BIO3-07"
+      ]
     },
     {
       "id": "bio3-e-enzyme-catalysis-5",
@@ -172,8 +203,24 @@
         "Convert to thermal units first (6.4 kBT versus 7.6 kBT) and take e^{7.6 - 6.4}.",
         "Use the rearranged form ΔΔG‡ = RT ln(k_fwd/k_rev): a tenfold ratio needs ΔΔG‡ = RT ln 10 = 5.8 kJ/mol, so the forward barrier must sit 5.8 kJ/mol below the reverse one."
       ],
-      "topicIds": ["enzyme-catalysis"],
-      "formulaIds": ["bio3-f-enzyme-catalysis-barrier-rate-ratio"]
+      "topicIds": [
+        "enzyme-catalysis"
+      ],
+      "formulaIds": [
+        "bio3-f-enzyme-catalysis-barrier-rate-ratio"
+      ],
+      "examIds": [
+        "ex-i02",
+        "ex-i03",
+        "ex-i16"
+      ],
+      "quizIds": [
+        "BIO3-01",
+        "BIO3-02",
+        "BIO3-05",
+        "BIO3-06",
+        "BIO3-07"
+      ]
     }
   ]
 }

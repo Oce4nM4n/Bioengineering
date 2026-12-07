@@ -65,8 +65,16 @@
         "Convert per hectare first: 160 kg N ha⁻¹ yr⁻¹ = 1.6 × 10⁵ g → 1.14 × 10⁴ mol N ha⁻¹ yr⁻¹, then multiply by 6.0 × 10⁵ ha to reach 6.86 × 10⁹ mol N yr⁻¹.",
         "Do the whole comparison in TgN yr⁻¹: 0.096 TgN yr⁻¹ against 0.046 and 0.136 TgN yr⁻¹ gives the same 2.1 and 0.71."
       ],
-      "topicIds": ["agriculture-and-planetary-cycles"],
-      "formulaIds": ["bio4-f-agriculture-and-planetary-cycles-n-flux-unit-conversion"]
+      "topicIds": [
+        "agriculture-and-planetary-cycles"
+      ],
+      "formulaIds": [
+        "bio4-f-agriculture-and-planetary-cycles-n-flux-unit-conversion"
+      ],
+      "examIds": [
+        "ex-i22",
+        "ex-i23"
+      ]
     },
     {
       "id": "bio4-e-agriculture-and-planetary-cycles-2",
@@ -132,8 +140,16 @@
         "Work with normalised fractions: C(t)/C_0 = 0.6 + 0.4 e^{−t/9}, which gives 0.747 at t = 9 yr and 0.654 at t = 18 yr without carrying the large numbers.",
         "Compute the realised reduction as 817.2(1 − e^{−t/9}): 63.2 % of the eventual reduction after 9 yr and 86.5 % after 18 yr, which answers 'how much of the promised benefit has been delivered'."
       ],
-      "topicIds": ["agriculture-and-planetary-cycles"],
-      "formulaIds": ["bio4-f-agriculture-and-planetary-cycles-methane-one-box-budget"]
+      "topicIds": [
+        "agriculture-and-planetary-cycles"
+      ],
+      "formulaIds": [
+        "bio4-f-agriculture-and-planetary-cycles-methane-one-box-budget"
+      ],
+      "examIds": [
+        "ex-i22",
+        "ex-i23"
+      ]
     },
     {
       "id": "bio4-e-agriculture-and-planetary-cycles-3",
@@ -204,8 +220,16 @@
         "Instead of the time to strip the inventory, compute the load that exactly balances it (6.0 × 10⁵ mol N yr⁻¹ = 8.5 t N yr⁻¹) and note that the actual load is 13.3 times that.",
         "Rescale the time linearly with the starting oxygen: at 4 mg L⁻¹ the same bloom strips the inventory in about 14 days."
       ],
-      "topicIds": ["agriculture-and-planetary-cycles"],
-      "formulaIds": ["bio4-f-agriculture-and-planetary-cycles-n-flux-unit-conversion"]
+      "topicIds": [
+        "agriculture-and-planetary-cycles"
+      ],
+      "formulaIds": [
+        "bio4-f-agriculture-and-planetary-cycles-n-flux-unit-conversion"
+      ],
+      "examIds": [
+        "ex-i22",
+        "ex-i23"
+      ]
     }
   ]
 }

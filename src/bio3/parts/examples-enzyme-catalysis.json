@@ -47,8 +47,24 @@
       "alternatives": [
         "Draw the levels as a free-energy diagram and measure each arrow from valley to peak; the same barriers come out."
       ],
-      "topicIds": ["enzyme-catalysis"],
-      "formulaIds": ["bio3-f-enzyme-catalysis-barrier-rate"]
+      "topicIds": [
+        "enzyme-catalysis"
+      ],
+      "formulaIds": [
+        "bio3-f-enzyme-catalysis-barrier-rate"
+      ],
+      "examIds": [
+        "ex-i02",
+        "ex-i03",
+        "ex-i16"
+      ],
+      "quizIds": [
+        "BIO3-01",
+        "BIO3-02",
+        "BIO3-05",
+        "BIO3-06",
+        "BIO3-07"
+      ]
     },
     {
       "id": "bio3-e-enzyme-catalysis-2",
@@ -97,8 +113,24 @@
       "alternatives": [
         "Part (b) is the inverse of the ratio in (a): 1.0 tonne x 493/240 = 2.05 tonnes."
       ],
-      "topicIds": ["enzyme-catalysis"],
-      "formulaIds": ["bio3-f-enzyme-catalysis-energy-per-mole-ammonia"]
+      "topicIds": [
+        "enzyme-catalysis"
+      ],
+      "formulaIds": [
+        "bio3-f-enzyme-catalysis-energy-per-mole-ammonia"
+      ],
+      "examIds": [
+        "ex-i02",
+        "ex-i03",
+        "ex-i16"
+      ],
+      "quizIds": [
+        "BIO3-01",
+        "BIO3-02",
+        "BIO3-05",
+        "BIO3-06",
+        "BIO3-07"
+      ]
     },
     {
       "id": "bio3-e-enzyme-catalysis-3",
@@ -151,8 +183,25 @@
       "alternatives": [
         "Part (b) by scaling from (a): 450 g x (5.0 kg/day divided by 3.3 kg/day) = 682 g."
       ],
-      "topicIds": ["enzyme-catalysis"],
-      "formulaIds": ["bio3-f-enzyme-catalysis-catalyst-mass", "bio3-f-enzyme-catalysis-energy-per-mole-ammonia"]
+      "topicIds": [
+        "enzyme-catalysis"
+      ],
+      "formulaIds": [
+        "bio3-f-enzyme-catalysis-catalyst-mass",
+        "bio3-f-enzyme-catalysis-energy-per-mole-ammonia"
+      ],
+      "examIds": [
+        "ex-i02",
+        "ex-i03",
+        "ex-i16"
+      ],
+      "quizIds": [
+        "BIO3-01",
+        "BIO3-02",
+        "BIO3-05",
+        "BIO3-06",
+        "BIO3-07"
+      ]
     }
   ]
 }

@@ -66,8 +66,22 @@
         "Get the protein length by listing the codons: positions 100, 103, ..., 172 give 25 codons and position 175 gives the stop; counting the list confirms n = 25.",
         "Do part (b) by subtracting: each new frame loses one codon, so 60, 59, 59 per strand and 178 in total."
       ],
-      "topicIds": ["reading-frames-orfs"],
-      "formulaIds": ["bio2-f-reading-frames-orfs-orf-length-and-frames"]
+      "topicIds": [
+        "reading-frames-orfs"
+      ],
+      "formulaIds": [
+        "bio2-f-reading-frames-orfs-orf-length-and-frames"
+      ],
+      "examIds": [
+        "ex-i03"
+      ],
+      "quizIds": [
+        "BIO2-02",
+        "BIO2-03",
+        "BIO2-04",
+        "BIO2-05",
+        "BIO2-06"
+      ]
     },
     {
       "id": "bio2-e-reading-frames-orfs-2",
@@ -143,8 +157,22 @@
         "Instead of counting positions, translate the whole 102-nt sequence in all three forward frames and pick the longest stop-free run that begins with ATG - the same 25-residue ORF appears as ATG AAA ... ATC TAG.",
         "Find the ORF by looking for the TAG triplets in the sequence and working backwards: the only TAG in frame with the first ATG is at 76, so n = (76 - 1)/3 = 25."
       ],
-      "topicIds": ["reading-frames-orfs"],
-      "formulaIds": ["bio2-f-reading-frames-orfs-orf-length-and-frames"]
+      "topicIds": [
+        "reading-frames-orfs"
+      ],
+      "formulaIds": [
+        "bio2-f-reading-frames-orfs-orf-length-and-frames"
+      ],
+      "examIds": [
+        "ex-i03"
+      ],
+      "quizIds": [
+        "BIO2-02",
+        "BIO2-03",
+        "BIO2-04",
+        "BIO2-05",
+        "BIO2-06"
+      ]
     },
     {
       "id": "bio2-e-reading-frames-orfs-3",
@@ -212,8 +240,22 @@
         "Find the threshold by scanning n upwards with the formula: n = 175 gives E = 1.04 and n = 176 gives E = 0.99, so 176 is the answer with no logarithms.",
         "Use the rearrangement n = 1 + ln(P x 64^2/3)/ln(61/64) with P set to 1/(2 L_genome) to get n = 175.7, then round up."
       ],
-      "topicIds": ["reading-frames-orfs"],
-      "formulaIds": ["bio2-f-reading-frames-orfs-orf-probability"]
+      "topicIds": [
+        "reading-frames-orfs"
+      ],
+      "formulaIds": [
+        "bio2-f-reading-frames-orfs-orf-probability"
+      ],
+      "examIds": [
+        "ex-i03"
+      ],
+      "quizIds": [
+        "BIO2-02",
+        "BIO2-03",
+        "BIO2-04",
+        "BIO2-05",
+        "BIO2-06"
+      ]
     }
   ]
 }

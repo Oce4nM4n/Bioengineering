@@ -68,8 +68,16 @@
       "alternatives": [
         "Solve for the critical chi at each composition (chi_c = 4.37 at phi_p = 0.04, 2.79 at phi_p = 0.42) and compare with chi = 3.00, instead of computing Delta G_mix directly."
       ],
-      "topicIds": ["misfolding-and-aggregation"],
-      "formulaIds": ["bio3-f-misfolding-and-aggregation-lattice-mixing-free-energy"]
+      "topicIds": [
+        "misfolding-and-aggregation"
+      ],
+      "formulaIds": [
+        "bio3-f-misfolding-and-aggregation-lattice-mixing-free-energy"
+      ],
+      "examIds": [
+        "ex-i13"
+      ],
+      "quizIds": []
     },
     {
       "id": "bio3-e-misfolding-and-aggregation-2",
@@ -132,8 +140,16 @@
       "alternatives": [
         "Test candidate lengths directly in the formula instead of inverting it: chi_c(60) = 0.565 (too high), chi_c(100) = 0.550 (exactly at threshold), chi_c(120) = 0.546 (below), confirming 100 residues as the minimum."
       ],
-      "topicIds": ["misfolding-and-aggregation"],
-      "formulaIds": ["bio3-f-misfolding-and-aggregation-critical-chi"]
+      "topicIds": [
+        "misfolding-and-aggregation"
+      ],
+      "formulaIds": [
+        "bio3-f-misfolding-and-aggregation-critical-chi"
+      ],
+      "examIds": [
+        "ex-i13"
+      ],
+      "quizIds": []
     },
     {
       "id": "bio3-e-misfolding-and-aggregation-3",
@@ -202,8 +218,16 @@
       "alternatives": [
         "Work with the fraction first: f_poly = 1 - c*/c_T = 0.889, then c_poly = f_poly c_T = 0.40 mM and [HbS]_n = c_poly/n = 1.6 uM, which gives the same numbers in the opposite order."
       ],
-      "topicIds": ["misfolding-and-aggregation"],
-      "formulaIds": ["bio3-f-misfolding-and-aggregation-hbs-polymerisation"]
+      "topicIds": [
+        "misfolding-and-aggregation"
+      ],
+      "formulaIds": [
+        "bio3-f-misfolding-and-aggregation-hbs-polymerisation"
+      ],
+      "examIds": [
+        "ex-i13"
+      ],
+      "quizIds": []
     }
   ]
 }

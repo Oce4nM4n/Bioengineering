@@ -462,11 +462,6 @@
     ],
     "examListIds": [],
     "examinable": false,
-    "examIds": [
-      "bio4-q-designing-biology-and-governance-1",
-      "bio4-q-designing-biology-and-governance-2",
-      "bio4-q-designing-biology-and-governance-3",
-      "bio4-q-designing-biology-and-governance-4"
-    ]
+    "examIds": []
   }
 ]

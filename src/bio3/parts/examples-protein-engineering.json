@@ -58,8 +58,23 @@
         "Use the general identity N_double = [(sum_i n_i)^2 - sum_i n_i^2]/2 with sum n_i = 334 and sum n_i^2 = 5,926, which gives 52,815 without splitting the pairs into classes.",
         "If the full double-mutant space is too large, sample it: 10,000 clones cover 10,000/52,815 = 19% of it, so each given double mutant is present with 19% probability - a design choice rather than an error."
       ],
-      "topicIds": ["protein-engineering"],
-      "formulaIds": ["bio3-f-protein-engineering-library-size"]
+      "topicIds": [
+        "protein-engineering"
+      ],
+      "formulaIds": [
+        "bio3-f-protein-engineering-library-size"
+      ],
+      "examIds": [
+        "ex-i01",
+        "ex-i17",
+        "ex-i20"
+      ],
+      "quizIds": [
+        "BIO3-12",
+        "BIO3-13",
+        "BIO3-14",
+        "BIO3-15"
+      ]
     },
     {
       "id": "bio3-e-protein-engineering-2",
@@ -125,8 +140,23 @@
         "If the target is instead a required number of improved clones (say at least 20), use N = N_hits/p directly: N = 20/(5.0 x 10^-5) = 4.0 x 10^5 clones, which also gives N p = 20.",
         "Get the same 59,914 from the approximation P_hit ~ 1 - e^{-N p}: N = -ln(1 - P_target)/p = 2.99573/5.0 x 10^-5 = 59,914.6, indistinguishable at the precision of the input data."
       ],
-      "topicIds": ["protein-engineering"],
-      "formulaIds": ["bio3-f-protein-engineering-library-hits"]
+      "topicIds": [
+        "protein-engineering"
+      ],
+      "formulaIds": [
+        "bio3-f-protein-engineering-library-hits"
+      ],
+      "examIds": [
+        "ex-i01",
+        "ex-i17",
+        "ex-i20"
+      ],
+      "quizIds": [
+        "BIO3-12",
+        "BIO3-13",
+        "BIO3-14",
+        "BIO3-15"
+      ]
     },
     {
       "id": "bio3-e-protein-engineering-3",
@@ -203,8 +233,23 @@
         "Get k(323 K) without ever forming A: k(323) = k(300) exp[-E_a/R (1/323 - 1/300)] = 4.0 x 10^-3 x e^{1.148} = 1.26 x 10^-2 s^-1, the same answer.",
         "Get the variant's barrier from the pre-exponential form instead: E_a = RT ln(A/k_target) with k_target = 0.315 s^-1 and A = 4.0 x 10^4 s^-1 gives 31.5 kJ/mol, matching 31.6 kJ/mol within rounding of A and of the wild-type rate."
       ],
-      "topicIds": ["protein-engineering"],
-      "formulaIds": ["bio3-f-protein-engineering-arrhenius"]
+      "topicIds": [
+        "protein-engineering"
+      ],
+      "formulaIds": [
+        "bio3-f-protein-engineering-arrhenius"
+      ],
+      "examIds": [
+        "ex-i01",
+        "ex-i17",
+        "ex-i20"
+      ],
+      "quizIds": [
+        "BIO3-12",
+        "BIO3-13",
+        "BIO3-14",
+        "BIO3-15"
+      ]
     }
   ]
 }

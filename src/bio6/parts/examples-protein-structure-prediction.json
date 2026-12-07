@@ -74,6 +74,12 @@
       "formulaIds": [
         "bio6-f-protein-structure-prediction-gdt-score"
       ],
+      "examIds": [
+        "ex-q01",
+        "ex-q03",
+        "ex-q05",
+        "ex-q06"
+      ],
       "polls": [
         {
           "id": "P10",
@@ -188,6 +194,12 @@
       "formulaIds": [
         "bio6-f-protein-structure-prediction-sequence-and-conformation-space"
       ],
+      "examIds": [
+        "ex-q01",
+        "ex-q03",
+        "ex-q05",
+        "ex-q06"
+      ],
       "polls": [
         {
           "id": "P10",
@@ -296,6 +308,12 @@
       ],
       "formulaIds": [
         "bio6-f-protein-structure-prediction-gdt-score"
+      ],
+      "examIds": [
+        "ex-q01",
+        "ex-q03",
+        "ex-q05",
+        "ex-q06"
       ],
       "polls": [
         {

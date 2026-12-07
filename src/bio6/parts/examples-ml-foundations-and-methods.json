@@ -91,6 +91,12 @@
         34,
         35,
         36
+      ],
+      "examIds": [
+        "ex-q08",
+        "ex-q09",
+        "ex-q11",
+        "ex-q12"
       ]
     },
     {
@@ -161,6 +167,12 @@
       ],
       "formulaIds": [
         "bio6-f-ml-foundations-and-methods-ols-least-squares"
+      ],
+      "examIds": [
+        "ex-q08",
+        "ex-q09",
+        "ex-q11",
+        "ex-q12"
       ],
       "polls": [
         {
@@ -261,6 +273,12 @@
       ],
       "formulaIds": [
         "bio6-f-ml-foundations-and-methods-soft-margin-svm"
+      ],
+      "examIds": [
+        "ex-q08",
+        "ex-q09",
+        "ex-q11",
+        "ex-q12"
       ],
       "polls": [
         {

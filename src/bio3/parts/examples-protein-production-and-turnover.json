@@ -20,11 +20,26 @@
         "Logarithms turn the exponential into a division"
       ],
       "steps": [
-        {"text": "Count the couplings: 120 residues are closed by 119 peptide bonds, one water lost per bond.", "math": "n = 120 - 1 = 119"},
-        {"text": "Yields multiply over independent couplings, so the correct product is Y = Y_coupling^n; solve for the per-step yield that hits 95%.", "math": "Y_{\\mathrm{coupling}} = Y_{\\mathrm{target}}^{1/n} = 0.95^{1/119} = e^{\\ln 0.95/119} = 0.999569"},
-        {"text": "Count the mixture: at each coupling a chain either takes up the amino acid or does not, so distinct chains double per step.", "math": "N_{\\mathrm{species}} = 2^{119} = 6.65 \\times 10^{35}"},
-        {"text": "Check what the realistic 99.5% chemistry delivers over 119 couplings.", "math": "Y = 0.995^{119} = e^{119 \\ln 0.995} = e^{-0.5965} = 0.551"},
-        {"text": "Compare with the specification: 55% is far below the 95% required, so the peptide fails.", "math": "0.551 < 0.95"}
+        {
+          "text": "Count the couplings: 120 residues are closed by 119 peptide bonds, one water lost per bond.",
+          "math": "n = 120 - 1 = 119"
+        },
+        {
+          "text": "Yields multiply over independent couplings, so the correct product is Y = Y_coupling^n; solve for the per-step yield that hits 95%.",
+          "math": "Y_{\\mathrm{coupling}} = Y_{\\mathrm{target}}^{1/n} = 0.95^{1/119} = e^{\\ln 0.95/119} = 0.999569"
+        },
+        {
+          "text": "Count the mixture: at each coupling a chain either takes up the amino acid or does not, so distinct chains double per step.",
+          "math": "N_{\\mathrm{species}} = 2^{119} = 6.65 \\times 10^{35}"
+        },
+        {
+          "text": "Check what the realistic 99.5% chemistry delivers over 119 couplings.",
+          "math": "Y = 0.995^{119} = e^{119 \\ln 0.995} = e^{-0.5965} = 0.551"
+        },
+        {
+          "text": "Compare with the specification: 55% is far below the 95% required, so the peptide fails.",
+          "math": "0.551 < 0.95"
+        }
       ],
       "answer": "n = 119 couplings; the chemist must reach Y_coupling = 0.999569 (99.96%) per coupling; the mixture can hold 2^119 = 6.65 x 10^35 distinct species; at 99.5% per coupling only 55.1% of the product is correct full-length peptide, which fails the 95% specification.",
       "units": "1 (yields and counts are dimensionless)",
@@ -42,8 +57,23 @@
       "alternatives": [
         "Ask for the longest chain at the realistic 99.5% step yield: n = ln 0.95 / ln 0.995 = 10.2, so only 10 couplings (11 residues) would meet 95% purity."
       ],
-      "topicIds": ["protein-production-and-turnover"],
-      "formulaIds": ["bio3-f-protein-production-and-turnover-sp-peptide-yield"]
+      "topicIds": [
+        "protein-production-and-turnover"
+      ],
+      "formulaIds": [
+        "bio3-f-protein-production-and-turnover-sp-peptide-yield"
+      ],
+      "examIds": [
+        "ex-i21",
+        "ex-i22",
+        "ex-i23"
+      ],
+      "quizIds": [
+        "BIO3-17",
+        "BIO3-18",
+        "BIO3-19",
+        "BIO3-20"
+      ]
     },
     {
       "id": "bio3-e-protein-production-and-turnover-2",
@@ -66,12 +96,30 @@
         "Neighbouring charge states of one peptide are separated by M/(z(z+1))"
       ],
       "steps": [
-        {"text": "Add the free amino acids: the sum is the mass before any bond is formed.", "math": "M_{\\Sigma} = 119.119 + 75.067 + 89.094 + 146.19 + 105.093 = 534.563"},
-        {"text": "Remove the waters: 5 residues are joined by 4 peptide bonds, each losing one water.", "math": "M = 534.563 - 4(18.015) = 534.563 - 72.060 = 462.503\\ \\mathrm{g\\,mol^{-1}}"},
-        {"text": "Count the charges at neutral pH: N-terminus +1, Lys side chain +1, C-terminal carboxyl -1; all other side chains neutral.", "math": "z = (+1) + (+1) + (-1) = +1"},
-        {"text": "Add the one proton and divide by the charge: the +1 ion sits at 463.51, so that is the singly charged peak.", "math": "m/z = (462.503 + 1(1.007))/1 = 463.510"},
-        {"text": "Test the second peak as the 2+ ion of the same neutral peptide.", "math": "m/z = (462.503 + 2(1.007))/2 = 464.517/2 = 232.26"},
-        {"text": "Cross-check with the charge-spacing rule for one peptide.", "math": "\\Delta(m/z) = 463.510 - 232.259 = 231.25 = M/2"}
+        {
+          "text": "Add the free amino acids: the sum is the mass before any bond is formed.",
+          "math": "M_{\\Sigma} = 119.119 + 75.067 + 89.094 + 146.19 + 105.093 = 534.563"
+        },
+        {
+          "text": "Remove the waters: 5 residues are joined by 4 peptide bonds, each losing one water.",
+          "math": "M = 534.563 - 4(18.015) = 534.563 - 72.060 = 462.503\\ \\mathrm{g\\,mol^{-1}}"
+        },
+        {
+          "text": "Count the charges at neutral pH: N-terminus +1, Lys side chain +1, C-terminal carboxyl -1; all other side chains neutral.",
+          "math": "z = (+1) + (+1) + (-1) = +1"
+        },
+        {
+          "text": "Add the one proton and divide by the charge: the +1 ion sits at 463.51, so that is the singly charged peak.",
+          "math": "m/z = (462.503 + 1(1.007))/1 = 463.510"
+        },
+        {
+          "text": "Test the second peak as the 2+ ion of the same neutral peptide.",
+          "math": "m/z = (462.503 + 2(1.007))/2 = 464.517/2 = 232.26"
+        },
+        {
+          "text": "Cross-check with the charge-spacing rule for one peptide.",
+          "math": "\\Delta(m/z) = 463.510 - 232.259 = 231.25 = M/2"
+        }
       ],
       "answer": "M = 462.503 g/mol; z = +1 at neutral pH; m/z = 463.51 for the +1 ion (the higher-m/z peak) and 232.26 for the +2 ion of the same peptide.",
       "units": "g/mol for the molar mass; m/z in Da per unit charge (numerically g/mol)",
@@ -89,8 +137,23 @@
       "alternatives": [
         "Infer the charge from an observed peak with z = M/(m/z - m_proton): for 463.510, z = 462.503/462.503 = 1; for 232.259, z = 462.503/231.252 = 2."
       ],
-      "topicIds": ["protein-production-and-turnover"],
-      "formulaIds": ["bio3-f-protein-production-and-turnover-peptide-mass-to-charge"]
+      "topicIds": [
+        "protein-production-and-turnover"
+      ],
+      "formulaIds": [
+        "bio3-f-protein-production-and-turnover-peptide-mass-to-charge"
+      ],
+      "examIds": [
+        "ex-i21",
+        "ex-i22",
+        "ex-i23"
+      ],
+      "quizIds": [
+        "BIO3-17",
+        "BIO3-18",
+        "BIO3-19",
+        "BIO3-20"
+      ]
     },
     {
       "id": "bio3-e-protein-production-and-turnover-3",
@@ -113,12 +176,30 @@
         "A PROTAC forms a ternary complex with the E3 ligase, which polyubiquitinates the target; the proteasome destroys it and the PROTAC is released and reused"
       ],
       "steps": [
-        {"text": "Count codons and amber codons: one codon per three bases, then multiply by the 0.03% frequency.", "math": "N_{\\mathrm{codons}} = 4.6\\times10^{6}/3 = 1.53\\times10^{6},\\quad N_{\\mathrm{amber}} = 1.53\\times10^{6}\\times 3\\times10^{-4} = 460"},
-        {"text": "Cost of reassigning a common sense codon instead: every codon of that type would then be read through.", "math": "N_{\\mathrm{rt}} = 1.53\\times10^{6}\\times 0.03 = 4.6\\times10^{4},\\quad \\text{ratio} = 3\\% / 0.03\\% = 100"},
-        {"text": "State orthogonality in both directions, and block the native suppressor so it cannot compete for UAG.", "math": "\\text{orthogonal aaRS does not charge host tRNAs, and host aaRS does not charge the orthogonal tRNA}"},
-        {"text": "Make the aaRS recognise the new substrate: random mutagenesis of the aaRS gene, then selection for growth with the non-natural amino acid as the only source of it.", "math": "\\text{aaRS}_{\\mathrm{WT}} \\rightarrow \\text{aaRS}_{\\mathrm{evolved}}"},
-        {"text": "Compute the target destroyed by the PROTAC: it is a catalyst that is released and reused, so the degraded amount is drug concentration times turnover number.", "math": "c_{\\mathrm{degraded}} = 10\\ \\mathrm{nM}\\times 200 = 2000\\ \\mathrm{nM} = 2\\ \\mu\\mathrm{M}"},
-        {"text": "Express that as a fraction of the pool and compare with the stoichiometric inhibitor it replaces.", "math": "\\frac{2\\ \\mu\\mathrm{M}}{4\\ \\mu\\mathrm{M}} = 0.50,\\quad c_{\\mathrm{inhibitor}} = 4\\ \\mu\\mathrm{M} = 400\\times c_{\\mathrm{PROTAC}}"}
+        {
+          "text": "Count codons and amber codons: one codon per three bases, then multiply by the 0.03% frequency.",
+          "math": "N_{\\mathrm{codons}} = 4.6\\times10^{6}/3 = 1.53\\times10^{6},\\quad N_{\\mathrm{amber}} = 1.53\\times10^{6}\\times 3\\times10^{-4} = 460"
+        },
+        {
+          "text": "Cost of reassigning a common sense codon instead: every codon of that type would then be read through.",
+          "math": "N_{\\mathrm{rt}} = 1.53\\times10^{6}\\times 0.03 = 4.6\\times10^{4},\\quad \\text{ratio} = 3\\% / 0.03\\% = 100"
+        },
+        {
+          "text": "State orthogonality in both directions, and block the native suppressor so it cannot compete for UAG.",
+          "math": "\\text{orthogonal aaRS does not charge host tRNAs, and host aaRS does not charge the orthogonal tRNA}"
+        },
+        {
+          "text": "Make the aaRS recognise the new substrate: random mutagenesis of the aaRS gene, then selection for growth with the non-natural amino acid as the only source of it.",
+          "math": "\\text{aaRS}_{\\mathrm{WT}} \\rightarrow \\text{aaRS}_{\\mathrm{evolved}}"
+        },
+        {
+          "text": "Compute the target destroyed by the PROTAC: it is a catalyst that is released and reused, so the degraded amount is drug concentration times turnover number.",
+          "math": "c_{\\mathrm{degraded}} = 10\\ \\mathrm{nM}\\times 200 = 2000\\ \\mathrm{nM} = 2\\ \\mu\\mathrm{M}"
+        },
+        {
+          "text": "Express that as a fraction of the pool and compare with the stoichiometric inhibitor it replaces.",
+          "math": "\\frac{2\\ \\mu\\mathrm{M}}{4\\ \\mu\\mathrm{M}} = 0.50,\\quad c_{\\mathrm{inhibitor}} = 4\\ \\mu\\mathrm{M} = 400\\times c_{\\mathrm{PROTAC}}"
+        }
       ],
       "answer": "(a) Reassign UAG (amber), the rarest stop codon: about 460 amber codons per E. coli genome and only ~460 read-through events, against ~46,000 if a codon used at 3% of positions were reassigned (100x more); the endogenous amber codons must be recoded away (e.g. to UAA) to remove even that. (b) The orthogonal aaRS must not charge host tRNAs and host aaRS must not charge the orthogonal tRNA, and the native amber suppressor tRNA must be blocked or deleted so it cannot compete for UAG. (c) The aaRS is engineered by directed evolution, selecting on growth with the non-natural amino acid as the only source. (d) 10 nM PROTAC x 200 turnovers = 2 uM of target degraded, half of the 4 uM pool, from 400 times less drug than a stoichiometric inhibitor would need.",
       "units": "1 (fractions and counts); concentrations in mol/L",
@@ -136,7 +217,20 @@
       "alternatives": [
         "Get the degraded target from molecule counts instead of concentrations: 6.0 x 10^3 PROTAC molecules per pL x 200 = 1.2 x 10^6 molecules, half of the 2.4 x 10^6 target molecules."
       ],
-      "topicIds": ["protein-production-and-turnover"]
+      "topicIds": [
+        "protein-production-and-turnover"
+      ],
+      "examIds": [
+        "ex-i21",
+        "ex-i22",
+        "ex-i23"
+      ],
+      "quizIds": [
+        "BIO3-17",
+        "BIO3-18",
+        "BIO3-19",
+        "BIO3-20"
+      ]
     }
   ]
 }

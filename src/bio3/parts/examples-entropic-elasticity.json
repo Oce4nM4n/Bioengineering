@@ -65,8 +65,19 @@
         "Force without the spring constant: |f| = 3 k_BTR/(N l²) = 3 × 1.38e-23 × 300 × 30e-9 / 1.8e-16 = 2.07 × 10^-12 N.",
         "Coil size directly from l√N = 1.5 nm × √80 = 13.4 nm, and molar entropy from N_A k_B = 8.31 J/(mol K) instead of converting via ΔG = -TΔS."
       ],
-      "topicIds": ["entropic-elasticity"],
-      "formulaIds": ["bio3-f-entropic-elasticity-entropic-force"]
+      "topicIds": [
+        "entropic-elasticity"
+      ],
+      "formulaIds": [
+        "bio3-f-entropic-elasticity-entropic-force"
+      ],
+      "examIds": [
+        "ex-i04"
+      ],
+      "quizIds": [
+        "BIO3-03",
+        "BIO3-04"
+      ]
     },
     {
       "id": "bio3-e-entropic-elasticity-2",
@@ -139,8 +150,20 @@
         "Skip N and l entirely: N l² = 2Lp gives 5.0 × 10^4 nm² and 2.5 × 10^3 nm² directly.",
         "Get the single-strand force from the double-strand force: f_ss = f_ds p_ds/p_ss = 49 fN × 20 = 0.99 pN; check part (c) with N' = 10000/5 = 2000 and N' l² = 2000 × 25 nm² = 5.0 × 10^4 nm², identical to the dsDNA."
       ],
-      "topicIds": ["entropic-elasticity"],
-      "formulaIds": ["bio3-f-entropic-elasticity-entropic-force", "bio3-f-entropic-elasticity-ss-vs-ds-dna-force"]
+      "topicIds": [
+        "entropic-elasticity"
+      ],
+      "formulaIds": [
+        "bio3-f-entropic-elasticity-entropic-force",
+        "bio3-f-entropic-elasticity-ss-vs-ds-dna-force"
+      ],
+      "examIds": [
+        "ex-i04"
+      ],
+      "quizIds": [
+        "BIO3-03",
+        "BIO3-04"
+      ]
     },
     {
       "id": "bio3-e-entropic-elasticity-3",
@@ -209,8 +232,19 @@
         "Get ΔG from the work integral W = ½ k R² instead of from -TΔS; the two must agree (both 1.66 × 10^-20 J at 300 K).",
         "Get the force directly from |f| = 3k_BTR/(N l²) = 3 × 1.38e-23 × 300 × 20e-9 / 1.5e-16 = 1.66e-12 N, skipping the spring constant."
       ],
-      "topicIds": ["entropic-elasticity"],
-      "formulaIds": ["bio3-f-entropic-elasticity-entropic-force"]
+      "topicIds": [
+        "entropic-elasticity"
+      ],
+      "formulaIds": [
+        "bio3-f-entropic-elasticity-entropic-force"
+      ],
+      "examIds": [
+        "ex-i04"
+      ],
+      "quizIds": [
+        "BIO3-03",
+        "BIO3-04"
+      ]
     }
   ]
 }

@@ -30,7 +30,7 @@
       "id": "bio3-f-protein-structure-and-folding-folding-entropy-penalty",
       "name": "Chain-entropy penalty on folding (ΔS = −n k_B ln q)",
       "priority": "high",
-      "latex": "\\Delta S_{\\mathrm{folding}} = -n\\,k_B \\ln q \\approx -100\\,k_B \\approx -0.91\\ \\mathrm{kJ\\,mol^{-1}\\,K^{-1}}",
+      "latex": "\\Delta S_{\\mathrm{folding}} = -n\\,k_B \\ln q \\approx -110\\,k_B \\approx -0.91\\ \\mathrm{kJ\\,mol^{-1}\\,K^{-1}}",
       "summary": "Computes the configurational entropy the chain pays on folding, i.e. the entropy lost when 3^n unfolded microstates collapse into one native conformation.",
       "variables": [
         {"symbol": "\\Delta S_{\\mathrm{folding}}", "name": "Entropy change of the chain on folding", "unit": "kJ/mol/K", "description": "Negative because folding collapses the number of accessible conformations; about -0.91 kJ/(mol·K) for the 100-residue toy chain."},
@@ -50,7 +50,7 @@
         "steps": ["Unfolded microstates: q^n = 3^100 = 5.15 × 10^47, so S_unfolded = k_B ln(5.15 × 10^47) = k_B × (47.71 × 2.303) = 109.9 k_B = 1.517 × 10^-21 J/K per chain.", "Per mole: 1.517 × 10^-21 J/K × 6.022 × 10^23 mol^-1 = 914 J/(mol·K) = 0.914 kJ/(mol·K).", "Per residue: 0.914 kJ/(mol·K) ÷ 100 = 9.1 J/(mol·K) per residue, i.e. -k_B ln 3 per residue."],
         "answer": "ΔS_folding ≈ -1.52 × 10^-21 J/K per chain = -914 J/(mol·K) ≈ -0.91 kJ/(mol·K) for the whole chain, i.e. -9.1 J/(mol·K) per residue."
       },
-      "commonMistakes": ["Writing ΔS in kJ/mol: entropy per mole carries K^-1, so ΔS is in kJ/(mol·K).", "Quoting the slide's '≈ -200 kJ/mol' as ΔS: that figure is the free-energy term -TΔS at room temperature (298 K × 0.83 kJ/(mol·K) ≈ 250 kJ/mol), not ΔS itself.", "Dropping the ln q and using only -n k_B: -100 k_B is the slide's rounding of -n k_B ln 3 for n = 100, q = 3."],
+      "commonMistakes": ["Writing ΔS in kJ/mol: entropy per mole carries K^-1, so ΔS is in kJ/(mol·K).", "Quoting the slide's '≈ -200 kJ/mol' as ΔS: that figure is the free-energy term -TΔS at room temperature (298 K × 0.83 kJ/(mol·K) ≈ 250 kJ/mol), not ΔS itself.", "Dropping the ln q and using only -n k_B: -110 k_B is the slide's rounding of -n k_B ln 3 for n = 100, q = 3."],
       "topicIds": ["protein-structure-and-folding"]
     },
     {

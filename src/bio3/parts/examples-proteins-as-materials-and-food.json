@@ -64,7 +64,12 @@
       ],
       "formulaIds": [
         "bio3-f-proteins-as-materials-and-food-self-assembly-equilibrium"
-      ]
+      ],
+      "examIds": [
+        "ex-i24",
+        "ex-i25"
+      ],
+      "quizIds": []
     },
     {
       "id": "bio3-e-proteins-as-materials-and-food-2",
@@ -137,7 +142,12 @@
       ],
       "formulaIds": [
         "bio3-f-proteins-as-materials-and-food-strength-toughness"
-      ]
+      ],
+      "examIds": [
+        "ex-i24",
+        "ex-i25"
+      ],
+      "quizIds": []
     },
     {
       "id": "bio3-e-proteins-as-materials-and-food-3",
@@ -198,7 +208,12 @@
       ],
       "topicIds": [
         "proteins-as-materials-and-food"
-      ]
+      ],
+      "examIds": [
+        "ex-i24",
+        "ex-i25"
+      ],
+      "quizIds": []
     }
   ]
 }

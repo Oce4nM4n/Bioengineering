@@ -70,6 +70,10 @@
       "formulaIds": [
         "bio6-f-model-training-and-validation-training-loss"
       ],
+      "examIds": [
+        "ex-q13",
+        "ex-q14"
+      ],
       "polls": [
         {
           "id": "P05",
@@ -169,6 +173,10 @@
       "formulaIds": [
         "bio6-f-model-training-and-validation-cross-validation-error"
       ],
+      "examIds": [
+        "ex-q13",
+        "ex-q14"
+      ],
       "polls": [
         {
           "id": "P05",
@@ -262,6 +270,10 @@
       ],
       "formulaIds": [
         "bio6-f-model-training-and-validation-early-stopping-gap"
+      ],
+      "examIds": [
+        "ex-q13",
+        "ex-q14"
       ],
       "polls": [
         {

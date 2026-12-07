@@ -60,8 +60,20 @@
         "Work in thermal energies: log10(ratio) = ΔG/(k_B T ln 10) = 0.18/(0.02671 × 2.303) = 2.93, i.e. 10^2.93 ≈ 845 : 1.",
         "For (c) solve the error rate directly: ΔG = −k_B T ln(P_err/(1 − P_err)) = 0.02671 eV × 13.815 = 0.369 eV."
       ],
-      "topicIds": ["translation-proofreading"],
-      "formulaIds": ["bio2-f-translation-proofreading-boltzmann-selectivity"]
+      "topicIds": [
+        "translation-proofreading"
+      ],
+      "formulaIds": [
+        "bio2-f-translation-proofreading-boltzmann-selectivity"
+      ],
+      "examIds": [
+        "ex-i-qual-09",
+        "ex-i-qual-11"
+      ],
+      "quizIds": [
+        "BIO2-15",
+        "BIO2-16"
+      ]
     },
     {
       "id": "bio2-e-translation-proofreading-2",
@@ -127,8 +139,20 @@
         "Compute the discrimination first and invert it: D = D_1 D_2 = 2.5 × 10⁸ and P_err = 1/D = 4.0 × 10⁻⁹.",
         "Express every rate relative to k_cat = 250 s⁻¹: k_pep/k_cat = 12, k_off/k_cat = 2.0 × 10⁻³, k_c/k_cat = 2.4 × 10⁻⁵, so P_err = (2.0 × 10⁻³/12)(2.4 × 10⁻⁵) = 4.0 × 10⁻⁹."
       ],
-      "topicIds": ["translation-proofreading"],
-      "formulaIds": ["bio2-f-translation-proofreading-kinetic-error-rate"]
+      "topicIds": [
+        "translation-proofreading"
+      ],
+      "formulaIds": [
+        "bio2-f-translation-proofreading-kinetic-error-rate"
+      ],
+      "examIds": [
+        "ex-i-qual-09",
+        "ex-i-qual-11"
+      ],
+      "quizIds": [
+        "BIO2-15",
+        "BIO2-16"
+      ]
     },
     {
       "id": "bio2-e-translation-proofreading-3",
@@ -201,10 +225,20 @@
         "Do everything in units of k_B T: the required discrimination is 10⁹ = eⁿ, so n = 9 ln 10 = 20.7 thermal energies, ΔG = 20.7 × 0.02671 eV = 0.554 eV, and N_GTP = 20.7 k_B T/0.316 eV = 1.75.",
         "Check (c) from the error side: each checkpoint must have an escape probability of 10⁻⁴ and 10⁻⁵, whose product 10⁻⁹ is the required error rate, matching the quoted specificities 10⁴ and 10⁵."
       ],
-      "topicIds": ["translation-proofreading"],
+      "topicIds": [
+        "translation-proofreading"
+      ],
       "formulaIds": [
         "bio2-f-translation-proofreading-boltzmann-selectivity",
         "bio2-f-translation-proofreading-kinetic-error-rate"
+      ],
+      "examIds": [
+        "ex-i-qual-09",
+        "ex-i-qual-11"
+      ],
+      "quizIds": [
+        "BIO2-15",
+        "BIO2-16"
       ]
     }
   ]

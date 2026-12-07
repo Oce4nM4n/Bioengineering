@@ -62,6 +62,10 @@
       "formulaIds": [
         "bio6-f-omics-and-big-data-shannon-entropy"
       ],
+      "examIds": [
+        "ex-q02",
+        "ex-q04"
+      ],
       "polls": [
         {
           "id": "P03",
@@ -163,6 +167,10 @@
       ],
       "formulaIds": [
         "bio6-f-omics-and-big-data-standard-error-scaling"
+      ],
+      "examIds": [
+        "ex-q02",
+        "ex-q04"
       ],
       "polls": [
         {
@@ -268,6 +276,10 @@
       ],
       "formulaIds": [
         "bio6-f-omics-and-big-data-multiomics-factorisation"
+      ],
+      "examIds": [
+        "ex-q02",
+        "ex-q04"
       ],
       "polls": [
         {

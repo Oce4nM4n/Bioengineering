@@ -69,6 +69,11 @@
       "formulaIds": [
         "bio6-f-neural-networks-for-biology-mlp-forward-pass-softmax"
       ],
+      "examIds": [
+        "ex-q03",
+        "ex-q07",
+        "ex-q12"
+      ],
       "polls": [
         {
           "id": "P07",
@@ -147,6 +152,11 @@
       ],
       "formulaIds": [
         "bio6-f-neural-networks-for-biology-cnn-convolution-weight-sharing"
+      ],
+      "examIds": [
+        "ex-q03",
+        "ex-q07",
+        "ex-q12"
       ],
       "polls": [
         {
@@ -227,6 +237,11 @@
       ],
       "formulaIds": [
         "bio6-f-neural-networks-for-biology-autoencoder-reconstruction-error"
+      ],
+      "examIds": [
+        "ex-q03",
+        "ex-q07",
+        "ex-q12"
       ],
       "polls": [
         {

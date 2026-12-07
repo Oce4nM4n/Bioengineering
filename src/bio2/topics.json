@@ -44,7 +44,14 @@
       "bio2-q-central-dogma-1",
       "bio2-q-central-dogma-2",
       "bio2-q-central-dogma-3"
-    ]
+    ],
+    "examListIds": [
+      "ex-i-qual-02",
+      "ex-i-qual-03",
+      "ex-i-qual-07",
+      "ex-i-qual-08"
+    ],
+    "neverQuantified": true
   },
   {
     "id": "chromatin-epigenetics",
@@ -83,6 +90,10 @@
       "bio2-q-chromatin-epigenetics-2",
       "bio2-q-chromatin-epigenetics-3",
       "bio2-q-chromatin-epigenetics-4"
+    ],
+    "examListIds": [
+      "ex-i-qual-04",
+      "ex-i-qual-15"
     ]
   },
   {
@@ -121,6 +132,10 @@
       "bio2-q-translation-proofreading-2",
       "bio2-q-translation-proofreading-3",
       "bio2-q-translation-proofreading-4"
+    ],
+    "examListIds": [
+      "ex-i-qual-09",
+      "ex-i-qual-11"
     ]
   },
   {
@@ -163,6 +178,12 @@
       "bio2-q-genetic-code-2",
       "bio2-q-genetic-code-3",
       "bio2-q-genetic-code-4"
+    ],
+    "examListIds": [
+      "ex-i01",
+      "ex-i02",
+      "ex-i04",
+      "ex-i-qual-10"
     ]
   },
   {
@@ -201,6 +222,9 @@
       "bio2-q-reading-frames-orfs-2",
       "bio2-q-reading-frames-orfs-3",
       "bio2-q-reading-frames-orfs-4"
+    ],
+    "examListIds": [
+      "ex-i03"
     ]
   },
   {
@@ -245,6 +269,10 @@
       "bio2-q-information-content-of-cell-2",
       "bio2-q-information-content-of-cell-3",
       "bio2-q-information-content-of-cell-4"
+    ],
+    "examListIds": [
+      "ex-i05",
+      "ex-i06"
     ]
   },
   {
@@ -289,7 +317,13 @@
       "bio2-q-gene-regulation-2",
       "bio2-q-gene-regulation-3",
       "bio2-q-gene-regulation-4"
-    ]
+    ],
+    "examListIds": [
+      "ex-i-qual-12",
+      "ex-i-qual-13",
+      "ex-i-qual-14"
+    ],
+    "neverPractised": true
   },
   {
     "id": "pcr-sequencing",
@@ -329,6 +363,10 @@
       "bio2-q-pcr-sequencing-2",
       "bio2-q-pcr-sequencing-3",
       "bio2-q-pcr-sequencing-4"
+    ],
+    "examListIds": [
+      "ex-i-qual-05",
+      "ex-i-qual-06"
     ]
   },
   {
@@ -375,7 +413,12 @@
       "bio2-q-dna-editing-tools-2",
       "bio2-q-dna-editing-tools-3",
       "bio2-q-dna-editing-tools-4"
-    ]
+    ],
+    "examListIds": [
+      "ex-i-qual-17"
+    ],
+    "neverQuantified": true,
+    "neverPractised": true
   },
   {
     "id": "applied-biotech",
@@ -412,6 +455,7 @@
       "orf-finder-chance"
     ],
     "simIds": [],
-    "examIds": []
+    "examIds": [],
+    "examListIds": []
   }
 ]

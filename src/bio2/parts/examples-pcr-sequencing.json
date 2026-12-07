@@ -20,11 +20,26 @@
         "Count becomes concentration by dividing by the reaction volume"
       ],
       "steps": [
-        {"text": "Every template present is copied each cycle and the parents survive, so the count is multiplied by (1+E) = 1.9 per cycle; write that growth law with the numbers in.", "math": "N_n = N_0\\,(1+E)^n = 30 \\times 1.9^{32}"},
-        {"text": "Evaluate the growth factor by repeated squaring, which keeps the power of ten exact.", "math": "1.9^{16} = 2.8844\\times10^{4} \\quad\\Rightarrow\\quad 1.9^{32} = \\left(2.8844\\times10^{4}\\right)^{2} = 8.320\\times10^{8}"},
-        {"text": "Multiply by the starting copies to get the number of amplicon molecules in the tube.", "math": "N_{32} = 30 \\times 8.320\\times10^{8} = 2.496\\times10^{10}\\ \\text{molecules}"},
-        {"text": "Divide once by the total reaction volume to express the product as a concentration.", "math": "c = \\frac{2.496\\times10^{10}\\ \\text{molecules}}{50\\ \\mu\\mathrm{L}} = 4.99\\times10^{8}\\ \\frac{\\text{molecules}}{\\mu\\mathrm{L}}"},
-        {"text": "Quantify how far a 90 % reaction falls short of ideal doubling, as a size check on the answer.", "math": "\\frac{N_0 2^{32}}{N_{32}} = \\left(\\frac{2}{1.9}\\right)^{32} = 5.2"}
+        {
+          "text": "Every template present is copied each cycle and the parents survive, so the count is multiplied by (1+E) = 1.9 per cycle; write that growth law with the numbers in.",
+          "math": "N_n = N_0\\,(1+E)^n = 30 \\times 1.9^{32}"
+        },
+        {
+          "text": "Evaluate the growth factor by repeated squaring, which keeps the power of ten exact.",
+          "math": "1.9^{16} = 2.8844\\times10^{4} \\quad\\Rightarrow\\quad 1.9^{32} = \\left(2.8844\\times10^{4}\\right)^{2} = 8.320\\times10^{8}"
+        },
+        {
+          "text": "Multiply by the starting copies to get the number of amplicon molecules in the tube.",
+          "math": "N_{32} = 30 \\times 8.320\\times10^{8} = 2.496\\times10^{10}\\ \\text{molecules}"
+        },
+        {
+          "text": "Divide once by the total reaction volume to express the product as a concentration.",
+          "math": "c = \\frac{2.496\\times10^{10}\\ \\text{molecules}}{50\\ \\mu\\mathrm{L}} = 4.99\\times10^{8}\\ \\frac{\\text{molecules}}{\\mu\\mathrm{L}}"
+        },
+        {
+          "text": "Quantify how far a 90 % reaction falls short of ideal doubling, as a size check on the answer.",
+          "math": "\\frac{N_0 2^{32}}{N_{32}} = \\left(\\frac{2}{1.9}\\right)^{32} = 5.2"
+        }
       ],
       "answer": "2.50 × 10^10 amplicon molecules at the end of cycle 32, i.e. 5.0 × 10^8 molecules per µL in the 50 µL reaction",
       "units": "amplicon molecules (5.0 × 10^8 molecules per µL)",
@@ -42,8 +57,17 @@
         "Logarithmic route: ln(N_32/30) = 32 ln 1.9 = 20.5393, so N_32 = 30 e^20.5393 = 2.496 × 10^10 molecules.",
         "Ideal-plus-penalty route: N_32 = N_0 2^32 / (2/1.9)^32 = 1.288 × 10^11 / 5.16 = 2.50 × 10^10 molecules."
       ],
-      "topicIds": ["pcr-sequencing"],
-      "formulaIds": ["bio2-f-pcr-sequencing-amplification"]
+      "topicIds": [
+        "pcr-sequencing"
+      ],
+      "formulaIds": [
+        "bio2-f-pcr-sequencing-amplification"
+      ],
+      "examIds": [
+        "ex-i-qual-05",
+        "ex-i-qual-06"
+      ],
+      "quizIds": []
     },
     {
       "id": "bio2-e-pcr-sequencing-2",
@@ -65,11 +89,26 @@
         "Limit-of-detection reasoning in a diagnostic assay"
       ],
       "steps": [
-        {"text": "Set the amplification law equal to the threshold and take logarithms to isolate the cycle count.", "math": "n = \\frac{\\ln\\left(N_t / N_0\\right)}{\\ln\\left(1+E\\right)} = \\frac{\\ln\\left(2.5\\times10^{7} / 5\\right)}{\\ln 1.85}"},
-        {"text": "The reaction must grow by a factor of five million; take the log of that ratio, not of N_t alone.", "math": "\\frac{N_t}{N_0} = \\frac{2.5\\times10^{7}}{5} = 5.0\\times10^{6}, \\qquad \\ln\\left(5.0\\times10^{6}\\right) = 15.4249"},
-        {"text": "Divide by the logarithm of the per-cycle growth factor.", "math": "\\ln 1.85 = 0.615186 \\quad\\Rightarrow\\quad n = \\frac{15.4249}{0.615186} = 25.07"},
-        {"text": "Round up, because 25 cycles fall short of the threshold.", "math": "n = \\left\\lceil 25.07 \\right\\rceil = 26\\ \\text{cycles}"},
-        {"text": "Check both neighbouring cycle counts directly against the threshold.", "math": "N_{25} = 5\\times1.85^{25} = 2.39\\times10^{7} < 2.5\\times10^{7}; \\qquad N_{26} = 5\\times1.85^{26} = 4.42\\times10^{7} > 2.5\\times10^{7}"}
+        {
+          "text": "Set the amplification law equal to the threshold and take logarithms to isolate the cycle count.",
+          "math": "n = \\frac{\\ln\\left(N_t / N_0\\right)}{\\ln\\left(1+E\\right)} = \\frac{\\ln\\left(2.5\\times10^{7} / 5\\right)}{\\ln 1.85}"
+        },
+        {
+          "text": "The reaction must grow by a factor of five million; take the log of that ratio, not of N_t alone.",
+          "math": "\\frac{N_t}{N_0} = \\frac{2.5\\times10^{7}}{5} = 5.0\\times10^{6}, \\qquad \\ln\\left(5.0\\times10^{6}\\right) = 15.4249"
+        },
+        {
+          "text": "Divide by the logarithm of the per-cycle growth factor.",
+          "math": "\\ln 1.85 = 0.615186 \\quad\\Rightarrow\\quad n = \\frac{15.4249}{0.615186} = 25.07"
+        },
+        {
+          "text": "Round up, because 25 cycles fall short of the threshold.",
+          "math": "n = \\left\\lceil 25.07 \\right\\rceil = 26\\ \\text{cycles}"
+        },
+        {
+          "text": "Check both neighbouring cycle counts directly against the threshold.",
+          "math": "N_{25} = 5\\times1.85^{25} = 2.39\\times10^{7} < 2.5\\times10^{7}; \\qquad N_{26} = 5\\times1.85^{26} = 4.42\\times10^{7} > 2.5\\times10^{7}"
+        }
       ],
       "answer": "26 cycles (25.07 calculated), giving 4.42 × 10^7 amplicon copies",
       "units": "cycles",
@@ -87,8 +126,17 @@
         "Trial-and-check: 25 cycles give 5 × 1.85^25 = 2.39 × 10^7 (short), 26 give 4.42 × 10^7 (enough), so 26 cycles.",
         "Repeated squaring: 1.85^16 = 18 825.5, so 1.85^24 = 2.583 × 10^6 and 1.85^25 = 4.779 × 10^6; multiplying by the 5 starting copies shows which cycle count first exceeds the threshold."
       ],
-      "topicIds": ["pcr-sequencing"],
-      "formulaIds": ["bio2-f-pcr-sequencing-cycles-for-target"]
+      "topicIds": [
+        "pcr-sequencing"
+      ],
+      "formulaIds": [
+        "bio2-f-pcr-sequencing-cycles-for-target"
+      ],
+      "examIds": [
+        "ex-i-qual-05",
+        "ex-i-qual-06"
+      ],
+      "quizIds": []
     },
     {
       "id": "bio2-e-pcr-sequencing-3",
@@ -110,10 +158,22 @@
         "Short-read parallelism: coverage comes from read count, not from longer reads"
       ],
       "steps": [
-        {"text": "Coverage is the ratio of bases read to bases present, so multiply the genome size by the depth.", "math": "B = 30 \\times 3.0\\times10^{9}\\ \\mathrm{bp} = 9.0\\times10^{10}\\ \\mathrm{bp}"},
-        {"text": "Convert bases into reads using the fixed read length of the run.", "math": "R = \\frac{9.0\\times10^{10}\\ \\mathrm{bp}}{150\\ \\mathrm{bp}} = 6.0\\times10^{8}\\ \\text{reads}"},
-        {"text": "Convert the same number of bases into raw storage: 2 bits per base, and 8 bits to a byte.", "math": "M = 9.0\\times10^{10} \\times 2 = 1.8\\times10^{11}\\ \\text{bits} = \\frac{1.8\\times10^{11}}{8} = 2.25\\times10^{10}\\ \\text{bytes} = 22.5\\ \\text{GB}"},
-        {"text": "Back-substitute the read count and re-derive the coverage to confirm both numbers.", "math": "6.0\\times10^{8}\\ \\text{reads} \\times 150\\ \\mathrm{bp} = 9.0\\times10^{10}\\ \\mathrm{bp}; \\qquad \\frac{9.0\\times10^{10}}{3.0\\times10^{9}} = 30"}
+        {
+          "text": "Coverage is the ratio of bases read to bases present, so multiply the genome size by the depth.",
+          "math": "B = 30 \\times 3.0\\times10^{9}\\ \\mathrm{bp} = 9.0\\times10^{10}\\ \\mathrm{bp}"
+        },
+        {
+          "text": "Convert bases into reads using the fixed read length of the run.",
+          "math": "R = \\frac{9.0\\times10^{10}\\ \\mathrm{bp}}{150\\ \\mathrm{bp}} = 6.0\\times10^{8}\\ \\text{reads}"
+        },
+        {
+          "text": "Convert the same number of bases into raw storage: 2 bits per base, and 8 bits to a byte.",
+          "math": "M = 9.0\\times10^{10} \\times 2 = 1.8\\times10^{11}\\ \\text{bits} = \\frac{1.8\\times10^{11}}{8} = 2.25\\times10^{10}\\ \\text{bytes} = 22.5\\ \\text{GB}"
+        },
+        {
+          "text": "Back-substitute the read count and re-derive the coverage to confirm both numbers.",
+          "math": "6.0\\times10^{8}\\ \\text{reads} \\times 150\\ \\mathrm{bp} = 9.0\\times10^{10}\\ \\mathrm{bp}; \\qquad \\frac{9.0\\times10^{10}}{3.0\\times10^{9}} = 30"
+        }
       ],
       "answer": "9.0 × 10^10 bp of sequence, i.e. 6.0 × 10^8 reads of 150 bp, producing 2.25 × 10^10 bytes (22.5 GB) of sequence data at 2 bits per base",
       "units": "reads of 150 bp (and bytes of data)",
@@ -131,8 +191,17 @@
         "Work per read: each 150 bp read contributes 150 bp of coverage, so 30 × 3.0 × 10^9 / 150 = 6.0 × 10^8 reads follows directly.",
         "Work per genome copy: one copy is 0.75 GB at 2 bits per base, so 30 copies give 22.5 GB; each read stores 150 × 2 = 300 bits = 37.5 bytes, and 6.0 × 10^8 × 37.5 bytes = 2.25 × 10^10 bytes."
       ],
-      "topicIds": ["pcr-sequencing"],
-      "formulaIds": ["bio2-f-pcr-sequencing-coverage"]
+      "topicIds": [
+        "pcr-sequencing"
+      ],
+      "formulaIds": [
+        "bio2-f-pcr-sequencing-coverage"
+      ],
+      "examIds": [
+        "ex-i-qual-05",
+        "ex-i-qual-06"
+      ],
+      "quizIds": []
     }
   ]
 }

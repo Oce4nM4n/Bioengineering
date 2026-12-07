@@ -70,6 +70,9 @@
       "formulaIds": [
         "bio6-f-diffusion-and-generative-models-forward-diffusion"
       ],
+      "examIds": [
+        "ex-q16"
+      ],
       "polls": [],
       "slide": [
         73,
@@ -157,6 +160,9 @@
         "bio6-f-diffusion-and-generative-models-forward-diffusion",
         "bio6-f-diffusion-and-generative-models-reverse-step"
       ],
+      "examIds": [
+        "ex-q16"
+      ],
       "polls": [],
       "slide": [
         73,
@@ -243,6 +249,9 @@
       ],
       "formulaIds": [
         "bio6-f-diffusion-and-generative-models-reverse-step"
+      ],
+      "examIds": [
+        "ex-q16"
       ],
       "polls": [],
       "slide": [

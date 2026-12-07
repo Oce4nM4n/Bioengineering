@@ -65,8 +65,15 @@
         "Work in logs: log10(Q2/Q1) = 0.75 x log10(3.0/400) = 0.75 x (-2.1249) = -1.5937, so Q2/Q1 = 10^-1.5937 = 0.0255 and Q2 = 0.127 L/min.",
         "For (b) use the invariant directly: with b = 1.0 the blood volume per kilogram is constant, 6.0 L/400 kg = 0.015 L/kg for every animal of the species, so V2 = 0.015 x 3.0 = 0.045 L."
       ],
-      "topicIds": ["physical-constraints-and-biomimicry"],
-      "formulaIds": ["bio1-f-physical-constraints-and-biomimicry-allometric-law"]
+      "topicIds": [
+        "physical-constraints-and-biomimicry"
+      ],
+      "formulaIds": [
+        "bio1-f-physical-constraints-and-biomimicry-allometric-law"
+      ],
+      "examIds": [
+        "ex-i08"
+      ]
     },
     {
       "id": "bio1-e-physical-constraints-and-biomimicry-2",
@@ -132,8 +139,15 @@
         "Use the stress-per-length slope instead of the ratio: sigma/l = 9.81 x 10⁵ Pa / 4.0 m = 2.45 x 10⁵ Pa/m, so l_max = sigma_max / (sigma/l) = 3.0 x 10⁶ Pa / 2.45 x 10⁵ Pa/m = 12.2 m.",
         "Work in radius form for the mass and area: with constant density and a fixed shape, m2 = m1 (r2/r1)³ and A2 = A1 (r2/r1)², so sigma2 = sigma1 (r2/r1); the radius ratio equals the height ratio here."
       ],
-      "topicIds": ["physical-constraints-and-biomimicry"],
-      "formulaIds": ["bio1-f-physical-constraints-and-biomimicry-size-limit-scaling"]
+      "topicIds": [
+        "physical-constraints-and-biomimicry"
+      ],
+      "formulaIds": [
+        "bio1-f-physical-constraints-and-biomimicry-size-limit-scaling"
+      ],
+      "examIds": [
+        "ex-i08"
+      ]
     },
     {
       "id": "bio1-e-physical-constraints-and-biomimicry-3",
@@ -210,8 +224,15 @@
         "Use the radius form Q = pi dp r⁴/(8 eta l) with r = 1.5 x 10⁻⁵ m: r⁴ = 5.06 x 10⁻²⁰ m⁴, so Q = 3.1416 x 300 x 5.06 x 10⁻²⁰/(8 x 3.5 x 10⁻³ x 2.0 x 10⁻³) = 4.77 x 10⁻¹⁷/5.6 x 10⁻⁵ = 8.52 x 10⁻¹³ m³/s, the same answer.",
         "Handle (b) with the flow resistance R = 128 eta l/(pi d⁴), which scales as 1/d⁴: halving d raises the resistance sixteen-fold, which both divides Q by 16 at fixed Δp and requires sixteen times the pressure drop to hold Q constant."
       ],
-      "topicIds": ["physical-constraints-and-biomimicry"],
-      "formulaIds": ["bio1-f-physical-constraints-and-biomimicry-poiseuille-flow"]
+      "topicIds": [
+        "physical-constraints-and-biomimicry"
+      ],
+      "formulaIds": [
+        "bio1-f-physical-constraints-and-biomimicry-poiseuille-flow"
+      ],
+      "examIds": [
+        "ex-i08"
+      ]
     },
     {
       "id": "bio1-e-physical-constraints-and-biomimicry-4",
@@ -276,8 +297,15 @@
         "Work directly in mass-specific form: Y/M = (Y0/M) M^b = Y0 M^(b-1) = Y0 M^(-0.25), so the mass-specific rate scales as M^(-0.25) and the ratio is (M2/M1)^(-0.25).",
         "Use logs: log10(Y2/Y1) = 0.75 × log10(2.5×10⁵) = 0.75 × 5.398 = 4.048, so Y2/Y1 = 10^4.048 ≈ 1.12×10⁴."
       ],
-      "topicIds": ["physical-constraints-and-biomimicry"],
-      "formulaIds": ["bio1-f-physical-constraints-and-biomimicry-allometric-law"]
+      "topicIds": [
+        "physical-constraints-and-biomimicry"
+      ],
+      "formulaIds": [
+        "bio1-f-physical-constraints-and-biomimicry-allometric-law"
+      ],
+      "examIds": [
+        "ex-i08"
+      ]
     }
   ]
 }

@@ -21,11 +21,26 @@
         "Information content: 2 bits per base position, 8 bits per byte"
       ],
       "steps": [
-        {"text": "Split the region into triplets; each codon is 3 nucleotides, so divide the length by 3.", "math": "n_{\\text{cod}} = \\frac{900\\ \\text{nt}}{3\\ \\text{nt/codon}} = 300\\ \\text{codons}"},
-        {"text": "Every codon but the terminal stop adds one residue to the protein, so subtract that single stop.", "math": "n_{\\text{aa}} = 300 - 1 = 299\\ \\text{amino acids}"},
-        {"text": "Count what the code allows: three independent positions, four bases at each.", "math": "N = 4^{3} = 4 \\times 4 \\times 4 = 64,\\qquad N_{\\text{sense}} = 64 - 3 = 61"},
-        {"text": "Divide the sense codons by the number of amino-acid types to get the average redundancy.", "math": "\\bar{d} = \\frac{N_{\\text{sense}}}{N_{\\text{aa types}}} = \\frac{61}{20} = 3.05\\ \\text{codons per amino acid}"},
-        {"text": "Convert length to information with 2 bits per position, then to bytes.", "math": "I = 2n = 2 \\times 900 = 1800\\ \\text{bits} = \\frac{1800\\ \\text{bits}}{8\\ \\text{bits/byte}} = 225\\ \\text{bytes}"}
+        {
+          "text": "Split the region into triplets; each codon is 3 nucleotides, so divide the length by 3.",
+          "math": "n_{\\text{cod}} = \\frac{900\\ \\text{nt}}{3\\ \\text{nt/codon}} = 300\\ \\text{codons}"
+        },
+        {
+          "text": "Every codon but the terminal stop adds one residue to the protein, so subtract that single stop.",
+          "math": "n_{\\text{aa}} = 300 - 1 = 299\\ \\text{amino acids}"
+        },
+        {
+          "text": "Count what the code allows: three independent positions, four bases at each.",
+          "math": "N = 4^{3} = 4 \\times 4 \\times 4 = 64,\\qquad N_{\\text{sense}} = 64 - 3 = 61"
+        },
+        {
+          "text": "Divide the sense codons by the number of amino-acid types to get the average redundancy.",
+          "math": "\\bar{d} = \\frac{N_{\\text{sense}}}{N_{\\text{aa types}}} = \\frac{61}{20} = 3.05\\ \\text{codons per amino acid}"
+        },
+        {
+          "text": "Convert length to information with 2 bits per position, then to bytes.",
+          "math": "I = 2n = 2 \\times 900 = 1800\\ \\text{bits} = \\frac{1800\\ \\text{bits}}{8\\ \\text{bits/byte}} = 225\\ \\text{bytes}"
+        }
       ],
       "answer": "300 codons in the region, 299 of them coding for amino acids (a 299-residue protein); the code allows 64 triplets, 61 for amino acids and 3 stop codons, i.e. 3.05 codons per amino acid on average; the region carries 1800 bits = 225 bytes.",
       "units": "codons, amino acids, bits (bytes)",
@@ -44,8 +59,19 @@
         "Close the loop the other way: 20 amino acids x 3.05 codons per amino acid = 61 sense codons, plus 3 stop codons = 64 = 4^3.",
         "Recover the protein length from the information content instead of from the length."
       ],
-      "topicIds": ["central-dogma"],
-      "formulaIds": ["bio2-f-central-dogma-codon-count"]
+      "topicIds": [
+        "central-dogma"
+      ],
+      "formulaIds": [
+        "bio2-f-central-dogma-codon-count"
+      ],
+      "examIds": [
+        "ex-i-qual-02",
+        "ex-i-qual-03",
+        "ex-i-qual-07",
+        "ex-i-qual-08"
+      ],
+      "quizIds": []
     },
     {
       "id": "bio2-e-central-dogma-2",
@@ -69,12 +95,30 @@
         "T in DNA becomes U in RNA, and a single strand has no partner"
       ],
       "steps": [
-        {"text": "A base pair is two nucleotides, so the duplex holds twice as many nucleotides as base pairs.", "math": "N = 2 \\times 6000\\ \\text{bp} = 12000\\ \\text{nucleotides}"},
-        {"text": "Apply the GC percentage to the nucleotide count, then split G and C using the equality G = C that complementarity enforces.", "math": "G + C = 0.45 \\times 12000 = 5400,\\qquad G = C = \\frac{5400}{2} = 2700"},
-        {"text": "Convert to base pairs: every G sits in exactly one G-C pair, and all remaining pairs are A-T.", "math": "N_{\\mathrm{GC}} = 2700\\ \\text{pairs},\\qquad N_{\\mathrm{AT}} = 6000 - 2700 = 3300\\ \\text{pairs},\\qquad A = T = 3300"},
-        {"text": "Count hydrogen bonds: two per A-T pair, three per G-C pair.", "math": "N_{\\mathrm{H}} = 2 N_{\\mathrm{AT}} + 3 N_{\\mathrm{GC}} = 2(3300) + 3(2700) = 14700"},
-        {"text": "Average per base pair as a check on the total.", "math": "\\bar{N}_{\\mathrm{H}} = \\frac{14700}{6000} = 2.45\\ \\text{bonds per base pair}"},
-        {"text": "For the RNA: each strand of a duplex carries the same GC fraction as the whole (a G in one strand pairs a C in the other), and transcription swaps T for U without touching G or C.", "math": "\\%GC_{\\mathrm{RNA}} = 45\\%,\\qquad (G + C)_{\\mathrm{RNA}} = 0.45 \\times 2400 = 1080\\ \\text{nucleotides}"}
+        {
+          "text": "A base pair is two nucleotides, so the duplex holds twice as many nucleotides as base pairs.",
+          "math": "N = 2 \\times 6000\\ \\text{bp} = 12000\\ \\text{nucleotides}"
+        },
+        {
+          "text": "Apply the GC percentage to the nucleotide count, then split G and C using the equality G = C that complementarity enforces.",
+          "math": "G + C = 0.45 \\times 12000 = 5400,\\qquad G = C = \\frac{5400}{2} = 2700"
+        },
+        {
+          "text": "Convert to base pairs: every G sits in exactly one G-C pair, and all remaining pairs are A-T.",
+          "math": "N_{\\mathrm{GC}} = 2700\\ \\text{pairs},\\qquad N_{\\mathrm{AT}} = 6000 - 2700 = 3300\\ \\text{pairs},\\qquad A = T = 3300"
+        },
+        {
+          "text": "Count hydrogen bonds: two per A-T pair, three per G-C pair.",
+          "math": "N_{\\mathrm{H}} = 2 N_{\\mathrm{AT}} + 3 N_{\\mathrm{GC}} = 2(3300) + 3(2700) = 14700"
+        },
+        {
+          "text": "Average per base pair as a check on the total.",
+          "math": "\\bar{N}_{\\mathrm{H}} = \\frac{14700}{6000} = 2.45\\ \\text{bonds per base pair}"
+        },
+        {
+          "text": "For the RNA: each strand of a duplex carries the same GC fraction as the whole (a G in one strand pairs a C in the other), and transcription swaps T for U without touching G or C.",
+          "math": "\\%GC_{\\mathrm{RNA}} = 45\\%,\\qquad (G + C)_{\\mathrm{RNA}} = 0.45 \\times 2400 = 1080\\ \\text{nucleotides}"
+        }
       ],
       "answer": "2700 G-C pairs and 3300 A-T pairs (2700 G and 2700 C, 3300 A and 3300 T nucleotides); 14700 hydrogen bonds, i.e. 2.45 per base pair; the 2400-nt RNA keeps a 45 % GC content and holds 1080 G+C nucleotides.",
       "units": "base pairs, nucleotides, hydrogen bonds, %",
@@ -93,8 +137,19 @@
         "Work strand by strand: one strand of the duplex has 0.45 x 6000 = 2700 G+C nucleotides, so doubling gives the 5400 counted above.",
         "Get the bond total from the melting-temperature argument: two bonds per pair plus one extra per G-C pair."
       ],
-      "topicIds": ["central-dogma"],
-      "formulaIds": ["bio2-f-central-dogma-duplex-base-composition"]
+      "topicIds": [
+        "central-dogma"
+      ],
+      "formulaIds": [
+        "bio2-f-central-dogma-duplex-base-composition"
+      ],
+      "examIds": [
+        "ex-i-qual-02",
+        "ex-i-qual-03",
+        "ex-i-qual-07",
+        "ex-i-qual-08"
+      ],
+      "quizIds": []
     },
     {
       "id": "bio2-e-central-dogma-3",
@@ -118,12 +173,30 @@
         "Information content of a genome, 2 bits per base pair"
       ],
       "steps": [
-        {"text": "Convert the fork speed into a base-pair rate: the helix rises 0.34 nm per base pair, so divide nm/s by nm per base pair.", "math": "v_{\\text{bp}} = \\frac{400\\ \\text{nm/s}}{0.34\\ \\text{nm/bp}} = 1176\\ \\text{bp/s}"},
-        {"text": "Compare with the chemistry: a polymerase adding 1000 nt/s covers 1000 x 0.34 nm = 340 nm of template per second, so one polymerase is a little slower than the fork and each fork must run several polymerases at once.", "math": "v_{\\text{polymer}} = 1000\\ \\text{nt/s} \\times 0.34\\ \\text{nm/bp} = 340\\ \\text{nm/s},\\qquad \\frac{1176}{1000} \\approx 1.2"},
-        {"text": "Time for one fork to copy the whole chromosome; the physical length of the chromosome is N x 0.34 nm.", "math": "L = 4.6 \\times 10^{6} \\times 0.34\\ \\text{nm} = 1.564 \\times 10^{6}\\ \\text{nm},\\qquad t = \\frac{1.564 \\times 10^{6}\\ \\text{nm}}{400\\ \\text{nm/s}} = 3910\\ \\text{s} = 65\\ \\text{min}"},
-        {"text": "With two forks from one origin each covers half the chromosome, so the round takes half that time.", "math": "t = \\frac{3910}{2} = 1955\\ \\text{s} = 33\\ \\text{min}"},
-        {"text": "Nucleotides incorporated in one round: a new strand is built opposite each of the two template strands, and the same count is the information held, 2 bits per base pair.", "math": "n_{\\text{nt}} = 2 \\times 4.6 \\times 10^{6} = 9.2 \\times 10^{6}\\ \\text{nucleotides} = 9.2 \\times 10^{6}\\ \\text{bits}"},
-        {"text": "Multiply each error frequency by the number of nucleotides incorporated; the two frequencies differ by a factor of 10^5.", "math": "E_{\\text{DNA}} = 9.2 \\times 10^{6} \\times 10^{-9} = 9.2 \\times 10^{-3},\\qquad E_{\\text{RNA}} = 9.2 \\times 10^{6} \\times 10^{-4} = 920"}
+        {
+          "text": "Convert the fork speed into a base-pair rate: the helix rises 0.34 nm per base pair, so divide nm/s by nm per base pair.",
+          "math": "v_{\\text{bp}} = \\frac{400\\ \\text{nm/s}}{0.34\\ \\text{nm/bp}} = 1176\\ \\text{bp/s}"
+        },
+        {
+          "text": "Compare with the chemistry: a polymerase adding 1000 nt/s covers 1000 x 0.34 nm = 340 nm of template per second, so one polymerase is a little slower than the fork and each fork must run several polymerases at once.",
+          "math": "v_{\\text{polymer}} = 1000\\ \\text{nt/s} \\times 0.34\\ \\text{nm/bp} = 340\\ \\text{nm/s},\\qquad \\frac{1176}{1000} \\approx 1.2"
+        },
+        {
+          "text": "Time for one fork to copy the whole chromosome; the physical length of the chromosome is N x 0.34 nm.",
+          "math": "L = 4.6 \\times 10^{6} \\times 0.34\\ \\text{nm} = 1.564 \\times 10^{6}\\ \\text{nm},\\qquad t = \\frac{1.564 \\times 10^{6}\\ \\text{nm}}{400\\ \\text{nm/s}} = 3910\\ \\text{s} = 65\\ \\text{min}"
+        },
+        {
+          "text": "With two forks from one origin each covers half the chromosome, so the round takes half that time.",
+          "math": "t = \\frac{3910}{2} = 1955\\ \\text{s} = 33\\ \\text{min}"
+        },
+        {
+          "text": "Nucleotides incorporated in one round: a new strand is built opposite each of the two template strands, and the same count is the information held, 2 bits per base pair.",
+          "math": "n_{\\text{nt}} = 2 \\times 4.6 \\times 10^{6} = 9.2 \\times 10^{6}\\ \\text{nucleotides} = 9.2 \\times 10^{6}\\ \\text{bits}"
+        },
+        {
+          "text": "Multiply each error frequency by the number of nucleotides incorporated; the two frequencies differ by a factor of 10^5.",
+          "math": "E_{\\text{DNA}} = 9.2 \\times 10^{6} \\times 10^{-9} = 9.2 \\times 10^{-3},\\qquad E_{\\text{RNA}} = 9.2 \\times 10^{6} \\times 10^{-4} = 920"
+        }
       ],
       "answer": "One fork copies 1176 base pairs per second and would need 3910 s (about 65 min) to traverse the 4.6 x 10^6 bp chromosome; with two forks from one origin the chromosome is fully copied in 1955 s, about 33 min; one round incorporates 9.2 x 10^6 nucleotides and gives 0.0092 expected errors, i.e. about one mistake every 109 replications, whereas an RNA copy of the same sequence would carry about 920 errors.",
       "units": "bp/s, seconds, minutes, nucleotides, expected errors",
@@ -142,8 +215,19 @@
         "Get both times from the physical length of the chromosome instead of from the base-pair rate.",
         "Express the DNA fidelity as a reciprocal: 1/0.0092 = 109 replications per error; for RNA the error count is already above one per transcript, so there is no meaningful reciprocal and the ratio 10^9/10^4 = 10^5 is the cleaner comparison."
       ],
-      "topicIds": ["central-dogma"],
-      "formulaIds": ["bio2-f-central-dogma-replication-speed"]
+      "topicIds": [
+        "central-dogma"
+      ],
+      "formulaIds": [
+        "bio2-f-central-dogma-replication-speed"
+      ],
+      "examIds": [
+        "ex-i-qual-02",
+        "ex-i-qual-03",
+        "ex-i-qual-07",
+        "ex-i-qual-08"
+      ],
+      "quizIds": []
     }
   ]
 }

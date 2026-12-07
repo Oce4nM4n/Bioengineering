@@ -22,12 +22,30 @@
         "Capillary length √(γ/ρg) is the scale below which the narrow-tube form of Jurin's law holds"
       ],
       "steps": [
-        {"text": "Set up the force balance on the meniscus: the surface-tension force acting around the tube circumference must support the weight of the column raised above the reservoir.", "math": "2\\pi r_0\\gamma\\cos\\theta = \\rho g\\pi r_0^{2}h"},
-        {"text": "Cancel the common factor π r_0 and solve for the rise height h (Jurin's law).", "math": "h = \\frac{2\\gamma\\cos\\theta}{\\rho g r_0}"},
-        {"text": "Substitute the constants for the clean tube, with the radius converted to metres: the denominator is ρ g r_0 = 1000 × 9.81 × 5.0 × 10⁻⁴ = 4.905 N m⁻³ and the numerator 2γ = 0.146 N m⁻¹.", "math": "h = \\frac{2(0.073)(1)}{(1000)(9.81)(5.0\\times 10^{-4})} = \\frac{0.146}{4.905} = 2.98\\times 10^{-2}\\;\\mathrm{m}"},
-        {"text": "For the waxed tube keep the real contact angle: cos 110° is negative, so the surface tension now pulls the water down the wall and the column is depressed.", "math": "\\cos 110^{\\circ} = -0.342,\\quad h = \\frac{2(0.073)(-0.342)}{4.905} = -1.02\\times 10^{-2}\\;\\mathrm{m}"},
-        {"text": "Test the narrow-tube assumption by computing the capillary length of water, the scale on which surface tension competes with gravity.", "math": "l_c = \\sqrt{\\frac{\\gamma}{\\rho g}} = \\sqrt{\\frac{0.073}{(1000)(9.81)}} = 2.73\\times 10^{-3}\\;\\mathrm{m} = 2.73\\;\\mathrm{mm}"},
-        {"text": "Compare the bore with that length: 1.0 mm is comfortably below 2.73 mm, so the meniscus is a simple capillary column and Jurin's law is self-consistent.", "math": "2r_0 = 1.0\\;\\mathrm{mm} < l_c = 2.73\\;\\mathrm{mm}"}
+        {
+          "text": "Set up the force balance on the meniscus: the surface-tension force acting around the tube circumference must support the weight of the column raised above the reservoir.",
+          "math": "2\\pi r_0\\gamma\\cos\\theta = \\rho g\\pi r_0^{2}h"
+        },
+        {
+          "text": "Cancel the common factor π r_0 and solve for the rise height h (Jurin's law).",
+          "math": "h = \\frac{2\\gamma\\cos\\theta}{\\rho g r_0}"
+        },
+        {
+          "text": "Substitute the constants for the clean tube, with the radius converted to metres: the denominator is ρ g r_0 = 1000 × 9.81 × 5.0 × 10⁻⁴ = 4.905 N m⁻³ and the numerator 2γ = 0.146 N m⁻¹.",
+          "math": "h = \\frac{2(0.073)(1)}{(1000)(9.81)(5.0\\times 10^{-4})} = \\frac{0.146}{4.905} = 2.98\\times 10^{-2}\\;\\mathrm{m}"
+        },
+        {
+          "text": "For the waxed tube keep the real contact angle: cos 110° is negative, so the surface tension now pulls the water down the wall and the column is depressed.",
+          "math": "\\cos 110^{\\circ} = -0.342,\\quad h = \\frac{2(0.073)(-0.342)}{4.905} = -1.02\\times 10^{-2}\\;\\mathrm{m}"
+        },
+        {
+          "text": "Test the narrow-tube assumption by computing the capillary length of water, the scale on which surface tension competes with gravity.",
+          "math": "l_c = \\sqrt{\\frac{\\gamma}{\\rho g}} = \\sqrt{\\frac{0.073}{(1000)(9.81)}} = 2.73\\times 10^{-3}\\;\\mathrm{m} = 2.73\\;\\mathrm{mm}"
+        },
+        {
+          "text": "Compare the bore with that length: 1.0 mm is comfortably below 2.73 mm, so the meniscus is a simple capillary column and Jurin's law is self-consistent.",
+          "math": "2r_0 = 1.0\\;\\mathrm{mm} < l_c = 2.73\\;\\mathrm{mm}"
+        }
       ],
       "answer": "Clean tube: the water climbs 2.98 × 10⁻² m ≈ 2.98 cm above the beaker level. Waxed tube: the level is depressed, sitting 1.02 × 10⁻² m ≈ 1.02 cm below the beaker surface. The tube is narrow enough (1.0 mm bore < 2.73 mm capillary length) for Jurin's law.",
       "units": "m (rise and depression heights)",
@@ -47,8 +65,15 @@
         "Force-balance route: write F_up = 2πr_0γ cos θ and F_weight = ρ g π r_0² h, equate them and cancel πr_0 — the same algebra with the physical picture explicit.",
         "Ratio route for (b): h(waxed) = h(clean)·cos 110°/cos 0° = −0.342 × 2.98 cm = −1.02 cm, so only the cosine needs recomputing."
       ],
-      "topicIds": ["water"],
-      "formulaIds": ["bio1-f-water-jurin"]
+      "topicIds": [
+        "water"
+      ],
+      "formulaIds": [
+        "bio1-f-water-jurin"
+      ],
+      "examIds": [
+        "ex-i13"
+      ]
     },
     {
       "id": "bio1-e-water-2",
@@ -71,14 +96,38 @@
         "The density anomaly: liquid water expands slightly on cooling from 4 °C to 0 °C and expands by about 9 % on freezing"
       ],
       "steps": [
-        {"text": "Start from the mass of the block, which is fixed by the ice density and the block volume.", "math": "V = a^{3} = (2.0)^{3} = 8.0\\;\\mathrm{m}^{3},\\quad m = \\rho_{\\mathrm{ice}}V = (917)(8.0) = 7336\\;\\mathrm{kg}"},
-        {"text": "Floating case: the displaced water must have the block's mass, so the submerged volume follows from the mass, not from the shape of the block.", "math": "\\rho_w V_{\\mathrm{sub}} = m \\Rightarrow V_{\\mathrm{sub}} = \\frac{7336}{1000} = 7.336\\;\\mathrm{m}^{3}"},
-        {"text": "Turn the submerged volume into a draft depth over the 4.0 m² footprint; the remainder of the 2.0 m side is the freeboard above the surface.", "math": "d = \\frac{V_{\\mathrm{sub}}}{a^{2}} = \\frac{7.336}{4.0} = 1.834\\;\\mathrm{m},\\quad h_f = a - d = 2.0 - 1.834 = 0.166\\;\\mathrm{m}"},
-        {"text": "Sunken case: a block resting on the bottom displaces its whole volume, so it pushes aside more water than the floating block did.", "math": "\\Delta V = V - V_{\\mathrm{sub}} = 8.0 - 7.336 = 0.664\\;\\mathrm{m}^{3}"},
-        {"text": "Convert that extra displaced volume into a level change over the pond's 200 m² surface.", "math": "\\Delta h = \\frac{\\Delta V}{A} = \\frac{0.664}{200} = 3.32\\times 10^{-3}\\;\\mathrm{m} = 3.3\\;\\mathrm{mm}"},
-        {"text": "Melting: the meltwater volume is the block mass divided by the water density, which is exactly the volume the floating block used to displace.", "math": "V_{\\mathrm{melt}} = \\frac{m}{\\rho_w} = \\frac{7336}{1000} = 7.336\\;\\mathrm{m}^{3} = V_{\\mathrm{sub}}"},
-        {"text": "So in the floating case the meltwater exactly replaces the displaced volume and the level does not change, while in the sunken case the 8.0 m³ ice pocket is replaced by only 7.336 m³ of water, so the level falls by the same 0.664 m³ and returns to the floating-case level.", "math": "\\Delta h = -\\frac{8.0 - 7.336}{200} = -3.32\\times 10^{-3}\\;\\mathrm{m}"},
-        {"text": "Anomaly check: cooling the liquid from 4 °C to 0 °C barely changes its volume, whereas freezing expands it by about 9 %.", "math": "\\frac{V_{0}}{V_{4}} = \\frac{\\rho_{4}}{\\rho_{0}} = \\frac{1000}{999.8} = 1.0002,\\quad \\frac{V_{\\mathrm{ice}}}{V_{\\mathrm{liq}}} = \\frac{1000}{917} = 1.0905"}
+        {
+          "text": "Start from the mass of the block, which is fixed by the ice density and the block volume.",
+          "math": "V = a^{3} = (2.0)^{3} = 8.0\\;\\mathrm{m}^{3},\\quad m = \\rho_{\\mathrm{ice}}V = (917)(8.0) = 7336\\;\\mathrm{kg}"
+        },
+        {
+          "text": "Floating case: the displaced water must have the block's mass, so the submerged volume follows from the mass, not from the shape of the block.",
+          "math": "\\rho_w V_{\\mathrm{sub}} = m \\Rightarrow V_{\\mathrm{sub}} = \\frac{7336}{1000} = 7.336\\;\\mathrm{m}^{3}"
+        },
+        {
+          "text": "Turn the submerged volume into a draft depth over the 4.0 m² footprint; the remainder of the 2.0 m side is the freeboard above the surface.",
+          "math": "d = \\frac{V_{\\mathrm{sub}}}{a^{2}} = \\frac{7.336}{4.0} = 1.834\\;\\mathrm{m},\\quad h_f = a - d = 2.0 - 1.834 = 0.166\\;\\mathrm{m}"
+        },
+        {
+          "text": "Sunken case: a block resting on the bottom displaces its whole volume, so it pushes aside more water than the floating block did.",
+          "math": "\\Delta V = V - V_{\\mathrm{sub}} = 8.0 - 7.336 = 0.664\\;\\mathrm{m}^{3}"
+        },
+        {
+          "text": "Convert that extra displaced volume into a level change over the pond's 200 m² surface.",
+          "math": "\\Delta h = \\frac{\\Delta V}{A} = \\frac{0.664}{200} = 3.32\\times 10^{-3}\\;\\mathrm{m} = 3.3\\;\\mathrm{mm}"
+        },
+        {
+          "text": "Melting: the meltwater volume is the block mass divided by the water density, which is exactly the volume the floating block used to displace.",
+          "math": "V_{\\mathrm{melt}} = \\frac{m}{\\rho_w} = \\frac{7336}{1000} = 7.336\\;\\mathrm{m}^{3} = V_{\\mathrm{sub}}"
+        },
+        {
+          "text": "So in the floating case the meltwater exactly replaces the displaced volume and the level does not change, while in the sunken case the 8.0 m³ ice pocket is replaced by only 7.336 m³ of water, so the level falls by the same 0.664 m³ and returns to the floating-case level.",
+          "math": "\\Delta h = -\\frac{8.0 - 7.336}{200} = -3.32\\times 10^{-3}\\;\\mathrm{m}"
+        },
+        {
+          "text": "Anomaly check: cooling the liquid from 4 °C to 0 °C barely changes its volume, whereas freezing expands it by about 9 %.",
+          "math": "\\frac{V_{0}}{V_{4}} = \\frac{\\rho_{4}}{\\rho_{0}} = \\frac{1000}{999.8} = 1.0002,\\quad \\frac{V_{\\mathrm{ice}}}{V_{\\mathrm{liq}}} = \\frac{1000}{917} = 1.0905"
+        }
       ],
       "answer": "Floating block: it displaces 7.336 m³ of water, sits with a draft of 1.834 m and a freeboard of 0.166 m (16.6 cm) above the surface. Sinking the block raises the pond level by 3.32 × 10⁻³ m (3.3 mm). After complete melting the pond level returns to the original value in both cases — in the floating case it never moved at all. Cooling 4 °C → 0 °C expands the liquid by only 0.020 %, while freezing expands it by 9.05 %.",
       "units": "m and mm",
@@ -98,8 +147,15 @@
         "Mass-of-water route for the level change: the sunken block displaces 0.664 m³ more water than the floating block, so the pond must hold 0.664 m³ less liquid for the same surface height.",
         "Percentage route for the melting: the ice occupies 1000/917 = 1.0905 times the volume of the water it came from, so a sunken block leaves 9.05 % less water than it displaced; with a 200 m² pond that is 0.0905 × 7.336 m³ / 200 m² = 3.3 mm."
       ],
-      "topicIds": ["water"],
-      "formulaIds": ["bio1-f-water-density"]
+      "topicIds": [
+        "water"
+      ],
+      "formulaIds": [
+        "bio1-f-water-density"
+      ],
+      "examIds": [
+        "ex-i13"
+      ]
     },
     {
       "id": "bio1-e-water-3",
@@ -122,14 +178,38 @@
         "Solvation of ions by an oriented shell of δ− oxygen and δ+ hydrogen, versus the failure of non-polar solutes to hydrogen-bond"
       ],
       "steps": [
-        {"text": "Put the oxygen at the origin and the angle bisector along x. Each bond dipole contributes q l cos(θ/2) along the bisector, and the perpendicular components are equal and opposite, so they cancel.", "math": "\\mu_x = 2ql\\cos\\frac{\\theta}{2},\\quad \\mu_y = 0"},
-        {"text": "Convert the partial charge from elementary-charge units to coulombs.", "math": "q = 0.33e = 0.33(1.602\\times 10^{-19}) = 5.29\\times 10^{-20}\\;\\mathrm{C}"},
-        {"text": "Evaluate the half-angle factor: half of 104.5° is 52.25°.", "math": "\\cos\\frac{104.5^{\\circ}}{2} = \\cos 52.25^{\\circ} = 0.6122"},
-        {"text": "Insert the numbers into the vector-sum expression.", "math": "\\mu = 2(5.29\\times 10^{-20})(9.6\\times 10^{-11})(0.6122) = 6.22\\times 10^{-30}\\;\\mathrm{C}\\,\\mathrm{m}"},
-        {"text": "Convert to Debye and compare with the measured dipole moment of water.", "math": "\\mu = \\frac{6.22\\times 10^{-30}}{3.336\\times 10^{-30}} = 1.86\\;\\mathrm{D} \\approx 1.85\\;\\mathrm{D}"},
-        {"text": "Explain the shortfall against the naive sum: the two bond dipoles point at an angle, so only their components along the bisector survive and the naive value overshoots by a factor 1/cos(θ/2).", "math": "\\mu_{\\mathrm{naive}} = 2ql = 1.02\\times 10^{-29}\\;\\mathrm{C}\\,\\mathrm{m} = 3.04\\;\\mathrm{D},\\quad \\frac{\\mu_{\\mathrm{naive}}}{\\mu} = \\frac{1}{0.6122} = 1.63"},
-        {"text": "Read the effective separation off μ = q d: it exceeds the bond length because the charges sit on different atoms, not at one point.", "math": "d = \\frac{\\mu}{q} = \\frac{6.22\\times 10^{-30}}{5.29\\times 10^{-20}} = 1.18\\times 10^{-10}\\;\\mathrm{m} = 0.118\\;\\mathrm{nm} > l = 0.096\\;\\mathrm{nm}"},
-        {"text": "Solvation: an ion carries a full charge ±e, so the oriented shell of water molecules around it is strong enough to prise the lattice apart; oil has no permanent dipole and no hydrogen-bond donors, so it interacts with water only through dispersion and does not dissolve.", "math": "q_{\\mathrm{ion}} = \\pm e = \\pm 1.60\\times 10^{-19}\\;\\mathrm{C} \\gg q = 5.29\\times 10^{-20}\\;\\mathrm{C}"}
+        {
+          "text": "Put the oxygen at the origin and the angle bisector along x. Each bond dipole contributes q l cos(θ/2) along the bisector, and the perpendicular components are equal and opposite, so they cancel.",
+          "math": "\\mu_x = 2ql\\cos\\frac{\\theta}{2},\\quad \\mu_y = 0"
+        },
+        {
+          "text": "Convert the partial charge from elementary-charge units to coulombs.",
+          "math": "q = 0.33e = 0.33(1.602\\times 10^{-19}) = 5.29\\times 10^{-20}\\;\\mathrm{C}"
+        },
+        {
+          "text": "Evaluate the half-angle factor: half of 104.5° is 52.25°.",
+          "math": "\\cos\\frac{104.5^{\\circ}}{2} = \\cos 52.25^{\\circ} = 0.6122"
+        },
+        {
+          "text": "Insert the numbers into the vector-sum expression.",
+          "math": "\\mu = 2(5.29\\times 10^{-20})(9.6\\times 10^{-11})(0.6122) = 6.22\\times 10^{-30}\\;\\mathrm{C}\\,\\mathrm{m}"
+        },
+        {
+          "text": "Convert to Debye and compare with the measured dipole moment of water.",
+          "math": "\\mu = \\frac{6.22\\times 10^{-30}}{3.336\\times 10^{-30}} = 1.86\\;\\mathrm{D} \\approx 1.85\\;\\mathrm{D}"
+        },
+        {
+          "text": "Explain the shortfall against the naive sum: the two bond dipoles point at an angle, so only their components along the bisector survive and the naive value overshoots by a factor 1/cos(θ/2).",
+          "math": "\\mu_{\\mathrm{naive}} = 2ql = 1.02\\times 10^{-29}\\;\\mathrm{C}\\,\\mathrm{m} = 3.04\\;\\mathrm{D},\\quad \\frac{\\mu_{\\mathrm{naive}}}{\\mu} = \\frac{1}{0.6122} = 1.63"
+        },
+        {
+          "text": "Read the effective separation off μ = q d: it exceeds the bond length because the charges sit on different atoms, not at one point.",
+          "math": "d = \\frac{\\mu}{q} = \\frac{6.22\\times 10^{-30}}{5.29\\times 10^{-20}} = 1.18\\times 10^{-10}\\;\\mathrm{m} = 0.118\\;\\mathrm{nm} > l = 0.096\\;\\mathrm{nm}"
+        },
+        {
+          "text": "Solvation: an ion carries a full charge ±e, so the oriented shell of water molecules around it is strong enough to prise the lattice apart; oil has no permanent dipole and no hydrogen-bond donors, so it interacts with water only through dispersion and does not dissolve.",
+          "math": "q_{\\mathrm{ion}} = \\pm e = \\pm 1.60\\times 10^{-19}\\;\\mathrm{C} \\gg q = 5.29\\times 10^{-20}\\;\\mathrm{C}"
+        }
       ],
       "answer": "μ = 2 q l cos(θ/2) = 6.22 × 10⁻³⁰ C·m = 1.86 D, matching the measured 1.85 D. The naive 2 q l = 3.04 D is 1.63 times too large because the bond dipoles are not collinear, and the effective charge separation of the whole molecule is d = 0.118 nm, larger than the 0.096 nm O–H bond.",
       "units": "C·m and Debye (D)",
@@ -149,8 +229,15 @@
         "Charge-centroid route: the two +q hydrogens sit a distance l cos(θ/2) = 0.0588 nm from the oxygen on the bisector, so the molecule behaves like a dipole of charge 2q and separation l cos(θ/2), giving μ = 2 q l cos(θ/2) = 6.22 × 10⁻³⁰ C·m.",
         "Reverse route: starting from the measured 1.85 D = 6.17 × 10⁻³⁰ C·m, q = μ/(2 l cos(θ/2)) = 6.17 × 10⁻³⁰/(1.175 × 10⁻¹⁰) = 0.33 e, which is the value quoted in the question."
       ],
-      "topicIds": ["water"],
-      "formulaIds": ["bio1-f-water-dipole"]
+      "topicIds": [
+        "water"
+      ],
+      "formulaIds": [
+        "bio1-f-water-dipole"
+      ],
+      "examIds": [
+        "ex-i13"
+      ]
     }
   ]
 }

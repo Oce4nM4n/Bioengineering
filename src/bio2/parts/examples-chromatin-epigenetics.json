@@ -54,8 +54,21 @@
         "Work entirely in nanometres: 1.564 x 10^6 nm divided by 1000 nm gives the same 1.56 x 10^3.",
         "Get the density gain by computing the two volumes explicitly instead of cubing the diameter ratio."
       ],
-      "topicIds": ["chromatin-epigenetics"],
-      "formulaIds": ["bio2-f-chromatin-epigenetics-compaction-ratio", "bio2-f-chromatin-epigenetics-density-gain"]
+      "topicIds": [
+        "chromatin-epigenetics"
+      ],
+      "formulaIds": [
+        "bio2-f-chromatin-epigenetics-compaction-ratio",
+        "bio2-f-chromatin-epigenetics-density-gain"
+      ],
+      "examIds": [
+        "ex-i-qual-04",
+        "ex-i-qual-15"
+      ],
+      "quizIds": [
+        "BIO2-12",
+        "BIO2-13"
+      ]
     },
     {
       "id": "bio2-e-chromatin-epigenetics-2",
@@ -120,8 +133,20 @@
         "Get the fibre length from the naked length and the shortening factor instead of counting cores: 68 micrometres divided by 6.8 = 10 micrometres.",
         "Count the cores and the linkers separately: 1.47 x 10^5 bp of wrapped DNA divided by 147 bp gives 1000 cores, and 1.06 x 10^5 bp of linker divided by 53 bp gives 2000 linker stretches."
       ],
-      "topicIds": ["chromatin-epigenetics"],
-      "formulaIds": ["bio2-f-chromatin-epigenetics-compaction-ratio"]
+      "topicIds": [
+        "chromatin-epigenetics"
+      ],
+      "formulaIds": [
+        "bio2-f-chromatin-epigenetics-compaction-ratio"
+      ],
+      "examIds": [
+        "ex-i-qual-04",
+        "ex-i-qual-15"
+      ],
+      "quizIds": [
+        "BIO2-12",
+        "BIO2-13"
+      ]
     },
     {
       "id": "bio2-e-chromatin-epigenetics-3",
@@ -191,7 +216,17 @@
         "Work per nucleosome (200 bp of DNA against 8 lysines) and multiply by 600 only at the end; the 4 percent ratio then needs no charge arithmetic.",
         "Get the charge density directly from the rise per base pair: sigma = e / (0.34 x 10^-9 m) = 4.7 x 10^-10 C per metre, which reproduces step 3 without the domain length."
       ],
-      "topicIds": ["chromatin-epigenetics"]
+      "topicIds": [
+        "chromatin-epigenetics"
+      ],
+      "examIds": [
+        "ex-i-qual-04",
+        "ex-i-qual-15"
+      ],
+      "quizIds": [
+        "BIO2-12",
+        "BIO2-13"
+      ]
     }
   ]
 }

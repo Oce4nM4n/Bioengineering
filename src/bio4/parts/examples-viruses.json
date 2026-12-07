@@ -20,11 +20,26 @@
         "escape means loss of antibody recognition, not loss of receptor binding"
       ],
       "steps": [
-        {"text": "Read both endpoints as the dilution denominators d the formula uses.", "math": "d_{\\mathrm{WT}} = 2000,\\quad d_{\\mathrm{Omicron}} = 80"},
-        {"text": "Divide the denominators: the escaped variant needs the serum less diluted, so d_variant is smaller and F comes out larger than 1.", "math": "F = \\frac{d_{\\mathrm{WT}}}{d_{\\mathrm{Omicron}}} = \\frac{2000}{80} = 25"},
-        {"text": "Interpret F: 25 times as much neutralising antibody (equivalently, 25 times as concentrated serum) is needed, so only 1/F of the wild-type activity survives.", "math": "\\frac{1}{F} = \\frac{1}{25} = 0.04 = 4\\%"},
-        {"text": "Place the shift on the log10 axis the slides use.", "math": "\\log_{10} F = \\log_{10} 25 = 1.40"},
-        {"text": "Invert the relation for the convalescent cohort, then compare cohorts by residual activity, i.e. by the inverse of each shift.", "math": "d_{\\mathrm{Omicron}} = \\frac{d_{\\mathrm{WT}}}{F} = \\frac{5000}{9.0} = 555.6 \\approx 1:556;\\quad \\frac{25}{9.0} = 2.78"}
+        {
+          "text": "Read both endpoints as the dilution denominators d the formula uses.",
+          "math": "d_{\\mathrm{WT}} = 2000,\\quad d_{\\mathrm{Omicron}} = 80"
+        },
+        {
+          "text": "Divide the denominators: the escaped variant needs the serum less diluted, so d_variant is smaller and F comes out larger than 1.",
+          "math": "F = \\frac{d_{\\mathrm{WT}}}{d_{\\mathrm{Omicron}}} = \\frac{2000}{80} = 25"
+        },
+        {
+          "text": "Interpret F: 25 times as much neutralising antibody (equivalently, 25 times as concentrated serum) is needed, so only 1/F of the wild-type activity survives.",
+          "math": "\\frac{1}{F} = \\frac{1}{25} = 0.04 = 4\\%"
+        },
+        {
+          "text": "Place the shift on the log10 axis the slides use.",
+          "math": "\\log_{10} F = \\log_{10} 25 = 1.40"
+        },
+        {
+          "text": "Invert the relation for the convalescent cohort, then compare cohorts by residual activity, i.e. by the inverse of each shift.",
+          "math": "d_{\\mathrm{Omicron}} = \\frac{d_{\\mathrm{WT}}}{F} = \\frac{5000}{9.0} = 555.6 \\approx 1:556;\\quad \\frac{25}{9.0} = 2.78"
+        }
       ],
       "answer": "(a) F = 25 (25-fold more serum or neutralising antibody; 4 % of wild-type activity remains). (b) log10 F = 1.40 on the 0-5 axis. (c) 1:556 (d = 555.6). (d) The convalescent cohort keeps 2.8-fold more neutralising activity against Omicron than the vaccinated cohort.",
       "units": "dimensionless; endpoints quoted as 1:d",
@@ -40,8 +55,17 @@
       "alternatives": [
         "Read it in concentrations instead: the antibody concentration needed against Omicron is 25 times that needed against wild type, so F = C_variant / C_WT = 25."
       ],
-      "topicIds": ["viruses"],
-      "formulaIds": ["bio4-f-viruses-ec50-fold-shift"]
+      "topicIds": [
+        "viruses"
+      ],
+      "formulaIds": [
+        "bio4-f-viruses-ec50-fold-shift"
+      ],
+      "examIds": [
+        "ex-i14",
+        "ex-i15",
+        "ex-i16"
+      ]
     },
     {
       "id": "bio4-e-viruses-2",
@@ -63,11 +87,26 @@
         "Mimivirus breaks the pattern in gene count, not in density"
       ],
       "steps": [
-        {"text": "Convert each genome to metres with L = N_bp x 3.4 x 10^-10 m; a duplex is counted once.", "math": "L_{\\mathrm{small}} = 1.70 \\times 10^{-6}\\ \\mathrm{m},\\quad L_{\\mathrm{T4}} = 5.75 \\times 10^{-5}\\ \\mathrm{m},\\quad L_{\\mathrm{Mimi}} = 1.09 \\times 10^{-3}\\ \\mathrm{m}"},
-        {"text": "Divide the coding-gene count by the genome length.", "math": "\\rho = \\frac{N_{\\mathrm{genes}}}{L}:\\quad 2.94 \\times 10^{6},\\; 2.61 \\times 10^{6},\\; 1.01 \\times 10^{6}\\ \\mathrm{gene/m}"},
-        {"text": "Quote it per megabase: 1 Mb of DNA is 10^6 bp = 3.4 x 10^-4 m, so multiply genes per metre by that length per Mb.", "math": "\\rho_{\\mathrm{Mb}} = \\rho \\times 3.4 \\times 10^{-4}\\ \\mathrm{m/Mb}\\;\\Rightarrow\\; 1000,\\; 888,\\; 344\\ \\mathrm{genes/Mb}"},
-        {"text": "Spend the genome on coding sequence at about 1 000 bp per gene and see what the extra length must be.", "math": "150 \\times 1000 = 150\\,000\\ \\mathrm{bp};\\quad (169\\,000 - 5\\,000) - (150 - 5) \\times 1000 = 19\\,000\\ \\mathrm{bp}\\ \\mathrm{non-coding}"},
-        {"text": "Compare Mimivirus with T4: its density is lower, and its genome has room for far more coding genes than it carries.", "math": "\\frac{888}{344} = 2.58;\\quad 3.2\\ \\mathrm{Mb} \\times 887.6\\ \\mathrm{gene/Mb} = 2\\,840\\ \\mathrm{genes}"}
+        {
+          "text": "Convert each genome to metres with L = N_bp x 3.4 x 10^-10 m; a duplex is counted once.",
+          "math": "L_{\\mathrm{small}} = 1.70 \\times 10^{-6}\\ \\mathrm{m},\\quad L_{\\mathrm{T4}} = 5.75 \\times 10^{-5}\\ \\mathrm{m},\\quad L_{\\mathrm{Mimi}} = 1.09 \\times 10^{-3}\\ \\mathrm{m}"
+        },
+        {
+          "text": "Divide the coding-gene count by the genome length.",
+          "math": "\\rho = \\frac{N_{\\mathrm{genes}}}{L}:\\quad 2.94 \\times 10^{6},\\; 2.61 \\times 10^{6},\\; 1.01 \\times 10^{6}\\ \\mathrm{gene/m}"
+        },
+        {
+          "text": "Quote it per megabase: 1 Mb of DNA is 10^6 bp = 3.4 x 10^-4 m, so multiply genes per metre by that length per Mb.",
+          "math": "\\rho_{\\mathrm{Mb}} = \\rho \\times 3.4 \\times 10^{-4}\\ \\mathrm{m/Mb}\\;\\Rightarrow\\; 1000,\\; 888,\\; 344\\ \\mathrm{genes/Mb}"
+        },
+        {
+          "text": "Spend the genome on coding sequence at about 1 000 bp per gene and see what the extra length must be.",
+          "math": "150 \\times 1000 = 150\\,000\\ \\mathrm{bp};\\quad (169\\,000 - 5\\,000) - (150 - 5) \\times 1000 = 19\\,000\\ \\mathrm{bp}\\ \\mathrm{non-coding}"
+        },
+        {
+          "text": "Compare Mimivirus with T4: its density is lower, and its genome has room for far more coding genes than it carries.",
+          "math": "\\frac{888}{344} = 2.58;\\quad 3.2\\ \\mathrm{Mb} \\times 887.6\\ \\mathrm{gene/Mb} = 2\\,840\\ \\mathrm{genes}"
+        }
       ],
       "answer": "(a) 1.70 x 10^-6 m, 5.75 x 10^-5 m and 1.09 x 10^-3 m (about 1.1 mm for Mimivirus). (b) 1 000, 888 and 344 coding genes per Mb for the small virus, T4 and Mimivirus. (c) T4's extra 164 000 bp contains 145 000 bp of new coding sequence, leaving about 19 000 bp (11 % of the genome) non-coding - the horizontal streaks on the slide's log-log plot. (d) Mimivirus is 2.6 times less gene-dense than T4 and could hold about 2 840 coding genes at T4's density; it is an exception in gene count (1 100 genes, above the 10^0-10^1 viral band and above the free-living bacterial cloud) because it carries much of its own translation machinery.",
       "units": "m for genome length; coding genes per megabase (genes/Mb) for density",
@@ -84,8 +123,17 @@
       "alternatives": [
         "Skip the metre conversion: genes per Mb = N_genes / (N_bp / 10^6), i.e. 5 / 0.005, 150 / 0.169 and 1 100 / 3.2."
       ],
-      "topicIds": ["viruses"],
-      "formulaIds": ["bio4-f-viruses-genome-economy"]
+      "topicIds": [
+        "viruses"
+      ],
+      "formulaIds": [
+        "bio4-f-viruses-genome-economy"
+      ],
+      "examIds": [
+        "ex-i14",
+        "ex-i15",
+        "ex-i16"
+      ]
     },
     {
       "id": "bio4-e-viruses-3",
@@ -109,11 +157,26 @@
         "the football caption on slide 42 is qualitative, not per-particle"
       ],
       "steps": [
-        {"text": "Convert the diameter to metres and compute the smooth-sphere baseline area.", "math": "d = 1.20 \\times 10^{-7}\\ \\mathrm{m};\\quad A = \\pi d^{2} = \\pi (1.20 \\times 10^{-7}\\ \\mathrm{m})^{2} = 4.52 \\times 10^{-14}\\ \\mathrm{m}^{2}"},
-        {"text": "Each spike is a cylinder and only its curved lateral surface is exposed, so its added area is pi d h.", "math": "A_{\\mathrm{spike}} = \\pi d_{\\mathrm{spike}} h = \\pi (6 \\times 10^{-9}\\ \\mathrm{m})(12 \\times 10^{-9}\\ \\mathrm{m}) = 2.26 \\times 10^{-16}\\ \\mathrm{m}^{2};\\quad N A_{\\mathrm{spike}} = 80 \\times 2.26 \\times 10^{-16}\\ \\mathrm{m}^{2} = 1.81 \\times 10^{-14}\\ \\mathrm{m}^{2}"},
-        {"text": "Add the spike area to the smooth sphere to get the total exposed area, and take the spike share.", "math": "A_{\\mathrm{total}} = 4.52 \\times 10^{-14} + 1.81 \\times 10^{-14} = 6.33 \\times 10^{-14}\\ \\mathrm{m}^{2};\\quad \\frac{1.81 \\times 10^{-14}}{6.33 \\times 10^{-14}} = 0.286 \\approx 29\\%"},
-        {"text": "Compare with the naked 60 nm particle, whose surface is a plain sphere.", "math": "A_{\\mathrm{naked}} = \\pi (6.0 \\times 10^{-8}\\ \\mathrm{m})^{2} = 1.13 \\times 10^{-14}\\ \\mathrm{m}^{2};\\quad \\frac{A_{\\mathrm{total}}}{A_{\\mathrm{naked}}} = \\frac{6.33 \\times 10^{-14}}{1.13 \\times 10^{-14}} = 5.6"},
-        {"text": "Test the football claim with the football's own area.", "math": "A_{\\mathrm{football}} = \\pi (0.22\\ \\mathrm{m})^{2} = 0.152\\ \\mathrm{m}^{2};\\quad \\frac{A_{\\mathrm{total}}}{A_{\\mathrm{football}}} = \\frac{6.33 \\times 10^{-14}\\ \\mathrm{m}^{2}}{0.152\\ \\mathrm{m}^{2}} = 4.2 \\times 10^{-13}"}
+        {
+          "text": "Convert the diameter to metres and compute the smooth-sphere baseline area.",
+          "math": "d = 1.20 \\times 10^{-7}\\ \\mathrm{m};\\quad A = \\pi d^{2} = \\pi (1.20 \\times 10^{-7}\\ \\mathrm{m})^{2} = 4.52 \\times 10^{-14}\\ \\mathrm{m}^{2}"
+        },
+        {
+          "text": "Each spike is a cylinder and only its curved lateral surface is exposed, so its added area is pi d h.",
+          "math": "A_{\\mathrm{spike}} = \\pi d_{\\mathrm{spike}} h = \\pi (6 \\times 10^{-9}\\ \\mathrm{m})(12 \\times 10^{-9}\\ \\mathrm{m}) = 2.26 \\times 10^{-16}\\ \\mathrm{m}^{2};\\quad N A_{\\mathrm{spike}} = 80 \\times 2.26 \\times 10^{-16}\\ \\mathrm{m}^{2} = 1.81 \\times 10^{-14}\\ \\mathrm{m}^{2}"
+        },
+        {
+          "text": "Add the spike area to the smooth sphere to get the total exposed area, and take the spike share.",
+          "math": "A_{\\mathrm{total}} = 4.52 \\times 10^{-14} + 1.81 \\times 10^{-14} = 6.33 \\times 10^{-14}\\ \\mathrm{m}^{2};\\quad \\frac{1.81 \\times 10^{-14}}{6.33 \\times 10^{-14}} = 0.286 \\approx 29\\%"
+        },
+        {
+          "text": "Compare with the naked 60 nm particle, whose surface is a plain sphere.",
+          "math": "A_{\\mathrm{naked}} = \\pi (6.0 \\times 10^{-8}\\ \\mathrm{m})^{2} = 1.13 \\times 10^{-14}\\ \\mathrm{m}^{2};\\quad \\frac{A_{\\mathrm{total}}}{A_{\\mathrm{naked}}} = \\frac{6.33 \\times 10^{-14}}{1.13 \\times 10^{-14}} = 5.6"
+        },
+        {
+          "text": "Test the football claim with the football's own area.",
+          "math": "A_{\\mathrm{football}} = \\pi (0.22\\ \\mathrm{m})^{2} = 0.152\\ \\mathrm{m}^{2};\\quad \\frac{A_{\\mathrm{total}}}{A_{\\mathrm{football}}} = \\frac{6.33 \\times 10^{-14}\\ \\mathrm{m}^{2}}{0.152\\ \\mathrm{m}^{2}} = 4.2 \\times 10^{-13}"
+        }
       ],
       "answer": "(a) 4.52 x 10^-14 m^2. (b) Spikes add 1.81 x 10^-14 m^2, giving a total exposed area of 6.33 x 10^-14 m^2. (c) 29 % of the exposed area comes from the spikes. (d) 5.6 times more exposed surface than the naked 60 nm particle. (e) No - one particle presents only 4.2 x 10^-13 of a football's surface, so the caption is a qualitative statement about the spiky envelope, not a measurable per-particle fact.",
       "units": "m^2 (square metres); ratios dimensionless",
@@ -130,8 +193,17 @@
       "alternatives": [
         "Scale from the naked particle: area goes with d^2, so the smooth factor is 4.0 and the spike contribution relative to the naked particle is 1.81 x 10^-14 / 1.13 x 10^-14 = 1.60, giving 4.0 + 1.6 = 5.6."
       ],
-      "topicIds": ["viruses"],
-      "formulaIds": ["bio4-f-viruses-virion-surface-area"]
+      "topicIds": [
+        "viruses"
+      ],
+      "formulaIds": [
+        "bio4-f-viruses-virion-surface-area"
+      ],
+      "examIds": [
+        "ex-i14",
+        "ex-i15",
+        "ex-i16"
+      ]
     }
   ]
 }

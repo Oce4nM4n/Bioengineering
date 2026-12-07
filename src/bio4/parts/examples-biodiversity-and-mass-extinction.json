@@ -64,8 +64,16 @@
       "alternatives": [
         "Work with turnover times: B = P x tau, since 1/lambda = tau; this gives the same 200 Gt C and 0.050 Gt C directly."
       ],
-      "topicIds": ["biodiversity-and-mass-extinction"],
-      "formulaIds": ["bio4-f-biodiversity-and-mass-extinction-standing-biomass"]
+      "topicIds": [
+        "biodiversity-and-mass-extinction"
+      ],
+      "formulaIds": [
+        "bio4-f-biodiversity-and-mass-extinction-standing-biomass"
+      ],
+      "examIds": [
+        "ex-i17",
+        "ex-i19"
+      ]
     },
     {
       "id": "bio4-e-biodiversity-and-mass-extinction-2",
@@ -131,8 +139,16 @@
       "alternatives": [
         "Skip the percentage and work in counts: expected background extinctions over 70 yr = 0.7 species, so 34.3 of the 35 exceed background, and the time factor 3500/70 gives the same 50-fold excess."
       ],
-      "topicIds": ["biodiversity-and-mass-extinction"],
-      "formulaIds": ["bio4-f-biodiversity-and-mass-extinction-background-extinction-rate"]
+      "topicIds": [
+        "biodiversity-and-mass-extinction"
+      ],
+      "formulaIds": [
+        "bio4-f-biodiversity-and-mass-extinction-background-extinction-rate"
+      ],
+      "examIds": [
+        "ex-i17",
+        "ex-i19"
+      ]
     },
     {
       "id": "bio4-e-biodiversity-and-mass-extinction-3",
@@ -202,8 +218,16 @@
       "alternatives": [
         "Do the whole calculation in units of 1000 km2 from the start (A = 3 units, B = 1.2 units, total 4.2 units), which gives the same totals and the same area average with fewer separate scalings."
       ],
-      "topicIds": ["biodiversity-and-mass-extinction"],
-      "formulaIds": ["bio4-f-biodiversity-and-mass-extinction-biodiversity-leakage-net"]
+      "topicIds": [
+        "biodiversity-and-mass-extinction"
+      ],
+      "formulaIds": [
+        "bio4-f-biodiversity-and-mass-extinction-biodiversity-leakage-net"
+      ],
+      "examIds": [
+        "ex-i17",
+        "ex-i19"
+      ]
     }
   ]
 }

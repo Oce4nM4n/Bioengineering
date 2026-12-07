@@ -59,8 +59,19 @@
         "Reason from the arms: repressor open iff L > 0, activator on iff G = 0; High needs both, Low = repressor arm only, Off = repressor arm closed.",
         "Apply the output rule: Off if L = 0; Low if L > 0 and G > 0; High if L > 0 and G = 0."
       ],
-      "topicIds": ["gene-regulation"],
-      "formulaIds": ["bio2-f-gene-regulation-lac-operon-and-gate", "bio2-f-gene-regulation-lac-operon-output"]
+      "topicIds": [
+        "gene-regulation"
+      ],
+      "formulaIds": [
+        "bio2-f-gene-regulation-lac-operon-and-gate",
+        "bio2-f-gene-regulation-lac-operon-output"
+      ],
+      "examIds": [
+        "ex-i-qual-12",
+        "ex-i-qual-13",
+        "ex-i-qual-14"
+      ],
+      "quizIds": []
     },
     {
       "id": "bio2-e-gene-regulation-2",
@@ -119,8 +130,18 @@
         "Scale the two-minute mark: 40 nt per second x 120 s = 4,800 nt, so 4,954 nt needs 120 s x (4,954 / 4,800) = 123.85 s.",
         "Get (c) as a rate directly: 2,400 nt per minute divided by 4,954 nt per transcript = 0.484 transcripts per minute, instead of taking the reciprocal of the time."
       ],
-      "topicIds": ["gene-regulation"],
-      "formulaIds": ["bio2-f-gene-regulation-transcript-length"]
+      "topicIds": [
+        "gene-regulation"
+      ],
+      "formulaIds": [
+        "bio2-f-gene-regulation-transcript-length"
+      ],
+      "examIds": [
+        "ex-i-qual-12",
+        "ex-i-qual-13",
+        "ex-i-qual-14"
+      ],
+      "quizIds": []
     },
     {
       "id": "bio2-e-gene-regulation-3",
@@ -180,8 +201,18 @@
         "One-pass count: 500 mRNA x 8 ribosomes per mRNA x 6 promoters per TF protein = 24,000 promoter occupancies, and the TF count follows as 24,000 divided by 6 = 4,000.",
         "Per-mRNA bookkeeping: one mRNA gives 8 TF proteins occupying 48 promoters, then 500 mRNA x 48 promoters = 24,000."
       ],
-      "topicIds": ["gene-regulation"],
-      "formulaIds": ["bio2-f-gene-regulation-regulon-amplification"]
+      "topicIds": [
+        "gene-regulation"
+      ],
+      "formulaIds": [
+        "bio2-f-gene-regulation-regulon-amplification"
+      ],
+      "examIds": [
+        "ex-i-qual-12",
+        "ex-i-qual-13",
+        "ex-i-qual-14"
+      ],
+      "quizIds": []
     }
   ]
 }

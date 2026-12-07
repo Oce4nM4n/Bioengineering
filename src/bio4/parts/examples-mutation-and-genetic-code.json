@@ -69,8 +69,17 @@
         "Instead of the p -> (codon, slot) formulas, find the affected codon by counting bases in groups of three along the written sequence and translating the mutant sequence directly.",
         "Instead of Delta n mod 3, ask whether the stop codon still starts at a position of the form 3k + 1 in the mutant sequence: it starts at 24, and 24 - 1 = 23 is not a multiple of 3."
       ],
-      "topicIds": ["mutation-and-genetic-code"],
-      "formulaIds": ["bio4-f-mutation-and-genetic-code-reading-frame"]
+      "topicIds": [
+        "mutation-and-genetic-code"
+      ],
+      "formulaIds": [
+        "bio4-f-mutation-and-genetic-code-reading-frame"
+      ],
+      "examIds": [
+        "ex-i01",
+        "ex-i07",
+        "ex-i08"
+      ]
     },
     {
       "id": "bio4-e-mutation-and-genetic-code-2",
@@ -146,8 +155,17 @@
         "Instead of inverting the exponential, solve numerically: find x such that 100 exp(-x/40) = 60 and = 15; the same x values come out of the closed form.",
         "Instead of computing C_0' first, use the shift relation for both boundaries: Delta x = lambda ln(C_0'/C_0) = -14.27 %, so x_1' = 20.43 - 14.27 and x_2' = 75.88 - 14.27."
       ],
-      "topicIds": ["mutation-and-genetic-code"],
-      "formulaIds": ["bio4-f-mutation-and-genetic-code-morphogen-threshold"]
+      "topicIds": [
+        "mutation-and-genetic-code"
+      ],
+      "formulaIds": [
+        "bio4-f-mutation-and-genetic-code-morphogen-threshold"
+      ],
+      "examIds": [
+        "ex-i01",
+        "ex-i07",
+        "ex-i08"
+      ]
     },
     {
       "id": "bio4-e-mutation-and-genetic-code-3",
@@ -221,8 +239,17 @@
         "Use the decay constant lambda = ln 2 / t_1/2 with N(t) = N_0 e^{-lambda t} instead of the half-life form 2^{-t/t_1/2}; the results are identical.",
         "For (b) use the short-time estimate directly: N_0 ~ N_dec / (lambda t) = 5 x 10^10 / (3.83 x 10^-12 x 2.525 x 10^9) = 5.2 x 10^12 atoms."
       ],
-      "topicIds": ["mutation-and-genetic-code"],
-      "formulaIds": ["bio4-f-mutation-and-genetic-code-carbon14-decay"]
+      "topicIds": [
+        "mutation-and-genetic-code"
+      ],
+      "formulaIds": [
+        "bio4-f-mutation-and-genetic-code-carbon14-decay"
+      ],
+      "examIds": [
+        "ex-i01",
+        "ex-i07",
+        "ex-i08"
+      ]
     }
   ]
 }

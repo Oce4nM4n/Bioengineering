@@ -59,8 +59,17 @@
         "Use the diameter form h = 4γcosθ/(ρ g d) with d = 0.50 mm and 0.20 mm; part (c) becomes d = 4γcosθ/(ρ g h) = 9.9 × 10⁻⁵ m.",
         "Get (b) from the ratio law h₂ = h₁ r₀₁/r₀₂ instead of substituting, and (c) from 2πr₀γcosθ = ρgπr₀²h solved for r₀."
       ],
-      "topicIds": ["capillarity-and-flow"],
-      "formulaIds": ["bio1-f-capillarity-and-flow-jurin"]
+      "topicIds": [
+        "capillarity-and-flow"
+      ],
+      "formulaIds": [
+        "bio1-f-capillarity-and-flow-jurin"
+      ],
+      "examIds": [
+        "ex-i03",
+        "ex-i04",
+        "ex-i11"
+      ]
     },
     {
       "id": "bio1-e-capillarity-and-flow-2",
@@ -119,8 +128,18 @@
         "For (c) solve Poiseuille for the diameter: d = (128 η l Q/(π Δp))^{1/4} = 1.19 × 10⁻⁴ m.",
         "Work in µm and mbar (1 mbar = 100 Pa, so Δp = 15 mbar) and convert back to SI at the end."
       ],
-      "topicIds": ["capillarity-and-flow"],
-      "formulaIds": ["bio1-f-capillarity-and-flow-poiseuille", "bio1-f-capillarity-and-flow-reynolds"]
+      "topicIds": [
+        "capillarity-and-flow"
+      ],
+      "formulaIds": [
+        "bio1-f-capillarity-and-flow-poiseuille",
+        "bio1-f-capillarity-and-flow-reynolds"
+      ],
+      "examIds": [
+        "ex-i03",
+        "ex-i04",
+        "ex-i11"
+      ]
     },
     {
       "id": "bio1-e-capillarity-and-flow-3",
@@ -192,8 +211,18 @@
         "Ask the diameter question instead of the speed: d = Re η/(ρ u) = 10 × 3.5 × 10⁻³/(1060 × 5.0 × 10⁻⁴) = 66 µm, so tubes wider than about 66 µm would start to form vortices at that speed.",
         "Obtain u from a flow rate rather than a given speed: u = Q/A with A = πd²/4."
       ],
-      "topicIds": ["capillarity-and-flow"],
-      "formulaIds": ["bio1-f-capillarity-and-flow-reynolds", "bio1-f-capillarity-and-flow-poiseuille"]
+      "topicIds": [
+        "capillarity-and-flow"
+      ],
+      "formulaIds": [
+        "bio1-f-capillarity-and-flow-reynolds",
+        "bio1-f-capillarity-and-flow-poiseuille"
+      ],
+      "examIds": [
+        "ex-i03",
+        "ex-i04",
+        "ex-i11"
+      ]
     },
     {
       "id": "bio1-e-capillarity-and-flow-4",
@@ -252,8 +281,17 @@
         "Scale from the bacterium: Re ∝ uL at fixed fluid, so Re_whale/Re_bact = (2/3×10⁻⁵) × (25/2×10⁻⁶) × (1000/1025) × (10⁻³/1.1×10⁻³) ≈ 7.8 × 10¹¹, giving Re_whale ≈ 6 × 10⁻⁵ × 7.8 × 10¹¹ ≈ 4.7 × 10⁷.",
         "Use seawater's higher density and viscosity together: both changes nearly cancel (ρ up 2.5%, η up 10%), so the whale's Re is essentially set by ρ u L / η ≈ 1000 × 2 × 25 / 10⁻³ ≈ 5 × 10⁷."
       ],
-      "topicIds": ["capillarity-and-flow"],
-      "formulaIds": ["bio1-f-capillarity-and-flow-reynolds"]
+      "topicIds": [
+        "capillarity-and-flow"
+      ],
+      "formulaIds": [
+        "bio1-f-capillarity-and-flow-reynolds"
+      ],
+      "examIds": [
+        "ex-i03",
+        "ex-i04",
+        "ex-i11"
+      ]
     }
   ]
 }

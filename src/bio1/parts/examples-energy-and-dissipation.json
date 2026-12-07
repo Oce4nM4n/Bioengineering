@@ -68,8 +68,17 @@
       "alternatives": [
         "Skip the capacitance altogether: E = Q^2 d/(2 A eps_r eps_0) = 3.46e-16 J in one line, the same value."
       ],
-      "topicIds": ["energy-and-dissipation"],
-      "formulaIds": ["bio1-f-energy-and-dissipation-capacitor-energy"]
+      "topicIds": [
+        "energy-and-dissipation"
+      ],
+      "formulaIds": [
+        "bio1-f-energy-and-dissipation-capacitor-energy"
+      ],
+      "examIds": [
+        "ex-i17",
+        "ex-i06",
+        "ex-i10"
+      ]
     },
     {
       "id": "bio1-e-energy-and-dissipation-2",
@@ -127,8 +136,17 @@
         "Skip dG and go straight to entropy: dS_universe = -dH/T + dS = (2803/310) - 0.259 = 8.78 kJ/(mol K), and then Q_diss = T dS_universe = 2723 kJ/mol.",
         "Use Q_diss = -dG directly, since at steady state every joule of free energy released must leave the cell as heat."
       ],
-      "topicIds": ["energy-and-dissipation"],
-      "formulaIds": ["bio1-f-energy-and-dissipation-entropy-production"]
+      "topicIds": [
+        "energy-and-dissipation"
+      ],
+      "formulaIds": [
+        "bio1-f-energy-and-dissipation-entropy-production"
+      ],
+      "examIds": [
+        "ex-i17",
+        "ex-i06",
+        "ex-i10"
+      ]
     },
     {
       "id": "bio1-e-energy-and-dissipation-3",
@@ -191,8 +209,17 @@
       "alternatives": [
         "Get the entropy export per mole from -dG/T and multiply by the molar rate: (8.77 kJ/(mol K))(5.55e-4 mol/s) = 4.87 W/K, the same as P/T."
       ],
-      "topicIds": ["energy-and-dissipation"],
-      "formulaIds": ["bio1-f-energy-and-dissipation-entropy-production"]
+      "topicIds": [
+        "energy-and-dissipation"
+      ],
+      "formulaIds": [
+        "bio1-f-energy-and-dissipation-entropy-production"
+      ],
+      "examIds": [
+        "ex-i17",
+        "ex-i06",
+        "ex-i10"
+      ]
     }
   ]
 }

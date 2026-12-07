@@ -60,8 +60,16 @@
       "alternatives": [
         "Enumerate the five possible gap positions by hand: left GCAT- against top GCATU scores 4x(+1)+1x(-1) = +3, while gap positions before G, between G-C, C-A and A-T score -5, -3, -1 and +1, so the maximum is again 3."
       ],
-      "topicIds": ["molecular-phylogenetics"],
-      "formulaIds": ["bio4-f-molecular-phylogenetics-needleman-wunsch"]
+      "topicIds": [
+        "molecular-phylogenetics"
+      ],
+      "formulaIds": [
+        "bio4-f-molecular-phylogenetics-needleman-wunsch"
+      ],
+      "examIds": [
+        "ex-i02",
+        "ex-i03"
+      ]
     },
     {
       "id": "bio4-e-molecular-phylogenetics-2",
@@ -117,8 +125,16 @@
       "alternatives": [
         "Plot % change against Myr: draw the line from the origin through (800 Myr, 32 %); the slope is 0.040 %/Myr, and reading 120 % off that line gives 3000 Myr."
       ],
-      "topicIds": ["molecular-phylogenetics"],
-      "formulaIds": ["bio4-f-molecular-phylogenetics-molecular-clock"]
+      "topicIds": [
+        "molecular-phylogenetics"
+      ],
+      "formulaIds": [
+        "bio4-f-molecular-phylogenetics-molecular-clock"
+      ],
+      "examIds": [
+        "ex-i02",
+        "ex-i03"
+      ]
     },
     {
       "id": "bio4-e-molecular-phylogenetics-3",
@@ -183,8 +199,16 @@
       "alternatives": [
         "Apply the four-point condition to the quartet (B1,B2,B3,A1): S1 = d(B1,B2)+d(B3,A1) = 37 %, S2 = d(B1,B3)+d(B2,A1) = 43 %, S3 = d(B1,A1)+d(B2,B3) = 43 %. The two largest sums are equal, so the quartet is split {B1,B2}|{B3,A1}, confirming B1 and B2 as sisters independently of the outgroup choice."
       ],
-      "topicIds": ["molecular-phylogenetics"],
-      "formulaIds": ["bio4-f-molecular-phylogenetics-molecular-clock"]
+      "topicIds": [
+        "molecular-phylogenetics"
+      ],
+      "formulaIds": [
+        "bio4-f-molecular-phylogenetics-molecular-clock"
+      ],
+      "examIds": [
+        "ex-i02",
+        "ex-i03"
+      ]
     }
   ]
 }
