@@ -36,6 +36,18 @@
         inputs: { f13: 0.0130, f12: 0.9870 },
         target: 'delta13C',
         note: 'R = 1.30/98.70 = 0.01317; delta-13C = (0.01317/0.0112372 − 1) × 1000 ≈ +172 per mil: 13C-enriched, evidence that 12C was preferentially consumed.'
+      },
+      {
+        title: '13C atom count from isotope ratio and 12C count',
+        inputs: { R: 0.01317, N12: 9870 },
+        target: 'N13',
+        note: 'N13 = R × N12 = 0.01317 × 9870 ≈ 130 atoms of 13C.'
+      },
+      {
+        title: '12C atom count from isotope ratio and 13C count',
+        inputs: { R: 0.01317, N13: 130 },
+        target: 'N12',
+        note: 'N12 = N13 / R = 130 / 0.01317 ≈ 9870 atoms of 12C.'
       }
     ],
     notes:
