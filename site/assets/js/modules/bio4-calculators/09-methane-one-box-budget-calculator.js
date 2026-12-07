@@ -7,7 +7,7 @@
     id: 'methane-one-box-budget-calculator',
     name: 'Methane one-box budget',
     topic: 'Biogeochemical cycles',
-    topicIds: ['cycles'],
+    topicIds: ['agriculture-and-planetary-cycles'],
     description:
       'One-box model for atmospheric methane: dC/dt = E − C/τ, steady state C_ss = E·τ, and time evolution C(t) = C_ss + (C_0 − C_ss)·exp(−t/τ). Solves for emissions, lifetime, steady-state concentration, or concentration at a given time.',
     variables: {

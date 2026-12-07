@@ -120,7 +120,7 @@
         "Get (c) as a rate directly: 2,400 nt per minute divided by 4,954 nt per transcript = 0.484 transcripts per minute, instead of taking the reciprocal of the time."
       ],
       "topicIds": ["gene-regulation"],
-      "formulaIds": ["bio2-f-gene-regulation-lac-operon-and-gate"]
+      "formulaIds": ["bio2-f-gene-regulation-transcript-length"]
     },
     {
       "id": "bio2-e-gene-regulation-3",
@@ -181,7 +181,7 @@
         "Per-mRNA bookkeeping: one mRNA gives 8 TF proteins occupying 48 promoters, then 500 mRNA x 48 promoters = 24,000."
       ],
       "topicIds": ["gene-regulation"],
-      "formulaIds": []
+      "formulaIds": ["bio2-f-gene-regulation-regulon-amplification"]
     }
   ]
 }

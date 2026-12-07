@@ -7,7 +7,7 @@
     id: 'folding-free-energy-shift-calculator',
     name: 'Folding free-energy shift',
     topic: 'Protein folding and stability',
-    topicIds: ['protein-folding'],
+    topicIds: ['laboratory-evolution'],
     description:
       'Computes the folding free energy of a mutant, ΔG_mut = ΔG_parent + ΔG_f, where ΔG_f is the change in folding free energy caused by the mutation. Solves for mutant, parent, or shift free energy.',
     variables: {

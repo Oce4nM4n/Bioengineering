@@ -107,7 +107,10 @@
       "bio5-e-microbial-metabolism-2",
       "bio5-e-microbial-metabolism-3"
     ],
-    "calculatorIds": [],
+    "calculatorIds": [
+      "redox-free-energy-calculator",
+      "methanisation-stoichiometry-calculator"
+    ],
     "simIds": [
       "sim-methane-budget"
     ],
@@ -150,7 +153,10 @@
       "bio5-e-carbon-and-climate-2",
       "bio5-e-carbon-and-climate-3"
     ],
-    "calculatorIds": [],
+    "calculatorIds": [
+      "ocean-acidification-calculator",
+      "methanisation-stoichiometry-calculator"
+    ],
     "simIds": [
       "sim-methane-budget"
     ],
@@ -193,7 +199,9 @@
       "bio5-e-microbial-planet-2",
       "bio5-e-microbial-planet-3"
     ],
-    "calculatorIds": [],
+    "calculatorIds": [
+      "shannon-diversity-calculator"
+    ],
     "simIds": [
       "sim-community-diversity"
     ],
@@ -235,7 +243,9 @@
       "bio5-e-omics-and-microbiomes-2",
       "bio5-e-omics-and-microbiomes-3"
     ],
-    "calculatorIds": [],
+    "calculatorIds": [
+      "average-gene-length-calculator"
+    ],
     "simIds": [
       "sim-community-diversity"
     ],
@@ -283,7 +293,10 @@
       "bio5-e-biofilms-2",
       "bio5-e-biofilms-3"
     ],
-    "calculatorIds": [],
+    "calculatorIds": [
+      "biofilms-log-reduction-calculator",
+      "biofilms-diffusion-time-calculator"
+    ],
     "simIds": [
       "sim-biofilm-limits"
     ],
@@ -372,7 +385,10 @@
       "bio5-e-antibiotics-and-resistance-2",
       "bio5-e-antibiotics-and-resistance-3"
     ],
-    "calculatorIds": [],
+    "calculatorIds": [
+      "antibiotics-log-reduction-calculator",
+      "selection-on-resistance-calculator"
+    ],
     "simIds": [
       "sim-resistance-kill"
     ],

@@ -24,9 +24,9 @@
     examples: [
       {
         title: 'Concentration ratio from pH change',
-        inputs: { H_1: 1, pH_1: 8.2, pH_2: 8.0 },
+        inputs: { H_1: 6.31e-9, pH_1: 8.2, pH_2: 8.0 },
         target: 'H_2',
-        note: 'With [H⁺]₁ = 1: [H⁺]₂/[H⁺]₁ = 10^(8.2−8.0) = 10^0.2 ≈ 1.58; [H⁺] increased 1.58× for a 0.2 pH drop.'
+        note: 'With [H⁺]₁ = 10^(−8.2) ≈ 6.31×10⁻⁹ mol/L: [H⁺]₂/[H⁺]₁ = 10^(8.2−8.0) = 10^0.2 ≈ 1.58; [H⁺]₂ ≈ 9.97×10⁻⁹ mol/L, a 1.58× increase for a 0.2 pH drop.'
       }
     ],
     notes:
