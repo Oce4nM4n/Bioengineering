@@ -67,6 +67,20 @@
       '<tr><td>M</td><td>131.19</td><td>F</td><td>147.18</td><td>P</td><td>97.12</td><td>S</td><td>87.08</td></tr>' +
       '<tr><td>T</td><td>101.11</td><td>W</td><td>186.21</td><td>Y</td><td>163.18</td><td>V</td><td>99.13</td></tr>' +
       '</tbody></table>' +
+      '<p><strong>Amino-acid charge by pH (side-chain contribution to <em>z</em>).</strong> Use this to pick the charge state for the m/z calculation. At acidic pH basic side chains are protonated (+1) and acidic ones are neutral (0); at neutral pH the reverse; at high pH even K and Y start losing their charge.</p>' +
+      '<table><thead><tr><th>AA</th><th>Side chain</th><th>Acidic pH</th><th>Neutral pH</th><th>Basic pH</th><th>AA</th><th>Side chain</th><th>Acidic pH</th><th>Neutral pH</th><th>Basic pH</th></tr></thead><tbody>' +
+      '<tr><td>A</td><td>nonpolar</td><td>0</td><td>0</td><td>0</td><td>L</td><td>nonpolar</td><td>0</td><td>0</td><td>0</td></tr>' +
+      '<tr><td>R</td><td>basic (+)</td><td>+1</td><td>+1</td><td>+1</td><td>K</td><td>basic (+)</td><td>+1</td><td>+1</td><td>~0</td></tr>' +
+      '<tr><td>N</td><td>polar</td><td>0</td><td>0</td><td>0</td><td>M</td><td>nonpolar</td><td>0</td><td>0</td><td>0</td></tr>' +
+      '<tr><td>D</td><td>acidic (−)</td><td>0</td><td>−1</td><td>−1</td><td>F</td><td>nonpolar</td><td>0</td><td>0</td><td>0</td></tr>' +
+      '<tr><td>C</td><td>polar</td><td>0</td><td>0</td><td>−1</td><td>P</td><td>nonpolar</td><td>0</td><td>0</td><td>0</td></tr>' +
+      '<tr><td>Q</td><td>polar</td><td>0</td><td>0</td><td>0</td><td>S</td><td>polar</td><td>0</td><td>0</td><td>0</td></tr>' +
+      '<tr><td>E</td><td>acidic (−)</td><td>0</td><td>−1</td><td>−1</td><td>T</td><td>polar</td><td>0</td><td>0</td><td>0</td></tr>' +
+      '<tr><td>G</td><td>—</td><td>0</td><td>0</td><td>0</td><td>W</td><td>nonpolar</td><td>0</td><td>0</td><td>0</td></tr>' +
+      '<tr><td>H</td><td>basic (+)</td><td>+1</td><td>~0</td><td>0</td><td>Y</td><td>polar</td><td>0</td><td>0</td><td>~−1</td></tr>' +
+      '<tr><td>I</td><td>nonpolar</td><td>0</td><td>0</td><td>0</td><td>V</td><td>nonpolar</td><td>0</td><td>0</td><td>0</td></tr>' +
+      '</tbody></table>' +
+      '<p><strong>Termini.</strong> Add the free termini on top: N-terminus is <strong>+1</strong> at acidic and neutral pH, <strong>0</strong> at basic pH; C-terminus is <strong>0</strong> at acidic pH, <strong>−1</strong> at neutral and basic pH. Example EKQ at acidic pH: N(+1) + E(0) + K(+1) + Q(0) + C-term(0) = +2, matching the [M+2H]²⁺ assumption in the worked example.</p>' +
       '<p><strong>Charge state.</strong> In ESI at acidic pH, basic side chains (K, R, H) and the N-terminus are protonated. A peptide with no basic group (e.g. EQQ) stays mostly 1+; one with K or R readily forms 2+ or 3+. The charge is set by the spray solution pH, not by the mass itself.</p>' +
       '<p><strong>Caveats.</strong> These are average masses; instruments record monoisotopic masses and resolve isotopologues ~1.003 Da apart. Adducts such as [M+H+Na]⁺ shift the peak. A neutral peptide (z = 0) is invisible in ESI.</p>'
   });
