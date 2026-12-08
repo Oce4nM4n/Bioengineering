@@ -1,0 +1,166 @@
+/* units.css — unit converter and reference tables for the units page. */
+
+/* ------------------------------------------------------------------ *
+ * Converter widget
+ * ------------------------------------------------------------------ */
+
+.unit-converter {
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-5) var(--sp-5);
+  margin-bottom: var(--sp-6);
+  display: grid;
+  gap: var(--sp-3);
+  max-width: 720px;
+}
+
+.unit-converter .converter-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+
+.unit-converter label.converter-label {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.unit-converter .converter-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+
+.unit-converter input[type="number"] {
+  flex: 1 1 160px;
+  min-width: 120px;
+}
+
+.unit-converter select {
+  flex: 1 1 180px;
+  min-width: 150px;
+}
+
+.unit-converter .converter-arrow {
+  font-size: var(--fs-lg);
+  color: var(--accent-strong);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.unit-converter output {
+  flex: 1 1 160px;
+  min-width: 120px;
+  background: var(--bg-sunken);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.55rem 0.75rem;
+  font-size: var(--fs-md);
+  font-family: var(--font-mono);
+  color: var(--text-strong);
+  text-align: right;
+}
+
+.unit-converter .btn-swap {
+  background: var(--bg-sunken);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.55rem 0.9rem;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.unit-converter .btn-swap:hover { background: var(--accent-soft); color: var(--accent-strong); border-color: var(--accent-border); }
+
+.unit-converter .converter-note {
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+  margin: 0;
+  grid-column: 1 / -1;
+}
+
+/* ------------------------------------------------------------------ *
+ * Reference tables
+ * ------------------------------------------------------------------ */
+
+.units-reference { margin-bottom: var(--sp-7); }
+.si-prefixes { margin-bottom: var(--sp-6); }
+
+.units-reference h2, .si-prefixes h2 {
+  font-size: var(--fs-md);
+  margin-bottom: var(--sp-2);
+  color: var(--text-muted);
+}
+
+.units-reference table, .si-prefixes table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+
+.units-reference th, .units-reference td,
+.si-prefixes th, .si-prefixes td {
+  text-align: left;
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.units-reference th, .si-prefixes th {
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+.units-reference tr:last-child td,
+.si-prefixes tr:last-child td { border-bottom: none; }
+
+.units-reference .dim-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-6);
+}
+
+.units-reference .dim-group-title {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--accent-strong);
+  padding-top: var(--sp-2);
+}
+
+.units-reference .dim-subdued { color: var(--text-faint); font-style: italic; }
+
+.units-reference .unit-sym {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--text-strong);
+}
+
+.units-reference .unit-factor {
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+.units-reference .unit-prefix {
+  color: var(--accent-strong);
+  font-size: var(--fs-xs);
+}
+
+.si-prefixes table tr td:first-child { font-family: var(--font-mono); font-weight: 600; }
+.si-prefixes table tr td:nth-child(2) { font-family: var(--font-mono); }
+.si-prefixes table tr td:last-child { font-family: var(--font-mono); color: var(--text-muted); }
+
+@media (max-width: 640px) {
+  .unit-converter { padding: var(--sp-3) var(--sp-4); }
+  .unit-converter .converter-row { flex-direction: column; align-items: stretch; }
+  .unit-converter input[type="number"],
+  .unit-converter select,
+  .unit-converter output { width: 100%; }
+  .unit-converter .converter-arrow { align-self: center; }
+}

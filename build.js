@@ -1920,6 +1920,15 @@ function buildSearchIndex() {
     }
   }
 
+  /* ---- Units & conversions page (course-wide) ---- */
+  records.push({
+    k: 'module', m: 'units', c: 'Units & conversions',
+    t: 'Units & conversions',
+    x: 'unit converter milli micro nano kilo mega giga length mass time energy pressure molarity temperature scale prefix SI base unit conversion',
+    p: 'medium',
+    u: 'units/units.html'
+  });
+
   return { modules: moduleList, records };
 }
 
@@ -2138,6 +2147,14 @@ function buildLandingPage() {
     <p class="module-sub">Biomolecule classes, protein folding and energy landscape, IDPs, misfolding and aggregation, allostery, enzymes, directed evolution, antibodies, nanobodies, phage display, proteomics, self-assembly, sustainable proteins. 173 key terms.</p>
     <a class="btn btn-primary" href="studoku/bio3-notes.html">Open BIO3 notes →</a>
   </div>
+  <div class="card">
+    <div class="card-head">
+      <span class="module-code">UNIT</span>
+      <h3>Units &amp; conversions</h3>
+    </div>
+    <p class="module-sub">Live unit converter and full unit reference for every dimension used across the platform — length, mass, time, energy, pressure, molarity, temperature and more — with all SI scale prefixes (milli, micro, nano, kilo, mega, …).</p>
+    <a class="btn btn-primary" href="units/units.html">Open units &amp; conversions →</a>
+  </div>
 </div>
 
 ${course.howToUse ? `
@@ -2196,6 +2213,180 @@ ${course.notes ? `
 }
 
 /* ------------------------------------------------------------------ *
+ * Units & conversions page (course-wide)
+ * ------------------------------------------------------------------ */
+
+function buildUnitsPage() {
+  /* Group all units by dimension, sorted by factor. */
+  var byDim = {};
+  var unitMap = UNITS.UNITS;
+  Object.keys(unitMap).forEach(function (key) {
+    var info = unitMap[key];
+    var dim = info.dim;
+    if (!byDim[dim]) byDim[dim] = [];
+    byDim[dim].push({
+      key: key,
+      factor: info.factor,
+      offset: info.offset || 0
+    });
+  });
+
+  var DIM_LABELS = {
+    length: 'Length', area: 'Area', volume: 'Volume', mass: 'Mass',
+    time: 'Time', energy: 'Energy', molar_energy: 'Molar energy',
+    velocity: 'Velocity', density: 'Density', pressure: 'Pressure',
+    amount: 'Amount of substance', molarity: 'Molarity',
+    diffusivity: 'Diffusion coefficient', viscosity: 'Viscosity',
+    gas_constant: 'Gas constant', charge: 'Electric charge',
+    voltage: 'Voltage', capacitance: 'Capacitance', force: 'Force',
+    power: 'Power', conductance: 'Conductance', molar_mass: 'Molar mass',
+    surface_tension: 'Surface tension', number_density: 'Number density',
+    flow_rate: 'Flow rate', frequency: 'Frequency', data: 'Data',
+    count: 'Count', temperature: 'Temperature', dimensionless: 'Dimensionless / ratio'
+  };
+
+  var PREFIX_NAME = {
+    1e24: 'yotta', 1e21: 'zetta', 1e18: 'exa', 1e15: 'peta',
+    1e12: 'tera', 1e9: 'giga', 1e6: 'mega', 1e3: 'kilo',
+    1e2: 'hecto', 1e1: 'deca', 1: 'base',
+    1e-1: 'deci', 1e-2: 'centi', 1e-3: 'milli', 1e-6: 'micro',
+    1e-9: 'nano', 1e-12: 'pico', 1e-15: 'femto', 1e-18: 'atto'
+  };
+
+  function prefixName(factor) { return PREFIX_NAME[factor] || ''; }
+
+  function formatFactor(f) {
+    if (f === 1) return '1';
+    var e = f.toExponential(2);
+    return e.replace(/e(\+?0*)/, '×10⁺').replace(/e(-?)(\d+)/, function (_, neg, n) {
+      var exp = (neg ? '⁻' : '⁺') + n.split('').map(function (c) {
+        return { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' }[c] || c;
+      }).join('');
+      return '×10' + exp;
+    });
+  }
+
+  var dimOrder = Object.keys(byDim).sort(function (a, b) {
+    var la = DIM_LABELS[a] || a, lb = DIM_LABELS[b] || b;
+    return la < lb ? -1 : la > lb ? 1 : 0;
+  });
+
+  var refHtml = dimOrder.map(function (dim) {
+    var units = byDim[dim].slice().sort(function (a, b) { return a.factor - b.factor; });
+    var rows = units.map(function (u) {
+      var pre = prefixName(u.factor);
+      var preHtml = pre && pre !== 'base' ? '<span class="unit-prefix">' + esc(pre) + '</span>' : '<span class="unit-prefix muted">base</span>';
+      var off = u.offset ? ' · offset ' + esc(String(u.offset)) : '';
+      return '<tr>' +
+        '<td class="unit-sym">' + esc(u.key) + '</td>' +
+        '<td>' + esc(prefixName(u.factor) === '' ? u.key : u.key) + off + '</td>' +
+        '<td class="unit-prefix">' + esc(pre || '—') + '</td>' +
+        '<td class="unit-factor">' + formatFactor(u.factor) + '</td>' +
+        '</tr>';
+    }).join('');
+    return '<div class="dim-group">' +
+      '<div class="dim-group-title">' + esc(DIM_LABELS[dim] || dim) + '</div>' +
+      '<table><thead><tr><th>Symbol</th><th>Unit</th><th>Scale</th><th>× base unit</th></tr></thead><tbody>' +
+      rows +
+      '</tbody></table></div>';
+  }).join('');
+
+  /* SI scale prefix reference. */
+  var prefixList = [
+    ['yotta', 'Y', 1e24], ['zetta', 'Z', 1e21], ['exa', 'E', 1e18], ['peta', 'P', 1e15],
+    ['tera', 'T', 1e12], ['giga', 'G', 1e9], ['mega', 'M', 1e6], ['kilo', 'k', 1e3],
+    ['hecto', 'h', 1e2], ['deca', 'da', 1e1], ['base', '', 1],
+    ['deci', 'd', 1e-1], ['centi', 'c', 1e-2], ['milli', 'm', 1e-3], ['micro', 'µ', 1e-6],
+    ['nano', 'n', 1e-9], ['pico', 'p', 1e-12], ['femto', 'f', 1e-15], ['atto', 'a', 1e-18]
+  ];
+  var prefixHtml = prefixList.map(function (p) {
+    return '<tr><td>' + esc(p[0]) + '</td><td class="unit-sym">' + esc(p[1]) + '</td><td class="unit-factor">' + formatFactor(p[2]) + '</td></tr>';
+  }).join('');
+
+  var body = `
+<div class="page-head">
+  <div class="eyebrow">27020 · Reference</div>
+  <h1>Units &amp; conversions</h1>
+  <p class="lede">Every unit used across the platform, grouped by dimension, with a live converter that lets you switch between any scale — milli, micro, nano, kilo, mega and every other metric/SI prefix. Pick an input unit and an output unit; each carries its own scale modifier, and the conversion happens as you type.</p>
+</div>
+
+<div class="unit-converter">
+  <div class="converter-head">
+    <label class="converter-label" for="conv-dimension">Dimension</label>
+    <select id="conv-dimension"></select>
+  </div>
+  <div class="converter-row">
+    <input type="number" id="conv-input" step="any" placeholder="Value">
+    <select id="conv-from-unit"></select>
+    <span class="converter-arrow">→</span>
+    <select id="conv-to-unit"></select>
+    <button class="btn-swap" id="conv-swap" title="Swap input and output">⇄</button>
+    <output id="conv-result">—</output>
+  </div>
+  <p class="converter-note">Each unit option shows its SI scale prefix (kilo, milli, micro, …) and its factor relative to the dimension's base unit. Temperature conversions (°C, °F, K) account for the offset.</p>
+</div>
+
+<div class="units-reference">
+  <h2>All units by dimension</h2>
+  <p class="small muted">Complete unit registry. Click any dimension's units to see every scale variant available in the converter.</p>
+  ${refHtml}
+</div>
+
+<div class="si-prefixes">
+  <h2>SI scale prefixes</h2>
+  <p class="small muted">The standard metric prefixes used throughout the unit registry. Combine any prefix with a base unit (m, g, s, J, Pa, …) to get the scaled unit.</p>
+  <table>
+    <thead><tr><th>Prefix</th><th>Symbol</th><th>Factor</th></tr></thead>
+    <tbody>${prefixHtml}</tbody>
+  </table>
+</div>
+`;
+
+  return {
+    file: 'units.html',
+    html: `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Units &amp; conversions — 27020 Bioengineering</title>
+<meta name="description" content="Unit reference and live converter for all units used across the 27020 platform, grouped by dimension with SI scale prefixes.">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/search.css">
+<link rel="stylesheet" href="../assets/css/units.css">
+</head>
+<body data-search-page="../search.html">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app" style="grid-template-columns:1fr">
+  <div class="main">
+    <header class="topbar">
+      <div class="crumbs"><a href="../index.html">Course</a><span class="sep">/</span><span class="current">Units &amp; conversions</span></div>
+      <div class="topbar-spacer"></div>
+      <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme">☾</button>
+    </header>
+    <main class="content" id="main">
+      ${body}
+    </main>
+    <footer class="footer">
+      <span>27020 Bioengineering · interactive study platform</span>
+      <span>Built from the official lecture slides, exercise sheets and exam-question lists.</span>
+    </footer>
+  </div>
+</div>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/js/units.js"></script>
+<script src="../assets/js/units-converter.js"></script>
+<script src="../assets/js/nav.js"></script>
+<script src="../assets/js/search.js"></script>
+</body>
+</html>`
+  };
+}
+
+/* ------------------------------------------------------------------ *
  * Build
  * ------------------------------------------------------------------ */
 
@@ -2205,7 +2396,7 @@ function build() {
 
   /* css */
   mkdirp(path.join(ASSETS, 'css'));
-  for (const f of ['tokens.css', 'base.css', 'components.css', 'search.css']) {
+  for (const f of ['tokens.css', 'base.css', 'components.css', 'search.css', 'units.css']) {
     fs.copyFileSync(path.join(SHARED, 'css', f), path.join(ASSETS, 'css', f));
   }
 
@@ -2258,6 +2449,12 @@ function build() {
     const page = renderStudokuPage(studokuId, studoku);
     fs.writeFileSync(path.join(studokuDir, page.file), page.html);
   }
+
+  /* Units & conversions page (course-wide) */
+  const unitsDir = path.join(SITE, 'units');
+  mkdirp(unitsDir);
+  const unitsPage = buildUnitsPage();
+  fs.writeFileSync(path.join(unitsDir, unitsPage.file), unitsPage.html);
 
   /* landing page */
   fs.writeFileSync(path.join(SITE, 'index.html'), buildLandingPage());
