@@ -401,7 +401,8 @@
     ],
     "calculatorIds": [
       "bio1-capillary-rise",
-      "bio1-poiseuille-flow"
+      "bio1-poiseuille-flow",
+      "bio1-reynolds-number"
     ],
     "simIds": [
       "bio1-flow-regimes"

@@ -240,6 +240,8 @@
     /* flow rate — base m^3/s */
     'm³/s': { dim: 'flow_rate', factor: 1 },
     'mL/s': { dim: 'flow_rate', factor: 1e-6 },
+    'µL/s': { dim: 'flow_rate', factor: 1e-9 },
+    'uL/s': { dim: 'flow_rate', factor: 1e-9 },
     'L/min': { dim: 'flow_rate', factor: 1e-3 / 60 },
     'L/s': { dim: 'flow_rate', factor: 1e-3 },
     'L/h': { dim: 'flow_rate', factor: 1e-3 / 3600 },
