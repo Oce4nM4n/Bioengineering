@@ -364,37 +364,56 @@
     /* --- input fields --- */
     var inputsWrap = el('div', 'calc-inputs');
     var fields = {};
-    spec._compiled.vars.forEach(function (v) {
-      if (v === select.value) return;
-      var meta = spec.variables[v] || {};
-      var field = el('div', 'calc-field');
-      var lab = el('label', 'calc-field-label');
-      lab.appendChild(el('span', 'calc-sym', meta.symbol || v));
-      lab.appendChild(document.createTextNode(' ' + (meta.label || v)));
-      field.appendChild(lab);
-      var row = el('div', 'calc-field-row');
-      var input = el('input', 'calc-input');
-      input.type = 'text';
-      input.inputMode = 'decimal';
-      input.autocomplete = 'off';
-      input.setAttribute('data-var', v);
-      if (spec.constants[v] != null) {
-        input.value = showValue(spec.constants[v], meta);
-        input.readOnly = true;
-        input.classList.add('is-constant');
-      }
-      row.appendChild(input);
-      var unit = el('span', 'calc-unit', meta.display || meta.unit || '');
-      row.appendChild(unit);
-      field.appendChild(row);
-      if (meta.desc) field.appendChild(el('p', 'calc-field-desc', meta.desc));
-      var err = el('p', 'calc-error');
-      err.hidden = true;
-      field.appendChild(err);
-      inputsWrap.appendChild(field);
-      fields[v] = { wrap: field, input: input, err: err, unit: unit, meta: meta };
-    });
     body.appendChild(inputsWrap);
+
+    var timer = null;
+
+    /**
+     * (Re)build the editable input fields: one per variable except the current
+     * "Solve for" target, which is removed from the inputs and becomes the
+     * result instead.  Called at initial render and again whenever the target
+     * changes, so the field set always follows the selected target.
+     */
+    function renderFields(targetVar) {
+      inputsWrap.innerHTML = '';
+      fields = {};
+      spec._compiled.vars.forEach(function (v) {
+        if (v === targetVar) return;
+        var meta = spec.variables[v] || {};
+        var field = el('div', 'calc-field');
+        var lab = el('label', 'calc-field-label');
+        lab.appendChild(el('span', 'calc-sym', meta.symbol || v));
+        lab.appendChild(document.createTextNode(' ' + (meta.label || v)));
+        field.appendChild(lab);
+        var row = el('div', 'calc-field-row');
+        var input = el('input', 'calc-input');
+        input.type = 'text';
+        input.inputMode = 'decimal';
+        input.autocomplete = 'off';
+        input.setAttribute('data-var', v);
+        if (spec.constants[v] != null) {
+          input.value = showValue(spec.constants[v], meta);
+          input.readOnly = true;
+          input.classList.add('is-constant');
+        }
+        row.appendChild(input);
+        var unit = el('span', 'calc-unit', meta.display || meta.unit || '');
+        row.appendChild(unit);
+        field.appendChild(row);
+        if (meta.desc) field.appendChild(el('p', 'calc-field-desc', meta.desc));
+        var err = el('p', 'calc-error');
+        err.hidden = true;
+        field.appendChild(err);
+        inputsWrap.appendChild(field);
+        fields[v] = { wrap: field, input: input, err: err, unit: unit, meta: meta };
+        input.addEventListener('input', function () {
+          clearTimeout(timer);
+          timer = setTimeout(update, 180);
+        });
+      });
+    }
+
+    renderFields(select.value);
 
     /* --- action buttons --- */
     var actions = el('div', 'calc-actions');
@@ -417,11 +436,14 @@
         if (selEx.value === '') return;
         var ex = spec.examples[parseInt(selEx.value, 10)];
         if (!ex) return;
+        if (ex.target && spec._compiled.vars.indexOf(ex.target) >= 0) {
+          select.value = ex.target;
+          renderFields(select.value);
+        }
         Object.keys(fields).forEach(function (v) {
           if (!ex.inputs || ex.inputs[v] == null) { fields[v].input.value = ''; return; }
           fields[v].input.value = showValue(ex.inputs[v], fields[v].meta);
         });
-        if (ex.target && spec._compiled.vars.indexOf(ex.target) >= 0) select.value = ex.target;
         selEx.value = '';
         update();
       });
@@ -566,14 +588,10 @@
       }
     }
 
-    var timer = null;
-    Object.keys(fields).forEach(function (v) {
-      fields[v].input.addEventListener('input', function () {
-        clearTimeout(timer);
-        timer = setTimeout(update, 180);
-      });
+    select.addEventListener('change', function () {
+      renderFields(select.value);
+      update();
     });
-    select.addEventListener('change', update);
     btnCalc.addEventListener('click', update);
     btnReset.addEventListener('click', function () {
       Object.keys(fields).forEach(function (v) {
