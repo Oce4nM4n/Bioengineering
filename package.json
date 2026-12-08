@@ -18,7 +18,9 @@
     "report": "node scripts/project-report.js",
     "test:results": "node scripts/test-results.js",
     "formula-reference": "node scripts/formula-reference.js",
-    "docs": "npm run knowledge-map && npm run manifest && npm run report && npm run formula-reference",
+    "worked-examples": "node scripts/worked-examples-reference.js",
+    "practice-questions": "node scripts/practice-questions-reference.js",
+    "docs": "npm run knowledge-map && npm run manifest && npm run report && npm run formula-reference && npm run worked-examples && npm run practice-questions",
     "check": "npm run validate && npm run audit && npm run check:content && npm run check:numbers && npm run build && npm test"
   },
   "keywords": [
