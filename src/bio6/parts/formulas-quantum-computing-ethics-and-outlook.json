@@ -28,6 +28,14 @@
         {"for": "f_{2}", "latex": "f_{2} = 1 - \\varepsilon", "note": "Turn an error rate into the fidelity printed in the platform table."},
         {"for": "T_{\\text{gate}}", "latex": "T_{\\text{gate}} \\approx \\frac{T_{\\text{coherence}}}{N_{\\text{gates}}}", "note": "Gate time needed to fit N_gates operations inside one coherence window."}
       ],
+      "derivedFrom": [
+        {"name": "Independent Bernoulli gate errors", "latex": "P_{\\text{circuit}} = (1-\\varepsilon)^D", "note": "Probability all D two-qubit gates succeed, assuming each fails independently with probability ε."},
+        {"name": "Exponential approximation", "latex": "(1-\\varepsilon)^D \\approx e^{-\\varepsilon D}", "note": "Valid for small εD (roughly εD ≤ 0.1); shows success probability decays exponentially with depth."}
+      ],
+      "alternativeForms": [
+        {"for": "fidelity from error rate", "latex": "f_2 = 1 - \\varepsilon", "note": "Turn an error rate into the two-qubit gate fidelity printed in a platform table."},
+        {"for": "expected successful runs", "latex": "N_{\\text{success}} = N_{\\text{runs}} P_{\\text{circuit}}", "note": "Number of error-free circuit runs expected out of N_runs total shots."}
+      ],
       "assumptions": [
         "Gate errors are independent, so the per-gate factor (1-ε) can be raised to the depth D.",
         "The exponential form e^(-εD) is accurate only for small εD (roughly εD ≤ 0.1); otherwise use (1-ε)^D.",
@@ -79,6 +87,14 @@
         {"for": "\\lvert\\beta\\rvert", "latex": "\\lvert\\beta\\rvert = \\sqrt{1 - \\lvert\\alpha\\rvert^{2}}", "note": "Second amplitude from normalisation when only one is given."},
         {"for": "P(1)", "latex": "P(1) = 1 - P(0) = 1 - \\lvert\\alpha\\rvert^{2}", "note": "Complement form; the two probabilities must sum to 1."},
         {"for": "\\lvert\\alpha\\rvert", "latex": "\\lvert\\alpha\\rvert = \\sqrt{P(0)}", "note": "Amplitude magnitude from the observed frequency of 0s."}
+      ],
+      "derivedFrom": [
+        {"name": "Born rule", "latex": "P(k) = |\\langle k | \\psi \\rangle|^2", "note": "The probability of outcome k equals the squared magnitude of its amplitude; here P(0) = |α|² and P(1) = |β|²."},
+        {"name": "Normalisation of a state vector", "latex": "\\langle \\psi | \\psi \\rangle = |\\alpha|^2 + |\\beta|^2 = 1", "note": "The total probability over all outcomes must be 1, fixing the pair of amplitudes up to a phase."}
+      ],
+      "alternativeForms": [
+        {"for": "global phase invariance", "latex": "|\\psi\\rangle = e^{i\\phi}(\\alpha|0\\rangle + \\beta|1\\rangle) \\equiv \\alpha|0\\rangle + \\beta|1\\rangle", "note": "A common phase e^{i\\phi} on all amplitudes does not change measurement probabilities and is physically irrelevant."},
+        {"for": "Bloch-sphere angles", "latex": "|\\psi\\rangle = \\cos(\\theta/2)|0\\rangle + e^{i\\phi}\\sin(\\theta/2)|1\\rangle", "note": "P(0) = cos²(θ/2), P(1) = sin²(θ/2); the relative phase φ does not affect computational-basis probabilities."}
       ],
       "assumptions": [
         "The qubit is a pure two-level system spanning only the basis states |0⟩ and |1⟩.",

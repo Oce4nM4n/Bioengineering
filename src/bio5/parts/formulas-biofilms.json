@@ -17,6 +17,14 @@
         {"for": "L", "latex": "L \\sim \\sqrt{Dt}", "note": "Depth reached in time t - the random-walk diffusion distance (square root of the mean-square displacement)."},
         {"for": "D", "latex": "D \\sim \\frac{L^{2}}{t}", "note": "Effective diffusivity back-calculated from the time needed to reach a known depth."}
       ],
+      "derivedFrom": [
+        {"name":"Einstein diffusion relation","latex":"\\langle x^2 \\rangle = 2 D t \\Rightarrow t \\sim L^2/D","note":"A random walker's mean-square displacement grows linearly with time, so crossing time scales quadratically with distance."},
+        {"name":"Fick's laws of diffusion","latex":"J = -D\\, d[C]/dx","note":"Diffusive flux is driven by the concentration gradient; with no convection, diffusion sets the interior supply rate."}
+      ],
+      "alternativeForms": [
+        {"for":"penetration depth","latex":"L_p(t) \\sim \\sqrt{2 D t}","note":"Depth reached by the solute in time t (1D random-walk penetration depth)."},
+        {"for":"time ratio for two layers","latex":"t_2/t_1 = (L_2/L_1)^2","note":"Comparing two thicknesses: halving L quarters the diffusion time."}
+      ],
       "assumptions": [
         "Diffusion is the only transport inside the biofilm (no convection or pumping).",
         "The layer has uniform thickness and transport is essentially one-dimensional.",
@@ -59,6 +67,14 @@
       "rearrangements": [
         {"for": "N_t", "latex": "N_t = N_0 \\cdot 10^{-\\Delta}", "note": "Survivors left after a measured log reduction."},
         {"for": "N_0", "latex": "N_0 = N_t \\cdot 10^{\\Delta}", "note": "Back-calculate the starting count from a measured final count and a known reduction."}
+      ],
+      "derivedFrom": [
+        {"name":"Common-logarithm identity","latex":"\\log_{10}(a/b) = \\log_{10} a - \\log_{10} b","note":"The log reduction is the difference of two base-10 log counts, which is why plate readings on a log10 axis subtract directly."},
+        {"name":"First-order kill on a log scale","latex":"N(t) = N_0 10^{-\\Delta} \\Leftrightarrow \\Delta = \\log_{10}(N_0/N_t)","note":"A constant kill rate gives a straight-line decline of log10 CFU with time."}
+      ],
+      "alternativeForms": [
+        {"for":"fold reduction","latex":"N_0/N_t = 10^{\\Delta}","note":"The fold reduction is ten to the power of the measured log reduction."},
+        {"for":"surviving fraction","latex":"N_t/N_0 = 10^{-\\Delta}","note":"Fraction of the initial viable count still culturable after exposure."}
       ],
       "assumptions": [
         "Both readings are base-10 logs of comparable counts (same medium, area or volume).",
@@ -108,6 +124,14 @@
         {"for": "e^{-}", "latex": "4\\mathrm{Fe} + 8\\mathrm{H^+} \\rightarrow 4\\mathrm{Fe^{2+}} + 4\\mathrm{H_2}", "note": "Overall corrosion-cell reaction (anode + cathode, electrons cancel); the metal is only the electron conductor."},
         {"for": "\\mathrm{H_2S}", "latex": "\\mathrm{SO_4^{2-}} + 10\\mathrm{H^+} + 8e^{-} \\rightarrow \\mathrm{H_2S} + 4\\mathrm{H_2O}", "note": "Balanced form of the slide step SO₄²⁻ → H₂S: 8 electrons per sulphate reduced."},
         {"for": "\\mathrm{FeS}", "latex": "\\mathrm{Fe^{2+}} + \\mathrm{H_2S} \\rightarrow \\mathrm{FeS} + 2\\mathrm{H^+}", "note": "Precipitation: SRB-made H₂S turns dissolved Fe²⁺ into the sulfide layer."}
+      ],
+      "derivedFrom": [
+        {"name":"Electrode potentials (electrochemical series)","latex":"\\mathrm{Fe} \\rightarrow \\mathrm{Fe^{2+}} + 2e^{-} \\text{ (anode)};\\quad 2\\mathrm{H^+} + 2e^{-} \\rightarrow \\mathrm{H_2} \\text{ (cathode)}","note":"Iron oxidation supplies the electrons that proton reduction consumes; the metal surface hosts both half-reactions."},
+        {"name":"Charge conservation (electron balance)","latex":"n(e^-)\\text{ released} = n(e^-)\\text{ consumed}","note":"The 8 electrons from dissolving 4 Fe must match the 8 electrons consumed by sulphate reduction or proton reduction."}
+      ],
+      "alternativeForms": [
+        {"for":"iron precipitated as FeS","latex":"n(\\mathrm{FeS}) = n(\\mathrm{H_2S}) = n(\\mathrm{SO_4^{2-}}\\text{ reduced})","note":"One mole of SRB-made H2S traps one mole of Fe2+ as one mole of FeS."},
+        {"for":"iron staying in solution","latex":"n(\\mathrm{Fe^{2+}}_{\\text{aq}}) = n(\\mathrm{Fe}\\text{ dissolved}) - n(\\mathrm{FeS})","note":"Ferrous iron not trapped as sulfide remains dissolved in the biofilm."}
       ],
       "assumptions": [
         "The surface is anaerobic, so the cathodic reactions are proton reduction and sulphate reduction, not oxygen reduction.",

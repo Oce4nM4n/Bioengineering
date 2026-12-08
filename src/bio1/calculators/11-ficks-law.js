@@ -4,7 +4,7 @@
   var BIO = root.BIO;
 
   BIO.calculators.register({
-    id: 'ficks-law',
+    id: 'bio1-ficks-law',
     name: "Fick's law of diffusion",
     topic: 'Diffusion',
     topicIds: ['diffusion'],

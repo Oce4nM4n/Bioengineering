@@ -20,6 +20,14 @@
         {"for": "D", "latex": "D = -\\frac{j}{\\frac{\\partial c}{\\partial x}}", "note": "Get D from a measured flux and gradient."},
         {"for": "j across a membrane", "latex": "j = D\\,\\frac{c_1 - c_2}{d}", "note": "Through a permeable membrane of thickness d, c1 inside and c2 outside."}
       ],
+      "derivedFrom": [
+        {"name": "Mean squared displacement of a random walk", "latex": "\\langle x^2 \\rangle = 2Dt", "note": "Einstein's random-walk result: the spread of a diffusing cloud grows linearly with time, with D as the proportionality. Taking the continuum limit of many independent hops gives Fick's first law."},
+        {"name": "Continuum particle current", "latex": "j = -D\\,\\nabla c", "note": "Particle current density equals minus the diffusion coefficient times the concentration gradient; in one dimension this is Fick's first law."}
+      ],
+      "alternativeForms": [
+        {"for": "total flux through area A", "latex": "J = j\\,A", "note": "Total molar flow through a surface of area A; units mol/s."},
+        {"for": "steady-state slab flux", "latex": "j = D\\,\\frac{c_1 - c_2}{L}", "note": "Same membrane form across a slab of thickness L with concentrations c₁ and c₂ on the two faces."}
+      ],
       "assumptions": ["Dilute, non-interacting particles (ideal solution).", "Unbounded uniform medium: no walls, no convection, no flow.", "No external force (gravity, electric field); the gradient is the only driver.", "Continuum: the particle is much smaller than the scale over which c varies.", "Steady state, so the flux is the same along x."],
       "workedExample": {
         "question": "A neurotransmitter with D = 10⁻⁹ m²/s diffuses from 10 mM to 2 mM across a 20 nm gap. What is the flux, and which way does it run?",
@@ -55,6 +63,14 @@
         {"for": "D", "latex": "D = \\frac{k_B T}{f}", "note": "Einstein's form: thermal energy divided by friction."},
         {"for": "r", "latex": "r = \\frac{k_B T}{6\\pi\\eta D}", "note": "Invert to get a particle's size from its measured D."}
       ],
+      "derivedFrom": [
+        {"name": "Einstein relation", "latex": "D = \\frac{k_B T}{f}", "note": "Diffusion coefficient equals thermal energy divided by the friction coefficient; the fluctuation-dissipation connection between random thermal motion and viscous drag."},
+        {"name": "Stokes drag law", "latex": "f = 6\\pi\\eta r", "note": "Viscous drag on a rigid sphere moving slowly through a Newtonian fluid; substituting f into Einstein's relation gives Stokes–Einstein."}
+      ],
+      "alternativeForms": [
+        {"for": "mobility", "latex": "\\mu = \\frac{D}{k_B T}", "note": "Einstein relation for mobility: drift velocity per unit force, equal to D/(k_BT)."},
+        {"for": "friction from measured D", "latex": "f = \\frac{k_B T}{D}", "note": "Infer the friction coefficient of a particle from its measured diffusion coefficient."}
+      ],
       "assumptions": ["Rigid sphere in a continuum fluid with no slip, much larger than the solvent molecules (Stokes regime).", "Dilute, non-interacting particles (ideal dilute solution).", "Thermal equilibrium at temperature T, no external force or flow.", "Isotropic: the same D in every direction."],
       "workedExample": {
         "question": "A protein of radius 2 nm diffuses in water at 25 °C. Find D (k_B = 1.38 × 10⁻²³ J/K, T = 298 K, η = 1.0 × 10⁻³ Pa·s), then the times to cross a 20 nm cleft and a 100 µm cell.",
@@ -89,6 +105,15 @@
         {"for": "x^* from t^*", "latex": "x^* = v\\,t^*", "note": "At the crossover the swimmer has covered exactly the diffusion spread."},
         {"for": "D from the crossover", "latex": "D = \\frac{v\\,x^*}{2}", "note": "Diffusion coefficient that makes swimming break even at distance x^*."},
         {"for": "F (drag force, bonus)", "latex": "F = 6\\pi\\eta R v", "note": "Bonus balance: power P = Fv, energy E = P(x/v) = Fx = 6πηRx, then 38 ATP per glucose at 20 k_BT each."}
+      ],
+      "derivedFrom": [
+        {"name": "Swimming distance (constant speed)", "latex": "x_\\mathrm{swim} = v\\,t", "note": "Distance covered by a swimmer moving at constant speed v for time t."},
+        {"name": "Diffusive spread (Einstein)", "latex": "x_\\mathrm{diff} \\approx \\sqrt{2Dt}", "note": "Root-mean-square displacement of a diffusing particle in time t, from the mean squared displacement \\langle x^2 \\rangle = 2Dt."},
+        {"name": "Crossover condition", "latex": "v\\,t^* = \\sqrt{2Dt^*}", "note": "Equating swimming distance and diffusive spread gives the crossover time t* = 2D/v² and distance x* = 2D/v."}
+      ],
+      "alternativeForms": [
+        {"for": "crossover time from distance", "latex": "t^* = \\frac{x^*}{v}", "note": "Time to swim the crossover distance at speed v."},
+        {"for": "swimming speed needed", "latex": "v = \\frac{2D}{x^*}", "note": "Swimming speed that makes swimming break even at a given distance x^*."}
       ],
       "assumptions": ["Food diffuses freely in a uniform medium and is not consumed before the swimmer arrives.", "The swimmer moves at constant speed v in a straight line.", "Both start from the same point at the same time; the comparison is per unit distance.", "For the bonus: the bacterium is a rigid sphere of radius R and spends all its energy overcoming drag."],
       "workedExample": {

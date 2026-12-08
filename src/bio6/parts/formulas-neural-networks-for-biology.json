@@ -25,6 +25,14 @@
         {"for": "class probability (two-class softmax)", "latex": "\\hat{y}_1 = \\frac{e^{z_1}}{e^{z_1} + e^{z_2}}", "note": "The slide's 2-output case; for K classes sum e^{z_j}."},
         {"for": "parameters N_l of layer l", "latex": "N_l = n_{l-1} n_l + n_l", "note": "Weights plus biases; summed over layers gives 46."}
       ],
+      "derivedFrom": [
+        {"name": "Affine transformation", "latex": "z = W h + b", "note": "A linear map (matrix multiply) plus a bias shift; every layer applies one to its input."},
+        {"name": "Softmax / normalised exponentials", "latex": "\\hat{y}_k = e^{z_k} / \\sum_j e^{z_j}", "note": "Turns raw scores z_k into non-negative probabilities that sum to 1."}
+      ],
+      "alternativeForms": [
+        {"for": "cross-entropy loss", "latex": "\\mathcal{L} = -\\sum_k y_k \\log \\hat{y}_k", "note": "Training objective for classification; for one-hot targets it reduces to -log of the correct class probability."},
+        {"for": "logit of class k", "latex": "z_k = \\sum_j W_{kj} h_j + b_k", "note": "Raw score before softmax; the weighted sum of hidden activations plus bias."}
+      ],
       "assumptions": ["Weights and biases are given or trained.", "The activation is non-linear, else stacked layers stay one linear map.", "Every neuron of layer l connects to every neuron of layer l-1."],
       "workedExample": {
         "question": "Inputs x = (1, 2). Hidden layer W1 = [[1, -1], [0.5, 2]], b1 = (0.5, -1), ReLU. Output layer W2 = [[1, 0.5], [-0.5, 1]], b2 = (0.25, 0). Find the class probabilities.",
@@ -62,6 +70,14 @@
       "rearrangements": [
         {"for": "N, parameters of one filter", "latex": "N = K^2 + 1", "note": "9 weights + 1 bias for 3 by 3, whatever the image size."},
         {"for": "CNN versus fully connected count", "latex": "N_{\\mathrm{CNN}} = K^2 + 1, \\qquad N_{\\mathrm{FC}} = H\\,W + 1", "note": "10 against 26 for a 5 by 5 image."}
+      ],
+      "derivedFrom": [
+        {"name": "Discrete 2-D convolution", "latex": "(w * x)_{i,j} = \\sum_{k,l} w_{k,l} x_{i-k,j-l}", "note": "A filter slid over an image; the slide's version uses x_{i+k,j+l} (cross-correlation, the deep-learning convention)."},
+        {"name": "Weight sharing / parameter reuse", "latex": "N = K^2 + 1 \\text{ independent of image size}", "note": "The same K^2 weights plus one bias are applied at every position, so CNN parameters do not grow with H x W."}
+      ],
+      "alternativeForms": [
+        {"for": "valid-output size", "latex": "H_{\\mathrm{out}} = H - K + 1,\\quad W_{\\mathrm{out}} = W - K + 1", "note": "Number of positions a K x K filter fits over an H x W image with stride 1 and no padding."},
+        {"for": "dot-product view", "latex": "y_{i,j} = b + \\mathbf{w}^{\\top}\\mathbf{x}_{i,j}", "note": "Flatten the K x K patch and filter into vectors; the response is their dot product plus bias."}
       ],
       "assumptions": ["The input is a regular grid of pixels and one filter is applied everywhere.", "Stride 1 and no padding unless stated.", "Pixel intensities and filter weights are dimensionless numbers on a common scale.", "The filter is shared, so its parameter count does not grow with image size."],
       "workedExample": {
@@ -102,6 +118,14 @@
       "rearrangements": [
         {"for": "error of one example e_i", "latex": "e_i = \\left\\|\\mathbf{x}_i - \\mathrm{Decoder}\\!\\left(\\mathrm{Encoder}\\!\\left(\\mathbf{x}_i\\right)\\right)\\right\\|_2^2", "note": "In one-hot a D to E swap gives 1 squared plus 1 squared = 2."},
         {"for": "compression factor", "latex": "c = \\frac{n_{\\mathrm{input}}}{n_{\\mathrm{latent}}} = \\frac{1}{\\rho}", "note": "The same compression as a number above 1, e.g. 10-fold smaller."}
+      ],
+      "derivedFrom": [
+        {"name": "Mean squared reconstruction error", "latex": "e_i = \\|\\mathbf{x}_i - \\hat{\\mathbf{x}}_i\\|_2^2,\\quad \\hat{\\mathbf{x}}_i = \\mathrm{Decoder}(\\mathrm{Encoder}(\\mathbf{x}_i))", "note": "Squared distance between input and its reconstruction; averaged over the training set gives the loss."},
+        {"name": "Bottleneck / information bottleneck", "latex": "n_{\\mathrm{latent}} < n_{\\mathrm{input}}", "note": "The latent code is narrower than the input, forcing the encoder to keep only the most useful information."}
+      ],
+      "alternativeForms": [
+        {"for": "reconstruction of one example", "latex": "\\hat{\\mathbf{x}}_i = \\mathrm{Decoder}(\\mathbf{z}_i),\\quad \\mathbf{z}_i = \\mathrm{Encoder}(\\mathbf{x}_i)", "note": "Split the forward pass into code z_i then reconstruction; useful for interpreting the latent space."},
+        {"for": "mean squared error per entry", "latex": "\\mathrm{MSE} = \\frac{1}{N n_{\\mathrm{input}}}\\sum_{i=1}^{N}\\|\\mathbf{x}_i - \\hat{\\mathbf{x}}_i\\|_2^2", "note": "Loss normalised by both example count and input dimensionality."}
       ],
       "assumptions": ["The latent code is narrower than the input, so information must be dropped.", "The error is measured in the same encoded space as the input (one-hot residues here).", "No labels are needed: the reconstruction error is the whole training signal."],
       "workedExample": {

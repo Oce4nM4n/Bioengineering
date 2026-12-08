@@ -22,6 +22,14 @@
         {"for": "f_{12}", "latex": "f_{12} = \\frac{1}{1+R}", "note": "Atom fraction of 12C; complements f13."},
         {"for": "\\delta^{13}\\mathrm{C}", "latex": "\\delta^{13}\\mathrm{C} = \\left(\\frac{R_{\\mathrm{sample}}}{R_{\\mathrm{std}}} - 1\\right)\\times 1000", "note": "Deviation from the standard, in per mil."}
       ],
+      "derivedFrom": [
+        {"name":"Atom conservation","latex":"f_{13} + f_{12} = 1","note":"The two atom fractions must sum to one because only 12C and 13C are counted."},
+        {"name":"Ratio definition","latex":"R = \\frac{N(^{13}\\mathrm{C})}{N(^{12}\\mathrm{C})} = \\frac{f_{13}}{f_{12}}","note":"The isotope ratio is the ratio of atom counts (or atom fractions); percentages cancel."}
+      ],
+      "alternativeForms": [
+        {"for":"ratio from delta-13C","latex":"R = R_{\\mathrm{std}}\\left(1 + \\frac{\\delta^{13}\\mathrm{C}}{1000}\\right)","note":"Recover the sample ratio from a measured delta-13C value."},
+        {"for":"12C fraction from ratio","latex":"f_{12} = \\frac{1}{1+R}","note":"Complement of f13; follows from f13 + f12 = 1."}
+      ],
       "assumptions": [
         "The given 13C and 12C values are atom fractions, not mass fractions; convert mass % first using 12 u and 13.003 u.",
         "12C and 13C are the only isotopes present, so f13 + f12 = 1.",
@@ -66,6 +74,14 @@
         {"for": "[A](t)", "latex": "[A](t) = [A]_0\\,e^{k[S]_0 t}", "note": "Exponential growth while the substrate pool is in excess and constant."},
         {"for": "t", "latex": "t = \\frac{\\ln\\!\\left([A]/[A]_0\\right)}{k[S]_0}", "note": "Time to grow from the initial chain concentration to a target."},
         {"for": "t_{1/2}", "latex": "t_{1/2} = \\frac{\\ln 2}{k[S]_0}", "note": "Doubling time of the chain; k[S] has units of s^-1."}
+      ],
+      "derivedFrom": [
+        {"name":"Mass action rate law","latex":"\\frac{d[A]}{dt} = k\\,[A]\\,[S]","note":"The rate of product formation is proportional to both catalyst concentration [A] and substrate concentration [S]; the product is its own catalyst."},
+        {"name":"Exponential growth law","latex":"\\frac{d[A]}{dt} = \\lambda\\,[A]\\quad\\Rightarrow\\quad [A](t) = [A]_0\\,e^{\\lambda t}","note":"With substrate in excess, [S] ≈ constant, so k[S] becomes the effective growth rate λ = k[S]₀."}
+      ],
+      "alternativeForms": [
+        {"for":"effective growth rate","latex":"\\lambda = k\\,[S]_0","note":"The pseudo-first-order rate constant when substrate is held constant; units of s⁻¹."},
+        {"for":"time to reach target concentration","latex":"t = \\frac{1}{\\lambda}\\ln\\frac{[A]}{[A]_0}","note":"General form of the growth-time equation for any target [A]."}
       ],
       "assumptions": [
         "Substrate is in large excess over the chain, so [S] stays constant and the reaction is pseudo-first order in A.",

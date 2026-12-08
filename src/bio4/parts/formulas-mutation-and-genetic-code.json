@@ -25,6 +25,17 @@
         {"for": "N_{fates}", "latex": "N_{fates} = N_{th} + 1", "note": "Two thresholds on one gradient give three fates."},
         {"for": "\\Delta x_{th}", "latex": "\\Delta x_{th} = \\lambda \\ln\\left(\\frac{C_0'}{C_0}\\right)", "note": "How far a change in source concentration shifts every boundary."}
       ],
+      "derivedFrom": [
+        {"name":"Exponential decay gradient","latex":"C(x) = C_0 e^{-x/\\lambda}","note":"Production at a localised source with constant degradation gives an exponential fall-off with distance."},
+        {"name":"Threshold (inverse) form","latex":"x_{th} = \\lambda \\ln(C_0/C_{th})","note":"Solving C(x_th) = C_th for position gives the fate-boundary location."},
+        {"name":"French-fate counting","latex":"N_{\\mathrm{fates}} = N_{\\mathrm{th}} + 1","note":"N thresholds on one gradient partition the axis into N+1 fate zones."}
+      ],
+      "alternativeForms": [
+        {"for":"decay length","latex":"\\lambda = x_{th}/\\ln(C_0/C_{th})","note":"Decay length implied by an observed threshold crossing."},
+        {"for":"source concentration","latex":"C_0 = C_{th} e^{x_{th}/\\lambda}","note":"Source concentration implied by a crossing."},
+        {"for":"boundary shift from source change","latex":"\\Delta x_{th} = \\lambda \\ln(C_0'/C_0)","note":"How far every boundary moves when the source concentration changes."},
+        {"for":"number of fates","latex":"N_{\\mathrm{fates}} = N_{\\mathrm{th}} + 1","note":"Two thresholds give three fates."}
+      ],
       "assumptions": [
         "The morphogen is made at one localised anterior source and decays exponentially with distance (constant degradation rate, no feedback, no extra depletion).",
         "x is measured along the A-P axis as % of its length and the gradient is treated as one-dimensional.",
@@ -70,6 +81,16 @@
         {"for": "n_c", "latex": "n_c = \\frac{p - b + 3}{3}", "note": "Codon number from an exact position and slot."},
         {"for": "\\Delta n", "latex": "\\Delta n \\bmod 3 = 0 \\Rightarrow \\text{reading frame preserved}", "note": "The frame test: an indel of a multiple of three keeps the frame, anything else changes every downstream codon."}
       ],
+      "derivedFrom": [
+        {"name":"Triplet code","latex":"3\\,\\text{bases} = 1\\,\\text{codon}","note":"The code is read 5' to 3' in non-overlapping triplets; codon number equals ceil(position/3)."},
+        {"name":"Modular base slot","latex":"b = ((p-1)\\bmod 3) + 1","note":"Position within the codon cycles 1, 2, 3 with the DNA position."},
+        {"name":"Polypeptide length before stop","latex":"L = \\lfloor (p_{\\text{stop}}-1)/3 \\rfloor","note":"Amino acids translated before the stop codon's first base."}
+      ],
+      "alternativeForms": [
+        {"for":"DNA position from codon and slot","latex":"p = 3n_c + b - 3","note":"Position of the b-th base of codon n_c; the inverse of the codon/slot lookup."},
+        {"for":"stop codon start","latex":"p_{\\text{stop}} = 3L + 1","note":"First base of the stop codon for a polypeptide of L amino acids."},
+        {"for":"frame test","latex":"\\Delta n \\bmod 3 = 0 \\Rightarrow \\text{frame preserved}","note":"An indel of a multiple of three keeps the reading frame; otherwise every downstream codon changes."}
+      ],
       "assumptions": [
         "The coding sequence starts at DNA position 1, so position 1 is the first base of codon 1; add an offset if the numbering includes upstream DNA.",
         "There is a single-base substitution at p or one indel of net length Δn, with no compensating changes.",
@@ -113,6 +134,16 @@
         {"for": "N_0", "latex": "N_0 = \\frac{N_{dec}}{1 - 2^{-t/t_{1/2}}}", "note": "Number of 14C atoms implied by an observed number of decays."},
         {"for": "t", "latex": "t = t_{1/2}\\,\\log_{2}\\left(\\frac{N_0}{N(t)}\\right)", "note": "Time for the 14C count to fall by any factor."},
         {"for": "t_{1/2}", "latex": "t_{1/2} = \\frac{t\\,\\ln 2}{\\ln\\left(N_0/N(t)\\right)}", "note": "Half-life from a measured start and end count."}
+      ],
+      "derivedFrom": [
+        {"name":"First-order radioactive decay","latex":"N(t) = N_0 e^{-\\lambda t} = N_0 2^{-t/t_{1/2}},\\quad \\lambda = \\ln 2 / t_{1/2}","note":"Exponential decay with decay constant ln2/half-life; each nucleus has a fixed decay probability per unit time."},
+        {"name":"Decayed count (complement)","latex":"N_{dec} = N_0 - N(t) = N_0(1 - 2^{-t/t_{1/2}})","note":"Atoms that have decayed equal initial minus remaining."},
+        {"name":"Beta transmutation","latex":"{}^{14}\\mathrm{C} \\to {}^{14}\\mathrm{N} + \\beta^- + \\bar\\nu_e","note":"14C decay turns carbon into nitrogen, leaving a lesion in DNA that must be repaired."}
+      ],
+      "alternativeForms": [
+        {"for":"initial atoms","latex":"N_0 = N_{dec}/(1 - 2^{-t/t_{1/2}})","note":"14C atoms implied by an observed number of decays."},
+        {"for":"elapsed time","latex":"t = t_{1/2}\\log_2(N_0/N(t))","note":"Time for the 14C count to fall by any factor."},
+        {"for":"half-life","latex":"t_{1/2} = t\\ln 2 / \\ln(N_0/N(t))","note":"Half-life from measured start and end counts."}
       ],
       "assumptions": [
         "Decay is random and first order with a fixed half-life, independent of the chemical environment of the carbon atom.",

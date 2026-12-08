@@ -7,13 +7,48 @@
       "latex": "\\Delta G = \\Delta H - T\\Delta S \\qquad K_{\\mathrm{eq}} = \\exp\\left(-\\frac{\\Delta G^{\\circ}}{RT}\\right)",
       "summary": "Free-energy change of an assembly reaction, and the equilibrium constant for how much assembled state is populated at T.",
       "variables": [
-        {"symbol": "\\Delta G", "name": "Gibbs free energy change", "unit": "kJ/mol", "description": "Assembled minus free state; negative favours assembly."},
-        {"symbol": "\\Delta H", "name": "Enthalpy change", "unit": "kJ/mol", "description": "Heat released as the contacts form."},
-        {"symbol": "T", "name": "Absolute temperature", "unit": "K", "description": "Kelvin temperature (25 C = 298 K)."},
-        {"symbol": "\\Delta S", "name": "Entropy change", "unit": "J/mol/K", "description": "Loss of disorder on ordering."},
-        {"symbol": "K_{\\mathrm{eq}}", "name": "Equilibrium constant", "unit": "1", "description": "Assembled-to-free ratio at equilibrium."},
-        {"symbol": "\\Delta G^{\\circ}", "name": "Standard Gibbs free energy change", "unit": "kJ/mol", "description": "Standard-state free energy; enters K_eq."},
-        {"symbol": "R", "name": "Gas constant", "unit": "J/mol/K", "description": "8.314 J/(mol K)."}
+        {
+          "symbol": "\\Delta G",
+          "name": "Gibbs free energy change",
+          "unit": "kJ/mol",
+          "description": "Assembled minus free state; negative favours assembly."
+        },
+        {
+          "symbol": "\\Delta H",
+          "name": "Enthalpy change",
+          "unit": "kJ/mol",
+          "description": "Heat released as the contacts form."
+        },
+        {
+          "symbol": "T",
+          "name": "Absolute temperature",
+          "unit": "K",
+          "description": "Kelvin temperature (25 C = 298 K)."
+        },
+        {
+          "symbol": "\\Delta S",
+          "name": "Entropy change",
+          "unit": "J/mol/K",
+          "description": "Loss of disorder on ordering."
+        },
+        {
+          "symbol": "K_{\\mathrm{eq}}",
+          "name": "Equilibrium constant",
+          "unit": "1",
+          "description": "Assembled-to-free ratio at equilibrium."
+        },
+        {
+          "symbol": "\\Delta G^{\\circ}",
+          "name": "Standard Gibbs free energy change",
+          "unit": "kJ/mol",
+          "description": "Standard-state free energy; enters K_eq."
+        },
+        {
+          "symbol": "R",
+          "name": "Gas constant",
+          "unit": "J/mol/K",
+          "description": "8.314 J/(mol K)."
+        }
       ],
       "whenToUse": "Judging how favourable an assembled structure is, or converting a binding constant into a free energy.",
       "recognise": [
@@ -23,8 +58,35 @@
         "why weak transient hydrogen bonds build order"
       ],
       "rearrangements": [
-        {"for": "\\Delta G^{\\circ}", "latex": "\\Delta G^{\\circ} = -RT\\ln K_{\\mathrm{eq}}", "note": "Measured equilibrium constant to free energy."},
-        {"for": "T", "latex": "T = \\frac{\\Delta H - \\Delta G}{\\Delta S}", "note": "Temperature where assembly stops being favoured."}
+        {
+          "for": "\\Delta G^{\\circ}",
+          "latex": "\\Delta G^{\\circ} = -RT\\ln K_{\\mathrm{eq}}",
+          "note": "Measured equilibrium constant to free energy."
+        },
+        {
+          "for": "T",
+          "latex": "T = \\frac{\\Delta H - \\Delta G}{\\Delta S}",
+          "note": "Temperature where assembly stops being favoured."
+        }
+      ],
+      "derivedFrom": [
+        {
+          "name": "Gibbs free energy",
+          "latex": "\\Delta G = \\Delta H - T\\,\\Delta S",
+          "note": "Free energy change of assembly from enthalpy and entropy."
+        },
+        {
+          "name": "Equilibrium constant from standard free energy",
+          "latex": "K_{eq} = \\exp(-\\Delta G^{\\circ} / RT)",
+          "note": "Thermodynamic relation between standard free energy and the equilibrium constant."
+        }
+      ],
+      "alternativeForms": [
+        {
+          "for": "fraction assembled",
+          "latex": "f_{assembled} = K_{eq} / (1 + K_{eq})",
+          "note": "Fraction of subunits in the assembled state for a two-state assembly."
+        }
       ],
       "assumptions": [
         "Equilibrium; the system is not kinetically trapped.",
@@ -48,7 +110,9 @@
         "Using 25 instead of 298 K changes RT by an order of magnitude.",
         "A few kJ/mol is not negligible: RT = 2.5 kJ/mol at 298 K, so 20 kJ/mol gives K_eq = 3 x 10^3."
       ],
-      "topicIds": ["proteins-as-materials-and-food"]
+      "topicIds": [
+        "proteins-as-materials-and-food"
+      ]
     },
     {
       "id": "bio3-f-proteins-as-materials-and-food-strength-toughness",
@@ -57,12 +121,42 @@
       "latex": "\\sigma = \\frac{F_{\\max}}{A} \\qquad U = \\int_{0}^{\\varepsilon_{\\mathrm{f}}} \\sigma(\\varepsilon)\\,\\mathrm{d}\\varepsilon",
       "summary": "Strength is the stress at failure; toughness is the work per unit volume absorbed up to failure, the area under the stress-strain curve.",
       "variables": [
-        {"symbol": "\\sigma", "name": "Engineering stress", "unit": "Pa", "description": "Load on the original cross-section; maximum = strength."},
-        {"symbol": "F_{\\max}", "name": "Maximum load at failure", "unit": "N", "description": "Force carried just before breaking."},
-        {"symbol": "A", "name": "Original cross-sectional area", "unit": "m²", "description": "Area before loading; cylinder: pi d^2/4."},
-        {"symbol": "U", "name": "Toughness", "unit": "Pa", "description": "Work per unit volume to failure; 1 Pa = 1 J/m³."},
-        {"symbol": "\\varepsilon", "name": "Engineering strain", "unit": "1", "description": "Fractional extension; dimensionless."},
-        {"symbol": "\\varepsilon_{\\mathrm{f}}", "name": "Strain at failure", "unit": "1", "description": "Extension at break; upper limit of the integral."}
+        {
+          "symbol": "\\sigma",
+          "name": "Engineering stress",
+          "unit": "Pa",
+          "description": "Load on the original cross-section; maximum = strength."
+        },
+        {
+          "symbol": "F_{\\max}",
+          "name": "Maximum load at failure",
+          "unit": "N",
+          "description": "Force carried just before breaking."
+        },
+        {
+          "symbol": "A",
+          "name": "Original cross-sectional area",
+          "unit": "m²",
+          "description": "Area before loading; cylinder: pi d^2/4."
+        },
+        {
+          "symbol": "U",
+          "name": "Toughness",
+          "unit": "Pa",
+          "description": "Work per unit volume to failure; 1 Pa = 1 J/m³."
+        },
+        {
+          "symbol": "\\varepsilon",
+          "name": "Engineering strain",
+          "unit": "1",
+          "description": "Fractional extension; dimensionless."
+        },
+        {
+          "symbol": "\\varepsilon_{\\mathrm{f}}",
+          "name": "Strain at failure",
+          "unit": "1",
+          "description": "Extension at break; upper limit of the integral."
+        }
       ],
       "whenToUse": "How strong a protein fibre is, how much work it absorbs before breaking, or how spider silk compares mechanically with silkworm silk.",
       "recognise": [
@@ -72,9 +166,40 @@
         "fibres that are strong and tough at once"
       ],
       "rearrangements": [
-        {"for": "F_{\\max}", "latex": "F_{\\max} = \\sigma A", "note": "Load a fibre of given cross-section carries."},
-        {"for": "A", "latex": "A = \\frac{F_{\\max}}{\\sigma}", "note": "Cross-section needed for a given load (sizing a fibre)."},
-        {"for": "U", "latex": "U = \\frac{1}{2}\\,\\sigma\\,\\varepsilon_{\\mathrm{f}}", "note": "Closed form for a curve linear up to failure."}
+        {
+          "for": "F_{\\max}",
+          "latex": "F_{\\max} = \\sigma A",
+          "note": "Load a fibre of given cross-section carries."
+        },
+        {
+          "for": "A",
+          "latex": "A = \\frac{F_{\\max}}{\\sigma}",
+          "note": "Cross-section needed for a given load (sizing a fibre)."
+        },
+        {
+          "for": "U",
+          "latex": "U = \\frac{1}{2}\\,\\sigma\\,\\varepsilon_{\\mathrm{f}}",
+          "note": "Closed form for a curve linear up to failure."
+        }
+      ],
+      "derivedFrom": [
+        {
+          "name": "Engineering stress definition",
+          "latex": "\\sigma = F / A",
+          "note": "Stress is load divided by original cross-sectional area."
+        },
+        {
+          "name": "Work per unit volume",
+          "latex": "U = \\int_0^{\\varepsilon_f} \\sigma(\\varepsilon)\\, d\\varepsilon",
+          "note": "Toughness is the mechanical work absorbed per unit volume up to failure."
+        }
+      ],
+      "alternativeForms": [
+        {
+          "for": "\\varepsilon",
+          "latex": "\\varepsilon = \\Delta L / L_0",
+          "note": "Engineering strain is fractional extension from the original length."
+        }
       ],
       "assumptions": [
         "Uniaxial loading, uniform stress over the cross-section.",
@@ -99,7 +224,9 @@
         "Toughness is not stress x strain; only a linear curve gives one half of sigma x epsilon.",
         "Strength is not stiffness; stiffness is the slope of the linear region."
       ],
-      "topicIds": ["proteins-as-materials-and-food"]
+      "topicIds": [
+        "proteins-as-materials-and-food"
+      ]
     },
     {
       "id": "bio3-f-proteins-as-materials-and-food-metal-binding-capacity",
@@ -108,11 +235,36 @@
       "latex": "C = w_{\\mathrm{p}}\\,s\\,\\frac{M_{\\mathrm{metal}}}{M_{\\mathrm{protein}}} \\qquad \\left[\\ \\text{g metal per g dry fibre}\\ \\right]",
       "summary": "Capacity of a protein fibre for a heavy metal ion, set by the number of coordinating groups per molecule, the two molar masses and the protein content of the fibre.",
       "variables": [
-        {"symbol": "C", "name": "Metal-binding capacity", "unit": "g/g", "description": "Mass of metal bound per gram of dry fibre; multiply by 1000 for mg/g."},
-        {"symbol": "w_{\\mathrm{p}}", "name": "Protein mass fraction of the dry fibre", "unit": "1", "description": "Grams of protein per gram of dry fibre."},
-        {"symbol": "s", "name": "Binding sites per protein molecule", "unit": "1", "description": "Number of amine or thiol groups, each binding one metal ion."},
-        {"symbol": "M_{\\mathrm{metal}}", "name": "Molar mass of the metal ion", "unit": "g/mol", "description": "207.2 g/mol for Pb2+."},
-        {"symbol": "M_{\\mathrm{protein}}", "name": "Molar mass of the protein", "unit": "g/mol", "description": "Molar mass of the fibre protein, e.g. 50 000 g/mol."}
+        {
+          "symbol": "C",
+          "name": "Metal-binding capacity",
+          "unit": "g/g",
+          "description": "Mass of metal bound per gram of dry fibre; multiply by 1000 for mg/g."
+        },
+        {
+          "symbol": "w_{\\mathrm{p}}",
+          "name": "Protein mass fraction of the dry fibre",
+          "unit": "1",
+          "description": "Grams of protein per gram of dry fibre."
+        },
+        {
+          "symbol": "s",
+          "name": "Binding sites per protein molecule",
+          "unit": "1",
+          "description": "Number of amine or thiol groups, each binding one metal ion."
+        },
+        {
+          "symbol": "M_{\\mathrm{metal}}",
+          "name": "Molar mass of the metal ion",
+          "unit": "g/mol",
+          "description": "207.2 g/mol for Pb2+."
+        },
+        {
+          "symbol": "M_{\\mathrm{protein}}",
+          "name": "Molar mass of the protein",
+          "unit": "g/mol",
+          "description": "Molar mass of the fibre protein, e.g. 50 000 g/mol."
+        }
       ],
       "whenToUse": "How much lead, mercury or cadmium a protein fibre can take up, and how much of that fibre is needed to clean a given volume of water.",
       "recognise": [
@@ -122,8 +274,40 @@
         "how much filter material a water batch needs"
       ],
       "rearrangements": [
-        {"for": "s", "latex": "s = \\frac{C\\,M_{\\mathrm{protein}}}{w_{\\mathrm{p}}\\,M_{\\mathrm{metal}}}", "note": "Sites per molecule implied by a measured capacity."},
-        {"for": "m_{\\mathrm{metal}}", "latex": "m_{\\mathrm{metal}} = C\\,m_{\\mathrm{fibre}}", "note": "Mass of metal removed by a given mass of fibre."}
+        {
+          "for": "s",
+          "latex": "s = \\frac{C\\,M_{\\mathrm{protein}}}{w_{\\mathrm{p}}\\,M_{\\mathrm{metal}}}",
+          "note": "Sites per molecule implied by a measured capacity."
+        },
+        {
+          "for": "m_{\\mathrm{metal}}",
+          "latex": "m_{\\mathrm{metal}} = C\\,m_{\\mathrm{fibre}}",
+          "note": "Mass of metal removed by a given mass of fibre."
+        }
+      ],
+      "derivedFrom": [
+        {
+          "name": "Sites per gram of protein",
+          "latex": "sites/g protein = s / M_{protein}",
+          "note": "Number of binding-site moles per gram of protein from sites per molecule and molar mass."
+        },
+        {
+          "name": "Metal mass from site moles",
+          "latex": "m_{metal} = (sites)\\, M_{metal}",
+          "note": "One metal ion per site; metal mass equals site moles times metal molar mass."
+        },
+        {
+          "name": "Protein fraction of fibre",
+          "latex": "per g fibre = w_p\\, \\times\\, per g protein",
+          "note": "Scale from per-gram-protein to per-gram-dry-fibre using the protein mass fraction."
+        }
+      ],
+      "alternativeForms": [
+        {
+          "for": "C (mg/g)",
+          "latex": "C_{mg/g} = 1000\\, w_p\\, s\\, M_{metal} / M_{protein}",
+          "note": "Capacity in milligrams of metal per gram of dry fibre."
+        }
       ],
       "assumptions": [
         "Each site binds exactly one metal ion; no partial occupancy and no cooperative binding.",
@@ -148,7 +332,9 @@
         "Assuming every site is occupied; buried, sterically blocked or fouled sites stay empty.",
         "Sizing a filter from the theoretical capacity instead of the measured working capacity, which under-doses it."
       ],
-      "topicIds": ["proteins-as-materials-and-food"]
+      "topicIds": [
+        "proteins-as-materials-and-food"
+      ]
     }
   ]
 }

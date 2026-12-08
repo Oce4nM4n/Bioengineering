@@ -7,24 +7,80 @@
       "latex": "N_{\\mathrm{states}} = q^{n} = 3^{n} = 3^{100} \\approx 5 \\times 10^{47}",
       "summary": "Counts the conformations a chain of n residues can adopt when each residue has q possible conformations, i.e. the size of the space an exhaustive search would have to cover.",
       "variables": [
-        {"symbol": "N_{\\mathrm{states}}", "name": "Number of distinct conformations of the chain", "unit": "1", "description": "Total number of microstates available to the chain; for the slide's 100-residue toy chain this is about 5 × 10^47."},
-        {"symbol": "q", "name": "Conformations per residue", "unit": "1", "description": "Number of distinct backbone conformations each residue can take; q = 3 in the slide's toy model."},
-        {"symbol": "n", "name": "Chain length", "unit": "1", "description": "Number of residues in the polypeptide; n = 100 in the slide's example."}
+        {
+          "symbol": "N_{\\mathrm{states}}",
+          "name": "Number of distinct conformations of the chain",
+          "unit": "1",
+          "description": "Total number of microstates available to the chain; for the slide's 100-residue toy chain this is about 5 × 10^47."
+        },
+        {
+          "symbol": "q",
+          "name": "Conformations per residue",
+          "unit": "1",
+          "description": "Number of distinct backbone conformations each residue can take; q = 3 in the slide's toy model."
+        },
+        {
+          "symbol": "n",
+          "name": "Chain length",
+          "unit": "1",
+          "description": "Number of residues in the polypeptide; n = 100 in the slide's example."
+        }
       ],
       "whenToUse": "A question asks how many conformations a protein of a given length can explore, or asks why an exhaustive search cannot find the native state (Levinthal's paradox).",
-      "recognise": ["\"how many conformations\"", "Levinthal", "exhaustive search", "3 states per residue"],
-      "rearrangements": [
-        {"for": "n", "latex": "n = \\frac{\\ln N_{\\mathrm{states}}}{\\ln q}", "note": "Chain length that would produce a given number of conformations."},
-        {"for": "q", "latex": "q = N_{\\mathrm{states}}^{1/n}", "note": "Conformations per residue implied by a state count and a chain length."}
+      "recognise": [
+        "\"how many conformations\"",
+        "Levinthal",
+        "exhaustive search",
+        "3 states per residue"
       ],
-      "assumptions": ["Each residue is independent and has exactly q conformations.", "The count is purely combinatorial, so it includes states that are far too unstable to be populated.", "An exhaustive search would have to visit every state at least once, at one state per search time."],
+      "rearrangements": [
+        {
+          "for": "n",
+          "latex": "n = \\frac{\\ln N_{\\mathrm{states}}}{\\ln q}",
+          "note": "Chain length that would produce a given number of conformations."
+        },
+        {
+          "for": "q",
+          "latex": "q = N_{\\mathrm{states}}^{1/n}",
+          "note": "Conformations per residue implied by a state count and a chain length."
+        }
+      ],
+      "derivedFrom": [
+        {
+          "name": "Combinatorial product rule",
+          "latex": "N_{states} = q^{n}",
+          "note": "n independent residues each with q backbone conformations give q^n total microstates."
+        }
+      ],
+      "alternativeForms": [
+        {
+          "for": "\\log_{10} N_{states}",
+          "latex": "\\log_{10} N_{states} = n\\,\\log_{10} q",
+          "note": "Order of magnitude of the conformational space."
+        }
+      ],
+      "assumptions": [
+        "Each residue is independent and has exactly q conformations.",
+        "The count is purely combinatorial, so it includes states that are far too unstable to be populated.",
+        "An exhaustive search would have to visit every state at least once, at one state per search time."
+      ],
       "workedExample": {
         "question": "A protein has 100 residues and each residue can take 3 backbone conformations. How many conformations exist in total, and how long would it take to visit them all at one conformation per nanosecond?",
-        "steps": ["Number of states: 3^100; log10(3^100) = 100 × 0.47712 = 47.712, so N_states = 10^47.712 = 5.15 × 10^47.", "One state per nanosecond = 10^-9 s, so the total time is 5.15 × 10^47 × 10^-9 s = 5.15 × 10^38 s.", "In years: 5.15 × 10^38 s ÷ (3.156 × 10^7 s/yr) = 1.6 × 10^31 years."],
+        "steps": [
+          "Number of states: 3^100; log10(3^100) = 100 × 0.47712 = 47.712, so N_states = 10^47.712 = 5.15 × 10^47.",
+          "One state per nanosecond = 10^-9 s, so the total time is 5.15 × 10^47 × 10^-9 s = 5.15 × 10^38 s.",
+          "In years: 5.15 × 10^38 s ÷ (3.156 × 10^7 s/yr) = 1.6 × 10^31 years."
+        ],
         "answer": "5.15 × 10^47 conformations; visiting all of them takes about 1.6 × 10^31 years — far beyond the >10^25 years quoted on the slide and beyond the age of the universe."
       },
-      "commonMistakes": ["Thinking the count grows linearly with n: because residues are independent it grows as q^n, i.e. exponentially.", "Confusing the state count with a time: the time comes from multiplying the count by the time per state.", "Treating the paradox as a violation of physics: the chain never searches exhaustively, it falls down the folding funnel."],
-      "topicIds": ["protein-structure-and-folding"]
+      "commonMistakes": [
+        "Thinking the count grows linearly with n: because residues are independent it grows as q^n, i.e. exponentially.",
+        "Confusing the state count with a time: the time comes from multiplying the count by the time per state.",
+        "Treating the paradox as a violation of physics: the chain never searches exhaustively, it falls down the folding funnel."
+      ],
+      "topicIds": [
+        "protein-structure-and-folding"
+      ]
     },
     {
       "id": "bio3-f-protein-structure-and-folding-folding-entropy-penalty",
@@ -33,25 +89,88 @@
       "latex": "\\Delta S_{\\mathrm{folding}} = -n\\,k_B \\ln q \\approx -110\\,k_B \\approx -0.91\\ \\mathrm{kJ\\,mol^{-1}\\,K^{-1}}",
       "summary": "Computes the configurational entropy the chain pays on folding, i.e. the entropy lost when 3^n unfolded microstates collapse into one native conformation.",
       "variables": [
-        {"symbol": "\\Delta S_{\\mathrm{folding}}", "name": "Entropy change of the chain on folding", "unit": "kJ/mol/K", "description": "Negative because folding collapses the number of accessible conformations; about -0.91 kJ/(mol·K) for the 100-residue toy chain."},
-        {"symbol": "n", "name": "Chain length", "unit": "1", "description": "Number of residues; the entropy penalty grows linearly with it, which is exam item E5."},
-        {"symbol": "k_B", "name": "Boltzmann constant", "unit": "J/mol/K", "description": "1.381 × 10^-23 J/K per molecule, or 8.31 J/(mol·K) in molar form; it sets the entropy scale per conformation."},
-        {"symbol": "q", "name": "Conformations per residue", "unit": "1", "description": "Number of backbone conformations per residue, q = 3 in the slide's toy model."}
+        {
+          "symbol": "\\Delta S_{\\mathrm{folding}}",
+          "name": "Entropy change of the chain on folding",
+          "unit": "kJ/mol/K",
+          "description": "Negative because folding collapses the number of accessible conformations; about -0.91 kJ/(mol·K) for the 100-residue toy chain."
+        },
+        {
+          "symbol": "n",
+          "name": "Chain length",
+          "unit": "1",
+          "description": "Number of residues; the entropy penalty grows linearly with it, which is exam item E5."
+        },
+        {
+          "symbol": "k_B",
+          "name": "Boltzmann constant",
+          "unit": "J/mol/K",
+          "description": "1.381 × 10^-23 J/K per molecule, or 8.31 J/(mol·K) in molar form; it sets the entropy scale per conformation."
+        },
+        {
+          "symbol": "q",
+          "name": "Conformations per residue",
+          "unit": "1",
+          "description": "Number of backbone conformations per residue, q = 3 in the slide's toy model."
+        }
       ],
       "whenToUse": "A question asks how the entropic penalty of folding depends on protein size, or how much entropy the chain gives up when it collapses to the native state.",
-      "recognise": ["\"entropy of folding\"", "\"entropic penalty\"", "chain entropy", "how folding entropy depends on chain length", "size of the protein"],
-      "rearrangements": [
-        {"for": "S_{\\mathrm{unfolded}}", "latex": "S_{\\mathrm{unfolded}} = k_B \\ln q^{n} = n\\,k_B \\ln q", "note": "Entropy (and microstate count) of the unfolded chain; folding must pay this off against the enthalpic gain."},
-        {"for": "\\Delta s_{\\mathrm{res}}", "latex": "\\Delta s_{\\mathrm{res}} = \\frac{\\Delta S_{\\mathrm{folding}}}{n} = -k_B \\ln q", "note": "Per-residue entropy cost; it is constant, so the total penalty grows linearly with chain length."}
+      "recognise": [
+        "\"entropy of folding\"",
+        "\"entropic penalty\"",
+        "chain entropy",
+        "how folding entropy depends on chain length",
+        "size of the protein"
       ],
-      "assumptions": ["Each residue contributes independently, so the total number of unfolded microstates is q^n.", "The unfolded chain samples all its microstates; the native state is a single well-defined conformation.", "ΔS is treated as temperature-independent over the range considered.", "The hydrophobic driving force must grow at least as fast as n, or the protein will not fold."],
+      "rearrangements": [
+        {
+          "for": "S_{\\mathrm{unfolded}}",
+          "latex": "S_{\\mathrm{unfolded}} = k_B \\ln q^{n} = n\\,k_B \\ln q",
+          "note": "Entropy (and microstate count) of the unfolded chain; folding must pay this off against the enthalpic gain."
+        },
+        {
+          "for": "\\Delta s_{\\mathrm{res}}",
+          "latex": "\\Delta s_{\\mathrm{res}} = \\frac{\\Delta S_{\\mathrm{folding}}}{n} = -k_B \\ln q",
+          "note": "Per-residue entropy cost; it is constant, so the total penalty grows linearly with chain length."
+        }
+      ],
+      "derivedFrom": [
+        {
+          "name": "Boltzmann entropy",
+          "latex": "S = k_B\\ln\\Omega = k_B\\ln(q^{n}) = n\\, k_B\\ln q",
+          "note": "Entropy of the unfolded chain from its q^n microstates; folding collapses to one native state (\\Omega=1)."
+        }
+      ],
+      "alternativeForms": [
+        {
+          "for": "-T\\Delta S (free energy)",
+          "latex": "-T\\,\\Delta S_{folding} = n\\, k_B\\, T\\,\\ln q",
+          "note": "Entropic free-energy penalty opposing folding at temperature T."
+        }
+      ],
+      "assumptions": [
+        "Each residue contributes independently, so the total number of unfolded microstates is q^n.",
+        "The unfolded chain samples all its microstates; the native state is a single well-defined conformation.",
+        "ΔS is treated as temperature-independent over the range considered.",
+        "The hydrophobic driving force must grow at least as fast as n, or the protein will not fold."
+      ],
       "workedExample": {
         "question": "A 100-residue chain has 3 conformations per residue. How much configurational entropy does it lose on folding, and what is the cost per residue?",
-        "steps": ["Unfolded microstates: q^n = 3^100 = 5.15 × 10^47, so S_unfolded = k_B ln(5.15 × 10^47) = k_B × (47.71 × 2.303) = 109.9 k_B = 1.517 × 10^-21 J/K per chain.", "Per mole: 1.517 × 10^-21 J/K × 6.022 × 10^23 mol^-1 = 914 J/(mol·K) = 0.914 kJ/(mol·K).", "Per residue: 0.914 kJ/(mol·K) ÷ 100 = 9.1 J/(mol·K) per residue, i.e. -k_B ln 3 per residue."],
+        "steps": [
+          "Unfolded microstates: q^n = 3^100 = 5.15 × 10^47, so S_unfolded = k_B ln(5.15 × 10^47) = k_B × (47.71 × 2.303) = 109.9 k_B = 1.517 × 10^-21 J/K per chain.",
+          "Per mole: 1.517 × 10^-21 J/K × 6.022 × 10^23 mol^-1 = 914 J/(mol·K) = 0.914 kJ/(mol·K).",
+          "Per residue: 0.914 kJ/(mol·K) ÷ 100 = 9.1 J/(mol·K) per residue, i.e. -k_B ln 3 per residue."
+        ],
         "answer": "ΔS_folding ≈ -1.52 × 10^-21 J/K per chain = -914 J/(mol·K) ≈ -0.91 kJ/(mol·K) for the whole chain, i.e. -9.1 J/(mol·K) per residue."
       },
-      "commonMistakes": ["Writing ΔS in kJ/mol: entropy per mole carries K^-1, so ΔS is in kJ/(mol·K).", "Quoting the slide's '≈ -200 kJ/mol' as ΔS: that figure is the free-energy term -TΔS at room temperature (298 K × 0.83 kJ/(mol·K) ≈ 250 kJ/mol), not ΔS itself.", "Dropping the ln q and using only -n k_B: -110 k_B is the slide's rounding of -n k_B ln 3 for n = 100, q = 3."],
-      "topicIds": ["protein-structure-and-folding"]
+      "commonMistakes": [
+        "Writing ΔS in kJ/mol: entropy per mole carries K^-1, so ΔS is in kJ/(mol·K).",
+        "Quoting the slide's '≈ -200 kJ/mol' as ΔS: that figure is the free-energy term -TΔS at room temperature (298 K × 0.83 kJ/(mol·K) ≈ 250 kJ/mol), not ΔS itself.",
+        "Dropping the ln q and using only -n k_B: -110 k_B is the slide's rounding of -n k_B ln 3 for n = 100, q = 3."
+      ],
+      "topicIds": [
+        "protein-structure-and-folding"
+      ]
     },
     {
       "id": "bio3-f-protein-structure-and-folding-folding-free-energy",
@@ -60,28 +179,111 @@
       "latex": "\\Delta G_{\\mathrm{folding}} = \\Delta H_{\\mathrm{folding}} - T\\,\\Delta S_{\\mathrm{folding}} = \\Delta H_{\\mathrm{folding}} + n\\,k_B T \\ln q",
       "summary": "Gives the free-energy change of folding and shows why the native state is only marginally more stable than the unfolded one, so the competing forces nearly cancel.",
       "variables": [
-        {"symbol": "\\Delta G_{\\mathrm{folding}}", "name": "Free energy change of folding", "unit": "kJ/mol", "description": "Negative for a spontaneously folding protein; the native state wins by only about 1 kJ/mol per residue."},
-        {"symbol": "\\Delta H_{\\mathrm{folding}}", "name": "Enthalpy change of folding", "unit": "kJ/mol", "description": "Favourable (negative) contribution from the hydrophobic effect, hydrogen bonds, packing and salt bridges."},
-        {"symbol": "T", "name": "Absolute temperature", "unit": "K", "description": "Temperature of the solution, typically 298 K."},
-        {"symbol": "\\Delta S_{\\mathrm{folding}}", "name": "Entropy change of folding", "unit": "kJ/mol/K", "description": "Negative configurational entropy loss, here -n k_B ln q, about -0.91 kJ/(mol·K) for 100 residues."},
-        {"symbol": "n", "name": "Chain length", "unit": "1", "description": "Number of residues; larger chains pay a larger entropy penalty."},
-        {"symbol": "k_B", "name": "Boltzmann constant", "unit": "J/mol/K", "description": "8.31 J/(mol·K) in molar form; 1.381 × 10^-23 J/K per molecule."},
-        {"symbol": "q", "name": "Conformations per residue", "unit": "1", "description": "Number of backbone conformations per residue, q = 3 in the slide's toy model."}
+        {
+          "symbol": "\\Delta G_{\\mathrm{folding}}",
+          "name": "Free energy change of folding",
+          "unit": "kJ/mol",
+          "description": "Negative for a spontaneously folding protein; the native state wins by only about 1 kJ/mol per residue."
+        },
+        {
+          "symbol": "\\Delta H_{\\mathrm{folding}}",
+          "name": "Enthalpy change of folding",
+          "unit": "kJ/mol",
+          "description": "Favourable (negative) contribution from the hydrophobic effect, hydrogen bonds, packing and salt bridges."
+        },
+        {
+          "symbol": "T",
+          "name": "Absolute temperature",
+          "unit": "K",
+          "description": "Temperature of the solution, typically 298 K."
+        },
+        {
+          "symbol": "\\Delta S_{\\mathrm{folding}}",
+          "name": "Entropy change of folding",
+          "unit": "kJ/mol/K",
+          "description": "Negative configurational entropy loss, here -n k_B ln q, about -0.91 kJ/(mol·K) for 100 residues."
+        },
+        {
+          "symbol": "n",
+          "name": "Chain length",
+          "unit": "1",
+          "description": "Number of residues; larger chains pay a larger entropy penalty."
+        },
+        {
+          "symbol": "k_B",
+          "name": "Boltzmann constant",
+          "unit": "J/mol/K",
+          "description": "8.31 J/(mol·K) in molar form; 1.381 × 10^-23 J/K per molecule."
+        },
+        {
+          "symbol": "q",
+          "name": "Conformations per residue",
+          "unit": "1",
+          "description": "Number of backbone conformations per residue, q = 3 in the slide's toy model."
+        }
       ],
       "whenToUse": "A question asks why folded proteins are only marginally stable, asks you to compare the folding forces (hydrophobic effect versus entropy and hydrogen bonds), or gives ΔH and ΔS and asks for ΔG or for the stability per residue.",
-      "recognise": ["\"free energy of folding\"", "\"marginally stable\"", "why the forces cancel", "ΔH and ΔS given", "stability per residue"],
-      "rearrangements": [
-        {"for": "T", "latex": "T = \\frac{\\Delta H_{\\mathrm{folding}} - \\Delta G_{\\mathrm{folding}}}{\\Delta S_{\\mathrm{folding}}}", "note": "Temperature at which folding and unfolding balance (the melting temperature) for given ΔH and ΔG."},
-        {"for": "\\Delta G_{\\mathrm{res}}", "latex": "\\Delta G_{\\mathrm{res}} = \\frac{\\Delta G_{\\mathrm{folding}}}{n}", "note": "Marginal stability per residue; a few kJ/mol per residue is the textbook value."}
+      "recognise": [
+        "\"free energy of folding\"",
+        "\"marginally stable\"",
+        "why the forces cancel",
+        "ΔH and ΔS given",
+        "stability per residue"
       ],
-      "assumptions": ["Two-state folding: only the folded and unfolded ensembles matter.", "ΔH and ΔS are taken as temperature-independent over the range considered.", "ΔS and ΔH refer to the same unfolded-to-folded transition at the same pH and solvent conditions.", "The hydrophobic effect is the dominant favourable term; hydrogen bonds are roughly self-cancelling between the two states."],
+      "rearrangements": [
+        {
+          "for": "T",
+          "latex": "T = \\frac{\\Delta H_{\\mathrm{folding}} - \\Delta G_{\\mathrm{folding}}}{\\Delta S_{\\mathrm{folding}}}",
+          "note": "Temperature at which folding and unfolding balance (the melting temperature) for given ΔH and ΔG."
+        },
+        {
+          "for": "\\Delta G_{\\mathrm{res}}",
+          "latex": "\\Delta G_{\\mathrm{res}} = \\frac{\\Delta G_{\\mathrm{folding}}}{n}",
+          "note": "Marginal stability per residue; a few kJ/mol per residue is the textbook value."
+        }
+      ],
+      "derivedFrom": [
+        {
+          "name": "Gibbs free energy",
+          "latex": "\\Delta G = \\Delta H - T\\,\\Delta S",
+          "note": "Standard thermodynamic relation at constant temperature and pressure."
+        },
+        {
+          "name": "Entropy penalty substitution",
+          "latex": "\\Delta G_{folding} = \\Delta H_{folding} + n\\, k_B\\, T\\,\\ln q",
+          "note": "Substituting \\Delta S_{folding} = -n k_B \\ln q makes the entropy term positive (opposes folding)."
+        }
+      ],
+      "alternativeForms": [
+        {
+          "for": "\\Delta H_{folding}",
+          "latex": "\\Delta H_{folding} = \\Delta G_{folding} + T\\,\\Delta S_{folding}",
+          "note": "Enthalpy change inferred from free energy and entropy of folding."
+        }
+      ],
+      "assumptions": [
+        "Two-state folding: only the folded and unfolded ensembles matter.",
+        "ΔH and ΔS are taken as temperature-independent over the range considered.",
+        "ΔS and ΔH refer to the same unfolded-to-folded transition at the same pH and solvent conditions.",
+        "The hydrophobic effect is the dominant favourable term; hydrogen bonds are roughly self-cancelling between the two states."
+      ],
       "workedExample": {
         "question": "A 100-residue protein folds with ΔH = -400 kJ/mol and ΔS = -0.913 kJ/(mol·K). What is ΔG of folding at 298 K and how stable is the folded state per residue?",
-        "steps": ["Entropy term: -TΔS = -(298 K)(-0.913 kJ/(mol·K)) = +272 kJ/mol.", "ΔG = ΔH - TΔS = -400 + 272 = -128 kJ/mol.", "Per residue: -128 kJ/mol ÷ 100 residues = -1.28 kJ/mol per residue."],
+        "steps": [
+          "Entropy term: -TΔS = -(298 K)(-0.913 kJ/(mol·K)) = +272 kJ/mol.",
+          "ΔG = ΔH - TΔS = -400 + 272 = -128 kJ/mol.",
+          "Per residue: -128 kJ/mol ÷ 100 residues = -1.28 kJ/mol per residue."
+        ],
         "answer": "ΔG_folding ≈ -128 kJ/mol at 298 K, i.e. about -1.3 kJ/mol per residue: folded, but only marginally (a few hydrogen bonds' worth, since one H-bond is worth 20-25 kJ/mol)."
       },
-      "commonMistakes": ["Adding TΔS instead of subtracting it, or dropping the entropy sign so the entropy term stabilises the fold: folding costs entropy, so -TΔS is positive and opposes folding.", "Reading a small |ΔG| as instability: the folded state has ΔG < 0, just barely, so one mutation or a change in temperature or pH can flip the sign.", "Forgetting that the entropy penalty scales with n: for a long protein the hydrophobic driving force must grow with chain length or it will not fold."],
-      "topicIds": ["protein-structure-and-folding"]
+      "commonMistakes": [
+        "Adding TΔS instead of subtracting it, or dropping the entropy sign so the entropy term stabilises the fold: folding costs entropy, so -TΔS is positive and opposes folding.",
+        "Reading a small |ΔG| as instability: the folded state has ΔG < 0, just barely, so one mutation or a change in temperature or pH can flip the sign.",
+        "Forgetting that the entropy penalty scales with n: for a long protein the hydrophobic driving force must grow with chain length or it will not fold."
+      ],
+      "topicIds": [
+        "protein-structure-and-folding"
+      ]
     }
   ]
 }

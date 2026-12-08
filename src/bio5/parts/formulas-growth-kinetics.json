@@ -22,6 +22,14 @@
         {"for": "t", "latex": "t = t_0 + \\frac{\\ln(N/N_0)}{\\mu}", "note": "Time to grow from N_0 to a target N (exercise 5b)."},
         {"for": "\\log_{10} N", "latex": "\\log_{10} N = \\log_{10} N_0 + \\frac{\\mu t}{2.303}", "note": "Base-10 form; on a log10 plot the exponential phase is a straight line of slope \\(\\mu/2.303\\)."}
       ],
+      "derivedFrom": [
+        {"name":"Differential growth law","latex":"dN/dt = \\mu N \\Rightarrow \\ln(N/N_0) = \\mu(t-t_0)","note":"Balanced exponential growth: each cell divides at the same constant rate mu (Malthusian growth)."},
+        {"name":"Solution by separation of variables","latex":"N(t) = N_0 e^{\\mu(t-t_0)}","note":"Integrating dN/N = mu dt from N0 at t0 to N at t gives the exponential law."}
+      ],
+      "alternativeForms": [
+        {"for":"fold change","latex":"N/N_0 = e^{\\mu(t-t_0)} = 2^{(t-t_0)/g}","note":"How many times larger the population is after the interval."},
+        {"for":"doublings elapsed","latex":"n = \\mu(t-t_0)/\\ln 2 = \\log_2(N/N_0)","note":"Number of doubling times elapsed; links the growth rate to generation counting."}
+      ],
       "assumptions": [
         "The culture is in the exponential phase: resources in excess, no inhibitor or waste accumulating, so \\(\\mu\\) is constant.",
         "One homogeneous population in a closed vessel, every cell dividing at the same rate.",
@@ -65,6 +73,14 @@
         {"for": "g", "latex": "g = \\frac{0.693}{\\mu}", "note": "Generation time from a growth rate you have measured or been given."},
         {"for": "n (number of doublings)", "latex": "n = \\frac{\\ln(N/N_0)}{\\ln 2} = \\frac{\\mu t}{0.693}", "note": "Doublings needed to go from N_0 to N, and doublings achieved in time t."},
         {"for": "t", "latex": "t = \\frac{0.693\\,n}{\\mu} = n\\,g", "note": "Time for n doublings — the back-of-the-envelope route used in exercise 5b."}
+      ],
+      "derivedFrom": [
+        {"name":"Doubling condition","latex":"N(t_0+g) = 2 N_0 \\Rightarrow e^{\\mu g} = 2 \\Rightarrow \\mu = \\ln 2/g","note":"After one generation time the population has doubled, which fixes mu from g."},
+        {"name":"Natural logarithm of two","latex":"\\ln 2 = 0.693147\\dots \\approx 0.693","note":"The rise in ln N produced by one doubling."}
+      ],
+      "alternativeForms": [
+        {"for":"doubling rate","latex":"\\dot n = 1/g = \\mu/\\ln 2","note":"How many generations the culture completes per hour."},
+        {"for":"hourly growth factor","latex":"e^\\mu = 2^{1/g}","note":"Factor by which the population multiplies in one hour."}
       ],
       "assumptions": [
         "Growth is exponential with a constant μ over the whole interval considered.",
@@ -111,6 +127,14 @@
         {"for": "N_0", "latex": "N_0 = N\\,e^{-\\mu(t-t_0)}", "note": "The same result written in natural logs."},
         {"for": "\\mu from a log10-plot slope", "latex": "\\mu = 2.303 \\times \\text{slope of } \\log_{10} N \\text{ against } t", "note": "On a log10 plot the exponential phase is straight; its slope is μ/2.303."},
         {"for": "g (generation time)", "latex": "g = \\frac{0.693}{\\mu}", "note": "Generation time from the fitted growth rate."}
+      ],
+      "derivedFrom": [
+        {"name":"Exponential law between two points","latex":"\\ln N - \\ln N_0 = \\mu(t - t_0)","note":"The slope of ln N versus t is mu between any two points of the exponential phase."},
+        {"name":"Change of logarithm base","latex":"\\ln x = \\ln 10\\, \\log_{10} x \\approx 2.303\\, \\log_{10} x","note":"Converting base-10 plate-readout slopes into natural-log growth rates."}
+      ],
+      "alternativeForms": [
+        {"for":"semi-log slope","latex":"\\text{slope} = \\Delta\\log_{10} N/\\Delta t = \\mu/2.303","note":"The slope of a base-10 log plot; multiplying by 2.303 recovers mu."},
+        {"for":"fold change over the interval","latex":"N/N_0 = 10^{\\mu\\Delta t/2.303} = e^{\\mu\\Delta t}","note":"Total fold increase between the two counts."}
       ],
       "assumptions": [
         "Both counts come from the exponential phase of the same batch, so μ is constant between them.",

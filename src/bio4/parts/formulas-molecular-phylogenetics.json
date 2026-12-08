@@ -24,6 +24,16 @@
         {"for": "s(a_i,b_j)", "latex": "s(a_i,b_j)=+1\\;\\text{if }a_i=b_j,\\qquad s(a_i,b_j)=-1\\;\\text{if }a_i\\neq b_j", "note": "Slide key: match +1, mismatch or indel -1."},
         {"for": "the traceback step", "latex": "S_{ij}-s(a_i,b_j)=S_{i-1,j-1},\\quad S_{ij}-g=S_{i-1,j},\\quad S_{ij}-g=S_{i,j-1}", "note": "Largest of the three gives the predecessor cell (diagonal, up or left)."}
       ],
+      "derivedFrom": [
+        {"name":"Dynamic programming (Bellman optimality)","latex":"S_{ij} = \\max\\{\\text{predecessor cell} + \\text{step cost}\\}","note":"The best alignment of two prefixes decomposes into the best prefix alignment plus one final step (match/mismatch or gap)."},
+        {"name":"Additive scoring scheme","latex":"\\text{score} = \\sum_{\\text{columns}} \\text{column score}","note":"Match +1, mismatch -1, gap -1; the total score is the sum over alignment columns."},
+        {"name":"Global (end-to-end) alignment constraint","latex":"\\text{both sequences run end to end; answer is the bottom-right cell }S_{ij}","note":"Unlike local alignment (Smith-Waterman), every residue must be aligned."}
+      ],
+      "alternativeForms": [
+        {"for":"matrix edges","latex":"S_{00}=0,\\quad S_{i0}=i\\,g,\\quad S_{0j}=j\\,g","note":"First row and column fall by one gap penalty per residue."},
+        {"for":"substitution score","latex":"s(a_i,b_j)=+1\\;\\text{if match},\\quad s(a_i,b_j)=-1\\;\\text{if mismatch/indel}","note":"Slide scoring key."},
+        {"for":"traceback predecessor","latex":"\\text{choose diagonal/up/left according to which term realised }S_{ij}","note":"Traceback reconstructs the aligned strings from the final cell."}
+      ],
       "assumptions": [
         "Scores are additive over columns: the best alignment of two prefixes is the best of three predecessor cells plus the last step's cost.",
         "Every alignment of the prefixes ends with exactly one diagonal, up or left step, so the three cases are exhaustive.",
@@ -64,6 +74,16 @@
       "rearrangements": [
         {"for": "t", "latex": "t = \\frac{c}{k}", "note": "Dates a split: observed % change divided by the rate calibrated for that protein."},
         {"for": "k", "latex": "k = \\frac{c}{t}", "note": "The protein's rate from a dated calibration point (fossil or biogeographic event), or the slope of the %-change-versus-time line."}
+      ],
+      "derivedFrom": [
+        {"name":"Constant-rate substitution (linear clock)","latex":"c = k t\\;(d = 2\\mu t)","note":"Substitutions accumulate at a roughly constant rate per neutral site, so change grows linearly with time."},
+        {"name":"Two-lineage divergence","latex":"d = 2\\mu t","note":"Pairwise distance counts substitutions on both lineages since the common ancestor, hence the factor 2."},
+        {"name":"Percent conversion","latex":"k = 100\\times 2\\mu\\;(\\%/\\mathrm{Myr})","note":"Clock rate in percent per Myr from the per-lineage substitution rate."}
+      ],
+      "alternativeForms": [
+        {"for":"divergence time","latex":"t = c/k = d/(2\\mu)","note":"Dates a split from the observed change divided by the calibrated rate."},
+        {"for":"clock rate","latex":"k = c/t","note":"Protein's rate from a dated calibration point (fossil or biogeographic event)."},
+        {"for":"pairwise distance","latex":"d = 2\\mu t","note":"Substitutions per site between the two sequences."}
       ],
       "assumptions": [
         "Substitutions accumulate at a roughly constant rate per neutral site, so change grows linearly with time and the calibration line is straight through the origin.",

@@ -24,6 +24,14 @@
         {"for": "L", "latex": "\\text{High lac expression} \\Rightarrow L > 0", "note": "Lactose is necessary but not sufficient for high expression."},
         {"for": "G", "latex": "\\text{High lac expression} \\Rightarrow G = 0", "note": "Glucose must be absent; this is the arm students forget."}
       ],
+      "derivedFrom": [
+        {"name": "Boolean AND gate", "latex": "y = x_1 \\land x_2", "note": "High output requires both inputs true at once; either input false gives no high expression."},
+        {"name": "Two independent regulatory arms", "latex": "\\text{repressor/operator (lactose)} \\; \\times \\; \\text{CAP site/cAMP-CRP (glucose)}", "note": "The lac operon integrates two independent signals: negative control by the repressor and positive control by cAMP-CRP."}
+      ],
+      "alternativeForms": [
+        {"for": "not-high condition (De Morgan)", "latex": "\\neg \\text{High} \\iff (L = 0) \\lor (G > 0)", "note": "The operon fails to be highly expressed when lactose is absent or glucose is present."},
+        {"for": "lactose as necessary condition", "latex": "\\text{High} \\implies (L > 0)", "note": "Lactose presence (via allolactose) is necessary but not sufficient for high expression."}
+      ],
       "assumptions": [
         "L and G are the sugar concentrations in the growth medium, with 0 meaning the sugar is absent.",
         "L > 0 means lactose is present, so allolactose can form and release the repressor (allolactose, not lactose, is the inducer).",
@@ -74,6 +82,14 @@
         {"for": "the high-expression condition", "latex": "\\text{High} \\iff (L > 0) \\land (G = 0)", "note": "Boolean form; every other combination gives Low or Off."},
         {"for": "the repressor arm alone", "latex": "\\text{Operator occupied} \\iff L = 0", "note": "Negative arm on its own: with no lactose the repressor dimer sits on the operator and polymerase is deflected away."},
         {"for": "the activator arm alone", "latex": "\\text{CAP site occupied} \\iff G = 0", "note": "Positive arm on its own: only when glucose is absent is cAMP high enough for cAMP-CRP to bind the CAP site."}
+      ],
+      "derivedFrom": [
+        {"name": "Composition of the two regulatory arms", "latex": "High = (L>0)\\land(G=0); \\; Low = (L>0)\\land(G>0); \\; Off = (L=0)", "note": "The three states partition all four lactose/glucose combinations of the classic Jacob-Monod lac operon."},
+        {"name": "Negative plus positive control", "latex": "\\text{repressor at operator} \\; + \\; \\text{cAMP-CRP at CAP site}", "note": "Lactose acts through the repressor/operator; glucose acts through cAMP-CRP at the CAP site."}
+      ],
+      "alternativeForms": [
+        {"for": "glucose gate causal chain", "latex": "G > 0 \\implies \\text{low cAMP} \\implies \\text{CRP inactive} \\implies \\text{CAP site empty}", "note": "Why glucose present keeps the operon at Low rather than High."},
+        {"for": "numerical state score", "latex": "s = \\mathbf{1}_{L>0} + \\mathbf{1}_{G=0} \\; (\\text{Off}=0, \\; \\text{Low}=1, \\; \\text{High}=2)", "note": "Ordering of states by how many of the two gates are satisfied."}
       ],
       "assumptions": [
         "The two regulatory elements are independent: the repressor/operator senses lactose, the CAP site senses glucose.",
@@ -126,6 +142,14 @@
         {"for": "t_{\\mathrm{tx}}", "latex": "t_{\\mathrm{tx}} = \\frac{L_{\\mathrm{tx}}}{v_{\\mathrm{elong}}}", "note": "Transcription time from length and elongation rate."},
         {"for": "n_{\\mathrm{tx}}", "latex": "n_{\\mathrm{tx}} = \\frac{60}{t_{\\mathrm{tx}}}", "note": "Transcripts per minute per polymerase (60 seconds per minute)."}
       ],
+      "derivedFrom": [
+        {"name": "Additivity of contiguous sequence length", "latex": "L_{\\mathrm{tx}} = \\sum_i L_i", "note": "Coding sequences on one polycistronic mRNA add linearly; one bp of coding DNA gives one nt of mRNA."},
+        {"name": "Constant-rate synthesis", "latex": "t = \\frac{L}{v} \\quad \\text{and} \\; \\text{one copy of each CDS per mRNA} \\Rightarrow \\text{1:1:1 output}", "note": "Transcription time is length over elongation rate; equimolar protein output from a single promoter."}
+      ],
+      "alternativeForms": [
+        {"for": "elongation rate from time and length", "latex": "v_{\\mathrm{elong}} = \\frac{L_{\\mathrm{tx}}}{t_{\\mathrm{tx}}}", "note": "Polymerase speed inferred from transcript length and measured transcription time."},
+        {"for": "protein molar ratio", "latex": "N_j : N_k = 1 : 1 \\; \\forall j,k", "note": "Every transcript carries one copy of each gene, so all enzymes are equimolar."}
+      ],
       "assumptions": [
         "One base pair of coding DNA gives one nucleotide of mRNA.",
         "All genes in the operon are on one transcript: equimolar output (1:1:1 protein ratio).",
@@ -172,6 +196,14 @@
       "rearrangements": [
         {"for": "N_{\\mathrm{TF}}", "latex": "N_{\\mathrm{TF}} = n_{\\mathrm{ribo}} \\times n_{\\mathrm{tx}} \\times k_{\\mathrm{tl}}", "note": "TF proteins from ribosomes, mRNAs and translation rate."},
         {"for": "N_{\\mathrm{bind}}", "latex": "N_{\\mathrm{bind}} = N_{\\mathrm{TF}} \\times n_{\\mathrm{prom}}", "note": "Promoter binding events from TF count and promoters per TF."}
+      ],
+      "derivedFrom": [
+        {"name": "Translation cascade multiplication", "latex": "N_{\\mathrm{TF}} = n_{\\mathrm{tx}}\\, n_{\\mathrm{ribo}}\\, k_{\\mathrm{tl}} \\, t", "note": "Protein output multiplies across the gene → mRNA → ribosome → protein chain (per unit time)."},
+        {"name": "Binding-site multiplicity", "latex": "N_{\\mathrm{bind}} = N_{\\mathrm{TF}}\\, n_{\\mathrm{prom}}", "note": "Each TF protein can occupy several target promoters, so occupancies multiply TF count by targets per TF."}
+      ],
+      "alternativeForms": [
+        {"for": "mRNAs needed for a TF target", "latex": "n_{\\mathrm{tx}} = \\frac{N_{\\mathrm{TF}}}{n_{\\mathrm{ribo}}\\, k_{\\mathrm{tl}}}", "note": "TF mRNA molecules required to reach a target TF protein count."},
+        {"for": "target promoters per TF", "latex": "n_{\\mathrm{prom}} = \\frac{N_{\\mathrm{bind}}}{N_{\\mathrm{TF}}}", "note": "Promoters per TF protein inferred from total binding events."}
       ],
       "assumptions": [
         "Each ribosome on a TF mRNA produces TF protein at the translation rate.",

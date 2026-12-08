@@ -281,6 +281,14 @@ use the existing CSS classes: `callout`, `pill`, `formula-card`, `figure`,
   "rearrangements": [
     { "for": "[A^-]/[HA]", "latex": "10^{pH - pK_a}", "note": "The base-to-acid ratio." }
   ],
+  "derivedFrom": [
+    { "name": "Ideal gas law", "latex": "pV = nRT", "note": "The pressure–volume–temperature relation the formula rests on." },
+    { "name": "van 't Hoff factor", "latex": "i = 1 + \\alpha(n - 1)", "note": "Particle count correction for electrolytes that dissociate into n ions." }
+  ],
+  "alternativeForms": [
+    { "for": "solve for concentration", "latex": "c = \\Pi/(iRT)", "note": "Read the solute concentration back from a measured osmotic pressure." },
+    { "for": "U-tube height form", "latex": "\\Pi = \\rho g h", "note": "Osmotic pressure expressed as an equivalent liquid column height h." }
+  ],
   "assumptions": ["Dilute solution, activities ≈ concentrations.", "…"],
   "workedExample": {
     "question": "…",
@@ -297,6 +305,25 @@ use the existing CSS classes: `callout`, `pill`, `formula-card`, `figure`,
 
 Every formula must have: a name, a LaTeX body that compiles, a list of
 variables with units, assumptions, a worked example, and common mistakes.
+
+Two optional sections sit between `rearrangements` and `assumptions`:
+
+- **`derivedFrom[]`** — the parent formulae this one is derived from. Each entry
+  has `name` (the parent's name), `latex` (the parent equation), `note` (how the
+  connection works), and optionally `id` (a link to another formula card on the
+  site). Use this to show the physics or maths a formula rests on — e.g. osmotic
+  pressure `\Pi = cRT` is derived from the ideal gas law `pV = nRT`.
+- **`alternativeForms[]`** — extra or rearranged forms of the same formula that
+  are worth knowing separately. Each entry has `for` (what it solves for),
+  `latex` (the equation), and `note` (when to use it). Use this for forms that
+  the automatic rearranger doesn't cover or that deserve their own explanation
+  — e.g. solving `\Pi = cRT` for concentration as `c = \Pi/(cRT)`.
+
+The field order in a formula card is:
+`id` → `name` → `priority` → `latex` → `summary` → `variables` → `whenToUse`
+→ `recognise` → `rearrangements` → `derivedFrom` → `alternativeForms`
+→ `assumptions` → `workedExample` → `commonMistakes` → `topicIds`
+→ `calculatorIds` → `simIds` → `exampleIds`.
 
 ### 3.4 `examples[]` — one per problem category
 

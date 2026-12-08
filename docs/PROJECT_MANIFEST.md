@@ -7,10 +7,10 @@ page-transcription records. Regenerate it after any content change.*
 
 | Module | Title | Built | Topics | Formulas | Examples | Calculators | Simulations | Practice Q | Priority H/M/L |
 |---|---|:-:|---:|---:|---:|---:|---:|---:|---|
-| BIO1 | The characteristics and physical requirements of life | ✅ | 10 | 29 | 31 | 14 | 5 | 41 | 4/5/1 |
-| BIO2 | The central dogma — information flow in biology | ✅ | 10 | 22 | 30 | 8 | 4 | 39 | 4/5/1 |
-| BIO3 | Proteins | ✅ | 10 | 27 | 30 | 4 | 4 | 40 | 6/3/1 |
-| BIO4 | An engineering perspective on evolution and ecology | ✅ | 10 | 26 | 30 | 14 | 4 | 39 | 5/4/1 |
+| BIO1 | The characteristics and physical requirements of life | ✅ | 10 | 27 | 34 | 21 | 5 | 45 | 4/5/1 |
+| BIO2 | The central dogma — information flow in biology | ✅ | 11 | 29 | 31 | 8 | 4 | 39 | 4/5/2 |
+| BIO3 | Proteins | ✅ | 10 | 27 | 31 | 6 | 4 | 40 | 6/3/1 |
+| BIO4 | An engineering perspective on evolution and ecology | ✅ | 10 | 26 | 30 | 14 | 4 | 55 | 5/4/1 |
 | BIO5 | The role of microorganisms | ✅ | 10 | 30 | 30 | 14 | 4 | 39 | 4/6/0 |
 | BIO6 | AI and big data in biology | ✅ | 10 | 25 | 30 | 14 | 4 | 39 | 5/4/1 |
 
@@ -70,10 +70,10 @@ estimates.
 
 | Module | Focus items | Question types | Traps | Focus items linked to a topic | Practice by difficulty |
 |---|---:|---:|---:|---:|---|
-| BIO1 | 10 | 6 | 9 | 10/10 | 11 easy, 20 medium, 10 hard |
+| BIO1 | 10 | 6 | 9 | 10/10 | 11 easy, 24 medium, 10 hard |
 | BIO2 | 9 | 6 | 9 | 9/9 | 10 easy, 19 medium, 10 hard |
 | BIO3 | 7 | 5 | 6 | 7/7 | 10 easy, 19 medium, 11 hard |
-| BIO4 | 10 | 7 | 13 | 10/10 | 10 easy, 19 medium, 10 hard |
+| BIO4 | 10 | 7 | 13 | 10/10 | 14 easy, 29 medium, 12 hard |
 | BIO5 | 9 | 5 | 10 | 9/9 | 10 easy, 19 medium, 10 hard |
 | BIO6 | 9 | 5 | 10 | 9/9 | 10 easy, 19 medium, 10 hard |
 
@@ -81,9 +81,9 @@ estimates.
 
 | Module | Topics with theory | Formula cards complete | Worked examples | Topics with a practice question | Formulas linked to a topic |
 |---|---:|---:|---:|---:|---:|
-| BIO1 | 10/10 | 29/29 | 31 | 10/10 | 29/29 |
-| BIO2 | 10/10 | 22/22 | 30 | 10/10 | 22/22 |
-| BIO3 | 10/10 | 27/27 | 30 | 10/10 | 27/27 |
+| BIO1 | 10/10 | 27/27 | 34 | 10/10 | 27/27 |
+| BIO2 | 11/11 | 29/29 | 31 | 10/11 | 29/29 |
+| BIO3 | 10/10 | 27/27 | 31 | 10/10 | 27/27 |
 | BIO4 | 10/10 | 26/26 | 30 | 10/10 | 26/26 |
 | BIO5 | 10/10 | 30/30 | 30 | 10/10 | 30/30 |
 | BIO6 | 10/10 | 25/25 | 30 | 10/10 | 25/25 |
@@ -101,19 +101,26 @@ estimates.
 - `bio1-poiseuille-flow` — Pressure-driven flow calculator (Hagen-Poiseuille) (9 variables, 5 equations)
 - `bio1-atp-budget` — ATP and charge-separation energy budget (10 variables, 7 equations)
 - `bio1-free-energy-budget` — Gibbs free energy and entropy budget (12 variables, 8 equations)
-- `stokes-einstein` — Stokes–Einstein diffusion coefficient (6 variables, 4 equations)
-- `swim-vs-wait` — Swimming versus waiting crossover (4 variables, 4 equations)
-- `excess-membrane-charge` — Excess membrane charge (5 variables, 5 equations)
-- `capacitor-energy` — Energy stored in a charge-separated membrane (8 variables, 5 equations)
-- `allometric-law` — Allometric scaling law (8 variables, 5 equations)
-- `carbon-isotope-ratio` — Carbon isotope ratio and delta-13C (7 variables, 6 equations)
-- `ficks-law` — Fick's law of diffusion (6 variables, 4 equations)
+- `bio1-stokes-einstein` — Stokes–Einstein diffusion coefficient (4 variables, 2 equations)
+- `bio1-swim-vs-wait` — Swimming versus waiting crossover (4 variables, 4 equations)
+- `bio1-excess-membrane-charge` — Excess membrane charge (4 variables, 5 equations)
+- `bio1-capacitor-energy` — Energy stored in a charge-separated membrane (7 variables, 5 equations)
+- `bio1-allometric-law` — Allometric scaling law (8 variables, 5 equations)
+- `bio1-carbon-isotope-ratio` — Carbon isotope ratio and delta-13C (6 variables, 6 equations)
+- `bio1-ficks-law` — Fick's law of diffusion (6 variables, 4 equations)
+- `bio1-turgor-pressure` — Turgor pressure calculator (5 variables, 2 equations)
+- `bio1-atp-storage` — ATP energy stored in a cell (7 variables, 4 equations)
+- `bio1-atp-vs-electrical` — ATP energy vs electrical energy of a cell (13 variables, 8 equations)
+- `bio1-ecoli-ribosomes` — Ribosomes to copy an E. coli proteome (15 variables, 8 equations)
+- `bio1-fat-cell-energy-density` — Fat cell vs ATP cell energy density (14 variables, 8 equations)
+- `bio1-reynolds-number` — Reynolds number of pressure-driven flow (9 variables, 5 equations)
+- `bio1-trna-discrimination` — tRNA docking energy difference vs translation error rate (4 variables, 3 equations)
 
 **Simulations**
 
 - `bio1-diffusion-vs-swimming` — Swimming or waiting? (3 parameters)
 - `bio1-surface-to-volume` — Why cells stay small (2 parameters)
-- `bio1-flow-regimes` — Low-Reynolds-number transport and the ATP cost of swimming (9 parameters)
+- `bio1-flow-regimes` — Low-Reynolds-number transport and the ATP cost of swimming (8 parameters)
 - `bio1-cell-tonicity` — Cell tonicity simulator (swelling, turgor, lysis) (5 parameters)
 - `bio1-turing-pattern` — Turing pattern (reaction-diffusion) simulator (5 parameters)
 
@@ -125,10 +132,10 @@ estimates.
 - `orf-finder-chance` — ORF finder & chance-ORF calculator (8 variables, 7 equations)
 - `cell-information-budget` — Information budget of a cell (21 variables, 10 equations)
 - `pcr-amplification` — PCR amplification calculator (7 variables, 7 equations)
-- `pcr-copies` — PCR exponential amplification (4 variables, 4 equations)
 - `sequence-space` — Size of the sequence space (5 variables, 4 equations)
 - `crispr-specificity` — CRISPR guide-target match probability (5 variables, 4 equations)
 - `codon-space` — Size of the genetic code and minimum codon length (5 variables, 3 equations)
+- `transcript-concentration` — Transcript concentration in a cell (3 variables, 1 equations)
 
 **Simulations**
 
@@ -145,6 +152,8 @@ estimates.
 - `entropic-stretch-force` — Entropic stretching force (ssDNA vs dsDNA) (11 variables, 10 equations)
 - `antivenom-dose` — Antivenom dose and vial calculator (23 variables, 8 equations)
 - `peptide-mass-mz` — Peptide synthesis, mass and m/z calculator (13 variables, 8 equations)
+- `peptide-mz` — Peptide m/z (mass spectrometry) (4 variables, 3 equations)
+- `molar-mass-molecules` — Molar mass, moles and molecules (5 variables, 3 equations)
 
 **Simulations**
 
@@ -185,7 +194,7 @@ estimates.
 
 - `calc-batch-growth` — Batch growth and cell-factory sizing (9 variables, 9 equations)
 - `calc-molecular-clock` — rRNA molecular clock and divergence time (5 variables, 3 equations)
-- `redox-free-energy-calculator` — Redox free energy (4 variables, 1 equations)
+- `redox-free-energy-calculator` — Redox free energy (3 variables, 1 equations)
 - `sab-association-calculator` — Sørensen association index (3 variables, 1 equations)
 - `mutation-supply-calculator` — Mutation supply (7 variables, 3 equations)
 - `selection-on-resistance-calculator` — Selection on resistance (7 variables, 4 equations)
@@ -222,7 +231,7 @@ estimates.
 - `multi-head-attention-calculator` — Multi-head attention (3 variables, 1 equations)
 - `circuit-success-probability-calculator` — Quantum circuit success probability (7 variables, 3 equations)
 - `forward-diffusion-calculator` — Forward diffusion (4 variables, 1 equations)
-- `reverse-diffusion-step-calculator` — Reverse diffusion step (8 variables, 1 equations)
+- `reverse-diffusion-step-calculator` — Reverse diffusion step (9 variables, 2 equations)
 
 **Simulations**
 
@@ -235,11 +244,17 @@ estimates.
 
 | Test | Command | Result |
 |---|---|---|
-| — | — | see `docs/TEST_RESULTS.md` |
+| Content validation | `npm run validate` | 6 modules, 68 calculators, 25 simulations — 0 errors, 0 warnings |
+| Content audit | `npm run audit` | 6 modules, 68 calculators, 25 simulations — all audit checks passed |
+| Part files | `npm run check:content` | 338 files OK across 6 modules |
+| Numeric claims | `npm run check:numbers` | 1,498 numeric claims re-derived; all agree; 6,070 strings skipped as non-arithmetic |
+| Build | `npm run build` | 6 modules, 60 topics, 166 formulas, 186 examples, 68 calculators, 25 simulations, 257 practice, 1,604 search records, 2,612 links, 0 broken |
+| Unit tests | `npm test` | 161 tests: 161 pass, 0 fail |
 
 ## Outstanding issues
 
 - **BIO1:** no research report at `docs/modules/bio1.md`.
+- **BIO2:** no practice question for Molecular structures: nucleosides, sugars and amino acids.
 - **BIO2:** no research report at `docs/modules/bio2.md`.
 - **BIO3:** no research report at `docs/modules/bio3.md`.
 - **BIO4:** no research report at `docs/modules/bio4.md`.

@@ -4,7 +4,7 @@
   var BIO = root.BIO;
 
   BIO.calculators.register({
-    id: 'capacitor-energy',
+    id: 'bio1-capacitor-energy',
     name: 'Energy stored in a charge-separated membrane',
     topic: 'Energy and dissipation',
     topicIds: ['energy-and-dissipation'],

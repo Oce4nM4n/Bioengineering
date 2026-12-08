@@ -31,6 +31,14 @@
         {"for": "N", "latex": "N = N_0\\,e^{\\mu(t-t_0)} = N_0\\,2^{(t-t_0)/g}", "note": "The doubling form: every g hours the population doubles."},
         {"for": "Y_{P/X}", "latex": "Y_{P/X} = \\frac{P}{N_0\\,e^{\\mu(t-t_0)}}", "note": "Back-calculate the yield coefficient from a measured titre."}
       ],
+      "derivedFrom": [
+        {"name":"Exponential growth law","latex":"dN/dt = \\mu N \\Rightarrow N(t) = N_0 e^{\\mu(t-t_0)}","note":"Balanced exponential growth: the fractional increase in cell number per unit time is constant (µ)."},
+        {"name":"Yield coefficient definition","latex":"P = Y_{P/X} X \\approx Y_{P/X} N","note":"Product mass is biomass times the product-to-biomass yield; cell number N is used as the biomass measure."}
+      ],
+      "alternativeForms": [
+        {"for":"specific growth rate","latex":"\\mu = \\ln 2 / g = 0.693/g","note":"Growth rate from the doubling time (same relation as the generation-time card)."},
+        {"for":"cell number in doubling form","latex":"N = N_0\\, 2^{(t-t_0)/g}","note":"Equivalent to the exponential form: the population doubles once per generation time g."}
+      ],
       "assumptions": [
         "Exponential (balanced) growth over the whole interval: constant mu, constant yield, no lag phase and no death or substrate limitation",
         "Well-mixed batch or fed-batch reactor held at constant temperature, pH and dissolved oxygen",
@@ -82,6 +90,14 @@
         {"for": "g", "latex": "g = \\frac{t - t_0}{n}", "note": "Doubling time from the elapsed time and the number of doublings."},
         {"for": "t", "latex": "t = t_0 + g\\,n = t_0 + \\frac{g\\,\\ln(N/N_0)}{\\ln 2} = t_0 + \\frac{\\ln(N/N_0)}{\\mu}", "note": "Run time needed to reach the target cell number."}
       ],
+      "derivedFrom": [
+        {"name":"Exponential growth law","latex":"N = N_0 e^{\\mu(t-t_0)} \\text{ with } \\mu = \\ln 2/g","note":"Substituting µ and taking logarithms converts the growth equation into a generation count."},
+        {"name":"Definition of log2","latex":"n = \\log_2(N/N_0) \\Leftrightarrow N = N_0 2^n","note":"The number of doublings is the base-2 logarithm of the growth factor."}
+      ],
+      "alternativeForms": [
+        {"for":"final cell number","latex":"N = N_0\\, 2^{(t-t_0)/g} = N_0 e^{\\mu(t-t_0)}","note":"Population reached after a given time — the inverse of the generation-number equation."},
+        {"for":"doubling rate","latex":"\\dot n = 1/g = \\mu/\\ln 2","note":"How many generations the culture completes per hour."}
+      ],
       "assumptions": [
         "The cells grow exponentially between the two times, so the doubling time is constant",
         "No lag phase, no death phase and no nutrient limitation in between",
@@ -128,6 +144,14 @@
         {"for": "m_{lost}", "latex": "m_{lost} = f_{loss}\\,m_0", "note": "Direct: the mass the microbes take."},
         {"for": "m_0", "latex": "m_0 = \\frac{m_{kept}}{1 - f_{loss}}", "note": "Back-calculate the harvest when only the delivered mass is given."},
         {"for": "f_{loss}", "latex": "f_{loss} = \\frac{L}{100}", "note": "Convert a quoted percentage, e.g. 25 %, into a fraction."}
+      ],
+      "derivedFrom": [
+        {"name":"Mass conservation","latex":"m_0 = m_{\\text{kept}} + m_{\\text{lost}}","note":"The harvested mass is split into what reaches the consumer and what is lost to spoilage."},
+        {"name":"Percentage definition","latex":"L = 100 \\times \\text{fraction}","note":"A fraction is turned into a percent by multiplying by 100."}
+      ],
+      "alternativeForms": [
+        {"for":"kept fraction","latex":"m_{\\text{kept}}/m_0 = 1 - f_{\\text{loss}}","note":"Share of the harvest that reaches the consumer."},
+        {"for":"loss percentage from kept fraction","latex":"L = 100\\,(1 - m_{\\text{kept}}/m_0)","note":"Loss percentage computed from the delivered fraction of the harvest."}
       ],
       "assumptions": [
         "The FAO figure is a share of total food production, so it scales linearly with tonnage",

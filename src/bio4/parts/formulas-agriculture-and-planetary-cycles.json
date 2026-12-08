@@ -24,6 +24,15 @@
         {"for": "C(t)", "latex": "C(t) = C_{ss} + (C_0 - C_{ss})e^{-t/\\tau}", "note": "Transient after a step change in E; the gap closes as e^{-t/tau}."},
         {"for": "\\tau", "latex": "\\tau = \\frac{C_{ss}}{E} = \\frac{t_{1/2}}{\\ln 2}", "note": "Lifetime from an observed burden, or from a halving time."}
       ],
+      "derivedFrom": [
+        {"name":"Mass balance (accumulation = input − output)","latex":"\\frac{dC}{dt} = E - S","note":"The atmospheric burden changes by emissions minus sinks; setting the sink S = C/\\tau gives the one-box loss term."},
+        {"name":"First-order linear decay / exponential relaxation","latex":"\\frac{dC}{dt} = -\\frac{C}{\\tau} \\,\\Rightarrow\\, C(t) = C_{ss} + (C_0 - C_{ss})e^{-t/\\tau}","note":"With constant emissions the sink C/\\tau balances E at steady state C_{ss} = E\\tau, and after a step change the burden relaxes exponentially with time constant \\tau."}
+      ],
+      "alternativeForms": [
+        {"for":"net budget growth","latex":"\\frac{dC}{dt} = E - S","note":"Accumulation rate equals emissions minus sinks; a positive value means the methane burden is still growing."},
+        {"for":"steady-state burden","latex":"C_{ss} = E\\tau","note":"Burden held constant when emissions equal the sink (dC/dt = 0)."},
+        {"for":"cut that halts growth","latex":"\\Delta E = E - S = E - C/\\tau","note":"The emissions cut (TgCH4/yr) that brings net budget growth to zero."}
+      ],
       "assumptions": ["One well-mixed box: the sink removes C/tau per year, tau = 9 +/- 2 yr.", "tau is the same for natural and anthropogenic CH4; sinks do not change when emissions change.", "Printed budget figures are separately rounded, so the imbalance holds to about +/- 10 TgCH4/yr."],
       "workedExample": {
         "question": "Budget 2017: emissions 592 TgCH4/yr, sinks 571 TgCH4/yr, lifetime 9 yr. (a) Steady-state burden? (b) Net growth and the cut that halts it? (c) What if emissions are halved?",
@@ -62,6 +71,15 @@
         {"for": "m_N", "latex": "m_N = n_N M_N", "note": "Mass behind a mol/yr arrow: 17.0 x 10^9 mol N/yr x 14 g/mol = 2.38 x 10^11 g N/yr = 0.238 TgN/yr."},
         {"for": "m_{\\mathrm{TgN}}", "latex": "m_{\\mathrm{TgN}} = \\frac{n_N M_N}{10^{12}\\ \\mathrm{g/TgN}}", "note": "Turns a mol/yr arrow into the slide's TgN/yr so the two number sets can be compared."},
         {"for": "M_N", "latex": "M_{N_2} = 2M_N = 28.0\\ \\mathrm{g/mol}", "note": "Use 28 g/mol when a flux is counted in N2 molecules (Haber-Bosch) not N atoms."}
+      ],
+      "derivedFrom": [
+        {"name":"Amount-of-substance definition","latex":"n = m/M","note":"Moles equal mass divided by molar mass; the SI definition connecting mass and amount of substance."},
+        {"name":"SI prefix definition (tera)","latex":"1\\,\\mathrm{Tg} = 10^{12}\\,\\mathrm{g}","note":"A teragramme is 10^12 grammes, used to convert between slide units and grammes."}
+      ],
+      "alternativeForms": [
+        {"for":"mass flux from molar flux","latex":"m_N = n_N M_N","note":"Mass of nitrogen behind a mol/yr arrow; 17.0 x 10^9 mol N/yr x 14 g/mol = 2.38 x 10^11 g N/yr = 0.238 TgN/yr."},
+        {"for":"flux in TgN/yr","latex":"m_{\\mathrm{TgN}} = \\frac{n_N M_N}{10^{12}\\,\\mathrm{g/TgN}}","note":"Turns a mol/yr arrow into the slide's TgN/yr units so the two number sets can be compared."},
+        {"for":"N2 molecular molar mass","latex":"M_{N_2} = 2M_N = 28.0\\,\\mathrm{g/mol}","note":"Use 28 g/mol when the flux is counted in N2 molecules rather than N atoms."}
       ],
       "assumptions": ["The TgN figures are annual global totals, comparable directly with the diagram's mol/yr arrows.", "The flux is counted as nitrogen atoms; if a source counts N2 molecules, use 28 g/mol and double the mole count."],
       "workedExample": {

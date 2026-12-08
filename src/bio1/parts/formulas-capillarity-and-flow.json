@@ -26,6 +26,14 @@
         {"for": "d", "latex": "d = \\frac{4\\gamma\\cos\\theta}{\\rho\\, g\\, h}", "note": "Same law in diameter form (d = 2r₀); diameter is what slide 66's graph plots."},
         {"for": "\\gamma", "latex": "\\gamma = \\frac{\\rho\\, g\\, h\\, r_0}{2\\cos\\theta}", "note": "Surface tension inferred from a measured rise."}
       ],
+      "derivedFrom": [
+        {"name":"Force balance on the meniscus","latex":"2\\pi\\,r_0\\,\\gamma\\,\\cos\\theta = \\pi\\,r_0^2\\,\\rho\\,g\\,h","note":"Upward surface-tension force around the contact line (circumference × γ × cosθ) balances the downward weight of the lifted liquid column (πr₀² × ρ × g × h)."},
+        {"name":"Pressure difference across a curved interface","latex":"\\Delta p = \\gamma\\left(\\frac{1}{R_1} + \\frac{1}{R_2}\\right)","note":"Young–Laplace equation: pressure jump across a curved interface equals surface tension times the sum of principal curvatures; for a cylindrical meniscus this gives the 2γcosθ/r₀ term."}
+      ],
+      "alternativeForms": [
+        {"for":"diameter form","latex":"d = \\frac{4\\gamma\\cos\\theta}{\\rho\\, g\\, h}","note":"Same law using tube diameter d = 2r₀; this is the form plotted on slide 66's graph."},
+        {"for":"height from radius","latex":"h = \\frac{2\\gamma\\cos\\theta}{\\rho\\, g\\, r_0}","note":"Same law read as rise height from tube radius; shows h ∝ 1/r₀ - thinner tubes lift liquid higher."}
+      ],
       "assumptions": [
         "Static equilibrium: the column has stopped moving and the weight of the lifted liquid balances the surface-tension pull.",
         "The liquid wets the wall (θ < 90°, so cos θ > 0); a non-wetting liquid is pushed down instead.",
@@ -77,6 +85,15 @@
         {"for": "\\Delta p", "latex": "\\Delta p = \\frac{128\\,\\eta\\, l\\, Q}{\\pi\\, d^{4}}", "note": "Pressure drop needed to drive a given flow."},
         {"for": "d", "latex": "d = \\left(\\frac{128\\,\\eta\\, l\\, Q}{\\pi\\,\\Delta p}\\right)^{1/4}", "note": "Tube diameter required for a target flow."}
       ],
+      "derivedFrom": [
+        {"name":"Navier–Stokes for laminar pipe flow","latex":"\\eta\\,\\frac{1}{r}\\frac{d}{dr}\\left(r\\,\\frac{du}{dr}\\right) = \\frac{dp}{dx}","note":"The axial Navier–Stokes equation for steady, fully developed flow in a circular tube; integrating with no-slip at the wall gives the parabolic velocity profile."},
+        {"name":"Parabolic velocity profile","latex":"u(r) = \\frac{\\Delta p}{4\\,\\eta\\,l}\\left(R^2 - r^2\\right)","note":"Velocity as a function of radius r from the tube axis; maximum at the center (r=0), zero at the wall (r=R)."},
+        {"name":"Flow rate from integrating the profile","latex":"Q = \\int_0^R u(r)\\,2\\pi\\,r\\,dr = \\frac{\\pi\\,\\Delta p\\,R^4}{8\\,\\eta\\,l} = \\frac{\\pi\\,\\Delta p\\,d^4}{128\\,\\eta\\,l}","note":"Integrating the parabolic profile over the circular cross-section gives Hagen–Poiseuille's law."}
+      ],
+      "alternativeForms": [
+        {"for":"radius form","latex":"Q = \\frac{\\pi\\,\\Delta p\\,R^4}{8\\,\\eta\\,l}","note":"Same law using tube radius R instead of diameter d; since d = 2R, d⁴/128 = R⁴/8."},
+        {"for":"mean speed","latex":"v = \\frac{\\Delta p\\,d^2}{32\\,\\eta\\,l} = \\frac{\\Delta p\\,R^2}{8\\,\\eta\\,l}","note":"Mean flow speed v = Q/A; note the d² (not d) dependence."}
+      ],
       "assumptions": [
         "Laminar flow (Re ≪ 10), steady, incompressible and Newtonian fluid.",
         "A rigid, straight, circular tube of uniform diameter with no slip at the wall.",
@@ -127,6 +144,14 @@
         {"for": "u", "latex": "u = \\frac{\\mathrm{Re}\\,\\eta}{\\rho\\, L}", "note": "Speed needed to reach a given Reynolds number."},
         {"for": "\\eta", "latex": "\\eta = \\frac{\\rho\\, u\\, L}{\\mathrm{Re}}", "note": "Viscosity needed to hold a flow at a given Re."},
         {"for": "L", "latex": "L = \\frac{\\mathrm{Re}\\,\\eta}{\\rho\\, u}", "note": "Largest body that can move at a given Re - the size cut-off between swimming and waiting."}
+      ],
+      "derivedFrom": [
+        {"name":"Ratio of inertial to viscous forces","latex":"\\mathrm{Re} = \\frac{F_\\mathrm{inertial}}{F_\\mathrm{viscous}} = \\frac{\\rho\\,u^2\\,L^2}{\\eta\\,u\\,L} = \\frac{\\rho\\,u\\,L}{\\eta}","note":"Inertial force scales as ρu²L² (dynamic pressure × area), viscous force as ηuL (viscous stress × area); their ratio is the dimensionless Reynolds number."},
+        {"name":"Dimensional analysis (Buckingham π theorem)","latex":"\\mathrm{Re} = f(\\rho,\\,u,\\,L,\\,\\eta)","note":"The only dimensionless combination of density ρ, velocity u, length L and viscosity η is ρuL/η, which must be the governing parameter for the flow regime."}
+      ],
+      "alternativeForms": [
+        {"for":"critical speed","latex":"u_\\mathrm{crit} = \\frac{\\mathrm{Re}_\\mathrm{crit}\\,\\eta}{\\rho\\, L}","note":"Speed at which the flow transitions from laminar to turbulent for a given geometry and fluid."},
+        {"for":"viscosity needed","latex":"\\eta = \\frac{\\rho\\,u\\,L}{\\mathrm{Re}}","note":"Viscosity required to keep the flow below a target Reynolds number."}
       ],
       "assumptions": [
         "Inertial and viscous forces dominate; surface tension, buoyancy and gravity are negligible.",

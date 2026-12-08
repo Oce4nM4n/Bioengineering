@@ -19,6 +19,14 @@
         {"for": "C", "latex": "C = \\frac{A\\varepsilon_r\\varepsilon_0}{d}", "note": "Slide 36 capacitance: get C from the bilayer geometry, then use E = Q^2/(2C)."},
         {"for": "V", "latex": "V = \\frac{Q}{C}", "note": "Slide 36 voltage: the membrane potential produced by the stored charge."}
       ],
+      "derivedFrom": [
+        {"name":"Work to charge a capacitor","latex":"E = \\int_0^Q V\\,dQ = \\frac{Q^2}{2C} = \\frac{1}{2}QV","note":"The work done to move charge onto a capacitor against its rising voltage; integrating V = Q/C over dQ gives the stored energy."},
+        {"name":"Parallel-plate capacitance","latex":"C = \\frac{\\varepsilon_r\\varepsilon_0 A}{d}","note":"Capacitance of two parallel plates of area A separated by distance d with a dielectric of relative permittivity ε_r."}
+      ],
+      "alternativeForms": [
+        {"for":"energy from charge and capacitance","latex":"E = \\frac{Q^2}{2C}","note":"Stored energy expressed in terms of charge and capacitance alone."},
+        {"for":"energy from voltage and capacitance","latex":"E = \\frac{1}{2}CV^2","note":"Stored energy expressed in terms of capacitance and voltage alone."}
+      ],
       "assumptions": [
         "The bilayer is a parallel-plate capacitor: field uniform, no fringing, d much smaller than the plate size.",
         "The membrane dielectric is linear and the charge has not leaked away during the calculation.",
@@ -62,6 +70,15 @@
         {"for": "Q_{\\mathrm{diss}}", "latex": "Q_{\\mathrm{diss}} = T\\left(\\Delta S_{\\mathrm{universe}} - \\Delta S_{\\mathrm{cell}}\\right)", "note": "Heat the cell must release per mole to sustain a given entropy production."},
         {"for": "\\Delta S_{\\mathrm{universe}}", "latex": "\\Delta S_{\\mathrm{universe}} = -\\frac{\\Delta G}{T}", "note": "At constant T and P the entropy produced equals minus the free-energy change divided by T."},
         {"for": "Q_{\\mathrm{diss}}", "latex": "Q_{\\mathrm{diss}} = -\\Delta G", "note": "Steady-state case dS_cell = 0: the free energy released leaves the cell as heat."}
+      ],
+      "derivedFrom": [
+        {"name":"Clausius entropy of heat transfer","latex":"\\Delta S = \\frac{Q_{\\mathrm{rev}}}{T}","note":"Entropy change of a heat bath at temperature T absorbing heat Q; applied to the surroundings receiving Q_diss from the cell."},
+        {"name":"Gibbs free energy at constant T and P","latex":"\\Delta G = \\Delta H - T\\Delta S","note":"Relates free energy to enthalpy and entropy; at steady state the cell's own free energy is constant, so the dissipated heat equals minus ΔG."},
+        {"name":"Second law","latex":"\\Delta S_{\\mathrm{universe}} = \\Delta S_{\\mathrm{cell}} + \\Delta S_{\\mathrm{surroundings}} \\geq 0","note":"Total entropy of cell plus surroundings must not decrease; defines what the cell can and cannot do."}
+      ],
+      "alternativeForms": [
+        {"for":"free energy from entropy production","latex":"\\Delta G = -T\\,\\Delta S_{\\mathrm{universe}}","note":"Free energy released per mole equals minus temperature times total entropy produced."},
+        {"for":"cell entropy from heat release","latex":"\\Delta S_{\\mathrm{cell}} = \\Delta S_{\\mathrm{universe}} - \\frac{Q_{\\mathrm{diss}}}{T}","note":"Entropy change inside the cell implied by a measured heat release and total entropy production."}
       ],
       "assumptions": [
         "The surroundings act as one heat bath at temperature T, and the cell is at the same temperature.",

@@ -20,6 +20,14 @@
 {"for": "n_{\\mathrm{g}}", "latex": "n_{\\mathrm{g}} = \\frac{\\ln\\left(1 / p_{\\mathrm{match}}\\right)}{\\ln 4} - n_{\\mathrm{PAM}}", "note": "Guide length needed to reach a target probability."},
 {"for": "n_{\\mathrm{PAM}}", "latex": "n_{\\mathrm{PAM}} = \\frac{\\ln\\left(1 / p_{\\mathrm{match}}\\right)}{\\ln 4} - n_{\\mathrm{g}}", "note": "Same calculation solved for the PAM length."}
 ],
+      "derivedFrom": [
+        {"name": "Combinatorics of independent bases", "latex": "p = \\left(\\frac{1}{4}\\right)^k = 4^{-k}", "note": "Each specified base matches with probability 1/4; k independent positions give 4^{-k}."},
+        {"name": "Information content of a target", "latex": "I = 2\\,(n_{\\mathrm{g}} + n_{\\mathrm{PAM}}) \\, \\text{bits}", "note": "Each specified base carries log_2 4 = 2 bits; a 22-bp protospacer-plus-PAM target is 44 bits."}
+      ],
+      "alternativeForms": [
+        {"for": "expected matching sites in a genome", "latex": "N_{\\mathrm{sites}} = G\\,4^{-(n_{\\mathrm{g}}+n_{\\mathrm{PAM}})}", "note": "Genome size G times the per-position match probability gives the expected number of perfect sites."},
+        {"for": "specified bases from target probability", "latex": "n_{\\mathrm{g}} + n_{\\mathrm{PAM}} = \\log_4\\left(\\frac{1}{p_{\\mathrm{match}}}\\right)", "note": "Total number of bases that must be specified to reach a given match probability."}
+      ],
 "assumptions": [
 "Genome is random: each base independently A, T, G or C with p = 1/4.",
 "All n_g + n_PAM positions match exactly; the PAM sits 3-prime of the protospacer.",
@@ -62,6 +70,14 @@
 {"for": "N", "latex": "N = N_{\\mathrm{sites}} \\cdot 4^{n}", "note": "Sequence length giving a chosen expected number of sites."},
 {"for": "4^{n}", "latex": "4^{n} = \\frac{N}{N_{\\mathrm{sites}}}", "note": "The bp-per-site spacing quoted in the lecture."}
 ],
+      "derivedFrom": [
+        {"name": "Combinatorics of a recognition sequence", "latex": "p(\\text{site}) = \\left(\\frac{1}{4}\\right)^n", "note": "Each of the n recognition bases matches with probability 1/4 independently."},
+        {"name": "Linearity of expectation", "latex": "E[\\text{sites}] = N\\,p = \\frac{N}{4^n}", "note": "N possible start positions each carry probability p of being a site; expectations add."}
+      ],
+      "alternativeForms": [
+        {"for": "average spacing between sites", "latex": "\\text{spacing} = 4^n \\, \\text{bp per site}", "note": "One site is expected every 4^n base pairs (4096 bp for a 6-cutter)."},
+        {"for": "per-position match probability", "latex": "p = \\frac{N_{\\mathrm{sites}}}{N} = \\frac{1}{4^n}", "note": "Per-position match probability inferred from the observed site frequency."}
+      ],
 "assumptions": [
 "Sequence is random: each base independently A, T, G or C with p = 1/4.",
 "The enzyme needs exactly n bases in a row; a type-II 6-cutter has n = 6.",
@@ -110,6 +126,14 @@
         {"for": "N_{\\mathrm{recombinant}}", "latex": "N_{\\mathrm{recombinant}} = N_{\\mathrm{cells}} \\times p_{\\mathrm{uptake}} \\times p_{\\mathrm{recombinant}}", "note": "White colonies from all three factors."},
         {"for": "fraction white", "latex": "f_{\\mathrm{white}} = p_{\\mathrm{recombinant}}", "note": "White fraction of resistant colonies equals the recombinant fraction."},
         {"for": "cells to plate", "latex": "N_{\\mathrm{plate}} = \\frac{N_{\\mathrm{target}}}{p_{\\mathrm{white/cell}}}", "note": "How many cells must be plated for a target number of white colonies."}
+      ],
+      "derivedFrom": [
+        {"name": "Multiplication rule (independent events)", "latex": "P(\\text{uptake} \\cap \\text{recombinant}) = p_{\\mathrm{uptake}}\\, p_{\\mathrm{recombinant}}", "note": "Uptake and recombinant formation are independent, so one cell's white-colony probability is their product."},
+        {"name": "Expected binomial count", "latex": "E[\\text{count}] = N_{\\mathrm{trials}}\\, p", "note": "Expected successes equal the number of cells times the per-cell probability."}
+      ],
+      "alternativeForms": [
+        {"for": "uptake fraction from colonies", "latex": "p_{\\mathrm{uptake}} = \\frac{N_{\\mathrm{colonies}}}{N_{\\mathrm{cells}}}", "note": "Infers the uptake fraction from the resistant-colony count."},
+        {"for": "recombinant fraction from whites", "latex": "p_{\\mathrm{recombinant}} = \\frac{N_{\\mathrm{recombinant}}}{N_{\\mathrm{colonies}}}", "note": "The white fraction among resistant colonies equals the recombinant fraction."}
       ],
       "assumptions": [
         "Uptake and recombinant fractions are independent; the per-cell white probability is their product.",

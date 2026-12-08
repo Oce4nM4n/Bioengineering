@@ -18,6 +18,14 @@
         {"for": "t_{\\mathrm{mimibinder}}", "latex": "t_{\\mathrm{mimibinder}} = \\frac{t_{\\mathrm{hybridoma}}}{S}", "note": "back-calculate the de novo timeline from a speed-up factor."},
         {"for": "\\Delta t", "latex": "\\Delta t = t_{\\mathrm{hybridoma}}\\left(1 - \\frac{1}{S}\\right)", "note": "time saved from the speed-up factor alone."}
       ],
+      "derivedFrom": [
+        {"name": "Fold speed-up (ratio of durations)", "latex": "S = t_{\\mathrm{hybridoma}} / t_{\\mathrm{mimibinder}}", "note": "How many times faster one route is than the other; a dimensionless ratio of two calendar times."},
+        {"name": "Absolute time saved", "latex": "\\Delta t = t_{\\mathrm{hybridoma}} - t_{\\mathrm{mimibinder}}", "note": "Calendar time removed per programme; the difference of the two durations."}
+      ],
+      "alternativeForms": [
+        {"for": "de-novo timeline", "latex": "t_{\\mathrm{mimibinder}} = t_{\\mathrm{hybridoma}} / S", "note": "Back-calculate the de novo timeline from a speed-up factor."},
+        {"for": "fraction of timeline deleted", "latex": "\\Delta t / t_{\\mathrm{hybridoma}} = 1 - 1/S", "note": "Share of the original hybridoma timeline that the faster route removes."}
+      ],
       "assumptions": [
         "Both durations are elapsed calendar times to the same endpoint: a screened, expressed binder.",
         "The saving comes from deleting immunization and hybridoma fusion, not from faster screening.",
@@ -60,6 +68,14 @@
       "rearrangements": [
         {"for": "V_{\\mathrm{binder}}", "latex": "V_{\\mathrm{binder}} = \\frac{R\\, c_{\\mathrm{toxin}} V_{\\mathrm{toxin}}}{c_{\\mathrm{binder}}}", "note": "volume of binder stock to add for a chosen excess R."},
         {"for": "R", "latex": "R = \\left(\\frac{n_{\\mathrm{toxin}}}{n_{\\mathrm{binder}}}\\right)^{-1}", "note": "turns the slide's toxin:binder label into a binder:toxin fold excess."}
+      ],
+      "derivedFrom": [
+        {"name": "Amount from concentration and volume", "latex": "n = c\\,V", "note": "Moles of solute equal concentration times volume; units must match (mM with mL and µL, or mol/L with L)."},
+        {"name": "Molar ratio / fold excess", "latex": "R = n_{\\mathrm{binder}} / n_{\\mathrm{toxin}}", "note": "Binder molecules per toxin molecule; the slide's toxin:binder label read as a binder:toxin fold excess."}
+      ],
+      "alternativeForms": [
+        {"for": "binder volume", "latex": "V_{\\mathrm{binder}} = \\frac{R\\,c_{\\mathrm{toxin}}\\,V_{\\mathrm{toxin}}}{c_{\\mathrm{binder}}}", "note": "Volume of binder stock to add for a chosen excess R."},
+        {"for": "toxin:binder label", "latex": "n_{\\mathrm{toxin}}:n_{\\mathrm{binder}} = 1:R", "note": "The slide's label means one toxin molecule per R binder molecules."}
       ],
       "assumptions": [
         "The dose labels are molar (molecules per molecule), not mass ratios.",
@@ -104,6 +120,14 @@
       "rearrangements": [
         {"for": "\\tau", "latex": "\\tau = \\frac{t}{\\ln\\left(A(t)/A_0\\right)}", "note": "e-folding time from any point of the curve via the fold change A(t)/A_0."},
         {"for": "t_{1/2}", "latex": "t_{1/2} = \\tau\\ln 2 = \\frac{t\\ln 2}{\\ln\\left(A(t)/A_0\\right)}", "note": "doubling time directly from the fold change over an interval."}
+      ],
+      "derivedFrom": [
+        {"name": "Exponential growth law", "latex": "A(t) = A_0 e^{t/\\tau} = A_0 e^{kt},\\quad k = 1/\\tau", "note": "A quantity growing by a constant factor per unit time; k is the growth constant and tau its e-folding time."},
+        {"name": "Doubling time from growth constant", "latex": "t_{1/2} = \\ln 2 / k = \\tau\\ln 2", "note": "Time to double follows by setting A(t)/A_0 = 2 and solving for t."}
+      ],
+      "alternativeForms": [
+        {"for": "growth constant k", "latex": "k = \\frac{1}{\\tau} = \\frac{\\ln(A(t)/A_0)}{t}", "note": "Per-hour growth rate extracted from any point of the confluence curve."},
+        {"for": "fold change", "latex": "A(t)/A_0 = e^{t/\\tau}", "note": "Confluence at time t relative to the day-0 baseline."}
       ],
       "assumptions": [
         "The cells grow exponentially over the window (the control curves rise roughly exponentially).",

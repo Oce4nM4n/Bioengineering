@@ -25,6 +25,16 @@
         {"for": "d_{\\text{variant}}", "latex": "d_{\\text{variant}} = \\frac{d_{\\text{WT}}}{F}", "note": "The serum dilution at which the variant reaches 50 % neutralisation."},
         {"for": "the antibody titre", "latex": "F = \\frac{C_{\\text{variant}}}{C_{\\text{WT}}}", "note": "Ratio of neutralising antibody needed, equal to F; the variant needs F times more."}
       ],
+      "derivedFrom": [
+        {"name":"Dose-response (50% neutralisation) endpoint","latex":"\\mathrm{EC}_{50}:\\;\\text{dilution/concentration giving 50\\% inhibition}","note":"Endpoint at which half the virus is neutralised; compared between variant and wild type."},
+        {"name":"Ratio / fold-change convention","latex":"F = \\mathrm{EC}_{50,\\text{variant}}/\\mathrm{EC}_{50,\\text{WT}} = d_{\\text{WT}}/d_{\\text{variant}}","note":"Fold shift = how many times more serum/antibody the variant needs; F > 1 means escape."},
+        {"name":"Paired comparison (same serum, same assay)","latex":"\\text{same serum, same virus stock, same read-out}","note":"Only the variant's spike differs, so the shift is attributable to escape mutations."}
+      ],
+      "alternativeForms": [
+        {"for":"variant dilution","latex":"d_{\\text{variant}} = d_{\\text{WT}}/F","note":"Serum dilution at which the variant reaches 50% neutralisation."},
+        {"for":"fold shift from endpoints","latex":"F = \\mathrm{EC}_{50,\\text{variant}}/\\mathrm{EC}_{50,\\text{WT}}","note":"Same fold shift read from concentrations; never mix dilution and concentration conventions in one quotient."},
+        {"for":"antibody needed","latex":"C_{\\text{variant}} = F\\,C_{\\text{WT}}","note":"The variant needs F times more neutralising antibody than wild type."}
+      ],
       "assumptions": [
         "Both endpoints come from the same assay, the same virus stock and the same read-out, so the only difference is the variant's spike.",
         "Neutralisation is read at 50 % inhibition of infection, not at 50 % of another end-point.",
@@ -74,6 +84,16 @@
         {"for": "N_{\\text{genes}}", "latex": "N_{\\text{genes}} = \\rho \\times L_{\\text{genome}}", "note": "How many coding genes a genome of that length can hold at that density."},
         {"for": "genes per megabase", "latex": "\\rho_{\\text{Mb}} = \\rho \\times 3.4 \\times 10^{-4}\\ \\mathrm{m/Mb}", "note": "1 Mb of DNA is 10^6 bp = 3.4 x 10^-4 m, so genes per megabase are rho times that length; the slide's own axis is genes per micrometre, for example 1.03 genes per um for Mimivirus."}
       ],
+      "derivedFrom": [
+        {"name":"Gene density definition","latex":"\\rho = N_{\\text{genes}}/L_{\\text{genome}}","note":"Coding genes per unit genome length; compares compactness across organisms."},
+        {"name":"B-form DNA length per base pair","latex":"L_{\\text{genome}} = N_{\\text{bp}} \\times 0.34\\,\\mathrm{nm} = N_{\\text{bp}} \\times 3.4\\times 10^{-10}\\,\\mathrm{m}","note":"0.34 nm spacing between stacked base pairs in duplex DNA."},
+        {"name":"One-strand genome length","latex":"\\text{length counted once even though duplex}","note":"A duplex has twice the bases but one genome length."}
+      ],
+      "alternativeForms": [
+        {"for":"genome length from density","latex":"L_{\\text{genome}} = N_{\\text{genes}}/\\rho","note":"Genome length implied by a gene count at a given density."},
+        {"for":"gene count from density","latex":"N_{\\text{genes}} = \\rho\\,L_{\\text{genome}}","note":"Coding genes a genome of that length holds at that density."},
+        {"for":"genes per megabase","latex":"\\rho_{\\mathrm{Mb}} = \\rho \\times 3.4\\times 10^{-4}\\,\\mathrm{m/Mb}","note":"1 Mb = 10^6 bp = 3.4x10^-4 m; the slide axis is genes per micrometre (x10^-6)."}
+      ],
       "assumptions": [
         "Genome length is the length of one strand; a duplex has twice the bases but the same genome length.",
         "Gene density says nothing about function: extra length adds non-coding DNA, which is what the horizontal streaks on the slide show.",
@@ -122,6 +142,16 @@
         {"for": "d", "latex": "d = \\sqrt{\\frac{A}{\\pi}}", "note": "Diameter implied by a required surface area."},
         {"for": "r", "latex": "r = \\sqrt{\\frac{A}{4 \\pi}}", "note": "Radius implied by a required surface area."},
         {"for": "the ratio between two particles", "latex": "\\frac{A_{2}}{A_{1}} = \\left(\\frac{d_{2}}{d_{1}}\\right)^{2}", "note": "Doubling the diameter quadruples the surface a virus presents to the immune system."}
+      ],
+      "derivedFrom": [
+        {"name":"Sphere surface area","latex":"A = 4\\pi r^2 = \\pi d^2","note":"Surface area of a sphere of radius r (diameter d = 2r)."},
+        {"name":"Additive spike area","latex":"A_{\\text{spiked}} = 4\\pi r^2 + N_{\\text{spike}} A_{\\text{spike}}","note":"Spikes add exposed area on top of the smooth-sphere baseline."},
+        {"name":"Area scaling with diameter","latex":"A \\propto d^2","note":"Doubling the diameter quadruples the surface presented to receptors and antibodies."}
+      ],
+      "alternativeForms": [
+        {"for":"diameter from area","latex":"d = \\sqrt{A/\\pi}","note":"Diameter implied by a required surface area."},
+        {"for":"radius from area","latex":"r = \\sqrt{A/(4\\pi)}","note":"Radius implied by a required surface area."},
+        {"for":"area ratio of two particles","latex":"A_2/A_1 = (d_2/d_1)^2","note":"Surface ratio from diameters; a doubled diameter gives four times the area."}
       ],
       "assumptions": [
         "The virion is treated as a sphere of diameter d; real particles are not perfect spheres.",

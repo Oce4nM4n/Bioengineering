@@ -7,19 +7,90 @@
       "latex": "\\frac{\\Delta G_{\\mathrm{mix}}}{RT} = \\phi_p \\ln \\phi_p + (1 - \\phi_p)\\ln(1 - \\phi_p) + \\chi \\phi_p (1 - \\phi_p)",
       "summary": "Gives the free energy of mixing per mole of lattice sites of a protein solution, whose sign says whether the solution stays one phase or demixes.",
       "variables": [
-        {"symbol": "\\Delta G_{\\mathrm{mix}}", "name": "Free energy of mixing", "unit": "J/mol", "description": "Free-energy change per mole of lattice sites on mixing protein with solvent; negative means mixing is favoured."},
-        {"symbol": "R", "name": "Gas constant", "unit": "J/mol/K", "description": "Universal gas constant, 8.314 J/(mol K)."},
-        {"symbol": "T", "name": "Absolute temperature", "unit": "K", "description": "Temperature of the solution (298 K at room temperature)."},
-        {"symbol": "\\phi_p", "name": "Protein volume fraction", "unit": "1", "description": "Fraction of the lattice occupied by protein; 0.01 corresponds to roughly 10 mg/mL of protein."},
-        {"symbol": "\\chi", "name": "Protein-solvent interaction parameter", "unit": "1", "description": "Dimensionless measure of how unfavourable protein-solvent contacts are relative to the other contacts; demixing needs chi above a critical value."},
-        {"symbol": "\\chi_c", "name": "Critical interaction parameter", "unit": "1", "description": "Value of chi at which demixing starts; demixing occurs for chi above it."},
-        {"symbol": "N", "name": "Number of residues in the chain", "unit": "1", "description": "Length of the disordered segment in residues; the entropy of mixing per chain scales as 1/N."}
+        {
+          "symbol": "\\Delta G_{\\mathrm{mix}}",
+          "name": "Free energy of mixing",
+          "unit": "J/mol",
+          "description": "Free-energy change per mole of lattice sites on mixing protein with solvent; negative means mixing is favoured."
+        },
+        {
+          "symbol": "R",
+          "name": "Gas constant",
+          "unit": "J/mol/K",
+          "description": "Universal gas constant, 8.314 J/(mol K)."
+        },
+        {
+          "symbol": "T",
+          "name": "Absolute temperature",
+          "unit": "K",
+          "description": "Temperature of the solution (298 K at room temperature)."
+        },
+        {
+          "symbol": "\\phi_p",
+          "name": "Protein volume fraction",
+          "unit": "1",
+          "description": "Fraction of the lattice occupied by protein; 0.01 corresponds to roughly 10 mg/mL of protein."
+        },
+        {
+          "symbol": "\\chi",
+          "name": "Protein-solvent interaction parameter",
+          "unit": "1",
+          "description": "Dimensionless measure of how unfavourable protein-solvent contacts are relative to the other contacts; demixing needs chi above a critical value."
+        },
+        {
+          "symbol": "\\chi_c",
+          "name": "Critical interaction parameter",
+          "unit": "1",
+          "description": "Value of chi at which demixing starts; demixing occurs for chi above it."
+        },
+        {
+          "symbol": "N",
+          "name": "Number of residues in the chain",
+          "unit": "1",
+          "description": "Length of the disordered segment in residues; the entropy of mixing per chain scales as 1/N."
+        }
       ],
       "whenToUse": "A question asks whether a protein solution at a given concentration and solvent quality stays a single phase or phase-separates into a dense protein-rich phase and a dilute one.",
-      "recognise": ["'phase separation' or 'demixing' together with a volume fraction or composition", "'free energy of mixing', 'binodal' or 'phase diagram'", "a question asking why protein-protein contacts beat protein-solvent contacts (positive T)"],
+      "recognise": [
+        "'phase separation' or 'demixing' together with a volume fraction or composition",
+        "'free energy of mixing', 'binodal' or 'phase diagram'",
+        "a question asking why protein-protein contacts beat protein-solvent contacts (positive T)"
+      ],
       "rearrangements": [
-        {"for": "\\chi", "latex": "\\chi = \\frac{\\Delta G_{\\mathrm{mix}}/(RT) - \\phi_p\\ln\\phi_p - (1-\\phi_p)\\ln(1-\\phi_p)}{\\phi_p(1-\\phi_p)}", "note": "The interaction parameter implied by a given mixing free energy; demixing starts when this reaches the critical value."},
-        {"for": "\\chi_c", "latex": "\\chi_c \\approx \\frac{1}{2}\\left(1 + \\frac{1}{\\sqrt{N}}\\right)", "note": "Critical chi at which an N-residue chain demixes; see the companion card."}
+        {
+          "for": "\\chi",
+          "latex": "\\chi = \\frac{\\Delta G_{\\mathrm{mix}}/(RT) - \\phi_p\\ln\\phi_p - (1-\\phi_p)\\ln(1-\\phi_p)}{\\phi_p(1-\\phi_p)}",
+          "note": "The interaction parameter implied by a given mixing free energy; demixing starts when this reaches the critical value."
+        },
+        {
+          "for": "\\chi_c",
+          "latex": "\\chi_c \\approx \\frac{1}{2}\\left(1 + \\frac{1}{\\sqrt{N}}\\right)",
+          "note": "Critical chi at which an N-residue chain demixes; see the companion card."
+        }
+      ],
+      "derivedFrom": [
+        {
+          "name": "Flory-Huggins lattice theory",
+          "latex": "\\Delta G_{mix}/RT = \\phi_p \\ln \\phi_p + (1-\\phi_p)\\ln(1-\\phi_p) + \\chi \\phi_p(1-\\phi_p)",
+          "note": "Ideal entropy of mixing (two log terms) plus the chi enthalpic interaction term."
+        },
+        {
+          "name": "Ideal entropy of mixing",
+          "latex": "\\Delta S_{mix}/R = -[\\phi_p \\ln \\phi_p + (1-\\phi_p)\\ln(1-\\phi_p)]",
+          "note": "The two logarithmic terms are the negative ideal entropy of mixing per lattice site."
+        }
+      ],
+      "alternativeForms": [
+        {
+          "for": "\\Delta G_{mix}",
+          "latex": "\\Delta G_{mix} = RT[\\phi_p \\ln \\phi_p + (1-\\phi_p)\\ln(1-\\phi_p) + \\chi \\phi_p(1-\\phi_p)]",
+          "note": "Mixing free energy in molar units from the dimensionless form."
+        },
+        {
+          "for": "\\phi_p",
+          "latex": "\\Delta G_{mix}/(RT) = \\phi_p \\ln \\phi_p + (1-\\phi_p)\\ln(1-\\phi_p) + \\chi \\phi_p(1-\\phi_p)",
+          "note": "Implicit equation for protein volume fraction at a given chi and free energy."
+        }
       ],
       "assumptions": [
         "Lattice model with protein and solvent on equal-size sites and the Flory-Huggins interaction parameter chi as the only energetic term.",
@@ -43,7 +114,9 @@
         "Forgetting that chi_p and (1-chi_p) are both volume fractions that must sum to 1, or using a mass concentration where a volume fraction is needed.",
         "Reading chi the wrong way round: larger chi means protein-solvent contacts are relatively less favourable, so demixing becomes easier, not harder."
       ],
-      "topicIds": ["misfolding-and-aggregation"]
+      "topicIds": [
+        "misfolding-and-aggregation"
+      ]
     },
     {
       "id": "bio3-f-misfolding-and-aggregation-critical-chi",
@@ -52,14 +125,55 @@
       "latex": "\\chi_c \\approx \\frac{1}{2}\\left(1 + \\frac{1}{\\sqrt{N}}\\right)",
       "summary": "Gives the critical protein-solvent interaction parameter at which a chain of N residues demixes, showing that long disordered chains phase-separate at chi barely above one half.",
       "variables": [
-        {"symbol": "\\chi_c", "name": "Critical interaction parameter", "unit": "1", "description": "Value of chi at which the demixed state first appears; demixing occurs for chi above it."},
-        {"symbol": "N", "name": "Number of residues in the chain", "unit": "1", "description": "Length of the disordered segment in residues; the entropy of mixing per chain scales as 1/N."}
+        {
+          "symbol": "\\chi_c",
+          "name": "Critical interaction parameter",
+          "unit": "1",
+          "description": "Value of chi at which the demixed state first appears; demixing occurs for chi above it."
+        },
+        {
+          "symbol": "N",
+          "name": "Number of residues in the chain",
+          "unit": "1",
+          "description": "Length of the disordered segment in residues; the entropy of mixing per chain scales as 1/N."
+        }
       ],
       "whenToUse": "A question asks why chain length decides how easily a protein aggregates or phase-separates, or asks which of two disordered proteins demixes first.",
-      "recognise": ["'why does length matter' for aggregation or phase separation", "'critical chi' or 'critical interaction parameter'", "a question comparing two proteins or peptides of different length"],
+      "recognise": [
+        "'why does length matter' for aggregation or phase separation",
+        "'critical chi' or 'critical interaction parameter'",
+        "a question comparing two proteins or peptides of different length"
+      ],
       "rearrangements": [
-        {"for": "N", "latex": "N \\approx \\frac{1}{\\left(2\\chi_c - 1\\right)^{2}}", "note": "Chain length that demixes at a given chi; invert to test whether a peptide is long enough."},
-        {"for": "\\chi_c - \\frac{1}{2}", "latex": "\\chi_c - \\frac{1}{2} = \\frac{1}{2\\sqrt{N}}", "note": "Size excess over the long-chain limit; this is the whole length effect."}
+        {
+          "for": "N",
+          "latex": "N \\approx \\frac{1}{\\left(2\\chi_c - 1\\right)^{2}}",
+          "note": "Chain length that demixes at a given chi; invert to test whether a peptide is long enough."
+        },
+        {
+          "for": "\\chi_c - \\frac{1}{2}",
+          "latex": "\\chi_c - \\frac{1}{2} = \\frac{1}{2\\sqrt{N}}",
+          "note": "Size excess over the long-chain limit; this is the whole length effect."
+        }
+      ],
+      "derivedFrom": [
+        {
+          "name": "Flory-Huggins demixing (spinodal) criterion",
+          "latex": "d^{2}(\\Delta G_{mix}/RT) / d\\phi_p^{2} = 0",
+          "note": "The critical point occurs where the curvature of the mixing free energy vanishes, giving chi_c \\approx 1/2 (1 + 1/sqrt(N))."
+        }
+      ],
+      "alternativeForms": [
+        {
+          "for": "\\chi_c",
+          "latex": "\\chi_c \\approx 1/2 + 1/(2\\sqrt{N})",
+          "note": "Expanded form separating the long-chain limit (1/2) from the finite-length correction."
+        },
+        {
+          "for": "\\sqrt{N}",
+          "latex": "\\sqrt{N} = 1 / (2(\\chi_c - 1/2))",
+          "note": "Square root of chain length from how far chi_c exceeds one half."
+        }
       ],
       "assumptions": [
         "Lattice model with monodisperse chains, as in the mixing free energy card.",
@@ -81,7 +195,9 @@
         "Reversing the criterion: demixing needs chi greater than chi_c, not smaller.",
         "Applying it to folded beta-sheet-rich proteins (transthyretin, lysozyme, prion protein): they must first unfold or dissociate before a cross-beta sheet can form."
       ],
-      "topicIds": ["misfolding-and-aggregation"]
+      "topicIds": [
+        "misfolding-and-aggregation"
+      ]
     },
     {
       "id": "bio3-f-misfolding-and-aggregation-hbs-polymerisation",
@@ -90,19 +206,89 @@
       "latex": "n\\,\\mathrm{HbS}(\\mathrm{deoxy}) \\rightleftharpoons [\\mathrm{HbS}]_n, \\qquad c_T = c + n[\\mathrm{HbS}]_n",
       "summary": "Combines the polymerisation equilibrium of deoxy-HbS with the mass balance that splits the total tetramer concentration into free monomer and material locked in fibres.",
       "variables": [
-        {"symbol": "n", "name": "Tetramer units per fibre", "unit": "1", "description": "Number of HbS tetramers in one fibre; a count, not a concentration."},
-        {"symbol": "c_T", "name": "Total deoxy-HbS tetramer concentration", "unit": "mM", "description": "Concentration of HbS tetramers if none were polymerised."},
-        {"symbol": "c", "name": "Free deoxy-HbS tetramer concentration", "unit": "mM", "description": "Concentration of tetramers still dissolved in the deoxygenated solution."},
-        {"symbol": "[\\mathrm{HbS}]_n", "name": "Fibre concentration", "unit": "mM", "description": "Concentration of fibres, counted as fibres rather than as tetramers."},
-        {"symbol": "c^*", "name": "Critical concentration", "unit": "mM", "description": "Concentration below which essentially no fibre forms; above it the free monomer stays pinned near this value."},
-        {"symbol": "c_{\\mathrm{poly}}", "name": "Polymerised (tetramer-equivalent) concentration", "unit": "mM", "description": "Tetramer equivalents locked into fibres, equal to n times the fibre concentration."}
+        {
+          "symbol": "n",
+          "name": "Tetramer units per fibre",
+          "unit": "1",
+          "description": "Number of HbS tetramers in one fibre; a count, not a concentration."
+        },
+        {
+          "symbol": "c_T",
+          "name": "Total deoxy-HbS tetramer concentration",
+          "unit": "mM",
+          "description": "Concentration of HbS tetramers if none were polymerised."
+        },
+        {
+          "symbol": "c",
+          "name": "Free deoxy-HbS tetramer concentration",
+          "unit": "mM",
+          "description": "Concentration of tetramers still dissolved in the deoxygenated solution."
+        },
+        {
+          "symbol": "[\\mathrm{HbS}]_n",
+          "name": "Fibre concentration",
+          "unit": "mM",
+          "description": "Concentration of fibres, counted as fibres rather than as tetramers."
+        },
+        {
+          "symbol": "c^*",
+          "name": "Critical concentration",
+          "unit": "mM",
+          "description": "Concentration below which essentially no fibre forms; above it the free monomer stays pinned near this value."
+        },
+        {
+          "symbol": "c_{\\mathrm{poly}}",
+          "name": "Polymerised (tetramer-equivalent) concentration",
+          "unit": "mM",
+          "description": "Tetramer equivalents locked into fibres, equal to n times the fibre concentration."
+        }
       ],
       "whenToUse": "A question asks how much of a deoxy-HbS sample is polymerised, or asks why sickling is a threshold (sigmoid) process rather than a gradual one.",
-      "recognise": ["'critical concentration' or 'sigmoid' together with deoxy-HbS or sickle cell", "'fraction polymerised' or a monomer-versus-fibre mass balance", "a question asking why one mutation makes the cell sickle only above a threshold"],
+      "recognise": [
+        "'critical concentration' or 'sigmoid' together with deoxy-HbS or sickle cell",
+        "'fraction polymerised' or a monomer-versus-fibre mass balance",
+        "a question asking why one mutation makes the cell sickle only above a threshold"
+      ],
       "rearrangements": [
-        {"for": "c", "latex": "c = c_T - n[\\mathrm{HbS}]_n", "note": "Free tetramer left in solution; in the sharp two-state limit c is pinned at c* once c_T exceeds it."},
-        {"for": "[\\mathrm{HbS}]_n", "latex": "[\\mathrm{HbS}]_n = \\frac{c_T - c}{n}", "note": "Concentration of fibres once the free monomer concentration is known."},
-        {"for": "c_{\\mathrm{poly}}", "latex": "c_{\\mathrm{poly}} = n[\\mathrm{HbS}]_n = c_T - c \\approx c_T - c^*", "note": "Amount polymerised above the critical concentration; this is the steep part of the sigmoid."}
+        {
+          "for": "c",
+          "latex": "c = c_T - n[\\mathrm{HbS}]_n",
+          "note": "Free tetramer left in solution; in the sharp two-state limit c is pinned at c* once c_T exceeds it."
+        },
+        {
+          "for": "[\\mathrm{HbS}]_n",
+          "latex": "[\\mathrm{HbS}]_n = \\frac{c_T - c}{n}",
+          "note": "Concentration of fibres once the free monomer concentration is known."
+        },
+        {
+          "for": "c_{\\mathrm{poly}}",
+          "latex": "c_{\\mathrm{poly}} = n[\\mathrm{HbS}]_n = c_T - c \\approx c_T - c^*",
+          "note": "Amount polymerised above the critical concentration; this is the steep part of the sigmoid."
+        }
+      ],
+      "derivedFrom": [
+        {
+          "name": "Polymerisation equilibrium",
+          "latex": "n\\, M \\rightleftharpoons M_n",
+          "note": "n deoxy-HbS tetramers associate reversibly into one fibre of n units."
+        },
+        {
+          "name": "Mass balance",
+          "latex": "c_T = c_{free} + c_{polymerised}",
+          "note": "Total tetramer concentration equals free tetramer plus tetramer equivalents locked in fibres."
+        }
+      ],
+      "alternativeForms": [
+        {
+          "for": "fraction polymerised",
+          "latex": "f_{poly} = c_{poly} / c_T = (c_T - c) / c_T \\approx (c_T - c^*) / c_T",
+          "note": "Fraction of total deoxy-HbS locked into fibres above the critical concentration."
+        },
+        {
+          "for": "c^*",
+          "latex": "c^* \\approx c \\text{ (free monomer pinned at critical concentration)}",
+          "note": "Critical concentration equals the free tetramer concentration maintained above the threshold."
+        }
       ],
       "assumptions": [
         "Only the deoxygenated conformation polymerises: the Val6 patch is exposed in deoxy-HbS, while oxygenated HbS and HbA do not form fibres.",
@@ -126,7 +312,9 @@
         "Using oxygenated HbS or normal HbA, neither of which polymerises.",
         "Reading the sickling curve as a gradual response: it is a sigmoid with a threshold, so near c* a small concentration change causes a large change in the polymerised fraction."
       ],
-      "topicIds": ["misfolding-and-aggregation"]
+      "topicIds": [
+        "misfolding-and-aggregation"
+      ]
     }
   ]
 }

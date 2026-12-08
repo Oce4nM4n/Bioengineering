@@ -17,6 +17,14 @@
         {"for": "L_{\\text{genome}}", "latex": "L_{\\text{genome}} = n_{\\text{genes}} \\cdot \\bar{L}_{\\text{gene}}", "note": "Total genome length implied by a gene count and an average gene length."},
         {"for": "n_{\\text{genes}}", "latex": "n_{\\text{genes}} = \\frac{L_{\\text{genome}}}{\\bar{L}_{\\text{gene}}}", "note": "Gene count implied by a genome length and an average gene length (the reverse of the slide's numbers)."}
       ],
+      "derivedFrom": [
+        {"name":"Definition of a mean","latex":"\\bar L = L_{\\text{total}}/n_{\\text{items}}","note":"The mean gene length is the total gene-carrying length divided by the number of genes."},
+        {"name":"Genome bookkeeping (approximate)","latex":"L_{\\text{genome}} \\approx \\sum \\text{gene lengths} + \\text{intergenic DNA}","note":"Bacterial genomes are gene-dense, so genome length divided by gene count is a good mean gene length."}
+      ],
+      "alternativeForms": [
+        {"for":"gene-length range from the gene-count range","latex":"L_{\\min} = L_{\\text{genome}}/n_{\\max},\\quad L_{\\max} = L_{\\text{genome}}/n_{\\min}","note":"Slide range: 5×10^6/5000 = 1.0 kbp to 5×10^6/4000 = 1.25 kbp."},
+        {"for":"gene density","latex":"n_{\\text{genes}}/L_{\\text{genome}} = 1/\\bar L_{\\text{gene}}","note":"How many genes fit per kilobase of genome (the reciprocal of mean gene length)."}
+      ],
       "assumptions": ["Every gene counted is part of the genome length used, i.e. no large intergenic or repeat regions are counted as genes.", "Gene lengths are similar enough that the mean is representative.", "Genome length and gene count refer to the same organism and the same annotation.", "The genome is haploid for the count, so no ploidy factor is needed."],
       "workedExample": {
         "question": "A bacterium has a genome of 5.0 x 10^6 bp and 4500 genes. What is the average gene length?",
@@ -54,6 +62,14 @@
         {"for": "N_0", "latex": "N_0 = \\frac{N}{2^{n}}", "note": "Starting population needed to reach N cells in n doublings."},
         {"for": "t", "latex": "t = n \\cdot g", "note": "Elapsed time for n doublings when the generation time is constant over the interval."}
       ],
+      "derivedFrom": [
+        {"name":"Geometric (binary) growth","latex":"N = N_0 2^n\\ \\text{one division round doubles the population}","note":"Binary fission multiplies the population by 2 per generation."},
+        {"name":"Constant generation time","latex":"g = t/n\\ \\text{when every generation takes the same time}","note":"The elapsed time divided by the number of generations gives the generation time."}
+      ],
+      "alternativeForms": [
+        {"for":"population after n doublings","latex":"N = N_0\\,2^n\\ \\text{(inverse of the n equation)}","note":"Cell count reached after n generations; use to check a log2 answer."},
+        {"for":"doubling rate","latex":"\\dot n = n/t = 1/g","note":"How many generations the culture completes per hour."}
+      ],
       "assumptions": ["Growth is by binary fission only, so every division doubles the population exactly.", "The generation time g is constant over the interval (exponential phase).", "No cells die, are lost or are removed by sampling during the interval.", "N and N0 are comparable total counts of the same population in the same volume."],
       "workedExample": {
         "question": "A culture starts from a single cell and grows by binary fission with a generation time of 20 min. How many doublings are needed to reach 10^9 cells, and how long does that take?",
@@ -87,6 +103,14 @@
       "rearrangements": [
         {"for": "N_{\\text{total}}", "latex": "N_{\\text{total}} = F \\cdot N_{\\text{colonies}}", "note": "Total cells implied when the fold factor and the colony count are given."},
         {"for": "N_{\\text{colonies}}", "latex": "N_{\\text{colonies}} = \\frac{N_{\\text{total}}}{F}", "note": "Expected colony count when the total count and the fold factor are given."}
+      ],
+      "derivedFrom": [
+        {"name":"Ratio of two counts of the same sample","latex":"F = N_{\\text{total}}/N_{\\text{colonies}}\\ (\\text{typically 10--100 fold})","note":"The great plate count anomaly: direct counts exceed CFU counts because most cells do not grow on the plate."},
+        {"name":"Culturable fraction","latex":"f_{\\text{culturable}} = N_{\\text{colonies}}/N_{\\text{total}} = 1/F","note":"The share of the community able to form colonies under the given plate conditions."}
+      ],
+      "alternativeForms": [
+        {"for":"non-culturable fraction","latex":"f_{\\text{non-culturable}} = 1 - 1/F = (F - 1)/F\\ \\text{(99% for F = 100)}","note":"Share of the community missed by plate counting; why sequencing is needed to see them."},
+        {"for":"fold in percent terms","latex":"\\text{percent culturable} = 100/F\\ \\%\\ \\text{e.g. } F = 100 \\Rightarrow 1\\%","note":"The culturable fraction expressed as a percentage; a factor of 100 means about 1%."}
       ],
       "assumptions": ["Both counts refer to the same sample and are expressed per the same volume (or as totals of the same sample).", "Each colony arises from one culturable cell (colony forming unit), so colonies approximate culturable cells.", "The plate conditions (medium, temperature, atmosphere) are the same for every comparison.", "No cells were killed or lost between the direct count and plating."],
       "workedExample": {

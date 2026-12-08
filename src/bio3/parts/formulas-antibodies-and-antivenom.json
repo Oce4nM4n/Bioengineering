@@ -7,11 +7,36 @@
       "latex": "m_{\\mathrm{lethal}} = \\frac{m_{\\mathrm{venom}}}{\\mathrm{LD}_{50}} \\qquad N = \\left\\lceil \\frac{m_{\\mathrm{lethal}}}{m_{\\mathrm{victim}}} \\right\\rceil",
       "summary": "Turns the venom mass in one bite into the total body mass it is lethal for and the number of victims of a given body mass that mass can kill.",
       "variables": [
-        {"symbol": "m_{\\mathrm{venom}}", "name": "Venom mass per bite", "unit": "mg", "description": "Venom delivered by one bite, up to 290 mg for a Puff Adder."},
-        {"symbol": "\\mathrm{LD}_{50}", "name": "Median lethal dose per kg body mass", "unit": "mg/kg", "description": "Dose killing half the subjects, 0.389 mg per kg here."},
-        {"symbol": "m_{\\mathrm{lethal}}", "name": "Body mass the bite is lethal for", "unit": "kg", "description": "Total body mass that receives exactly the LD50 dose from this bite."},
-        {"symbol": "m_{\\mathrm{victim}}", "name": "Body mass of one victim", "unit": "kg", "description": "Mass of a single animal, e.g. 80 kg for a person or 0.025 kg for a mouse."},
-        {"symbol": "N", "name": "Number of victims", "unit": "1", "description": "Whole animals whose combined body mass equals the lethal body mass."}
+        {
+          "symbol": "m_{\\mathrm{venom}}",
+          "name": "Venom mass per bite",
+          "unit": "mg",
+          "description": "Venom delivered by one bite, up to 290 mg for a Puff Adder."
+        },
+        {
+          "symbol": "\\mathrm{LD}_{50}",
+          "name": "Median lethal dose per kg body mass",
+          "unit": "mg/kg",
+          "description": "Dose killing half the subjects, 0.389 mg per kg here."
+        },
+        {
+          "symbol": "m_{\\mathrm{lethal}}",
+          "name": "Body mass the bite is lethal for",
+          "unit": "kg",
+          "description": "Total body mass that receives exactly the LD50 dose from this bite."
+        },
+        {
+          "symbol": "m_{\\mathrm{victim}}",
+          "name": "Body mass of one victim",
+          "unit": "kg",
+          "description": "Mass of a single animal, e.g. 80 kg for a person or 0.025 kg for a mouse."
+        },
+        {
+          "symbol": "N",
+          "name": "Number of victims",
+          "unit": "1",
+          "description": "Whole animals whose combined body mass equals the lethal body mass."
+        }
       ],
       "whenToUse": "A question gives a venom mass per bite and an LD50 and asks how many people or mice one bite could kill.",
       "recognise": [
@@ -20,9 +45,40 @@
         "hint: first work out the total body mass the venom corresponds to"
       ],
       "rearrangements": [
-        {"for": "m_{\\mathrm{venom}}", "latex": "m_{\\mathrm{venom}} = \\mathrm{LD}_{50} \\times m_{\\mathrm{lethal}}", "note": "Venom mass needed to kill a given total body mass at the LD50 dose."},
-        {"for": "m_{\\mathrm{victim}}", "latex": "m_{\\mathrm{victim}} = m_{\\mathrm{lethal}} / N", "note": "Body mass per victim when the number killed is given."},
-        {"for": "\\mathrm{LD}_{50}", "latex": "\\mathrm{LD}_{50} = m_{\\mathrm{venom}} / m_{\\mathrm{lethal}}", "note": "LD50 from a known bite dose and lethal body mass."}
+        {
+          "for": "m_{\\mathrm{venom}}",
+          "latex": "m_{\\mathrm{venom}} = \\mathrm{LD}_{50} \\times m_{\\mathrm{lethal}}",
+          "note": "Venom mass needed to kill a given total body mass at the LD50 dose."
+        },
+        {
+          "for": "m_{\\mathrm{victim}}",
+          "latex": "m_{\\mathrm{victim}} = m_{\\mathrm{lethal}} / N",
+          "note": "Body mass per victim when the number killed is given."
+        },
+        {
+          "for": "\\mathrm{LD}_{50}",
+          "latex": "\\mathrm{LD}_{50} = m_{\\mathrm{venom}} / m_{\\mathrm{lethal}}",
+          "note": "LD50 from a known bite dose and lethal body mass."
+        }
+      ],
+      "derivedFrom": [
+        {
+          "name": "LD50 dose definition",
+          "latex": "LD_{50} = m_{venom} / m_{lethal}",
+          "note": "LD50 is the venom mass per kilogram of body mass lethal to half the population; rearranging gives lethal body mass from venom mass."
+        }
+      ],
+      "alternativeForms": [
+        {
+          "for": "m_{lethal}",
+          "latex": "m_{lethal} = LD_{50}\\, m_{victim}\\, N",
+          "note": "Lethal body mass equals LD50 dose times victim mass times number of victims."
+        },
+        {
+          "for": "N",
+          "latex": "N = m_{venom} / (LD_{50}\\, m_{victim})",
+          "note": "Number of victims in a single expression, combining both equations."
+        }
       ],
       "assumptions": [
         "Toxicity is linear in body mass, so the whole bite acts as one LD50 dose spread over m_lethal of body mass.",
@@ -45,7 +101,9 @@
         "Rounding 9.3 people up to 10; only whole animals can be killed.",
         "Reporting 745 kg (the body mass) instead of the number of victims."
       ],
-      "topicIds": ["antibodies-and-antivenom"]
+      "topicIds": [
+        "antibodies-and-antivenom"
+      ]
     },
     {
       "id": "bio3-f-antibodies-and-antivenom-antivenom-vial-dose",
@@ -54,17 +112,72 @@
       "latex": "\\bar{M} = \\frac{\\sum_i w_i M_i}{\\sum_i w_i} \\qquad n_{\\mathrm{toxin}} = \\frac{m_{\\mathrm{venom}}}{\\bar{M}} \\qquad m_{\\mathrm{Ab}} = r\\, n_{\\mathrm{toxin}}\\, M_{\\mathrm{Ab}} \\qquad N_{\\mathrm{vials}} = \\left\\lceil \\frac{m_{\\mathrm{Ab}}}{m_{\\mathrm{vial}}} \\right\\rceil",
       "summary": "Sizes an antivenom dose: average molar mass of the relevant toxins, moles of toxin injected, mass of antibody required and the number of vials to give.",
       "variables": [
-        {"symbol": "\\bar{M}", "name": "Average molar mass of the toxins", "unit": "g/mol", "description": "Mass-weighted mean molar mass of the toxin classes, 33300 g/mol for the Puff Adder."},
-        {"symbol": "w_i", "name": "Composition share of toxin class i", "unit": "%", "description": "Mass percentage of that class in the venom."},
-        {"symbol": "M_i", "name": "Molar mass of toxin class i", "unit": "g/mol", "description": "Molar mass of one class, e.g. 50000 g/mol for the SVMPs."},
-        {"symbol": "i", "name": "Index over toxin classes", "unit": "1", "description": "Runs over the toxin classes only, never over the non-relevant fraction."},
-        {"symbol": "n_{\\mathrm{toxin}}", "name": "Moles of toxin injected", "unit": "mol", "description": "Total moles of toxin delivered by the bite, 4.35 µmol here."},
-        {"symbol": "m_{\\mathrm{venom}}", "name": "Venom mass actually injected", "unit": "g", "description": "Delivered venom mass, 145 mg = 0.145 g at 50% yield."},
-        {"symbol": "r", "name": "Antibodies per toxin molecule", "unit": "1", "description": "Neutralisation stoichiometry used, 4 and not the theoretical 2."},
-        {"symbol": "M_{\\mathrm{Ab}}", "name": "Molar mass of the antibody", "unit": "g/mol", "description": "IgG at 150 kDa = 150000 g/mol."},
-        {"symbol": "m_{\\mathrm{Ab}}", "name": "Mass of antibody needed", "unit": "g", "description": "Total antibody mass needed to neutralise the injected toxin, 2.6 g here."},
-        {"symbol": "m_{\\mathrm{vial}}", "name": "Antibody mass per vial", "unit": "g", "description": "One vial of antivenom holds 1 g of antibody."},
-        {"symbol": "N_{\\mathrm{vials}}", "name": "Number of vials to give", "unit": "1", "description": "Whole vials, rounded up, e.g. 3."}
+        {
+          "symbol": "\\bar{M}",
+          "name": "Average molar mass of the toxins",
+          "unit": "g/mol",
+          "description": "Mass-weighted mean molar mass of the toxin classes, 33300 g/mol for the Puff Adder."
+        },
+        {
+          "symbol": "w_i",
+          "name": "Composition share of toxin class i",
+          "unit": "%",
+          "description": "Mass percentage of that class in the venom."
+        },
+        {
+          "symbol": "M_i",
+          "name": "Molar mass of toxin class i",
+          "unit": "g/mol",
+          "description": "Molar mass of one class, e.g. 50000 g/mol for the SVMPs."
+        },
+        {
+          "symbol": "i",
+          "name": "Index over toxin classes",
+          "unit": "1",
+          "description": "Runs over the toxin classes only, never over the non-relevant fraction."
+        },
+        {
+          "symbol": "n_{\\mathrm{toxin}}",
+          "name": "Moles of toxin injected",
+          "unit": "mol",
+          "description": "Total moles of toxin delivered by the bite, 4.35 µmol here."
+        },
+        {
+          "symbol": "m_{\\mathrm{venom}}",
+          "name": "Venom mass actually injected",
+          "unit": "g",
+          "description": "Delivered venom mass, 145 mg = 0.145 g at 50% yield."
+        },
+        {
+          "symbol": "r",
+          "name": "Antibodies per toxin molecule",
+          "unit": "1",
+          "description": "Neutralisation stoichiometry used, 4 and not the theoretical 2."
+        },
+        {
+          "symbol": "M_{\\mathrm{Ab}}",
+          "name": "Molar mass of the antibody",
+          "unit": "g/mol",
+          "description": "IgG at 150 kDa = 150000 g/mol."
+        },
+        {
+          "symbol": "m_{\\mathrm{Ab}}",
+          "name": "Mass of antibody needed",
+          "unit": "g",
+          "description": "Total antibody mass needed to neutralise the injected toxin, 2.6 g here."
+        },
+        {
+          "symbol": "m_{\\mathrm{vial}}",
+          "name": "Antibody mass per vial",
+          "unit": "g",
+          "description": "One vial of antivenom holds 1 g of antibody."
+        },
+        {
+          "symbol": "N_{\\mathrm{vials}}",
+          "name": "Number of vials to give",
+          "unit": "1",
+          "description": "Whole vials, rounded up, e.g. 3."
+        }
       ],
       "whenToUse": "Sizing an antivenom dose: you are given the venom composition, the mass injected and the antibody content per vial.",
       "recognise": [
@@ -73,9 +186,50 @@
         "4 antibody molecules per toxin molecule and 1 g of antibody per vial"
       ],
       "rearrangements": [
-        {"for": "N_{\\mathrm{vials}}", "latex": "N_{\\mathrm{vials}} = \\left\\lceil \\frac{r\\, m_{\\mathrm{venom}}\\, M_{\\mathrm{Ab}}}{\\bar{M}\\, m_{\\mathrm{vial}}} \\right\\rceil", "note": "The whole dose in one line, without the intermediate antibody mass."},
-        {"for": "m_{\\mathrm{venom}}", "latex": "m_{\\mathrm{venom}} = n_{\\mathrm{toxin}}\\, \\bar{M}", "note": "Venom mass corresponding to a given number of moles of toxin."},
-        {"for": "n_{\\mathrm{toxin}}", "latex": "n_{\\mathrm{toxin}} = \\frac{r\\, m_{\\mathrm{Ab}}}{M_{\\mathrm{Ab}}}", "note": "Toxin moles neutralised by a given mass of antibody."}
+        {
+          "for": "N_{\\mathrm{vials}}",
+          "latex": "N_{\\mathrm{vials}} = \\left\\lceil \\frac{r\\, m_{\\mathrm{venom}}\\, M_{\\mathrm{Ab}}}{\\bar{M}\\, m_{\\mathrm{vial}}} \\right\\rceil",
+          "note": "The whole dose in one line, without the intermediate antibody mass."
+        },
+        {
+          "for": "m_{\\mathrm{venom}}",
+          "latex": "m_{\\mathrm{venom}} = n_{\\mathrm{toxin}}\\, \\bar{M}",
+          "note": "Venom mass corresponding to a given number of moles of toxin."
+        },
+        {
+          "for": "n_{\\mathrm{toxin}}",
+          "latex": "n_{\\mathrm{toxin}} = \\frac{r\\, m_{\\mathrm{Ab}}}{M_{\\mathrm{Ab}}}",
+          "note": "Toxin moles neutralised by a given mass of antibody."
+        }
+      ],
+      "derivedFrom": [
+        {
+          "name": "Mass-weighted average molar mass",
+          "latex": "\\bar{M} = \\sum_i w_i M_i / \\sum_i w_i",
+          "note": "Standard composition-weighted mean molar mass of the toxin mixture."
+        },
+        {
+          "name": "Moles from mass and molar mass",
+          "latex": "n = m / M",
+          "note": "Moles of toxin equal injected venom mass divided by average molar mass."
+        },
+        {
+          "name": "Stoichiometric neutralisation",
+          "latex": "m_{Ab} = r\\, n_{toxin}\\, M_{Ab}",
+          "note": "Antibody mass equals toxin moles times antibodies-per-toxin times antibody molar mass."
+        }
+      ],
+      "alternativeForms": [
+        {
+          "for": "r",
+          "latex": "r = m_{Ab} / (n_{toxin}\\, M_{Ab})",
+          "note": "Antibodies per toxin molecule implied by a given antibody mass and toxin amount."
+        },
+        {
+          "for": "\\bar{M}",
+          "latex": "\\bar{M} = m_{venom} / n_{toxin}",
+          "note": "Average molar mass implied by injected venom mass and toxin moles."
+        }
       ],
       "assumptions": [
         "The 6.76% non-relevant fraction is not toxin and has no molar mass, so the average is normalised over 93.24%, not 100%.",
@@ -102,7 +256,9 @@
         "Rounding down to 2 vials: 2.6 g needs three 1 g vials.",
         "Leaving the molar mass in kDa instead of g/mol (33.3 kDa = 33300 g/mol)."
       ],
-      "topicIds": ["antibodies-and-antivenom"]
+      "topicIds": [
+        "antibodies-and-antivenom"
+      ]
     }
   ]
 }

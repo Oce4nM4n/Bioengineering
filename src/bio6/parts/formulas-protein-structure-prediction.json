@@ -21,6 +21,14 @@
         {"for": "P_d, the percentage of residues within one threshold d", "latex": "P_d=\\frac{1}{N}\\sum_{i=1}^{N}\\mathbb{1}\\left(\\lVert \\mathbf{x}^{\\mathrm{model}}_i-\\mathbf{x}^{\\mathrm{exp}}_i\\rVert \\le d\\right)\\times 100", "note": "Evaluate for d = 1, 2, 4, 8 Å; GDT is the average of the four P_d."},
         {"for": "n_d, the number of residues inside threshold d", "latex": "n_d=\\sum_{i=1}^{N}\\mathbb{1}\\left(\\lVert \\mathbf{x}^{\\mathrm{model}}_i-\\mathbf{x}^{\\mathrm{exp}}_i\\rVert \\le d\\right),\\qquad \\mathrm{GDT}=\\frac{n_1+n_2+n_4+n_8}{4N}\\times 100", "note": "Counting route: tally residues per shell, add, divide by 4N."}
       ],
+      "derivedFrom": [
+        {"name": "Euclidean distance in 3-D", "latex": "\\lVert \\mathbf{x}^{\\mathrm{model}}_i - \\mathbf{x}^{\\mathrm{exp}}_i\\rVert = \\sqrt{(x_m-x_e)^2+(y_m-y_e)^2+(z_m-z_e)^2}", "note": "Straight-line distance between corresponding C-alpha atoms of the model and the experimental structure."},
+        {"name": "Indicator / threshold count", "latex": "\\mathbb{1}(\\text{residue within } d)", "note": "Counts a residue as correct once it lies inside the distance cut-off d; no partial credit."}
+      ],
+      "alternativeForms": [
+        {"for": "GDT_TS (total score)", "latex": "\\mathrm{GDT}_\\mathrm{TS} = \\frac{P_1 + P_2 + P_4 + P_8}{4}", "note": "Mean of the four threshold percentages P_d; the standard CASP accuracy score on a 0-100 scale."},
+        {"for": "single-shell accuracy P_d", "latex": "P_d = (n_d/N) \\times 100", "note": "Percentage of the N residues modelled within one threshold d; evaluated at d = 1, 2, 4, 8 Å."}
+      ],
       "assumptions": [
         "Model and true structure are superimposed on the same N residues.",
         "Each d is a straight-line distance between corresponding residues; the four thresholds are equally weighted (1/4 each) and residues equally (1/N each).",
@@ -63,6 +71,14 @@
       "rearrangements": [
         {"for": "n, the chain length behind a given search-space size", "latex": "n=\\frac{\\ln N_{\\mathrm{conf}}}{\\ln 3}", "note": "Shows how few residues already give an astronomically large space."},
         {"for": "t_{\\mathrm{search}}, the brute-force folding time", "latex": "t_{\\mathrm{search}}=N_{\\mathrm{conf}}\\,t_{\\mathrm{step}}=3^{\\,n}t_{\\mathrm{step}}", "note": "Conformations times the time to evaluate one; at 1 ns each this is the Levinthal comparison."}
+      ],
+      "derivedFrom": [
+        {"name": "Fundamental counting rule (product rule)", "latex": "N_{\\mathrm{seq}} = 20^{n},\\quad N_{\\mathrm{conf}} = 3^{n}", "note": "Each residue independently picks one of 20 amino acids (sequences) or about 3 Ramachandran basins (conformations); possibilities multiply."},
+        {"name": "Genetic code degeneracy", "latex": "64\\ \\text{codons} = 61\\ \\text{sense} + 3\\ \\text{stop} \\rightarrow 20\\ \\text{amino acids}", "note": "4^3 = 64 triplets specify 20 amino acids via the degenerate standard code; stop codons end the chain."}
+      ],
+      "alternativeForms": [
+        {"for": "chain length from sequence space", "latex": "n = \\log_{20} N_{\\mathrm{seq}} = \\ln N_{\\mathrm{seq}} / \\ln 20", "note": "Residues needed to reach a given number of distinct proteins."},
+        {"for": "conformations per protein from chain length", "latex": "\\log_{10} N_{\\mathrm{conf}} = n \\log_{10} 3 \\approx 0.477 n", "note": "Decimal exponent of the conformational search space; shows why brute force is impossible beyond short chains."}
       ],
       "assumptions": [
         "Each residue contributes about three accessible backbone conformations, treated as independent.",

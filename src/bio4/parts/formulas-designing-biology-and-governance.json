@@ -23,6 +23,16 @@
         {"for": "n_{\\mathrm{mut}}", "latex": "n_{\\mathrm{mut}}=p_{\\mathrm{mut}}N_{\\mathrm{genes}}", "note": "Expected number of genes mutated per offspring (1 gene for p_mut = 1/6 with six genes)."},
         {"for": "P(x_i)", "latex": "\\frac{P(x_i)}{P(x_j)}=\\frac{f(x_i)}{f(x_j)}", "note": "Relative selection probability of two candidates, for ranking without recomputing the total fitness."}
       ],
+      "derivedFrom": [
+        {"name":"Roulette-wheel (fitness-proportional) selection","latex":"P(x_i)=\\frac{f(x_i)}{\\sum_j f(x_j)}","note":"Selection probability proportional to fitness; the probabilities sum to 1 over the population."},
+        {"name":"Relative probability (odds) form","latex":"\\frac{P(x_i)}{P(x_j)} = \\frac{f(x_i)}{f(x_j)}","note":"The ratio of two selection probabilities equals the ratio of their fitnesses."},
+        {"name":"Binomial per-gene mutation","latex":"p_{\\mathrm{mut}}=\\frac{n_{\\mathrm{mut}}}{N_{\\mathrm{genes}}},\\quad n_{\\mathrm{mut}}=p_{\\mathrm{mut}}N_{\\mathrm{genes}}","note":"Per-gene flip probability and the expected number of mutated genes per offspring."}
+      ],
+      "alternativeForms": [
+        {"for":"fitness from selection probability","latex":"f(x_i)=P(x_i)\\sum_j f(x_j)","note":"Recovers a candidate's fitness from its selection probability and the population's total fitness."},
+        {"for":"expected mutated genes per offspring","latex":"n_{\\mathrm{mut}}=p_{\\mathrm{mut}}N_{\\mathrm{genes}}","note":"Mean number of genes that flip in one offspring (1 gene for p_mut = 1/6 with six genes)."},
+        {"for":"relative selection probability","latex":"\\frac{P(x_i)}{P(x_j)}=\\frac{f(x_i)}{f(x_j)}","note":"Ranks two candidates without recomputing total fitness."}
+      ],
       "assumptions": [
         "All fitness values are non-negative so that f(x_i)/sum f is a valid probability; shift or rescale fitness if it can be negative.",
         "Every candidate is re-evaluated each generation, which is the GA's price: many fitness evaluations.",
@@ -65,6 +75,16 @@
         {"for": "p_{\\mathrm{mut}}", "latex": "p_{\\mathrm{mut}}=1-\\left(1-P_{\\mathrm{any}}\\right)^{1/N_{\\mathrm{genes}}}", "note": "Per-gene mutation rate implied by an observed fraction of mutated offspring."},
         {"for": "N_{\\mathrm{genes}}", "latex": "N_{\\mathrm{genes}}=\\frac{\\ln\\left(1-P_{\\mathrm{any}}\\right)}{\\ln\\left(1-p_{\\mathrm{mut}}\\right)}", "note": "How many genes would reproduce an observed P_any at a given per-gene rate."},
         {"for": "N_{\\mathrm{space}}", "latex": "N_{\\mathrm{genes}}=\\log_2 N_{\\mathrm{space}}", "note": "Genes needed to cover a given number of distinct designs: 64 designs need six binary genes."}
+      ],
+      "derivedFrom": [
+        {"name":"Binary design-space size","latex":"N_{\\mathrm{space}}=2^{N_{\\mathrm{genes}}}","note":"Each of N binary genes has two states, so 2^N distinct genotypes exist."},
+        {"name":"Independent per-gene mutation (complement rule)","latex":"P_{\\mathrm{any}}=1-\\left(1-p_{\\mathrm{mut}}\\right)^{N_{\\mathrm{genes}}}","note":"Probability at least one gene flips equals 1 minus the probability none flip."},
+        {"name":"Mendelian recombination limit","latex":"\\text{crossover only swaps existing gene values}","note":"Crossover recombines alleles already present in the two parents; it cannot create a new allele value."}
+      ],
+      "alternativeForms": [
+        {"for":"per-gene mutation rate","latex":"p_{\\mathrm{mut}}=1-\\left(1-P_{\\mathrm{any}}\\right)^{1/N_{\\mathrm{genes}}},\\quad p_{\\mathrm{mut}}=n_{\\mathrm{mut}}/N_{\\mathrm{genes}}","note":"Per-gene rate implied by an observed fraction of mutated offspring."},
+        {"for":"number of genes","latex":"N_{\\mathrm{genes}}=\\frac{\\ln\\left(1-P_{\\mathrm{any}}\\right)}{\\ln\\left(1-p_{\\mathrm{mut}}\\right)}=\\log_2 N_{\\mathrm{space}}","note":"Gene count from an observed P_any at a given rate, or from the design-space size."},
+        {"for":"probability of no mutation","latex":"P_{\\mathrm{none}}=\\left(1-p_{\\mathrm{mut}}\\right)^{N_{\\mathrm{genes}}}","note":"Fraction of offspring that are pure recombinants of gene values that already existed."}
       ],
       "assumptions": [
         "The encoding is binary (each gene 0 or 1), so both alleles already exist in the population and the design space holds exactly 2^N genotypes.",

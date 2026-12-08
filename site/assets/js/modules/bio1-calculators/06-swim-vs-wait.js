@@ -4,7 +4,7 @@
   var BIO = root.BIO;
 
   BIO.calculators.register({
-    id: 'swim-vs-wait',
+    id: 'bio1-swim-vs-wait',
     name: 'Swimming versus waiting crossover',
     topic: 'Diffusion',
     topicIds: ['diffusion'],

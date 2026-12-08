@@ -24,6 +24,14 @@
         {"for": "T", "latex": "T = \\frac{\\Pi}{c\\,R}", "note": "Turns a measured osmotic pressure into the temperature it corresponds to."},
         {"for": "\\Pi for a dissociating solute", "latex": "\\Pi = i\\,c\\,R\\,T", "note": "Use when c is given per formula unit rather than per particle; i is the van 't Hoff factor, 2 for NaCl and 1 for glucose."}
       ],
+      "derivedFrom": [
+        {"name":"Ideal gas law","latex":"P\\,V = n\\,R\\,T\\quad\\Rightarrow\\quad P = c\\,R\\,T","note":"Osmotic pressure equals the pressure an ideal gas of the same particle concentration would exert; c = n/V is the particle concentration."},
+        {"name":"Chemical potential equality at equilibrium","latex":"\\mu_w(\\mathrm{solution}) = \\mu_w(\\mathrm{pure})","note":"At osmotic equilibrium the water chemical potential is equal on both sides of the semipermeable membrane; the pressure difference makes up for the lowered chemical potential of the solution."}
+      ],
+      "alternativeForms": [
+        {"for":"van 't Hoff form with dissociation","latex":"\\Pi = i\\,c\\,R\\,T","note":"For dissociating solutes, c is the formula-unit concentration and i is the van 't Hoff factor (2 for NaCl, 1 for glucose)."},
+        {"for":"particle concentration from pressure","latex":"c = \\frac{\\Pi}{i\\,R\\,T}","note":"Infer the particle concentration from a measured osmotic pressure, correcting for dissociation."}
+      ],
       "assumptions": [
         "The solution is dilute and ideal: particles far apart and not interacting, so cRT is the dilute limit of the general formula.",
         "The membrane is semipermeable and rigid: it passes water but not the solute, so the concentration difference is held rather than erased.",
@@ -75,6 +83,14 @@
         {"for": "\\Delta h", "latex": "\\Delta h = \\frac{\\Pi}{\\rho\\,g}", "note": "Turns a computed osmotic pressure into the column height the tube would show."},
         {"for": "\\Pi", "latex": "\\Pi = \\rho\\,g\\,\\Delta h", "note": "The same relation read the other way: measure the height, get the pressure."}
       ],
+      "derivedFrom": [
+        {"name":"Hydrostatic pressure","latex":"P = \\rho\\,g\\,h","note":"Pressure at depth h in a fluid of density ρ under gravity g; the raised column in the U-tube exerts exactly this pressure at the membrane."},
+        {"name":"Force balance at osmotic equilibrium","latex":"\\Pi = P_\\mathrm{hydrostatic} = \\rho\\,g\\,\\Delta h","note":"The osmotic pressure pulling water up is balanced by the hydrostatic head of the raised column when flow stops."}
+      ],
+      "alternativeForms": [
+        {"for":"pressure from column height","latex":"\\Pi = \\rho\\,g\\,\\Delta h","note":"Same law read as pressure from height; useful when the column height is measured directly."},
+        {"for":"height from pressure","latex":"\\Delta h = \\frac{\\Pi}{\\rho\\,g}","note":"Same law read as height from pressure; useful when osmotic pressure is computed from cRT."}
+      ],
       "assumptions": [
         "The tube is closed and rigid, so the liquid volumes do not change appreciably.",
         "Both arms are open to the atmosphere, so atmospheric pressure cancels and only the hydrostatic head ρgΔh balances the osmotic pressure.",
@@ -121,6 +137,15 @@
         {"for": "x_w", "latex": "x_w = \\exp\\!\\left(-\\frac{\\Pi\\,V_w}{R\\,T\\,n_w}\\right)", "note": "Solvent activity implied by a measured osmotic pressure; x_w = 1 means no osmotic pull."},
         {"for": "\\Pi in the molar-volume form", "latex": "\\Pi = -\\frac{R\\,T}{\\bar{V}_w}\\ln x_w", "note": "The form printed on the theory page, with the solvent molar volume \\(\\bar{V}_w = V_w/n_w\\) (m³/mol)."},
         {"for": "\\Pi in the dilute limit", "latex": "\\Pi = c\\,R\\,T", "note": "Using x_w ≈ 1 - n_s/n_w reduces the logarithm to the dilute formula with c = n_s/V_w."}
+      ],
+      "derivedFrom": [
+        {"name":"Chemical potential of an ideal solution","latex":"\\mu_w = \\mu_w^\\circ + R\\,T\\,\\ln x_w","note":"The solvent chemical potential in a solution is lowered by mixing; x_w is the solvent mole fraction."},
+        {"name":"Osmotic equilibrium condition","latex":"\\mu_w(\\mathrm{solution},\\,P+\\Pi) = \\mu_w(\\mathrm{pure},\\,P)","note":"At equilibrium, the solvent chemical potential is equal on both sides of the membrane; the pressure difference Π compensates for the mixing term."},
+        {"name":"Pressure dependence of chemical potential","latex":"\\mu(P+\\Pi) = \\mu(P) + \\bar{V}_w\\,\\Pi","note":"Raising the pressure by Π increases the chemical potential by the solvent molar volume times Π."}
+      ],
+      "alternativeForms": [
+        {"for":"molar-volume form","latex":"\\Pi = -\\frac{R\\,T}{\\bar{V}_w}\\ln x_w","note":"With solvent molar volume \\bar{V}_w = V_w/n_w (m³/mol), the form printed on the theory page."},
+        {"for":"dilute limit","latex":"\\Pi \\approx c\\,R\\,T\\quad\\text{with}\\quad c = \\frac{n_s}{V_w}","note":"Using x_w ≈ 1 - n_s/n_w and ln(1-x) ≈ -x reduces the logarithm to the dilute cRT formula."}
       ],
       "assumptions": [
         "The solution behaves ideally, so activity coefficients are 1 and x_w can be used in the logarithm.",

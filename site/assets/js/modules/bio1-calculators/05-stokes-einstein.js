@@ -4,7 +4,7 @@
   var BIO = root.BIO;
 
   BIO.calculators.register({
-    id: 'stokes-einstein',
+    id: 'bio1-stokes-einstein',
     name: 'Stokes–Einstein diffusion coefficient',
     topic: 'Diffusion',
     topicIds: ['diffusion'],

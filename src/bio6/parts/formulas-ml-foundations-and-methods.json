@@ -28,6 +28,14 @@
         {"for": "slope of a single-feature fit", "latex": "\\beta_1 = \\frac{\\sum_{i=1}^{n}\\left(x_i-\\bar{x}\\right)\\left(y_i-\\bar{y}\\right)}{\\sum_{i=1}^{n}\\left(x_i-\\bar{x}\\right)^2}", "note": "Closed form of the slope of the least-squares line; use it whenever the gradient of the line in panel a is asked for."},
         {"for": "intercept", "latex": "\\beta_0 = \\bar{y} - \\beta_1\\bar{x}", "note": "Intercept once the slope is known; the fit always passes through the point of means (x-bar, y-bar)."}
       ],
+      "derivedFrom": [
+        {"name": "Residual sum of squares", "latex": "SSE(\\beta) = \\sum_{i=1}^{n}(y_i - \\hat{y}_i)^2", "note": "The objective whose minimiser over beta_0 ... beta_p defines the least-squares fit."},
+        {"name": "Normal equations (matrix form)", "latex": "\\hat{\\beta} = (X^\\top X)^{-1}X^\\top y", "note": "Closed-form solution of OLS when the design matrix X has full column rank; equivalent to argmin of SSE."}
+      ],
+      "alternativeForms": [
+        {"for": "prediction for a new sample", "latex": "\\hat{y}_{\\mathrm{new}} = \\beta_0 + \\sum_{j=1}^{p}\\beta_j x_{\\mathrm{new},j}", "note": "Apply the fitted line to a feature vector not used in training."},
+        {"for": "residual of one sample", "latex": "r_i = y_i - \\hat{y}_i", "note": "Signed error of sample i; the squared residuals are summed in SSE."}
+      ],
       "assumptions": [
         "The target is linear in the feature coefficients.",
         "Errors are independent, zero-mean and have constant variance.",
@@ -78,6 +86,14 @@
       "rearrangements": [
         {"for": "hinge loss of one sample", "latex": "\\mathcal{L}_i = \\max\\left(0,\\ 1 - y_i\\left(w^\\top x_i + b\\right)\\right)", "note": "Zero once a point is correctly classified outside the margin; it is the quantity summed in the objective."},
         {"for": "width of the margin band", "latex": "M = \\frac{2}{\\|w\\|}", "note": "Distance between the two dashed margin lines in panel b; 1/||w|| is only the distance from the boundary to one margin line."}
+      ],
+      "derivedFrom": [
+        {"name": "Functional margin", "latex": "y_i(w^\\top x_i + b) \\ge 1", "note": "A point is correctly classified with margin 1 when its signed score clears the threshold; the hinge penalises violations."},
+        {"name": "Geometric margin", "latex": "\\gamma = y_i\\frac{w^\\top x_i + b}{\\|w\\|}", "note": "Perpendicular distance from a point to the hyperplane; maximising the minimum geometric margin gives the widest-margin separator."}
+      ],
+      "alternativeForms": [
+        {"for": "dual objective", "latex": "\\max_{\\alpha}\\sum_i\\alpha_i - \\frac{1}{2}\\sum_{i,j}\\alpha_i\\alpha_j y_i y_j x_i^\\top x_j,\\quad 0 \\le \\alpha_i \\le C", "note": "Equivalent dual form; support vectors are the alpha_i strictly between 0 and C."},
+        {"for": "decision function", "latex": "\\hat{y}(x) = \\mathrm{sign}(w^\\top x + b)", "note": "Class label predicted for a new point from the fitted hyperplane."}
       ],
       "assumptions": [
         "Labels are encoded as +1 and -1 and the classes are (approximately) linearly separable.",

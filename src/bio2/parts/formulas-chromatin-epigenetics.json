@@ -17,6 +17,14 @@
         {"for": "L_{\\mathrm{DNA}}", "latex": "L_{\\mathrm{DNA}} = C \\, d_{\\mathrm{nucleus}}", "note": "DNA length implied by a compaction ratio and nuclear size."},
         {"for": "d_{\\mathrm{nucleus}}", "latex": "d_{\\mathrm{nucleus}} = \\frac{L_{\\mathrm{DNA}}}{C}", "note": "Nucleus size needed to hold the DNA at a given compaction."}
       ],
+      "derivedFrom": [
+        {"name": "Definition of a compaction ratio", "latex": "C = \\frac{L_{\\mathrm{DNA}}}{d_{\\mathrm{nucleus}}}", "note": "A length ratio: contour length of DNA divided by the containing nuclear dimension; dimensionless when units match."},
+        {"name": "Unit consistency", "latex": "[L_{\\mathrm{DNA}}] = [d_{\\mathrm{nucleus}}]", "note": "The ratio is dimensionless only if DNA length and nuclear diameter are expressed in the same unit."}
+      ],
+      "alternativeForms": [
+        {"for": "linear compaction from 3D density gain", "latex": "C = F^{1/3}", "note": "If packing raises density 3D-fold by F, the equivalent linear compaction is the cube root of F."},
+        {"for": "contour length remaining", "latex": "L_{\\mathrm{remaining}} = \\frac{L_{\\mathrm{DNA}}}{C} = d_{\\mathrm{nucleus}}", "note": "The defining check: compacted DNA length equals the nuclear diameter."}
+      ],
       "assumptions": ["DNA length is the fully stretched contour length.", "The nucleus is a sphere of diameter d_nucleus and all DNA must fit inside it.", "One genome copy per cell; a diploid cell doubles C.", "C is a length ratio; the density gain follows a cube law."],
       "workedExample": {
         "question": "A human cell holds 2 m of DNA when fully stretched and its nucleus has a diameter of 5 µm. What factor of compaction is needed?",
@@ -44,6 +52,14 @@
       "rearrangements": [
         {"for": "d_{\\mathrm{nucleus}}", "latex": "d_{\\mathrm{nucleus}} = \\frac{d_{\\mathrm{cell}}}{F^{1/3}}", "note": "Nucleus diameter needed to reach a required density gain."},
         {"for": "d_{\\mathrm{cell}}", "latex": "d_{\\mathrm{cell}} = d_{\\mathrm{nucleus}} \\, F^{1/3}", "note": "Cell size giving a required density gain for a given nucleus."}
+      ],
+      "derivedFrom": [
+        {"name": "Sphere volume scaling", "latex": "V = \\frac{\\pi}{6} d^3 \\quad \\Rightarrow \\quad \\frac{V_{\\mathrm{cell}}}{V_{\\mathrm{nucleus}}} = \\left(\\frac{d_{\\mathrm{cell}}}{d_{\\mathrm{nucleus}}}\\right)^3", "note": "Volumes of similarly shaped spheres scale as the cube of their diameters; the shape factor cancels in the ratio."},
+        {"name": "Conserved amount (intensive density)", "latex": "\\rho = \\frac{\\text{fixed DNA amount}}{V} \\quad \\Rightarrow \\quad F = \\frac{V_{\\mathrm{cell}}}{V_{\\mathrm{nucleus}}}", "note": "The same genome is compared in both volumes, so density is inversely proportional to volume."}
+      ],
+      "alternativeForms": [
+        {"for": "nucleus volume for a target gain", "latex": "V_{\\mathrm{nucleus}} = \\frac{V_{\\mathrm{cell}}}{F}", "note": "Volume the nucleus must occupy to reach a required fold density increase."},
+        {"for": "diameter ratio from density gain", "latex": "\\frac{d_{\\mathrm{cell}}}{d_{\\mathrm{nucleus}}} = F^{1/3}", "note": "The linear diameter ratio implied by a three-dimensional density gain."}
       ],
       "assumptions": ["Cell and nucleus are spheres, so volumes scale as the cube of their diameters.", "The same amount of DNA is compared in both cases.", "The DNA fills the nucleus volume uniformly.", "The comparison is per unit volume (3D), not per area."],
       "workedExample": {

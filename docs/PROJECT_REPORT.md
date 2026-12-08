@@ -9,13 +9,13 @@ A central landing site plus **6 independent module sites** for 27020 Bioengineer
 
 | | |
 |---|---|
-| Topics explained | 60 |
-| Formula cheatsheet cards | 159 |
-| Worked examples | 181 |
-| Problem categories | 181 |
-| Interactive calculators | 68 |
+| Topics explained | 61 |
+| Formula cheatsheet cards | 164 |
+| Worked examples | 186 |
+| Problem categories | 185 |
+| Interactive calculators | 77 |
 | Interactive simulations | 25 |
-| Practice questions with full solutions | 237 |
+| Practice questions with full solutions | 257 |
 | Exam focus items with recorded evidence | 54 |
 | Exam question structures | 34 |
 | Traps listed | 57 |
@@ -56,14 +56,14 @@ BIO1 fixes the physical vocabulary the rest of DTU 27020 quietly assumes: living
 | | |
 |---|---|
 | Topics | 10 (4 high, 5 medium, 1 low) |
-| Formula cards | 29 |
-| Worked examples | 31 across 31 problem categories |
-| Calculators | 14 |
+| Formula cards | 27 |
+| Worked examples | 34 across 33 problem categories |
+| Calculators | 21 |
 | Simulations | 5 |
 | Exam focus items | 10 |
 | Exam question structures | 6 |
 | Traps | 9 |
-| Practice questions | 41 (11 easy, 20 medium, 10 hard) |
+| Practice questions | 45 (11 easy, 24 medium, 10 hard) |
 | Source documents | 3 |
 
 **Topics**
@@ -71,13 +71,13 @@ BIO1 fixes the physical vocabulary the rest of DTU 27020 quietly assumes: living
 - **Course, tracks and project menus** (low) — Course 27020 / BIO 1: DTU scope, 9 contributing departments, 80% exam + 40% project, 4 tracks (BED, MIM, NeuroRobotics, ENV), 5 project topics per track, 6 learning objectives. _3 formulas, 3 worked examples_
 - **What is life, where does it live, how do we look for it?** (medium) — NASA definition, 8 candidate systems, 4 agreed characteristics of living systems, 3 conditions for life, habitable zone, extreme habitats, Mars, exoplanets, mass extinctions. _2 formulas, 3 worked examples_
 - **Energy sources, steady state and dissipation** (medium) — 4 harvested energy sources (light, pyrite FeS2, organics, gradients), what cells spend energy on, equilibrium vs steady state poll, Prigogine dissipative structures, England entropy production. _2 formulas, 3 worked examples_
-- **Water: polarity, solvent power and the density anomaly** (medium) — Polarity and solvent power, high surface tension and viscosity, density anomaly peaking at 4 C so ice floats; supplies gamma = 0.073 N/m, eta = 1.0e-3 Pa s, rho = 1000 kg/m3 to the physics exercises. _3 formulas, 3 worked examples_
+- **Water: polarity, solvent power and the density anomaly** (medium) — Polarity and solvent power, high surface tension and viscosity, density anomaly peaking at 4 C so ice floats; supplies gamma = 0.073 N/m, eta = 1.0e-3 Pa s, rho = 1000 kg/m3 to the physics exercises. _2 formulas, 3 worked examples_
 - **Origin of life: abiogenesis, Miller and the RNA world** (medium) — Abiogenesis vs panspermia, 4.1-Ga zircon with high 13C/12C, Miller 1953 spark discharge, RNA world with catalytic 30S ribosome, life as geological force (O2 rise, reefs, coal). _2 formulas, 3 worked examples_
 - **Energy storage in cells: ATP, gradients and the membrane capacitor** (high) — 3 energy stores (ion gradients, fat/starch, ATP/NADH), ATP synthase, membrane as parallel-plate capacitor: C = eps0*eps_r*A/d, V = Q/C, E = C*V^2/2, plus EX1 Q1. _4 formulas, 4 worked examples_
 - **Diffusion: Fick's law, Stokes-Einstein and swimming vs waiting** (high) — Fick's law j = -D dc/dx, Stokes-Einstein D = kB*T/(6*pi*eta*r), distance sqrt(2*D*t) and time t = x^2/(2*D), bacterium swim-or-wait crossover plot, reaction-diffusion Turing patterns. _4 formulas, 3 worked examples_
-- **Osmosis, osmotic pressure and cell tonicity** (high) — Pi = c*R*T from ideal-gas analogy p = (n/V)*R*T, RBC and plant cells in hyper-, iso- and hypotonic media, turgor pressure, osmotic pressure of saturated NaCl (2 ions per NaCl). _3 formulas, 3 worked examples_
-- **Capillarity and pressure-driven flow** (high) — Transport of matter/energy/information and the speed ranking; Jurin h = 2*gamma*cos(theta)/(rho*g*r0) and the redwood problem; Poiseuille Q = pi*dp*d^4/(128*eta*l) from aorta to capillary; Reynolds regimes. _3 formulas, 3 worked examples_
-- **Physical constraints on life and what engineers can learn** (medium) — Bounds from gravity, diffusion, energy density (1 barrel of oil = 5.7 tonnes of wood) and allometric Y = Y0*M^b; 5 sensed signal classes; biomimicry, bottom-up vs top-down engineering, 17 SDGs. _3 formulas, 3 worked examples_
+- **Osmosis, osmotic pressure and cell tonicity** (high) — Pi = c*R*T from ideal-gas analogy p = (n/V)*R*T, RBC and plant cells in hyper-, iso- and hypotonic media, turgor pressure, osmotic pressure of saturated NaCl (2 ions per NaCl). _3 formulas, 4 worked examples_
+- **Capillarity and pressure-driven flow** (high) — Transport of matter/energy/information and the speed ranking; Jurin h = 2*gamma*cos(theta)/(rho*g*r0) and the redwood problem; Poiseuille Q = pi*dp*d^4/(128*eta*l) from aorta to capillary; Reynolds regimes. _3 formulas, 4 worked examples_
+- **Physical constraints on life and what engineers can learn** (medium) — Bounds from gravity, diffusion, energy density (1 barrel of oil = 5.7 tonnes of wood) and allometric Y = Y0*M^b; 5 sensed signal classes; biomimicry, bottom-up vs top-down engineering, 17 SDGs. _2 formulas, 4 worked examples_
 
 **Problem categories**
 
@@ -87,7 +87,7 @@ BIO1 fixes the physical vocabulary the rest of DTU 27020 quietly assumes: living
 - **Project menu counting and track capacity** — 1 worked example
 - **capillary-rise** — 1 worked example
 - **pressure-driven-flow** — 1 worked example
-- **flow-regime** — 1 worked example
+- **flow-regime** — 2 worked examples
 - **Fick's law: flux, direction and membrane transport** — 1 worked example
 - **Stokes-Einstein: diffusion coefficient and diffusion time** — 1 worked example
 - **Swimming versus waiting: crossover distance and the cost of swimming** — 1 worked example
@@ -103,9 +103,11 @@ BIO1 fixes the physical vocabulary the rest of DTU 27020 quietly assumes: living
 - **osmotic pressure from a solute concentration** — 1 worked example
 - **osmotic pressure from a U-tube height difference** — 1 worked example
 - **cell tonicity: direction of water flow and volume change at equilibrium** — 1 worked example
+- **turgor pressure in a walled plant cell** — 1 worked example
 - **Allometric scaling of metabolism and transport with body mass** — 1 worked example
 - **Size limit from gravity: load-bearing stress scales with size** — 1 worked example
 - **Pressure-driven flow in small vessels (Hagen-Poiseuille)** — 1 worked example
+- **Allometric scaling of metabolic rate with body mass** — 1 worked example
 - **Capillarity (Jurin's law)** — 1 worked example
 - **Density anomaly and phase buoyancy** — 1 worked example
 - **Polarity and solvation** — 1 worked example
@@ -122,19 +124,26 @@ BIO1 fixes the physical vocabulary the rest of DTU 27020 quietly assumes: living
 - `bio1-poiseuille-flow` — Pressure-driven flow calculator (Hagen-Poiseuille). Variables: `Q` (m³/s), `v`, `A` (m²), `dp` (Pa), `d` (m), `l` (m), `eta` (Pa·s), `rho`, `Re`. Equations: `Q = pi*dp*d^4/(128*eta*l)`, `A = pi*(d/2)^2`, `v = Q/A`, `Re = rho*v*d/eta`, `dp = 128*eta*l*Q/(pi*d^4)`.
 - `bio1-atp-budget` — ATP and charge-separation energy budget. Variables: `intake` (kcal), `f_ATP`, `E` (kJ), `dG_ATP` (kJ), `n_ATP` (mol), `m_ATP` (g), `M_ATP` (g/mol), `N_ATP` (molecules), `N_mem` (molecules), `E_mem` (J). Equations: `E = intake*4.184*f_ATP`, `n_ATP = E/dG_ATP`, `M_ATP = 10*12.011 + 16*1.008 + 5*14.007 + 13*15.999 + 3*30.974`, `m_ATP = n_ATP*M_ATP`, `N_ATP = n_ATP*N_A`, `N_mem = E_mem/1000*N_A/dG_ATP`, `dG_ATP = E*N_A/N_ATP`.
 - `bio1-free-energy-budget` — Gibbs free energy and entropy budget. Variables: `dG` (J), `dH` (J), `dS` (J/(mol·K)), `T` (K), `dS_universe` (J/(mol·K)), `Q_diss` (J), `dS_life` (J/(mol·K)), `dS_total` (J/(mol·K)), `Q_out` (J), `T_env` (K), `T_cross` (K), `Q_min` (J). Equations: `dG = dH - T*dS`, `dS_universe = -dG/T`, `Q_diss = T*dS_universe`, `Q_diss = -dG`, `T = (dH - dG)/dS`, `T_cross = dH/dS`, `dS_total = dS_life + Q_out/T_env`, `Q_min = -T_env*dS_life`.
-- `stokes-einstein` — Stokes–Einstein diffusion coefficient. Variables: `D` (m²/s), `k_B` (J/K), `T` (K), `eta` (Pa·s), `r` (m), `pi`. Equations: `D = k_B*T/(6*pi*eta*r)`, `D = k_B*T/f`, `f = 6*pi*eta*r`, `r = k_B*T/(6*pi*eta*D)`.
-- `swim-vs-wait` — Swimming versus waiting crossover. Variables: `t_star` (s), `x_star` (m), `D` (m²/s), `v` (m/s). Equations: `t_star = 2*D/v^2`, `x_star = 2*D/v`, `x_star = v*t_star`, `D = v*x_star/2`.
-- `excess-membrane-charge` — Excess membrane charge. Variables: `N_excess` (molecules), `Q` (C), `e` (C), `C` (F), `V` (V). Equations: `N_excess = Q/e`, `N_excess = C*V/e`, `Q = N_excess*e`, `V = Q/C`, `Q = C*V`.
-- `capacitor-energy` — Energy stored in a charge-separated membrane. Variables: `E` (J), `Q` (C), `V` (V), `C` (F), `A` (m²), `d` (m), `eps_r`, `eps_0` (F/m). Equations: `E = 0.5*Q*V`, `E = Q^2/(2*C)`, `E = 0.5*C*V^2`, `C = A*eps_r*eps_0/d`, `V = Q/C`.
-- `allometric-law` — Allometric scaling law. Variables: `Y` (varies), `Y0` (varies), `M` (kg), `b`, `Y2` (varies), `M2` (kg), `M1` (kg), `Y1` (varies). Equations: `Y = Y0*M^b`, `Y2 = Y1*(M2/M1)^b`, `M = (Y/Y0)^(1/b)`, `Y0 = Y/M^b`, `b = ln(Y2/Y1)/ln(M2/M1)`.
-- `carbon-isotope-ratio` — Carbon isotope ratio and delta-13C. Variables: `R`, `f13`, `f12`, `N13` (molecules), `N12` (molecules), `delta13C` (per mil), `R_std`. Equations: `R = N13/N12`, `R = f13/f12`, `f13 = R/(1+R)`, `f12 = 1/(1+R)`, `delta13C = (R/R_std - 1)*1000`, `R = R_std*(1 + delta13C/1000)`.
-- `ficks-law` — Fick's law of diffusion. Variables: `j` (mol/(m²·s)), `D` (m²/s), `gradc` (mol/m⁴), `c1` (mol/m³), `c2` (mol/m³), `d` (m). Equations: `j = -D*gradc`, `j = D*(c1-c2)/d`, `D = -j/gradc`, `gradc = -j/D`.
+- `bio1-stokes-einstein` — Stokes–Einstein diffusion coefficient. Variables: `D` (m²/s), `T` (K), `eta` (Pa·s), `r` (m). Equations: `D = k_B*T/(6*pi*eta*r)`, `r = k_B*T/(6*pi*eta*D)`.
+- `bio1-swim-vs-wait` — Swimming versus waiting crossover. Variables: `t_star` (s), `x_star` (m), `D` (m²/s), `v` (m/s). Equations: `t_star = 2*D/v^2`, `x_star = 2*D/v`, `x_star = v*t_star`, `D = v*x_star/2`.
+- `bio1-excess-membrane-charge` — Excess membrane charge. Variables: `N_excess` (molecules), `Q` (C), `C` (F), `V` (V). Equations: `N_excess = Q/e`, `N_excess = C*V/e`, `Q = N_excess*e`, `V = Q/C`, `Q = C*V`.
+- `bio1-capacitor-energy` — Energy stored in a charge-separated membrane. Variables: `E` (J), `Q` (C), `V` (V), `C` (F), `A` (m²), `d` (m), `eps_r`. Equations: `E = 0.5*Q*V`, `E = Q^2/(2*C)`, `E = 0.5*C*V^2`, `C = A*eps_r*eps_0/d`, `V = Q/C`.
+- `bio1-allometric-law` — Allometric scaling law. Variables: `Y` (W), `Y0` (W), `M` (kg), `b`, `Y2` (W), `M2` (kg), `M1` (kg), `Y1` (W). Equations: `Y = Y0*M^b`, `Y2 = Y1*(M2/M1)^b`, `M = (Y/Y0)^(1/b)`, `Y0 = Y/M^b`, `b = ln(Y2/Y1)/ln(M2/M1)`.
+- `bio1-carbon-isotope-ratio` — Carbon isotope ratio and delta-13C. Variables: `R`, `f13`, `f12`, `N13` (molecules), `N12` (molecules), `delta13C`. Equations: `R = N13/N12`, `R = f13/f12`, `f13 = R/(1+R)`, `f12 = 1/(1+R)`, `delta13C = (R/R_std - 1)*1000`, `R = R_std*(1 + delta13C/1000)`.
+- `bio1-ficks-law` — Fick's law of diffusion. Variables: `j`, `D` (m²/s), `gradc`, `c1` (mol/m³), `c2` (mol/m³), `d` (m). Equations: `j = -D*gradc`, `j = D*(c1-c2)/d`, `D = -j/gradc`, `gradc = -j/D`.
+- `bio1-turgor-pressure` — Turgor pressure calculator. Variables: `c_in` (mol/m³), `c_out` (mol/m³), `T` (K), `i`, `Pi_turgor` (Pa). Equations: `Pi_turgor = i*(c_in-c_out)*R*T`, `Pi_turgor = i*c_in*R*T - i*c_out*R*T`.
+- `bio1-atp-storage` — ATP energy stored in a cell. Variables: `d` (m), `r` (m), `V` (m³), `c` (mol/m³), `n` (mol), `dG` (J/mol), `E` (J). Equations: `r = d/2`, `V = 4/3*pi*r^3`, `n = c*V`, `E = n*dG`.
+- `bio1-atp-vs-electrical` — ATP energy vs electrical energy of a cell. Variables: `cellDiameter` (m), `cellRadius` (m), `cellVolume` (m³), `atpConcentration` (mol/m³), `molesATP` (mol), `dG_ATP` (J/mol), `energyATP` (J), `membraneCapacitancePerArea` (F/m²), `membraneArea` (m²), `capacitance` (F), `membraneVoltage` (V), `energyCharge` (J), `ratio`. Equations: `cellRadius = cellDiameter/2`, `cellVolume = 4/3*pi*cellRadius^3`, `molesATP = atpConcentration*cellVolume`, `energyATP = molesATP*dG_ATP`, `membraneArea = 4*pi*cellRadius^2`, `capacitance = membraneCapacitancePerArea*membraneArea`, `energyCharge = 0.5*capacitance*membraneVoltage^2`, `ratio = energyATP/energyCharge`.
+- `bio1-ecoli-ribosomes` — Ribosomes to copy an E. coli proteome. Variables: `L` (m), `density` (kg/m³), `proteinMassFraction`, `avgProteinMW` (g/mol), `avgProteinLength`, `synthesisRateAAPerSec` (1/s), `copyTime` (s), `ribosomes`, `cellVolume` (m³), `cellMass` (kg), `proteinMass` (g), `massPerProtein` (g), `numProteins`, `totalAA`, `aaPerSec` (1/s). Equations: `cellVolume = 4/3*pi*(L/2)^3`, `cellMass = density*cellVolume`, `proteinMass = cellMass*1000*proteinMassFraction`, `massPerProtein = avgProteinMW/N_A`, `numProteins = proteinMass/massPerProtein`, `totalAA = numProteins*avgProteinLength`, `aaPerSec = totalAA/copyTime`, `ribosomes = aaPerSec/synthesisRateAAPerSec`.
+- `bio1-fat-cell-energy-density` — Fat cell vs ATP cell energy density. Variables: `fatCellDiameter` (m), `fatCellRadius` (m), `fatCellVolume` (m³), `cellsPerGram` (cells), `totalEnergyPerGram` (J), `energyPerFatCell` (J), `fatEnergyDensity` (J/m³), `atpCellDiameter` (m), `atpCellVolume` (m³), `atpConcentration` (mol/m³), `dG_ATP` (J/mol), `energyPerATPcell` (J), `atpEnergyDensity` (J/m³), `ratio`. Equations: `fatCellRadius = fatCellDiameter/2`, `fatCellVolume = 4/3*pi*fatCellRadius^3`, `energyPerFatCell = totalEnergyPerGram/cellsPerGram`, `fatEnergyDensity = energyPerFatCell/fatCellVolume`, `atpCellVolume = 4/3*pi*(atpCellDiameter/2)^3`, `energyPerATPcell = atpConcentration*atpCellVolume*dG_ATP`, `atpEnergyDensity = energyPerATPcell/atpCellVolume`, `ratio = fatEnergyDensity/atpEnergyDensity`.
+- `bio1-reynolds-number` — Reynolds number of pressure-driven flow. Variables: `Q` (m³/s), `dp` (Pa), `l` (m), `eta` (Pa·s), `rho` (kg/m³), `r` (m), `d` (m), `v` (m/s), `Re`. Equations: `Q = pi*dp*r^4/(8*eta*l)`, `d = 2*r`, `v = Q/(pi*r^2)`, `Re = rho*v*d/eta`, `Re = 2*rho*Q/(pi*r*eta)`.
+- `bio1-trna-discrimination` — tRNA docking energy difference vs translation error rate. Variables: `kT` (kJ/mol), `energyDifference` (kJ/mol), `incorrectToCorrectRatio`, `errorRate`. Equations: `incorrectToCorrectRatio = exp(-energyDifference/kT)`, `errorRate = incorrectToCorrectRatio/(1 + incorrectToCorrectRatio)`, `energyDifference = kT*ln((1-errorRate)/errorRate)`.
 
 **Simulations**
 
 - `bio1-diffusion-vs-swimming` — Swimming or waiting?. Model: Swimming is ballistic: the cell covers \(x = vt\). Diffusion is a random walk, so a food molecule spreads a typical distance \(x = \sqrt{2Dt}\). The two curves cross when \(vt = \sqrt{2Dt}\), i.e. at \(t^* = 2D/v^2\) and \(x^* = 2D/v\). The consequence is the important part: because diffusion distance grows like \(\sqrt{t}\) while swimming distance grows like \(t\), swimming beats waiting by an ever-larger margin the further away the food is. The crossover distance \(x^*\) therefore sets a hard scale — beyond it, waiting is hopeless.. Parameters: `v` (µm/s), `D` (µm²/s), `xfood` (µm).
 - `bio1-surface-to-volume` — Why cells stay small. Model: For a spherical cell of radius \(r\): surface area \(A = 4\pi r^2\), volume \(V = \frac{4}{3}\pi r^3\), so \(A/V = 3/r\). If every molecule in the cell must exchange through the membrane, the exchange time scales with \(V/A = r/3\). At the same time the demand grows with \(r^3\). Combine the two and the total time to exchange the cell contents scales as \(r^4\): quadrupling the radius makes the cell sixteen times slower to service. The same argument explains why large organisms are not made of giant cells but of many small ones — a tree is a bundle of small cells held together by a structural scaffold.. Parameters: `r` (µm), `Dmem` (µm²/s).
-- `bio1-flow-regimes` — Low-Reynolds-number transport and the ATP cost of swimming. Model: A swimmer of length \(L\) and radius \(R\) at speed \(u\) in a fluid of viscosity \(eta\) and density \( ho\) feels a Stokes drag \(F = 6\pi\eta R u\); the power needed is \(P = F u = 6\pi\eta R u^2\) and the ATP rate is \(P/\varepsilon_{ATP}\). Inertia or viscosity dominates according to the Reynolds number \(Re = \rho u L/\eta\): below \(Re \approx 1\) the flow is viscous and reversible (the bacterium and sperm world), above \(Re \sim 10^3\) inertia dominates. \(Re\) grows linearly with \(L\) — a 10 µm bacterium at 20 µm/s has \(Re approx 2\times10^{-4}\), a 1 m fish at 1 m/s has \(Re approx 10^6\) — and power is quadratic in speed, so doubling \(u\) quadruples the ATP rate but only doubles the ATP spent on a fixed trip. Food a distance \(d\) away arrives by swimming (time \(d/u\)) or by diffusion (time \(d^2/(2D)\)); the glucose count is the ATP total divided by the \(N_{glucose}\) ATP one glucose yields. Assumptions. Stokes drag holds only for \(Re ll 1\), so for large animals the real drag and ATP cost are higher than shown. The size sweeps keep your slenderness \(R/L\) fixed.. Parameters: `L` (m), `R` (m), `u` (m/s), `eta` (Pa·s), `rho` (kg/m³), `D` (m²/s), `d` (m), `eps_ATP` (J), `N_glucose` (1).
+- `bio1-flow-regimes` — Low-Reynolds-number transport and the ATP cost of swimming. Model: A swimmer of length \(L\) and radius \(R\) at speed \(u\) in a fluid of viscosity \(eta\) and density \( ho\) feels a Stokes drag \(F = 6\pi\eta R u\); the power needed is \(P = F u = 6\pi\eta R u^2\) and the ATP rate is \(P/\varepsilon_{ATP}\). Inertia or viscosity dominates according to the Reynolds number \(Re = \rho u L/\eta\): below \(Re \approx 1\) the flow is viscous and reversible (the bacterium and sperm world), above \(Re \sim 10^3\) inertia dominates. \(Re\) grows linearly with \(L\) — a 10 µm bacterium at 20 µm/s has \(Re approx 2\times10^{-4}\), a 1 m fish at 1 m/s has \(Re approx 10^6\) — and power is quadratic in speed, so doubling \(u\) quadruples the ATP rate but only doubles the ATP spent on a fixed trip. Food a distance \(d\) away arrives by swimming (time \(d/u\)) or by diffusion (time \(d^2/(2D)\)); the glucose count is the ATP total divided by the \(N_{glucose}\) ATP one glucose yields. Assumptions. Stokes drag holds only for \(Re ll 1\), so for large animals the real drag and ATP cost are higher than shown. The size sweeps keep your slenderness \(R/L\) fixed.. Parameters: `L` (m), `R` (m), `u` (m/s), `eta` (Pa·s), `rho` (kg/m³), `D` (m²/s), `d` (m), `N_glucose` (1).
 - `bio1-cell-tonicity` — Cell tonicity simulator (swelling, turgor, lysis). Model: Why the formulas. Water crosses a semi-permeable membrane down its chemical-potential gradient; for an ideal dilute solution (van ’t Hoff) the osmotic pressure is \(\Pi = cRT\). The volume flow is permeability × area × driving pressure: \(\mathrm{d}V/\mathrm{d}t = L_p A(\Pi_{in} - \Pi_{out}) = L_p A RT(n_s/V - c_{out})\). The cell is a sphere of radius \(r\), so \(V_0 = \tfrac43\pi r^3\) and \(A = 4\pi r^2\); the amount of solute inside is \(n_s = c_{in}V_0\). Equilibrium and turgor. The flow stops when \(\Pi_{in} = \Pi_{out}\), i.e. \(n_s/V = c_{out}\), so \(V_{eq} = n_s/c_{out}\). In pure water there is no such volume: the cell swells until the wall stops it at \(V_{max} = f_{wall}V_0\), and the pressure there, \(P = \Pi_{in} - \Pi_{out}\), is the turgor the wall has to carry. A walled plant cell is turgid with no net water movement; an animal cell has no wall and lyses at \(V_{max}\). The wall only carries load once the cell presses against it, so the final turgor is zero for every bath more concentrated than \(c_{in}/f_{wall}\) and positive below it. How the trajectory is computed. The equation is integrated with Runge–Kutta steps sized from the local relaxation time \(\tau = V^2/(L_p A RT n_s)\), so the fast early transient and the slow tail are both resolved; the curve is sampled on a logarithmic time grid and stops when the cell reaches the wall or when it is within 10⁻⁶ of \(V_{eq}\). Arithmetic for the default cell. \(r = 10\ \mu\mathrm{m}\) gives \(V_0 = 4.19\times10^{-15}\ \mathrm{m^3}\) and \(A = 1.26\times10^{-9}\ \mathrm{m^2}\); \(500\ \mathrm{mol/m^3}\) inside means \(n_s = 2.09\times10^{-12}\ \mathrm{mol}\). In fresh water \(\Delta\Pi_0 = RT(n_s/V_0) = 1.24\ \mathrm{MPa}\), the flow is \(L_p A \Delta\Pi_0 = 1.55\times10^{-9}\ \mathrm{m^3/s}\), and one cell volume passes in \(V_0/J_V \approx 2.7\ \mu\mathrm{s}\). At the wall limit \(V = 1.05V_0\) the internal osmolarity has fallen to \(476\ \mathrm{mol/m^3}\) and the turgor is \(1.18\ \mathrm{MPa}\). In a \(600\ \mathrm{mol/m^3}\) bath \(V_{eq} = n_s/c_{out} = 3.49\times10^{-15}\ \mathrm{m^3} = 0.83V_0\), with zero turgor there because the osmotic pressures match. Limits. Ideal dilute solution, a water-only membrane with constant \(L_p\), no solute exchange or volume regulation, no electrostatics, a spherical cell of fixed area. The temperature is held at 298 K. A real cell also has an active volume pump, which is why animal cells in fresh water do not simply burst.. Parameters: `c_out` (mol/m³), `c_in` (mol/m³), `L_p` (m/s), `r` (m), `f_wall` (1).
 - `bio1-turing-pattern` — Turing pattern (reaction-diffusion) simulator. Model: Two species diffuse over a 2D sheet and react with each other. The substrate \(u\) is fed in at rate \(F\) and the autocatalyst \(v\) is removed at rate \(F+k\); \(v\) catalyses its own production from \(u\) and burns \(u\) in doing so: \(\partial u/\partial t = D_u \nabla^2 u - uv^2 + F(1-u)\) and \(\partial v/\partial t = D_v \nabla^2 v + uv^2 - (F+k)v\). Diffusion on its own can only smooth a sheet: every spatial detail of size \(L\) decays at the rate \(D/L^2\). Diffusion can only build structure if it competes with a reaction that amplifies small differences. Here \(v\) amplifies itself (the \(uv^2\) term is autocatalytic: more \(v\) makes more \(v\)) while \(u\) is the substrate it burns. The two species must differ in how fast they spread — the classic Turing requirement that a fast-moving inhibitor restrains a slow-moving activator. Whether a pattern exists at all is decided by the window in \(D_v/D_u\), \(F\) and \(k\); the spacing of the stripes and spots is set by the diffusion lengths, \(\lambda \sim 2\pi\sqrt{D_u D_v}\) divided by the reaction rates. The sheet is simulated on a 56 × 56 grid of cells with periodic edges, using the five-point Laplacian \(\nabla^2 u_{ij} = u_{i+1,j}+u_{i-1,j}+u_{i,j+1}+u_{i,j-1}-4u_{ij}\) and explicit Euler steps of size \(\Delta t = 1\). Space is measured in grid cells and time in steps, so the numbers are dimensionless and \(D_u, D_v\) are in grid² per step; the scheme is stable only while \(D\Delta t/\Delta x^2 Assumptions: no cell boundaries or geometry — the sheet is a continuous uniform medium; diffusion is linear and isotropic, so the diffusivity cannot depend on concentration; the kinetics are local (no long-range signalling) and identical everywhere; there is no cell division or growth, so the pattern is stationary rather than a snapshot of dividing cells.. Parameters: `Du` (1), `Dv` (1), `F` (1), `k` (1), `seed` (1).
 
@@ -177,9 +186,9 @@ BIO2 follows the central dogma as a working system: replication, transcription, 
 
 | | |
 |---|---|
-| Topics | 10 (4 high, 5 medium, 1 low) |
-| Formula cards | 22 |
-| Worked examples | 30 across 30 problem categories |
+| Topics | 11 (4 high, 5 medium, 2 low) |
+| Formula cards | 29 |
+| Worked examples | 31 across 31 problem categories |
 | Calculators | 8 |
 | Simulations | 4 |
 | Exam focus items | 9 |
@@ -190,16 +199,17 @@ BIO2 follows the central dogma as a working system: replication, transcription, 
 
 **Topics**
 
-- **Central dogma: DNA, RNA and protein** (medium) — DNA→RNA→protein information flow: the double helix, replication, transcription, why cells keep both DNA and RNA, and the module's learning objectives. _2 formulas, 3 worked examples_
+- **Central dogma: DNA, RNA and protein** (medium) — DNA→RNA→protein information flow: the double helix, replication, transcription, why cells keep both DNA and RNA, and the module's learning objectives. _3 formulas, 3 worked examples_
 - **Chromatin, DNA compaction and epigenetics** (medium) — Charged DNA packed with histones into nucleosomes, euchromatin vs heterochromatin, and methylation and histone acetylation switching genes on and off. _2 formulas, 3 worked examples_
 - **Translation, the ribosome and kinetic proofreading** (medium) — The ribosome reads mRNA and builds amino-acid chains, the 20 residues in four chemical classes, mRNA vaccines, and the free-energy cost of proof reading. _2 formulas, 3 worked examples_
 - **The genetic code and the size of the sequence space** (high) — 4³ = 64 codons on 20 amino acids, degeneracy and the three stop codons, encoding a peptide as DNA, and counting DNA and protein sequence space. _3 formulas, 3 worked examples_
 - **Reading frames and open reading frames** (high) — Three reading frames per strand and six for dsDNA, scanning a printed sequence for ORFs by hand, and the probability that chance produces one. _2 formulas, 3 worked examples_
-- **Information content of a cell: genome to metabolome** (high) — Bytes needed to describe a cell (genome, transcriptome, proteome, metabolome), genome size across organisms, DNA as a storage medium, Landauer's floor on erasing a bit. _3 formulas, 3 worked examples_
-- **Gene regulation: operons, the lac operon and regulons** (medium) — Positive and negative control, the lac operon truth table for lactose and glucose, eukaryotic regulation in six stages, transcription factors, regulons, operon clustering. _2 formulas, 3 worked examples_
-- **PCR and DNA sequencing** (high) — PCR cycles and exponential amplification, sequencing by synthesis, nanopore long reads, the falling cost of reading a genome, and who should hold your genetic data. _2 formulas, 3 worked examples_
-- **Recombinant DNA, cloning vectors and CRISPR-Cas** (medium) — Cut-and-paste with restriction enzymes and ligase, cloning vectors, blue-white screening and transformation, then CRISPR-Cas9 targeting, its Nobel Prize, approved therapies and germline ethics. _2 formulas, 3 worked examples_
-- **Cell factories, GMOs and synthetic biology** (low) — Engineered cells as factories for insulin and enzymes, transgenic crops such as golden rice, engineered organisms in food and materials, synthetic biology as an engineering discipline. _2 formulas, 3 worked examples_
+- **Information content of a cell: genome to metabolome** (high) — Bytes needed to describe a cell (genome, transcriptome, proteome, metabolome), genome size across organisms, DNA as a storage medium, Landauer's floor on erasing a bit. _3 formulas, 4 worked examples_
+- **Gene regulation: operons, the lac operon and regulons** (medium) — Positive and negative control, the lac operon truth table for lactose and glucose, eukaryotic regulation in six stages, transcription factors, regulons, operon clustering. _4 formulas, 3 worked examples_
+- **PCR and DNA sequencing** (high) — PCR cycles and exponential amplification, sequencing by synthesis, nanopore long reads, the falling cost of reading a genome, and who should hold your genetic data. _3 formulas, 3 worked examples_
+- **Recombinant DNA, cloning vectors and CRISPR-Cas** (medium) — Cut-and-paste with restriction enzymes and ligase, cloning vectors, blue-white screening and transformation, then CRISPR-Cas9 targeting, its Nobel Prize, approved therapies and germline ethics. _3 formulas, 3 worked examples_
+- **Cell factories, GMOs and synthetic biology** (low) — Engineered cells as factories for insulin and enzymes, transgenic crops such as golden rice, engineered organisms in food and materials, synthetic biology as an engineering discipline. _4 formulas, 3 worked examples_
+- **Molecular structures: nucleosides, sugars and amino acids** (low) — Reference diagrams of an RNA nucleoside, a DNA nucleoside, a disaccharide and natural and non-natural amino acids — the chemical building blocks behind the central dogma and translation. _0 formulas, 0 worked examples_
 
 **Problem categories**
 
@@ -224,6 +234,7 @@ BIO2 follows the central dogma as a working system: replication, transcription, 
 - **Layer-by-layer bit budget (genome, transcriptome, proteome, metabolome)** — 1 worked example
 - **Data density of DNA per volume and per mass, and packing** — 1 worked example
 - **Metabolome: copy numbers to concentrations, and the bits to store them** — 1 worked example
+- **DNA as a data storage medium: bits per nucleotide versus flash memory** — 1 worked example
 - **PCR amplification - amplicon copy number after n cycles** — 1 worked example
 - **PCR cycle counting - cycles required to reach a target copy number** — 1 worked example
 - **DNA sequencing - depth of coverage, read counts and data volume** — 1 worked example
@@ -240,10 +251,10 @@ BIO2 follows the central dogma as a working system: replication, transcription, 
 - `orf-finder-chance` — ORF finder & chance-ORF calculator. Variables: `i`, `j`, `n`, `L_ORF`, `N_frames`, `P`, `E`, `L_genome`. Equations: `n = (j - i)/3`, `L_ORF = 3*(n + 1)`, `N_frames = 6`, `P = (1/64)*(61/64)^(n-1)*(3/64)`, `E = 2*L_genome*P`, `n = 1 + ln(P*64^2/3)/ln(61/64)`, `L_genome = E/(2*P)`.
 - `cell-information-budget` — Information budget of a cell. Variables: `n`, `l`, `q`, `Cmax` (molecules), `Cbits` (bit), `Ibits` (bit), `Ibytes` (byte), `Gbytes` (byte), `Nbp`, `d` (m), `V` (m³), `rhoL`, `rhoV`, `dcell` (m), `dnuc` (m), `rhoVp`, `N` (molecules), `c` (mol/L), `Nrib`, `r`, `t` (s). Equations: `Cbits = ceil(log2(Cmax))`, `Ibits = n*(l*log2(q) + Cbits)`, `Ibytes = Ibits/8`, `Gbytes = Nbp/4`, `V = pi*d^3/6`, `rhoL = Ibytes/(V*1e9)`, `rhoV = Gbytes/(V*1e9)`, `rhoVp = rhoV*(dcell/dnuc)^3`, `c = N/(NA*V*1000)`, `Nrib = N*l/(r*t)`.
 - `pcr-amplification` — PCR amplification calculator. Variables: `Nn` (molecules), `N0` (molecules), `Nt` (molecules), `E`, `n` (generations), `Lamp`, `mDNA` (g). Equations: `Nn = N0*(1+E)^n`, `n = ln(Nn/N0)/ln(1+E)`, `N0 = Nn/(1+E)^n`, `E = (Nn/N0)^(1/n) - 1`, `n = ln(Nt/N0)/ln(1+E)`, `Nn = N0*2^n`, `mDNA = Nn*Lamp/NA*Mbp`.
-- `pcr-copies` — PCR exponential amplification. Variables: `N_n` (molecules), `N_0` (molecules), `E`, `n`. Equations: `N_n = N_0*(1+E)^n`, `n = ln(N_n/N_0)/ln(1+E)`, `N_0 = N_n/(1+E)^n`, `E = (N_n/N_0)^(1/n) - 1`.
 - `sequence-space` — Size of the sequence space. Variables: `N`, `A`, `n`, `N_DNA`, `N_protein`. Equations: `N = A^n`, `N_DNA = 4^n`, `N_protein = 20^n`, `n = log(N)/log(A)`.
 - `crispr-specificity` — CRISPR guide-target match probability. Variables: `p_match`, `n_g`, `n_PAM`, `G` (bp), `N_matches` (sites). Equations: `p_match = 4^(-(n_g+n_PAM))`, `N_matches = G*p_match`, `n_g = ln(1/p_match)/ln(4) - n_PAM`, `p_match = 2^(-2*(n_g+n_PAM))`.
 - `codon-space` — Size of the genetic code and minimum codon length. Variables: `N_codons`, `A`, `k`, `N_aa`, `k_min`. Equations: `N_codons = A^k`, `k = log(N_codons)/log(A)`, `k_min = ceil(log(N_aa)/log(A))`.
+- `transcript-concentration` — Transcript concentration in a cell. Variables: `transcriptCopies`, `cellVolume` (fL), `concentration` (nM). Equations: `concentration = transcriptCopies * 1e24 / (N_A * cellVolume)`.
 
 **Simulations**
 
@@ -291,8 +302,8 @@ BIO3 takes proteins from sequence to function: the forces that drive folding, th
 |---|---|
 | Topics | 10 (6 high, 3 medium, 1 low) |
 | Formula cards | 27 |
-| Worked examples | 30 across 30 problem categories |
-| Calculators | 4 |
+| Worked examples | 31 across 31 problem categories |
+| Calculators | 6 |
 | Simulations | 4 |
 | Exam focus items | 7 |
 | Exam question structures | 5 |
@@ -302,7 +313,7 @@ BIO3 takes proteins from sequence to function: the forces that drive folding, th
 
 **Topics**
 
-- **Protein structure and folding: amino acids, the folding funnel and folding forces** (high) — Amino acids and functional groups, the four structure levels, Anfinsen, Levinthal and the folding funnel, the forces behind marginal stability, the HP model and IDPs. _3 formulas, 3 worked examples_
+- **Protein structure and folding: amino acids, the folding funnel and folding forces** (high) — Amino acids and functional groups, the four structure levels, Anfinsen, Levinthal and the folding funnel, the forces behind marginal stability, the HP model and IDPs. _3 formulas, 4 worked examples_
 - **Misfolding, aggregation and the diseases of failed folding** (medium) — Solubility and the edge of solvability, aggregation-disease taxonomy, sickle-cell HbS polymerisation, phase separation, membraneless organelles, cross-beta amyloid. _3 formulas, 3 worked examples_
 - **Entropic elasticity: stretching disordered chains and single- versus double-stranded DNA** (high) — Random-coil end-to-end statistics and the entropic restoring force, and comparing the force to stretch ssDNA versus dsDNA via Kuhn length and contour length. _2 formulas, 3 worked examples_
 - **Proteins as machines: channels, motors and allostery** (medium) — Membrane transport extended to rotary motors and transistors, voltage-gated channels and the action potential, cooperative oxygen binding and the Bohr effect, designed allostery. _3 formulas, 3 worked examples_
@@ -342,6 +353,7 @@ BIO3 takes proteins from sequence to function: the forces that drive folding, th
 - **Levinthal paradox and the size of the conformational search** — 1 worked example
 - **Folding forces: entropy penalty, free energy and marginal stability** — 1 worked example
 - **Amino-acid classification and the HP model** — 1 worked example
+- **Folding entropy versus protein size (exam bullet E5)** — 1 worked example
 - **Self-assembly thermodynamics** — 1 worked example
 - **Strength and toughness of a protein fibre** — 1 worked example
 - **Metal-binding capacity of a plant-protein filter fibre** — 1 worked example
@@ -352,6 +364,8 @@ BIO3 takes proteins from sequence to function: the forces that drive folding, th
 - `entropic-stretch-force` — Entropic stretching force (ssDNA vs dsDNA). Variables: `L` (m), `p` (m), `l` (m), `N`, `R` (m), `T` (K), `f` (N), `k_spring` (N/m), `ratio`, `p_ds` (m), `p_ss` (m). Equations: `l = 2*p`, `N = L/l`, `k_spring = 3*k_B*T/(N*l^2)`, `k_spring = 3*k_B*T/(2*L*p)`, `f = 3*k_B*T*R/(N*l^2)`, `f = k_spring*R`, `R = f*N*l^2/(3*k_B*T)`, `p_ds = 50e-9`, `p_ss = 2.2e-9`, `ratio = p_ds/p_ss`.
 - `antivenom-dose` — Antivenom dose and vial calculator. Variables: `m_venom` (mg), `m_injected` (mg), `LD50` (ppm), `m_lethal` (kg), `m_victim` (kg), `N_victims`, `w_SVMP` (%), `w_SVSP` (%), `w_PLA2` (%), `w_disint` (%), `w_lectin` (%), `w_other` (%), `w_total` (%), `M_SVMP` (kDa), `M_SVSP` (kDa), `M_PLA2` (kDa), `M_disint` (kDa), `M_lectin` (kDa), `M_bar` (g/mol), `n_toxin` (mol), `m_Ab` (g), `m_vial` (g), `N_vials`. Equations: `m_injected = delivery*m_venom`, `m_lethal = m_venom/LD50`, `N_victims = floor(m_lethal/m_victim)`, `w_total = w_SVMP + w_SVSP + w_PLA2 + w_disint + w_lectin + w_other`, `M_bar = 1000*(w_SVMP*M_SVMP + w_SVSP*M_SVSP + w_PLA2*M_PLA2 + w_disint*M_disint + w_lectin*M_lectin)/(w_SVMP + w_SVSP + w_PLA2 + w_disint + w_lectin)`, `n_toxin = m_injected/(1000*M_bar)`, `m_Ab = r*n_toxin*1000*M_Ab`, `N_vials = ceil(m_Ab/m_vial)`.
 - `peptide-mass-mz` — Peptide synthesis, mass and m/z calculator. Variables: `Y_coupling`, `Y_target`, `Y`, `n_couplings`, `n_res`, `N_species`, `M_sum` (g/mol), `M` (g/mol), `z_N`, `z_C`, `z_side`, `z`, `mz`. Equations: `Y = Y_coupling^n_couplings`, `n_couplings = floor(ln(Y_target)/ln(Y_coupling))`, `N_species = 2^n_couplings`, `n_res = n_couplings + 1`, `M = M_sum - (n_res - 1)*M_H2O`, `z = z_N + z_C + z_side`, `z = M/(mz - m_p)`, `mz = (M + z*m_p)/z`.
+- `peptide-mz` — Peptide m/z (mass spectrometry). Variables: `M_res` (Da), `M` (Da), `z`, `mz`. Equations: `M = M_res + M_H2O`, `mz = (M + z*m_p)/z`, `M_res = mz*z - z*m_p - M_H2O`.
+- `molar-mass-molecules` — Molar mass, moles and molecules. Variables: `kDa` (kDa), `M` (g/mol), `n` (mol), `N` (molecules), `mass` (g). Equations: `M = kDa*1000`, `n = mass/M`, `N = n*N_A`.
 
 **Simulations**
 
@@ -401,7 +415,7 @@ BIO4 reads evolution as an engineering process: mutation, recombination and hori
 | Exam focus items | 10 |
 | Exam question structures | 7 |
 | Traps | 13 |
-| Practice questions | 39 (10 easy, 19 medium, 10 hard) |
+| Practice questions | 55 (14 easy, 29 medium, 12 hard) |
 | Source documents | 2 |
 
 **Topics**
@@ -460,7 +474,7 @@ BIO4 reads evolution as an engineering process: mutation, recombination and hori
 - `morphogen-gradient-calculator` — Morphogen gradient threshold. Variables: `C`, `C0`, `x`, `lambda`, `x_th`, `C_th`. Equations: `C = C0*exp(-x/lambda)`, `x_th = lambda*ln(C0/C_th)`.
 - `ec50-fold-shift-calculator` — EC50 fold shift. Variables: `EC50_variant`, `EC50_WT`, `F`, `d_WT`, `d_variant`. Equations: `EC50_variant = F*EC50_WT`, `F = d_WT/d_variant`.
 - `standing-biomass-calculator` — Standing biomass. Variables: `B`, `P`, `lambda`. Equations: `B = P/lambda`.
-- `background-extinction-rate-calculator` — Background extinction level. Variables: `r_bg` (per year), `L_bg` (%), `delta_t` (years). Equations: `L_bg = r_bg*delta_t*100`.
+- `background-extinction-rate-calculator` — Background extinction level. Variables: `r_bg`, `L_bg` (%), `delta_t`. Equations: `L_bg = r_bg*delta_t*100`.
 - `methane-one-box-budget-calculator` — Methane one-box budget. Variables: `E`, `tau`, `C_ss`, `C_0`, `C`, `t`. Equations: `C_ss = E*tau`, `C = C_ss + (C_0 - C_ss)*exp(-t/tau)`.
 - `generations-per-transfer-calculator` — Generations per transfer. Variables: `d`, `f`, `N`, `G`. Equations: `d = log2(1/f)`, `N = G*d`.
 - `folding-free-energy-shift-calculator` — Folding free-energy shift. Variables: `G_mut`, `G_parent`, `G_f`. Equations: `G_mut = G_parent + G_f`.
@@ -574,10 +588,10 @@ BIO5 covers the microbiology behind biological and engineered systems: what micr
 
 - `calc-batch-growth` — Batch growth and cell-factory sizing. Variables: `mu`, `g` (h), `N` (cells), `N_0` (cells), `t` (h), `t_0` (h), `n` (generations), `P` (g), `Y`. Equations: `mu = ln2/g`, `g = ln2/mu`, `n = mu*(t - t_0)/ln2`, `n = ln(N/N_0)/ln2`, `N = N_0*exp(mu*(t - t_0))`, `N_0 = N*exp(-mu*(t - t_0))`, `t = t_0 + ln(N/N_0)/mu`, `t_0 = t - ln(N/N_0)/mu`, `P = Y*N`.
 - `calc-molecular-clock` — rRNA molecular clock and divergence time. Variables: `D`, `L`, `d`, `r`, `t` (a). Equations: `d = D/L`, `t = d/(2*r)`, `r = d/(2*t)`.
-- `redox-free-energy-calculator` — Redox free energy. Variables: `G` (J/mol), `n`, `F` (J/(V·mol)), `E` (V). Equations: `G = -n*F*E`.
+- `redox-free-energy-calculator` — Redox free energy. Variables: `G` (J/mol), `n`, `E` (V). Equations: `G = -n*F*E`.
 - `sab-association-calculator` — Sørensen association index. Variables: `S_AB`, `N_ij`, `Np_ij`. Equations: `S_AB = N_ij*Np_ij`.
 - `mutation-supply-calculator` — Mutation supply. Variables: `n`, `t`, `g`, `M`, `N`, `mu`, `P`. Equations: `n = t/g`, `M = N*mu`, `P = 1-(1-mu)^n`.
-- `selection-on-resistance-calculator` — Selection on resistance. Variables: `p_t`, `p_0`, `s`, `g`, `t`, `odds_t`, `odds_0`. Equations: `odds_t = p_t/(1-p_t)`, `p_t = odds_t/(1+odds_t)`, `odds_0 = p_0/(1-p_0)`, `odds_t = odds_0*exp((s-1)*g*t)`.
+- `selection-on-resistance-calculator` — Selection on resistance. Variables: `p_t`, `p_0`, `s`, `g`, `t`, `odds_t`, `odds_0`. Equations: `odds_t = p_t/(1-p_t)`, `p_t = odds_t/(1+odds_t)`, `odds_0 = p_0/(1-p_0)`, `odds_t = odds_0*exp((s-1)*LN2*g*t)`.
 - `antibiotics-log-reduction-calculator` — Antibiotic log reduction. Variables: `R`, `N_0`, `N_t`, `k`, `t`. Equations: `R = log10(N_0/N_t)`, `R = k*t`, `N_t = N_0*10^(-k*t)`.
 - `resistance-lag-calculator` — Resistance lag. Variables: `delta_t`, `t_res`, `t_launch`. Equations: `delta_t = t_res-t_launch`.
 - `biofilms-diffusion-time-calculator` — Biofilm diffusion time. Variables: `t`, `L`, `D`. Equations: `t = L^2/D`.
@@ -694,7 +708,7 @@ This module treats biology as an extreme-scale information problem and follows h
 - `least-squares-fit-calculator` — Least-squares fit of a screening model. Variables: `x_bar`, `y_bar`, `x_q`, `Sxx`, `Sxy`, `Syy`, `n`, `beta_1`, `beta_0`, `y_hat`, `SSE`, `RMSE`. Equations: `beta_1 = Sxy/Sxx`, `beta_0 = y_bar - beta_1*x_bar`, `y_hat = beta_0 + beta_1*x_q`, `SSE = Syy - beta_1^2*Sxx`, `RMSE = sqrt(SSE/n)`.
 - `attention-calculator` — Attention weights and head geometry. Variables: `qk1`, `qk2`, `s1`, `s2`, `z1`, `z2`, `alpha1`, `alpha2`, `v1x`, `v1y`, `v2x`, `v2y`, `outx`, `outy`, `d_k`, `d_model`, `h`. Equations: `d_k = d_model/h`, `s1 = qk1`, `s2 = qk2`, `z1 = s1/sqrt(d_k)`, `z2 = s2/sqrt(d_k)`, `alpha1 = exp(z1)/(exp(z1)+exp(z2))`, `alpha2 = exp(z2)/(exp(z1)+exp(z2))`, `outx = alpha1*v1x + alpha2*v2x`, `outy = alpha1*v1y + alpha2*v2y`.
 - `structure-score-calculator` — Structure accuracy and folding search space. Variables: `N`, `n_1`, `n_2`, `n_4`, `n_8`, `P_1` (%), `P_2` (%), `P_4` (%), `P_8` (%), `GDT` (%), `L`, `n`, `N_seq`, `N_conf`, `t_step` (s), `t_search` (s). Equations: `P_1 = n_1/N*100`, `P_2 = n_2/N*100`, `P_4 = n_4/N*100`, `P_8 = n_8/N*100`, `GDT = (P_1+P_2+P_4+P_8)/4`, `n = (L-3)/3`, `N_seq = 20^n`, `N_conf = 3^n`, `t_search = N_conf*t_step`.
-- `soft-margin-svm-calculator` — Soft-margin SVM. Variables: `L`, `y`, `f`, `M`, `w_norm`. Equations: `L = 1-y*f`, `M = 2/w_norm`.
+- `soft-margin-svm-calculator` — Soft-margin SVM. Variables: `L`, `y`, `f`, `M`, `w_norm`. Equations: `L = max(0, 1-y*f)`, `M = 2/w_norm`.
 - `training-loss-calculator` — Training loss and gradient step. Variables: `L`, `SSE`, `N`, `theta_new`, `theta_old`, `eta`, `grad`. Equations: `L = SSE/N`, `theta_new = theta_old-eta*grad`.
 - `early-stopping-gap-calculator` — Early-stopping gap. Variables: `gap`, `L_val`, `L_train`. Equations: `gap = L_val-L_train`.
 - `mlp-forward-pass-calculator` — MLP forward pass. Variables: `z`, `w`, `x`, `b`, `a`, `p`, `s`, `t`. Equations: `z = w*x+b`, `a = 1/(1+exp(-z))`, `p = exp(s)/(exp(s)+exp(t))`.
@@ -703,7 +717,7 @@ This module treats biology as an extreme-scale information problem and follows h
 - `multi-head-attention-calculator` — Multi-head attention. Variables: `d_k`, `d_model`, `h`. Equations: `d_k = d_model/h`.
 - `circuit-success-probability-calculator` — Quantum circuit success probability. Variables: `P`, `epsilon`, `D`, `f2`, `N_gates`, `T_coherence` (s), `T_gate` (s). Equations: `epsilon = 1-f2`, `P = exp(-epsilon*D)`, `N_gates = T_coherence/T_gate`.
 - `forward-diffusion-calculator` — Forward diffusion. Variables: `x_t`, `x_0`, `alpha_bar`, `epsilon`. Equations: `x_t = sqrt(alpha_bar)*x_0 + sqrt(1-alpha_bar)*epsilon`.
-- `reverse-diffusion-step-calculator` — Reverse diffusion step. Variables: `x_prev`, `x_t`, `alpha_t`, `beta_t`, `alpha_bar`, `epsilon_pred`, `sigma_t`, `z`. Equations: `x_prev = (1/sqrt(alpha_t))*(x_t - beta_t/sqrt(1-alpha_bar)*epsilon_pred) + sigma_t*z`.
+- `reverse-diffusion-step-calculator` — Reverse diffusion step. Variables: `x_prev`, `x_t`, `alpha_t`, `beta_t`, `alpha_bar`, `s_ab`, `epsilon_pred`, `sigma_t`, `z`. Equations: `s_ab = sqrt(1 - alpha_bar)`, `x_prev = (1/sqrt(alpha_t))*(x_t - beta_t/s_ab*epsilon_pred) + sigma_t*z`.
 
 **Simulations**
 
@@ -764,6 +778,19 @@ All of it is shared: a module file never contains a line of HTML or CSS.
 | `npm test` | Unit and property tests for the algebra engine, the unit system and the solver. The property test verifies a solver answer by substituting it back into the untouched residual equation and evaluating numerically — an independent code path, not the solver marking its own homework. |
 | `npm run test:e2e` | Drives a real browser over the built site: every page loads, every internal link resolves, KaTeX renders, every calculator accepts input and returns a finite value, every simulation responds to a slider and draws a plot, every practice solution opens, and the layout works at desktop and tablet widths with no JavaScript errors. |
 | The verify stage of the build | An independent agent re-derives every number in the module from first principles in longhand, checks each equation and rearrangement against the source material, and fixes what is wrong. |
+
+### Test results
+
+| Test | Command | Result |
+|---|---|---|
+| Content validation | `npm run validate` | 6 modules, 68 calculators, 25 simulations — 0 errors, 0 warnings |
+| Content audit | `npm run audit` | 6 modules, 68 calculators, 25 simulations — all audit checks passed |
+| Part files | `npm run check:content` | 338 files OK across 6 modules |
+| Numeric claims | `npm run check:numbers` | 1,498 numeric claims re-derived; all agree; 6,070 strings skipped as non-arithmetic |
+| Build | `npm run build` | 6 modules, 60 topics, 166 formulas, 186 examples, 68 calculators, 25 simulations, 257 practice, 1,604 search records, 2,612 links, 0 broken |
+| Unit tests | `npm test` | 161 tests: 161 pass, 0 fail |
+
+6 of 6 commands exited successfully. The full output of each command is in `docs/TEST_RESULTS.md`.
 
 ## Source material
 

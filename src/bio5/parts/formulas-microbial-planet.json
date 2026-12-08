@@ -25,6 +25,14 @@
         {"for": "E", "latex": "E = \\frac{H}{\\ln S}", "note": "Pielou's evenness: observed H relative to the maximum for the same richness, from 0 to 1."},
         {"for": "H", "latex": "H = -\\sum_{i=1}^{S} \\frac{n_i}{N} \\ln\\left(\\frac{n_i}{N}\\right)", "note": "Same index written with cell counts n_i and total cells N, so counts need not be converted to percentages first."}
       ],
+      "derivedFrom": [
+        {"name":"Shannon entropy (information theory)","latex":"H = -\\sum_i p_i \\log p_i\\ \\text{(natural log here)}","note":"Shannon's entropy measures the uncertainty in the identity of a randomly drawn individual; ecology uses it for species diversity."},
+        {"name":"Evenness at the maximum","latex":"H_{\\max} = \\ln S\\ \\text{when all } p_i = 1/S","note":"Diversity is maximal when all S taxa are equally abundant; evenness compares observed H to this maximum."}
+      ],
+      "alternativeForms": [
+        {"for":"effective number of species","latex":"S_{\\mathrm{eff}} = e^{H} = \\exp(-\\sum p_i\\ln p_i)","note":"Hill number of order 1: the number of equally abundant taxa that would give the same H."},
+        {"for":"single-taxon contribution","latex":"h_i = -p_i\\ln p_i\\ \\text{maximal at } p_i = 1/e \\approx 0.37","note":"Taxon i's contribution to H; both very rare and very dominant taxa contribute little."}
+      ],
       "assumptions": [
         "The p_i are true proportions of a closed community and sum to 1.",
         "All taxa are identified at the same rank and no individual is counted twice.",
@@ -73,6 +81,14 @@
         {"for": "N_0", "latex": "N_0 = N \\cdot 2^{-n}", "note": "Back-calculates the inoculum needed to reach N cells after n doublings."},
         {"for": "n", "latex": "n = \\frac{t}{g}", "note": "If the doubling time g is given, the doublings in time t are t/g with t and g in the same unit."}
       ],
+      "derivedFrom": [
+        {"name":"Geometric (binary) growth","latex":"N_{k+1} = 2 N_k \\Rightarrow N = N_0 2^n","note":"Binary fission doubles the population every generation: one cell becomes two daughters."},
+        {"name":"Definition of log2","latex":"n = \\log_2(N/N_0) \\Leftrightarrow 2^n = N/N_0","note":"The base-2 logarithm counts how many doublings connect the start and end populations."}
+      ],
+      "alternativeForms": [
+        {"for":"cells from one founding cell","latex":"N = 2^n\\ (N_0 = 1)","note":"The slide's founding-cell case: one cell becomes 2^n after n division rounds."},
+        {"for":"growth factor per generation","latex":"N/N_0 = 2^n","note":"Each generation multiplies the whole population by exactly two."}
+      ],
       "assumptions": [
         "Every cell divides into exactly two daughter cells and all daughters survive.",
         "The population doubles exactly once per generation, i.e. balanced division with no lag.",
@@ -118,6 +134,14 @@
         {"for": "S_{\\mathrm{obs}}", "latex": "S_{\\mathrm{obs}} = S_{\\mathrm{Chao1}} - \\frac{f_1^2}{2 f_2}", "note": "Recovers the observed richness from the Chao1 estimate and the correction term."},
         {"for": "f_2", "latex": "f_2 = \\frac{f_1^2}{2\\left(S_{\\mathrm{Chao1}} - S_{\\mathrm{obs}}\\right)}", "note": "Rearranged for doubletons when only the estimate and the observed richness are given."},
         {"for": "S_{\\mathrm{Chao1}}", "latex": "S_{\\mathrm{Chao1}} = S_{\\mathrm{obs}} + \\frac{f_1(f_1 - 1)}{2(f_2 + 1)}", "note": "Bias-corrected (traditional) Chao1, the safe form when f_2 = 0 and the plain estimator diverges."}
+      ],
+      "derivedFrom": [
+        {"name":"Unseen-species estimation (Chao 1984)","latex":"S_{\\mathrm{est}} = S_{\\mathrm{obs}} + \\text{correction from singletons/doubletons}","note":"The frequency of rare taxa (seen once or twice) predicts how many taxa remain undetected in the sample."},
+        {"name":"Bias correction","latex":"f_1^2/(2 f_2)\\text{ diverges if } f_2 = 0;\\text{ use } f_1(f_1-1)/(2(f_2+1))\\text{ then}","note":"The classical bias-corrected form stays finite when no doubletons were observed."}
+      ],
+      "alternativeForms": [
+        {"for":"estimated unseen taxa","latex":"S_{\\mathrm{unseen}} = f_1^2/(2 f_2)","note":"The correction term alone: the number of taxa probably present but not observed."},
+        {"for":"singleton share","latex":"f_1/S_{\\mathrm{obs}}","note":"Fraction of observed taxa that are singletons; high values signal a large undetected rare tail."}
       ],
       "assumptions": [
         "f_1 and f_2 count taxa (species or genera), not cells.",

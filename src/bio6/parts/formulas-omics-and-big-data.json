@@ -25,6 +25,14 @@
         {"for": "I", "latex": "I=N\\,H", "note": "Total information from entropy per base and sequence length."},
         {"for": "H", "latex": "H=\\frac{I}{N}", "note": "Entropy per base when total information and length are known."}
       ],
+      "derivedFrom": [
+        {"name": "Shannon entropy of a discrete distribution", "latex": "H = -\\sum_i p_i \\log_b p_i", "note": "Expected surprise of a random variable; base b = 2 gives bits, the information carried by one base."},
+        {"name": "Extensivity of independent information", "latex": "I = N H", "note": "Independent bases add their entropies, so N positions hold N times the single-base entropy."}
+      ],
+      "alternativeForms": [
+        {"for": "genome length from information", "latex": "N = I / H", "note": "Number of bases needed to store a given total information at entropy H per base."},
+        {"for": "maximum entropy", "latex": "H_{\\max} = \\log_2 4 = 2\\ \\text{bits/base}", "note": "All four bases equally likely; the slide's upper bound for a random genome."}
+      ],
       "assumptions": [
         "Bases are independent, so N positions hold N times the single-base entropy.",
         "The alphabet is exactly the four DNA bases.",
@@ -71,6 +79,14 @@
         {"for": "n", "latex": "n=\\left(\\frac{\\sigma}{\\mathrm{SE}}\\right)^{2}", "note": "How many samples are needed to reach a target standard error."},
         {"for": "\\sigma", "latex": "\\sigma=\\mathrm{SE}\\sqrt{n}", "note": "Noise level implied by a measured standard error at a known sample size."}
       ],
+      "derivedFrom": [
+        {"name": "Variance of the sample mean", "latex": "\\mathrm{Var}(\\bar{x}) = \\sigma^2 / n", "note": "Averaging n independent measurements divides the variance by n; the standard error is its square root."},
+        {"name": "Central limit theorem", "latex": "\\bar{x} \\approx \\mathcal{N}(\\mu,\\sigma^2/n)", "note": "The mean of many independent samples is approximately normal, which justifies the SE as an uncertainty interval."}
+      ],
+      "alternativeForms": [
+        {"for": "confidence interval", "latex": "\\bar{x} \\pm z\\,\\mathrm{SE}", "note": "A z% interval around the mean; z = 1.96 gives the 95% interval for large n."},
+        {"for": "relative standard error", "latex": "\\mathrm{RSE} = \\mathrm{SE} / \\bar{x}", "note": "SE expressed as a fraction of the mean; the dimensionless precision of the estimate."}
+      ],
       "assumptions": [
         "Samples are independent and identically distributed; correlated replicates inflate the SE.",
         "sigma is known or well estimated; for small n use a t-based interval instead.",
@@ -115,6 +131,14 @@
       "rearrangements": [
         {"for": "p(\\text{metabolites}\\mid\\text{proteins})", "latex": "p(\\text{metabolites}\\mid\\text{proteins})=\\frac{p(\\text{genes},\\text{proteins},\\text{metabolites})}{p(\\text{genes})\\,p(\\text{proteins}\\mid\\text{genes})}", "note": "Reads the metabolite layer off the joint model by conditioning out the layers above it."},
         {"for": "p(\\text{proteins}\\mid\\text{genes})", "latex": "p(\\text{proteins}\\mid\\text{genes})=\\frac{p(\\text{genes},\\text{proteins},\\text{metabolites})}{p(\\text{genes})\\,p(\\text{metabolites}\\mid\\text{proteins})}", "note": "Same move for the protein layer, used to infer a hidden layer from the measured ones."}
+      ],
+      "derivedFrom": [
+        {"name": "Chain rule of probability", "latex": "p(A,B,C) = p(A) p(B|A) p(C|A,B)", "note": "Any joint distribution factorises into a marginal times conditionals; the slide uses the causal order genes -> proteins -> metabolites."},
+        {"name": "Conditional independence / Markov cascade", "latex": "p(C|A,B) = p(C|B)", "note": "Given the protein layer, metabolites are independent of genes; lets the chain reduce to p(g)p(p|g)p(m|p)."}
+      ],
+      "alternativeForms": [
+        {"for": "joint as product of three conditionals", "latex": "p(g,p,m) = p(g) p(p|g) p(m|p)", "note": "The same factorisation written explicitly; the slide's shorthand for integrating omics layers."},
+        {"for": "marginal of metabolites", "latex": "p(m) = \\sum_g\\sum_p p(g) p(p|g) p(m|p)", "note": "Sum out genes and proteins to get the metabolite distribution alone."}
       ],
       "assumptions": [
         "The cascade order is causal: sequence fixes transcript, transcript fixes protein, protein fixes metabolite.",

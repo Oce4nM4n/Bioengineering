@@ -26,6 +26,14 @@
         {"for": "P_{\\mathrm{err}}", "latex": "P_{\\mathrm{err}} = \\frac{P_{\\mathrm{incorrect}}}{P_{\\mathrm{correct}} + P_{\\mathrm{incorrect}}} = \\frac{1}{1 + e^{\\Delta G/(k_B T)}}", "note": "fraction of wrong selections; with Delta G = 0.1 eV this is about 2 percent."},
         {"for": "k_B T", "latex": "k_B T = \\frac{\\Delta G}{\\ln\\!\\left(P_{\\mathrm{correct}}/P_{\\mathrm{incorrect}}\\right)}", "note": "thermal energy needed to justify a given discrimination; compare with k_B T = 0.026 eV at 298 K."}
       ],
+      "derivedFrom": [
+        {"name": "Boltzmann statistics (equilibrium binding)", "latex": "\\frac{P_{\\mathrm{correct}}}{P_{\\mathrm{incorrect}}} = e^{\\Delta G/(k_B T)}", "note": "At equilibrium the ratio of bound populations is set by the free-energy difference between the two states."},
+        {"name": "Thermal energy scale", "latex": "k_B T \\approx 0.026 \\, \\text{eV} \\; (T = 298 \\, \\text{K})", "note": "Room-temperature thermal energy; k_B = 8.617×10^{-5} eV/K."}
+      ],
+      "alternativeForms": [
+        {"for": "selectivity at room temperature", "latex": "\\frac{P_c}{P_i} = e^{\\Delta G/0.026 \\, \\text{eV}}", "note": "Numerical Boltzmann factor using k_BT ≈ 0.026 eV at 298 K."},
+        {"for": "correct:wrong odds", "latex": "P_c : P_i = e^{\\Delta G/(k_B T)} : 1", "note": "The selectivity expressed as odds of correct to incorrect selection."}
+      ],
       "assumptions": [
         "Selection is by equilibrium binding, so the ratio of bound fractions is fixed by the free-energy difference alone (Boltzmann statistics).",
         "Temperature is constant and k_B T is the only thermal scale in the problem.",
@@ -74,6 +82,14 @@
         {"for": "k_{\\mathrm{pep}} \\gg k_{\\mathrm{off}}", "latex": "k_{\\mathrm{pep}} \\gg k_{\\mathrm{off}}", "note": "the slide's inequality with k_cat divided out: the committing step must outrun the escape step by many orders of magnitude."},
         {"for": "the total discrimination D", "latex": "D = \\frac{1}{P_{\\mathrm{err}}} = \\frac{k_{\\mathrm{pep}}}{k_{\\mathrm{off}}} \\times \\frac{k_{\\mathrm{cat}}}{k_{c}}", "note": "each checkpoint contributes one factor, so every extra intermediate multiplies the discrimination."},
         {"for": "k_{c}", "latex": "k_{c} = P_{\\mathrm{err}} \\, \\frac{k_{\\mathrm{pep}}}{k_{\\mathrm{off}}} \\, k_{\\mathrm{cat}}", "note": "the water-releasing step needed to reach a target error rate; the smaller it is, the better the discrimination."}
+      ],
+      "derivedFrom": [
+        {"name": "Kinetic competition at a checkpoint", "latex": "\\text{specificity} = \\frac{\\text{committing rate}}{\\text{escape rate}} \\; (k_{\\mathrm{pep}}/k_{\\mathrm{off}} \\gg 1)", "note": "A checkpoint discriminates when the wrong substrate is committed faster than it escapes."},
+        {"name": "Independent checkpoints plus exergonic coupling", "latex": "P_{\\mathrm{err}} = p_1\\, p_2 \\; \\text{with coupling } \\varepsilon < 0 \\; (\\text{GTP hydrolysis})", "note": "Two independent escape steps multiply error probabilities; the high-energy intermediate is created by exergonic coupling."}
+      ],
+      "alternativeForms": [
+        {"for": "first-checkpoint error", "latex": "p_1 = \\frac{k_{\\mathrm{off}}}{k_{\\mathrm{pep}}}", "note": "Escape probability at the committing (peptide-bond formation) step."},
+        {"for": "second-checkpoint error", "latex": "p_2 = \\frac{k_c}{k_{\\mathrm{cat}}} \\quad \\Rightarrow \\quad P_{\\mathrm{err}} = p_1\\, p_2", "note": "Escape probability at the hydrolysis step; the wrong tRNA must pass both checks."}
       ],
       "assumptions": [
         "A high-energy intermediate is created by an exergonic coupling (ε < 0, GTP hydrolysis), so the wrong building block has two independent escape points (reactions 1 and 3) instead of one.",

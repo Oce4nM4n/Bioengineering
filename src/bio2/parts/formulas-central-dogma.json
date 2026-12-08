@@ -27,6 +27,14 @@
         {"for": "N_{\\text{sense}}", "latex": "N_{\\text{sense}} = 4^{n} - N_{\\text{stop}}", "note": "Codons assigned to amino acids: 61 of 64; 3 are stop codons."},
         {"for": "L", "latex": "L = \\frac{I}{2}", "note": "DNA length needed to hold I bits (1 Mbit needs 500 000 bp)."}
       ],
+      "derivedFrom": [
+        {"name": "Combinatorics of independent positions", "latex": "N = A^n \\; (A = 4, \\; n = 3 \\Rightarrow N = 64)", "note": "n independent positions each with A possibilities give A^n distinct sequences; three positions over four bases give 64 codons."},
+        {"name": "Shannon information content", "latex": "I = \\log_2 N = \\log_2(4^n) = 2n \\, \\text{bits}", "note": "Each base carries log_2 4 = 2 bits; n bases carry 2n bits of information."}
+      ],
+      "alternativeForms": [
+        {"for": "codons per meaning (degeneracy)", "latex": "\\frac{N_{\\mathrm{sense}}}{20} = \\frac{61}{20} \\approx 3.05", "note": "Average sense codons per amino acid; the code is degenerate because 61 codons name 20 amino acids."},
+        {"for": "information in bytes", "latex": "I_{\\mathrm{bytes}} = \\frac{2n}{8} = \\frac{n}{4} \\, \\text{bytes}", "note": "Bits converted to bytes: 8 bits per byte, so one base pair corresponds to 0.25 byte."}
+      ],
       "assumptions": [
         "Codons are non-overlapping triplets from a four-letter alphabet; positions are independent and equiprobable.",
         "The count is of sequences, not amino acids: the code is degenerate (61 codons for 20 amino acids).",
@@ -74,6 +82,14 @@
         {"for": "G and C", "latex": "G = C = \\frac{N - (A + T)}{2}", "note": "Recover GC counts from AT counts and the total."},
         {"for": "\\%A and \\%T", "latex": "\\%A = \\%T = \\frac{100 - \\%GC}{2}", "note": "AT percentages follow from GC content."},
         {"for": "N", "latex": "N = A + T + G + C = 2 \\times \\text{bp}", "note": "Nucleotides are twice the base-pair count."}
+      ],
+      "derivedFrom": [
+        {"name": "Chargaff's rules / Watson-Crick pairing", "latex": "A = T, \\quad G = C", "note": "In double-stranded DNA every A pairs with T and every G with C, so complementary strands have equal A/T and G/C counts."},
+        {"name": "Hydrogen-bond counting", "latex": "N_{\\mathrm{H}} = 2\\,N_{\\mathrm{AT}} + 3\\,N_{\\mathrm{GC}}", "note": "Each A-T pair contributes 2 H-bonds and each G-C pair 3; the total is the sum over all pairs."}
+      ],
+      "alternativeForms": [
+        {"for": "G-C pairs from hydrogen bonds", "latex": "N_{\\mathrm{GC}} = \\frac{N_{\\mathrm{H}} - 2\\,N_{\\mathrm{AT}}}{3}", "note": "Inverts the H-bond equation to recover the G-C pair count."},
+        {"for": "base pairs from nucleotides", "latex": "\\mathrm{bp} = \\frac{N}{2}", "note": "A duplex holds two nucleotides per base pair, so N = 2 \\times bp."}
       ],
       "assumptions": [
         "Double-stranded DNA with perfectly complementary strands: every A pairs with T, every G with C.",
@@ -123,6 +139,15 @@
         {"for": "t_1", "latex": "t_1 = \\frac{L}{v_{\\mathrm{bp}}}", "note": "Seconds for one fork to cover L base pairs."},
         {"for": "t_2", "latex": "t_2 = \\frac{L}{2\\,v_{\\mathrm{bp}}}", "note": "Seconds with two forks from one origin (each covers half)."},
         {"for": "E", "latex": "E = (2L) \\times f_{\\mathrm{err}}", "note": "Expected errors: nucleotides incorporated (2L) times error frequency."}
+      ],
+      "derivedFrom": [
+        {"name": "Unit conversion (length per base pair)", "latex": "v_{\\mathrm{bp}} = \\frac{v_{\\mathrm{nm}}}{0.34 \\, \\mathrm{nm/bp}}", "note": "Convert a physical fork speed to sequence units using the 0.34 nm helical rise per base pair of B-DNA."},
+        {"name": "Constant-speed kinematics", "latex": "t = \\frac{L}{v} \\quad \\text{and} \\quad t_2 = \\frac{t_1}{2}", "note": "Time is distance over speed; two forks from one origin each copy half the genome, halving the time."},
+        {"name": "Expectation of rare independent events", "latex": "E = n_{\\mathrm{nt}}\\, f_{\\mathrm{err}} = (2L)\\, f_{\\mathrm{err}}", "note": "Expected error count equals the number of nucleotides incorporated times the per-nucleotide error frequency (binomial/Poisson mean)."}
+      ],
+      "alternativeForms": [
+        {"for": "fork speed from copying time", "latex": "v_{\\mathrm{bp}} = \\frac{L}{t_1}", "note": "Inverts t_1 = L/v_bp: speed implied by genome length and one-fork copying time."},
+        {"for": "error frequency from observed errors", "latex": "f_{\\mathrm{err}} = \\frac{E}{2L}", "note": "Infers the per-nucleotide error frequency from counted errors over both replicated strands."}
       ],
       "assumptions": [
         "B-DNA rises 0.34 nm per base pair along the helix axis.",

@@ -21,6 +21,16 @@
         {"for": "G", "latex": "G = N\\,d", "note": "Generations accumulated after N transfers at d generations per transfer."},
         {"for": "d", "latex": "d = \\frac{G}{N}", "note": "Average generations per transfer from a known number of transfers."}
       ],
+      "derivedFrom": [
+        {"name":"Exponential growth / doubling","latex":"N_{\\mathrm{cells}} = N_0\\,2^d,\\quad d = \\log_2(N_{\\mathrm{final}}/N_{\\mathrm{initial}})","note":"Each generation exactly doubles the cell number, so generations equals the log2 of the regrowth factor."},
+        {"name":"Serial-dilution regrowth factor","latex":"1/f","note":"The transferred fraction f must regrow by 1/f to refill the flask; hence d = log2(1/f)."},
+        {"name":"Accumulated generations","latex":"G = N\\,d","note":"Generations equals transfers times generations per transfer."}
+      ],
+      "alternativeForms": [
+        {"for":"transferred fraction","latex":"f = 2^{-d}","note":"Transfer fraction that gives d generations per transfer (f = 0.01 gives d = 6.64)."},
+        {"for":"total generations","latex":"G = N d","note":"Generations accumulated after N transfers at d generations per transfer."},
+        {"for":"generations per transfer","latex":"d = G/N","note":"Average generations per transfer from a known number of transfers."}
+      ],
       "assumptions": [
         "The population grows exponentially between transfers, so every generation exactly doubles the cell number.",
         "Fresh medium of the same working volume is used, so the transferred cells must regrow by the factor 1/f to fill the flask again.",
@@ -62,6 +72,14 @@
         {"for": "M", "latex": "M = \\mu\\,G", "note": "Mutations expected after G generations at rate mu."},
         {"for": "G", "latex": "G = \\frac{M}{\\mu}", "note": "Generations needed to accumulate M mutations at rate mu."}
       ],
+      "derivedFrom": [
+        {"name":"Constant-rate accumulation (linear)","latex":"M = \\mu G\\,\\Rightarrow\\,\\mu = M/G","note":"Mutations fixed per generation; the slope of the mutation-accumulation line."},
+        {"name":"Poisson mutation process","latex":"\\text{mutations arise as independent rare events; the mean accumulates linearly with generations}","note":"Justifies treating the rate as constant over the counting window."}
+      ],
+      "alternativeForms": [
+        {"for":"accumulated mutations","latex":"M = \\mu\\,G","note":"Mutations expected after G generations at rate mu."},
+        {"for":"generations","latex":"G = M/\\mu","note":"Generations needed to accumulate M mutations at rate mu."}
+      ],
       "assumptions": [
         "The rate is constant over the period considered (the LTEE line is straight, with a 95 % CI band for a constant rate).",
         "The count is for a single lineage, not pooled over the 12 LTEE populations.",
@@ -102,6 +120,14 @@
       "rearrangements": [
         {"for": "\\Delta G_{\\text{parent}}", "latex": "\\Delta G_{\\text{parent}} = \\Delta G_{\\text{mut}} - \\Delta G_f", "note": "Recovers the parent stability when the mutant's value is known."},
         {"for": "\\Delta G_f", "latex": "\\Delta G_f = \\Delta G_{\\text{mut}} - \\Delta G_{\\text{parent}}", "note": "The change a mutation must supply to push a parent past the folding threshold."}
+      ],
+      "derivedFrom": [
+        {"name":"Additivity of free-energy changes","latex":"\\Delta G_{\\text{mut}} = \\Delta G_{\\text{parent}} + \\Delta G_f","note":"Free energy is a state function, so the mutation's contribution adds to the parent's stability."},
+        {"name":"Thermodynamic stability threshold","latex":"\\text{folded if }\\Delta G_{\\text{mut}}\\text{ is more negative than the folding threshold}","note":"Function requires the mutant to remain on the stable side of its own threshold."}
+      ],
+      "alternativeForms": [
+        {"for":"parent stability","latex":"\\Delta G_{\\text{parent}} = \\Delta G_{\\text{mut}} - \\Delta G_f","note":"Recovers the parent stability from the mutant's value."},
+        {"for":"mutation effect","latex":"\\Delta G_f = \\Delta G_{\\text{mut}} - \\Delta G_{\\text{parent}}","note":"The free-energy change the mutation must supply."}
       ],
       "assumptions": [
         "Delta G_f is the change in folding free energy caused by the mutation, not the stability of the mutant.",

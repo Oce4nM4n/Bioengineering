@@ -7,11 +7,36 @@
       "latex": "N_{\\mathrm{single}} = L\\,n_{\\mathrm{alt}}, \\qquad N_{\\mathrm{double}} = \\binom{L}{2}\\,n_{\\mathrm{alt}}^{2}, \\qquad N_{\\mathrm{total}} = N_{\\mathrm{single}} + N_{\\mathrm{double}} + 1",
       "summary": "Computes how many sequences a mutagenesis library must contain to cover every single point mutant or every double point mutant of a binding region of length L with n_alt allowed replacements per position.",
       "variables": [
-        {"symbol": "N_{\\mathrm{single}}", "name": "Number of single point mutants", "unit": "1", "description": "Library members with exactly one substituted position, counted as one position times one replacement."},
-        {"symbol": "N_{\\mathrm{double}}", "name": "Number of double mutants", "unit": "1", "description": "Library members with exactly two substituted positions, counted once per unordered pair of positions."},
-        {"symbol": "N_{\\mathrm{total}}", "name": "Total library size", "unit": "1", "description": "All single mutants plus all double mutants plus the one unchanged parent sequence."},
-        {"symbol": "L", "name": "Length of the binding region", "unit": "1", "description": "Number of randomised positions in the antibody binding region (25 in Exercise 5c)."},
-        {"symbol": "n_{\\mathrm{alt}}", "name": "Allowed replacements per position", "unit": "1", "description": "Number of different amino acids that may replace the wild-type residue at a position (19, because 20 standard amino acids minus the wild-type one)."}
+        {
+          "symbol": "N_{\\mathrm{single}}",
+          "name": "Number of single point mutants",
+          "unit": "1",
+          "description": "Library members with exactly one substituted position, counted as one position times one replacement."
+        },
+        {
+          "symbol": "N_{\\mathrm{double}}",
+          "name": "Number of double mutants",
+          "unit": "1",
+          "description": "Library members with exactly two substituted positions, counted once per unordered pair of positions."
+        },
+        {
+          "symbol": "N_{\\mathrm{total}}",
+          "name": "Total library size",
+          "unit": "1",
+          "description": "All single mutants plus all double mutants plus the one unchanged parent sequence."
+        },
+        {
+          "symbol": "L",
+          "name": "Length of the binding region",
+          "unit": "1",
+          "description": "Number of randomised positions in the antibody binding region (25 in Exercise 5c)."
+        },
+        {
+          "symbol": "n_{\\mathrm{alt}}",
+          "name": "Allowed replacements per position",
+          "unit": "1",
+          "description": "Number of different amino acids that may replace the wild-type residue at a position (19, because 20 standard amino acids minus the wild-type one)."
+        }
       ],
       "whenToUse": "The question asks how large a mutagenesis or display library must be to cover all single or double point mutants of a binding region of known length (Exercise 5c: 25 residues, 19 alternatives each).",
       "recognise": [
@@ -23,9 +48,40 @@
         "the pair (3, 7) is the same as (7, 3)"
       ],
       "rearrangements": [
-        {"for": "N_{\\mathrm{double}}", "latex": "N_{\\mathrm{double}} = \\frac{L(L-1)}{2}\\,n_{\\mathrm{alt}}^{2}", "note": "Expanded binomial coefficient; L(L-1)/2 = 300 unordered position pairs for L = 25."},
-        {"for": "L", "latex": "L = \\frac{N_{\\mathrm{single}}}{n_{\\mathrm{alt}}}", "note": "Recovers the length of the binding region from a known number of single mutants."},
-        {"for": "n_{\\mathrm{alt}}", "latex": "n_{\\mathrm{alt}} = \\frac{N_{\\mathrm{single}}}{L} = \\sqrt{\\frac{N_{\\mathrm{double}}}{\\binom{L}{2}}}", "note": "Recovers how many replacements are allowed per position from either mutant count."}
+        {
+          "for": "N_{\\mathrm{double}}",
+          "latex": "N_{\\mathrm{double}} = \\frac{L(L-1)}{2}\\,n_{\\mathrm{alt}}^{2}",
+          "note": "Expanded binomial coefficient; L(L-1)/2 = 300 unordered position pairs for L = 25."
+        },
+        {
+          "for": "L",
+          "latex": "L = \\frac{N_{\\mathrm{single}}}{n_{\\mathrm{alt}}}",
+          "note": "Recovers the length of the binding region from a known number of single mutants."
+        },
+        {
+          "for": "n_{\\mathrm{alt}}",
+          "latex": "n_{\\mathrm{alt}} = \\frac{N_{\\mathrm{single}}}{L} = \\sqrt{\\frac{N_{\\mathrm{double}}}{\\binom{L}{2}}}",
+          "note": "Recovers how many replacements are allowed per position from either mutant count."
+        }
+      ],
+      "derivedFrom": [
+        {
+          "name": "Counting rule for single mutants",
+          "latex": "N_{single} = L\\, n_{alt}",
+          "note": "Choose one of L positions and one of n_alt replacements."
+        },
+        {
+          "name": "Binomial coefficient for position pairs",
+          "latex": "\\binom{L}{2} = L(L-1)/2",
+          "note": "Number of unordered pairs of positions for double mutants."
+        }
+      ],
+      "alternativeForms": [
+        {
+          "for": "N_{total}",
+          "latex": "N_{total} = L\\, n_{alt} + \\binom{L}{2}\\, n_{alt}^{2} + 1",
+          "note": "Total library size as a single expression in L and n_alt."
+        }
       ],
       "assumptions": [
         "Only single and double point mutants are wanted; triple and higher mutants are not counted.",
@@ -50,7 +106,9 @@
         "Reading a double mutant as two different amino acids at one position instead of one amino acid at each of two positions.",
         "Building the full 20^25 ~ 3.4 x 10^32 space; that is the theoretical sequence space, not the answer to what was asked."
       ],
-      "topicIds": ["protein-engineering"]
+      "topicIds": [
+        "protein-engineering"
+      ]
     },
     {
       "id": "bio3-f-protein-engineering-library-hits",
@@ -59,11 +117,36 @@
       "latex": "N_{\\mathrm{hits}} = N\\,p, \\qquad P_{\\mathrm{hit}} = 1 - (1-p)^{N}, \\qquad N_{\\min} = \\left\\lceil \\frac{1}{p} \\right\\rceil",
       "summary": "Computes how many improved clones to expect (N p) and the probability of finding at least one (1 - (1-p)^N) in a random library of N clones where each clone improves the function with probability p.",
       "variables": [
-        {"symbol": "N", "name": "Library size", "unit": "1", "description": "Number of independent clones in the mutagenesis or phage-display library."},
-        {"symbol": "p", "name": "Per-clone improvement probability", "unit": "1", "description": "Probability that one random mutant is better than the parent; rare, since most variants are neutral or detrimental (slide p-36)."},
-        {"symbol": "N_{\\mathrm{hits}}", "name": "Expected number of improved clones", "unit": "1", "description": "Mean number of improved clones found when the whole library is assayed."},
-        {"symbol": "P_{\\mathrm{hit}}", "name": "Probability of at least one improved clone", "unit": "1", "description": "Probability that the library contains one or more improved clones (0 to 1)."},
-        {"symbol": "N_{\\min}", "name": "Minimum library for one expected hit", "unit": "1", "description": "Smallest library whose expected number of hits reaches one; the practical target is N p much greater than 1."}
+        {
+          "symbol": "N",
+          "name": "Library size",
+          "unit": "1",
+          "description": "Number of independent clones in the mutagenesis or phage-display library."
+        },
+        {
+          "symbol": "p",
+          "name": "Per-clone improvement probability",
+          "unit": "1",
+          "description": "Probability that one random mutant is better than the parent; rare, since most variants are neutral or detrimental (slide p-36)."
+        },
+        {
+          "symbol": "N_{\\mathrm{hits}}",
+          "name": "Expected number of improved clones",
+          "unit": "1",
+          "description": "Mean number of improved clones found when the whole library is assayed."
+        },
+        {
+          "symbol": "P_{\\mathrm{hit}}",
+          "name": "Probability of at least one improved clone",
+          "unit": "1",
+          "description": "Probability that the library contains one or more improved clones (0 to 1)."
+        },
+        {
+          "symbol": "N_{\\min}",
+          "name": "Minimum library for one expected hit",
+          "unit": "1",
+          "description": "Smallest library whose expected number of hits reaches one; the practical target is N p much greater than 1."
+        }
       ],
       "whenToUse": "When you must size a mutagenesis or phage-display library, or judge whether a screen/selection is worth running, given a per-clone improvement probability p (Exercise 5b and the directed-evolution rounds of slide p-36).",
       "recognise": [
@@ -75,10 +158,50 @@
         "make N big enough that N p is much greater than 1"
       ],
       "rearrangements": [
-        {"for": "N", "latex": "N = \\frac{N_{\\mathrm{hits}}}{p}", "note": "Library size needed to obtain a target number of improved clones."},
-        {"for": "N", "latex": "N = \\frac{\\ln(1-P_{\\mathrm{target}})}{\\ln(1-p)}", "note": "Library size giving a required probability of at least one hit (e.g. 95% confidence); P_target is that probability."},
-        {"for": "N_{\\min}", "latex": "N_{\\min} = \\left\\lceil \\frac{\\ln(1-P_{\\mathrm{target}})}{\\ln(1-p)} \\right\\rceil", "note": "Same as above rounded up to whole clones."},
-        {"for": "p", "latex": "p = \\frac{N_{\\mathrm{hits}}}{N}", "note": "Per-clone improvement probability implied by a measured number of hits."}
+        {
+          "for": "N",
+          "latex": "N = \\frac{N_{\\mathrm{hits}}}{p}",
+          "note": "Library size needed to obtain a target number of improved clones."
+        },
+        {
+          "for": "N",
+          "latex": "N = \\frac{\\ln(1-P_{\\mathrm{target}})}{\\ln(1-p)}",
+          "note": "Library size giving a required probability of at least one hit (e.g. 95% confidence); P_target is that probability."
+        },
+        {
+          "for": "N_{\\min}",
+          "latex": "N_{\\min} = \\left\\lceil \\frac{\\ln(1-P_{\\mathrm{target}})}{\\ln(1-p)} \\right\\rceil",
+          "note": "Same as above rounded up to whole clones."
+        },
+        {
+          "for": "p",
+          "latex": "p = \\frac{N_{\\mathrm{hits}}}{N}",
+          "note": "Per-clone improvement probability implied by a measured number of hits."
+        }
+      ],
+      "derivedFrom": [
+        {
+          "name": "Expected value of a binomial count",
+          "latex": "N_{hits} = N\\, p",
+          "note": "Expected number of successes in N independent trials each with probability p."
+        },
+        {
+          "name": "Probability of at least one success",
+          "latex": "P_{hit} = 1 - P(zero\\, hits) = 1 - (1-p)^{N}",
+          "note": "At least one hit is the complement of zero hits in N independent trials."
+        }
+      ],
+      "alternativeForms": [
+        {
+          "for": "P_{hit} (approx)",
+          "latex": "P_{hit} \\approx 1 - e^{-N p}",
+          "note": "Poisson approximation for rare events (small p, large N)."
+        },
+        {
+          "for": "N (confidence)",
+          "latex": "N = \\ln(1 - P_{target}) / \\ln(1-p)",
+          "note": "Library size for a target probability of at least one hit."
+        }
       ],
       "assumptions": [
         "Every clone is an independent random draw, so the per-clone improvement probability p is the same for all clones.",
@@ -104,7 +227,9 @@
         "Expecting a panning round to find catalysis; panning selects binders, not catalysts.",
         "Mixing up screening and selection: screening assays every clone, selection keeps only clones whose phenotype is linked to survival, which is what phage display provides."
       ],
-      "topicIds": ["protein-engineering"]
+      "topicIds": [
+        "protein-engineering"
+      ]
     },
     {
       "id": "bio3-f-protein-engineering-arrhenius",
@@ -113,16 +238,66 @@
       "latex": "k = A\\,e^{-E_a/(RT)}, \\qquad \\frac{k_2}{k_1} = \\exp\\!\\left[-\\frac{E_a}{R}\\left(\\frac{1}{T_2} - \\frac{1}{T_1}\\right)\\right], \\qquad \\Delta E_a = RT\\ln\\!\\left(\\frac{k_2}{k_1}\\right)",
       "summary": "Computes how a rate constant depends on temperature and activation energy, and how much activation energy must be removed from the barrier to obtain a given speed-up of an engineered enzyme.",
       "variables": [
-        {"symbol": "k", "name": "Rate constant", "unit": "s", "description": "First-order rate constant of the reaction (per second, s^-1)."},
-        {"symbol": "k_1", "name": "Rate constant before engineering", "unit": "s", "description": "Rate constant of the wild-type enzyme at temperature T_1 (per second, s^-1)."},
-        {"symbol": "k_2", "name": "Rate constant after engineering", "unit": "s", "description": "Rate constant of the improved enzyme, or of the same enzyme at temperature T_2 (per second, s^-1)."},
-        {"symbol": "A", "name": "Pre-exponential factor", "unit": "s", "description": "Frequency factor that sets the rate scale; treated as temperature independent over a modest range."},
-        {"symbol": "E_a", "name": "Activation energy", "unit": "kJ/mol", "description": "Energy barrier of the rate-limiting step; lowering it raises the rate."},
-        {"symbol": "\\Delta E_a", "name": "Activation energy to remove", "unit": "kJ/mol", "description": "Amount by which the barrier must be lowered to gain the factor k_2/k_1 at the same temperature; positive when k_2 is larger."},
-        {"symbol": "R", "name": "Gas constant", "unit": "J/mol/K", "description": "8.314 J mol^-1 K^-1 (0.008314 kJ mol^-1 K^-1)."},
-        {"symbol": "T", "name": "Absolute temperature", "unit": "K", "description": "Temperature of the measurement, in kelvin."},
-        {"symbol": "T_1", "name": "Reference temperature", "unit": "K", "description": "Temperature at which k_1 was measured, e.g. 298 K = 25 degrees C."},
-        {"symbol": "T_2", "name": "Temperature of interest", "unit": "K", "description": "Temperature at which k_2 is required, e.g. the lower operating temperature."}
+        {
+          "symbol": "k",
+          "name": "Rate constant",
+          "unit": "s",
+          "description": "First-order rate constant of the reaction (per second, s^-1)."
+        },
+        {
+          "symbol": "k_1",
+          "name": "Rate constant before engineering",
+          "unit": "s",
+          "description": "Rate constant of the wild-type enzyme at temperature T_1 (per second, s^-1)."
+        },
+        {
+          "symbol": "k_2",
+          "name": "Rate constant after engineering",
+          "unit": "s",
+          "description": "Rate constant of the improved enzyme, or of the same enzyme at temperature T_2 (per second, s^-1)."
+        },
+        {
+          "symbol": "A",
+          "name": "Pre-exponential factor",
+          "unit": "s",
+          "description": "Frequency factor that sets the rate scale; treated as temperature independent over a modest range."
+        },
+        {
+          "symbol": "E_a",
+          "name": "Activation energy",
+          "unit": "kJ/mol",
+          "description": "Energy barrier of the rate-limiting step; lowering it raises the rate."
+        },
+        {
+          "symbol": "\\Delta E_a",
+          "name": "Activation energy to remove",
+          "unit": "kJ/mol",
+          "description": "Amount by which the barrier must be lowered to gain the factor k_2/k_1 at the same temperature; positive when k_2 is larger."
+        },
+        {
+          "symbol": "R",
+          "name": "Gas constant",
+          "unit": "J/mol/K",
+          "description": "8.314 J mol^-1 K^-1 (0.008314 kJ mol^-1 K^-1)."
+        },
+        {
+          "symbol": "T",
+          "name": "Absolute temperature",
+          "unit": "K",
+          "description": "Temperature of the measurement, in kelvin."
+        },
+        {
+          "symbol": "T_1",
+          "name": "Reference temperature",
+          "unit": "K",
+          "description": "Temperature at which k_1 was measured, e.g. 298 K = 25 degrees C."
+        },
+        {
+          "symbol": "T_2",
+          "name": "Temperature of interest",
+          "unit": "K",
+          "description": "Temperature at which k_2 is required, e.g. the lower operating temperature."
+        }
       ],
       "whenToUse": "When the question asks how much faster an engineered enzyme must be at a given temperature, or how much activation energy has to be paid for or removed (Exercise 5a: a lipase that works faster at room temperature), or how far the rate shifts between two temperatures.",
       "recognise": [
@@ -134,9 +309,40 @@
         "catalytic activity on natural and non-natural substrates"
       ],
       "rearrangements": [
-        {"for": "E_a", "latex": "E_a = R\\,\\frac{\\ln(k_2/k_1)}{1/T_1 - 1/T_2}", "note": "Extracts the activation energy from two rate constants at two temperatures (slope of an Arrhenius plot of ln k against 1/T)."},
-        {"for": "k_2", "latex": "k_2 = k_1\\exp\\!\\left[-\\frac{E_a}{R}\\left(\\frac{1}{T_2} - \\frac{1}{T_1}\\right)\\right]", "note": "Predicts the rate at the new temperature from a rate measured at the old one."},
-        {"for": "E_a", "latex": "E_a = RT\\ln\\!\\left(\\frac{A}{k}\\right)", "note": "Activation energy from a measured rate constant and the pre-exponential factor."}
+        {
+          "for": "E_a",
+          "latex": "E_a = R\\,\\frac{\\ln(k_2/k_1)}{1/T_1 - 1/T_2}",
+          "note": "Extracts the activation energy from two rate constants at two temperatures (slope of an Arrhenius plot of ln k against 1/T)."
+        },
+        {
+          "for": "k_2",
+          "latex": "k_2 = k_1\\exp\\!\\left[-\\frac{E_a}{R}\\left(\\frac{1}{T_2} - \\frac{1}{T_1}\\right)\\right]",
+          "note": "Predicts the rate at the new temperature from a rate measured at the old one."
+        },
+        {
+          "for": "E_a",
+          "latex": "E_a = RT\\ln\\!\\left(\\frac{A}{k}\\right)",
+          "note": "Activation energy from a measured rate constant and the pre-exponential factor."
+        }
+      ],
+      "derivedFrom": [
+        {
+          "name": "Arrhenius equation",
+          "latex": "k = A\\, \\exp(-E_a / (RT))",
+          "note": "Rate constant depends exponentially on activation energy and inverse temperature."
+        },
+        {
+          "name": "Boltzmann barrier factor",
+          "latex": "rate \\propto \\exp(-E_a / (RT))",
+          "note": "Fraction of collisions with enough energy to overcome the barrier."
+        }
+      ],
+      "alternativeForms": [
+        {
+          "for": "\\ln k",
+          "latex": "\\ln k = \\ln A - E_a / (RT)",
+          "note": "Linear Arrhenius form: ln k versus 1/T has slope -E_a/R."
+        }
       ],
       "assumptions": [
         "The rate-limiting step is unchanged by the mutation or the temperature shift, so a single E_a applies.",
@@ -163,7 +369,9 @@
         "Treating 2.5 kJ/mol per factor of e as a constant; it is RT, i.e. 2.08 kJ/mol at 250 K and 2.71 kJ/mol at 326 K.",
         "Ignoring that the rate-limiting step may change when the enzyme is mutated; the relation then holds only within one kinetic regime."
       ],
-      "topicIds": ["protein-engineering"]
+      "topicIds": [
+        "protein-engineering"
+      ]
     }
   ]
 }

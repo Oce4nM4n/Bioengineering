@@ -4,7 +4,7 @@
   var BIO = root.BIO;
 
   BIO.calculators.register({
-    id: 'excess-membrane-charge',
+    id: 'bio1-excess-membrane-charge',
     name: 'Excess membrane charge',
     topic: 'Electrostatics',
     topicIds: ['electrostatics'],

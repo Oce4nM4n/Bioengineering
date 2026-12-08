@@ -7,14 +7,54 @@
       "latex": "Y(n) = (Y_{\\mathrm{coupling}})^{\\,n} = (0.99)^{\\,n}, \\qquad n_{\\max} = \\left\\lfloor \\frac{\\ln Y_{\\mathrm{target}}}{\\ln Y_{\\mathrm{coupling}}} \\right\\rfloor = \\left\\lfloor \\frac{\\ln 0.5}{\\ln 0.99} \\right\\rfloor = 68, \\qquad N_{\\mathrm{species}} = 2^{\\,n} = 2^{68} \\approx 2.95 \\times 10^{20}",
       "summary": "Gives the longest peptide that solid-phase chemical synthesis can make while still meeting a purity target, and how many distinct peptide species are left in the flask.",
       "variables": [
-        {"symbol": "Y", "name": "Yield of correct full-length peptide", "unit": "1", "description": "Fraction of the crude product that is the desired full-length peptide after n couplings (1 at n = 0)."},
-        {"symbol": "Y_{\\mathrm{coupling}}", "name": "Yield of one coupling step", "unit": "1", "description": "Fraction of chains that take up the next amino acid correctly in one step; 0.99 for solid-phase synthesis."},
-        {"symbol": "n", "name": "Number of coupling steps", "unit": "1", "description": "Number of peptide bonds formed, so a chain of n couplings has n + 1 residues."},
-        {"symbol": "Y_{\\mathrm{target}}", "name": "Required minimum fraction of correct product", "unit": "1", "description": "The purity threshold asked for in the question; 0.5 for 'more than 50% correct'."},
-        {"symbol": "n_{\\max}", "name": "Longest chain that can be synthesised", "unit": "1", "description": "Largest integer n with (0.99)^n > 0.5, i.e. 68 couplings = 69 residues."},
-        {"symbol": "N_{\\mathrm{species}}", "name": "Number of distinct peptide species in the mixture", "unit": "1", "description": "Number of different chains present after n steps; 2^68 = 2.95 x 10^20."},
-        {"symbol": "2", "name": "Branching factor per step", "unit": "1", "description": "At each step a growing chain either receives its amino acid or does not, so the number of distinct chains doubles."},
-        {"symbol": "\\ln", "name": "Natural logarithm", "unit": "1", "description": "Used to solve the exponential; a ratio of two logs is base-independent, so log10 gives the same 68.97."}
+        {
+          "symbol": "Y",
+          "name": "Yield of correct full-length peptide",
+          "unit": "1",
+          "description": "Fraction of the crude product that is the desired full-length peptide after n couplings (1 at n = 0)."
+        },
+        {
+          "symbol": "Y_{\\mathrm{coupling}}",
+          "name": "Yield of one coupling step",
+          "unit": "1",
+          "description": "Fraction of chains that take up the next amino acid correctly in one step; 0.99 for solid-phase synthesis."
+        },
+        {
+          "symbol": "n",
+          "name": "Number of coupling steps",
+          "unit": "1",
+          "description": "Number of peptide bonds formed, so a chain of n couplings has n + 1 residues."
+        },
+        {
+          "symbol": "Y_{\\mathrm{target}}",
+          "name": "Required minimum fraction of correct product",
+          "unit": "1",
+          "description": "The purity threshold asked for in the question; 0.5 for 'more than 50% correct'."
+        },
+        {
+          "symbol": "n_{\\max}",
+          "name": "Longest chain that can be synthesised",
+          "unit": "1",
+          "description": "Largest integer n with (0.99)^n > 0.5, i.e. 68 couplings = 69 residues."
+        },
+        {
+          "symbol": "N_{\\mathrm{species}}",
+          "name": "Number of distinct peptide species in the mixture",
+          "unit": "1",
+          "description": "Number of different chains present after n steps; 2^68 = 2.95 x 10^20."
+        },
+        {
+          "symbol": "2",
+          "name": "Branching factor per step",
+          "unit": "1",
+          "description": "At each step a growing chain either receives its amino acid or does not, so the number of distinct chains doubles."
+        },
+        {
+          "symbol": "\\ln",
+          "name": "Natural logarithm",
+          "unit": "1",
+          "description": "Used to solve the exponential; a ratio of two logs is base-independent, so log10 gives the same 68.97."
+        }
       ],
       "whenToUse": "The question describes chemical (solid-phase) peptide synthesis with a per-step coupling yield and asks for the longest peptide you can make at a given purity, or how many species the final mixture can contain (exam exercise 6b).",
       "recognise": [
@@ -24,9 +64,40 @@
         "'how many different peptide species could in principle be present'"
       ],
       "rearrangements": [
-        {"for": "n", "latex": "n = \\frac{\\ln Y}{\\ln Y_{\\mathrm{coupling}}} = \\frac{\\ln Y}{\\ln 0.99}", "note": "Number of couplings needed to reach a required fraction Y of correct product (Y < 1)."},
-        {"for": "N_{\\mathrm{species}}", "latex": "n = \\log_{2} N_{\\mathrm{species}}", "note": "Number of couplings implied by a given number of species in the mixture."},
-        {"for": "Y", "latex": "Y = (1 - f)^{\\,n}, \\quad f = 1 - Y_{\\mathrm{coupling}}", "note": "Same law written with the fraction lost per coupling (f = 0.01), making it clear the losses multiply."}
+        {
+          "for": "n",
+          "latex": "n = \\frac{\\ln Y}{\\ln Y_{\\mathrm{coupling}}} = \\frac{\\ln Y}{\\ln 0.99}",
+          "note": "Number of couplings needed to reach a required fraction Y of correct product (Y < 1)."
+        },
+        {
+          "for": "N_{\\mathrm{species}}",
+          "latex": "n = \\log_{2} N_{\\mathrm{species}}",
+          "note": "Number of couplings implied by a given number of species in the mixture."
+        },
+        {
+          "for": "Y",
+          "latex": "Y = (1 - f)^{\\,n}, \\quad f = 1 - Y_{\\mathrm{coupling}}",
+          "note": "Same law written with the fraction lost per coupling (f = 0.01), making it clear the losses multiply."
+        }
+      ],
+      "derivedFrom": [
+        {
+          "name": "Independent per-step yields multiply",
+          "latex": "Y = Y_{coupling}^{n}",
+          "note": "The probability that all n couplings succeed is the product of independent per-step yields."
+        },
+        {
+          "name": "Binary branching at each step",
+          "latex": "N_{species} = 2^{n}",
+          "note": "Each coupling either succeeds or fails, doubling the number of distinct chains."
+        }
+      ],
+      "alternativeForms": [
+        {
+          "for": "Y_{target}",
+          "latex": "Y_{target} = Y_{coupling}^{n_{max}}",
+          "note": "Purity threshold achieved at the maximum chain length."
+        }
       ],
       "assumptions": [
         "Every coupling is independent and has the same 99% yield, so fractional yields multiply rather than add.",
@@ -52,7 +123,9 @@
         "Using 20^n (all possible sequences) for the mixture: the chains actually present come from success or failure at each step, so the count is 2^n.",
         "Writing 2^68.97 for the species count: the number of couplings is an integer (68)."
       ],
-      "topicIds": ["protein-production-and-turnover"]
+      "topicIds": [
+        "protein-production-and-turnover"
+      ]
     },
     {
       "id": "bio3-f-protein-production-and-turnover-peptide-mass-to-charge",
@@ -61,17 +134,72 @@
       "latex": "M = \\sum_{i=1}^{n} M_i - (n-1)\\,M_{\\mathrm{H_2O}}, \\qquad z = z_{\\mathrm{N}} + z_{\\mathrm{C}} + \\sum_{j=1}^{k} z_j, \\qquad \\frac{m}{z} = \\frac{M + z\\,m_p}{z} = \\frac{M}{z} + m_p",
       "summary": "Computes the molar mass of a peptide from free-amino-acid masses, the charge of its ionised form at a given pH, and the mass-to-charge ratio the mass spectrometer actually records.",
       "variables": [
-        {"symbol": "M", "name": "Molar mass of the intact neutral peptide", "unit": "g/mol", "description": "Mass per mole of the assembled peptide after all waters have been lost."},
-        {"symbol": "n", "name": "Number of residues in the peptide", "unit": "1", "description": "Count of amino acids in the chain; n residues give n - 1 peptide bonds."},
-        {"symbol": "M_i", "name": "Molar mass of free amino acid i", "unit": "g/mol", "description": "Tabulated mass of the neutral free amino acid, e.g. F = 165.192 g/mol."},
-        {"symbol": "M_{\\mathrm{H_2O}}", "name": "Molar mass of water", "unit": "g/mol", "description": "Mass released per peptide bond formed; 18.015 g/mol."},
-        {"symbol": "z", "name": "Charge state of the ionised peptide", "unit": "1", "description": "Total number of protons carried by the ion; the sign and number set by the pH."},
-        {"symbol": "z_{\\mathrm{N}}", "name": "Charge on the N-terminal amino group", "unit": "1", "description": "+1 when protonated (basic or acidic conditions), 0 when the amine is unprotonated."},
-        {"symbol": "z_{\\mathrm{C}}", "name": "Charge on the C-terminal carboxyl group", "unit": "1", "description": "0 when the carboxyl is protonated (very acidic pH), -1 when deprotonated (neutral pH)."},
-        {"symbol": "z_j", "name": "Charge on ionisable side chain j", "unit": "1", "description": "+1 for protonated Lys, Arg or His; 0 for protonated Asp or Glu (neutral carboxyls) and for uncharged side chains."},
-        {"symbol": "k", "name": "Number of ionisable side chains", "unit": "1", "description": "Count of side chains whose charge depends on pH."},
-        {"symbol": "m_p", "name": "Mass of a proton", "unit": "g/mol", "description": "Mass added per unit of charge when the neutral peptide is protonated; 1.007 g/mol."},
-        {"symbol": "\\frac{m}{z}", "name": "Mass-to-charge ratio of the ion", "unit": "g/mol", "description": "The value read from the detector axis; numerically the ion mass in Da per unit charge."}
+        {
+          "symbol": "M",
+          "name": "Molar mass of the intact neutral peptide",
+          "unit": "g/mol",
+          "description": "Mass per mole of the assembled peptide after all waters have been lost."
+        },
+        {
+          "symbol": "n",
+          "name": "Number of residues in the peptide",
+          "unit": "1",
+          "description": "Count of amino acids in the chain; n residues give n - 1 peptide bonds."
+        },
+        {
+          "symbol": "M_i",
+          "name": "Molar mass of free amino acid i",
+          "unit": "g/mol",
+          "description": "Tabulated mass of the neutral free amino acid, e.g. F = 165.192 g/mol."
+        },
+        {
+          "symbol": "M_{\\mathrm{H_2O}}",
+          "name": "Molar mass of water",
+          "unit": "g/mol",
+          "description": "Mass released per peptide bond formed; 18.015 g/mol."
+        },
+        {
+          "symbol": "z",
+          "name": "Charge state of the ionised peptide",
+          "unit": "1",
+          "description": "Total number of protons carried by the ion; the sign and number set by the pH."
+        },
+        {
+          "symbol": "z_{\\mathrm{N}}",
+          "name": "Charge on the N-terminal amino group",
+          "unit": "1",
+          "description": "+1 when protonated (basic or acidic conditions), 0 when the amine is unprotonated."
+        },
+        {
+          "symbol": "z_{\\mathrm{C}}",
+          "name": "Charge on the C-terminal carboxyl group",
+          "unit": "1",
+          "description": "0 when the carboxyl is protonated (very acidic pH), -1 when deprotonated (neutral pH)."
+        },
+        {
+          "symbol": "z_j",
+          "name": "Charge on ionisable side chain j",
+          "unit": "1",
+          "description": "+1 for protonated Lys, Arg or His; 0 for protonated Asp or Glu (neutral carboxyls) and for uncharged side chains."
+        },
+        {
+          "symbol": "k",
+          "name": "Number of ionisable side chains",
+          "unit": "1",
+          "description": "Count of side chains whose charge depends on pH."
+        },
+        {
+          "symbol": "m_p",
+          "name": "Mass of a proton",
+          "unit": "g/mol",
+          "description": "Mass added per unit of charge when the neutral peptide is protonated; 1.007 g/mol."
+        },
+        {
+          "symbol": "\\frac{m}{z}",
+          "name": "Mass-to-charge ratio of the ion",
+          "unit": "g/mol",
+          "description": "The value read from the detector axis; numerically the ion mass in Da per unit charge."
+        }
       ],
       "whenToUse": "The question gives a peptide sequence and free-amino-acid molar masses and asks for the peptide's molar mass, the charge of the ion at a stated pH, or the m/z value the mass spectrometer measures (exam exercise 6c).",
       "recognise": [
@@ -82,9 +210,45 @@
         "'subtract one water molecule for every peptide bond formed'"
       ],
       "rearrangements": [
-        {"for": "z", "latex": "z = \\frac{M}{\\frac{m}{z} - m_p}", "note": "Charge state inferred from an observed m/z and a known neutral mass."},
-        {"for": "n", "latex": "n = 1 + \\frac{M_{\\mathrm{sum}} - M}{M_{\\mathrm{H_2O}}}", "note": "Number of residues from a measured peptide mass, where M_sum is the sum of the free-amino-acid masses."},
-        {"for": "M", "latex": "M = M_1 + \\sum_{i=2}^{n}\\left(M_i - M_{\\mathrm{H_2O}}\\right)", "note": "Same result written residue by residue: the first residue is free, every later one enters as a residue (amino acid minus water)."}
+        {
+          "for": "z",
+          "latex": "z = \\frac{M}{\\frac{m}{z} - m_p}",
+          "note": "Charge state inferred from an observed m/z and a known neutral mass."
+        },
+        {
+          "for": "n",
+          "latex": "n = 1 + \\frac{M_{\\mathrm{sum}} - M}{M_{\\mathrm{H_2O}}}",
+          "note": "Number of residues from a measured peptide mass, where M_sum is the sum of the free-amino-acid masses."
+        },
+        {
+          "for": "M",
+          "latex": "M = M_1 + \\sum_{i=2}^{n}\\left(M_i - M_{\\mathrm{H_2O}}\\right)",
+          "note": "Same result written residue by residue: the first residue is free, every later one enters as a residue (amino acid minus water)."
+        }
+      ],
+      "derivedFrom": [
+        {
+          "name": "Peptide bond condensation",
+          "latex": "M = \\sum_i M_i - (n-1)\\, M_{H_2O}",
+          "note": "Each peptide bond forms by condensation, releasing one water; n-1 bonds for n residues."
+        },
+        {
+          "name": "Charge balance of ionisable groups",
+          "latex": "z = z_N + z_C + \\sum_j z_j",
+          "note": "Total charge is the sum of N-terminus, C-terminus and side-chain charges at a given pH."
+        },
+        {
+          "name": "Mass-to-charge of a protonated ion",
+          "latex": "m/z = (M + z\\, m_p) / z",
+          "note": "The ion mass is the neutral peptide plus z protons, divided by charge state."
+        }
+      ],
+      "alternativeForms": [
+        {
+          "for": "m/z (simplified)",
+          "latex": "m/z = M/z + m_p",
+          "note": "Mass-to-charge equals neutral mass per charge plus proton mass."
+        }
       ],
       "assumptions": [
         "The peptide is a single linear chain: every residue is joined by one peptide bond and each bond releases exactly one water (no cyclic, branched or disulfide-linked peptide).",
@@ -111,7 +275,9 @@
         "Forgetting the extra protons: m/z = (M + z x 1.007)/z, not M/z.",
         "Using residue masses from a table and then subtracting the waters again, which removes each bond twice."
       ],
-      "topicIds": ["protein-production-and-turnover"]
+      "topicIds": [
+        "protein-production-and-turnover"
+      ]
     }
   ]
 }

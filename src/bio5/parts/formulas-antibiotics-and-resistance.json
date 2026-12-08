@@ -20,6 +20,14 @@
         {"for": "N(t)", "latex": "N(t) = N_0 \\cdot 10^{-k t}", "note": "survivors at time t from the starting count and the killing rate"},
         {"for": "k", "latex": "k = \\frac{R}{t}", "note": "killing rate constant when the log reduction and the time are known"}
       ],
+      "derivedFrom": [
+        {"name":"First-order kill kinetics","latex":"dN/dt = -k N \\Rightarrow N(t) = N_0 e^{-k t}","note":"The viable count falls exponentially with time; converting the natural exponential to base 10 gives the log10 kill law."},
+        {"name":"Definition of the common logarithm","latex":"R = \\log_{10}(N_0/N)","note":"A log reduction is the base-10 logarithm of the fold change N0/N."}
+      ],
+      "alternativeForms": [
+        {"for":"fold kill","latex":"N_0/N(t) = 10^{R} = 10^{k t}","note":"The fold reduction is ten to the power of the log reduction (R = 3 means a 1000-fold kill)."},
+        {"for":"surviving fraction","latex":"N(t)/N_0 = 10^{-R} = 10^{-k t}","note":"Fraction of the initial population still viable after exposure."}
+      ],
       "assumptions": [
         "N and N0 are viable counts (CFU) from the same dilution and plating series.",
         "The fall in CFU means cells were killed, not merely growth-inhibited and then outgrown.",
@@ -60,6 +68,13 @@
       "rearrangements": [
         {"for": "t_{\\mathrm{res}}", "latex": "t_{\\mathrm{res}} = t_{\\mathrm{launch}} + \\Delta t", "note": "the year resistance appears after a given lag"},
         {"for": "t_{\\mathrm{launch}}", "latex": "t_{\\mathrm{launch}} = t_{\\mathrm{res}} - \\Delta t", "note": "recovering the launch year from the resistance year and the lag"}
+      ],
+      "derivedFrom": [
+        {"name":"Definition of a time interval","latex":"\\Delta t = t_2 - t_1","note":"The lag is the difference between two calendar years read on the same timeline (launch versus first reported resistance)."}
+      ],
+      "alternativeForms": [
+        {"for":"lag in months","latex":"\\Delta t_{\\text{months}} = 12\\,(t_{\\mathrm{res}} - t_{\\mathrm{launch}})","note":"The same lag expressed in months instead of years."},
+        {"for":"sign of the lag","latex":"\\operatorname{sign}(\\Delta t) = \\operatorname{sign}(t_{\\mathrm{res}} - t_{\\mathrm{launch}})","note":"Positive: resistance appeared after launch; negative: resistance was already reported at launch."}
       ],
       "assumptions": [
         "Both dates belong to the same antibiotic class and the same example drug.",
@@ -105,6 +120,14 @@
         {"for": "\\mathrm{CO_2}", "latex": "n_{\\mathrm{CO_2}} = n_{\\mathrm{ext}}", "note": "one mole of CO2 (and one of CoA-SH) per mole of extender condensed"},
         {"for": "n", "latex": "n = n_{\\mathrm{starter}} + 2\\,n_{\\mathrm{ext}}", "note": "chain carbon number after a given number of extender condensations"},
         {"for": "n_{\\mathrm{ext}}", "latex": "n_{\\mathrm{ext}} = \\frac{n - n_{\\mathrm{starter}}}{2}", "note": "number of condensations needed to reach a given chain length"}
+      ],
+      "derivedFrom": [
+        {"name":"Decarboxylative Claisen condensation","latex":"\\text{thioester 1} + \\text{thioester 2} \\rightarrow \\beta\\text{-keto thioester} + \\text{leaving group}","note":"The KS domain performs a Claisen-type C-C bond formation; decarboxylation of the methylmalonyl extender drives the condensation forward."},
+        {"name":"Atom (carbon) balance","latex":"n_{\\text{chain}} = n_{\\text{starter}} + 2 n_{\\text{ext}} - n_{\\text{lost as CO2}}","note":"Each extender contributes two carbons to the chain; its carboxyl carbon leaves as CO2."}
+      ],
+      "alternativeForms": [
+        {"for":"extender carbons lost as CO2","latex":"n_{\\mathrm{CO_2}} = n_{\\mathrm{ext}}","note":"One mole of CO2 (and one of CoA-SH) is released per mole of extender condensed."},
+        {"for":"chain-length parity","latex":"n \\equiv n_{\\mathrm{starter}} \\pmod 2","note":"Every condensation adds two carbons, so the chain keeps the starter's parity (odd/even carbon number)."}
       ],
       "assumptions": [
         "Each module that receives an extender performs exactly one KS condensation, and the AT domain has already loaded that extender onto the ACP.",

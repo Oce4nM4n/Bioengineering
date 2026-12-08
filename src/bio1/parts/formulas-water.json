@@ -1,51 +1,6 @@
 {
   "formulas": [
     {
-      "id": "bio1-f-water-jurin",
-      "name": "Jurin's law: capillary rise",
-      "priority": "high",
-      "latex": "h = \\frac{2\\gamma\\cos\\theta}{\\rho g r_0}",
-      "summary": "Computes how high a liquid column climbs in a narrow tube, from the balance of surface tension against gravity.",
-      "variables": [
-        {"symbol": "h", "name": "rise height", "unit": "m", "description": "Height the liquid reaches above the flat surface of the reservoir outside the tube."},
-        {"symbol": "\\gamma", "name": "surface tension", "unit": "N/m", "description": "Surface tension of the liquid; 0.073 N/m for water at 20 °C, lower at higher temperature."},
-        {"symbol": "\\cos\\theta", "name": "contact angle factor", "unit": "1", "description": "Cosine of the contact angle between the meniscus and the tube wall; about 1 for water in clean glass (θ near 0°), 0 for a non-wetting tube."},
-        {"symbol": "\\rho", "name": "density of the liquid", "unit": "kg/m³", "description": "Density of the rising liquid; 1000 kg/m³ for liquid water, about 1025 kg/m³ for seawater."},
-        {"symbol": "g", "name": "gravitational acceleration", "unit": "m/s²", "description": "Standard gravity, 9.81 m/s²."},
-        {"symbol": "r_0", "name": "inner radius of the tube", "unit": "m", "description": "Internal radius of the capillary; the rise is inversely proportional to it."}
-      ],
-      "whenToUse": "Whenever a question asks how high water climbs in a tube, or asks for the tube radius that will lift a liquid a given height (quiz BI01-12).",
-      "recognise": ["'how high does the water rise or climb in the tube'", "'what capillary radius lifts water 100 m'", "a drawing of a meniscus in a narrow tube", "surface tension, radius and density given, height asked"],
-      "rearrangements": [
-        {"for": "r_0", "latex": "r_0 = \\frac{2\\gamma\\cos\\theta}{\\rho g h}", "note": "Tube radius needed to lift the liquid a stated height - the form the quiz uses."},
-        {"for": "\\gamma", "latex": "\\gamma = \\frac{\\rho g h r_0}{2\\cos\\theta}", "note": "Surface tension back-calculated from a measured rise."},
-        {"for": "\\rho", "latex": "\\rho = \\frac{2\\gamma\\cos\\theta}{g h r_0}", "note": "Density of the liquid from the height it reaches in a tube."}
-      ],
-      "assumptions": [
-        "The upward surface-tension force 2πr_0 γ cos θ exactly balances the weight ρ g π r_0² h of the lifted column.",
-        "The tube is narrow: r_0 well below the capillary length of water, about 2.7 mm.",
-        "The liquid wets the wall, so θ is near 0° and cos θ = 1 for clean glass, and the meniscus is taken as spherical.",
-        "ρ and γ are the values at the experiment temperature and are constant; the liquid is pure and at rest."
-      ],
-      "workedExample": {
-        "question": "A clean glass capillary must lift water 100 m. With γ = 0.073 N/m, ρ = 1000 kg/m³, g = 9.81 m/s² and complete wetting (cos θ = 1), what internal radius is needed?",
-        "steps": [
-          "Rearrange for the radius: r_0 = 2γ cos θ / (ρ g h) = 2(0.073)(1) / (1000 × 9.81 × 100).",
-          "Numerator 2 × 0.073 = 0.146 N/m; denominator 1000 × 9.81 × 100 = 9.81 × 10⁵ N/m³.",
-          "r_0 = 0.146 / (9.81 × 10⁵) = 1.49 × 10⁻⁷ m.",
-          "Check: h = 0.146 / (1000 × 9.81 × 1.49 × 10⁻⁷) = 0.146 / (1.462 × 10⁻³) = 99.9 m ≈ 100 m."
-        ],
-        "answer": "r_0 ≈ 1.5 × 10⁻⁷ m = 0.15 µm, a bore of about 0.3 µm."
-      },
-      "commonMistakes": [
-        "Losing the factor 2: the meniscus supplies a Laplace pressure 2γ/r_0, so the numerator is 2γ cos θ, not γ cos θ.",
-        "Using the diameter instead of the inner radius; doubling r_0 halves the rise.",
-        "Taking cos θ = 1 for any tube; on a waxed tube θ exceeds 90°, the rise reverses and h is negative.",
-        "Using ρ = 1000 kg/m³ for seawater (about 1025 kg/m³) or for ice (about 917 kg/m³)."
-      ],
-      "topicIds": ["water"]
-    },
-    {
       "id": "bio1-f-water-density",
       "name": "Density of water and the density anomaly",
       "priority": "medium",
@@ -61,6 +16,13 @@
       "rearrangements": [
         {"for": "m", "latex": "m = \\rho V", "note": "Mass of a stated volume; multiply the volume by the density of that phase."},
         {"for": "V", "latex": "V = \\frac{m}{\\rho}", "note": "Volume occupied by a stated mass; divide by the density of that phase."}
+      ],
+      "derivedFrom": [
+        {"name":"Density definition","latex":"\\rho = \\frac{m}{V}","note":"Mass per unit volume; the fundamental definition from which both rearrangements follow by algebra."}
+      ],
+      "alternativeForms": [
+        {"for":"specific volume","latex":"v = \\frac{1}{\\rho} = \\frac{V}{m}","note":"Volume per unit mass; the reciprocal of density, useful in thermodynamics."},
+        {"for":"mass from density and volume","latex":"m = \\rho\\,V","note":"Same law read as mass from density and volume."}
       ],
       "assumptions": [
         "The state and temperature are stated: liquid water is 1000 kg/m³ at 4 °C (999.8 kg/m³ at 20 °C), ice 917 kg/m³ at 0 °C; density is temperature dependent.",
@@ -102,6 +64,14 @@
       "rearrangements": [
         {"for": "q", "latex": "q = \\frac{\\mu}{d}", "note": "Partial charge implied by a measured dipole moment and a geometry."},
         {"for": "d", "latex": "d = \\frac{\\mu}{q}", "note": "Effective charge separation for a given dipole moment."}
+      ],
+      "derivedFrom": [
+        {"name":"Dipole moment of two point charges","latex":"\\mu = q\\,d","note":"For two opposite point charges ±q separated by distance d, the dipole moment is the charge times the separation."},
+        {"name":"Vector addition for a bent molecule","latex":"\\mu = 2\\,q\\,l\\,\\cos\\frac{\\theta}{2}","note":"For water's two O–H bond dipoles of length l at angle θ/2 from the symmetry axis; the bond dipoles add vectorially because the molecule is bent (θ = 104.5°)."}
+      ],
+      "alternativeForms": [
+        {"for":"bond-dipole form","latex":"\\mu = 2\\,q\\,l\\,\\cos\\frac{\\theta}{2}","note":"Water's dipole from two bond dipoles; l is the O–H bond length (0.096 nm) and θ is the H–O–H angle (104.5°)."},
+        {"for":"partial charge per hydrogen","latex":"q = \\frac{\\mu}{2\\,l\\,\\cos(\\theta/2)}","note":"Solve for the partial charge on each hydrogen from the measured dipole moment and molecular geometry."}
       ],
       "assumptions": [
         "The molecule is modelled as two opposite point charges separated by d (the rigid-dipole approximation).",

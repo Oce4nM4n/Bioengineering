@@ -23,6 +23,15 @@
         {"for": "r", "latex": "r = \\frac{d}{2t}", "note": "Calibrates the clock rate from a pair whose divergence time is known independently (fossils, geology)."},
         {"for": "t", "latex": "t = \\frac{d}{r}", "note": "Age of a single lineage measured against its ancestor (or an outgroup), where only one side has accumulated changes."}
       ],
+      "derivedFrom": [
+        {"name":"Molecular clock hypothesis (Zuckerkandl & Pauling)","latex":"d = r t\\ \\text{per lineage} \\Rightarrow d_{\\text{pairwise}} = 2 r t","note":"Substitutions accumulate at an approximately constant rate; both lineages change after the split, so the pairwise distance counts twice."},
+        {"name":"Calibration against an independent timescale","latex":"r = d/(2 t_{\\text{fossil}})","note":"The clock rate is anchored to a divergence age known from fossils or the geological record."}
+      ],
+      "alternativeForms": [
+        {"for":"pairwise distance","latex":"d = 2 r t","note":"Expected sequence difference between two lineages after time t."},
+        {"for":"differing sites over an alignment","latex":"D = d L = 2 r t L","note":"Expected count of differing positions over L aligned sites."},
+        {"for":"rate per million years","latex":"r_{\\mathrm{Myr}} = 10^6 r","note":"Express the clock rate in substitutions per site per million years."}
+      ],
       "assumptions": [
         "Substitutions are approximately neutral, so the rate tracks time rather than selection.",
         "The two lineages have evolved at the same average rate since they diverged.",
@@ -73,6 +82,14 @@
         {"for": "S_{AB}", "latex": "S_{AB} = \\sum_{ij} (N'_{ij})^{2}", "note": "Chance baseline: the value the coefficient takes if the organisms share no more sequence than chance predicts, i.e. N_ij = N'_ij for every pair."},
         {"for": "S_{AB}", "latex": "S_{AB} = S_{BA}", "note": "The coefficient is symmetric, so the printed matrix is mirrored about the diagonal."}
       ],
+      "derivedFrom": [
+        {"name":"Oligonucleotide fingerprinting (Woese & Fox, 1977)","latex":"S_{AB} = \\sum_{ij} N_{ij} N'_{ij}\\ \\text{from catalogues of labelled rRNA fragments}","note":"Shared oligonucleotides between two rRNA fingerprints are counted and weighted by their chance expectation."},
+        {"name":"Chance baseline","latex":"S_{\\text{chance}} = \\sum_{ij} (N'_{ij})^2\\ \\text{when } N_{ij} = N'_{ij}\\ \\text{for every pair}","note":"If organisms share no more sequence than chance predicts, the coefficient reduces to the sum of squared expectations."}
+      ],
+      "alternativeForms": [
+        {"for":"similarity relative to chance","latex":"S_{AB}/S_{\\text{chance}}\\ \\text{with } S_{\\text{chance}} = \\sum (N'_{ij})^2","note":"How many times the observed association exceeds the chance baseline (1.8x in the worked example)."},
+        {"for":"self-association","latex":"S_{AA} = \\sum_i (N_i)^2\\ \\text{(reference/maximum for organism A)}","note":"An organism compared with itself gives the largest association, setting the scale for the matrix."}
+      ],
       "assumptions": [
         "The compared fragments are homologous, i.e. the same oligonucleotide from the same ancestral gene in both organisms.",
         "Fragments are cut to one fixed length, so a given fragment is equally likely by chance in both organisms.",
@@ -117,6 +134,14 @@
         {"for": "D", "latex": "D = dL", "note": "How many differing sites to expect when a known divergence d is spread over an alignment of length L."},
         {"for": "L", "latex": "L = \\frac{D}{d}", "note": "The alignment length consistent with an observed D and a divergence d, used to check the comparison used enough sites."},
         {"for": "d", "latex": "d(\\%) = 100\\frac{D}{L}", "note": "The percentage difference usually quoted in sequence tables; identity is 100 - d(%)."}
+      ],
+      "derivedFrom": [
+        {"name":"Normalised distance definition","latex":"d = D/L\\ \\text{(fraction of compared sites that differ)}","note":"The raw difference count is divided by the alignment length so distances are comparable across genes."},
+        {"name":"Molecular-clock input","latex":"d\\ \\text{feeds } t = d/(2r)\\text{; small d avoids saturation}","note":"The clock needs the per-site difference; the approximation holds when multiple hits per site are rare."}
+      ],
+      "alternativeForms": [
+        {"for":"identity","latex":"\\text{identity} = 1 - d = (L - D)/L \\Rightarrow \\%\\,\\text{identity} = 100(1 - d)","note":"Fraction (or percent) of identical sites; the complement of percent difference."},
+        {"for":"Jukes–Cantor corrected distance","latex":"d_{\\mathrm{JC}} = -(3/4)\\ln(1 - 4d/3)","note":"Simple multiple-hit correction for larger d; reduces to d when d is small."}
       ],
       "assumptions": [
         "The two sequences are homologous and aligned position by position over the same region (same gene, same start and end).",

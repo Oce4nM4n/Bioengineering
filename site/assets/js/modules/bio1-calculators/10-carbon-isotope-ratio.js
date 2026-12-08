@@ -4,7 +4,7 @@
   var BIO = root.BIO;
 
   BIO.calculators.register({
-    id: 'carbon-isotope-ratio',
+    id: 'bio1-carbon-isotope-ratio',
     name: 'Carbon isotope ratio and delta-13C',
     topic: 'Origin of life',
     topicIds: ['origin-of-life'],

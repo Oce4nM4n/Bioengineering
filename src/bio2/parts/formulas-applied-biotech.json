@@ -26,6 +26,14 @@
         {"for": "the ORF length n that gives a chosen probability", "latex": "n = 1 + \\frac{\\ln\\left(\\frac{4096}{3}\\,P(\\mathrm{ORF}_n)\\right)}{\\ln\\left(\\frac{61}{64}\\right)}", "note": "Inverts the formula (4096 = 64 x 64) for the longest ORF of a given chance."},
         {"for": "k consecutive non-stop codons", "latex": "P(\\text{no stop in } k \\text{ codons}) = \\left(\\frac{61}{64}\\right)^k", "note": "The middle factor raised to a power."}
       ],
+      "derivedFrom": [
+        {"name": "Multiplication rule for independent events", "latex": "P(A \\cap B \\cap \\dots) = P(A)\\,P(B)\\, \\cdots", "note": "The start codon, the (n-1) internal non-stop codons and the terminal stop are independent codon draws, so their probabilities multiply."},
+        {"name": "Genetic-code combinatorics", "latex": "4^3 = 64 \\text{ codons}; \\quad 3 \\text{ stops}, \\; 1 \\text{ start (ATG)}", "note": "Three codon positions over a four-base alphabet give 64 codons; TAA/TAG/TGA stop and ATG alone starts."}
+      ],
+      "alternativeForms": [
+        {"for": "stop-free streak of k codons", "latex": "P(\\text{no stop in } k \\text{ codons}) = \\left(\\frac{61}{64}\\right)^k", "note": "The middle factor alone: chance that k consecutive internal codons contain no stop."},
+        {"for": "stop within k codons (complement)", "latex": "P(\\text{at least one stop in } k \\text{ codons}) = 1 - \\left(\\frac{61}{64}\\right)^k", "note": "Complement of the streak: chance the ORF terminates within k internal codons."}
+      ],
       "assumptions": [
         "The DNA is random: bases equally likely, codons independent, no codon bias.",
         "Standard code: 64 codons, 3 stops (TAA, TAG, TGA), ATG the only start.",
@@ -74,6 +82,14 @@
       "rearrangements": [
         {"for": "the per-position probability", "latex": "P(\\mathrm{ORF}_n) = \\frac{N}{2\\,L}", "note": "Recovers the chance per position from a counted number of ORFs."},
         {"for": "the genome length that gives one expected ORF", "latex": "L = \\frac{N}{2\\,P(\\mathrm{ORF}_n)}", "note": "The genome size at which chance ORFs of length n become rare; for n = 300 it is about 1.2 x 10^9 base pairs, longer than any bacterial genome."}
+      ],
+      "derivedFrom": [
+        {"name": "Linearity of expectation", "latex": "E[X] = \\sum_i P(\\text{event}_i) = 2\\,L\\,P(\\mathrm{ORF}_n)", "note": "Expected count equals the number of candidate start positions times the per-position probability; candidate ORFs are treated as independent."},
+        {"name": "Double-strand search space", "latex": "2\\,L \\text{ candidate start positions}", "note": "DNA is double stranded and genes run either way, so every base offers two possible ORF starts."}
+      ],
+      "alternativeForms": [
+        {"for": "genome length for one expected ORF", "latex": "L = \\frac{1}{2\\,P(\\mathrm{ORF}_n)}", "note": "Set N = 1: the genome size at which a chance ORF of length n is expected exactly once."},
+        {"for": "zero-ORF probability (Poisson limit)", "latex": "P(\\text{no ORF of length } n) \\approx e^{-2\\,L\\,P(\\mathrm{ORF}_n)}", "note": "Rare-event limit: probability a genome of length L contains no chance ORF of n residues."}
       ],
       "assumptions": [
         "The genome is a random sequence with uniform independent bases; real genomes are not (codon bias, GC structure, promoters, terminators).",
@@ -129,6 +145,14 @@
         {"for": "f", "latex": "f = \\frac{\\mathrm{RAE}}{R}", "note": "Fraction of the daily requirement covered."},
         {"for": "c_full", "latex": "c_{\\mathrm{full}} = \\frac{12 \\times R}{g}", "note": "Content needed for full coverage at the current grams eaten."}
       ],
+      "derivedFrom": [
+        {"name": "Mass from concentration and amount", "latex": "m = c \\, g", "note": "Definition of concentration: mass per amount; amount times concentration gives mass (µg/g × g = µg)."},
+        {"name": "Defined bioactivity conversion", "latex": "12 \\, \\mu\\mathrm{g\\ precursor} = 1 \\, \\mu\\mathrm{g\\ RAE}", "note": "Unit equivalence between beta-carotene precursor mass and retinol activity equivalent (vitamin A activity)."}
+      ],
+      "alternativeForms": [
+        {"for": "grams for full coverage", "latex": "g_{\\mathrm{full}} = \\frac{12 \\, R}{c}", "note": "Intake needed to cover 100% of the requirement at concentration c, rearranged from c_full."},
+        {"for": "requirement fraction per gram", "latex": "\\frac{f}{g} = \\frac{c}{12 \\, R}", "note": "Fraction of the daily requirement covered by each gram eaten."}
+      ],
       "assumptions": [
         "The conversion factor is fixed at 12 µg precursor per 1 µg RAE.",
         "Intake and content are uniform; real portions vary.",
@@ -181,6 +205,14 @@
         {"for": "free space", "latex": "L_{\\mathrm{free}} = L_{\\mathrm{plasmid}} - L_{\\mathrm{backbone}}", "note": "Space available for gene copies after the fixed backbone."},
         {"for": "per-copy cost", "latex": "L_{\\mathrm{copy}} = L_{\\mathrm{cds}} + L_{\\mathrm{cassette}} + L_{\\mathrm{tag}}", "note": "Cost of one gene copy including its cassette and tag."},
         {"for": "N_copies", "latex": "N_{\\mathrm{copies}} = \\left\\lfloor \\frac{L_{\\mathrm{free}}}{L_{\\mathrm{copy}}} \\right\\rfloor", "note": "Maximum whole copies: floor of free space over per-copy cost."}
+      ],
+      "derivedFrom": [
+        {"name": "Triplet genetic code", "latex": "3 \\, \\text{bases per residue} \\; + \\; 3 \\, \\text{bases per stop codon}", "note": "One codon is 3 nucleotides; each gene needs one stop codon, so L_cds = 3(n_res + 1)."},
+        {"name": "Conserved plasmid length (subtraction)", "latex": "L_{\\mathrm{free}} = L_{\\mathrm{plasmid}} - L_{\\mathrm{backbone}}", "note": "Free space is total plasmid length minus the fixed backbone; floor division counts only whole gene copies."}
+      ],
+      "alternativeForms": [
+        {"for": "protein length from CDS length", "latex": "n_{\\mathrm{res}} = \\frac{L_{\\mathrm{cds}}}{3} - 1", "note": "Inverts L_cds = 3(n_res + 1) to recover residues from coding-sequence length."},
+        {"for": "copies without a purification tag", "latex": "N_{\\mathrm{copies,no\\_tag}} = \\left\\lfloor \\frac{L_{\\mathrm{plasmid}} - L_{\\mathrm{backbone}}}{L_{\\mathrm{cds}} + L_{\\mathrm{cassette}}} \\right\\rfloor", "note": "Per-copy cost without the tag, showing how the tag changes the copy count."}
       ],
       "assumptions": [
         "Three bases per residue plus one stop codon (3 bases) per gene.",

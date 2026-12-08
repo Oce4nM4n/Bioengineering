@@ -29,6 +29,14 @@
         {"for": "\\mu", "latex": "\\mu = \\frac{M}{N}", "note": "Recovers the per-cell mutation rate from a measured number of new mutants per generation."},
         {"for": "\\mu", "latex": "\\mu = 1 - (1-P)^{1/n}", "note": "Recovers the mutation rate from the measured probability P of mutation after n generations."}
       ],
+      "derivedFrom": [
+        {"name":"Generation count from exponential growth","latex":"n = t/g = \\mu_g t/\\ln 2 \\text{ with } \\mu_g = \\ln 2/g","note":"The number of generations in time t is the elapsed time divided by the generation time."},
+        {"name":"Independent rare events (binomial/Poisson)","latex":"P(\\ge 1\\text{ mutation}) = 1 - (1-\\mu)^n \\approx n\\mu \\qquad M = N\\mu","note":"Each division is an independent mutation trial with probability mu; expectation gives M = N mu."}
+      ],
+      "alternativeForms": [
+        {"for":"mutants over n generations","latex":"M_n = N\\,\\mu\\,n","note":"Expected new mutants over n generations if population size stays roughly constant."},
+        {"for":"no-mutation probability","latex":"P(0) = (1-\\mu)^n \\approx e^{-n\\mu}","note":"Probability a lineage stays mutation-free; the Poisson form for rare mutations."}
+      ],
       "assumptions": [
         "Mutation events are independent and rare, so (1-mu)^n holds and the approximation n*mu needs n*mu << 1.",
         "The rate is per cell per generation and N is roughly constant over the interval used for M.",
@@ -76,6 +84,14 @@
         {"for": "p_t", "latex": "p_t = \\frac{p_0\\,e^{(s-1)\\mu_g t}}{1 - p_0 + p_0\\,e^{(s-1)\\mu_g t}}", "note": "Gives the allele frequency directly from p0, s, mu_g and t; use it when a number rather than odds is wanted."},
         {"for": "t", "latex": "t = \\frac{\\ln\\left[\\frac{p_t(1-p_0)}{p_0(1-p_t)}\\right]}{(s-1)\\mu_g}", "note": "Time needed for the allele to reach a target frequency p_t, the form for 'how long until resistance dominates'."},
         {"for": "s", "latex": "s = 1 + \\frac{\\ln\\left[\\frac{p_t(1-p_0)}{p_0(1-p_t)}\\right]}{\\mu_g t}", "note": "Back-calculates the fitness ratio from two measured frequencies and the time between them."}
+      ],
+      "derivedFrom": [
+        {"name":"Competing exponentials","latex":"N_R = N_{R0} e^{s\\mu_g t}\\quad,\\quad N_S = N_{S0} e^{\\mu_g t} \\Rightarrow \\frac{N_R/N_S}{N_{R0}/N_{S0}} = e^{(s-1)\\mu_g t}","note":"The variant grows s times as fast as the wild type, so their odds ratio multiplies by exp((s-1)·µ_g·t) per unit time."},
+        {"name":"Odds–frequency conversion","latex":"\\text{odds} = p/(1-p) \\Leftrightarrow p = \\text{odds}/(1+\\text{odds})","note":"Allele frequencies are converted to odds before applying the exponential selection factor."}
+      ],
+      "alternativeForms": [
+        {"for":"variant-to-wild-type ratio","latex":"N_R/N_S = (N_{R0}/N_{S0})\\, e^{(s-1)\\mu_g t}","note":"Ratio of variant to wild-type cell numbers; equivalent to allele odds, exact for any frequency."},
+        {"for":"time for an odds factor F","latex":"t = \\ln F / ((s-1)\\mu_g)","note":"How long the allele odds take to grow by a chosen factor F (F = 1 means no change, t = 0)."}
       ],
       "assumptions": [
         "Constant environment with constant growth rate mu_g and constant fitness ratio s over the interval.",
@@ -127,6 +143,14 @@
         {"for": "N_t", "latex": "N_t = N_0\\,10^{-L}", "note": "Surviving fraction 10^-L; multiply by N0 to get the number of surviving CFU."},
         {"for": "f_p", "latex": "f_p(\\%) = 100\\,\\frac{N_{\\text{regrow}}}{N_{\\text{cells measured}}}", "note": "Persister fraction as a percentage, ready to quote in an answer."},
         {"for": "k", "latex": "k = \\frac{\\log_{10} N_0 - \\log_{10} N_t}{t}", "note": "Average kill rate in log10 units per hour; for a biphasic curve compute it separately for each phase."}
+      ],
+      "derivedFrom": [
+        {"name":"Log-reduction definition","latex":"L = \\log_{10}(N_0/N_t) = \\log_{10} N_0 - \\log_{10} N_t","note":"Same log10 kill law as the antibiotic kill card; one log unit = tenfold loss of culturable cells."},
+        {"name":"Fraction definition","latex":"f_p = n_{\\text{with trait}}/n_{\\text{total}}","note":"The persister fraction is a measured proportion of single-cell trajectories, not a calculated survival probability."}
+      ],
+      "alternativeForms": [
+        {"for":"surviving fraction","latex":"N_t/N_0 = 10^{-L}","note":"Fraction of the initial CFU still culturable after the exposure."},
+        {"for":"persister count","latex":"N_{\\text{regrow}} = f_p\\, N_{\\text{cells measured}}","note":"Number of regrowing trajectories expected from a measured persister fraction."}
       ],
       "assumptions": [
         "CFU counts come from the same culture and are read at the stated times; one CFU is one culturable cell or clump.",

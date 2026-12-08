@@ -117,7 +117,7 @@
     "calculatorIds": [
       "bio1-atp-budget",
       "bio1-free-energy-budget",
-      "capacitor-energy",
+      "bio1-capacitor-energy",
       "bio1-trna-discrimination"
     ],
     "simIds": [],
@@ -148,7 +148,6 @@
     ],
     "evidence": "Exam list C1 (why water is important for life): 1 conceptual entry, 0 exercise items, so medium; the constants feed BIO1-12 and BIO1-13. Q mapping: C1 → ex-i13 (why water is important).",
     "formulaIds": [
-      "bio1-f-water-jurin",
       "bio1-f-water-density",
       "bio1-f-water-dipole"
     ],
@@ -201,7 +200,7 @@
       "bio1-e-origin-of-life-3"
     ],
     "calculatorIds": [
-      "carbon-isotope-ratio"
+      "bio1-carbon-isotope-ratio"
     ],
     "simIds": [],
     "examIds": [
@@ -250,7 +249,7 @@
     "calculatorIds": [
       "bio1-membrane-capacitor",
       "bio1-atp-budget",
-      "excess-membrane-charge",
+      "bio1-excess-membrane-charge",
       "bio1-atp-vs-electrical"
     ],
     "simIds": [],
@@ -296,9 +295,9 @@
     ],
     "calculatorIds": [
       "bio1-diffusion-time",
-      "stokes-einstein",
-      "swim-vs-wait",
-      "ficks-law"
+      "bio1-stokes-einstein",
+      "bio1-swim-vs-wait",
+      "bio1-ficks-law"
     ],
     "simIds": [
       "bio1-diffusion-vs-swimming",
@@ -444,8 +443,7 @@
     "evidence": "Exam C8 (which properties of living systems are constrained by physical laws): 1 conceptual entry, 0 exercise items, so medium; Y = Y0*M^b has 0 exam and 0 exercise items, so its numbers are background only. Q mapping: C8 → ex-i08 (properties constrained by physical law).",
     "formulaIds": [
       "bio1-f-physical-constraints-and-biomimicry-allometric-law",
-      "bio1-f-physical-constraints-and-biomimicry-size-limit-scaling",
-      "bio1-f-physical-constraints-and-biomimicry-poiseuille-flow"
+      "bio1-f-physical-constraints-and-biomimicry-size-limit-scaling"
     ],
     "exampleIds": [
       "bio1-e-physical-constraints-and-biomimicry-1",
@@ -454,7 +452,7 @@
       "bio1-e-physical-constraints-and-biomimicry-4"
     ],
     "calculatorIds": [
-      "allometric-law",
+      "bio1-allometric-law",
       "bio1-ecoli-ribosomes",
       "bio1-fat-cell-energy-density"
     ],

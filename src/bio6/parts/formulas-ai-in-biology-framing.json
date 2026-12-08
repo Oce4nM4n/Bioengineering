@@ -16,6 +16,14 @@
         {"for": "L", "latex": "L = \\frac{I}{\\log_{2}|\\Sigma|}", "note": "genome length from a given information content"},
         {"for": "I (diploid)", "latex": "I = 2L\\log_{2}|\\Sigma|", "note": "two copies per somatic cell: 1.5 GB, not 750 MB"}
       ],
+      "derivedFrom": [
+        {"name": "Shannon information content of one symbol", "latex": "I = \\log_{2}|\\Sigma|", "note": "Bits carried by a single base drawn equiprobably from an alphabet of |Sigma| symbols; summed over L independent bases."},
+        {"name": "Bits-to-bytes conversion", "latex": "S = I/8", "note": "Uncompressed storage: one byte holds 8 bits."}
+      ],
+      "alternativeForms": [
+        {"for": "genome length L", "latex": "L = I / \\log_{2}|\\Sigma|", "note": "Longest sequence that stores a given information content I over alphabet |Sigma|."},
+        {"for": "diploid storage", "latex": "S = 2L\\log_{2}|\\Sigma|/8", "note": "Two haploid copies per somatic cell; doubles the byte count relative to a haploid genome."}
+      ],
       "assumptions": ["Bases equiprobable: 6×10^9 bits is an upper bound; real genomes compress.", "One haploid copy (diploid factor 2 applied separately).", "Uncompressed binary at 8 bits per byte.", "Whole sequence counted, incl. introns; only ~2 % is coding."],
       "workedExample": {
         "question": "A human haploid genome is 3×10^9 bases over a 4-symbol alphabet (A, C, G, T). How many bits is that, how many bytes, and what does a diploid cell need?",
@@ -45,6 +53,14 @@
         {"for": "L", "latex": "L = \\frac{\\log_{10} N}{\\log_{10} n}", "note": "longest length whose sequence space fits a budget of N"},
         {"for": "n", "latex": "n = N^{1/L}", "note": "residues needed for a target candidate count"},
         {"for": "N", "latex": "N = 10^{L\\log_{10} n}", "note": "sequence count in scientific notation"}
+      ],
+      "derivedFrom": [
+        {"name": "Fundamental counting rule (product rule)", "latex": "N = n^{L}", "note": "Each of L positions independently takes any of n symbols, so possibilities multiply: n × n × ... × n = n^L."},
+        {"name": "Logarithm for scientific notation", "latex": "log_{10} N = L log_{10} n", "note": "Turning the combinatorial count into a decimal exponent that shows exhaustive screening is impossible."}
+      ],
+      "alternativeForms": [
+        {"for": "sequence length L", "latex": "L = log_{10} N / log_{10} n", "note": "Longest length whose sequence space fits a budget of N candidates."},
+        {"for": "alphabet size n", "latex": "n = N^{1/L}", "note": "Residues needed for a target candidate count."}
       ],
       "assumptions": ["Each position takes any of the n symbols independently (counts multiply).", "Length L fixed; more allowed lengths enlarge the space.", "Only the primary sequence counted — folding and modifications ignored.", "Alphabet fixed and equiprobable; natural frequencies bias real sequences."],
       "workedExample": {

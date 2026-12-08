@@ -20,6 +20,14 @@
         {"for": "g_{\\mathrm{project}}", "latex": "g_{\\mathrm{project}} = \\frac{G - w_{\\mathrm{exam}}\\,g_{\\mathrm{exam}}}{w_{\\mathrm{project}}}", "note": "Finds the project grade needed for a given final grade and exam grade."},
         {"for": "w_{\\mathrm{exam}}", "latex": "w_{\\mathrm{exam}} = \\frac{G - w_{\\mathrm{project}}\\,g_{\\mathrm{project}}}{g_{\\mathrm{exam}}}", "note": "Recovers the exam weight if both grades and the final grade are known."}
       ],
+      "derivedFrom": [
+        {"name":"Weighted average","latex":"G = \\sum_i w_i\\,g_i","note":"A weighted average of component grades; each component contributes its grade multiplied by its weight."},
+        {"name":"Two-component weighted sum","latex":"G = w_{\\mathrm{exam}}\\,g_{\\mathrm{exam}} + w_{\\mathrm{project}}\\,g_{\\mathrm{project}}","note":"For 27020 specifically: exam weighted at 80% and project at 40%."}
+      ],
+      "alternativeForms": [
+        {"for":"exam grade needed","latex":"g_{\\mathrm{exam}} = \\frac{G - w_{\\mathrm{project}}\\,g_{\\mathrm{project}}}{w_{\\mathrm{exam}}}","note":"Solve for the exam grade required to reach a target final grade G."},
+        {"for":"project grade needed","latex":"g_{\\mathrm{project}} = \\frac{G - w_{\\mathrm{exam}}\\,g_{\\mathrm{exam}}}{w_{\\mathrm{project}}}","note":"Solve for the project grade required to reach a target final grade G."}
+      ],
       "assumptions": [
         "The weights are used exactly as printed (80 % exam, 40 % poster with presentation) and both component grades are on the same reporting scale.",
         "The weights belong to two separately reported components, so they sum to 120 % and are not slices of one 100 % pie.",
@@ -60,6 +68,14 @@
         {"for": "E", "latex": "E = \\frac{P}{R}", "note": "Reads off the exam flag from the course flag and the project flag; only defined when R = 1."},
         {"for": "R", "latex": "R = \\frac{P}{E}", "note": "Reads off the project flag from the course flag and the exam flag; only defined when E = 1."},
         {"for": "P", "latex": "P = 1 \\iff E = 1 \\text{ and } R = 1", "note": "The verbal form of the pass rule, for a written answer."}
+      ],
+      "derivedFrom": [
+        {"name":"Boolean AND (logical conjunction)","latex":"P = E \\,\\cdot\\, R = E \\wedge R","note":"The course pass indicator is the logical AND of exam pass and project pass; multiplication of 0/1 flags implements AND."},
+        {"name":"Truth table of AND","latex":"P = 1 \\iff E = 1 \\,\\wedge\\, R = 1\\qquad P = 0 \\text{ otherwise}","note":"Only the (1,1) combination passes; all three other combinations fail."}
+      ],
+      "alternativeForms": [
+        {"for":"pass condition in words","latex":"P = 1 \\iff \\text{exam passed AND project passed}","note":"Verbal form: both components must be passed independently; neither can compensate for the other."},
+        {"for":"failure condition","latex":"P = 0 \\iff E = 0 \\,\\vee\\, R = 0","note":"The course is failed if either the exam or the project (or both) is failed."}
       ],
       "assumptions": [
         "The exam and the project are each given their own pass/fail decision and are reported separately.",
@@ -104,6 +120,15 @@
         {"for": "n_{\\mathrm{topics/track}}", "latex": "n_{\\mathrm{topics/track}} = \\frac{N_{\\mathrm{topics}}}{n_{\\mathrm{tracks}}}", "note": "Topics per menu when the total and the number of tracks are known."},
         {"for": "c", "latex": "c = \\frac{N_{\\mathrm{capped}}}{n_{\\mathrm{capped}}}", "note": "Average seats per capped track if the total seats were given."},
         {"for": "N_{\\mathrm{capped}}", "latex": "N_{\\mathrm{capped}} = n_{\\mathrm{capped}} \\cdot c", "note": "Seats in the tracks that print a cap, leaving NEURO out."}
+      ],
+      "derivedFrom": [
+        {"name":"Multiplication principle (counting)","latex":"N = n_1\\times n_2\\times\\cdots\\times n_k","note":"The total number of combinations is the product of the number of choices at each step."},
+        {"name":"Product for topics across tracks","latex":"N_{\\mathrm{topics}} = n_{\\mathrm{tracks}}\\times n_{\\mathrm{topics/track}}","note":"Total topics equals the number of tracks times topics per track (each track menu has the same number)."},
+        {"name":"Product for capped seats","latex":"N_{\\mathrm{capped}} = n_{\\mathrm{capped}}\\times c","note":"Total capped seats equals the number of capped tracks times the per-track cap."}
+      ],
+      "alternativeForms": [
+        {"for":"topics per track","latex":"n_{\\mathrm{topics/track}} = \\frac{N_{\\mathrm{topics}}}{n_{\\mathrm{tracks}}}","note":"Infer topics per track from total topics and number of tracks."},
+        {"for":"cap per track","latex":"c = \\frac{N_{\\mathrm{capped}}}{n_{\\mathrm{capped}}}","note":"Infer per-track cap from total capped seats and number of capped tracks."}
       ],
       "assumptions": [
         "All four menus list the same number of topics, five each on slides 19, 22, 26 and 29.",

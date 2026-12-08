@@ -4,7 +4,7 @@
   var BIO = root.BIO;
 
   BIO.calculators.register({
-    id: 'allometric-law',
+    id: 'bio1-allometric-law',
     name: 'Allometric scaling law',
     topic: 'Physical constraints and biomimicry',
     topicIds: ['physical-constraints-and-biomimicry'],

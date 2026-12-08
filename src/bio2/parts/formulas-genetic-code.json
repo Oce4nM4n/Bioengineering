@@ -26,6 +26,14 @@
         {"for": "N_{\\mathrm{aa}}", "latex": "N_{\\mathrm{aa}} \\leq A^{k}", "note": "How many different meanings a code of length k can carry; the standard code has 64 slots for 21 required meanings, the rest being degenerate synonyms."},
         {"for": "N_{\\mathrm{codons}}", "latex": "N_{\\mathrm{codons}} = 4^{3} = 64", "note": "The standard triplet code over the four RNA bases, before degeneracy is applied."}
       ],
+      "derivedFrom": [
+        {"name": "Combinatorics of a fixed-length code", "latex": "N_{\\mathrm{codons}} = A^k", "note": "k independent codon positions over an A-symbol alphabet give A^k distinct codons."},
+        {"name": "Information-theoretic lower bound", "latex": "k \\geq \\log_A N_{\\mathrm{aa}} \\; \\Rightarrow \\; k_{\\min} = \\lceil \\log_A N_{\\mathrm{aa}} \\rceil", "note": "To name N_aa meanings you need at least log_A N_aa positions; the ceiling rounds up to a whole codon length."}
+      ],
+      "alternativeForms": [
+        {"for": "spare code slots", "latex": "N_{\\mathrm{spare}} = A^k - N_{\\mathrm{aa}}", "note": "Codons not needed for required meanings, available for synonymous codons and stop signals."},
+        {"for": "two-base alphabet check", "latex": "2^4 = 16 < 20 \\leq 32 = 2^5", "note": "Why a two-base code needs codon length 5 (not 4) for the 20 amino acids."}
+      ],
       "assumptions": [
         "Each codon position is independent and every one of the A bases is equally likely, so the code space is exactly A^k.",
         "The reading frame is fixed: every codon is exactly k bases long and codons do not overlap.",
@@ -74,6 +82,14 @@
         {"for": "N_{\\mathrm{DNA}}", "latex": "N_{\\mathrm{DNA}} = 4^{n}", "note": "Number of distinct DNA or RNA sequences of length n; 4^n = 2^(2n), i.e. 2 bits per nucleotide."},
         {"for": "N_{\\mathrm{protein}}", "latex": "N_{\\mathrm{protein}} = 20^{n}", "note": "Number of distinct amino acid sequences of length n; 20^n = 2^(4.32n), so protein space grows faster per position than DNA space."},
         {"for": "n", "latex": "n = \\log_{A} N", "note": "Sequence length needed to give a target number of sequences; n = log_2 N is the information content in bits."}
+      ],
+      "derivedFrom": [
+        {"name": "Product rule for independent positions", "latex": "N = A^n", "note": "n independent positions each with A possible values multiply to A^n distinct sequences."},
+        {"name": "Sequence count vs information", "latex": "I = \\log_2 N = n\\,\\log_2 A \\, \\text{bits}", "note": "The information needed to name one sequence is the base-2 logarithm of the sequence-space size."}
+      ],
+      "alternativeForms": [
+        {"for": "length from target space size", "latex": "n = \\frac{\\log_2 N}{\\log_2 A} = \\log_A N", "note": "Sequence length needed for a target number of sequences (change of base)."},
+        {"for": "protein space vs DNA space", "latex": "\\frac{20^n}{4^n} = 5^n", "note": "Protein sequence space grows 5^n times faster than DNA space per added position."}
       ],
       "assumptions": [
         "Each position is independent and can take any of the A values, so the space is exactly A^n.",
@@ -126,6 +142,14 @@
         {"for": "N_{\\mathrm{DNA}}", "latex": "N_{\\mathrm{DNA}} = \\left(\\prod_{i=1}^{L} g_{i}\\right) \\times g_{\\mathrm{stop}}", "note": "The stop codon contributes its own factor: g_stop = 3 for TAA/TAG/TGA, or 1 when the stop codon is prescribed."},
         {"for": "N_{\\mathrm{peptide}}", "latex": "N_{\\mathrm{peptide}} = \\prod_{i=1}^{L} g_{i}", "note": "The count for the residues alone, with the stop codon excluded."},
         {"for": "g_{\\mathrm{stop}}", "latex": "g_{\\mathrm{stop}} = \\frac{N_{\\mathrm{DNA}}}{N_{\\mathrm{peptide}}}", "note": "Recovers the number of stop-codon choices from the two totals, which is a quick check that the stop factor was included."}
+      ],
+      "derivedFrom": [
+        {"name": "Fundamental counting (product) rule", "latex": "N = \\prod_{i=1}^{L} g_i", "note": "Codon choices at different residue positions are independent, so the per-position counts multiply."},
+        {"name": "Degeneracy of the genetic code", "latex": "g_i \\in \\{1,2,3,4,6\\} \\text{ (Met 1, Arg 6, Leu 6, ...)}", "note": "Most amino acids have several codons (degeneracy); Met and Trp have one, Arg and Leu six."}
+      ],
+      "alternativeForms": [
+        {"for": "log-form (additive across positions)", "latex": "\\ln N_{\\mathrm{DNA}} = \\sum_{i=1}^{L} \\ln g_i", "note": "The synonymous count becomes a sum of log codon counts, one term per residue."},
+        {"for": "stop-codon factor", "latex": "g_{\\mathrm{stop}} = 3 \\; (\\text{TAA/TAG/TGA}) \\; \\text{or} \\; 1 \\; (\\text{fixed stop})", "note": "Three stop-codon choices multiply the residue count unless the stop codon is prescribed."}
       ],
       "assumptions": [
         "Each residue is encoded by exactly one codon and the choices at different positions are independent, so the counts multiply.",

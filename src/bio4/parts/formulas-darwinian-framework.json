@@ -27,6 +27,16 @@
         {"for": "p (from allele counts)", "latex": "p = \\frac{2 N_{AA} + N_{Aa}}{2 N}", "note": "Allele frequency obtained by counting gene copies in a sample; the starting point of any H-W calculation."},
         {"for": "expected genotype counts", "latex": "N_{AA} = N p^{2}, \\quad N_{Aa} = 2 N p q, \\quad N_{aa} = N q^{2}", "note": "Expected counts for a Hardy-Weinberg population of size N."}
       ],
+      "derivedFrom": [
+        {"name":"Product rule for independent events","latex":"P(\\text{A and A}) = p\\cdot p = p^{2}","note":"Random mating makes the two gene copies independent draws, so homozygote AA has frequency p^2."},
+        {"name":"Binomial expansion","latex":"(p+q)^{2} = p^{2} + 2pq + q^{2} = 1","note":"Two alleles drawn independently from a gene pool; the three terms exhaust all diploid genotypes."},
+        {"name":"Allele-frequency normalisation","latex":"p + q = 1","note":"A diploid locus with two alleles: the two frequencies sum to one."}
+      ],
+      "alternativeForms": [
+        {"for":"recessive allele frequency","latex":"q = \\sqrt{f(aa)}","note":"Recessive allele frequency implied by the homozygous-recessive frequency in a Hardy-Weinberg population."},
+        {"for":"allele frequency from counts","latex":"p = \\frac{2 N_{AA} + N_{Aa}}{2 N}","note":"Allele frequency obtained by counting gene copies in a sample of N individuals (denominator 2N)."},
+        {"for":"expected genotype counts","latex":"N_{AA} = N p^{2},\\quad N_{Aa} = 2 N p q,\\quad N_{aa} = N q^{2}","note":"Expected counts in a Hardy-Weinberg population of size N."}
+      ],
       "assumptions": [
         "Random mating (panmixia): the two gene copies an individual receives are independent draws from the population.",
         "Very large population, so genetic drift is negligible.",
@@ -79,6 +89,16 @@
         {"for": "Delta p (rare allele)", "latex": "\\Delta p \\approx s p q^{2} \\quad (\\text{recessive}), \\qquad \\Delta p \\approx -s p q^{2} \\quad (\\text{dominant})", "note": "First-order approximation for a rare allele; valid while s q^2 stays far below 1."},
         {"for": "the mean fitness", "latex": "\\bar{w} = p^{2} w_{AA} + 2 p q w_{Aa} + q^{2} w_{aa}", "note": "The weighted mean fitness that appears in the denominators."}
       ],
+      "derivedFrom": [
+        {"name":"Mean-fitness normalisation","latex":"\\bar w = p^{2} w_{AA} + 2 p q w_{Aa} + q^{2} w_{aa}","note":"Selection weights genotypes by fitness; the allele frequency after selection is the fitness-weighted share of surviving gene copies."},
+        {"name":"Allele-frequency change (Delta p = p' - p)","latex":"p' = \\frac{p\\,w_A}{\\bar w},\\quad \\Delta p = p' - p","note":"The favoured allele's frequency after one generation, normalised by mean fitness."},
+        {"name":"Mendelian segregation (recessive sheltering)","latex":"w_{Aa} = 1\\;(\\text{recessive case})","note":"A recessive deleterious allele is hidden in heterozygotes, so Delta p scales with q^2 and is tiny when rare."}
+      ],
+      "alternativeForms": [
+        {"for":"allele frequency after selection (recessive)","latex":"p' = \\frac{p}{1 - s q^{2}}","note":"Frequency of the favoured allele after one generation against a recessive deleterious allele."},
+        {"for":"allele frequency after selection (dominant)","latex":"p' = \\frac{p (1 - s)}{1 - s + s q^{2}}","note":"Frequency of the deleterious dominant allele after one generation."},
+        {"for":"rare-allele approximation","latex":"\\Delta p \\approx \\pm s p q^{2}","note":"First-order form valid while s q^2 stays far below 1; the recessive allele rises, the dominant allele falls."}
+      ],
       "assumptions": [
         "Selection is the only force: no mutation, no migration, no drift (large population), and random mating after selection.",
         "Fitnesses are relative and constant: the favoured genotype has w = 1 and the deleterious one w = 1 - s.",
@@ -128,6 +148,15 @@
         {"for": "the variance-to-mean ratio", "latex": "\\frac{\\mathrm{Var}(N)}{\\langle N \\rangle} = 1", "note": "The constant-variance (Poisson) expectation: the ratio the data are tested against."},
         {"for": "the variance-to-mean ratio (random mutation)", "latex": "\\frac{\\mathrm{Var}(N)}{\\langle N \\rangle} \\approx \\langle N \\rangle", "note": "Under random mutation during growth the ratio itself grows with the mean."},
         {"for": "the variance", "latex": "\\mathrm{Var}(N) \\approx \\langle N \\rangle^{2}", "note": "The spread to expect when mutations occur during growth: one early mutation seeds a whole clone."}
+      ],
+      "derivedFrom": [
+        {"name":"Poisson (counting) statistics","latex":"\\mathrm{Var}(N) = \\langle N \\rangle","note":"Independent rare events with a fixed mean have variance equal to the mean (mutations arising only at plating)."},
+        {"name":"Luria-Delbruck jackpot / clonal amplification","latex":"\\mathrm{Var}(N) \\approx \\langle N \\rangle^{2}","note":"One early mutation seeds a large clone, so the variance grows with the square of the mean."}
+      ],
+      "alternativeForms": [
+        {"for":"variance-to-mean ratio (constant variance)","latex":"\\frac{\\mathrm{Var}(N)}{\\langle N \\rangle} = 1","note":"The Poisson expectation the data are tested against."},
+        {"for":"variance-to-mean ratio (random mutation)","latex":"\\frac{\\mathrm{Var}(N)}{\\langle N \\rangle} \\approx \\langle N \\rangle","note":"Under random mutation during growth the ratio itself grows with the mean."},
+        {"for":"variance","latex":"\\mathrm{Var}(N) \\approx \\langle N \\rangle^{2}","note":"Spread expected when mutations occur during growth and are amplified into clones."}
       ],
       "assumptions": [
         "All cultures start from the same small inoculum, so they are identical before treatment.",

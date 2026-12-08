@@ -24,6 +24,14 @@
         {"for": "attention output at position i", "latex": "\\mathrm{Attention}(Q,K,V)_i=\\sum_{j=1}^{n}\\alpha_{ij}\\,v_j", "note": "The output at one position is a convex combination of the values at all n positions."},
         {"for": "size of the unscaled score", "latex": "\\operatorname{Var}(q_i^{\\top}k_j)=d_k,\\quad \\operatorname{Std}(q_i^{\\top}k_j)=\\sqrt{d_k}", "note": "Why the divisor is sqrt(d_k): unit-variance entries make the score spread grow like sqrt(d_k)."}
       ],
+      "derivedFrom": [
+        {"name": "Dot-product similarity", "latex": "s_{ij} = q_i^\\top k_j = \\sum_a q_{ia} k_{ja}", "note": "How well query i matches key j; large when they align, the basis of the attention mixing weights."},
+        {"name": "Softmax normalisation", "latex": "\\alpha_{ij} = e^{s_{ij}/\\sqrt{d_k}} / \\sum_\\ell e^{s_{i\\ell}/\\sqrt{d_k}}", "note": "Turns raw scores into positive weights that sum to 1 over keys, so the output is a weighted average of values."}
+      ],
+      "alternativeForms": [
+        {"for": "causal (masked) attention", "latex": "s_{ij} = -\\infty\\ \\text{for } j > i,\\quad \\alpha_{ij} = \\mathrm{softmax}_j(s_{ij}/\\sqrt{d_k})", "note": "Future positions are masked out before the softmax so a position only attends to itself and the past (decoder self-attention)."},
+        {"for": "single-head output dimension", "latex": "d_v \\text{ components per position}", "note": "Each value vector has d_v components; the output at a position is a d_v-dimensional weighted combination."}
+      ],
       "assumptions": [
         "Query and key entries have mean 0 and variance 1, so the dot product has variance d_k and the scaling keeps the softmax logits at unit scale.",
         "The softmax runs along the key axis (columns of QK^T), so the weights sum to 1 over keys and the output is a weighted average.",
@@ -78,6 +86,14 @@
         {"for": "\\mathrm{head}_i", "latex": "\\mathrm{head}_i=\\mathrm{softmax}\\!\\left(\\frac{(QW_i^Q)(KW_i^K)^{\\top}}{\\sqrt{d_k}}\\right)(VW_i^V)", "note": "The head written out as scaled dot-product attention on the projected inputs."},
         {"for": "shape of the layer output", "latex": "\\mathrm{MultiHead}(Q,K,V)\\in\\mathbb{R}^{n\\times d_{model}}", "note": "n positions, d_model components each: h heads of d_model/h concatenated and then mixed by W^O."}
       ],
+      "derivedFrom": [
+        {"name": "Scaled dot-product attention (single head)", "latex": "\\mathrm{head}_i = \\mathrm{softmax}((QW_i^Q)(KW_i^K)^\\top/\\sqrt{d_k})(VW_i^V)", "note": "Each head is one independent scaled dot-product attention on its own projected queries, keys and values."},
+        {"name": "Linear projection / change of basis", "latex": "Q' = Q W_i^Q,\\quad K' = K W_i^K,\\quad V' = V W_i^V", "note": "Each head projects the shared inputs into its own d_k-dimensional space before attending."}
+      ],
+      "alternativeForms": [
+        {"for": "concatenation then output projection", "latex": "Z = [\\mathrm{head}_1;\\dots;\\mathrm{head}_h] \\in \\mathbb{R}^{n\\times d_{model}},\\quad \\mathrm{MultiHead} = Z W^O", "note": "The heads are concatenated along the feature axis (not summed), then mixed by the learned W^O."},
+        {"for": "per-head parameter count", "latex": "3\\,d_{model}\\,d_k \\text{ per head}", "note": "Three d_model x d_k projection matrices per head; h heads plus W^O give the layer's total parameters."}
+      ],
       "assumptions": [
         "d_model is divisible by h, so d_k = d_model/h is an integer and the concatenated heads have exactly d_model columns.",
         "Every head sees the same sequence; only its projection matrices differ, so the heads can learn different mixing patterns.",
@@ -126,6 +142,14 @@
         {"for": "the divisor of sinusoid pair i", "latex": "\\omega_i = 10000^{\\,2i/d_{model}}", "note": "The reciprocal period of pair i, so PE(pos,2i) = sin(pos/omega_i); it grows geometrically with i."},
         {"for": "period of pair i in positions", "latex": "T_i = 2\\pi\\cdot 10000^{\\,2i/d_{model}}", "note": "How many positions one full cycle of pair i takes, so the model can read absolute and relative offsets."},
         {"for": "the input entering the encoder", "latex": "x_{pos}=\\mathrm{Embed}(token_{pos})+\\mathrm{PE}(pos)", "note": "Embedding plus positional vector, element-wise, is what the first encoder layer sees."}
+      ],
+      "derivedFrom": [
+        {"name": "Sinusoid / harmonic oscillator", "latex": "f_i(pos) = \\sin(pos/\\omega_i),\\quad \\cos(pos/\\omega_i)", "note": "Sines and cosines at geometrically spaced frequencies give each position a unique, smooth signature."},
+        {"name": "Element-wise vector addition", "latex": "x_{pos} = \\mathrm{Embed}(token_{pos}) + \\mathrm{PE}(pos)", "note": "The positional vector is added (not concatenated) to the token embedding, so both have d_model components."}
+      ],
+      "alternativeForms": [
+        {"for": "relative position encoding", "latex": "PE(pos + \\delta) - PE(pos) \\text{ is a linear function of } PE(pos)", "note": "A fixed offset \\delta shifts each sinusoid by a constant phase; relative offsets are recoverable from absolute encodings."},
+        {"for": "wavelength of pair i", "latex": "\\lambda_i = 2\\pi\\,10000^{2i/d_{model}}\\ \\text{positions}", "note": "One full cycle of pair i spans \\lambda_i positions; low i changes quickly between neighbours, high i barely changes."}
       ],
       "assumptions": [
         "The positional vector is added element-wise to the token embedding, so both have exactly d_model components.",

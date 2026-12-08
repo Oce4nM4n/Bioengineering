@@ -25,6 +25,16 @@
         {"for": "\\hat{\\beta}", "latex": "\\hat{\\beta} = Z \\cdot \\mathrm{SE}(\\hat{\\beta})", "note": "recovers the effect size when you know the Z and the standard error"},
         {"for": "Z", "latex": "|Z| = \\Phi^{-1}\\left(1 - \\frac{P}{2}\\right)", "note": "turns a reported p-value back into the Z that produced it"}
       ],
+      "derivedFrom": [
+        {"name":"Wald (Z) test statistic","latex":"Z = \\hat{\\beta}/\\mathrm{SE}(\\hat{\\beta})","note":"How many standard errors the estimated effect lies from zero; the normal-theory test of no effect."},
+        {"name":"Two-sided normal tail","latex":"P = 2\\,\\Phi(-|Z|)","note":"Probability under the standard normal of a result at least as extreme in either direction."},
+        {"name":"Null hypothesis of no association","latex":"H_0:\\,\\beta = 0","note":"The SNP truly has no effect; the p-value is P(data | H0), not P(H0 | data)."}
+      ],
+      "alternativeForms": [
+        {"for":"effect size from Z","latex":"\\hat{\\beta} = Z\\,\\mathrm{SE}(\\hat{\\beta})","note":"Recovers the estimated effect from Z and its standard error."},
+        {"for":"Z from p-value","latex":"|Z| = \\Phi^{-1}\\left(1 - P/2\\right)","note":"Turns a reported p-value back into the Z that produced it."},
+        {"for":"Manhattan height","latex":"H = -\\log_{10} P","note":"Plot height used on a Manhattan plot; height 7.3 is about the genome-wide line."}
+      ],
       "assumptions": [
         "Cases and controls are independent samples from the same population, and the SNP is not simply a marker of population structure.",
         "The effect estimate is approximately normally distributed, so the normal Z is a good stand-in for the t statistic.",
@@ -72,6 +82,16 @@
         {"for": "H", "latex": "H_{\\mathrm{thr}} = -\\log_{10}\\left(\\frac{\\alpha}{m}\\right)", "note": "the height at which the genome-wide significance line sits"},
         {"for": "m", "latex": "m = \\frac{\\alpha}{P_{\\mathrm{thr}}}", "note": "how many independent tests a given threshold allows"}
       ],
+      "derivedFrom": [
+        {"name":"Log-transformed p-value axis","latex":"H = -\\log_{10} P","note":"Manhattan height; each unit of height is a tenfold smaller p-value."},
+        {"name":"Bonferroni family-wise correction","latex":"P_{\\mathrm{thr}} = \\alpha/m","note":"Divide the desired genome-wide error rate by the number of independent tests to control false positives."},
+        {"name":"Expected false positives","latex":"E[\\text{false positives}] = \\alpha\\;(\\text{or } P_{\\mathrm{thr}}\\,m\\text{ at the threshold})","note":"At a per-test threshold of 10^-4 with 10^6 SNPs, expect about 100 false positives."}
+      ],
+      "alternativeForms": [
+        {"for":"p-value from height","latex":"P = 10^{-H}","note":"Reads the p-value off a peak's Manhattan-plot height."},
+        {"for":"threshold height","latex":"H_{\\mathrm{thr}} = -\\log_{10}(\\alpha/m)","note":"Height at which the genome-wide significance line sits."},
+        {"for":"number of tests","latex":"m = \\alpha/P_{\\mathrm{thr}}","note":"Independent tests allowed by a given threshold at error rate alpha."}
+      ],
       "assumptions": [
         "The m tests are independent; SNPs are linked by linkage disequilibrium, so the true number of independent tests is below the SNP count and Bonferroni is conservative.",
         "The null hypothesis of no association is true for nearly every SNP tested.",
@@ -115,6 +135,16 @@
         {"for": "V_G", "latex": "V_G = h^2 \\cdot V_P", "note": "the genetic variance implied by a measured heritability"},
         {"for": "V_E", "latex": "V_E = V_P - V_G = V_P(1 - h^2)", "note": "the environmental variance left once h² is known"},
         {"for": "h^2", "latex": "h^2 = 1 - \\frac{V_E}{V_P}", "note": "form to use when the slide gives environmental and total variance"}
+      ],
+      "derivedFrom": [
+        {"name":"Variance decomposition","latex":"V_P = V_G + V_E","note":"Phenotypic variance splits into genetic and environmental parts (assuming no gene-environment covariance)."},
+        {"name":"Heritability definition","latex":"h^2 = V_G/V_P","note":"Fraction of phenotypic variance attributable to genetic differences (broad-sense: additive + dominance + epistasis)."},
+        {"name":"Missing-heritability gap","latex":"h^2_{\\mathrm{missing}} = h^2 - h^2_{\\mathrm{GWAS}}","note":"Heritability not captured by genome-wide significant hits (rare variants, structural variants, tiny effects)."}
+      ],
+      "alternativeForms": [
+        {"for":"genetic variance","latex":"V_G = h^2 V_P","note":"Genetic variance implied by a measured heritability."},
+        {"for":"environmental variance","latex":"V_E = V_P - V_G = V_P(1 - h^2)","note":"Environmental variance once h^2 is known."},
+        {"for":"heritability from variances","latex":"h^2 = 1 - V_E/V_P","note":"Form to use when environmental and total variance are given."}
       ],
       "assumptions": [
         "Variance splits cleanly into genetic and environmental parts, V_P = V_G + V_E, so gene-environment covariance is not counted.",

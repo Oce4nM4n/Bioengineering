@@ -17,6 +17,8 @@ Generated from live command output (2026-12-08). Re-run to refresh.
 
 None. Every command in the `npm run check` suite exited successfully.
 
+6 of 6 commands exited successfully.
+
 ## Scope note
 
 This file covers the whole site (all six modules). The unit-test suite (`npm test`) passes in full (161/161).

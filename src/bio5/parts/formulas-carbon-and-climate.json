@@ -29,6 +29,14 @@
         {"for": "\\mathrm{pH}", "latex": "\\mathrm{pH} = -\\log_{10}\\left[\\mathrm{H}^{+}\\right]", "note": "Recovers the pH from a measured concentration."},
         {"for": "c_{2}", "latex": "c_{2} = \\left(\\frac{4.52}{0.717}\\right)c_{1} \\approx 6.3\\,c_{1}", "note": "The slide's calibration: a 0.4-unit pH fall needs about 6.3x more free Ca2+."}
       ],
+      "derivedFrom": [
+        {"name":"pH definition","latex":"\\mathrm{pH} = -\\log_{10}[\\mathrm{H^+}] \\Leftrightarrow [\\mathrm{H^+}] = 10^{-\\mathrm{pH}}","note":"A pH fall of 1 unit means a tenfold rise in hydrogen-ion concentration."},
+        {"name":"Carbonate speciation / solubility balance","latex":"K_{sp} = [\\mathrm{Ca^{2+}}][\\mathrm{CO_3^{2-}}] \\text{ with } \\mathrm{CO_3^{2-}} + \\mathrm{H^+} \\rightleftharpoons \\mathrm{HCO_3^-}","note":"As pH falls, carbonate is protonated to bicarbonate, so more free Ca2+ is needed to keep CaCO3 from dissolving (harder calcification)."}
+      ],
+      "alternativeForms": [
+        {"for":"final hydrogen-ion concentration","latex":"[\\mathrm{H^+}]_2 = [\\mathrm{H^+}]_1\\, 10^{(\\mathrm{pH}_1 - \\mathrm{pH}_2)}","note":"[H+] at the later state from the initial concentration and the pH change."},
+        {"for":"pH change from the H+ factor","latex":"\\mathrm{pH}_1 - \\mathrm{pH}_2 = \\log_{10}([\\mathrm{H^+}]_2/[\\mathrm{H^+}]_1)","note":"The pH drop implied by a measured rise in hydrogen-ion concentration."}
+      ],
       "assumptions": [
         "pH is -log10[H+] and activities are approximated by concentrations (ionic strength neglected).",
         "The 0.717 µM and 4.52 µM values are FREE calcium, not total seawater calcium (about 10 mM).",
@@ -78,6 +86,14 @@
         {"for": "\\mathrm{pH}", "latex": "\\mathrm{pH} = pK_a + \\log_{10}\\left(\\frac{[\\mathrm{CH_2{=}CHCOO}^{-}]}{[\\mathrm{CH_2{=}CHCOOH}]}\\right)", "note": "Henderson-Hasselbalch form: gives the pH at which the two forms are equally abundant (pH = pKa)."},
         {"for": "pK_a", "latex": "pK_a = \\mathrm{pH} - \\log_{10}\\left(\\frac{[\\mathrm{CH_2{=}CHCOO}^{-}]}{[\\mathrm{CH_2{=}CHCOOH}]}\\right)", "note": "Reads the acid strength from a measured ratio."},
         {"for": "\\mathrm{DMS}", "latex": "n_{\\mathrm{DMS}} = n_{\\mathrm{DMSP\\ cleaved}}", "note": "One mole of DMSP cleaved by the lyase gives one mole of DMS."}
+      ],
+      "derivedFrom": [
+        {"name":"Brønsted–Lowry acid dissociation","latex":"\\mathrm{HA} \\rightleftharpoons \\mathrm{H^+} + \\mathrm{A^-} \\qquad K_a = \\frac{[\\mathrm{H^+}][\\mathrm{A^-}]}{[\\mathrm{HA}]}","note":"Acrylic acid donates a proton to become acrylate; the equilibrium is set by Ka (or pKa = -log10 Ka)."},
+        {"name":"Henderson–Hasselbalch equation","latex":"\\mathrm{pH} = pK_a + \\log_{10}([\\mathrm{A^-}]/[\\mathrm{HA}])","note":"Relates pH, pKa and the protonated/deprotonated ratio for any weak acid/base pair."}
+      ],
+      "alternativeForms": [
+        {"for":"fraction deprotonated (acrylate)","latex":"f_{\\mathrm{A^-}} = \\frac{[\\mathrm{A^-}]}{[\\mathrm{A^-}]+[\\mathrm{HA}]} = \\frac{1}{1 + 10^{(pK_a - \\mathrm{pH})}}","note":"Share of the total acrylic acid present as acrylate at a given pH."},
+        {"for":"acid-over-base ratio","latex":"[\\mathrm{HA}]/[\\mathrm{A^-}] = 10^{(pK_a - \\mathrm{pH})}","note":"Useful when pH is below pKa; at ocean pH (≫ pKa) this ratio is tiny."}
       ],
       "assumptions": [
         "The pKa 4.4 belongs to the acrylic acid / acrylate pair produced by the lyase, not to DMSP itself.",
@@ -129,6 +145,14 @@
         {"for": "n_{\\mathrm{H_2}}", "latex": "n_{\\mathrm{H_2}} = 4\\,n_{\\mathrm{CO_2}}", "note": "Hydrogen demand of the reactor: 4 mol H2 per mol CO2 converted."},
         {"for": "\\mathrm{H_2O}", "latex": "2\\,\\mathrm{H_2O} \\longrightarrow 2\\,\\mathrm{H_2} + \\mathrm{O_2}", "note": "The electrolysis half that supplies the H2 and the O2 by-product."},
         {"for": "n_{e^-}", "latex": "n_{e^-} = 8\\,n_{\\mathrm{CO_2}} = 2\\,n_{\\mathrm{H_2}}", "note": "Electron balance: carbon goes +4 to -4, so 8 electrons per CO2, matching 2 per H2."}
+      ],
+      "derivedFrom": [
+        {"name":"Redox electron balance","latex":"\\mathrm{C}: +4 \\rightarrow -4\\ (8\\ e^-)\\qquad \\mathrm{H}: 0 \\rightarrow +1\\ (2\\ e^-\\text{ per H2})","note":"Carbon is reduced from +4 in CO2 to -4 in CH4 (8 electrons); each H2 donates 2 electrons, so 4 H2 per CO2."},
+        {"name":"Coupled half-reactions (electrolysis + methanogenesis)","latex":"2\\mathrm{H_2O} \\rightarrow 2\\mathrm{H_2} + \\mathrm{O_2} \\quad\\text{and}\\quad \\mathrm{CO_2} + 4\\mathrm{H_2} \\rightarrow \\mathrm{CH_4} + 2\\mathrm{H_2O}","note":"The net plant reaction adds the electrolyser to the methaniser: CO2 + 2 H2O -> CH4 + 2 O2."}
+      ],
+      "alternativeForms": [
+        {"for":"methane from hydrogen","latex":"n(\\mathrm{CH_4}) = n(\\mathrm{H_2})/4","note":"One mole of CH4 per four moles of H2 consumed by the methanogens."},
+        {"for":"net plant water consumption","latex":"n(\\mathrm{H_2O})_{\\text{net}} = 2\\, n(\\mathrm{CO_2})","note":"Net reaction CO2 + 2 H2O -> CH4 + 2 O2 consumes two moles of water per mole of CO2."}
       ],
       "assumptions": [
         "CO2 conversion is complete (100 %) and the stoichiometry is the only thing that fixes the mole ratios.",

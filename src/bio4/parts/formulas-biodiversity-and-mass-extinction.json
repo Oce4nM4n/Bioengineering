@@ -19,6 +19,15 @@
         {"for": "\\lambda", "latex": "\\lambda = \\frac{P}{B_{\\mathrm{standing}}}", "note": "Turnover rate from productivity and standing stock."},
         {"for": "\\tau = 1/\\lambda", "latex": "\\tau = \\frac{1}{\\lambda} = \\frac{B_{\\mathrm{standing}}}{P}", "note": "Mean turnover time in years."}
       ],
+      "derivedFrom": [
+        {"name":"Steady-state mass balance","latex":"\\frac{dB}{dt} = P - \\lambda B = 0","note":"Standing stock changes by production minus losses; at steady state production balances turnover losses (P = \\lambda B)."},
+        {"name":"Exponential turnover / first-order loss","latex":"B(t) = B_0 e^{-\\lambda t},\\quad \\tau = 1/\\lambda","note":"Turnover replaces a fraction \\lambda of the stock per year; 1/\\lambda is the mean residence (turnover) time."}
+      ],
+      "alternativeForms": [
+        {"for":"productivity","latex":"P = B_{\\mathrm{standing}}\\lambda","note":"Production needed to maintain a standing stock at turnover rate \\lambda."},
+        {"for":"turnover rate","latex":"\\lambda = P/B_{\\mathrm{standing}}","note":"Fraction of the standing stock replaced per year."},
+        {"for":"turnover time","latex":"\\tau = 1/\\lambda = B_{\\mathrm{standing}}/P","note":"Mean lifetime of a carbon atom in the standing stock."}
+      ],
       "assumptions": [
         "Steady state: production balances losses, so P and λ are constant over the averaging period.",
         "All gains and losses are captured by P and λ; nothing is imported or exported.",
@@ -57,6 +66,15 @@
         {"for": "\\Delta t", "latex": "\\Delta t = \\frac{L_{\\mathrm{bg}}}{100\\%\\cdot r_{\\mathrm{bg}}}", "note": "Years at the background rate needed for a given loss."},
         {"for": "F", "latex": "F = \\frac{L_{\\mathrm{obs}}}{L_{\\mathrm{bg}}}", "note": "Excess factor: observed loss over background expectation."}
       ],
+      "derivedFrom": [
+        {"name":"First-order (exponential) loss approximation","latex":"L \\approx r\\,\\Delta t","note":"For small loss fractions, cumulative loss is rate times time; the exact exponential 1 - e^{-r\\Delta t} is approximately r\\Delta t."},
+        {"name":"Percentage conversion","latex":"\\text{percent} = \\text{fraction} \\times 100\\%","note":"Converts the fractional loss into a percentage of the species pool."}
+      ],
+      "alternativeForms": [
+        {"for":"observed extinction rate","latex":"r_{\\mathrm{obs}} = \\frac{L_{\\mathrm{obs}}}{100\\%\\,\\Delta t}","note":"Rate implied by an observed cumulative percentage loss over a time window."},
+        {"for":"excess factor (times background)","latex":"F = \\frac{L_{\\mathrm{obs}}}{L_{\\mathrm{bg}}} = \\frac{r_{\\mathrm{obs}}}{r_{\\mathrm{bg}}}","note":"How many times above background the observed loss is."},
+        {"for":"time at background rate","latex":"\\Delta t = \\frac{L_{\\mathrm{bg}}}{100\\%\\,r_{\\mathrm{bg}}}","note":"Years the background rate needs to produce a given cumulative loss."}
+      ],
       "assumptions": [
         "The IUCN-evaluated pool is representative, so its percentage lost stands for the percentage lost overall.",
         "The background rate is constant over the interval and contains no human-driven losses.",
@@ -91,6 +109,14 @@
       "rearrangements": [
         {"for": "N_{\\mathrm{domestic}}", "latex": "N_{\\mathrm{domestic}} = N_{\\mathrm{net}} - N_{\\mathrm{leakage}}", "note": "Local gain needed to offset a given leakage."},
         {"for": "N_{\\mathrm{leakage}}", "latex": "N_{\\mathrm{leakage}} = N_{\\mathrm{net}} - N_{\\mathrm{domestic}}", "note": "Leakage implied by a stated net result and local gain."}
+      ],
+      "derivedFrom": [
+        {"name":"Additive net-effect accounting","latex":"N_{\\mathrm{net}} = N_{\\mathrm{domestic}} + N_{\\mathrm{leakage}}","note":"Net effect equals local gain plus (negative) leakage; all quantities measured in the same units (vertebrate extinctions avoided per 1000 km²)."},
+        {"name":"Absolute-value sign convention","latex":"N_{\\mathrm{leakage}} = -|N_{\\mathrm{leakage}}|","note":"Leakage is a loss, so it enters the sum with a negative sign."}
+      ],
+      "alternativeForms": [
+        {"for":"domestic gain","latex":"N_{\\mathrm{domestic}} = N_{\\mathrm{net}} - N_{\\mathrm{leakage}}","note":"Local gain needed to offset a stated leakage."},
+        {"for":"leakage","latex":"N_{\\mathrm{leakage}} = N_{\\mathrm{net}} - N_{\\mathrm{domestic}}","note":"Leakage implied by a stated net result and local gain."}
       ],
       "assumptions": [
         "Both bars refer to the same 1000 km² restored, time horizon and metric.",

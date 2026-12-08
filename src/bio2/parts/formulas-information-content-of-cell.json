@@ -28,6 +28,14 @@
         {"for": "I_{\\mathrm{bytes}} (genome case)", "latex": "I_{\\mathrm{bytes}} = \\frac{N_{\\mathrm{bp}}}{4}", "note": "Genome form: 2 bits per bp = 0.25 byte per bp (4.6 Mbp → 1.15 MB)."},
         {"for": "C_{\\max}", "latex": "b_{\\mathrm{copy}} = \\left\\lceil \\log_2 C_{\\max} \\right\\rceil, \\quad C_{\\max} \\leq 2^{b_{\\mathrm{copy}}}", "note": "Copy-number field: bits needed and the largest value it holds (19 bits → 524 288 copies)."}
       ],
+      "derivedFrom": [
+        {"name": "Information content of one sequence", "latex": "\\ell \\, \\log_2 q \\, \\text{bits}", "note": "A sequence of \\ell symbols from a q-ary alphabet needs \\log_2(q^\\ell) = \\ell\\log_2 q bits to name."},
+        {"name": "Binary field width for a count", "latex": "b = \\lceil \\log_2 C_{\\max} \\rceil", "note": "Naming one of C_max possible copy numbers requires \\lceil \\log_2 C_{\\max} \\rceil bits; summed over all species and converted to bytes."}
+      ],
+      "alternativeForms": [
+        {"for": "bits per species", "latex": "b_{\\mathrm{species}} = \\ell \\, \\log_2 q + \\lceil \\log_2 C_{\\max} \\rceil", "note": "Bits needed to describe one species: its sequence plus its copy-number field."},
+        {"for": "copy field from copy number", "latex": "C_{\\max} \\leq 2^{b_{\\mathrm{copy}}} \\; \\text{e.g.} \\; 300\\,000 \\leq 2^{19}", "note": "Largest copy number a b-bit field can hold; 300,000 needs 19 bits since 2^18 < 300,000 ≤ 2^19."}
+      ],
       "assumptions": [
         "A lower bound: only sequence, species identity and copy number are encoded — no annotation, regulation, folding or spatial organisation.",
         "All species in a layer are different (the exercise allows this for the transcriptome because copy numbers are low).",
@@ -90,6 +98,15 @@
         {"for": "d_{\\mathrm{nucleus}}", "latex": "d_{\\mathrm{nucleus}} = d_{\\mathrm{cell}}\\left(\\frac{\\rho_V}{\\rho_V^{\\mathrm{packed}}}\\right)^{1/3}", "note": "Invert the packing factor: the nucleus must be (ρ_cell/ρ_nuc)^(1/3) of the cell diameter."},
         {"for": "m_{\\mathrm{DNA}}", "latex": "m_{\\mathrm{DNA}} = \\frac{I_{\\mathrm{bits}}}{\\rho_m}", "note": "DNA mass holding a given number of bits at a given bits-per-gram density."}
       ],
+      "derivedFrom": [
+        {"name": "Definition of density", "latex": "\\rho = \\frac{\\text{information amount}}{\\text{volume}}", "note": "Data density is bytes (or bits) divided by the volume in which the information is held."},
+        {"name": "Sphere volume and conserved amount", "latex": "V = \\frac{\\pi}{6} d^3 \\quad \\Rightarrow \\quad \\frac{\\rho_{\\mathrm{packed}}}{\\rho_V} = \\left(\\frac{d_{\\mathrm{cell}}}{d_{\\mathrm{nucleus}}}\\right)^3", "note": "The same genome in a smaller spherical volume raises density by the cube of the diameter ratio."},
+        {"name": "Storage density per mass", "latex": "\\rho_m = \\frac{I_{\\mathrm{bits}}}{m_{\\mathrm{DNA}}}", "note": "Stored bits per gram of DNA — the DNA-as-data-storage axis."}
+      ],
+      "alternativeForms": [
+        {"for": "packing factor (numeric)", "latex": "F = \\left(\\frac{50}{10}\\right)^3 = 125", "note": "125-fold density gain when a 50 µm cell's DNA is packed into a 10 µm nucleus."},
+        {"for": "bits per gram of DNA", "latex": "\\rho_m \\approx 10^{21} \\, \\text{bits/g} \\; (\\text{DNA})", "note": "DNA storage density per mass exceeds conventional media by about 10^12."}
+      ],
       "assumptions": [
         "The DNA is spread evenly through the volume; only packing into the nucleus changes the density.",
         "The cell and the nucleus are spheres, V = πd³/6.",
@@ -141,6 +158,14 @@
         {"for": "N", "latex": "N = c\\,N_A V", "note": "Molecule count from a concentration and a volume — the inverse of the main form."},
         {"for": "V", "latex": "V = \\frac{N}{c\\,N_A}", "note": "Volume needed to hold N molecules at concentration c."},
         {"for": "c (in mM and µM)", "latex": "c\\,[\\mathrm{mM}] = \\frac{N}{N_A V} \\times 10^{3}", "note": "The units the metabolome answers want: 1.66×10^-3 mol/L = 1.66 mM."}
+      ],
+      "derivedFrom": [
+        {"name": "Mole from molecule count", "latex": "n = \\frac{N}{N_A}", "note": "Avogadro's constant converts a counted number of molecules into moles."},
+        {"name": "Molarity definition", "latex": "c = \\frac{n}{V} = \\frac{N}{N_A\\,V}", "note": "Molarity is moles per litre; substituting n = N/N_A gives molecules per cell to mol/L."}
+      ],
+      "alternativeForms": [
+        {"for": "molecules in a 1 µm³ cell at 1 mM", "latex": "N = c\\,N_A\\,V \\approx 10^{-3}\\,(6.022\\times 10^{23})\\,(10^{-15}) \\approx 6\\times 10^5", "note": "A 1 mM molecule in a 1 µm³ E. coli cell corresponds to roughly 6×10^5 molecules."},
+        {"for": "millimolar form", "latex": "c\\,[\\mathrm{mM}] = \\frac{N}{N_A\\,V}\\times 10^3", "note": "Conversion from mol/L to mM (multiply by 1000)."}
       ],
       "assumptions": [
         "The cell volume is known (1 µm³ = 10^-15 L for E. coli).",

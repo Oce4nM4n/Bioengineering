@@ -26,6 +26,16 @@
         {"for": "\\Delta p", "latex": "\\Delta p = (2t - 1)\\,p(1-p)", "note": "Gives the per-generation gain directly from a measured transmission rate t."},
         {"for": "p", "latex": "p = \\frac{1 \\pm \\sqrt{1 - 4\\Delta p / c}}{2}", "note": "Recovers the starting frequency from a measured one-generation gain; the two roots are symmetric about 0.5, so pick the branch matching the direction of change."}
       ],
+      "derivedFrom": [
+        {"name":"Mendelian segregation baseline","latex":"t = \\frac{1}{2} \\;(\\text{without conversion})","note":"An ordinary allele reaches half of a heterozygote's offspring; the drive adds conversion on top of this 0.5 baseline."},
+        {"name":"Homology-directed repair conversion","latex":"t = \\frac{1}{2}(1 + c) = \\frac{1}{2} + \\frac{c}{2}","note":"Half the offspring inherit the drive by segregation; of the other half, fraction c is converted, adding c/2."},
+        {"name":"Selection-style frequency change","latex":"\\Delta p \\approx s_{\\mathrm{eff}}\\,p(1-p) \\text{ with } s_{\\mathrm{eff}} = c","note":"Drive gain has the same p(1-p) form as selection against a deleterious allele, with conversion efficiency playing the role of a selection coefficient."}
+      ],
+      "alternativeForms": [
+        {"for":"conversion efficiency","latex":"c = 2t - 1","note":"Conversion efficiency implied by a measured transmission rate t."},
+        {"for":"frequency gain from transmission","latex":"\\Delta p = (2t - 1)\\,p(1-p)","note":"Per-generation gain computed directly from a measured transmission rate t."},
+        {"for":"starting frequency from gain","latex":"p = \\frac{1 \\pm \\sqrt{1 - 4\\Delta p/c}}{2}","note":"Recovers p from a measured one-generation gain; pick the branch matching the direction of change."}
+      ],
       "assumptions": [
         "Random mating in a large population, so drift and non-random mating are negligible.",
         "No fitness cost of the drive allele and no resistance allele (the theory caption's stated conditions).",
@@ -80,6 +90,15 @@
         {"for": "n", "latex": "n = \\frac{1}{c}\\ln\\left(\\frac{p^*(1-p_0)}{p_0(1-p^*)}\\right)", "note": "Generations needed to reach a target drive frequency p* (e.g. 0.9) from the release frequency p_0."},
         {"for": "c", "latex": "c = \\frac{1}{n}\\ln\\left(\\frac{p^*(1-p_0)}{p_0(1-p^*)}\\right)", "note": "Conversion efficiency implied by an observed sweep that reached p* after n generations."},
         {"for": "p_0", "latex": "p_0 = \\frac{p^*}{e^{cn}(1-p^*) + p^*}", "note": "Release frequency implied by an observed time n to reach p*, the reverse of the n-form."}
+      ],
+      "derivedFrom": [
+        {"name":"Logistic equation (continuous)","latex":"\\frac{dp}{dn} = c\\,p(1-p)","note":"Same form as population growth limited by carrying capacity 1; here the carrying capacity is fixation at p = 1."},
+        {"name":"Discrete per-generation recursion","latex":"p_{n+1} = p_n + c\\,p_n(1-p_n)","note":"The stepped form the closed-form solution approximates; the continuous version slightly overestimates the speed."}
+      ],
+      "alternativeForms": [
+        {"for":"generations to target frequency","latex":"n = \\frac{1}{c}\\ln\\left(\\frac{p^*(1-p_0)}{p_0(1-p^*)}\\right)","note":"Generations needed to reach a target drive frequency p* from the release frequency p_0."},
+        {"for":"conversion efficiency from sweep","latex":"c = \\frac{1}{n}\\ln\\left(\\frac{p^*(1-p_0)}{p_0(1-p^*)}\\right)","note":"Conversion efficiency implied by an observed sweep that reached p* after n generations."},
+        {"for":"release frequency","latex":"p_0 = \\frac{p^*}{e^{cn}(1-p^*) + p^*}","note":"Release frequency implied by an observed time n to reach p*."}
       ],
       "assumptions": [
         "The per-generation gain p_{n+1} = p_n + c p_n (1 - p_n) is treated as a continuous rate; this slightly overestimates the speed because the real frequency steps once per generation.",

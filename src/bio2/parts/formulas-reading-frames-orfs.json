@@ -24,6 +24,15 @@
 {"for": "L_{\\text{genome}}", "latex": "L_{\\text{genome}} = \\frac{E}{2\\,P(n)}", "note": "Genome length needed for E chance ORFs; set E = 1 for the smallest genome likely to hold one."},
 {"for": "n_{\\min}", "latex": "n_{\\min} = 1 + \\frac{\\ln\\left(\\frac{1}{2\\,L_{\\text{genome}}} \\cdot 64^{2}/3\\right)}{\\ln\\left(61/64\\right)}", "note": "Shortest ORF unlikely (E < 1) to occur by chance in a genome of that size."}
 ],
+      "derivedFrom": [
+        {"name": "Multiplication rule for independent events", "latex": "P = P(\\text{start})\\,P(\\text{non-stop})^{n-1}\\,P(\\text{stop})", "note": "ATG start, n-1 internal non-stop codons and a terminal stop are independent codon draws."},
+        {"name": "Genetic-code combinatorics", "latex": "4^3 = 64 \\; \\text{codons}; \\quad 3 \\; \\text{stops}; \\quad 1 \\; \\text{start (ATG)}", "note": "Three positions over four bases give 64 codons; TAA/TAG/TGA stop and ATG alone starts translation."},
+        {"name": "Linearity of expectation over both strands", "latex": "E = 2\\,L_{\\text{genome}}\\,P(n)", "note": "Expected count equals candidate starts (2L) times per-position probability; both strands are searched."}
+      ],
+      "alternativeForms": [
+        {"for": "genome length for one expected ORF", "latex": "L_{\\text{genome}} = \\frac{1}{2\\,P(n)}", "note": "Set E = 1: the smallest genome likely to contain one chance ORF of length n."},
+        {"for": "stop-free internal stretch", "latex": "P(\\text{no stop in } n \\text{ codons}) = \\left(\\frac{61}{64}\\right)^n", "note": "The middle factor alone: chance that n consecutive codons avoid a stop."}
+      ],
 "assumptions": [
 "Bases drawn independently and uniformly from A, T, G, C, so all 64 codons are equally likely.",
 "Standard code: 64 codons, 3 stops (TAA, TAG, TGA), one start (ATG); introns ignored, so an ORF is a contiguous stretch.",
@@ -69,6 +78,14 @@
 {"for": "i", "latex": "i = j - 3n", "note": "Where the ATG must start if the ORF encodes n amino acids and ends with a stop beginning at j."},
 {"for": "N_{\\text{frames}}", "latex": "N_{\\text{frames}} = 3", "note": "Frames in a single strand or an mRNA; the second factor of 2 comes from the reverse complement of the other strand."}
 ],
+      "derivedFrom": [
+        {"name": "Codon length is three nucleotides", "latex": "3 \\, \\text{nt per codon} \\; (j - i \\text{ must be divisible by } 3)", "note": "Three nucleotides per codon converts codon counts into nucleotide lengths; in-frame start/stop differ by a multiple of 3."},
+        {"name": "Six-frame translation of dsDNA", "latex": "N_{\\text{frames}} = 3 \\, \\text{offsets} \\times 2 \\, \\text{strands} = 6", "note": "Three reading frames per strand (offsets 0, 1, 2) and two strands give six frames to search."}
+      ],
+      "alternativeForms": [
+        {"for": "nucleotides per amino acid", "latex": "L_{\\text{ORF}} = 3\\,(n + 1) \\, \\text{nt}", "note": "An ORF encoding n aa spans 3(n+1) nucleotides including the in-frame stop codon."},
+        {"for": "frames on one strand", "latex": "N_{\\text{frames}} = 3 \\; \\text{per strand} \\; (\\times 2 \\text{ for the reverse complement})", "note": "A single strand or mRNA has three frames; double-stranded DNA doubles this to six."}
+      ],
 "assumptions": [
 "Start and stop codon lie in the same reading frame, so their positions differ by a multiple of 3.",
 "No introns (the exercise sheet says to ignore them), so the ORF is contiguous DNA; the strand is read 5'->3' as printed, reverse complement for the other strand.",

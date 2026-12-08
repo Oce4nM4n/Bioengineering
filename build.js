@@ -512,6 +512,14 @@ function renderFormulaCard(f, mod, inline) {
   const recognise = (f.recognise || f.recognize || []).map((a) => `<li>${renderMath(a)}</li>`).join('');
   const mistakes = (f.commonMistakes || []).map((a) => `<li>${renderMath(a)}</li>`).join('');
 
+  const derivedFrom = (f.derivedFrom || []).map((d) =>
+    `<li>${d.name ? `<strong>${esc(d.name)}</strong> — ` : ''}${renderMathField(d.latex || '', false)}${d.note ? ` — ${renderMath(d.note)}` : ''}${d.id ? ` <a href="#${esc(d.id)}" class="xsmall link">(formula: ${esc(d.id)})</a>` : ''}</li>`
+  ).join('');
+
+  const alternativeForms = (f.alternativeForms || []).map((a) =>
+    `<li>${a.for ? `<strong>For ${renderMathField(a.for, false)}:</strong> ` : ''}${renderMathField(a.latex || a.expression || '', false)}${a.note ? ` — ${renderMath(a.note)}` : ''}</li>`
+  ).join('');
+
   const links = [];
   (f.calculatorIds || []).forEach((id) => {
     if (findCalc(id)) links.push(`<a href="calculators.html#${esc(id)}">Calculator: ${esc(findCalc(id).name)}</a>`);
@@ -537,6 +545,8 @@ function renderFormulaCard(f, mod, inline) {
   ${f.whenToUse ? `<div class="formula-section-title">When to use it</div><p class="small">${renderMath(f.whenToUse)}</p>` : ''}
   ${recognise ? `<div class="formula-section-title">How to recognise it</div><ul>${recognise}</ul>` : ''}
   ${rearr ? `<div class="formula-section-title">Rearrangements</div><ul class="rearrangements">${rearr}</ul>` : ''}
+  ${derivedFrom ? `<div class="formula-section-title">Derived from (parent formulae)</div><ul>${derivedFrom}</ul>` : ''}
+  ${alternativeForms ? `<div class="formula-section-title">Alternative forms</div><ul class="rearrangements">${alternativeForms}</ul>` : ''}
   ${assumptions ? `<div class="formula-section-title">Assumptions & limits</div><ul>${assumptions}</ul>` : ''}
   ${we ? `<div class="formula-section-title">Worked example</div>
     <p class="small"><strong>${renderMath(we.question)}</strong></p>

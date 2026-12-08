@@ -30,6 +30,14 @@
         {"for": "MAE (alternative loss)", "latex": "\\mathrm{MAE} = \\frac{1}{N}\\sum_{i=1}^{N}\\left|y_i - f_{\\theta}(x_i)\\right|", "note": "Mean absolute error: units of y, less dominated by outliers, so it moves the optimum."},
         {"for": "the gradient, read off one weight update", "latex": "\\nabla_{\\theta}\\mathcal{L}(\\theta_t) = -\\frac{1}{\\eta}\\left(\\theta_t - \\theta_{t+1}\\right)", "note": "Back the gradient out of an observed step; shows that eta scales the whole step."}
       ],
+      "derivedFrom": [
+        {"name": "Mean squared error", "latex": "MSE = \\frac{1}{N}\\sum_{i=1}^{N}(y_i - f_\\theta(x_i))^2", "note": "Average squared prediction error over the training set; the objective supervised minimisation acts on."},
+        {"name": "Gradient descent / steepest descent", "latex": "x_{t+1} = x_t - \\eta\\nabla f(x_t)", "note": "General optimisation rule: move opposite the gradient; here applied to the loss with respect to the weights."}
+      ],
+      "alternativeForms": [
+        {"for": "gradient of MSE for a linear model", "latex": "\\nabla_{\\theta}\\mathcal{L} = -\\frac{2}{N}X^\\top(y - X\\theta)", "note": "Closed-form gradient when f_theta(x_i) = x_i^\\top theta; the factor 2 is often absorbed into eta."},
+        {"for": "single-sample (SGD) update", "latex": "\\theta_{t+1} = \\theta_t - \\eta\\nabla_\\theta(y_i - f_\\theta(x_i))^2", "note": "Stochastic gradient descent uses one sample (or a mini-batch) per step instead of the full average."}
+      ],
       "assumptions": [
         "Squared error suits the target: it punishes large misses far more than small ones.",
         "Only training data enter the objective; the validation set is used for model choice and the test set is never seen during training.",
@@ -75,6 +83,14 @@
       "rearrangements": [
         {"for": "the explicit five-fold form", "latex": "\\bar{E}_{\\mathrm{CV}} = \\frac{1}{5}\\sum_{k=1}^{5} E_k = \\frac{E_1 + E_2 + E_3 + E_4 + E_5}{5}", "note": "Write this when the question hands you five per-fold errors."},
         {"for": "the spread of the estimate", "latex": "s_{E} = \\sqrt{\\frac{1}{K-1}\\sum_{k=1}^{K}\\left(E_k - \\bar{E}_{\\mathrm{CV}}\\right)^{2}}", "note": "Standard deviation of the per-fold errors; quote the CV error as mean +/- s to show how stable it is."}
+      ],
+      "derivedFrom": [
+        {"name": "Hold-out validation error", "latex": "E_k = \\frac{1}{|V_k|}\\sum_{i \\in V_k}(y_i - f_{\\theta_{-k}}(x_i))^2", "note": "Error of fold k: model trained on the other K-1 folds, evaluated on the held-out fold V_k."},
+        {"name": "Law of total expectation", "latex": "\\mathbb{E}[E] = \\frac{1}{K}\\sum_k\\mathbb{E}[E_k]", "note": "Averaging fold errors estimates the expected out-of-sample error; each sample is validated exactly once."}
+      ],
+      "alternativeForms": [
+        {"for": "leave-one-out CV", "latex": "\\bar{E}_{\\mathrm{LOO}} = \\frac{1}{N}\\sum_{i=1}^{N}E_{(-i)}", "note": "K = N special case: each fold holds out a single sample; unbiased but expensive."},
+        {"for": "nested CV error", "latex": "\\bar{E}_{\\mathrm{nested}} = \\frac{1}{K}\\sum_k E_k\\text{ with inner-loop hyper-parameter tuning}", "note": "Outer loop estimates generalisation while an inner loop picks hyper-parameters on training folds only."}
       ],
       "assumptions": [
         "The K folds partition the training set, so every sample is validated exactly once.",
@@ -124,6 +140,14 @@
         {"for": "the stopping rule as an inequality", "latex": "\\mathcal{L}_{\\mathrm{val}}(t^{*}) \\le \\mathcal{L}_{\\mathrm{val}}(t)\\quad \\text{for all } t", "note": "The argmin written as a condition; with a flat minimum take the earliest such epoch."},
         {"for": "a patience rule with tolerance tau", "latex": "t_{\\mathrm{stop}} = \\min \\{ t : \\mathcal{L}_{\\mathrm{val}}(t) > \\mathcal{L}_{\\mathrm{val}}(t_{\\min}) + \\tau \\}", "note": "Stop once the validation loss has risen more than tau above its best value; the version used in code."},
         {"for": "the gap at the chosen epoch", "latex": "\\mathrm{Gap}(t^{*}) = \\mathcal{L}_{\\mathrm{val}}(t^{*}) - \\mathcal{L}_{\\mathrm{train}}(t^{*})", "note": "How far the shipped model sits from the training data; a large gap means overfitting."}
+      ],
+      "derivedFrom": [
+        {"name": "Validation loss curve", "latex": "\\mathcal{L}_{\\mathrm{val}}(t) = \\frac{1}{|V|}\\sum_{i \\in V}(y_i - f_{\\theta_t}(x_i))^2", "note": "Loss computed on the fixed held-out validation set after epoch t; falls then rises as overfitting begins."},
+        {"name": "Training loss curve", "latex": "\\mathcal{L}_{\\mathrm{train}}(t) = \\frac{1}{N}\\sum_{i=1}^{N}(y_i - f_{\\theta_t}(x_i))^2", "note": "Loss on the training data; monotone decreasing, so it alone cannot locate the best epoch."}
+      ],
+      "alternativeForms": [
+        {"for": "best validation loss", "latex": "\\mathcal{L}_{\\mathrm{val}}(t^{*}) = \\min_t\\mathcal{L}_{\\mathrm{val}}(t)", "note": "The minimum validation loss achieved; the model at t* is the one to ship."},
+        {"for": "relative gap", "latex": "\\mathrm{RelGap}(t) = \\frac{\\mathcal{L}_{\\mathrm{val}}(t) - \\mathcal{L}_{\\mathrm{train}}(t)}{\\mathcal{L}_{\\mathrm{train}}(t)}", "note": "Gap normalised by training loss; useful for comparing across models with different loss scales."}
       ],
       "assumptions": [
         "The stopping epoch is chosen on the validation set and the test set stays untouched until the end.",

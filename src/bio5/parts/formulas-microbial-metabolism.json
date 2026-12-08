@@ -19,6 +19,14 @@
         {"for": "n", "latex": "n = -\\,\\Delta G^{\\circ\\prime} / (F\\,\\Delta E^{\\circ\\prime})", "note": "Recovers the electron count from a measured free energy and a potential gap."},
         {"for": "\\Delta E^{\\circ\\prime}", "latex": "\\Delta E^{\\circ\\prime} = -\\,\\Delta G^{\\circ\\prime} / (n F)", "note": "Converts a known free-energy change into the potential gap."}
       ],
+      "derivedFrom": [
+        {"name":"Electrochemical work","latex":"\\Delta G = -n F \\Delta E \\qquad (w_{\\text{elec}} = -n F E)","note":"The Gibbs free energy of a redox reaction equals minus the charge moved times the potential gap."},
+        {"name":"Faraday constant","latex":"F = N_A e \\approx 96485\\ \\mathrm{C/mol} \\Rightarrow F\\Delta E \\text{ has units of J/mol}","note":"One mole of electrons carries one faraday of charge; C × V = J."}
+      ],
+      "alternativeForms": [
+        {"for":"energy per electron","latex":"\\Delta G^{\\circ\\prime}/n = -F\\,\\Delta E^{\\circ\\prime}","note":"Free energy released per mole of electrons transferred."},
+        {"for":"relative energy yield","latex":"\\Delta G_2/\\Delta G_1 = (n_2\\Delta E_2)/(n_1\\Delta E_1)","note":"Compare two donor–acceptor couples from electron counts and potential gaps."}
+      ],
       "assumptions": [
         "Both potentials are standard biochemical potentials (E°′) at pH 7, so H+ is not written out.",
         "n is taken from the balanced half-reactions of the same donor and acceptor pair.",
@@ -61,6 +69,14 @@
         {"for": "N_{\\mathrm{NADH}}", "latex": "N_{\\mathrm{NADH}} = \\left(N_{\\mathrm{ATP}} - N_{\\mathrm{SLP}} - b\\,N_{\\mathrm{FADH_2}}\\right) / a", "note": "Back-calculate how many NADH must be respired to reach a stated ATP yield."},
         {"for": "N_{\\mathrm{SLP}}", "latex": "N_{\\mathrm{SLP}} = N_{\\mathrm{ATP}} - a\\,N_{\\mathrm{NADH}} - b\\,N_{\\mathrm{FADH_2}}", "note": "Isolates the substrate-level share; it is the whole yield (2 ATP) in fermentation, where no carrier is respired."},
         {"for": "N_{\\mathrm{FADH_2}}", "latex": "N_{\\mathrm{FADH_2}} = \\left(N_{\\mathrm{ATP}} - N_{\\mathrm{SLP}} - a\\,N_{\\mathrm{NADH}}\\right) / b", "note": "The same back-calculation for the FADH2 term."}
+      ],
+      "derivedFrom": [
+        {"name":"Substrate-level phosphorylation","latex":"N_{\\mathrm{SLP}} = 4\\ \\text{per glucose (glycolysis + TCA)}","note":"ATP made by direct phosphate transfer from a phosphorylated substrate, without an electron transport chain."},
+        {"name":"Oxidative phosphorylation / chemiosmosis","latex":"N_{\\mathrm{OXPHOS}} = a\\,N_{\\mathrm{NADH}} + b\\,N_{\\mathrm{FADH_2}} \\quad (a\\approx2.5,\\ b\\approx1.5)","note":"The proton motive force drives ATP synthase; each NADH yields ~2.5 and each FADH2 ~1.5 ATP (modern P/O ratios)."}
+      ],
+      "alternativeForms": [
+        {"for":"respiration (oxidative) share","latex":"N_{\\mathrm{OXPHOS}} = N_{\\mathrm{ATP}} - N_{\\mathrm{SLP}} = a\\,N_{\\mathrm{NADH}} + b\\,N_{\\mathrm{FADH_2}}","note":"ATP made by the electron transport chain alone, excluding substrate-level phosphorylation."},
+        {"for":"classical ATP accounting","latex":"N_{\\mathrm{ATP}} = N_{\\mathrm{SLP}} + 3\\,N_{\\mathrm{NADH}} + 2\\,N_{\\mathrm{FADH_2}}","note":"Older P/O ratios of 3 ATP per NADH and 2 per FADH2 instead of 2.5 and 1.5."}
       ],
       "assumptions": [
         "The substrate is glucose and 10 NADH, 2 FADH2 and 4 substrate-level ATP per glucose are known.",
@@ -107,6 +123,14 @@
         {"for": "\\mathrm{O_2}", "latex": "6\\,\\mathrm{O_2} + \\mathrm{C_6H_{12}O_6} \\rightarrow 6\\,\\mathrm{CO_2} + 6\\,\\mathrm{H_2O}", "note": "Aerobic respiration with the acceptor first, for when the question names O2."},
         {"for": "\\mathrm{CO_2}", "latex": "\\mathrm{C_6H_{12}O_6} \\rightarrow 2\\,\\mathrm{C_2H_5OH} + 2\\,\\mathrm{CO_2}", "note": "Fermentation: no external acceptor appears, so there is no electron transport chain."},
         {"for": "\\mathrm{H_2}", "latex": "4\\,\\mathrm{H_2} + \\mathrm{CO_2} \\rightarrow \\mathrm{CH_4} + 2\\,\\mathrm{H_2O}", "note": "Methanogenesis written donor-first, the reaction run by the DTU TBR1 biofilm bioreactor."}
+      ],
+      "derivedFrom": [
+        {"name":"Carbon oxidation-state balance","latex":"\\text{glucose C (avg 0)} \\rightarrow \\mathrm{CO_2}\\text{ C (+4)}:\\ 24\\ e^-\\text{ released}\\qquad \\mathrm{O_2} + 4e^- + 4\\mathrm{H^+} \\rightarrow 2\\mathrm{H_2O}\\text{: 4 e^- per O2}","note":"Full oxidation of glucose releases 24 electrons; six O2 accept them, giving the 6:6 stoichiometry of aerobic respiration."},
+        {"name":"Photosynthesis as the reverse energy conversion","latex":"6\\,\\mathrm{CO_2} + 6\\,\\mathrm{H_2O} \\xrightarrow{h\\nu} \\mathrm{C_6H_{12}O_6} + 6\\,\\mathrm{O_2}\\ \\text{(driven by light)}","note":"Oxygenic photosynthesis runs the respiration equation backward, using light energy to split water and reduce CO2."}
+      ],
+      "alternativeForms": [
+        {"for":"electrons transferred in respiration","latex":"n(e^-) = 4\\,n(\\mathrm{O_2}) = 24\\ \\text{per glucose}","note":"Each O2 accepts four electrons, so 6 mol O2 take 24 mol of electrons per mol of glucose."},
+        {"for":"fermentation redox balance","latex":"\\mathrm{C_6H_{12}O_6} \\rightarrow 2\\,\\mathrm{C_2H_5OH} + 2\\,\\mathrm{CO_2}\\ (\\text{no external acceptor; NAD+ regenerated internally})","note":"Fermentation disposes of electrons by reducing pyruvate to ethanol; no respiration chain is involved."}
       ],
       "assumptions": [
         "Equations are written per mole of the stated substrate with coefficients in lowest whole numbers.",
