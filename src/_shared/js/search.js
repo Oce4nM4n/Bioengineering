@@ -197,7 +197,14 @@
 
   function resultHtml(item, terms) {
     var rec = item.rec;
-    return '<a class="search-result" href="' + esc(rec.u) + '">' +
+    var href = esc(rec.u);
+    /* A unit result opens the converter pre-set to convert from that unit
+       (units/units.html?from=kDa). rec.u stays clean so the index URL test
+       still passes; the ?from= is added here, at render time. */
+    if (rec.k === 'unit' && rec.t) {
+      href += '?from=' + esc(encodeURIComponent(String(rec.t)));
+    }
+    return '<a class="search-result" href="' + href + '">' +
       '<span class="search-result-head">' +
         '<span class="search-kind">' + esc(KIND_LABEL[rec.k] || rec.k) + '</span>' +
         (rec.p ? '<span class="pill pill-' + esc(rec.p) + '">' + esc(rec.p) + '</span>' : '') +
@@ -223,14 +230,23 @@
       return;
     }
 
-    /* Group by module, in the order the modules are listed on the landing page. */
+    /* Group by module.  Course-wide sections (Units & conversions, Past exams)
+       are rendered too, even though they are not one of the six course modules. */
     var groups = {};
     var groupNames = {};
+    var groupHome = {}; // home page per module id, from each section's own module record
     list.forEach(function (item) {
       var mid = item.rec.m;
       if (!groups[mid]) { groups[mid] = []; groupNames[mid] = item.rec.c || mid; }
       groups[mid].push(item);
+      if (item.rec.k === 'module' && !groupHome[mid]) groupHome[mid] = item.rec.u;
     });
+
+    function groupTitleLink(mid) {
+      var home = groupHome[mid];
+      if (!home) home = mid + '/index.html';
+      return '<a href="' + esc(home) + '">' + esc(groupNames[mid]) + '</a>';
+    }
 
     var html = '';
     moduleList.forEach(function (m) {
@@ -238,7 +254,19 @@
       if (!groups[mid]) return;
       html += '<section class="search-group">' +
         '<h3 class="search-group-title">' +
-          '<a href="' + esc(mid) + '/index.html">' + esc(groupNames[mid]) + '</a>' +
+          groupTitleLink(mid) +
+          '<span class="search-group-count">' + groups[mid].length + '</span>' +
+        '</h3>' +
+        groups[mid].map(function (item) { return resultHtml(item, terms); }).join('') +
+        '</section>';
+    });
+
+    /* Course-wide groups that aren't course modules (e.g. Units & conversions). */
+    Object.keys(groups).forEach(function (mid) {
+      if (moduleList.some(function (m) { return m.id === mid; })) return;
+      html += '<section class="search-group">' +
+        '<h3 class="search-group-title">' +
+          groupTitleLink(mid) +
           '<span class="search-group-count">' + groups[mid].length + '</span>' +
         '</h3>' +
         groups[mid].map(function (item) { return resultHtml(item, terms); }).join('') +

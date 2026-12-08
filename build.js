@@ -2274,6 +2274,23 @@ function buildUnitsPage() {
     });
   });
 
+  /* unit → dimension, and for each unit a sensible "convert to" partner
+     (the dimension's base unit, or any other unit when the unit IS the base),
+     so a searched unit can open the converter pre-configured. */
+  var unitToDim = {};
+  var defaultTo = {};
+  Object.keys(byDim).forEach(function (dim) {
+    var units = byDim[dim];
+    var base = null;
+    units.forEach(function (u) { if (u.factor === 1) base = u.key; });
+    units.forEach(function (u) {
+      unitToDim[u.key] = dim;
+      var partner = (base && base !== u.key) ? base
+        : (units.length > 1 ? units.find(function (x) { return x.key !== u.key; }).key : u.key);
+      defaultTo[u.key] = partner;
+    });
+  });
+
   var DIM_LABELS = {
     length: 'Length', area: 'Area', volume: 'Volume', mass: 'Mass',
     time: 'Time', energy: 'Energy', molar_energy: 'Molar energy',
@@ -2455,7 +2472,23 @@ function buildUnitsPage() {
   var toSel = document.getElementById('conv-to-unit');
   var dimSel = document.getElementById('conv-dimension');
   var filterEl = document.getElementById('unit-filter');
+  var unitToDim = ${JSON.stringify(unitToDim)};
+  var defaultTo = ${JSON.stringify(defaultTo)};
   if (!C || !inputEl || !fromSel || !toSel || !dimSel) return;
+
+  /* A searched unit opens the converter already set to convert from it:
+     units/units.html?from=kDa  →  from=kDa, to=base unit of the dimension. */
+  var params = new URLSearchParams(window.location.search || '');
+  var fromParam = params.get('from');
+  if (fromParam && unitToDim[fromParam]) {
+    var dim = unitToDim[fromParam];
+    C.setDimension(dim);
+    fromSel.value = fromParam;
+    toSel.value = defaultTo[fromParam] || fromParam;
+    inputEl.value = '1';
+    C.convert();
+    inputEl.focus();
+  }
 
   document.querySelectorAll('.common-conv').forEach(function (btn) {
     btn.addEventListener('click', function () {
