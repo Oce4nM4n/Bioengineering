@@ -134,7 +134,7 @@ test('the index covers every module of the course', () => {
 });
 
 test('every record has a title, some text, a kind and a target', () => {
-  const kinds = new Set(['module', 'topic', 'theory', 'formula', 'example', 'practice', 'focus', 'qtype', 'trap', 'examitem', 'exercise', 'calc', 'sim', 'glossary', 'table', 'examnotes', 'exampaper']);
+  const kinds = new Set(['module', 'topic', 'theory', 'formula', 'example', 'practice', 'focus', 'qtype', 'trap', 'examitem', 'exercise', 'calc', 'sim', 'glossary', 'table', 'unit', 'examnotes', 'exampaper']);
   for (const r of index.records) {
     assert(r.t && r.t.trim().length > 0, 'record has a title', JSON.stringify(r).slice(0, 120));
     assert(r.x && r.x.trim().length > 0, 'record has searchable text', `${r.k} ${r.t}`);

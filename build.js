@@ -1634,6 +1634,7 @@ const SEARCH_KINDS = [
   { key: 'module', label: 'Module overviews' },
   { key: 'glossary', label: 'Glossary terms' },
   { key: 'table', label: 'Reference tables' },
+  { key: 'unit', label: 'Units' },
   { key: 'examnotes', label: 'Exam notes' },
   { key: 'exampaper', label: 'Past exam papers' }
 ];
@@ -1927,6 +1928,44 @@ function buildSearchIndex() {
     x: 'unit converter milli micro nano kilo mega giga length mass time energy pressure molarity temperature scale prefix SI base unit conversion',
     p: 'medium',
     u: 'units/units.html'
+  });
+
+  /* ---- Individual unit records, so searching for e.g. "kDa" or "mM" finds the unit ---- */
+  const PREFIX_NAME = {
+    1e24: 'yotta', 1e21: 'zetta', 1e18: 'exa', 1e15: 'peta',
+    1e12: 'tera', 1e9: 'giga', 1e6: 'mega', 1e3: 'kilo',
+    1e2: 'hecto', 1e1: 'deca', 1: 'base',
+    1e-1: 'deci', 1e-2: 'centi', 1e-3: 'milli', 1e-6: 'micro',
+    1e-9: 'nano', 1e-12: 'pico', 1e-15: 'femto', 1e-18: 'atto'
+  };
+  const DIM_LABELS = {
+    length: 'length', area: 'area', volume: 'volume', mass: 'mass',
+    time: 'time', energy: 'energy', molar_energy: 'molar energy',
+    velocity: 'velocity', density: 'density', pressure: 'pressure',
+    amount: 'amount of substance', molarity: 'molarity',
+    diffusivity: 'diffusion coefficient', viscosity: 'viscosity',
+    gas_constant: 'gas constant', charge: 'electric charge',
+    voltage: 'voltage', capacitance: 'capacitance', force: 'force',
+    power: 'power', conductance: 'conductance', molar_mass: 'molar mass',
+    surface_tension: 'surface tension', number_density: 'number density',
+    flow_rate: 'flow rate', frequency: 'frequency', data: 'data',
+    count: 'count', temperature: 'temperature', dimensionless: 'dimensionless ratio'
+  };
+  const unitMap = UNITS.UNITS;
+  Object.keys(unitMap).forEach(function (sym) {
+    if (!sym) return; // dimensionless "no units" placeholder — not searchable on its own
+    var info = unitMap[sym];
+    var prefix = PREFIX_NAME[info.factor] || '';
+    var dim = DIM_LABELS[info.dim] || info.dim;
+    var note = info.offset ? ' (offset ' + info.offset + ')' : '';
+    var factorText = info.factor === 1 ? 'base unit' : info.factor.toExponential(1) + ' × base unit';
+    records.push({
+      k: 'unit', m: 'units', c: 'Units & conversions',
+      t: sym,
+      x: sym + ' ' + prefix + ' ' + dim + ' ' + factorText + note + ' unit convert scale',
+      p: 'low',
+      u: 'units/units.html'
+    });
   });
 
   return { modules: moduleList, records };
