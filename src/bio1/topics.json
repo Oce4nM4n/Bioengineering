@@ -117,7 +117,8 @@
     "calculatorIds": [
       "bio1-atp-budget",
       "bio1-free-energy-budget",
-      "capacitor-energy"
+      "capacitor-energy",
+      "bio1-trna-discrimination"
     ],
     "simIds": [],
     "examIds": [
