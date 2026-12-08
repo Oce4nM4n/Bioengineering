@@ -1922,10 +1922,14 @@ function buildSearchIndex() {
   }
 
   /* ---- Units & conversions page (course-wide) ---- */
+  var unitSymbols = Object.keys(UNITS.UNITS)
+    .filter(function (key) { return key !== ''; })
+    .sort()
+    .join(' ');
   records.push({
     k: 'module', m: 'units', c: 'Units & conversions',
     t: 'Units & conversions',
-    x: 'unit converter milli micro nano kilo mega giga length mass time energy pressure molarity temperature scale prefix SI base unit conversion',
+    x: 'unit converter milli micro nano kilo mega giga tera length mass time energy pressure molarity temperature scale prefix SI base unit conversion common conversions ' + unitSymbols,
     p: 'medium',
     u: 'units/units.html'
   });
@@ -2346,7 +2350,7 @@ function buildUnitsPage() {
 <div class="page-head">
   <div class="eyebrow">27020 · Reference</div>
   <h1>Units &amp; conversions</h1>
-  <p class="lede">Every unit used across the platform, grouped by dimension, with a live converter that lets you switch between any scale — milli, micro, nano, kilo, mega and every other metric/SI prefix. Pick an input unit and an output unit; each carries its own scale modifier, and the conversion happens as you type.</p>
+  <p class="lede">Every unit used across the platform, grouped by dimension, with a live converter. Convert between milli, micro, nano, kilo, mega and every SI scale — mM to M, kDa to g/mol, µm to mm and more — just pick the dimension, the input unit and the output unit; the result updates as you type. Temperature conversions handle the °C ↔ K ↔ °F offsets automatically.</p>
 </div>
 
 <div class="unit-converter">
@@ -2365,9 +2369,31 @@ function buildUnitsPage() {
   <p class="converter-note">Each unit option shows its SI scale prefix (kilo, milli, micro, …) and its factor relative to the dimension's base unit. Temperature conversions (°C, °F, K) account for the offset.</p>
 </div>
 
+<div class="common-conversions">
+  <h2>Common conversions</h2>
+  <p class="small muted">One-click presets — each button sets the dimension, the units and an example value, then converts immediately.</p>
+  <div class="conv-grid">
+    <button type="button" class="common-conv" data-dim="molarity" data-from="mM" data-to="M" data-value="5">mM → M</button>
+    <button type="button" class="common-conv" data-dim="molarity" data-from="M" data-to="mM" data-value="1">M → mM</button>
+    <button type="button" class="common-conv" data-dim="molar_mass" data-from="kDa" data-to="g/mol" data-value="50">kDa → g/mol</button>
+    <button type="button" class="common-conv" data-dim="molar_mass" data-from="g/mol" data-to="kDa" data-value="50000">g/mol → kDa</button>
+    <button type="button" class="common-conv" data-dim="temperature" data-from="°C" data-to="K" data-value="25">°C → K</button>
+    <button type="button" class="common-conv" data-dim="temperature" data-from="K" data-to="°C" data-value="298.15">K → °C</button>
+    <button type="button" class="common-conv" data-dim="length" data-from="µm" data-to="mm" data-value="500">µm → mm</button>
+    <button type="button" class="common-conv" data-dim="length" data-from="mm" data-to="µm" data-value="1">mm → µm</button>
+    <button type="button" class="common-conv" data-dim="volume" data-from="mL" data-to="L" data-value="500">mL → L</button>
+    <button type="button" class="common-conv" data-dim="volume" data-from="L" data-to="mL" data-value="1">L → mL</button>
+    <button type="button" class="common-conv" data-dim="mass" data-from="pg" data-to="g" data-value="1">pg → g</button>
+    <button type="button" class="common-conv" data-dim="mass" data-from="g" data-to="pg" data-value="1">g → pg</button>
+  </div>
+</div>
+
 <div class="units-reference">
   <h2>All units by dimension</h2>
   <p class="small muted">Complete unit registry. Click any dimension's units to see every scale variant available in the converter.</p>
+  <div class="unit-filter">
+    <input type="search" id="unit-filter" placeholder="Filter units (symbol, dimension, prefix…)" aria-label="Filter units">
+  </div>
   ${refHtml}
 </div>
 
@@ -2420,6 +2446,48 @@ function buildUnitsPage() {
 <script src="../assets/js/units-converter.js"></script>
 <script src="../assets/js/nav.js"></script>
 <script src="../assets/js/search.js"></script>
+<script>
+(function () {
+  /* Common-conversion presets drive the live converter above. */
+  var C = window.BIO && window.BIO.UnitsConverter;
+  var inputEl = document.getElementById('conv-input');
+  var fromSel = document.getElementById('conv-from-unit');
+  var toSel = document.getElementById('conv-to-unit');
+  var dimSel = document.getElementById('conv-dimension');
+  var filterEl = document.getElementById('unit-filter');
+  if (!C || !inputEl || !fromSel || !toSel || !dimSel) return;
+
+  document.querySelectorAll('.common-conv').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      C.setDimension(this.dataset.dim);
+      fromSel.value = this.dataset.from;
+      toSel.value = this.dataset.to;
+      inputEl.value = this.dataset.value;
+      C.convert();
+      inputEl.focus();
+    });
+  });
+
+  /* As-you-type filter for the dimension groups in the reference table. */
+  if (filterEl) {
+    filterEl.addEventListener('input', function () {
+      var term = filterEl.value.trim().toLowerCase();
+      document.querySelectorAll('.dim-group').forEach(function (group) {
+        var title = group.querySelector('.dim-group-title');
+        var rows = group.querySelectorAll('tbody tr');
+        var shown = 0;
+        var titleMatch = title && title.textContent.toLowerCase().indexOf(term) !== -1;
+        rows.forEach(function (row) {
+          var ok = term === '' || row.textContent.toLowerCase().indexOf(term) !== -1;
+          row.style.display = ok ? '' : 'none';
+          if (ok) shown++;
+        });
+        group.style.display = (term === '' || titleMatch || shown > 0) ? '' : 'none';
+      });
+    });
+  }
+})();
+</script>
 </body>
 </html>`
   };

@@ -31,6 +31,7 @@
     sim: 'Simulation',
     glossary: 'Glossary term',
     table: 'Reference table',
+    unit: 'Units',
     examnotes: 'Exam notes',
     exampaper: 'Past exam paper'
   };
