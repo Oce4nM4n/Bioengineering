@@ -8,8 +8,8 @@ after any formula change.*
 ## Summary
 
 | Formula cards | 164 |
-| Cards with derivedFrom[] | 162 |
-| Cards with alternativeForms[] | 162 |
+| Cards with derivedFrom[] | 164 |
+| Cards with alternativeForms[] | 164 |
 | Modules covered | 6 |
 
 ## BIO1 — The characteristics and physical requirements of life
@@ -426,6 +426,15 @@ after any formula change.*
 
 **Summary:** The capacitance of a parallel-plate capacitor: the two membrane surfaces are the plates, the lipid bilayer is the dielectric.
 
+**Derived from:**
+  - **Gauss's law for a parallel-plate capacitor** — `E = \frac{\sigma}{\varepsilon_0\varepsilon_r},\quad \sigma = \frac{Q}{A},\quad V = E d` — The field between two oppositely charged plates is uniform; integrating it across the gap d gives V = Qd/(ε₀ε_r A), so C = Q/V = ε₀ε_r A/d.
+
+
+**Alternative forms:**
+  - **** — `u = \frac{1}{2}\varepsilon_0\varepsilon_r E^2` — Energy stored per unit volume of the dielectric; the field energy of the membrane.
+  - **** — `\sigma = \varepsilon_0\varepsilon_r\frac{V}{d}` — Charge per unit area on each membrane face, from the field and the gap.
+
+
 **Rearrangements:**
   - Solve for **Q**: `Q = C V` — Charge on each face of the membrane.
   - Solve for **E**: `E = \frac{1}{2} Q V` — Energy stored in the charge separation.
@@ -550,6 +559,17 @@ after any formula change.*
 **Equation:** `t \approx \frac{x^2}{2D}`
 
 **Summary:** The time a molecule needs to random-walk a distance x with diffusion coefficient D.
+
+**Derived from:**
+  - **Einstein's diffusion relation** — `\langle x^2 \rangle = 2Dt` — The mean-squared displacement of a Brownian particle grows linearly with time; solving for t gives the diffusion-time estimate.
+  - **Random walk in one dimension** — `\langle x^2 \rangle \approx N\,a^2,\quad t = N\,\tau` — N steps of size a each taking time τ; the diffusion coefficient is D = a²/(2τ), giving t ≈ x²/(2D).
+
+
+**Alternative forms:**
+  - **** — `D \approx \frac{x^2}{2t}` — Infer D from an observed diffusion time over a known distance.
+  - **** — `x \approx \sqrt{2Dt}` — How far a molecule can diffuse in time t — the diffusion length scale.
+  - **** — `t \approx \frac{r^2}{6D}` — In three dimensions the mean-squared displacement is \langle r^2 \rangle = 6Dt, so the time to reach radius r is larger by a factor of 3.
+
 
 **Rearrangements:**
   - Solve for **D**: `D \approx \frac{x^2}{2t}`

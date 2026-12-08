@@ -60,6 +60,25 @@
           "note": "Number of excess ions, with \\(e = 1.60 \\times 10^{-19}\\) C."
         }
       ],
+      "derivedFrom": [
+        {
+          "name": "Gauss's law for a parallel-plate capacitor",
+          "latex": "E = \\frac{\\sigma}{\\varepsilon_0\\varepsilon_r},\\quad \\sigma = \\frac{Q}{A},\\quad V = E d",
+          "note": "The field between two oppositely charged plates is uniform; integrating it across the gap d gives V = Qd/(ε₀ε_r A), so C = Q/V = ε₀ε_r A/d."
+        }
+      ],
+      "alternativeForms": [
+        {
+          "for": "energy density",
+          "latex": "u = \\frac{1}{2}\\varepsilon_0\\varepsilon_r E^2",
+          "note": "Energy stored per unit volume of the dielectric; the field energy of the membrane."
+        },
+        {
+          "for": "surface charge density",
+          "latex": "\\sigma = \\varepsilon_0\\varepsilon_r\\frac{V}{d}",
+          "note": "Charge per unit area on each membrane face, from the field and the gap."
+        }
+      ],
       "assumptions": [
         "The membrane is treated as a uniform dielectric between two equipotential surfaces.",
         "Real membranes are curved and contain ion channels, so this is a first-order model."
@@ -128,6 +147,35 @@
         {
           "for": "x",
           "latex": "x \\approx \\sqrt{2Dt}"
+        }
+      ],
+      "derivedFrom": [
+        {
+          "name": "Einstein's diffusion relation",
+          "latex": "\\langle x^2 \\rangle = 2Dt",
+          "note": "The mean-squared displacement of a Brownian particle grows linearly with time; solving for t gives the diffusion-time estimate."
+        },
+        {
+          "name": "Random walk in one dimension",
+          "latex": "\\langle x^2 \\rangle \\approx N\\,a^2,\\quad t = N\\,\\tau",
+          "note": "N steps of size a each taking time τ; the diffusion coefficient is D = a²/(2τ), giving t ≈ x²/(2D)."
+        }
+      ],
+      "alternativeForms": [
+        {
+          "for": "diffusion coefficient from time and distance",
+          "latex": "D \\approx \\frac{x^2}{2t}",
+          "note": "Infer D from an observed diffusion time over a known distance."
+        },
+        {
+          "for": "distance reachable in a given time",
+          "latex": "x \\approx \\sqrt{2Dt}",
+          "note": "How far a molecule can diffuse in time t — the diffusion length scale."
+        },
+        {
+          "for": "3D form",
+          "latex": "t \\approx \\frac{r^2}{6D}",
+          "note": "In three dimensions the mean-squared displacement is \\langle r^2 \\rangle = 6Dt, so the time to reach radius r is larger by a factor of 3."
         }
       ],
       "assumptions": [
