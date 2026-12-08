@@ -18,7 +18,7 @@
       "topics": 10,
       "formulas": 29,
       "examples": 34,
-      "calculators": 16,
+      "calculators": 19,
       "simulations": 5,
       "practice": 45,
       "pages": [
@@ -37,10 +37,10 @@
       "id": "bio2",
       "code": "BIO2",
       "title": "The central dogma — information flow in biology",
-      "topics": 10,
+      "topics": 11,
       "formulas": 29,
       "examples": 31,
-      "calculators": 7,
+      "calculators": 8,
       "simulations": 4,
       "practice": 39,
       "pages": [

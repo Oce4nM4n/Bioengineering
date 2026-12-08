@@ -37,7 +37,8 @@
     "calculatorIds": [
       "seqspace-codon",
       "sequence-space",
-      "codon-space"
+      "codon-space",
+      "transcript-concentration"
     ],
     "simIds": [],
     "examIds": [
@@ -454,6 +455,22 @@
     "calculatorIds": [
       "orf-finder-chance"
     ],
+    "simIds": [],
+    "examIds": [],
+    "examListIds": []
+  },
+  {
+    "id": "biomolecular-structures",
+    "title": "Molecular structures: nucleosides, sugars and amino acids",
+    "priority": "low",
+    "summary": "Reference diagrams of an RNA nucleoside, a DNA nucleoside, a disaccharide and natural and non-natural amino acids — the chemical building blocks behind the central dogma and translation.",
+    "prerequisites": [],
+    "sources": [],
+    "absorbs": [],
+    "evidence": "Not on the BIO2 exam list or exercise sheet; reference material supporting the central-dogma, translation and genetic-code topics.",
+    "formulaIds": [],
+    "exampleIds": [],
+    "calculatorIds": [],
     "simIds": [],
     "examIds": [],
     "examListIds": []

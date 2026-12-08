@@ -1,0 +1,35 @@
+{
+  "theory": [
+    {
+      "topicId": "biomolecular-structures",
+      "title": "Molecular structures",
+      "blocks": [
+        {
+          "type": "figure",
+          "html": "<img src='../assets/structures/rna-nucleoside.svg' alt='RNA nucleoside: uracil base joined to ribose through an N1–C1′ glycosidic bond; the sugar carries a 2′-OH' style='display:block;width:100%;height:auto;margin:0 auto' role='img' aria-label='RNA nucleoside (uridine): base plus ribose, no phosphate; 2′-OH marks RNA'/>",
+          "caption": "RNA nucleoside (uridine shown): a nitrogenous base plus a ribose sugar — a nucleoside has no phosphate. The 2′-OH on the ribose is RNA's hallmark and makes its backbone more reactive than DNA's."
+        },
+        {
+          "type": "figure",
+          "html": "<img src='../assets/structures/dna-nucleoside.svg' alt='DNA nucleoside: adenine base joined to deoxyribose through an N9–C1′ glycosidic bond; the sugar carries 2′-H instead of 2′-OH' style='display:block;width:100%;height:auto;margin:0 auto' role='img' aria-label='DNA nucleoside (deoxyadenosine): base plus deoxyribose, no phosphate; 2′-H instead of 2′-OH marks DNA'/>",
+          "caption": "DNA nucleoside (deoxyadenosine shown): a nitrogenous base plus 2-deoxyribose. The 2′ position carries H instead of OH, which gives DNA its chemically stable backbone — contrast with the RNA nucleoside above."
+        },
+        {
+          "type": "figure",
+          "html": "<img src='../assets/structures/disaccharide.svg' alt='Disaccharide: two glucose rings joined by a glycosidic bond (alpha 1 to 4)' style='display:block;width:100%;height:auto;margin:0 auto' role='img' aria-label='Disaccharide (maltose): two α-D-glucose rings linked by a glycosidic bond'/>",
+          "caption": "Disaccharide (maltose shown): two sugar rings joined by a glycosidic bond between anomeric carbons (α 1→4). Hydrolysis splits it back into two monosaccharides."
+        },
+        {
+          "type": "figure",
+          "html": "<img src='../assets/structures/amino-acid-natural.svg' alt='Natural amino acid: central alpha carbon with amino group, carboxyl group, hydrogen and side chain R' style='display:block;width:100%;height:auto;margin:0 auto' role='img' aria-label='Natural amino acid (generic): alpha carbon bonded to amino, carboxyl, hydrogen and side chain R'/>",
+          "caption": "Natural amino acid (generic): an α-carbon bearing an amino group, a carboxyl group, hydrogen and a side chain R. The 20 proteinogenic amino acids share this backbone; only R differs (alanine: R = –CH3)."
+        },
+        {
+          "type": "figure",
+          "html": "<img src='../assets/structures/amino-acid-non-natural.svg' alt='Non-natural amino acid azidohomoalanine: alpha carbon with amino, carboxyl, hydrogen and an azide side chain' style='display:block;width:100%;height:auto;margin:0 auto' role='img' aria-label='Non-natural amino acid azidohomoalanine (AHA): alpha carbon with amino, carboxyl, hydrogen and –CH2–CH2–N3 side chain'/>",
+          "caption": "Non-natural amino acid (azidohomoalanine, AHA): the same α-amino-acid backbone with a –CH2–CH2–N3 side chain containing an azide. Not one of the 20 natural amino acids; the azide is a bioorthogonal “click” chemistry handle."
+        }
+      ]
+    }
+  ]
+}

@@ -415,6 +415,75 @@
 
     renderFields(select.value);
 
+    /* --- custom controls --- */
+    /* UI-only controls that live outside the equation network (text, enums,
+     * modes) but feed it: spec.computeControls(controlValues) returns
+     * variable -> canonical value assignments that are written into the
+     * matching input fields before each solve.  Declaring them leaves the
+     * audited equation network untouched; nothing here touches the solver. */
+    if (spec.controls && spec.controls.length && spec.computeControls) {
+      var controlsWrap = el('div', 'calc-controls');
+      var controlInputs = {};
+      spec.controls.forEach(function (ctl) {
+        var field = el('div', 'calc-field');
+        var lab = el('label', 'calc-field-label');
+        lab.appendChild(el('span', 'calc-sym', ctl.symbol || ctl.id));
+        lab.appendChild(document.createTextNode(' ' + (ctl.label || ctl.id)));
+        field.appendChild(lab);
+        var row = el('div', 'calc-field-row');
+        var input;
+        if (ctl.type === 'select') {
+          input = el('select', 'calc-input');
+          (ctl.options || []).forEach(function (o) {
+            var opt = el('option', null, o.label);
+            opt.value = o.value;
+            if (ctl.value != null && ctl.value === o.value) opt.selected = true;
+            input.appendChild(opt);
+          });
+        } else {
+          input = el('input', 'calc-input');
+          input.type = 'text';
+          input.inputMode = ctl.inputMode || 'text';
+          input.autocomplete = 'off';
+          input.spellcheck = false;
+          if (ctl.value != null) input.value = ctl.value;
+        }
+        input.setAttribute('data-ctl', ctl.id);
+        row.appendChild(input);
+        if (ctl.unit) row.appendChild(el('span', 'calc-unit', ctl.unit));
+        field.appendChild(row);
+        if (ctl.desc) field.appendChild(el('p', 'calc-field-desc', ctl.desc));
+        controlsWrap.appendChild(field);
+        controlInputs[ctl.id] = input;
+      });
+      body.appendChild(controlsWrap);
+
+      function applyControls() {
+        var values = {};
+        Object.keys(controlInputs).forEach(function (id) {
+          var inp = controlInputs[id];
+          values[id] = inp.tagName === 'SELECT'
+            ? inp.options[inp.selectedIndex].value
+            : inp.value;
+        });
+        var assignment = spec.computeControls(values);
+        if (assignment) {
+          Object.keys(assignment).forEach(function (v) {
+            var f = fields[v];
+            if (f) f.input.value = showValue(assignment[v], f.meta);
+          });
+        }
+        update();
+      }
+
+      Object.keys(controlInputs).forEach(function (id) {
+        controlInputs[id].addEventListener('input', function () {
+          clearTimeout(timer);
+          timer = setTimeout(applyControls, 180);
+        });
+      });
+    }
+
     /* --- action buttons --- */
     var actions = el('div', 'calc-actions');
     var btnCalc = el('button', 'btn btn-primary', 'Calculate');

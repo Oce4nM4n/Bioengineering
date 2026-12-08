@@ -2452,6 +2452,12 @@ function build() {
   fs.copyFileSync(path.join(katexDist, 'katex.min.js'), path.join(ASSETS, 'katex', 'katex.min.js'));
   copyDir(path.join(katexDist, 'fonts'), path.join(ASSETS, 'katex', 'fonts'));
 
+  /* structure diagrams (SVG) referenced by module content */
+  copyDir(path.join(SHARED, 'assets', 'structures'), path.join(ASSETS, 'structures'));
+
+  /* images referenced by module content (residue-mass table, genetic code, …) */
+  copyDir(path.join(SHARED, 'assets', 'images'), path.join(ASSETS, 'images'));
+
   /* module scripts */
   mkdirp(path.join(ASSETS, 'js', 'modules'));
   for (const mod of modules) {

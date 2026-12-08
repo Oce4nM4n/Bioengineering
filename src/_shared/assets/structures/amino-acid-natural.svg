@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" role="img" aria-label="Natural amino acid: a central alpha carbon bonded to an amino group, a carboxyl group, hydrogen and a side chain R" title="Natural amino acid (generic L-amino acid, alanine shown as example)">
+  <!-- backbone cross -->
+  <line x1="200" y1="300" x2="350" y2="300" stroke="#374151" stroke-width="2"/>
+  <line x1="410" y1="300" x2="560" y2="300" stroke="#374151" stroke-width="2"/>
+  <line x1="380" y1="235" x2="380" y2="280" stroke="#374151" stroke-width="2"/>
+  <line x1="380" y1="320" x2="380" y2="395" stroke="#374151" stroke-width="2"/>
+  <circle cx="380" cy="300" r="7" fill="#111827"/>
+  <circle cx="200" cy="300" r="5" fill="#374151"/>
+  <circle cx="560" cy="300" r="5" fill="#374151"/>
+  <circle cx="380" cy="205" r="4" fill="#374151"/>
+  <circle cx="380" cy="410" r="5" fill="#374151"/>
+  <!-- labels -->
+  <text x="75" y="305" font-size="14" fill="#111827" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">amino group –NH2</text>
+  <line x1="165" y1="300" x2="190" y2="300" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="590" y="305" font-size="14" fill="#111827" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">–COOH carboxyl group</text>
+  <line x1="565" y1="300" x2="585" y2="300" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="400" y="190" font-size="13" fill="#111827" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">H</text>
+  <text x="400" y="435" font-size="14" fill="#111827" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">R side chain</text>
+  <text x="400" y="455" font-size="12" fill="#6b7280" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">natural: one of the 20 proteinogenic side chains (e.g. alanine R = –CH3)</text>
+  <text x="330" y="270" font-size="12" fill="#111827" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-weight="600">Cα alpha carbon</text>
+  <text x="60" y="555" font-size="12" fill="#6b7280" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">The 20 natural amino acids share this backbone; only R differs. Proteins are L-amino-acid chains.</text>
+</svg>

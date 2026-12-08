@@ -49,6 +49,9 @@
     'µL': { dim: 'volume', factor: 1e-9 },
     uL:   { dim: 'volume', factor: 1e-9 },
     nL:   { dim: 'volume', factor: 1e-12 },
+    fL:   { dim: 'volume', factor: 1e-18 },
+    'µm³': { dim: 'volume', factor: 1e-18 },
+    'um3': { dim: 'volume', factor: 1e-18 },
 
     /* mass — base kg */
     kg:   { dim: 'mass', factor: 1 },
@@ -57,6 +60,7 @@
     'µg': { dim: 'mass', factor: 1e-9 },
     ug:   { dim: 'mass', factor: 1e-9 },
     ng:   { dim: 'mass', factor: 1e-12 },
+    pg:   { dim: 'mass', factor: 1e-15 },
     t:    { dim: 'mass', factor: 1e3 },
 
     /* time — base s */
@@ -102,6 +106,10 @@
     'g/cm³':  { dim: 'density', factor: 1e3 },
     'g/cm^3': { dim: 'density', factor: 1e3 },
     'kg/L':   { dim: 'density', factor: 1e3 },
+
+    /* energy density — base J/m³ */
+    'J/m³': { dim: 'energy_density', factor: 1 },
+    'kJ/m³': { dim: 'energy_density', factor: 1000 },
 
     /* pressure — base Pa */
     Pa:   { dim: 'pressure', factor: 1 },
@@ -173,6 +181,12 @@
     uF:   { dim: 'capacitance', factor: 1e-6 },
     nF:   { dim: 'capacitance', factor: 1e-9 },
     pF:   { dim: 'capacitance', factor: 1e-12 },
+
+    /* capacitance per unit area — base F/m² */
+    'F/m²':    { dim: 'capacitancePerArea', factor: 1 },
+    'F/m^2':   { dim: 'capacitancePerArea', factor: 1 },
+    'µF/cm²':  { dim: 'capacitancePerArea', factor: 1e-2 },
+    'uF/cm2':  { dim: 'capacitancePerArea', factor: 1e-2 },
 
     /* force — base N */
     N:    { dim: 'force', factor: 1 },
@@ -253,6 +267,7 @@
     'bp':        { dim: 'count', factor: 1 },
     'ions':      { dim: 'count', factor: 1 },
     'atoms':     { dim: 'count', factor: 1 },
+    'copies':    { dim: 'count', factor: 1 },
     'generations': { dim: 'count', factor: 1 },
     'ATP':       { dim: 'count', factor: 1 },
     'sites':     { dim: 'count', factor: 1 },

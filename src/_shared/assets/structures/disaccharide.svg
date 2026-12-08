@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" role="img" aria-label="Disaccharide: two glucose rings joined by a glycosidic oxygen bond (alpha 1-4), with anomeric carbons and ring oxygens labeled" title="Disaccharide (maltose: α-D-glucose–(1→4)–α-D-glucose)">
+  <!-- left glucose ring -->
+  <path d="M295 320 L267 383 L213 383 L185 320 L213 257 L267 257 Z" fill="#f3f6fa" stroke="#374151" stroke-width="2"/>
+  <circle cx="295" cy="320" r="5" fill="#374151"/>
+  <circle cx="267" cy="257" r="5" fill="#374151"/>
+  <circle cx="213" cy="257" r="5" fill="#374151"/>
+  <circle cx="185" cy="320" r="5" fill="#374151"/>
+  <circle cx="213" cy="383" r="5" fill="#374151"/>
+  <circle cx="267" cy="383" r="5" fill="#374151"/>
+  <!-- glycosidic link: C1(left) - O - C4(right) -->
+  <line x1="295" y1="320" x2="390" y2="320" stroke="#374151" stroke-width="2"/>
+  <line x1="390" y1="320" x2="545" y2="320" stroke="#374151" stroke-width="2"/>
+  <circle cx="390" cy="320" r="6" fill="#0f766e"/>
+  <!-- right glucose ring -->
+  <path d="M655 320 L627 383 L573 383 L545 320 L573 257 L627 257 Z" fill="#f3f6fa" stroke="#374151" stroke-width="2"/>
+  <circle cx="655" cy="320" r="5" fill="#374151"/>
+  <circle cx="627" cy="257" r="5" fill="#374151"/>
+  <circle cx="573" cy="257" r="5" fill="#374151"/>
+  <circle cx="545" cy="320" r="5" fill="#374151"/>
+  <circle cx="573" cy="383" r="5" fill="#374151"/>
+  <circle cx="627" cy="383" r="5" fill="#374151"/>
+  <!-- labels -->
+  <text x="275" y="242" font-size="12" fill="#374151" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">ring O</text>
+  <text x="305" y="330" font-size="12" fill="#111827" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">C1 anomeric</text>
+  <text x="405" y="285" font-size="12" fill="#0f766e" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-weight="600">glycosidic O</text>
+  <text x="415" y="266" font-size="12" fill="#111827" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">glycosidic bond (α 1→4)</text>
+  <text x="560" y="330" font-size="12" fill="#111827" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">C4</text>
+  <text x="665" y="330" font-size="12" fill="#111827" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">C1′ anomeric</text>
+  <text x="665" y="348" font-size="12" fill="#111827" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">(free, reducing end)</text>
+  <text x="205" y="250" font-size="12" fill="#374151" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">ring O</text>
+  <text x="250" y="415" font-size="12" fill="#111827" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">α-D-glucose</text>
+  <text x="565" y="415" font-size="12" fill="#111827" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">α-D-glucose</text>
+  <circle cx="240" cy="410" r="4" fill="#6b7280"/>
+  <text x="260" y="415" font-size="12" fill="#6b7280" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">–OH</text>
+  <circle cx="640" cy="252" r="4" fill="#6b7280"/>
+  <text x="660" y="257" font-size="12" fill="#6b7280" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">–OH</text>
+  <text x="60" y="555" font-size="12" fill="#6b7280" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">A disaccharide = two monosaccharides joined by a glycosidic bond; hydrolysis splits it again.</text>
+</svg>

@@ -249,7 +249,8 @@
     "calculatorIds": [
       "bio1-membrane-capacitor",
       "bio1-atp-budget",
-      "excess-membrane-charge"
+      "excess-membrane-charge",
+      "bio1-atp-vs-electrical"
     ],
     "simIds": [],
     "examIds": [
@@ -451,7 +452,9 @@
       "bio1-e-physical-constraints-and-biomimicry-4"
     ],
     "calculatorIds": [
-      "allometric-law"
+      "allometric-law",
+      "bio1-ecoli-ribosomes",
+      "bio1-fat-cell-energy-density"
     ],
     "simIds": [
       "bio1-flow-regimes",
