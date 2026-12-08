@@ -109,7 +109,7 @@
         {"name":"Culturable fraction","latex":"f_{\\text{culturable}} = N_{\\text{colonies}}/N_{\\text{total}} = 1/F","note":"The share of the community able to form colonies under the given plate conditions."}
       ],
       "alternativeForms": [
-        {"for":"non-culturable fraction","latex":"f_{\\text{non-culturable}} = 1 - 1/F = (F - 1)/F\\ \\text{(99% for F = 100)}","note":"Share of the community missed by plate counting; why sequencing is needed to see them."},
+        {"for":"non-culturable fraction","latex":"f_{\\text{non-culturable}} = 1 - 1/F = (F - 1)/F\\ \\text{(99\\% for F = 100)}","note":"Share of the community missed by plate counting; why sequencing is needed to see them."},
         {"for":"fold in percent terms","latex":"\\text{percent culturable} = 100/F\\ \\%\\ \\text{e.g. } F = 100 \\Rightarrow 1\\%","note":"The culturable fraction expressed as a percentage; a factor of 100 means about 1%."}
       ],
       "assumptions": ["Both counts refer to the same sample and are expressed per the same volume (or as totals of the same sample).", "Each colony arises from one culturable cell (colony forming unit), so colonies approximate culturable cells.", "The plate conditions (medium, temperature, atmosphere) are the same for every comparison.", "No cells were killed or lost between the direct count and plating."],

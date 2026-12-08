@@ -125,7 +125,7 @@
         {"for": "\\mathrm{H_2}", "latex": "4\\,\\mathrm{H_2} + \\mathrm{CO_2} \\rightarrow \\mathrm{CH_4} + 2\\,\\mathrm{H_2O}", "note": "Methanogenesis written donor-first, the reaction run by the DTU TBR1 biofilm bioreactor."}
       ],
       "derivedFrom": [
-        {"name":"Carbon oxidation-state balance","latex":"\\text{glucose C (avg 0)} \\rightarrow \\mathrm{CO_2}\\text{ C (+4)}:\\ 24\\ e^-\\text{ released}\\qquad \\mathrm{O_2} + 4e^- + 4\\mathrm{H^+} \\rightarrow 2\\mathrm{H_2O}\\text{: 4 e^- per O2}","note":"Full oxidation of glucose releases 24 electrons; six O2 accept them, giving the 6:6 stoichiometry of aerobic respiration."},
+        {"name":"Carbon oxidation-state balance","latex":"\\text{glucose C (avg 0)} \\rightarrow \\mathrm{CO_2}\\text{ C (+4)}:\\ 24\\ e^-\\text{ released}\\qquad \\mathrm{O_2} + 4e^- + 4\\mathrm{H^+} \\rightarrow 2\\mathrm{H_2O}\\text{: 4 electrons per O2}","note":"Full oxidation of glucose releases 24 electrons; six O2 accept them, giving the 6:6 stoichiometry of aerobic respiration."},
         {"name":"Photosynthesis as the reverse energy conversion","latex":"6\\,\\mathrm{CO_2} + 6\\,\\mathrm{H_2O} \\xrightarrow{h\\nu} \\mathrm{C_6H_{12}O_6} + 6\\,\\mathrm{O_2}\\ \\text{(driven by light)}","note":"Oxygenic photosynthesis runs the respiration equation backward, using light energy to split water and reduce CO2."}
       ],
       "alternativeForms": [

@@ -14,7 +14,7 @@
       ],
       "note": "The trap is writing t proportional to x, or quoting the mean displacement as zero instead of the rms distance sqrt(2Dt). The exam wants the mechanism, not just the number: quadratic time keeps cells small and forces pumping for long-range transport.",
       "topicIds": ["physical-constraints-and-biomimicry"],
-      "formulaIds": ["bio1-diffusion-time", "bio1-f-physical-constraints-and-biomimicry-poiseuille-flow"]
+      "formulaIds": ["bio1-diffusion-time", "bio1-f-capillarity-and-flow-poiseuille"]
     },
     {
       "id": "bio1-q-physical-constraints-and-biomimicry-2",

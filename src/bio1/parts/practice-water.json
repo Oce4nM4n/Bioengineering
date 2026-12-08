@@ -30,7 +30,7 @@
       ],
       "note": "The trap: 0.60 mm is a diameter and Jurin's law needs the inner radius (0.30 mm); using the diameter doubles the rise to 9.9 cm. Also keep the factor 2 from the meniscus's Laplace pressure.",
       "topicIds": ["water"],
-      "formulaIds": ["bio1-f-water-jurin"]
+      "formulaIds": ["bio1-f-capillarity-and-flow-jurin"]
     },
     {
       "id": "bio1-q-water-3",
