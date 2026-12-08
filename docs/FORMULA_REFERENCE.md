@@ -439,6 +439,10 @@ after any formula change.*
   - Solve for **Q**: `Q = C V` — Charge on each face of the membrane.
   - Solve for **E**: `E = \frac{1}{2} Q V` — Energy stored in the charge separation.
   - Solve for **N**: `N = \frac{Q}{e}` — Number of excess ions, with \(e = 1.60 \times 10^{-19}\) C.
+  - Solve for **\varepsilon_0**: `\varepsilon_0 = \frac{C\,d}{\,\varepsilon_r\,A}` — Solve for varepsilon_0
+  - Solve for **\varepsilon_r**: `\varepsilon_r = \frac{C\,d}{\,\varepsilon_0\,A}` — Solve for varepsilon_r
+  - Solve for **A**: `A = \frac{C\,d}{\,\varepsilon_0\,\varepsilon_r}` — Solve for A
+  - Solve for **d**: `d = \frac{\,\varepsilon_0\,\varepsilon_r\,A}{C}` — Solve for d
 
 **Assumptions:**
 - The membrane is treated as a uniform dielectric between two equipotential surfaces.

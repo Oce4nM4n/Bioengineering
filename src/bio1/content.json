@@ -58,6 +58,26 @@
           "for": "N",
           "latex": "N = \\frac{Q}{e}",
           "note": "Number of excess ions, with \\(e = 1.60 \\times 10^{-19}\\) C."
+        },
+        {
+          "for": "\\varepsilon_0",
+          "latex": "\\varepsilon_0 = \\frac{C\\,d}{\\,\\varepsilon_r\\,A}",
+          "note": "Solve for varepsilon_0"
+        },
+        {
+          "for": "\\varepsilon_r",
+          "latex": "\\varepsilon_r = \\frac{C\\,d}{\\,\\varepsilon_0\\,A}",
+          "note": "Solve for varepsilon_r"
+        },
+        {
+          "for": "A",
+          "latex": "A = \\frac{C\\,d}{\\,\\varepsilon_0\\,\\varepsilon_r}",
+          "note": "Solve for A"
+        },
+        {
+          "for": "d",
+          "latex": "d = \\frac{\\,\\varepsilon_0\\,\\varepsilon_r\\,A}{C}",
+          "note": "Solve for d"
         }
       ],
       "derivedFrom": [
