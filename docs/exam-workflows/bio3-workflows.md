@@ -178,41 +178,7 @@ Metal-binding capacity:
 Normalise by protein fraction `w_p`; working capacity = measured occupancy × theoretical.
 
 ---
-
-
-# Section 2 — How-to-use triage (Six-Step Triage)
-
-Use this six-step triage on every BIO3 exam question, in order:
-
-**Step 1 — Identify the topic (T1–T10).** Scan the question for keywords:
-"Levinthal" or "conformations" → T1; "HbS" or "sickling" or "aggregation" → T2;
-"stretch" or "DNA force" or "persistence length" → T3; "Nernst" or "channel" or "Bohr" → T4;
-"barrier" or "enzyme" or "Michaelis-Menten" → T5; "library" or "phage" or "mutation" → T6;
-"antibody" or "antivenom" or "LD50" → T7; "m/z" or "peptide" or "proteasome" → T8;
-"fibre" or "silk" or "self-assembly" → T9; "BIO2" or "take-home" → T10.
-
-**Step 2 — Identify question type.** Calculation (numbers in, number out),
-Interpretation (read a graph/table/diagram), Explanation (mechanism, why),
-or Discussion (argue a position). Each type has a matching workflow in Section 6.
-
-**Step 3 — Decide calculator vs hand calculation.** If the topic has a linked
-calculator (T3→entropic-stretch-force, T5→enzyme-barrier-rate, T7→antivenom-dose,
-T8→peptide-mass-mz), use it for the arithmetic. All T1, T2, T4, T6, T9, T10 questions
-and some T5/T7/T8 questions are hand calculation only — see Section 7.
-
-**Step 4 — Select the formula card.** Open Section 4 for your topic and find the
-formula card matching the question's ask. Each card lists priority, when to use,
-variables, units, and common mistakes.
-
-**Step 5 — Follow the generalized procedure.** Section 4 gives a step-by-step
-procedure per topic. Execute it step by step; don't skip the trap check.
-
-**Step 6 — Check the recurring traps.** Section 9 lists traps that account for
-most lost marks. Verify your answer against each trap that applies to your topic.
-
----
-
-# Section 3 — Exam Entry Directory
+# Section 2 — Exam Entry Directory
 
 ## 2.1 Master directory table
 
@@ -262,7 +228,6 @@ Each row maps one exam entry to its topic, formula cards, linked calculators, qu
 | `bio3-q-module-orientation-and-take-homes-2` | T10 | sequence-space, michaelis-menten | HAND CALCULATION | Explanation | medium | 5^120 counts sequences not functional folds; 64 codons ≠ 4 bases; DNA alone insufficient (needs ribosome, chaperones, partners, modifications); rate concentration-dependent via [S]/(K_M+[S]) |
 
 ---
-
 # Section 3 — Six-Step Triage
 
 Apply this six-step triage to every BIO3 exam question before touching a calculator or formula.
@@ -307,16 +272,15 @@ Match calculator ID (`01`–`06`) to topic/question. Mark `✓` if it can answer
 
 Copy the step-by-step structure from the worked example in the topic subsection (Section 4) or workflow (Section 6), substituting your numbers.
 
-### Step 6 — Check traps (Section 9)
+### Step 6 — Check traps (Section 8)
 
 Compare against the Recurring Traps Table (Section 9): factor of two, unit mixing, barrier signs, peptide water, off-by-one counting, LD50 rounding, catalyst does not change K_eq, P50 vs n, m/z charge state, expected vs probability, tetramer vs fibre, contour vs coil, DNA alone insufficient.
 
----
-# Section 4 — Per-Topic Deep Dives (T1–T10)
+---# Section 3 — Per-Topic Deep Dives (T1–T10)
 
 This section gives one deep-dive per topic (T1–T10). Each topic dive covers: the topic's role in the module, the formula cards that apply, the calculator (or HAND CALCULATION), the typical exam question patterns, a step-by-step worked example, common traps, and cross-references to the practice questions in Section 4. All formulas are verbatim from the source formula cards under `src/bio3/parts/`; no content is invented.
 
-## 4.1 Topic T1 — Protein Structure and Folding
+## 3.1 Topic T1 — Protein Structure and Folding
 
 **Topic ID:** `protein-structure-and-folding`  
 **Focus:** HP model, Levinthal paradox, chain entropy, marginal stability, folding funnel  
@@ -324,11 +288,11 @@ This section gives one deep-dive per topic (T1–T10). Each topic dive covers: t
 **Formula cards:** levinthal-state-count, folding-entropy-penalty, folding-free-energy  
 **Calculator:** None — HAND CALCULATION
 
-### 4.1.1 Conceptual overview
+### 3.1.1 Conceptual overview
 
 Proteins fold from an unfolded ensemble of q^n conformations into a single native state. The Levinthal paradox shows exhaustive search is impossible (q^n grows exponentially), so folding must be funnel-guided. The chain pays a large configurational entropy penalty (−n·k_B·ln q) that is only partly compensated by favourable enthalpy (hydrophobic effect, van der Waals packing, H-bonds). The result is marginal stability: ΔG_folding is negative but small (~1–3 kJ/mol per residue), so one mutation or a temperature/pH change can unfold the protein.
 
-### 4.1.2 Formula cards
+### 3.1.2 Formula cards
 
 **Levinthal state count:** `N_states = q^n`. For q = 3, n = 100: `3^100 ≈ 5 × 10^47`. At one state per nanosecond, search time ≈ 1.6 × 10^31 years — far beyond the age of the universe.
 
@@ -336,7 +300,7 @@ Proteins fold from an unfolded ensemble of q^n conformations into a single nativ
 
 **Free energy of folding:** `ΔG = ΔH − T·ΔS = ΔH + n·k_B·T·ln q`. ΔH is favourable (negative); −TΔS opposes. Per-residue stability `ΔG_res = ΔG/n`. Melting temperature `T_m = ΔH/ΔS` where ΔG = 0.
 
-### 4.1.3 Exam patterns
+### 3.1.3 Exam patterns
 
 | Pattern | What you're asked | Typical calculation |
 |---------|------------------|---------------------|
@@ -346,7 +310,7 @@ Proteins fold from an unfolded ensemble of q^n conformations into a single nativ
 | Marginal stability | "ΔG at 298 K?" | ΔH − T·ΔS; stability per residue |
 | Foldability | "Will this peptide fold?" | HP classification, net charge, length threshold |
 
-### 4.1.4 Worked example (Levinthal)
+### 3.1.4 Worked example (Levinthal)
 
 **Question:** A protein has 100 residues, each with 3 backbone conformations. How many conformations total, and how long to visit all at 1 state/ns?
 
@@ -358,14 +322,14 @@ Proteins fold from an unfolded ensemble of q^n conformations into a single nativ
 
 **Answer:** ≈ 5 × 10^47 conformations; ≈ 1.6 × 10^31 years to exhaustively search — Levinthal's paradox.
 
-### 4.1.5 Common traps
+### 3.1.5 Common traps
 
 - Thinking state count grows linearly with n: it's q^n, exponential.
 - Confusing state count with search time: time = count × time-per-state.
 - Treating Levinthal's paradox as a violation of physics: chains don't search exhaustively; they fold via funnels.
 - Quoting ΔS in kJ/mol without K^-1: entropy is kJ/(mol·K).
 
-### 4.1.6 Cross-references
+### 3.1.6 Cross-references
 
 - Practice questions: Section 4, subsections 4.1–4.4
 - Workflows: W1 (Levinthal), W2 (ΔG), W3 (HP + charge), W4 (H-bond/hydrophobic/IDP)
@@ -373,7 +337,7 @@ Proteins fold from an unfolded ensemble of q^n conformations into a single nativ
 
 ---
 
-## 4.2 Topic T2 — Misfolding and Aggregation
+## 3.2 Topic T2 — Misfolding and Aggregation
 
 **Topic ID:** `misfolding-and-aggregation`  
 **Focus:** HbS sickling, Flory-Huggins phase separation, critical chi, amyloid taxonomy  
@@ -381,11 +345,11 @@ Proteins fold from an unfolded ensemble of q^n conformations into a single nativ
 **Formula cards:** hbs-polymerisation, lattice-mixing-free-energy, critical-chi  
 **Calculator:** None — HAND CALCULATION
 
-### 4.2.1 Conceptual overview
+### 3.2.1 Conceptual overview
 
 A single surface mutation (Glu6Val on β-globin) creates a hydrophobic sticky patch that drives HbS polymerisation — but only in the deoxy (T) state. Above a critical concentration c*, free tetramer is pinned at c* and excess tetramers polymerise. Flory-Huggins theory describes polymer/solvent mixing: long chains (large N) demix at χ barely above ½, while short peptides need much poorer solvent. Amyloid is cross-β ordered material — strands perpendicular to the fibril axis, H-bonds parallel — that folded proteins must partially unfold to form.
 
-### 4.2.2 Formula cards
+### 3.2.2 Formula cards
 
 **Flory-Huggins mixing:** `ΔG_mix/(RT) = φ_p·ln(φ_p)/N + (1−φ_p)·ln(1−φ_p) + χ·φ_p·(1−φ_p)`. Log terms always negative; sign of ΔG_mix determines miscible vs demixed.
 
@@ -393,7 +357,7 @@ A single surface mutation (Glu6Val on β-globin) creates a hydrophobic sticky pa
 
 **HbS polymerisation:** `c_T = c + n·[HbS]_n`. Above c*: `c_poly = c_T − c*` (tetramer equivalents), `f_poly = (c_T − c*)/c_T`, `[fibre] = c_poly/n`. Below c*: nothing polymerises.
 
-### 4.2.3 Exam patterns
+### 3.2.3 Exam patterns
 
 | Pattern | What you're asked | Typical calculation |
 |---------|------------------|---------------------|
@@ -403,7 +367,7 @@ A single surface mutation (Glu6Val on β-globin) creates a hydrophobic sticky pa
 | Critical chi | "Long vs short chain?" | χ_c = ½(1+1/√N); compare IDR vs peptide |
 | Amyloid | "Cross-β structure?" | Strands perpendicular to axis; unfold first |
 
-### 4.2.4 Worked example (HbS mass balance)
+### 3.2.4 Worked example (HbS mass balance)
 
 **Question:** Total HbS concentration c_T = 35 mM, critical concentration c* = 22 mM, n = 7 tetramers per fibre unit. What fraction is polymerised, and what is the fibre concentration?
 
@@ -416,14 +380,14 @@ A single surface mutation (Glu6Val on β-globin) creates a hydrophobic sticky pa
 
 **Answer:** f_poly ≈ 37.1%, [fibre] ≈ 1.86 mM.
 
-### 4.2.5 Common traps
+### 3.2.5 Common traps
 
 - c_T − c* is tetramer equivalents, not fibre concentration — divide by n for fibres.
 - Below c*, f_poly = 0 (nothing polymerises).
 - Free tetramer is pinned at c* above threshold, not at c_T.
 - Log terms in Flory-Huggins are always negative (ln of fraction < 1).
 
-### 4.2.6 Cross-references
+### 3.2.6 Cross-references
 
 - Practice questions: Section 4, subsections 4.5–4.8
 - Workflows: W5 (HbS mechanism), W6 (mass balance), W7 (Flory-Huggins), W8 (critical chi), W9 (amyloid)
@@ -431,7 +395,7 @@ A single surface mutation (Glu6Val on β-globin) creates a hydrophobic sticky pa
 
 ---
 
-## 4.3 Topic T3 — Entropic Elasticity
+## 3.3 Topic T3 — Entropic Elasticity
 
 **Topic ID:** `entropic-elasticity`  
 **Focus:** Gaussian-chain force, Kuhn length/persistence length, ssDNA vs dsDNA  
@@ -439,11 +403,11 @@ A single surface mutation (Glu6Val on β-globin) creates a hydrophobic sticky pa
 **Formula cards:** entropic-force, ss-vs-ds-dna-force  
 **Calculator:** `entropic-stretch-force` (`02-stretch-force.js`)
 
-### 4.3.1 Conceptual overview
+### 3.3.1 Conceptual overview
 
 Stretching a polymer chain reduces its conformational entropy. The entropic restoring force is Hookean (linear in extension) with spring constant k = 3·k_B·T/(N·l²). The force is proportional to temperature — it vanishes at 0 K because there is no thermal motion to resist. Kuhn length l = 2p (twice the persistence length), N = L/l Kuhn segments. ssDNA (p ≈ 2.2 nm) is much easier to stretch than dsDNA (p ≈ 50 nm) because force ratio = p_ds/p_ss.
 
-### 4.3.2 Formula cards
+### 3.3.2 Formula cards
 
 **Entropic force:** `f = −3·k_B·T·R/(N·l²) = −k_spring·R`, with `k_spring = 3·k_B·T/(N·l²)`, coil size `√⟨R²⟩ = l·√N`. Kuhn length `l = 2p`, `N = L/l`, so `N·l² = L·l = 2·L·p`.
 
@@ -451,7 +415,7 @@ Stretching a polymer chain reduces its conformational entropy. The entropic rest
 
 **ssDNA vs dsDNA ratio:** `f_ss/f_ds = p_ds/p_ss` (same L, same R, benchmark vs each chain's own coil size).
 
-### 4.3.3 Exam patterns
+### 3.3.3 Exam patterns
 
 | Pattern | What you're asked | Typical calculation |
 |---------|------------------|---------------------|
@@ -461,7 +425,7 @@ Stretching a polymer chain reduces its conformational entropy. The entropic rest
 | Derivation | "Derive entropic force" | ΔS → ΔG → f = −dΔG/dR |
 | Temperature scaling | "How does f depend on T?" | f ∝ T; vanishes at 0 K |
 
-### 4.3.4 Worked example (entropic force)
+### 3.3.4 Worked example (entropic force)
 
 **Question:** A 200 nm ssDNA contour (p = 2.2 nm) is stretched to R = 5 nm at 298 K. Compute the holding force.
 
@@ -474,14 +438,14 @@ Stretching a polymer chain reduces its conformational entropy. The entropic rest
 
 **Answer:** f ≈ 70 pN (entropic, proportional to T).
 
-### 4.3.5 Common traps
+### 3.3.5 Common traps
 
 - Using L = contour length as coil size: coil size is l·√N, not L.
 - Forgetting l = 2p: using p instead of l gives a factor-4 error in N·l².
 - Forgetting factor of 3 in k_spring = 3·k_B·T/(N·l²).
 - Benchmarking R against the wrong chain's coil size (use each chain's own).
 
-### 4.3.6 Cross-references
+### 3.3.6 Cross-references
 
 - Practice questions: Section 4, subsections 4.9–4.12
 - Workflows: W10 (entropic force), W11 (ss vs ds DNA), W12 (derivation), W13 (temperature scaling)
@@ -489,7 +453,7 @@ Stretching a polymer chain reduces its conformational entropy. The entropic rest
 
 ---
 
-## 4.4 Topic T4 — Protein Machines and Allostery
+## 3.4 Topic T4 — Protein Machines and Allostery
 
 **Topic ID:** `protein-machines-and-allostery`  
 **Focus:** Nernst potential, ion transport free energy, Hill binding, Bohr effect  
@@ -497,11 +461,11 @@ Stretching a polymer chain reduces its conformational entropy. The entropic rest
 **Formula cards:** nernst-reversal-potential, pump-free-energy, hill-cooperative-binding  
 **Calculator:** None — HAND CALCULATION
 
-### 4.4.1 Conceptual overview
+### 3.4.1 Conceptual overview
 
 Ion channels and pumps move ions across membranes against electrochemical gradients. The Nernst potential is where chemical and electrical driving forces balance for a single ion. The Hill equation describes cooperative binding (θ = r^n/(1+r^n)) with n ≈ 2.8 for haemoglobin (not 4 — empirical fit). The Bohr effect shifts P50 (affinity) without changing n. Pumps cost free energy: ΔG_pump = RT·ln(in/out) + z·F·Δψ, compared against ATP hydrolysis (~50 kJ/mol).
 
-### 4.4.2 Formula cards
+### 3.4.2 Formula cards
 
 **Nernst:** `E_ion = (RT/(z·F))·ln([ion]_out/[ion]_in)`. At 25 °C: `E ≈ 59 mV·log10(out/in)` for monovalent. Anions (z = −1) flip sign. E_ion is reversal potential, not resting potential.
 
@@ -509,7 +473,7 @@ Ion channels and pumps move ions across membranes against electrochemical gradie
 
 **Hill binding:** `θ = r^n/(1+r^n)`, `r = pO₂/P50`. O₂ released per tetramer = 4·Δθ. Bohr: low pH raises P50, n unchanged. Myoglobin: n = 1, hyperbola.
 
-### 4.4.3 Exam patterns
+### 3.4.3 Exam patterns
 
 | Pattern | What you're asked | Typical calculation |
 |---------|------------------|---------------------|
@@ -519,7 +483,7 @@ Ion channels and pumps move ions across membranes against electrochemical gradie
 | Bohr effect | "P50 shift?" | P50 moves, n unchanged; acidic releases O₂ |
 | Hill coefficient | "What does n mean?" | n ≈ 2.8 ≠ 4 sites; empirical cooperativity |
 
-### 4.4.4 Worked example (Nernst)
+### 3.4.4 Worked example (Nernst)
 
 **Question:** [K⁺]_out = 5 mM, [K⁺]_in = 150 mM, T = 310 K. Compute E_K.
 
@@ -531,7 +495,7 @@ Ion channels and pumps move ions across membranes against electrochemical gradie
 
 **Answer:** E_K ≈ −91 mV.
 
-### 4.4.5 Common traps
+### 3.4.5 Common traps
 
 - z = −1 (Cl⁻) flips the sign of E_ion.
 - Ratio must be out/in, not in/out — flipping reverses the sign.
@@ -539,7 +503,7 @@ Ion channels and pumps move ions across membranes against electrochemical gradie
 - E_ion is reversal potential for that ion, not the cell's resting potential.
 - n ≈ 2.8 is empirical cooperativity, not the number of binding sites (4).
 
-### 4.4.6 Cross-references
+### 3.4.6 Cross-references
 
 - Practice questions: Section 4, subsections 4.13–4.16
 - Workflows: W14 (Nernst), W15 (Hill + Bohr), W16 (pump free energy), W17 (Hill coefficient)
@@ -547,7 +511,7 @@ Ion channels and pumps move ions across membranes against electrochemical gradie
 
 ---
 
-## 4.5 Topic T5 — Enzyme Catalysis
+## 3.5 Topic T5 — Enzyme Catalysis
 
 **Topic ID:** `enzyme-catalysis`  
 **Focus:** Transition-state barriers, Haber-Bosch vs nitrogenase, catalyst mass, Michaelis-Menten  
@@ -555,11 +519,11 @@ Ion channels and pumps move ions across membranes against electrochemical gradie
 **Formula cards:** barrier-rate, energy-per-mole-ammonia, catalyst-mass, michaelis-menten, barrier-rate-ratio  
 **Calculator:** `enzyme-barrier-rate` (`01-barrier-rate.js`)
 
-### 4.5.1 Conceptual overview
+### 3.5.1 Conceptual overview
 
 Enzymes lower the transition-state barrier, speeding both forward and reverse rates equally — they never change ΔG, K_eq, or products. The rate enhancement is exponential in the barrier difference: k_cat/k_uncat = e^(ΔΔG‡/RT). Nitrogenase uses 16 ATP per 2 NH₃ (8 per NH₃) vs Haber-Bosch (fossil-fuel H₂, high T/P). Michaelis-Menten: K_M = (k₋₂+k₂)/k₁ (not k₋₂/k₁ unless k₂ ≪ k₋₂), v = V_max·[S]/(K_M + [S]).
 
-### 4.5.2 Formula cards
+### 3.5.2 Formula cards
 
 **Barrier-to-rate:** `k = A·e^(−ΔG‡/RT)`. Rate ratio: `k_cat/k_uncat = e^(ΔΔG‡/RT)`. RT ≈ 2.48 kJ/mol at 298 K — each RT ≈ one factor of e ≈ 2.7.
 
@@ -567,7 +531,7 @@ Enzymes lower the transition-state barrier, speeding both forward and reverse ra
 
 **Michaelis-Menten:** `K_M = (k₋₂+k₂)/k₁`, `V_max = k₂·[E]_T`, `v = V_max·[S]/(K_M + [S])`. At [S] = K_M: v = V_max/2. For fraction f: [S] = K_M·f/(1−f) (90% → [S] = 9·K_M).
 
-### 4.5.3 Exam patterns
+### 3.5.3 Exam patterns
 
 | Pattern | What you're asked | Typical calculation |
 |---------|------------------|---------------------|
@@ -577,7 +541,7 @@ Enzymes lower the transition-state barrier, speeding both forward and reverse ra
 | Multi-step landscape | "Rate-limiting step?" | Largest barrier from own valley; k_fwd/k_rev = K_eq |
 | Michaelis-Menten | "Compute v?" | K_M, V_max, v; [S] for fraction of V_max |
 
-### 4.5.4 Worked example (Michaelis-Menten)
+### 3.5.4 Worked example (Michaelis-Menten)
 
 **Question:** K_M = 0.5 mM, V_max = 100 μmol/min, [S] = 2 mM. What is v? What [S] gives 90% of V_max?
 
@@ -588,14 +552,14 @@ Enzymes lower the transition-state barrier, speeding both forward and reverse ra
 
 **Answer:** v = 80 μmol/min; [S]₉₀% = 4.5 mM.
 
-### 4.5.5 Common traps
+### 3.5.5 Common traps
 
 - K_M = (k₋₂ + k₂)/k₁, not k₋₂/k₁ (unless k₂ ≪ k₋₂).
 - Mixing μM with M shifts by 10⁶.
 - Above K_M, diminishing returns: 2×[S] from K_M to 2K_M raises v from ½ to ⅔ V_max (+17%).
 - Catalyst never changes ΔG or K_eq — only speeds attainment of equilibrium.
 
-### 4.5.6 Cross-references
+### 3.5.6 Cross-references
 
 - Practice questions: Section 4, subsections 4.17–4.22
 - Workflows: W18 (barrier-to-rate), W19 (metalloenzyme), W20 (nitrogenase), W21 (multi-step), W22 (M-M), W23 (forward/reverse)
@@ -603,7 +567,7 @@ Enzymes lower the transition-state barrier, speeding both forward and reverse ra
 
 ---
 
-## 4.6 Topic T6 — Protein Engineering
+## 3.6 Topic T6 — Protein Engineering
 
 **Topic ID:** `protein-engineering`  
 **Focus:** Library size, hit probability, sequence space, Arrhenius barrier lowering  
@@ -611,11 +575,11 @@ Enzymes lower the transition-state barrier, speeding both forward and reverse ra
 **Formula cards:** library-size, library-hits, sequence-space, arrhenius  
 **Calculator:** None — HAND CALCULATION
 
-### 4.6.1 Conceptual overview
+### 3.6.1 Conceptual overview
 
 Protein engineering creates variant libraries and selects binders via phage display. Single mutants: N_single = L × 19 (n_alt = 19, not 20 — excludes wild type). Double mutants: N_double = C(L,2) × 19² (unordered pairs). Hit probability: P_hit = 1 − (1−p)^N; for 90% confidence, N ≈ 2.3/p. Sequence space = 20^n — real libraries are infinitesimal fractions. Arrhenius: barrier lowering ΔE_a = RT·ln(speedup); stability loss (40–50 kJ/mol from H-bonds) often exceeds catalytic gain (~10 kJ/mol).
 
-### 4.6.2 Formula cards
+### 3.6.2 Formula cards
 
 **Library size:** `N_single = L × n_alt`, `N_double = C(L,2) × n_alt²`, `N_total = N_single + N_double + 1` (+1 = parent). n_alt = 19.
 
@@ -625,7 +589,7 @@ Protein engineering creates variant libraries and selects binders via phage disp
 
 **Arrhenius:** `ΔE_a = RT·ln(speedup)`, `E_a = R·ln(k₂/k₁)/(1/T₁ − 1/T₂)` (absolute T in K).
 
-### 4.6.3 Exam patterns
+### 3.6.3 Exam patterns
 
 | Pattern | What you're asked | Typical calculation |
 |---------|------------------|---------------------|
@@ -635,7 +599,7 @@ Protein engineering creates variant libraries and selects binders via phage disp
 | Arrhenius | "E_a from two temperatures?" | Absolute K; R = 0.008314 kJ/(mol·K) |
 | Phage display | "Workflow?" | Library → panning → genotype-phenotype linkage |
 
-### 4.6.4 Worked example (library size)
+### 3.6.4 Worked example (library size)
 
 **Question:** A protein of length L = 12. How many single mutants, double mutants, and total library size (including parent)?
 
@@ -647,14 +611,14 @@ Protein engineering creates variant libraries and selects binders via phage disp
 
 **Answer:** 228 single, 23,826 double, 24,055 total (including parent).
 
-### 4.6.5 Common traps
+### 3.6.5 Common traps
 
 - n_alt = 19, not 20 (exclude wild type from mutants).
 - Use C(L,2) for doubles (unordered pairs), not L².
 - Don't forget +1 for the parent/wild type.
 - Library size ≪ sequence space 20^L — real libraries sample a tiny fraction.
 
-### 4.6.6 Cross-references
+### 3.6.6 Cross-references
 
 - Practice questions: Section 4, subsections 4.23–4.26
 - Workflows: W24 (phage display), W25 (library size), W26 (hit probability), W27 (Arrhenius)
@@ -662,7 +626,7 @@ Protein engineering creates variant libraries and selects binders via phage disp
 
 ---
 
-## 4.7 Topic T7 — Antibodies and Antivenom
+## 3.7 Topic T7 — Antibodies and Antivenom
 
 **Topic ID:** `antibodies-and-antivenom`  
 **Focus:** LD50 victim counts, antivenom vial dosing, V(D)J diversity, nanobody vs IgG  
@@ -670,11 +634,11 @@ Protein engineering creates variant libraries and selects binders via phage disp
 **Formula cards:** ld50-victim-count, antivenom-vial-dose  
 **Calculator:** `antivenom-dose` (`03-dose.js`)
 
-### 4.7.1 Conceptual overview
+### 3.7.1 Conceptual overview
 
 LD50 is per kg of body mass — multiply by victim mass to get lethal dose per animal, then round DOWN for whole animals. Antivenom dosing: mean toxin molar mass M̄ (normalised over relevant toxic share, not 100%), moles of toxin, antibody mass with stoichiometry r = 4 and M_Ab = 150000 g/mol, vials rounded UP. V(D)J diversity: heavy chain has D segment (V×D×J), light chain has no D (V×J for κ and λ, which ADD as alternatives), heavy×light MULTIPLY. Somatic hypermutation refines after selection; class switching changes effector function, not specificity.
 
-### 4.7.2 Formula cards
+### 3.7.2 Formula cards
 
 **LD50 victim count:** `m_lethal = m_venom/LD50` (per kg → multiply by victim mass), `N = floor(m_lethal/m_victim)`. Round DOWN — 0.9 victims = 0 whole animals.
 
@@ -682,7 +646,7 @@ LD50 is per kg of body mass — multiply by victim mass to get lethal dose per a
 
 **V(D)J diversity:** `N_heavy = V_H·D_H·J_H`, `N_light = V_κ·J_κ + V_λ·J_λ` (κ+λ add), `N_Ab = N_heavy × N_light` (heavy×light multiply).
 
-### 4.7.3 Exam patterns
+### 3.7.3 Exam patterns
 
 | Pattern | What you're asked | Typical calculation |
 |---------|------------------|---------------------|
@@ -692,7 +656,7 @@ LD50 is per kg of body mass — multiply by victim mass to get lethal dose per a
 | Nanobody vs IgG | "Mass difference?" | Nanobody ~12-15 kDa vs IgG ~150 kDa; ~8.3× less mass |
 | PROTAC/amber | "Catalytic turnover?" | TON = targets per PROTAC; UAG rarest stop |
 
-### 4.7.4 Worked example (antivenom)
+### 3.7.4 Worked example (antivenom)
 
 **Question:** Delivered venom = 105 mg. Toxin mix: 60% α-toxin (M = 8000 g/mol), 40% β-toxin (M = 12000 g/mol). Antivenom: r = 4, M_Ab = 150000 g/mol, vial = 0.05 g. How many vials?
 
@@ -704,7 +668,7 @@ LD50 is per kg of body mass — multiply by victim mass to get lethal dose per a
 
 **Answer:** 132 vials (round UP — 131.2 vials means 132 physical vials needed).
 
-### 4.7.5 Common traps
+### 3.7.5 Common traps
 
 - Normalise M̄ over relevant toxic share, not 100%.
 - Use delivered venom mass, not maximum possible yield.
@@ -712,7 +676,7 @@ LD50 is per kg of body mass — multiply by victim mass to get lethal dose per a
 - κ and λ light chains ADD (alternatives); heavy×light MULTIPLY (both needed).
 - Light chain has NO D segment.
 
-### 4.7.6 Cross-references
+### 3.7.6 Cross-references
 
 - Practice questions: Section 4, subsections 4.27–4.30
 - Workflows: W28 (LD50), W29 (antivenom dose), W30 (V(D)J), W31/PROTAC (W34)
@@ -720,7 +684,7 @@ LD50 is per kg of body mass — multiply by victim mass to get lethal dose per a
 
 ---
 
-## 4.8 Topic T8 — Protein Production and Turnover
+## 3.8 Topic T8 — Protein Production and Turnover
 
 **Topic ID:** `protein-production-and-turnover`  
 **Focus:** SPPS yield and species, peptide m/z, MS workflows, PROTAC, codon reassignment  
@@ -728,11 +692,11 @@ LD50 is per kg of body mass — multiply by victim mass to get lethal dose per a
 **Formula cards:** sp-peptide-yield, peptide-mass-to-charge  
 **Calculator:** `peptide-mass-mz` (`04-mass-mz.js`), `peptide-mz` (`05-peptide-mz.js`), `molar-mass-molecules` (`06-molar-mass.js`)
 
-### 4.8.1 Conceptual overview
+### 3.8.1 Conceptual overview
 
 Solid-phase peptide synthesis: yields multiply (Y = Y_c^n), not add losses. n couplings → n+1 residues (first residue pre-loaded). Species count = 2^n (each coupling: success or failure). Peptide mass: M = ΣM_i − (n−1)·M_H2O (one water per peptide bond). Charge depends on pH: acidic → z = 1 + #Lys + #Arg + #His; basic → z = 1 + #Asp + #Glu. m/z = (M + z·m_p)/z = M/z + m_p. Three m/z peaks = one protein at three charge states, not three peptides.
 
-### 4.8.2 Formula cards
+### 3.8.2 Formula cards
 
 **SPPS yield:** `Y(n) = (Y_coupling)^n`, `n_max = floor(ln(Y_target)/ln(Y_coupling))`, `N_species = 2^n`. Floor, not round UP. n couplings → n+1 residues.
 
@@ -740,7 +704,7 @@ Solid-phase peptide synthesis: yields multiply (Y = Y_c^n), not add losses. n co
 
 **Molar mass/moles/molecules:** `M = kDa × 1000`, `n = mass/M`, `N = n·N_A`.
 
-### 4.8.3 Exam patterns
+### 3.8.3 Exam patterns
 
 | Pattern | What you're asked | Typical calculation |
 |---------|------------------|---------------------|
@@ -750,7 +714,7 @@ Solid-phase peptide synthesis: yields multiply (Y = Y_c^n), not add losses. n co
 | Charge/m/z | "What is m/z?" | z from pH rules; m/z = (M + z·m_p)/z |
 | MS workflow | "Top-down vs bottom-up?" | Intact mass vs digested; shared vs unique peptides |
 
-### 4.8.4 Worked example (peptide mass + m/z)
+### 3.8.4 Worked example (peptide mass + m/z)
 
 **Question:** Hexapeptide F G K A E L at very acidic pH. Free AA masses: F=165.192, G=75.067, K=146.19, A=89.094, E=147.130, L=131.175 (g/mol). Find M, z, m/z.
 
@@ -762,14 +726,14 @@ Solid-phase peptide synthesis: yields multiply (Y = Y_c^n), not add losses. n co
 
 **Answer:** M = 663.773 g/mol, z = +2, m/z = 332.9.
 
-### 4.8.5 Common traps
+### 3.8.5 Common traps
 
 - Subtract n−1 waters, not n (6 residues → 5 bonds → 5 waters).
 - At very acidic pH, Asp/Glu and C-term are protonated (neutral, 0).
 - Three m/z peaks = one protein at three charge states, not three peptides.
 - Proton mass m_p = 1.007 Da is added per charge, not ignored.
 
-### 4.8.6 Cross-references
+### 3.8.6 Cross-references
 
 - Practice questions: Section 4, subsections 4.31–4.34
 - Workflows: W31 (SPPS), W32 (peptide m/z), W33 (top-down vs bottom-up), W34 (PROTAC)
@@ -777,7 +741,7 @@ Solid-phase peptide synthesis: yields multiply (Y = Y_c^n), not add losses. n co
 
 ---
 
-## 4.9 Topic T9 — Proteins as Materials and Food
+## 3.9 Topic T9 — Proteins as Materials and Food
 
 **Topic ID:** `proteins-as-materials-and-food`  
 **Focus:** Self-assembly, strength/toughness, metal-binding capacity, alternative proteins  
@@ -785,11 +749,11 @@ Solid-phase peptide synthesis: yields multiply (Y = Y_c^n), not add losses. n co
 **Formula cards:** self-assembly-equilibrium, strength-toughness, metal-binding-capacity  
 **Calculator:** None — HAND CALCULATION
 
-### 4.9.1 Conceptual overview
+### 3.9.1 Conceptual overview
 
 Self-assembly: ΔG° = ΔH − TΔS, K_eq = e^(−ΔG°/RT), f_assembled = K_eq/(1+K_eq). ΔG = 0 means 50% assembled (T_c = ΔH/ΔS), not "stops". Fibre mechanics: strength σ = F_max/A (A = πd²/4), toughness U = ∫σ dε (area under curve, not σ×ε unless linear). Metal-binding capacity: C = w_p·s·M_metal/M_protein per g dry fibre (scale by protein fraction, not per g protein). Alternative proteins bypass whole-animal conversion loss (~70–90%).
 
-### 4.9.2 Formula cards
+### 3.9.2 Formula cards
 
 **Self-assembly:** `ΔG° = ΔH − TΔS`, `K_eq = e^(−ΔG°/RT)`, `f_assembled = K_eq/(1+K_eq)`. Match J/kJ units with R. T_c = ΔH/ΔS where ΔG = 0.
 
@@ -797,7 +761,7 @@ Self-assembly: ΔG° = ΔH − TΔS, K_eq = e^(−ΔG°/RT), f_assembled = K_eq/
 
 **Metal-binding capacity:** `C = w_p·s·M_metal/M_protein` (g metal per g dry fibre). Working capacity = measured occupancy × theoretical.
 
-### 4.9.3 Exam patterns
+### 3.9.3 Exam patterns
 
 | Pattern | What you're asked | Typical calculation |
 |---------|------------------|---------------------|
@@ -807,7 +771,7 @@ Self-assembly: ΔG° = ΔH − TΔS, K_eq = e^(−ΔG°/RT), f_assembled = K_eq/
 | Metal capacity | "mg metal per g fibre?" | C = w_p·s·M_metal/M_protein; scale by fibre fraction |
 | Alternative proteins | "Plant→animal loss?" | ~70–90% biomass lost; alternatives bypass |
 
-### 4.9.4 Worked example (self-assembly)
+### 3.9.4 Worked example (self-assembly)
 
 **Question:** Protein filament at 25 °C: ΔH = −30.0 kJ/mol, ΔS = −60 J/(mol·K). Find ΔG, K_eq, f_assembled.
 
@@ -819,14 +783,14 @@ Self-assembly: ΔG° = ΔH − TΔS, K_eq = e^(−ΔG°/RT), f_assembled = K_eq/
 
 **Answer:** ΔG = −12.1 kJ/mol, K_eq ≈ 1.3×10², f_assembled ≈ 99.3%.
 
-### 4.9.5 Common traps
+### 3.9.5 Common traps
 
 - Convert ΔS to kJ before subtracting from ΔH (J vs kJ → 1000× error).
 - ΔG = 0 means f = 0.5 (50% assembled), not "stops assembling".
 - Toughness is area, not σ×ε (only for linear-to-failure).
 - Capacity is per g dry fibre, not per g protein (scale by w_p).
 
-### 4.9.6 Cross-references
+### 3.9.6 Cross-references
 
 - Practice questions: Section 4, subsections 4.35–4.38
 - Workflows: W35 (self-assembly), W36 (fibre mechanics), W37 (metal capacity), W38 (materials interpretation)
@@ -834,7 +798,7 @@ Self-assembly: ΔG° = ΔH − TΔS, K_eq = e^(−ΔG°/RT), f_assembled = K_eq/
 
 ---
 
-## 4.10 Topic T10 — Module Orientation and Take-Homes
+## 3.10 Topic T10 — Module Orientation and Take-Homes
 
 **Topic ID:** `module-orientation-and-take-homes`  
 **Focus:** BIO2 recap, BIO3 take-homes, sequence→function, digital vs analog  
@@ -842,17 +806,17 @@ Self-assembly: ΔG° = ΔH − TΔS, K_eq = e^(−ΔG°/RT), f_assembled = K_eq/
 **Formula cards:** sequence-space, michaelis-menten  
 **Calculator:** None — HAND CALCULATION
 
-### 4.10.1 Conceptual overview
+### 3.10.1 Conceptual overview
 
 BIO3's three take-home messages: (1) protein versatility — one polypeptide can fold, catalyse, bind, transport, signal, and form materials; (2) non-animal sourcing — recombinant, fermentation, and cell-cultured proteins bypass inefficient whole-animal conversion; (3) proteins as materials — silk, amyloid, fibres have mechanical properties beyond their biological roles. The cross-cutting theme is digital (DNA sequence) → analog (protein 3D structure/function). DNA alone is insufficient — needs ribosome, chaperones, partners, PTMs, cofactors.
 
-### 4.10.2 Formula cards
+### 3.10.2 Formula cards
 
 **Sequence space:** `N_aa = 20^n`, `N_DNA = 4^n`, `N_aa/N_DNA = 5^n` — counts sequences, not functional folds.
 
 **Rate concentration-dependence:** `v = V_max·[S]/(K_M + [S])` — first-order at low [S], zero-order at saturation.
 
-### 4.10.3 Exam patterns
+### 3.10.3 Exam patterns
 
 | Pattern | What you're asked | Typical calculation |
 |---------|------------------|---------------------|
@@ -861,7 +825,7 @@ BIO3's three take-home messages: (1) protein versatility — one polypeptide can
 | DNA insufficiency | "Why not DNA alone?" | Needs ribosome, chaperones, partners, PTMs, cofactors |
 | Digital→analog | "Sequence→function?" | Digital DNA encodes analog 3D structure and function |
 
-### 4.10.4 Worked example (sequence space)
+### 3.10.4 Worked example (sequence space)
 
 **Question:** A 120-residue protein: how many possible sequences? What fraction are functional folds?
 
@@ -872,26 +836,25 @@ BIO3's three take-home messages: (1) protein versatility — one polypeptide can
 
 **Answer:** 20^120 ≈ 10^156 sequences; functional fraction unknown and extremely small.
 
-### 4.10.5 Common traps
+### 3.10.5 Common traps
 
 - Don't swap BIO2 and BIO3 take-homes (different domains).
 - 5^120 counts sequences, not functional folds.
 - DNA alone is insufficient — cellular machinery required.
 - Give an example for each BIO3 message (versatility, non-animal, materials).
 
-### 4.10.6 Cross-references
+### 3.10.6 Cross-references
 
 - Practice questions: Section 4, subsections 4.39–4.40
 - Workflows: W39 (module take-homes), W40 (sequence space + insufficiency)
 - Formula cards: Section 1.5 (T10 formulas)
 
 ---
-
-# Section 5 — Per-Practice-Question Deep Dives (All 40 Questions)
+# Section 4 — Per-Practice-Question Deep Dives (All 40 Questions)
 
 Each practice question is covered in depth within its topic subsection in Section 4 (Per-Topic Deep Dives T1–T10). This section provides a consolidated index of all 40 questions with their topic, type, difficulty, linked calculator, and cross-reference to the Section 4 subsection where the full step-by-step walkthrough appears.
 
-## 5.1 Question Index by Topic
+## 4.1 Question Index by Topic
 
 | # | Question ID | Topic | Type | Difficulty | Calculator | Full walkthrough |
 |---|-------------|-------|------|------------|------------|------------------|
@@ -937,13 +900,169 @@ Each practice question is covered in depth within its topic subsection in Sectio
 | 40 | `bio3-q-module-orientation-and-take-homes-2` | T10 | Explanation | medium | HAND CALCULATION | Section 4.10.2 |
 
 ---
-# Section 6 — Worked Problem Workflows (W1–W40)
+# Section 5 — Calculator Coverage Matrix
+
+This matrix maps each of the six calculator apps to the topics, formula cards, and practice questions it covers. Use it to decide, for any given exam question, whether a calculator is available or whether hand calculation is required.
+
+## 5.1 Calculator → Topic Mapping
+
+| Calculator ID | Calculator App | Topic | Topic Name | Formula Cards | Practice Questions Covered |
+|---------------|---------------|-------|------------|---------------|---------------------------|
+| `01` | `enzyme-barrier-rate` (`01-barrier-rate.js`) | T5 | Enzyme Catalysis | barrier-rate, energy-per-mole-ammonia, catalyst-mass, michaelis-menten, barrier-rate-ratio | `bio3-q-enzyme-catalysis-1`, `-3`, `-6` |
+| `02` | `entropic-stretch-force` (`02-stretch-force.js`) | T3 | Entropic Elasticity | entropic-force, ss-vs-ds-dna-force | `bio3-q-entropic-elasticity-1`, `-2`, `-3` |
+| `03` | `antivenom-dose` (`03-dose.js`) | T7 | Antibodies and Antivenom | ld50-victim-count, antivenom-vial-dose | `bio3-q-antibodies-and-antivenom-2`, `-4` |
+| `04` | `peptide-mass-mz` (`04-mass-mz.js`) | T8 | Protein Production and Turnover | peptide-mass-to-charge | `bio3-q-protein-production-and-turnover-3` |
+| `05` | `peptide-mz` (`05-peptide-mz.js`) | T8 | Protein Production and Turnover | peptide-mass-to-charge | `bio3-q-protein-production-and-turnover-2` |
+| `06` | `molar-mass-molecules` (`06-molar-mass.js`) | T8 | Protein Production and Turnover | (molar mass/moles/molecules formula card) | — (supports T8 mass calculations) |
+
+## 5.2 Topic → Calculator Coverage
+
+| Topic | Topic Name | Calculator | Coverage |
+|-------|------------|------------|----------|
+| T1 | Protein Structure and Folding | None | HAND CALCULATION only |
+| T2 | Misfolding and Aggregation | None | HAND CALCULATION only |
+| T3 | Entropic Elasticity | `02` entropic-stretch-force | Q1–Q3 calculator; Q4 conceptual |
+| T4 | Protein Machines and Allostery | None | HAND CALCULATION only |
+| T5 | Enzyme Catalysis | `01` enzyme-barrier-rate | Q1, Q3, Q6 calculator; Q2, Q4, Q5 mixed |
+| T6 | Protein Engineering | None | HAND CALCULATION only |
+| T7 | Antibodies and Antivenom | `03` antivenom-dose | Q2, Q4 calculator; Q1, Q3 hand/explanation |
+| T8 | Protein Production and Turnover | `04`, `05`, `06` | Q2 (`05`), Q3 (`04`,`05`); Q1, Q4 hand |
+| T9 | Proteins as Materials and Food | None | HAND CALCULATION only |
+| T10 | Module Orientation and Take-Homes | None | HAND CALCULATION only |
+
+## 5.3 Questions Solvable by Calculator (20 of 40)
+
+| # | Question ID | Topic | Calculator | Notes |
+|---|-------------|-------|------------|-------|
+| 9 | `bio3-q-entropic-elasticity-1` | T3 | `02` | Direct force computation |
+| 10 | `bio3-q-entropic-elasticity-2` | T3 | `02` | Verify f from derivation |
+| 11 | `bio3-q-entropic-elasticity-3` | T3 | `02` | Compute f for each chain, then ratio |
+| 17 | `bio3-q-enzyme-catalysis-1` | T5 | `01` | Barrier-to-rate |
+| 19 | `bio3-q-enzyme-catalysis-3` | T5 | `01` | Barrier-to-rate, hard |
+| 22 | `bio3-q-enzyme-catalysis-6` | T5 | `01` | Barrier rate ratio |
+| 28 | `bio3-q-antibodies-and-antivenom-2` | T7 | `03` | Antivenom vial dose |
+| 30 | `bio3-q-antibodies-and-antivenom-4` | T7 | `03` | Interpretation with calculator |
+| 32 | `bio3-q-protein-production-and-turnover-2` | T8 | `05` | Peptide m/z derivation |
+| 33 | `bio3-q-protein-production-and-turnover-3` | T8 | `04`,`05` | Peptide mass/m/z interpretation |
+
+## 5.4 Questions Requiring Hand Calculation (20 of 40)
+
+| # | Question ID | Topic | Reason |
+|---|-------------|-------|--------|
+| 1–4 | `bio3-q-protein-structure-and-folding-*` | T1 | No calculator for T1 |
+| 5–8 | `bio3-q-misfolding-and-aggregation-*` | T2 | No calculator for T2 |
+| 12 | `bio3-q-entropic-elasticity-4` | T3 | Conceptual explanation |
+| 13–16 | `bio3-q-protein-machines-and-allostery-*` | T4 | No calculator for T4 |
+| 18 | `bio3-q-enzyme-catalysis-2` | T5 | Explanation |
+| 20 | `bio3-q-enzyme-catalysis-4` | T5 | Interpretation |
+| 21 | `bio3-q-enzyme-catalysis-5` | T5 | Michaelis-Menten (no calculator) |
+| 23–26 | `bio3-q-protein-engineering-*` | T6 | No calculator for T6 |
+| 27 | `bio3-q-antibodies-and-antivenom-1` | T7 | LD50 (hand calculation) |
+| 29 | `bio3-q-antibodies-and-antivenom-3` | T7 | V(D)J (explanation) |
+| 31 | `bio3-q-protein-production-and-turnover-1` | T8 | SPPS yield (hand calculation) |
+| 34 | `bio3-q-protein-production-and-turnover-4` | T8 | PROTAC (explanation) |
+| 35–38 | `bio3-q-proteins-as-materials-and-food-*` | T9 | No calculator for T9 |
+| 39–40 | `bio3-q-module-orientation-and-take-homes-*` | T10 | No calculator for T10 |
+
+---
+
+# Section 6 — Calculator Gap Analysis
+
+This section identifies the gap topics — those with no linked calculator — and explains how to handle them by hand calculation. Six of the ten topics (T1, T2, T4, T6, T9, T10) have no calculator, covering 20 of the 40 practice questions.
+
+## 6.1 Gap Topics Summary
+
+| Topic | Topic Name | Questions | Calculator | Handling |
+|-------|------------|-----------|------------|----------|
+| T1 | Protein Structure and Folding | 4 (Q1–Q4) | None | HAND CALCULATION — Levinthal q^n, ΔG = ΔH − TΔS, net charge |
+| T2 | Misfolding and Aggregation | 4 (Q5–Q8) | None | HAND CALCULATION — HbS mass balance, Flory-Huggins, χ_c |
+| T4 | Protein Machines and Allostery | 4 (Q13–Q16) | None | HAND CALCULATION — Nernst, Hill, pump free energy |
+| T6 | Protein Engineering | 4 (Q23–Q26) | None | HAND CALCULATION — Library size, hit probability, Arrhenius |
+| T9 | Proteins as Materials and Food | 4 (Q35–Q38) | None | HAND CALCULATION — Self-assembly, strength/toughness, metal capacity |
+| T10 | Module Orientation and Take-Homes | 2 (Q39–Q40) | None | HAND CALCULATION — Sequence space, conceptual |
+
+Total gap questions: 22 of 40 (some T5/T8 questions also lack calculators)
+
+## 6.2 Hand Calculation Rules by Topic
+
+### T1 — Protein Structure and Folding
+
+**Levinthal state count:** `N_states = q^n`. Use `log10(N_states) = n·log10(q)` for large n. Time = N_states × 10⁻⁹ s, convert to years (÷ 3.156×10⁷).
+
+**Chain-entropy penalty:** `ΔS_folding = −n·k_B·ln q`. Convert to kJ/(mol·K) by multiplying by N_A and dividing by 1000.
+
+**Free energy of folding:** `ΔG = ΔH − TΔS = ΔH + n·k_B·T·ln q`. The `-TΔS` term is positive (destabilizing). Per-residue stability: `ΔG/n`.
+
+**Net charge at pH 7.0:** Sum side-chain charges (K=+1, R=+1, D=−1, E=−1, H≈0) plus termini (+1 N-term, −1 C-term). Proline is hydrophobic in HP model.
+
+### T2 — Misfolding and Aggregation
+
+**HbS polymerisation:** `c_T = c + n·[HbS]_n`. Above c*: free tetramer pinned at c*, `c_poly = c_T − c*`, `f_poly = (c_T − c*)/c_T`, `[fibre] = c_poly/n`. Below c*: f_poly = 0.
+
+**Flory-Huggins:** `ΔG_mix/(RT) = φ_p·ln(φ_p)/N + (1−φ_p)·ln(1−φ_p) + χ·φ_p·(1−φ_p)`. Log terms are always negative. ΔG_mix < 0 → miscible; ΔG_mix > 0 → demixed.
+
+**Critical chi:** `χ_c ≈ ½(1 + 1/√N)`. Long chains (large N) → χ_c → ½ (demix easily). Short peptides → χ_c much above ½.
+
+### T4 — Protein Machines and Allostery
+
+**Nernst:** `E_ion = (RT/(z·F))·ln([ion]_out/[ion]_in)`. At 25 °C: `E ≈ 59 mV·log10(out/in)` for monovalent. Anions flip sign.
+
+**Pump free energy:** `ΔG_pump = RT·ln([ion]_in/[ion]_out) + z·F·Δψ`. Convert mV to V before multiplying by F.
+
+**Hill binding:** `θ = r^n/(1+r^n)`, `r = pO₂/P50`. O₂ released per tetramer = 4·Δθ. Bohr: low pH raises P50, n unchanged. n ≈ 2.8 ≠ 4 binding sites.
+
+### T6 — Protein Engineering
+
+**Library size:** `N_single = L × 19`, `N_double = C(L,2) × 19²`, `N_total = N_single + N_double + 1`. n_alt = 19 (exclude wild type).
+
+**Hit probability:** `P_hit = 1 − (1−p)^N`. For 90% confidence: `N = ln(0.1)/ln(1−p)`, round UP. `N·p` is expected count, not probability.
+
+**Arrhenius:** `ΔE_a = RT·ln(speedup)`. Use absolute temperature in kelvin. R = 0.008314 kJ/(mol·K).
+
+### T9 — Proteins as Materials and Food
+
+**Self-assembly:** `ΔG° = ΔH − TΔS`. Convert ΔS to kJ before subtracting from ΔH. `K_eq = e^(−ΔG°/(RT))`. `f_assembled = K_eq/(1+K_eq)`.
+
+**Strength/toughness:** `σ = F_max/A`, `A = πd²/4`. Toughness = area under σ–ε curve (triangle + trapezium), not σ×ε unless linear.
+
+**Metal-binding capacity:** `C = w_p·s·M_metal/M_protein` per g dry fibre. Working capacity = measured occupancy × theoretical.
+
+### T10 — Module Orientation and Take-Homes
+
+**Sequence space:** `N_aa = 20^n`, `N_DNA = 4^n`, `N_aa/N_DNA = 5^n`. Counts sequences, not functional folds.
+
+No calculation-heavy questions; primarily explanation and recall.
+
+## 6.3 Rounding Rules (Critical for Hand Calculation)
+
+| Rule | Direction | Applied To |
+|------|-----------|------------|
+| Victims | ROUND DOWN (floor) | LD50 victim counts — only whole animals |
+| Vials | ROUND UP (ceil) | Antivenom vial doses — partial vial needs whole vial |
+| SPPS couplings | ROUND DOWN (floor) | Max chain length at purity target — 0.99^69 < 0.5 fails |
+| Library size | N/A (integer count) | Single/double mutant counts are exact integers |
+
+## 6.4 Recommended Calculator Additions (Not Implemented)
+
+The following calculators would close the remaining gaps:
+
+| Proposed ID | Topic | Formula | Priority |
+|-------------|-------|---------|----------|
+| `07` | T1 | Levinthal q^n + ΔG_folding | High (4 questions) |
+| `08` | T2 | HbS mass balance + c* threshold | High (4 questions) |
+| `09` | T4 | Nernst potential + Hill binding | High (4 questions) |
+| `10` | T6 | Library size + hit probability | Medium (4 questions) |
+| `11` | T9 | Self-assembly + metal capacity | Medium (4 questions) |
+
+---
+
+# Section 7 — Worked Problem Workflows (W1–W40)
 
 Each deep dive gives: the question ID and full text, difficulty and type, what it tests (generalized problem type), a step-by-step generalized problem-solving procedure, formulas with LaTeX, the linked calculator (ID + variable) or `HAND CALCULATION`, 2–3 generalized variations, common mistakes, and cross-references to theory/formula card/calculator/worked example. Every claim is traceable to source files under `src/bio3/`; no TODO/FIXME/placeholders.
 
-## 3.1 Topic T1 — Protein Structure and Folding (4 questions)
+## 6.1 Topic T1 — Protein Structure and Folding (4 questions)
 
-### 3.1.1 `bio3-q-protein-structure-and-folding-1`
+### 6.1.1 `bio3-q-protein-structure-and-folding-1`
 
 **Question:** Classify each amino acid in a given 9-residue peptide as hydrophobic (H) or polar (P) using the HP model, compute the net charge at pH 7.0, and state whether the peptide is long enough to fold into a stable tertiary structure.
 
@@ -977,7 +1096,7 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-### 3.1.2 `bio3-q-protein-structure-and-folding-2`
+### 6.1.2 `bio3-q-protein-structure-and-folding-2`
 
 **Question:** A protein has n residues and each residue can take q backbone conformations. How many total conformations exist, and how long would it take to visit them all at one state per nanosecond?
 
@@ -1012,7 +1131,7 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-### 3.1.3 `bio3-q-protein-structure-and-folding-3`
+### 6.1.3 `bio3-q-protein-structure-and-folding-3`
 
 **Question:** A protein of n residues folds with enthalpy change ΔH and entropy change ΔS. Compute the free energy of folding ΔG, the entropy penalty per residue, and assess marginal stability at 298 K.
 
@@ -1048,7 +1167,7 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-### 3.1.4 `bio3-q-protein-structure-and-folding-4`
+### 6.1.4 `bio3-q-protein-structure-and-folding-4`
 
 **Question:** Explain why hydrogen bonds do not drive protein folding, why the hydrophobic effect is the main folding force, and how an intrinsically disordered protein (IDP) can be functional without a single native structure.
 
@@ -1082,9 +1201,9 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-## 3.2 Topic T2 — Misfolding and Aggregation (4 questions)
+## 6.2 Topic T2 — Misfolding and Aggregation (4 questions)
 
-### 3.2.1 `bio3-q-misfolding-and-aggregation-1`
+### 6.2.1 `bio3-q-misfolding-and-aggregation-1`
 
 **Question:** Explain how the sickle-cell mutation (Glu6Val in β-globin) causes HbS polymerisation, why only deoxygenated HbS polymerises, and why reoxygenation reverses sickling.
 
@@ -1118,7 +1237,7 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-### 3.2.2 `bio3-q-misfolding-and-aggregation-2`
+### 6.2.2 `bio3-q-misfolding-and-aggregation-2`
 
 **Question:** Given total HbS concentration c_T and critical concentration c*, compute the fraction of HbS polymerised, the concentration of polymerised tetramers, and the fibre concentration for a given n.
 
@@ -1153,7 +1272,7 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-### 3.2.3 `bio3-q-misfolding-and-aggregation-3`
+### 6.2.3 `bio3-q-misfolding-and-aggregation-3`
 
 **Question:** Compute ΔG_mix/(RT) for a protein-polymer mixture at a given volume fraction φ_p and interaction parameter χ, and decide whether phase separation occurs.
 
@@ -1187,7 +1306,7 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-### 3.2.4 `bio3-q-misfolding-and-aggregation-4`
+### 6.2.4 `bio3-q-misfolding-and-aggregation-4`
 
 **Question:** Interpret amyloid taxonomy: cross-β architecture, why folded β-sheet-rich proteins must unfold before polymerising, why long IDRs demix more easily than short peptides, and how prion conformation is contagious.
 
@@ -1221,9 +1340,9 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-## 3.3 Topic T3 — Entropic Elasticity (4 questions)
+## 6.3 Topic T3 — Entropic Elasticity (4 questions)
 
-### 3.3.1 `bio3-q-entropic-elasticity-1`
+### 6.3.1 `bio3-q-entropic-elasticity-1`
 
 **Question:** Compute the entropic force holding a single-stranded DNA (contour length 200 nm, persistence length 1 nm) stretched to R = 10 nm at 300 K.
 
@@ -1259,7 +1378,7 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-### 3.3.2 `bio3-q-entropic-elasticity-2`
+### 6.3.2 `bio3-q-entropic-elasticity-2`
 
 **Question:** Derive the entropic force f = −T(dS/dR) from ΔS = −3k_B R²/(2Nl²), and show the chain behaves as a Hookean spring with k = 3k_BT/(Nl²).
 
@@ -1295,7 +1414,7 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-### 3.3.3 `bio3-q-entropic-elasticity-3`
+### 6.3.3 `bio3-q-entropic-elasticity-3`
 
 **Question:** Compare the force needed to stretch ssDNA and dsDNA (same contour length L, same extension R) to the same fractional extension. Explain the persistence-length dependence.
 
@@ -1329,7 +1448,7 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-### 3.3.4 `bio3-q-entropic-elasticity-4`
+### 6.3.4 `bio3-q-entropic-elasticity-4`
 
 **Question:** Explain why the entropic spring's entropy change is temperature-independent, why both ΔG and f scale with T, why work = ½fR not fR, and what dominates near full extension.
 
@@ -1363,9 +1482,9 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-## 3.4 Topic T4 — Protein Machines and Allostery (4 questions)
+## 6.4 Topic T4 — Protein Machines and Allostery (4 questions)
 
-### 3.4.1 `bio3-q-protein-machines-and-allostery-1`
+### 6.4.1 `bio3-q-protein-machines-and-allostery-1`
 
 **Question:** Compute the Nernst reversal potential for K⁺ (inside 150 mM, outside 5 mM) at 37 °C, and for Cl⁻ (inside 10 mM, outside 110 mM). Explain the sign difference.
 
@@ -1404,7 +1523,7 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-### 3.4.2 `bio3-q-protein-machines-and-allostery-2`
+### 6.4.2 `bio3-q-protein-machines-and-allostery-2`
 
 **Question:** Given Hill parameters (P50, n) for haemoglobin at two pH values, compute O₂ saturation θ at a given pO₂, the O₂ released per tetramer between lung and tissue, and explain the Bohr effect.
 
@@ -1439,7 +1558,7 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-### 3.4.3 `bio3-q-protein-machines-and-allostery-3`
+### 6.4.3 `bio3-q-protein-machines-and-allostery-3`
 
 **Question:** Estimate the free energy cost of pumping 3 Na⁺ out and 2 K⁺ in per ATP, given ion concentrations and membrane potential. Compare with ATP hydrolysis energy.
 
@@ -1481,7 +1600,7 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-### 3.4.4 `bio3-q-protein-machines-and-allostery-4`
+### 6.4.4 `bio3-q-protein-machines-and-allostery-4`
 
 **Question:** Explain why the Hill coefficient n ≈ 2.8 for haemoglobin is not equal to 4 (number of haems), why myoglobin has n = 1, and why denaturation is not the Bohr effect.
 
@@ -1514,10 +1633,9 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 **Cross-references:** Formula card: `bio3-f-protein-machines-and-allostery-hill-cooperative-binding`. Calculator: none — HAND CALCULATION. Worked example: Hill coefficient interpretation. Related: `bio3-q-protein-machines-and-allostery-2` (quantitative Hill, same topic).
 
+## 6.5 Topic T5 — Enzyme Catalysis (6 questions)
 
-## 3.5 Topic T5 — Enzyme Catalysis (6 questions)
-
-### 3.5.1 `bio3-q-enzyme-catalysis-1`
+### 6.5.1 `bio3-q-enzyme-catalysis-1`
 
 **Question:** Given an uncatalysed barrier ΔG‡_uncat and a catalysed barrier ΔG‡_cat, compute the rate enhancement k_cat/k_uncat at 298 K.
 
@@ -1551,7 +1669,7 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-### 3.5.2 `bio3-q-enzyme-catalysis-2`
+### 6.5.2 `bio3-q-enzyme-catalysis-2`
 
 **Question:** Explain why a metal ion alone is insufficient for catalysis, describe the enzyme cycle (binding → reaction → release), and list enzyme advantages vs inorganic catalysts.
 
@@ -1584,7 +1702,7 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-### 3.5.3 `bio3-q-enzyme-catalysis-3`
+### 6.5.3 `bio3-q-enzyme-catalysis-3`
 
 **Question:** Compare Haber-Bosch vs nitrogenase energy per mole NH₃; compute catalyst mass from activity for an industrial ammonia process.
 
@@ -1618,7 +1736,7 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-### 3.5.4 `bio3-q-enzyme-catalysis-4`
+### 6.5.4 `bio3-q-enzyme-catalysis-4`
 
 **Question:** Given a multi-step energy profile with several valleys and peaks, identify the rate-limiting step, predict the effect of a mutation that deepens an intermediate valley, and state what is unchanged.
 
@@ -1652,7 +1770,7 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-### 3.5.5 `bio3-q-enzyme-catalysis-5`
+### 6.5.5 `bio3-q-enzyme-catalysis-5`
 
 **Question:** Given k₁, k₋₂, k₂, [E]_T, [S], compute K_M, V_max, and reaction velocity v. Find [S] for 90% of V_max.
 
@@ -1687,7 +1805,7 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-### 3.5.6 `bio3-q-enzyme-catalysis-6`
+### 6.5.6 `bio3-q-enzyme-catalysis-6`
 
 **Question:** Interpret a barrier-rate ratio: given ΔΔG‡, explain why the speed-up is exponential, why lowering the transition state speeds both forward and reverse equally, and why K_eq is unchanged.
 
@@ -1722,9 +1840,9 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-## 3.6 Topic T6 — Protein Engineering (4 questions)
+## 6.6 Topic T6 — Protein Engineering (4 questions)
 
-### 3.6.1 `bio3-q-protein-engineering-1`
+### 6.6.1 `bio3-q-protein-engineering-1`
 
 **Question:** Describe the phage display workflow for directed evolution, explain genotype-phenotype linkage, and state what panning selects for.
 
@@ -1759,7 +1877,7 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-### 3.6.2 `bio3-q-protein-engineering-2`
+### 6.6.2 `bio3-q-protein-engineering-2`
 
 **Question:** Compute single- and double-mutant library sizes for a protein of length L with n_alt = 19 alternatives per position; compute total library size including parent.
 
@@ -1793,7 +1911,7 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-### 3.6.3 `bio3-q-protein-engineering-3`
+### 6.6.3 `bio3-q-protein-engineering-3`
 
 **Question:** Given library size N and per-clone hit probability p, compute expected hits N·p and probability of ≥1 hit P_hit = 1 − (1−p)^N. Determine N for 90% confidence.
 
@@ -1827,7 +1945,7 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-### 3.6.4 `bio3-q-protein-engineering-4`
+### 6.6.4 `bio3-q-protein-engineering-4`
 
 **Question:** Compute Arrhenius barrier lowering ΔE_a for a given speed-up; discuss why lost H-bonds (40–50 kJ/mol stability) can exceed catalytic gain.
 
@@ -1861,9 +1979,9 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-## 3.7 Topic T7 — Antibodies and Antivenom (4 questions)
+## 6.7 Topic T7 — Antibodies and Antivenom (4 questions)
 
-### 3.7.1 `bio3-q-antibodies-and-antivenom-1`
+### 6.7.1 `bio3-q-antibodies-and-antivenom-1`
 
 **Question:** Given venom mass per bite, LD50 (mg/kg), and victim mass, compute the number of victims one bite could kill (round DOWN).
 
@@ -1898,7 +2016,7 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-### 3.7.2 `bio3-q-antibodies-and-antivenom-2`
+### 6.7.2 `bio3-q-antibodies-and-antivenom-2`
 
 **Question:** Given venom composition (weight fractions and molecular weights), delivered venom mass, antivenom antibody mass, stoichiometry, and vial content, compute required vials (round UP).
 
@@ -1934,7 +2052,7 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-### 3.7.3 `bio3-q-antibodies-and-antivenom-3`
+### 6.7.3 `bio3-q-antibodies-and-antivenom-3`
 
 **Question:** Compute V(D)J combinatorial diversity for heavy and light chains; explain junctional diversity, somatic hypermutation, and class switching.
 
@@ -1969,7 +2087,7 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-### 3.7.4 `bio3-q-antibodies-and-antivenom-4`
+### 6.7.4 `bio3-q-antibodies-and-antivenom-4`
 
 **Question:** Compare nanobody vs IgG antivenom: mass ratio, vial count implications, recombinant manufacture advantage.
 
@@ -2004,9 +2122,9 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-## 3.8 Topic T8 — Protein Production and Turnover (4 questions)
+## 6.8 Topic T8 — Protein Production and Turnover (4 questions)
 
-### 3.8.1 `bio3-q-protein-production-and-turnover-1`
+### 6.8.1 `bio3-q-protein-production-and-turnover-1`
 
 **Question:** Compute SPPS yield Y = (Y_coupling)^n for n couplings; find max residues for a target yield; compute sequence species count 2^n.
 
@@ -2040,7 +2158,7 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-### 3.8.2 `bio3-q-protein-production-and-turnover-2`
+### 6.8.2 `bio3-q-protein-production-and-turnover-2`
 
 **Question:** Given a peptide sequence, compute neutral mass M = Σm_res + M_H2O, charge z from pH rules, and m/z = (M + z·m_p)/z. Explain charge-state peak spacing.
 
@@ -2077,7 +2195,7 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-### 3.8.3 `bio3-q-protein-production-and-turnover-3`
+### 6.8.3 `bio3-q-protein-production-and-turnover-3`
 
 **Question:** Interpret top-down vs bottom-up MS for two isoforms differing by one residue; explain shared vs unique peptides; digest-or-not as sample prep.
 
@@ -2111,7 +2229,7 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-### 3.8.4 `bio3-q-protein-production-and-turnover-4`
+### 6.8.4 `bio3-q-protein-production-and-turnover-4`
 
 **Question:** Explain PROTAC mechanism (catalyst not inhibitor), TON definition, amber stop codon reassignment, orthogonality, and directed evolution of synthetase.
 
@@ -2147,9 +2265,9 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-## 3.9 Topic T9 — Proteins as Materials and Food (4 questions)
+## 6.9 Topic T9 — Proteins as Materials and Food (4 questions)
 
-### 3.9.1 `bio3-q-proteins-as-materials-and-food-1`
+### 6.9.1 `bio3-q-proteins-as-materials-and-food-1`
 
 **Question:** Compute ΔG° = ΔH − TΔS, K_eq = e^(−ΔG°/RT), f_assembled = K_eq/(1+K_eq) for self-assembly; find T_c where ΔG = 0.
 
@@ -2183,7 +2301,7 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-### 3.9.2 `bio3-q-proteins-as-materials-and-food-2`
+### 6.9.2 `bio3-q-proteins-as-materials-and-food-2`
 
 **Question:** Compute fibre strength σ = F_max/A, cross-section A = πd²/4, toughness U = ∫σ dε (triangle + trapezium), F_max = σ_max·A.
 
@@ -2218,7 +2336,7 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-### 3.9.3 `bio3-q-proteins-as-materials-and-food-3`
+### 6.9.3 `bio3-q-proteins-as-materials-and-food-3`
 
 **Question:** Estimate metal-binding capacity C = w_p·s·M_metal/M_protein per g fibre; compute bound metal mass; discuss limitations.
 
@@ -2252,7 +2370,7 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-### 3.9.4 `bio3-q-proteins-as-materials-and-food-4`
+### 6.9.4 `bio3-q-proteins-as-materials-and-food-4`
 
 **Question:** Interpret protein materials alternatives: why 4 options at 80% replacement = 320% is impossible; plant→animal biomass loss; amyloid cross-β as material candidate.
 
@@ -2285,9 +2403,9 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-## 3.10 Topic T10 — Module Orientation and Take-Homes (2 questions)
+## 6.10 Topic T10 — Module Orientation and Take-Homes (2 questions)
 
-### 3.10.1 `bio3-q-module-orientation-and-take-homes-1`
+### 6.10.1 `bio3-q-module-orientation-and-take-homes-1`
 
 **Question:** State the three BIO2 take-homes and the three BIO3 take-homes; give one example for each BIO3 message; do not swap them.
 
@@ -2320,7 +2438,7 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-### 3.10.2 `bio3-q-module-orientation-and-take-homes-2`
+### 6.10.2 `bio3-q-module-orientation-and-take-homes-2`
 
 **Question:** Explain sequence→function (20^120 sequences vs functional folds), why DNA alone is insufficient, and why rate is concentration-dependent via Michaelis-Menten.
 
@@ -2354,8 +2472,7 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-
-# Section 9 — Quick Reference Tables
+# Section 7 — Quick Reference Tables
 
 ## 7.1 All 6 Calculator Apps
 
@@ -2398,10 +2515,7 @@ Each deep dive gives: the question ID and full text, difficulty and type, what i
 
 ---
 
-
-
 ---
-
 
 ## 7.4 Solvable by Calculator
 
@@ -2451,10 +2565,7 @@ These gaps are acceptable — the arithmetic is simple enough for hand calculati
 
 ---
 
-
-
 ---
-
 
 ## 7.7 Constants
 
@@ -2542,8 +2653,7 @@ These gaps are acceptable — the arithmetic is simple enough for hand calculati
 
 ---
 
-
-# Section 10 — Exam-Day Checklist
+# Section 8 — Exam-Day Checklist
 
 ## Before the Exam
 
@@ -2590,8 +2700,7 @@ These gaps are acceptable — the arithmetic is simple enough for hand calculati
 - [ ] For explanation questions, ensure you named the mechanism and gave an example
 
 ---
-
-# Section 9 — Recurring Traps Table
+# Section 8 — Recurring Traps Table
 
 The following traps recur across BIO3 exam questions. Check every answer against this table before submitting.
 
@@ -2611,8 +2720,7 @@ The following traps recur across BIO3 exam questions. Check every answer against
 | 12 | Contour vs coil | 200 nm contour ≠ 20 nm coil size; N = L/l not L | T3 entropic elasticity |
 | 13 | DNA alone insufficient | DNA needs ribosome, chaperones, partners, modifications; sequence ≠ function | T10 module orientation |
 
----
-# Section 10 — Source-File Index
+---# Section 9 — Source-File Index
 
 The following source files under `src/bio3/` were read to produce this document. No source files were modified.
 
