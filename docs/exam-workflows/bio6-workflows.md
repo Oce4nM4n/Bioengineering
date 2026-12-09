@@ -828,35 +828,56 @@ Each entry gives: question type, difficulty, formula cards, linked calculator (o
 
 ## 4.4 Model training and validation (4 questions)
 
-**`bio6-q-model-training-and-validation-1`** — Explanation · easy · training-loss · HAND CALCULATION  
-Procedure: Read loss curve; training ↓ + validation ↓ = learning.  
-Trap: training loss alone doesn't prove generalisation.
+### bio6-q-model-training-and-validation-1 — Training loss + gradient step (easy, Calculation)
+**Question gist:** CRISPR-Cas9 editing efficiency model, 6 guides. Measured: 0.62, 0.88, 0.35, 0.74, 0.51, 0.93. Predicted: 0.55, 0.81, 0.44, 0.70, 0.47, 0.90. (a) MSE + RMSE? (b) one gradient step on 2 output weights: gradient (0.0400, −0.0250), η=0.25, weights (0.45, 0.15)? (c) η=2.5 instead?
+**Answer:** (a) L = 0.0037 (MSE), RMSE = 0.061. (b) weights (0.45, 0.15) → (0.4400, 0.15625); second weight increases (gradient negative). (c) η=2.5 → (0.35, 0.2125); first weight moves 0.10 instead of 0.010, ten-fold longer step that can overshoot and settle on higher loss plateau.
+**Key steps:** residuals 0.07, 0.07, −0.09, 0.04, 0.04, 0.03; squares sum 0.0220; L = 0.0220/6 = 0.003667; RMSE = √0.003667 = 0.0606; θₜ₊₁ = (0.45,0.15) − 0.25(0.0400,−0.0250) = (0.4400, 0.15625); η=2.5 → (0.45−0.10, 0.15+0.0625) = (0.35, 0.2125).
+**Trap:** Quoting training loss as model performance — it only shows the optimiser worked; honest estimate from held-out test. Watch sign: negative gradient component ⇒ weight increases.
+**Calculator/formula:** `training-loss-calculator`, formula `bio6-f-model-training-and-validation-training-loss`.
 
-**`bio6-q-model-training-and-validation-2`** — Explanation · easy · cross-validation-error · HAND CALCULATION  
-Procedure: k-fold CV averages fold errors; test set is sacred.  
-Trap: never tune hyperparameters on test data.
+### bio6-q-model-training-and-validation-2 — Cross-validation, 360 duplexes (medium, Calculation)
+**Question gist:** 360 DNA duplexes, 60 held-out test, 300 cut into 5 folds. k-mer model per-fold MSE: 6.40, 6.85, 6.10, 7.05, 6.55 (°C)². Thermodynamic model: 7.20, 7.55, 6.95, 7.80, 7.35. (a) duplexes per fold's training? (b) mean CV error of both + fold-to-fold std of better? (c) which to ship, CV error as °C? (d) assay reproduces Tm ±0.5 °C; predicted 68.4 °C — expected accuracy, limiting factor? (e) which data gives final honest estimate, why not CV?
+**Answer:** (a) each fold holds 60, model trains on other 4 = 240. (b) k-mer: mean 6.59 (°C)², std 0.37; thermodynamic: 7.37. (c) ship k-mer (wins all 5 folds, mean lower by 0.78 > 2× spread); CV error RMSE = √6.59 = 2.57 °C. (d) expect 68.4 ± 2.57 °C (65.8–71.0), ~5× the assay's ±0.5 °C, so model limits accuracy. (e) the 60 held-out test duplexes, scored once after every choice frozen; CV error estimates model-selection performance inside same distribution, not new data.
+**Key steps:** N_fold = 300/5 = 60, N_train,k = 240; k-mer mean = 32.95/5 = 6.59; thermodynamic = 36.85/5 = 7.37; std = √(0.5570/4) = 0.37; Δ = 0.78 > 0.37; RMSE = √6.59 = 2.57; 68.4−2.57=65.83, 68.4+2.57=70.97; 2.57/0.5 ≈ 5.
+**Trap:** Folding test block into CV; quoting a single fold (6.85) as CV error. Fold errors divided by K=5, std dev by K−1=4.
+**Calculator/formula:** `least-squares-fit-calculator` (context), formula `bio6-f-model-training-and-validation-cross-validation-error`.
 
-**`bio6-q-model-training-and-validation-3`** — Explanation · medium · early-stopping-gap · HAND CALCULATION  
-Procedure: `L_val − L_train` growing → overfitting → stop early.  
-Trap: don't stop when training loss is minimal; stop when validation is minimal.
+### bio6-q-model-training-and-validation-3 — Early stopping, fermentation (medium, Interpretation)
+**Question gist:** NN predicts fermentation titre (g/L), MSE units (g/L)². Epoch 6: train 41.5 val 44.8; 12: 24.2/27.9; 18: 14.6/18.3; 24: 9.1/15.6; 30: 5.4/17.2; 36: 3.1/21.9. (a) stop epoch + gap? (b) validation RMSE at that epoch and epoch 36? (c) colleague: train until training loss stops improving — refute? (d) deployed on 200 L pilot, different lab/impeller/strain, worse — why wouldn't original test set reveal this?
+**Answer:** (a) stop at epoch 24 (t*=24): val 15.6, gap = 15.6−9.1 = 6.5. (b) RMSE √15.6 = 3.95 g/L at epoch 24; √21.9 = 4.68 g/L at epoch 36. (c) From epoch 24 train keeps falling 9.1→5.4→3.1 while val rises 15.6→17.2→21.9, gap grows 6.5→11.8→18.8 — memorising dataset-specific noise, extra epochs make shipped model worse. (d) test splits from same lab/protocol/instrument/strain — same distribution, only expose noise fitting, not cross-lab shift. Pilot differs in lab/impeller/strain, so sensor→titre mapping differs; distribution shift can exceed fitted noise; needs deployment-setting test data + retraining/physics constraints.
+**Key steps:** t* = argmin L_val = 24; Gap(24) = 6.5; Gap(30) = 11.8, Gap(36) = 18.8; RMSE(24) = √15.6 = 3.95, RMSE(36) = √21.9 = 4.68.
+**Trap:** Stopping when training loss flattens (it flattens in every run); reading loss-vs-time as validation curve. Same-campaign validation can't reveal cross-lab shift.
+**Calculator/formula:** `early-stopping-gap-calculator`, formula `bio6-f-model-training-and-validation-early-stopping-gap`.
 
-**`bio6-q-model-training-and-validation-4`** — Recall · medium · — · HAND CALCULATION  
-Procedure: Name 5 reasons biology is hard for AI.  
-Trap: don't forget physics constraints / expensive experiments.
+### bio6-q-model-training-and-validation-4 — OLS derivation, 2 points (hard, Derivation)
+**Question gist:** f_θ(x) = θx, points (0.25, 1.20), (0.75, 3.30). (a) training loss + gradient? (b) θ* minimising, min loss, RMSE? (c) θ=4.00, η=0.10, one step + loss before/after? (d) η=2.0?
+**Answer:** (a) L(θ) = ½[(y₁−θx₁)²+(y₂−θx₂)²], dL/dθ = −[x₁(y₁−θx₁)+x₂(y₂−θx₂)]. (b) θ* = 4.44, L_min = 0.0045, RMSE = 0.067. (c) gradient at θ=4.00 = −0.275, θ → 4.0275, loss 0.065 → 0.0577. (d) η=2.0 → step 0.55 vs 0.0275 (20×), overshoots θ*=4.44 to 4.55, loss 0.0083 ≈ 2× the minimum 0.0045 — oscillates, doesn't settle.
+**Key steps:** θ* = (x₁y₁+x₂y₂)/(x₁²+x₂²) = 2.775/0.625 = 4.44; residuals 0.09, −0.03; L_min = (0.0081+0.0009)/2 = 0.0045; ∇L(4.00) = −[0.25(0.20)+0.75(0.30)] = −0.275; θ₁ = 4.00−0.10(−0.275) = 4.0275; L(4.0275) = 0.0577 < 0.065; η=2.0 → θ₁ = 4.55 > 4.44, L(4.55) = 0.0083 > 0.0045.
+**Trap:** 1/N factor and factor 2 from chain rule cancel for N=2, but for larger N gradient carries 2/N — step size tuned for one normalisation behaves like a different learning rate in the next.
+**Calculator/formula:** `training-loss-calculator`, formula `bio6-f-model-training-and-validation-training-loss`.
 
-## 4.5 neural-networks-for-biology (3 questions)
+## 4.5 Neural networks for biology (3 questions)
 
-**`bio6-q-neural-networks-for-biology-1`** — Recall · easy · — · HAND CALCULATION  
-Procedure: Name architecture → task pairs (CNN→microscopy, etc.).  
-Trap: match data type to architecture, not task name alone.
+### bio6-q-neural-networks-for-biology-1 — Autoencoder compression (easy, Calculation)
+**Question gist:** DNA fragment 15 bases, one-hot over 4 bases → 60-vector. Encoder → latent 12, decoder → 60. One validation fragment: decoder returns exactly 2 substituted bases, 13 right. (a) compression ratio ρ and factor c? (b) squared reconstruction error e? (c) MSE per input entry? (d) lossless, what does it show?
+**Answer:** (a) ρ = 0.2, c = 5 (5× smaller code). (b) e = 4. (c) MSE = 4/60 = 0.0667. (d) Lossy — 48 of 60 numbers discarded, exact recovery impossible; only what the network could reproduce survives.
+**Key steps:** n_input = 60, n_latent = 12, ρ = 12/60 = 0.2, c = 60/12 = 5; substituted base costs 2 one-hot entries: e = 2×2 + 13×0 = 4; MSE = 4/60 = 0.0667; discarded = 48/60 = 0.8.
+**Trap:** A substituted base costs 2, not 1 (two one-hot entries wrong); ρ = 0.2 is the ratio, c = 5 the factor.
+**Calculator/formula:** formula `bio6-f-neural-networks-for-biology-autoencoder-reconstruction-error`. No dedicated calculator (hand calculation).
 
-**`bio6-q-neural-networks-for-biology-2`** — Explanation · medium · cnn-convolution · HAND CALCULATION  
-Procedure: CNN = weight sharing + local receptive field.  
-Trap: CNNs need spatial/grid structure; not for flat tabular data.
+### bio6-q-neural-networks-for-biology-2 — MLP forward pass + softmax (medium, Calculation)
+**Question gist:** MLP labels compound toxic/safe from 3 descriptors x=(2,1,3). Hidden 2 ReLU: W1=[[1,0.5,−1],[−0.5,1,2]], b1=(0.25,−1). Output 2 (toxic, safe) softmax: W2=[[0.5,1],[−1,0.5]], b2=(0,0.5). (a) hidden activations + output scores? (b) class probabilities? (c) free parameters?
+**Answer:** (a) hidden (0, 5); output scores (5, 3) for (toxic, safe). (b) p(toxic) = 0.881, p(safe) = 0.119 (sum 1). (c) 14 free parameters.
+**Key steps:** z₁ = 1(2)+0.5(1)−1(3)+0.25 = −0.25 → ReLU 0; z₂ = −0.5(2)+1(1)+2(3)−1 = 5; h=(0,5); s_tox = 0.5(0)+1(5)+0 = 5; s_safe = −1(0)+0.5(5)+0.5 = 3; p_tox = e⁵/(e⁵+e³) = 148.413/168.499 = 0.881; N = (3×2+2)+(2×2+2) = 8+6 = 14.
+**Trap:** ReLU clips z₁ = −0.25 to 0; parameter count must include the 4 biases.
+**Calculator/formula:** `mlp-forward-pass-calculator`, formula `bio6-f-neural-networks-for-biology-mlp-forward-pass-softmax`.
 
-**`bio6-q-neural-networks-for-biology-3`** — Explanation · medium · autoencoder-reconstruction · HAND CALCULATION  
-Procedure: Autoencoder = encoder + decoder + reconstruction loss; unsupervised.  
-Trap: autoencoder compresses, doesn't classify (unless stacked with head).
+### bio6-q-neural-networks-for-biology-3 — CNN vs fully connected (hard, Interpretation)
+**Question gist:** Two models on 200×200 greyscale nucleus images. Model A: conv layer 8 filters 5×5, stride 1, no padding, 1 bias/filter. Model B: fully connected 40000 pixels → 1 output, 1 weight/pixel + 1 bias. (a) parameter count each, factor? (b) A applied to 400×400 — param count change? B? (c) vertical-edge filter −1,0,+1 across 3 columns, all 3 rows, bias 0, no flipping. 4×4 block 10 11 12 13 / 20 22 24 26 / 40 44 48 52 / 70 76 82 88. Output at (1,1) and (2,2), interpret signs? (d) why CNN suits microscopy, what does it give up?
+**Answer:** (a) A: 8×(25+1) = 208; B: 40000+1 = 40001, 192.3× more. (b) A stays 208; B grows to 160001, 769.2× A. (c) y₁,₁ = 14, y₂,₂ = 24 grey levels; both positive = brightness rises left to right, vertical edge darker left, stronger at (2,2). (d) neighbouring pixels correlated, nucleus may appear anywhere → one shared filter detects it anywhere at kernel-size cost; CNN gives up position-specific information.
+**Key steps:** N_A = 8(5×5+1) = 208; N_B = 200×200+1 = 40001; 40001/208 = 192.3; N_B(400×400) = 160001; y₁,₁ = (12−10)+(24−20)+(48−40) = 14; y₂,₂ = (26−22)+(52−44)+(88−76) = 24.
+**Trap:** Weight sharing keeps A at 208 regardless of image size; output is signed column difference (14, 24), not a sum.
+**Calculator/formula:** `cnn-convolution-calculator`, formula `bio6-f-neural-networks-for-biology-cnn-convolution-weight-sharing`.
 
 ## 4.6 protein-structure-prediction (4 questions)
 
