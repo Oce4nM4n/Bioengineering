@@ -1,0 +1,1756 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam workflows — BIO5 Microbiology</title>
+<meta name="description" content="Exam problem-solving workflows for BIO5">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/search.css">
+</head>
+<body data-search-page="../search.html" style="--accent:#b45309;--accent-strong:#92400e;--accent-soft:#fdf1e0;--accent-border:#f3ce95">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="scrim" aria-hidden="true"></div>
+<div class="app">
+  
+<aside class="sidebar" id="sidebar">
+  <a class="sidebar-brand" href="../index.html">
+    <span class="brand-mark">27020</span>
+    <span class="brand-text">
+      <strong>Bioengineering</strong>
+      <span>BIO5 · Microbiology</span>
+    </span>
+  </a>
+  <nav class="nav-group" aria-label="Module sections">
+    <div class="nav-group-title">BIO5</div>
+    <a class="nav-link" href="index.html"><span class="nav-dot"></span>Overview</a><a class="nav-link" href="theory.html"><span class="nav-dot"></span>Theory</a><a class="nav-link" href="formulas.html"><span class="nav-dot"></span>Formulas</a><a class="nav-link" href="examples.html"><span class="nav-dot"></span>Worked examples</a><a class="nav-link" href="calculators.html"><span class="nav-dot"></span>Calculators</a><a class="nav-link" href="simulations.html"><span class="nav-dot"></span>Simulations</a><a class="nav-link" href="glossary.html"><span class="nav-dot"></span>Glossary</a><a class="nav-link" href="tables.html"><span class="nav-dot"></span>Quick facts &amp; tables</a><a class="nav-link" href="exam.html"><span class="nav-dot"></span>Exam prep</a><a class="nav-link" href="workflows.html" aria-current="page"><span class="nav-dot"></span>Exam workflows</a>
+  </nav>
+  <nav class="nav-group" aria-label="Search">
+    <a class="nav-link" href="../search.html"><span class="nav-dot"></span>Search everything</a>
+  </nav>
+  
+  <nav class="nav-group" aria-label="Other modules">
+    <div class="nav-group-title">Other modules</div>
+    <a class="nav-link is-cross" href="../bio1/index.html"><span class="nav-dot"></span>BIO1 — Physical principles of life</a><a class="nav-link is-cross" href="../bio2/index.html"><span class="nav-dot"></span>BIO2 — The central dogma</a><a class="nav-link is-cross" href="../bio3/index.html"><span class="nav-dot"></span>BIO3 — Proteins</a><a class="nav-link is-cross" href="../bio4/index.html"><span class="nav-dot"></span>BIO4 — Evolution and ecology</a><a class="nav-link is-cross" href="../bio6/index.html"><span class="nav-dot"></span>BIO6 — AI and big data in biology</a>
+  </nav>
+</aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="sidebar">☰</button>
+      <div class="crumbs">
+        <a href="../index.html">Course</a>
+        <span class="sep">/</span>
+        <a href="index.html">BIO5</a>
+        <span class="sep">/</span>
+        <span class="current">Exam workflows</span>
+      </div>
+      
+      <div class="topbar-search">
+        <form action="../search.html" method="get" role="search">
+          <input type="search" name="q" data-search-jump placeholder="Search everything…" aria-label="Search all modules" autocomplete="off">
+          <button class="search-go" type="submit" aria-label="Search"><svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg></button>
+          <span class="search-kbd">/</span>
+        </form>
+      </div>
+      <div class="topbar-spacer"></div>
+      <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme">☾</button>
+    </header>
+    <main class="content" id="main">
+      
+      
+<div class="page-head">
+  <div class="eyebrow">BIO5 · Exam workflows</div>
+  <h1>Exam problem-solving workflows</h1>
+  <p class="lede">Step-by-step procedures for every exam question type in BIO5, linking each question to the formula, calculator and worked example that solves it. Generalise each procedure so it applies to any question of the same kind.</p>
+</div>
+<h1>BIO5 — Exam Problem-Solving Workflows</h1>
+<p>Microbiology module of DTU 27020 Bioengineering. This document is an exam-preparation companion: it maps every practice question to the theory formulas, calculators and worked examples that answer it, and gives step-by-step procedures for each recurring question shape.</p>
+<p><strong>Constraint honored:</strong> no source files were modified. Only this documentation file was created.</p>
+<h2>1. Module overview</h2>
+<p>BIO5 asks one question from several directions: <em>what do microorganisms do, and what do they do to us?</em> The material covers six of the module&#39;s ten topic areas with calculable content:</p>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Code</th>
+<th>Priority</th>
+<th>Formulas</th>
+<th>Calculators</th>
+<th>Practice questions</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Growth kinetics</td>
+<td><code>growth-kinetics</code></td>
+<td>high</td>
+<td>3</td>
+<td><code>calc-batch-growth</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td>Microbial taxonomy</td>
+<td><code>microbial-taxonomy</code></td>
+<td>medium</td>
+<td>3</td>
+<td><code>calc-molecular-clock</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td>Microbial metabolism</td>
+<td><code>microbial-metabolism</code></td>
+<td>medium</td>
+<td>3</td>
+<td><code>redox-free-energy-calculator</code>, <code>methanisation-stoichiometry-calculator</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td>Carbon and climate</td>
+<td><code>carbon-and-climate</code></td>
+<td>high</td>
+<td>3</td>
+<td><code>ocean-acidification-calculator</code>, <code>methanisation-stoichiometry-calculator</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td>Microbial planet</td>
+<td><code>microbial-planet</code></td>
+<td>medium</td>
+<td>3</td>
+<td><code>shannon-diversity-calculator</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td>Omics and microbiomes</td>
+<td><code>omics-and-microbiomes</code></td>
+<td>medium</td>
+<td>3</td>
+<td><code>average-gene-length-calculator</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td>Biofilms</td>
+<td><code>biofilms</code></td>
+<td>high</td>
+<td>3</td>
+<td><code>biofilms-diffusion-time-calculator</code>, <code>biofilms-log-reduction-calculator</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td>Evolution and gene transfer</td>
+<td><code>evolution-and-gene-transfer</code></td>
+<td>medium</td>
+<td>3</td>
+<td><code>mutation-supply-calculator</code>, <code>selection-on-resistance-calculator</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td>Antibiotics and resistance</td>
+<td><code>antibiotics-and-resistance</code></td>
+<td>high</td>
+<td>3</td>
+<td><code>antibiotics-log-reduction-calculator</code>, <code>selection-on-resistance-calculator</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td>Applications and hazards</td>
+<td><code>applications-and-hazards</code></td>
+<td>medium</td>
+<td>3</td>
+<td><code>calc-batch-growth</code></td>
+<td>4</td>
+</tr>
+</tbody></table>
+<p><strong>Totals:</strong> ~30 theory formulas, 14 calculators, 39 practice questions across the ten topics. Grading is carried by the 20 DTU Learn quiz items (BIO5-01…BIO5-20); the 17 exam bullets carry no marks and say the real questions will differ &quot;word for word&quot;. Six quiz items (BIO5-01…BIO5-06, exercise 5) are pure arithmetic on exponential growth — the only calculation block in the module.</p>
+<p><strong>The three biggest mark traps</strong> (from <code>src/bio5/parts/exam.json</code>):</p>
+<ol>
+<li><strong>µ in h⁻¹ but g given in minutes</strong> — convert minutes to hours before dividing (<code>g = 20 min = 1/3 h</code>). Forgetting this is a factor-of-60 error.</li>
+<li><strong>The target density is 10⁹, not 10⁸</strong> — the &quot;about 9.9 h&quot; figure only holds for 10⁹ cells/mL (<code>t = ln 10⁹ / 2.079 = 9.97 h</code>; 10⁸ gives 8.86 h).</li>
+<li><strong>The 2.303 factor</strong> — <code>µ = ln 2/g = 0.693/g</code>; with base-10 logs, <code>log₁₀ N = log₁₀ N₀ + µt/2.303</code>. Dropping 2.303 shifts every number by a factor of 2.303.</li>
+</ol>
+<hr>
+<h2>2. Per-topic sections</h2>
+<p>Each topic section follows the same structure:</p>
+<p><strong>Theory formulas → Calculators → Practice questions → General procedure → Worked example walkthrough</strong></p>
+<h3>2.1 Growth kinetics</h3>
+<p><strong>Theory formulas</strong></p>
+<table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>ID</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Exponential growth</td>
+<td><code>bio5-f-growth-kinetics-exponential-growth</code></td>
+<td><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.138em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.888em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mopen mtight">(</span></span></span></span></span></span></span></span><span class="mord mathnormal">μ</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">))</span></span></span></span></span>, rearrangements for μ, N₀, t, and the base-10 form <code>log₁₀N = log₁₀N₀ + μt/2.303</code></td>
+</tr>
+<tr>
+<td>Generation time</td>
+<td><code>bio5-f-growth-kinetics-generation-time</code></td>
+<td><code>μ = ln 2 / g = 0.693/g</code></td>
+</tr>
+<tr>
+<td>Two-point growth rate</td>
+<td><code>bio5-f-growth-kinetics-two-point-growth-rate</code></td>
+<td><code>μ = (ln N − ln N₀) / (t − t₀)</code> and the log₁₀ slope form</td>
+</tr>
+</tbody></table>
+<p><strong>Calculator</strong></p>
+<table>
+<thead>
+<tr>
+<th>Calculator</th>
+<th>ID</th>
+<th>Variables solved for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Batch growth and cell-factory sizing</td>
+<td><code>calc-batch-growth</code></td>
+<td>μ, g, N, N₀, t, t₀, n (doublings), P (titre)</td>
+</tr>
+</tbody></table>
+<p>Equations implemented: <code>μ = ln2/g</code>, <code>g = ln2/μ</code>, <code>n = μ(t−t₀)/ln2</code>, <code>n = ln(N/N₀)/ln2</code>, <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">e</span><span class="mord mathnormal">x</span><span class="mord mathnormal">p</span><span class="mopen">(</span><span class="mord mathnormal">μ</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">))</span></span></span></span></span>, <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">e</span><span class="mord mathnormal">x</span><span class="mord mathnormal">p</span><span class="mopen">(</span><span class="mord">−</span><span class="mord mathnormal">μ</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">))</span></span></span></span></span>, <code>t = t₀ + ln(N/N₀)/μ</code>, <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span></span></span></span></span>.</p>
+<p><strong>Practice questions</strong></p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Type</th>
+<th>Difficulty</th>
+<th>Formulas used</th>
+<th>Calculator</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bio5-q-growth-kinetics-1</code></td>
+<td>Calculation</td>
+<td>easy</td>
+<td>generation-time, exponential-growth</td>
+<td><code>calc-batch-growth</code></td>
+</tr>
+<tr>
+<td><code>bio5-q-growth-kinetics-2</code></td>
+<td>Calculation</td>
+<td>medium</td>
+<td>two-point-growth-rate, generation-time</td>
+<td><code>calc-batch-growth</code></td>
+</tr>
+<tr>
+<td><code>bio5-q-growth-kinetics-3</code></td>
+<td>Calculation</td>
+<td>hard</td>
+<td>exponential-growth, two-point-growth-rate, generation-time</td>
+<td><code>calc-batch-growth</code></td>
+</tr>
+<tr>
+<td><code>bio5-q-growth-kinetics-4</code></td>
+<td>Interpretation</td>
+<td>medium</td>
+<td>two-point-growth-rate, generation-time</td>
+<td><code>calc-batch-growth</code></td>
+</tr>
+</tbody></table>
+<p><strong>General procedure</strong></p>
+<pre><code>1. Read g (generation time). If it is in minutes, divide by 60 first.
+2. Compute μ = 0.693 / g (h⁻¹).
+3. Identify what is asked:
+   - Cells at time t:     N = N₀·e^(μ·t)
+   - Inoculum for target: N₀ = N·e^(−μ·t)   (base-10: log₁₀N₀ = log₁₀N − μt/2.303)
+   - Time to target:      t = ln(N/N₀) / μ
+   - Doublings:           n = log₂(N/N₀) = μt/ln 2
+   - Log₁₀-plot slope:    μ = 2.303 × slope
+4. Sanity-check: N₀ must be below the target; t/g gives the same n as log₂(N/N₀); only apply inside the exponential phase.
+</code></pre>
+<p><strong>Worked example walkthrough</strong> (<code>bio5-q-growth-kinetics-1</code>)</p>
+<p>A recombinant <em>E. coli</em> strain, generation time 35 min, inoculated at 1.5×10⁶ cells/mL at t₀ = 0.</p>
+<p><strong>(a) Specific growth rate μ:</strong></p>
+<pre><code>g = 35 min = 35/60 h = 0.5833 h
+μ = 0.6931 / 0.5833 h = 1.188 h⁻¹
+</code></pre>
+<p><strong>(b) Time to reach 3.0×10⁸ cells/mL:</strong></p>
+<pre><code>Δt = ln(N/N₀) / μ = ln(3.0×10⁸ / 1.5×10⁶) / 1.188 = ln(200) / 1.188 = 5.2983 / 1.188 = 4.46 h
+</code></pre>
+<p>Cross-check by doublings: n = ln(200)/ln 2 = 7.64 doublings × 35 min = 268 min = 4.46 h.</p>
+<p><strong>(c) Cell density at t = 2.5 h:</strong></p>
+<pre><code>N(2.5 h) = 1.5×10⁶ · e^(1.188 × 2.5) = 1.5×10⁶ × 19.5 = 2.9×10⁷ cells/mL
+</code></pre>
+<p><strong>Calculator route:</strong> <code>calc-batch-growth</code> with inputs <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">0.5833</span><span class="mord mathnormal">h</span></span></span></span></span>, <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1.5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">6</span></span></span></span></span></span></span></span></span></span></span></span></span>, <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">2.5</span><span class="mord mathnormal">h</span></span></span></span></span>, target <code>N</code> → returns <code>2.9×10⁷ cells/mL</code>.</p>
+<hr>
+<h3>2.2 Microbial taxonomy</h3>
+<p><strong>Theory formulas</strong></p>
+<table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>ID</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Molecular clock</td>
+<td><code>bio5-f-microbial-taxonomy-molecular-clock</code></td>
+<td><code>t = d / (2r)</code> — divergence time from sequence distance and clock rate; factor 2 because both lineages accumulate change</td>
+</tr>
+<tr>
+<td>S_AB association</td>
+<td><code>bio5-f-microbial-taxonomy-sab-association</code></td>
+<td><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">A</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">Σ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.05724em;">j</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="mord"><span class="mord">′</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.05724em;">j</span></span></span></span></span> — Woese-Fox similarity; chance baseline <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">Σ</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="mord"><span class="mord">′</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.05724em;">j</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span></td>
+</tr>
+<tr>
+<td>Sequence divergence</td>
+<td><code>bio5-f-microbial-taxonomy-sequence-divergence</code></td>
+<td><code>d = D / L</code> — normalised divergence from aligned sequences</td>
+</tr>
+</tbody></table>
+<p><strong>Calculator</strong></p>
+<table>
+<thead>
+<tr>
+<th>Calculator</th>
+<th>ID</th>
+<th>Variables solved for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>rRNA molecular clock</td>
+<td><code>calc-molecular-clock</code></td>
+<td>D, L, d, r, t</td>
+</tr>
+</tbody></table>
+<p>Equations: <code>d = D/L</code>, <code>t = d/(2r)</code>, <code>r = d/(2t)</code>.</p>
+<p><strong>Practice questions</strong></p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Type</th>
+<th>Difficulty</th>
+<th>Formulas used</th>
+<th>Calculator</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bio5-q-microbial-taxonomy-1</code></td>
+<td>Calculation</td>
+<td>easy</td>
+<td>sequence-divergence, molecular-clock</td>
+<td><code>calc-molecular-clock</code></td>
+</tr>
+<tr>
+<td><code>bio5-q-microbial-taxonomy-2</code></td>
+<td>Calculation</td>
+<td>medium</td>
+<td>molecular-clock, sequence-divergence</td>
+<td><code>calc-molecular-clock</code></td>
+</tr>
+<tr>
+<td><code>bio5-q-microbial-taxonomy-3</code></td>
+<td>Interpretation</td>
+<td>hard</td>
+<td>s-ab-association</td>
+<td><code>sab-association-calculator</code> (pairwise form only)</td>
+</tr>
+<tr>
+<td><code>bio5-q-microbial-taxonomy-4</code></td>
+<td>Explanation</td>
+<td>medium</td>
+<td>molecular-clock, sequence-divergence, s-ab-association</td>
+<td><code>calc-molecular-clock</code></td>
+</tr>
+</tbody></table>
+<p><strong>General procedure — molecular clock</strong></p>
+<pre><code>1. Compute normalised divergence: d = D / L.
+2. Date the split: t = d / (2r).  The factor 2 is mandatory — both lineages change after the split.
+   - One-sided (one lineage vs outgroup): t = d / r (twice the age).
+3. Calibrate the rate if needed: r = d / (2t) using an independently dated pair.
+4. Never plug identity (1 − d) into the clock — the clock needs the distance d.
+5. Watch saturation: at large D the same site may change more than once, so d underestimates true change.
+</code></pre>
+<p><strong>General procedure — S_AB</strong></p>
+<pre><code>1. Score each pair: S_AB = Σ_ij N_ij · N′_ij (observed × chance-expected, summed over fragment types).
+2. Compute each pair&#39;s chance baseline: S(0) = Σ_ij (N′_ij)².
+3. Normalise: R = S_AB / S(0).  R &gt; 1 means more shared sequence than chance.
+4. Rank pairs by R, not by raw S_AB (pairs built from different fragment counts are not comparable on raw scores).
+5. S_AB is a similarity coefficient, not a date; S_AA (self-association) is the reference maximum.
+</code></pre>
+<p><strong>Worked example walkthrough</strong> (<code>bio5-q-microbial-taxonomy-2</code>)</p>
+<p>Two bacteria, 16S rRNA aligned over 1,200 nt, differ at 36 sites. Clock rate r = 1.2×10⁻⁹ subs/site/year.</p>
+<p><strong>(a) Date the split:</strong></p>
+<pre><code>d = D/L = 36 / 1200 = 0.030 substitutions per site
+t = d / (2r) = 0.030 / (2 × 1.2×10⁻⁹) = 1.25×10⁷ years = 12.5 million years
+</code></pre>
+<p><strong>(b) Change accumulated on each side:</strong></p>
+<pre><code>d/2 = 0.015 per side
+t = 0.015 / (1.2×10⁻⁹) = 12.5 million years per side
+</code></pre>
+<p><strong>(c) Student omits the factor 2:</strong></p>
+<pre><code>t_no2 = 0.030 / (1.2×10⁻⁹) = 2.5×10⁷ years = 25 million years — twice the true age, dated too old
+</code></pre>
+<p><strong>(d) Calibrate on ash-layer pair:</strong> third strain differs at 60 sites over 1,200 nt, dated at 20 Myr.</p>
+<pre><code>d = 60/1200 = 0.050
+r = 0.050 / (2 × 20×10⁶) = 1.25×10⁻⁹
+Re-date first pair: t = 0.030 / (2 × 1.25×10⁻⁹) = 1.2×10⁷ years = 12.0 million years
+</code></pre>
+<hr>
+<h3>2.3 Microbial metabolism</h3>
+<p><strong>Theory formulas</strong></p>
+<table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>ID</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Redox free energy</td>
+<td><code>bio5-f-microbial-metabolism-redox-free-energy</code></td>
+<td><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">Δ</span><span class="mord mathnormal">G</span><span class="mord">°′</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord mathnormal">n</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">F</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span><span class="mord">°′</span></span></span></span></span>, F = 96485 C/mol ≈ 96.485 kJ/(V·mol)</td>
+</tr>
+<tr>
+<td>ATP yield</td>
+<td><code>bio5-f-microbial-metabolism-atp-yield</code></td>
+<td><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">A</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.13889em;">TP</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.05764em;">S</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">L</span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal">a</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.10903em;">N</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.08125em;">DH</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord mathnormal">b</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.13889em;">F</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.08125em;">DH</span><span class="mord">2</span></span></span></span></span></td>
+</tr>
+<tr>
+<td>Overall reactions</td>
+<td><code>bio5-f-microbial-metabolism-overall-reactions</code></td>
+<td>Photosynthesis, fermentation, aerobic respiration, methanogenesis balanced equations</td>
+</tr>
+</tbody></table>
+<p><strong>Calculators</strong></p>
+<table>
+<thead>
+<tr>
+<th>Calculator</th>
+<th>ID</th>
+<th>Variables solved for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Redox free energy</td>
+<td><code>redox-free-energy-calculator</code></td>
+<td>G (ΔG°′), n, E (ΔE°′)</td>
+</tr>
+<tr>
+<td>Methanisation stoichiometry</td>
+<td><code>methanisation-stoichiometry-calculator</code></td>
+<td>n_H₂, n_CH₄, n_H₂O, n_CO₂</td>
+</tr>
+</tbody></table>
+<p>Equations (redox): <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">Δ</span><span class="mord mathnormal">G</span><span class="mord">°′</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord mathnormal">n</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">F</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span><span class="mord">°′</span></span></span></span></span>. Equations (methanisation): <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">4</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.07153em;">C</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>, <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.07153em;">C</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">4</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.07153em;">C</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>, <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">2</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.07153em;">C</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>.</p>
+<p><strong>Practice questions</strong></p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Type</th>
+<th>Difficulty</th>
+<th>Formulas used</th>
+<th>Calculator</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bio5-q-microbial-metabolism-1</code></td>
+<td>Explanation</td>
+<td>easy</td>
+<td>overall-reactions, atp-yield</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>bio5-q-microbial-metabolism-2</code></td>
+<td>Calculation</td>
+<td>medium</td>
+<td>redox-free-energy</td>
+<td><code>redox-free-energy-calculator</code></td>
+</tr>
+<tr>
+<td><code>bio5-q-microbial-metabolism-3</code></td>
+<td>Interpretation</td>
+<td>hard</td>
+<td>overall-reactions</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<p><strong>General procedure — redox free energy</strong></p>
+<pre><code>1. Write the donor half-reaction (oxidation) and acceptor half-reaction (reduction).
+2. Balance electrons; n = moles of electrons moved per mole of reaction.
+3. Potential gap: ΔE°′ = E°′(acceptor) − E°′(donor). Spontaneous → positive gap → negative ΔG°′.
+4. Apply ΔG°′ = −n·F·ΔE°′ with F = 96.485 kJ/(V·mol). Report in kJ/mol (divide J by 1000).
+5. Compare yields via n·ΔE°′, not via ΔE°′ alone.
+</code></pre>
+<p><strong>General procedure — energy/carbon classification</strong></p>
+<pre><code>1. Energy axis: phototrophic (light) vs chemotrophic (chemical).
+2. Carbon axis: autotrophic (CO₂) vs heterotrophic (organic).
+3. Combine: photoautotroph, photoheterotroph, chemoautotroph, chemoheterotroph.
+4. Fermentation: no external terminal acceptor; NAD⁺ regenerated internally; only 2 ATP/glucose (substrate-level).
+5. Aerobic respiration: 10 NADH, 2 FADH₂, 4 SLP ATP → ~32 ATP (modern: 2.5 per NADH, 1.5 per FADH₂).
+</code></pre>
+<p><strong>Worked example walkthrough</strong> (<code>bio5-q-microbial-metabolism-2</code>)</p>
+<p>Bacterium oxidises H₂; acceptor Fe³⁺/Fe²⁺ at +0.77 V or S⁰/H₂S at −0.27 V; donor H⁺/H₂ at −0.41 V; F = 96.485 kJ/(V·mol).</p>
+<p><strong>(a) Balanced reactions and n:</strong></p>
+<pre><code>H₂ → 2H⁺ + 2e⁻
+Fe³⁺ + e⁻ → Fe²⁺      (×2)
+S⁰ + 2H⁺ + 2e⁻ → H₂S
+
+H₂ + 2Fe³⁺ → 2H⁺ + 2Fe²⁺      n = 2
+H₂ + S⁰ → H₂S                   n = 2
+</code></pre>
+<p><strong>(b) Free energy:</strong></p>
+<pre><code>ΔE°′(Fe³⁺) = 0.77 − (−0.41) = +1.18 V
+ΔE°′(S⁰)   = −0.27 − (−0.41) = +0.14 V
+
+ΔG°′(Fe³⁺) = −(2)(96.485)(1.18) = −227.7 kJ/mol
+ΔG°′(S⁰)   = −(2)(96.485)(0.14) = −27.0 kJ/mol
+</code></pre>
+<p><strong>(c) Preference:</strong> Fe³⁺ route yields 227.7/27.0 = 8.4× more energy; prefers Fe³⁺, uses S⁰ only where Fe³⁺ depleted.</p>
+<p><strong>Calculator route:</strong> <code>redox-free-energy-calculator</code> with n = 2, E = 1.18 V → ΔG°′ = −227.7 kJ/mol.</p>
+<hr>
+<h3>2.4 Carbon and climate</h3>
+<p><strong>Theory formulas</strong></p>
+<table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>ID</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ocean acidification</td>
+<td><code>bio5-f-carbon-and-climate-ocean-acidification</code></td>
+<td><code>[H⁺]₂/[H⁺]₁ = 10^(pH₁−pH₂)</code>; free Ca²⁺ demand rises ~6.3× from pH 8.2 to 7.8</td>
+</tr>
+<tr>
+<td>Acrylic acid pKa</td>
+<td><code>bio5-f-carbon-and-climate-acrylic-acid-pka</code></td>
+<td>pKa 4.4 — DMSP lyase co-product deprotonates at ocean pH</td>
+</tr>
+<tr>
+<td>Methanisation stoichiometry</td>
+<td><code>bio5-f-carbon-and-climate-methanisation-stoichiometry</code></td>
+<td><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">4</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">4</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">2</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span></span></span></span></span>; carbon +4→−4 accepts 8e⁻; each H₂ donates 2e⁻; n_H₂ = 4·n_CO₂</td>
+</tr>
+</tbody></table>
+<p><strong>Calculators</strong></p>
+<table>
+<thead>
+<tr>
+<th>Calculator</th>
+<th>ID</th>
+<th>Variables solved for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ocean acidification</td>
+<td><code>ocean-acidification-calculator</code></td>
+<td>[H⁺]₁, [H⁺]₂, pH₁, pH₂</td>
+</tr>
+<tr>
+<td>Methanisation stoichiometry</td>
+<td><code>methanisation-stoichiometry-calculator</code></td>
+<td>n_H₂, n_CH₄, n_H₂O, n_CO₂</td>
+</tr>
+</tbody></table>
+<p><strong>Practice questions</strong></p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Type</th>
+<th>Difficulty</th>
+<th>Formulas used</th>
+<th>Calculator</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bio5-q-carbon-and-climate-1</code></td>
+<td>Calculation</td>
+<td>easy</td>
+<td>ocean-acidification</td>
+<td><code>ocean-acidification-calculator</code></td>
+</tr>
+<tr>
+<td><code>bio5-q-carbon-and-climate-2</code></td>
+<td>Explanation</td>
+<td>medium</td>
+<td>ocean-acidification, acrylic-acid-pka</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>bio5-q-carbon-and-climate-3</code></td>
+<td>Interpretation</td>
+<td>medium</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>bio5-q-carbon-and-climate-4</code></td>
+<td>Derivation</td>
+<td>hard</td>
+<td>methanisation-stoichiometry</td>
+<td><code>methanisation-stoichiometry-calculator</code></td>
+</tr>
+</tbody></table>
+<p><strong>General procedure — ocean acidification</strong></p>
+<pre><code>1. pH = −log₁₀[H⁺]; a 1-unit drop = 10× increase in [H⁺].
+2. Ratio: [H⁺]₂/[H⁺]₁ = 10^(pH₁ − pH₂).
+3. Moles H⁺ still to add: Δ[H⁺] = 10^(−pH₂) − 10^(−pH₁).
+4. Share of pH fall uses pH differences; share of H⁺ added uses mole differences — say which frame you use.
+5. Carbonate system: falling pH shifts CO₃²⁻ → HCO₃⁻; free Ca²⁺ demand rises ~6.3× (0.717 → 4.52 µM); calcification weakens.
+</code></pre>
+<p><strong>General procedure — methanisation</strong></p>
+<pre><code>1. Oxidation states: C is +4 in CO₂, −4 in CH₄ → each carbon accepts 8 electrons.
+2. Each H₂ donates 2 electrons → 4 H₂ per CO₂.
+3. Balanced: CO₂ + 4H₂ → CH₄ + 2H₂O.
+4. Limiting reactant: compare feed ratio to 4:1 stoichiometric demand.
+5. Products: n_CH₄ = n_CO₂ (consumed), n_H₂O = 2·n_CO₂ (consumed).
+6. Electrons: n_e⁻ = 8·n_CO₂ = 2·n_H₂ (consumed). Acceptor = CO₂ carbon — anaerobic.
+</code></pre>
+<p><strong>Worked example walkthrough</strong> (<code>bio5-q-carbon-and-climate-4</code>)</p>
+<p>Wind-powered electrolyser delivers 1750 mol H₂/h; reactor receives 320 mol CO₂/h.</p>
+<p><strong>(a) Oxidation states and balanced equation:</strong></p>
+<pre><code>C: +4 (CO₂) → −4 (CH₄) → 8 e⁻ per CO₂
+H₂ → 2H⁺ + 2e⁻ → 2 e⁻ per H₂
+n_H₂ / n_CO₂ = 8/2 = 4
+CO₂ + 4H₂ → CH₄ + 2H₂O
+</code></pre>
+<p><strong>(b) Limiting reactant:</strong></p>
+<pre><code>H₂ needed = 4 × 320 = 1280 mol/h &lt; 1750 mol/h supplied → CO₂ limiting
+CH₄ = 320 mol/h = 5.13 kg/h; H₂O = 640 mol/h = 11.53 kg/h
+CH₄ per year at 8000 h = 320 × 8000 × 16.04 g = 41.1 t/yr
+</code></pre>
+<p><strong>(c) Electrolyser:</strong></p>
+<pre><code>H₂ made = 1750 mol/h; O₂ made = 1750/2 = 875 mol/h = 28.0 kg/h
+H₂ left over = 1750 − 1280 = 470 mol/h
+</code></pre>
+<p><strong>(d) Electrons:</strong></p>
+<pre><code>n_e⁻ = 2 × 1280 = 2560 mol/h = 8 × 320 = 2560 mol/h; acceptor = CO₂ carbon
+</code></pre>
+<p><strong>(e) Mass balance:</strong></p>
+<pre><code>m_in  = 320×44.01 + 1280×2.016 = 16663.7 g/h
+m_out = 320×16.04 + 640×18.02 = 16665.6 g/h  (0.01% rounding gap)
+</code></pre>
+<p><strong>(f) Energy fraction:</strong></p>
+<pre><code>E_CH₄ = 320 × 802 = 256.6 MJ/h
+E_H₂(used) = 1280 × 240 = 307.2 MJ/h
+η = 256.6/307.2 = 83.5%
+Counting all H₂ made: 256.6 / (1750×240/1000) = 61.1%
+</code></pre>
+<p><strong>Calculator route:</strong> <code>methanisation-stoichiometry-calculator</code> with n_CO₂ = 320 → n_H₂ = 1280, n_CH₄ = 320, n_H₂O = 640.</p>
+<hr>
+<h3>2.5 Microbial planet</h3>
+<p><strong>Theory formulas</strong></p>
+<table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>ID</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Shannon diversity</td>
+<td><code>bio5-f-microbial-planet-shannon-diversity</code></td>
+<td><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">−</span><span class="mord">Σ</span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.01968em;">l</span><span class="mord mathnormal">n</span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>; <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">a</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.01968em;">l</span><span class="mord mathnormal">n</span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span></span>; Pielou evenness <code>E = H / ln S</code></td>
+</tr>
+<tr>
+<td>Binary fission doublings</td>
+<td><code>bio5-f-microbial-planet-binary-fission-doublings</code></td>
+<td><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span></span></span>, <code>n = log₂(N/N₀)</code></td>
+</tr>
+<tr>
+<td>Chao1 richness</td>
+<td><code>bio5-f-microbial-planet-chao1-richness</code></td>
+<td><code>S_Chao1 = S_obs + f₁²/(2f₂)</code>; bias-corrected <code>f₁(f₁−1)/(2(f₂+1))</code> when f₂ = 0</td>
+</tr>
+</tbody></table>
+<p><strong>Calculator</strong></p>
+<table>
+<thead>
+<tr>
+<th>Calculator</th>
+<th>ID</th>
+<th>Variables solved for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Shannon diversity</td>
+<td><code>shannon-diversity-calculator</code></td>
+<td>H from p₁…p₄</td>
+</tr>
+</tbody></table>
+<p>Equation: <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">−</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.01968em;">l</span><span class="mord mathnormal">n</span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.01968em;">l</span><span class="mord mathnormal">n</span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">3</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.01968em;">l</span><span class="mord mathnormal">n</span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">3</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">4</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.01968em;">l</span><span class="mord mathnormal">n</span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">4</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span>.</p>
+<p><strong>Practice questions</strong></p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Type</th>
+<th>Difficulty</th>
+<th>Formulas used</th>
+<th>Calculator</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bio5-q-microbial-planet-1</code></td>
+<td>Explanation</td>
+<td>easy</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>bio5-q-microbial-planet-2</code></td>
+<td>Calculation</td>
+<td>medium</td>
+<td>shannon-diversity</td>
+<td><code>shannon-diversity-calculator</code></td>
+</tr>
+<tr>
+<td><code>bio5-q-microbial-planet-3</code></td>
+<td>Calculation</td>
+<td>medium</td>
+<td>binary-fission-doublings</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>bio5-q-microbial-planet-4</code></td>
+<td>Interpretation</td>
+<td>hard</td>
+<td>plate-count-anomaly, chao1-richness</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<p><strong>General procedure — Shannon diversity</strong></p>
+<pre><code>1. Convert counts to proportions: p_i = n_i / N, Σ p_i = 1.
+2. Compute H = −Σ p_i·ln p_i (natural log — NOT log₁₀).
+3. Compute H_max = ln S and evenness E = H / ln S (0 to 1).
+4. Compare communities by H; richness S alone is not diversity.
+</code></pre>
+<p><strong>General procedure — Chao1</strong></p>
+<pre><code>1. Count taxa, not reads: f₁ = taxa seen exactly once, f₂ = taxa seen exactly twice.
+2. S_Chao1 = S_obs + f₁²/(2f₂).
+3. If f₂ = 0 use bias-corrected form f₁(f₁−1)/(2(f₂+1)).
+4. Unseen taxa = f₁²/(2f₂); missed fraction = (S_Chao1 − S_obs) / S_Chao1.
+</code></pre>
+<p><strong>General procedure — binary fission</strong></p>
+<pre><code>1. n = log₂(N/N₀) = ln(N/N₀)/ln 2.
+2. t = n·g (same units for t and g).
+3. N₀ = N·2^(−n) to back-calculate inoculum.
+4. Trap: log₁₀(10⁹) = 9 counts decades, not generations; n = log₂(10⁹) = 29.9 ≈ 30 doublings.
+</code></pre>
+<p><strong>Worked example walkthrough</strong> (<code>bio5-q-microbial-planet-2</code>)</p>
+<p>Mat P: 4000, 600, 400 of 5000 cells. Mat Q: 2000, 1800, 1200 of 5000.</p>
+<p><strong>Mat P:</strong></p>
+<pre><code>p = (0.80, 0.12, 0.08)
+H_P = −(0.80·ln0.80 + 0.12·ln0.12 + 0.08·ln0.08)
+    = −(−0.1785 − 0.2544 − 0.2021) = 0.6350
+E_P = 0.6350 / ln 3 = 0.6350 / 1.0986 = 0.578
+</code></pre>
+<p><strong>Mat Q:</strong></p>
+<pre><code>p = (0.40, 0.36, 0.24)
+H_Q = −(0.40·ln0.40 + 0.36·ln0.36 + 0.24·ln0.24) = 1.0768
+E_Q = 1.0768 / 1.0986 = 0.980
+</code></pre>
+<p><strong>Conclusion:</strong> Mat Q is more diverse and more even. Same richness S = 3 and same total N = 5000, yet H differs (0.64 vs 1.08) — richness alone is not diversity.</p>
+<p><strong>Calculator route:</strong> <code>shannon-diversity-calculator</code> with p₁=0.80, p₂=0.12, p₃=0.08 → H ≈ 0.635.</p>
+<hr>
+<h3>2.6 Omics and microbiomes</h3>
+<p><strong>Theory formulas</strong></p>
+<table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>ID</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Average gene length</td>
+<td><code>bio5-f-omics-and-microbiomes-average-gene-length</code></td>
+<td><code>L̄_gene = L_genome / n_genes</code></td>
+</tr>
+<tr>
+<td>Number of doublings</td>
+<td><code>bio5-f-omics-and-microbiomes-number-of-doublings</code></td>
+<td><code>n = log₂(N/N₀)</code>, <code>g = t/n</code></td>
+</tr>
+<tr>
+<td>Plate-count anomaly</td>
+<td><code>bio5-f-omics-and-microbiomes-plate-count-anomaly</code></td>
+<td><code>F = N_total / N_colonies</code>; culturable fraction = 1/F</td>
+</tr>
+</tbody></table>
+<p><strong>Calculator</strong></p>
+<table>
+<thead>
+<tr>
+<th>Calculator</th>
+<th>ID</th>
+<th>Variables solved for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Average gene length</td>
+<td><code>average-gene-length-calculator</code></td>
+<td>L̄_gene, L_genome, n_genes</td>
+</tr>
+</tbody></table>
+<p>Equation: <code>L̄_gene = L_genome / n_genes</code>.</p>
+<p><strong>Practice questions</strong></p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Type</th>
+<th>Difficulty</th>
+<th>Formulas used</th>
+<th>Calculator</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bio5-q-omics-and-microbiomes-1</code></td>
+<td>Calculation</td>
+<td>easy</td>
+<td>average-gene-length</td>
+<td><code>average-gene-length-calculator</code></td>
+</tr>
+<tr>
+<td><code>bio5-q-omics-and-microbiomes-2</code></td>
+<td>Calculation</td>
+<td>medium</td>
+<td>plate-count-anomaly</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>bio5-q-omics-and-microbiomes-3</code></td>
+<td>Estimation</td>
+<td>medium</td>
+<td>number-of-doublings</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>bio5-q-omics-and-microbiomes-4</code></td>
+<td>Interpretation</td>
+<td>hard</td>
+<td>plate-count-anomaly</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<p><strong>General procedure — plate-count anomaly</strong></p>
+<pre><code>1. Undo any dilution before comparing plate count to direct count.
+2. F = N_total / N_colonies (dimensionless, must exceed 1; module band is 10–100×).
+3. Culturable fraction = 1/F; missed cells = N_total − N_colonies.
+4. The plate biases composition: fast generalists over-represented; anaerobes and slow-growers missed. One common factor cannot convert relative abundances to absolute cell numbers.
+</code></pre>
+<p><strong>General procedure — average gene length</strong></p>
+<pre><code>1. L̄_gene = L_genome / n_genes (community total ÷ community gene count).
+2. Slide band: 5×10⁶ bp / 5000 genes = 1.0 kbp to 5×10⁶ / 4000 genes = 1.25 kbp.
+3. Trap: do not divide a community sequence total by the 4000–5000 genes of a single genome.
+</code></pre>
+<p><strong>Worked example walkthrough</strong> (<code>bio5-q-omics-and-microbiomes-1</code>)</p>
+<p>6 MAGs, combined length 2.7×10⁷ bp, 24,000 genes total.</p>
+<pre><code>L̄_gene = 2.7×10⁷ bp / 24,000 genes = 1125 bp = 1.13 kbp
+Community vs one genome: 2.7×10⁷ / 5×10⁶ = 5.4× larger
+Slide band check: 1000 bp ≤ 1125 bp ≤ 1250 bp → inside the band
+</code></pre>
+<p><strong>Calculator route:</strong> <code>average-gene-length-calculator</code> with L_genome = 2.7×10⁷, n_genes = 24000 → L̄_gene = 1125 bp.</p>
+<hr>
+<h3>2.7 Biofilms</h3>
+<p><strong>Theory formulas</strong></p>
+<table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>ID</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Diffusion time</td>
+<td><code>bio5-f-biofilms-diffusion-time</code></td>
+<td><code>t ∼ L²/D</code> — quadratic in thickness</td>
+</tr>
+<tr>
+<td>Log reduction</td>
+<td><code>bio5-f-biofilms-log-reduction</code></td>
+<td><code>Δ = log₁₀(N₀/N_t)</code> — biofilm treatment kill</td>
+</tr>
+<tr>
+<td>MIC corrosion cell</td>
+<td><code>bio5-f-biofilms-mic-corrosion-cell</code></td>
+<td>4Fe → 4Fe²⁺ + 8e⁻ (anode); SO₄²⁻ + 10H⁺ + 8e⁻ → H₂S + 4H₂O (SRB); Fe²⁺ + H₂S → FeS + 2H⁺ (precipitation)</td>
+</tr>
+</tbody></table>
+<p><strong>Calculators</strong></p>
+<table>
+<thead>
+<tr>
+<th>Calculator</th>
+<th>ID</th>
+<th>Variables solved for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Biofilm diffusion time</td>
+<td><code>biofilms-diffusion-time-calculator</code></td>
+<td>t, L, D</td>
+</tr>
+<tr>
+<td>Biofilm log reduction</td>
+<td><code>biofilms-log-reduction-calculator</code></td>
+<td>Δ, N₀, N_t</td>
+</tr>
+</tbody></table>
+<p>Equations: <code>t = L²/D</code>; <code>Δ = log₁₀(N₀/N_t)</code>.</p>
+<p><strong>Practice questions</strong></p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Type</th>
+<th>Difficulty</th>
+<th>Formulas used</th>
+<th>Calculator</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bio5-q-biofilms-1</code></td>
+<td>Estimation</td>
+<td>easy</td>
+<td>diffusion-time</td>
+<td><code>biofilms-diffusion-time-calculator</code></td>
+</tr>
+<tr>
+<td><code>bio5-q-biofilms-2</code></td>
+<td>Interpretation</td>
+<td>medium</td>
+<td>log-reduction</td>
+<td><code>biofilms-log-reduction-calculator</code></td>
+</tr>
+<tr>
+<td><code>bio5-q-biofilms-3</code></td>
+<td>Calculation</td>
+<td>hard</td>
+<td>mic-corrosion-cell</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>bio5-q-biofilms-4</code></td>
+<td>Explanation</td>
+<td>medium</td>
+<td>diffusion-time</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<p><strong>General procedure — diffusion time</strong></p>
+<pre><code>1. Convert L to metres to match D in m²/s.
+2. t ∼ L²/D. Doubling L quadruples t (not doubles).
+3. Depth reached in time t: L ∼ √(Dt).
+4. The crossing time of one molecule ignores uptake along the path — steady-state oxygenation depends on supply vs consumption.
+</code></pre>
+<p><strong>General procedure — MIC corrosion</strong></p>
+<pre><code>1. Anode: 4Fe → 4Fe²⁺ + 8e⁻ → 2 e⁻ per Fe dissolved.
+2. Cathode (SRB): SO₄²⁻ + 10H⁺ + 8e⁻ → H₂S + 4H₂O → 8 e⁻ per sulphate.
+3. Precipitation: Fe²⁺ + H₂S → FeS + 2H⁺ → 1 FeS per H₂S.
+4. Electron balance: electrons from Fe = electrons to sulphate.
+5. Convert mass loss to depth per year: mass / (area × time × density).
+</code></pre>
+<p><strong>General procedure — biofilm log reduction</strong></p>
+<pre><code>1. Δ = log₁₀(N₀/N_t) (read from log-axis values — difference of logs).
+2. Fold reduction = 10^Δ; surviving fraction = 10^(−Δ).
+3. Plateau = persister tail; regrowth after drug removal = tolerance, not resistance.
+4. Biofilm cells are harder to kill: EPS shield, slow inner growth, HGT hotspot.
+</code></pre>
+<p><strong>Worked example walkthrough</strong> (<code>bio5-q-biofilms-1</code>)</p>
+<p>400 µm biofilm, D = 5.0×10⁻¹⁰ m²/s.</p>
+<p><strong>(a) Crossing time:</strong></p>
+<pre><code>L = 400 µm = 4.0×10⁻⁴ m
+t = L²/D = (1.6×10⁻⁷) / (5.0×10⁻¹⁰) = 3.2×10² s ≈ 5.3 min
+</code></pre>
+<p><strong>(b) Depth after 30 s:</strong></p>
+<pre><code>L = √(Dt) = √(5.0×10⁻¹⁰ × 30) = √(1.5×10⁻⁸) = 1.22×10⁻⁴ m ≈ 122 µm ≈ 30% of the layer
+</code></pre>
+<p><strong>(c) Thickening to 800 µm:</strong></p>
+<pre><code>t_800 / t_400 = (800/400)² = 4 → t ≈ 1.28×10³ s ≈ 21 min
+</code></pre>
+<p><strong>Calculator route:</strong> <code>biofilms-diffusion-time-calculator</code> with L = 4e-4, D = 5e-10 → t = 320 s.</p>
+<hr>
+<h3>2.8 Evolution and gene transfer</h3>
+<p><strong>Theory formulas</strong></p>
+<table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>ID</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mutation supply</td>
+<td><code>bio5-f-evolution-and-gene-transfer-mutation-supply</code></td>
+<td><code>n = t/g = μ_g·t/ln 2</code>; <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">M</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">μ</span></span></span></span></span>; <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">μ</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6389em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">n</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">μ</span></span></span></span></span></td>
+</tr>
+<tr>
+<td>Selection on resistance</td>
+<td><code>bio5-f-evolution-and-gene-transfer-selection-on-resistance</code></td>
+<td><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord mathnormal">o</span><span class="mord mathnormal">dd</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.138em;vertical-align:-0.25em;"></span><span class="mord mathnormal">o</span><span class="mord mathnormal">dd</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.888em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mopen mtight">(</span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span></span>; <code>p_t = odds/(1+odds)</code></td>
+</tr>
+<tr>
+<td>Kill curve / persisters</td>
+<td><code>bio5-f-evolution-and-gene-transfer-kill-curve-and-persisters</code></td>
+<td><code>L = log₁₀(N₀/N_t)</code>; <code>f_p = N_regrow / N_cells measured</code></td>
+</tr>
+</tbody></table>
+<p><strong>Calculators</strong></p>
+<table>
+<thead>
+<tr>
+<th>Calculator</th>
+<th>ID</th>
+<th>Variables solved for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mutation supply</td>
+<td><code>mutation-supply-calculator</code></td>
+<td>n, M, P, N, μ, t, g</td>
+</tr>
+<tr>
+<td>Selection on resistance</td>
+<td><code>selection-on-resistance-calculator</code></td>
+<td>p_t, p_0, s, g, t</td>
+</tr>
+</tbody></table>
+<p>Equations (mutation): <code>n = t/g</code>, <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">M</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">μ</span></span></span></span></span>, <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">μ</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span></span>. Equations (selection): <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord mathnormal">o</span><span class="mord mathnormal">dd</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.138em;vertical-align:-0.25em;"></span><span class="mord mathnormal">o</span><span class="mord mathnormal">dd</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.888em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mopen mtight">(</span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">L</span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="mord">2</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span></span>, <code>p_t = odds_t/(1+odds_t)</code>, <code>odds = p/(1−p)</code>.</p>
+<p><strong>Practice questions</strong></p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Type</th>
+<th>Difficulty</th>
+<th>Formulas used</th>
+<th>Calculator</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bio5-q-evolution-and-gene-transfer-1</code></td>
+<td>Explanation</td>
+<td>easy</td>
+<td>mutation-supply</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>bio5-q-evolution-and-gene-transfer-2</code></td>
+<td>Calculation</td>
+<td>medium</td>
+<td>mutation-supply</td>
+<td><code>mutation-supply-calculator</code></td>
+</tr>
+<tr>
+<td><code>bio5-q-evolution-and-gene-transfer-3</code></td>
+<td>Calculation</td>
+<td>hard</td>
+<td>selection-on-resistance</td>
+<td><code>selection-on-resistance-calculator</code></td>
+</tr>
+<tr>
+<td><code>bio5-q-evolution-and-gene-transfer-4</code></td>
+<td>Interpretation</td>
+<td>medium</td>
+<td>kill-curve-and-persisters</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<p><strong>General procedure — mutation supply</strong></p>
+<pre><code>1. n = t / g (convert g and t to same units).
+2. M = N·μ (mutants per generation at population size N).
+3. P = 1 − (1−μ)^n ≈ n·μ (probability a lineage mutated after n generations).
+4. Trap: μ is per cell per generation; population enters via M = N·μ. Do not confuse μ (dimensionless probability) with μ_g = 0.693/g (h⁻¹ growth rate).
+</code></pre>
+<p><strong>General procedure — selection on resistance</strong></p>
+<pre><code>1. odds₀ = p₀/(1−p₀), with p₀ as a fraction (not a cell count).
+2. Exponent: (s−1)·μ_g·t where μ_g = ln 2 · g (g = generations per unit time).
+3. odds_t = odds₀·e^((s−1)·μ_g·t).
+4. p_t = odds_t / (1 + odds_t).
+5. Time to target frequency: t = ln[p_t(1−p₀) / (p₀(1−p_t))] / ((s−1)·μ_g).
+6. Trap: exponent is (s−1)·μ_g·t, not s·μ_g·t (neutral case s = 1 must give no change).
+</code></pre>
+<p><strong>General procedure — kill curve / persisters</strong></p>
+<pre><code>1. L = log₁₀(N₀) − log₁₀(N_t) (difference of log readings).
+2. Surviving fraction = 10^(−L); kill rate k = L / t.
+3. Plateau after drug removal = persister tail; regrowing lineages = phenotypic survivors, not mutants.
+4. f_p = N_regrow / N_cells measured (per single-cell trajectory, not per CFU).
+</code></pre>
+<p><strong>Worked example walkthrough</strong> (<code>bio5-q-evolution-and-gene-transfer-3</code>)</p>
+<p>p₀ = 1/(4×10⁷) = 2.5×10⁻⁸; s = 1.4; μ_g = 0.28 h⁻¹; t = 40 h.</p>
+<p><strong>(a) Odds multiplier:</strong></p>
+<pre><code>(s−1)·μ_g·t = 0.4 × 0.28 × 40 = 4.48
+E = e^4.48 = 88.2
+</code></pre>
+<p><strong>(b) Resistant fraction after 40 h:</strong></p>
+<pre><code>odds₀ = 2.5×10⁻⁸ / (1 − 2.5×10⁻⁸) ≈ 2.5×10⁻⁸
+odds_t = 2.5×10⁻⁸ × 88.2 = 2.21×10⁻⁶
+p_t = 2.21×10⁻⁶ / (1 + 2.21×10⁻⁶) ≈ 2.2×10⁻⁶ (≈ 2.2 per 10⁶)
+</code></pre>
+<p><strong>(c) Time to 50% resistant:</strong></p>
+<pre><code>t = ln[0.5(1−2.5×10⁻⁸) / (2.5×10⁻⁸ × 0.5)] / 0.112
+  = ln(4×10⁷) / 0.112 = 17.50 / 0.112 = 156 h ≈ 6.5 days
+</code></pre>
+<p><strong>(d) p₀ 10⁴-fold rarer:</strong></p>
+<pre><code>Δt = ln(10⁴) / 0.112 = 9.21 / 0.112 = 82 h longer → 239 h total
+</code></pre>
+<p><strong>Calculator route:</strong> <code>selection-on-resistance-calculator</code> with p₀ = 2.5e-8, s = 1.4, g = 1/0.28 generations per hour (converted), t = 40 → p_t ≈ 2.2×10⁻⁶.</p>
+<hr>
+<h3>2.9 Antibiotics and resistance</h3>
+<p><strong>Theory formulas</strong></p>
+<table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>ID</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Log reduction</td>
+<td><code>bio5-f-antibiotics-and-resistance-log-reduction</code></td>
+<td><code>R = log₁₀(N₀/N(t)) = kt</code>; <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.038em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.888em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mopen mtight">(</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span></span></td>
+</tr>
+<tr>
+<td>Resistance lag</td>
+<td><code>bio5-f-antibiotics-and-resistance-resistance-lag</code></td>
+<td><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.02778em;">r</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">es</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.01968em;">l</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">a</span><span class="mord mathnormal">u</span><span class="mord mathnormal">n</span><span class="mord mathnormal">c</span><span class="mord mathnormal">h</span></span></span></span></span></td>
+</tr>
+<tr>
+<td>KS condensation</td>
+<td><code>bio5-f-antibiotics-and-resistance-ks-condensation</code></td>
+<td>Each extender adds 2 carbons, releases 1 CO₂ and 1 CoA-SH; <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">hain</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">t</span><span class="mord mathnormal">a</span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mord mathnormal">t</span><span class="mord mathnormal" style="margin-right:0.02778em;">er</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7944em;vertical-align:-0.15em;"></span><span class="mord">2</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">e</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">x</span><span class="mord mathnormal">t</span></span></span></span></span></td>
+</tr>
+</tbody></table>
+<p><strong>Calculators</strong></p>
+<table>
+<thead>
+<tr>
+<th>Calculator</th>
+<th>ID</th>
+<th>Variables solved for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Antibiotic log reduction</td>
+<td><code>antibiotics-log-reduction-calculator</code></td>
+<td>R, N₀, N_t, k, t</td>
+</tr>
+<tr>
+<td>Selection on resistance</td>
+<td><code>selection-on-resistance-calculator</code></td>
+<td>p_t, p_0, s, g, t (shared with evolution topic)</td>
+</tr>
+<tr>
+<td>Resistance lag</td>
+<td><code>resistance-lag-calculator</code></td>
+<td>Δt, t_res, t_launch</td>
+</tr>
+</tbody></table>
+<p>Equations (log reduction): <code>R = log₁₀(N₀/N_t)</code>, <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mord mathnormal">t</span></span></span></span></span>, <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.038em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.888em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mopen mtight">(</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span></span>.</p>
+<p><strong>Practice questions</strong></p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Type</th>
+<th>Difficulty</th>
+<th>Formulas used</th>
+<th>Calculator</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bio5-q-antibiotics-and-resistance-1</code></td>
+<td>Calculation</td>
+<td>easy</td>
+<td>log-reduction</td>
+<td><code>antibiotics-log-reduction-calculator</code></td>
+</tr>
+<tr>
+<td><code>bio5-q-antibiotics-and-resistance-2</code></td>
+<td>Interpretation</td>
+<td>medium</td>
+<td>log-reduction</td>
+<td><code>antibiotics-log-reduction-calculator</code></td>
+</tr>
+<tr>
+<td><code>bio5-q-antibiotics-and-resistance-3</code></td>
+<td>Derivation</td>
+<td>hard</td>
+<td>ks-condensation</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>bio5-q-antibiotics-and-resistance-4</code></td>
+<td>Explanation</td>
+<td>medium</td>
+<td>resistance-lag</td>
+<td><code>resistance-lag-calculator</code></td>
+</tr>
+</tbody></table>
+<p><strong>General procedure — antibiotic log reduction</strong></p>
+<pre><code>1. R = log₁₀(N₀) − log₁₀(N_t) (difference of log readings).
+2. Fold kill = 10^R; surviving fraction = 10^(−R).
+3. k = R / t (log₁₀ units per hour).
+4. Time for target R: t = R / k (counted from t = 0, not from an intermediate sample).
+5. Trap: R is the log reduction; the fold kill is 10^R — do not confuse them.
+</code></pre>
+<p><strong>General procedure — KS condensation</strong></p>
+<pre><code>1. Starter loads n_starter carbons (e.g., acetyl-CoA = 2 C).
+2. Each extender module loads 3 C, condenses once via KS, adds 2 C to chain, releases 1 C as CO₂ and 1 CoA-SH.
+3. n_chain = n_starter + 2·n_ext; n_CO₂ = n_ext; n_CoA-SH = n_ext.
+4. Dead KS → chain stops growing after the previous module; extender hydrolysed off its carrier.
+5. Solve for modules: n_ext = (n_chain − n_starter) / 2.
+</code></pre>
+<p><strong>Worked example walkthrough</strong> (<code>bio5-q-antibiotics-and-resistance-1</code>)</p>
+<p>N₀ = 5.0×10⁷ CFU/mL at t = 0; N(6 h) = 2.0×10⁴ CFU/mL at 4× MIC.</p>
+<p><strong>(a) Log reduction:</strong></p>
+<pre><code>R = log₁₀(5.0×10⁷ / 2.0×10⁴) = log₁₀(2.5×10³) = 3.40
+</code></pre>
+<p><strong>(b) Surviving fraction:</strong></p>
+<pre><code>N(t)/N₀ = 2.0×10⁴ / 5.0×10⁷ = 4.0×10⁻⁴ = 0.040%
+</code></pre>
+<p><strong>(c) Killing rate:</strong></p>
+<pre><code>k = R / t = 3.398 / 6.0 h = 0.566 h⁻¹
+</code></pre>
+<p><strong>(d) Time for 4.0-log reduction:</strong></p>
+<pre><code>t = 4.0 / 0.566 = 7.06 h ≈ 7.1 h (from t = 0)
+</code></pre>
+<p><strong>Calculator route:</strong> <code>antibiotics-log-reduction-calculator</code> with N₀ = 5.0e7, N_t = 2.0e4 → R = 3.40.</p>
+<hr>
+<h3>2.10 Applications and hazards</h3>
+<p><strong>Theory formulas</strong></p>
+<table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>ID</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Batch growth kinetics</td>
+<td><code>bio5-f-applications-and-hazards-batch-growth-kinetics</code></td>
+<td><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.138em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.888em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mopen mtight">(</span></span></span></span></span></span></span></span><span class="mord mathnormal">μ</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">))</span></span></span></span></span>, <code>μ = 0.693/g</code>, <code>P = Y_{P/X}·N</code></td>
+</tr>
+<tr>
+<td>Generations and target time</td>
+<td><code>bio5-f-applications-and-hazards-generations-and-target-time</code></td>
+<td><code>n = (t−t₀)/g = ln(N/N₀)/ln 2</code>; <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6389em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span></span></span></span></span></td>
+</tr>
+<tr>
+<td>Post-harvest food loss</td>
+<td><code>bio5-f-applications-and-hazards-post-harvest-food-loss</code></td>
+<td><code>f_loss = m_lost/m₀</code>; <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8095em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">e</span><span class="mord mathnormal">pt</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.01968em;">l</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">oss</span><span class="mclose">)</span></span></span></span></span>; <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">100</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.01968em;">l</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">oss</span></span></span></span></span></td>
+</tr>
+</tbody></table>
+<p><strong>Calculator</strong></p>
+<table>
+<thead>
+<tr>
+<th>Calculator</th>
+<th>ID</th>
+<th>Variables solved for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Batch growth and cell-factory sizing</td>
+<td><code>calc-batch-growth</code></td>
+<td>μ, g, N, N₀, t, t₀, n, P</td>
+</tr>
+</tbody></table>
+<p><strong>Practice questions</strong></p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Type</th>
+<th>Difficulty</th>
+<th>Formulas used</th>
+<th>Calculator</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bio5-q-applications-and-hazards-1</code></td>
+<td>Calculation</td>
+<td>easy</td>
+<td>post-harvest-food-loss</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>bio5-q-applications-and-hazards-2</code></td>
+<td>Calculation</td>
+<td>medium</td>
+<td>batch-growth-kinetics</td>
+<td><code>calc-batch-growth</code></td>
+</tr>
+<tr>
+<td><code>bio5-q-applications-and-hazards-3</code></td>
+<td>Explanation</td>
+<td>hard</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>bio5-q-applications-and-hazards-4</code></td>
+<td>Interpretation</td>
+<td>medium</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<p><strong>General procedure — post-harvest food loss</strong></p>
+<pre><code>1. f_loss = L / 100 (convert % to fraction).
+2. m_lost = f_loss · m₀; m_kept = m₀(1 − f_loss).
+3. &#39;More than 25%&#39; makes every answer a lower bound.
+4. Trap: do not add lost and kept mass; m₀ = m_kept + m_lost.
+</code></pre>
+<p><strong>General procedure — batch growth for cell factories</strong></p>
+<pre><code>Same as growth kinetics (section 2.1), plus titre:
+P = Y_{P/X} · N; titre concentration = P / volume.
+Trap: μ = ln 2 / g, not 1/g (44% over-prediction per doubling).
+</code></pre>
+<p><strong>Worked example walkthrough</strong> (<code>bio5-q-applications-and-hazards-2</code>)</p>
+<p>4.0 L fermenter, N₀ = 8.0×10⁶ cells at t₀ = 0, g = 0.60 h, harvested at t = 9 h, Y_{P/X} = 5.0×10⁻¹² g/cell.</p>
+<p><strong>(a) Doublings and cells:</strong></p>
+<pre><code>n = 9 / 0.60 = 15 doublings
+N = 8.0×10⁶ × 2¹⁵ = 8.0×10⁶ × 32768 = 2.62×10¹¹ cells
+</code></pre>
+<p><strong>(b) Protein and titre:</strong></p>
+<pre><code>P = 5.0×10⁻¹² × 2.62×10¹¹ = 1.31 g
+titre = 1.31 g / 4.0 L = 0.33 g/L
+</code></pre>
+<p><strong>(c) Slower g = 0.80 h:</strong></p>
+<pre><code>n&#39; = 9 / 0.80 = 11.25 doublings
+N&#39; = 8.0×10⁶ × 2^11.25 = 1.95×10¹⁰ cells
+P&#39; = 5.0×10⁻¹² × 1.95×10¹⁰ = 0.097 g
+Penalty: P/P&#39; = 2^(15−11.25) = 2^3.75 = 13.5× less protein
+</code></pre>
+<p><strong>Calculator route:</strong> <code>calc-batch-growth</code> with N₀ = 8e6, g = 0.60, t = 9, target N → 2.62×10¹¹; then P = Y·N.</p>
+<hr>
+<h2>3. Calculator coverage matrix</h2>
+<table>
+<thead>
+<tr>
+<th>Calculator ID</th>
+<th>Name</th>
+<th>Topics</th>
+<th>Variables solved for</th>
+<th>Practice questions covered</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>calc-batch-growth</code></td>
+<td>Batch growth and cell-factory sizing</td>
+<td>growth-kinetics, applications-and-hazards</td>
+<td>μ, g, N, N₀, t, t₀, n, P</td>
+<td>q-growth-kinetics-1..4, q-applications-and-hazards-2</td>
+</tr>
+<tr>
+<td><code>calc-molecular-clock</code></td>
+<td>rRNA molecular clock</td>
+<td>microbial-taxonomy, evolution-and-gene-transfer</td>
+<td>D, L, d, r, t</td>
+<td>q-microbial-taxonomy-1, -2, -4</td>
+</tr>
+<tr>
+<td><code>redox-free-energy-calculator</code></td>
+<td>Redox free energy</td>
+<td>microbial-metabolism</td>
+<td>G, n, E</td>
+<td>q-microbial-metabolism-2</td>
+</tr>
+<tr>
+<td><code>sab-association-calculator</code></td>
+<td>Sørensen association index</td>
+<td>microbial-planet</td>
+<td>S_AB, N_ij, N′_ij</td>
+<td>q-microbial-taxonomy-3 (pairwise only)</td>
+</tr>
+<tr>
+<td><code>mutation-supply-calculator</code></td>
+<td>Mutation supply</td>
+<td>evolution-and-gene-transfer</td>
+<td>n, M, P, N, μ, t, g</td>
+<td>q-evolution-and-gene-transfer-2</td>
+</tr>
+<tr>
+<td><code>selection-on-resistance-calculator</code></td>
+<td>Selection on resistance</td>
+<td>evolution-and-gene-transfer, antibiotics-and-resistance</td>
+<td>p_t, p_0, s, g, t</td>
+<td>q-evolution-and-gene-transfer-3</td>
+</tr>
+<tr>
+<td><code>antibiotics-log-reduction-calculator</code></td>
+<td>Antibiotic log reduction</td>
+<td>antibiotics-and-resistance</td>
+<td>R, N₀, N_t, k, t</td>
+<td>q-antibiotics-and-resistance-1, -2</td>
+</tr>
+<tr>
+<td><code>resistance-lag-calculator</code></td>
+<td>Resistance lag</td>
+<td>antibiotics-and-resistance</td>
+<td>Δt, t_res, t_launch</td>
+<td>q-antibiotics-and-resistance-4</td>
+</tr>
+<tr>
+<td><code>biofilms-diffusion-time-calculator</code></td>
+<td>Biofilm diffusion time</td>
+<td>biofilms</td>
+<td>t, L, D</td>
+<td>q-biofilms-1, -4</td>
+</tr>
+<tr>
+<td><code>biofilms-log-reduction-calculator</code></td>
+<td>Biofilm log reduction</td>
+<td>biofilms</td>
+<td>Δ, N₀, N_t</td>
+<td>q-biofilms-2</td>
+</tr>
+<tr>
+<td><code>ocean-acidification-calculator</code></td>
+<td>Ocean acidification</td>
+<td>carbon-and-climate</td>
+<td>[H⁺]₁, [H⁺]₂, pH₁, pH₂</td>
+<td>q-carbon-and-climate-1</td>
+</tr>
+<tr>
+<td><code>methanisation-stoichiometry-calculator</code></td>
+<td>Methanisation stoichiometry</td>
+<td>microbial-metabolism, carbon-and-climate</td>
+<td>n_H₂, n_CH₄, n_H₂O, n_CO₂</td>
+<td>q-carbon-and-climate-4</td>
+</tr>
+<tr>
+<td><code>average-gene-length-calculator</code></td>
+<td>Average gene length</td>
+<td>omics-and-microbiomes</td>
+<td>L̄_gene, L_genome, n_genes</td>
+<td>q-omics-and-microbiomes-1</td>
+</tr>
+<tr>
+<td><code>shannon-diversity-calculator</code></td>
+<td>Shannon diversity</td>
+<td>microbial-planet</td>
+<td>H</td>
+<td>q-microbial-planet-2</td>
+</tr>
+</tbody></table>
+<p><strong>Calculators with zero practice-question coverage:</strong> <code>sab-association-calculator</code> (used in q-microbial-taxonomy-3 but only in pairwise form; the full S_AB matrix question is not directly solvable by the tool), <code>resistance-lag-calculator</code> (conceptual in q-antibiotics-and-resistance-4 but no numerical lag question).</p>
+<hr>
+<h2>4. Coverage gaps — questions no calculator can answer</h2>
+<p>The following practice questions are conceptual, interpretive, or explanatory and have no calculator equivalent. They require theory recall, mechanism reasoning, and argument construction.</p>
+<h3>4.1 Fully conceptual (no formula at all)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Topic</th>
+<th>Why no calculator applies</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bio5-q-microbial-metabolism-1</code></td>
+<td>Microbial metabolism</td>
+<td>Classify phototroph/chemotroph × autotroph/heterotroph; name energy routes; write balanced reactions and ATP yield — classification task, not computation</td>
+</tr>
+<tr>
+<td><code>bio5-q-microbial-planet-1</code></td>
+<td>Microbial planet</td>
+<td>Early Earth atmosphere, carbon/energy/electron sources of first cells, cyanobacterial oxygenation — recall and explanation</td>
+</tr>
+<tr>
+<td><code>bio5-q-microbial-taxonomy-4</code></td>
+<td>Microbial taxonomy</td>
+<td>Why rRNA is a molecular clock; two assumptions; d = 2rt; three lines of descent; why &#39;prokaryote&#39; ≠ &#39;primitive&#39;; branch length ≠ time — explanation with assumptions</td>
+</tr>
+<tr>
+<td><code>bio5-q-evolution-and-gene-transfer-1</code></td>
+<td>Evolution and gene transfer</td>
+<td>Four HGT mechanisms (conjugation, transformation, transduction, GTAs); why HGT is faster than mutation; not directed by need — mechanism classification</td>
+</tr>
+<tr>
+<td><code>bio5-q-applications-and-hazards-3</code></td>
+<td>Applications and hazards</td>
+<td>Koch&#39;s four postulates for S. pyogenes; causal logic; failure for viruses/intracellular organisms; plate-count anomaly; asymptomatic carriers — explanation</td>
+</tr>
+<tr>
+<td><code>bio5-q-applications-and-hazards-4</code></td>
+<td>Applications and hazards</td>
+<td>Iron fertilisation stimulates Fe-limited primary production; Pseudo-nitzschia and domoic acid; excitotoxin mechanism; route to humans via shellfish — interpretation</td>
+</tr>
+<tr>
+<td><code>bio5-q-carbon-and-climate-2</code></td>
+<td>Carbon and climate</td>
+<td>DMSP → DMS → CCN → albedo chain; feedback signs; calcification vs pH — mechanism chain</td>
+</tr>
+<tr>
+<td><code>bio5-q-carbon-and-climate-3</code></td>
+<td>Carbon and climate</td>
+<td>GRF chlorophyll fold change; error-bar comparison; direct-mineral vs microbiome hypothesis; domoic acid / amnesic shellfish poisoning — graph reading and interpretation</td>
+</tr>
+<tr>
+<td><code>bio5-q-biofilms-4</code></td>
+<td>Biofilms</td>
+<td>Why 24 s crossing time does not imply oxygenation; three biofilm zones; bulk measurements hide gradients; tolerance vs resistance — explanation</td>
+</tr>
+<tr>
+<td><code>bio5-q-antibiotics-and-resistance-3</code></td>
+<td>Antibiotics and resistance</td>
+<td>PKS carbon bookkeeping; dead KS domain effect; extender modules for 14-carbon chain — derivation (no numeric inputs)</td>
+</tr>
+</tbody></table>
+<h3>4.2 Partially covered (calculator handles the arithmetic, not the interpretation)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Topic</th>
+<th>Calculator role</th>
+<th>What remains</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bio5-q-microbial-taxonomy-3</code></td>
+<td>Microbial taxonomy</td>
+<td><code>sab-association-calculator</code> computes pairwise S_AB only; full 4-pair matrix with chance baselines and ranking must be done by hand</td>
+<td>Normalise by each pair&#39;s own baseline; rank by ratio; interpret grouping; fragility test</td>
+</tr>
+<tr>
+<td><code>bio5-q-microbial-planet-4</code></td>
+<td>Microbial planet</td>
+<td>No calculator for plate-count anomaly (F = N_total/N_colonies) or Chao1</td>
+<td>Compute F = 60; Chao1 = 785; explain why ×60 cannot convert relative abundances to absolute counts; digester consequences</td>
+</tr>
+<tr>
+<td><code>bio5-q-evolution-and-gene-transfer-4</code></td>
+<td>Evolution and gene transfer</td>
+<td>No calculator for kill-curve persisters</td>
+<td>Compute kill rates per phase; total log reduction; persister fraction vs CFU fraction; regrowth time</td>
+</tr>
+<tr>
+<td><code>bio5-q-biofilms-2</code></td>
+<td>Biofilms</td>
+<td><code>biofilms-log-reduction-calculator</code> computes Δ from N₀, N_t</td>
+<td>Interpret plateau as persister tail; tolerance vs resistance; single-cell imaging</td>
+</tr>
+<tr>
+<td><code>bio5-q-biofilms-3</code></td>
+<td>Biofilms</td>
+<td>No calculator for MIC corrosion cell</td>
+<td>Electron balance; Fe dissolution; H₂S and FeS precipitation; H₂ alternative; depth per year</td>
+</tr>
+<tr>
+<td><code>bio5-q-omics-and-microbiomes-2</code></td>
+<td>Omics and microbiomes</td>
+<td>No calculator for plate-count anomaly</td>
+<td>Undo dilution; F = 100; culturable fraction; missed cells</td>
+</tr>
+<tr>
+<td><code>bio5-q-omics-and-microbiomes-4</code></td>
+<td>Omics and microbiomes</td>
+<td>No calculator</td>
+<td>Metagenomics vs transcriptomics vs metabolomics (presence vs activity); MAG workflow; FMT steps and routes</td>
+</tr>
+</tbody></table>
+<h3>4.3 Gaps summary by topic</h3>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Questions with no calculator</th>
+<th>Questions with partial calculator support</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Growth kinetics</td>
+<td>0 of 4</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Microbial taxonomy</td>
+<td>1 (<code>-4</code>)</td>
+<td>1 (<code>-3</code>, pairwise only)</td>
+</tr>
+<tr>
+<td>Microbial metabolism</td>
+<td>1 (<code>-1</code>)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Carbon and climate</td>
+<td>2 (<code>-2</code>, <code>-3</code>)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Microbial planet</td>
+<td>3 (<code>-1</code>, <code>-3</code>, <code>-4</code>)</td>
+<td>1 (<code>-2</code>, Shannon only)</td>
+</tr>
+<tr>
+<td>Omics and microbiomes</td>
+<td>3 (<code>-2</code>, <code>-4</code>, and <code>-3</code> is pure binary fission)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Biofilms</td>
+<td>3 (<code>-2</code>, <code>-3</code>, <code>-4</code>)</td>
+<td>1 (<code>-2</code>, Δ only)</td>
+</tr>
+<tr>
+<td>Evolution and gene transfer</td>
+<td>2 (<code>-1</code>, <code>-4</code>)</td>
+<td>2 (<code>-2</code>, <code>-3</code>)</td>
+</tr>
+<tr>
+<td>Antibiotics and resistance</td>
+<td>2 (<code>-3</code>, <code>-4</code>)</td>
+<td>2 (<code>-1</code>, <code>-2</code>)</td>
+</tr>
+<tr>
+<td>Applications and hazards</td>
+<td>3 (<code>-1</code> is pure arithmetic but no calculator exists for post-harvest loss, <code>-3</code>, <code>-4</code>)</td>
+<td>1 (<code>-2</code>)</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>5. Worked problem workflows — by question type</h2>
+<p>The exam uses five recurring question shapes (from <code>src/bio5/parts/exam.json</code>). Each workflow below gives the exact steps, the formulas to reach for, and the traps to avoid.</p>
+<h3>Workflow A — Numerical calculation with the exponential growth model</h3>
+<p><strong>Applies to:</strong> Exercise 5 (all six parts) and growth-kinetics practice questions.</p>
+<p><strong>Formulas:</strong> <code>μ = 0.693/g</code>, <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.138em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.888em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mopen mtight">(</span></span></span></span></span></span></span></span><span class="mord mathnormal">μ</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">))</span></span></span></span></span>, <code>n = log₂(N/N₀)</code>, <code>log₁₀N = log₁₀N₀ + μt/2.303</code>.</p>
+<p><strong>Calculator:</strong> <code>calc-batch-growth</code>.</p>
+<p><strong>Step-by-step:</strong></p>
+<ol>
+<li><strong>Convert g to hours first.</strong> 60 min = 1 h, 30 min = 0.5 h, 20 min = 1/3 h, 35 min = 0.583 h.</li>
+<li><strong>Compute μ = 0.693/g.</strong> Do not divide by minutes and label h⁻¹ (factor-of-60 error).</li>
+<li><strong>Identify the unknown:</strong><ul>
+<li>Cells at time t: <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.138em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.888em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mopen mtight">(</span></span></span></span></span></span></span></span><span class="mord mathnormal">μ</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span></span> or <code>N = N₀·2^(t/g)</code>.</li>
+<li>Inoculum for target at fixed time: <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9713em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.888em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mopen mtight">(</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">μ</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span></span>; base-10 form <code>log₁₀N₀ = log₁₀N − μt/2.303</code>.</li>
+<li>Time to target: <code>t = ln(N/N₀)/μ</code>.</li>
+<li>Doublings: <code>n = log₂(N/N₀) = μt/ln 2</code>.</li>
+</ul>
+</li>
+<li><strong>Sanity-check:</strong> N₀ below target; <code>t/g</code> agrees with <code>log₂(N/N₀)</code>; apply only inside exponential phase.</li>
+</ol>
+<p><strong>Traps:</strong> target is 10⁹ not 10⁸; 2.303 divides μt in the base-10 form; inoculum rearrangement uses <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8095em;vertical-align:-0.1944em;"></span><span class="mord">−</span><span class="mord mathnormal">μ</span><span class="mord mathnormal">t</span></span></span></span></span>; log₁₀ slope × 2.303 = μ (never divide).</p>
+<p><strong>Worked instance:</strong> <code>bio5-q-growth-kinetics-1</code> — see section 2.1 walkthrough.</p>
+<hr>
+<h3>Workflow B — Explain a mechanism with a named process</h3>
+<p><strong>Applies to:</strong> 14 conceptual items (E3, E5, E12, E14, E16, B07, B11–B15, B18–B20).</p>
+<p><strong>Step-by-step:</strong></p>
+<ol>
+<li><strong>Lead with the named process</strong> (e.g., &quot;methanogenesis&quot;, &quot;binary fission&quot;, &quot;horizontal gene transfer&quot;).</li>
+<li><strong>Cause → mechanism → consequence.</strong> Name actor and substrate (methanogens need anaerobiosis + reduced carbon; SRB make H₂S inside the biofilm).</li>
+<li><strong>Three labelled steps for evolution:</strong> variation, gene flow, selection.</li>
+<li><strong>Biofilms:</strong> tie every phenotype to mechanism (EPS shield, slow-growing inner layer, diffusion-limited gradients).</li>
+<li><strong>Give one concrete example per comparison side</strong> when the question says &quot;compare&quot;.</li>
+</ol>
+<p><strong>Traps:</strong> tolerance ≠ resistance (biofilms); &#39;prokaryote&#39; ≠ &#39;primitive&#39;; branch length ≠ time on Tree of Life; E13 wants the bet-hedging <em>advantage</em>, not just the mechanism.</p>
+<p><strong>Worked instance:</strong> <code>bio5-q-evolution-and-gene-transfer-1</code> — conjugation (pilus contact), transformation (free DNA), transduction (phage), GTAs (encoded particles); HGT delivers a ready-made gene in one event vs many generations of mutation + selection; not directed by need.</p>
+<hr>
+<h3>Workflow C — Read a figure or spectrum, argue both sides</h3>
+<p><strong>Applies to:</strong> B08 (IR spectra), E3 (growth curve), E15 (biofilm advantage/disadvantage), E5 (bacteria vs archaea vs eukaryotes), B10 (conserve biodiversity).</p>
+<p><strong>Step-by-step:</strong></p>
+<ol>
+<li><strong>Read the axis first</strong> — wavenumber (cm⁻¹) in Fig. 1; compare where each gas absorbs, not peak height.</li>
+<li><strong>Give one concrete example per side</strong> when asked to compare.</li>
+<li><strong>Growth curve:</strong> name lag → exponential → stationary → death; harvest at the knick where maintenance cost exceeds product return.</li>
+<li><strong>Do not build on water vapour</strong> — the caption names three gases while a fourth H₂O trace is plotted.</li>
+</ol>
+<p><strong>Traps:</strong> reading a graph honestly — small changes inside error bars are not supported; don&#39;t overclaim.</p>
+<p><strong>Worked instance:</strong> <code>bio5-q-carbon-and-climate-3</code> — fold change 0.20/0.075 = 2.67 and 0.205/0.075 = 2.73 (~3× matches slide); Day 4→6 rise of 0.005 µg/L (2.5%) is inside the 0.10 µg/L error bars → plateaued; data cannot separate direct-mineral vs microbiome hypotheses.</p>
+<hr>
+<h3>Workflow D — Propose a process, design, or field application</h3>
+<p><strong>Applies to:</strong> B09 (methane mitigation), B10 (conserve biodiversity), B16 (biofilms in your field), B17 (control), B20 (two non-antibiotic controls).</p>
+<p><strong>Step-by-step:</strong></p>
+<ol>
+<li><strong>Name the intervention and its mechanism</strong> (methanotrophy, anti-adhesion/PEG surfaces, MICC, biocontrol, lower selection pressure).</li>
+<li><strong>Field-specific answers expected</strong> — include reasoning, not only the application. For B16 pick your field: MIC on steel, fouling of cooling water, catheter infection, food spoilage.</li>
+<li><strong>For B20 give two routes and justify each.</strong> An approach that does not threaten survival selects less strongly for resistance.</li>
+<li><strong>B09:</strong> methanotrophy needs O₂, so it acts at the oxic–anoxic interface where CH₄ meets oxygen.</li>
+</ol>
+<p><strong>Traps:</strong> field-specific reasoning required; don&#39;t just name an application without justification.</p>
+<hr>
+<h3>Workflow E — Name, recall, define</h3>
+<p><strong>Applies to:</strong> E2 (three microbial groups), E8 (biotech uses), E9 (synthetic biology definition).</p>
+<p><strong>Step-by-step:</strong></p>
+<ol>
+<li><strong>Any three defensible groups:</strong> bacteria, archaea, fungi, algae, protozoa, slime moulds, viruses — do not present one list as <em>the</em> answer.</li>
+<li><strong>Uses:</strong> one per category — engineered cell factories for drugs/proteins, food fermentation, bioremediation, biocontrol.</li>
+<li><strong>Synthetic biology:</strong> engineering or rewriting biological systems with designed parts and functions.</li>
+<li><strong>Keep recall answers to one line</strong> — marks are for correct naming.</li>
+</ol>
+<p><strong>Traps:</strong> none substantive; these are low-priority recall items.</p>
+<hr>
+<h2>6. How to use this document in the exam</h2>
+<ol>
+<li><strong>Identify the question type</strong> (Calculation / Conceptual / Interpretation / Combination / Name-recall) using Workflows A–E above.</li>
+<li><strong>Locate the topic</strong> and read its per-topic section (Section 2) for the exact formulas and calculator.</li>
+<li><strong>Match to a practice question</strong> with the same ID pattern (e.g., <code>bio5-q-growth-kinetics-1</code>) and follow its worked walkthrough as a template.</li>
+<li><strong>Use the calculator</strong> listed in the coverage matrix for the arithmetic; do the interpretation and mechanism reasoning by hand.</li>
+<li><strong>Check the traps list</strong> in Section 1 before finalising any numerical answer.</li>
+</ol>
+<p><strong>Source files read (not modified):</strong></p>
+<ul>
+<li><code>src/bio5/module.json</code>, <code>src/bio5/topics.json</code></li>
+<li><code>src/bio5/parts/exam.json</code></li>
+<li><code>src/bio5/parts/practice-*.json</code> (10 files, 39 questions)</li>
+<li><code>src/bio5/parts/formulas-*.json</code> (10 files, ~30 formulas)</li>
+<li><code>src/bio5/calculators/*.js</code> (14 calculators)</li>
+</ul>
+
+
+    </main>
+    <footer class="footer">
+      <span>27020 Bioengineering · BIO5 Microbiology</span>
+      <span>Built from the official lecture slides, exercise sheets and exam-question lists.</span>
+    </footer>
+  </div>
+</div>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/js/algebra.js"></script>
+<script src="../assets/js/units.js"></script>
+<script src="../assets/js/calculator.js"></script>
+<script src="../assets/js/plot.js"></script>
+<script src="../assets/js/sims.js"></script>
+<script src="../assets/js/katex.js"></script>
+<script src="../assets/js/nav.js"></script>
+<script src="../assets/js/quiz.js"></script>
+<script src="../assets/js/search.js"></script>
+<script src="../assets/js/modules/bio5-calculators/01-batch-growth.js"></script>
+<script src="../assets/js/modules/bio5-calculators/02-molecular-clock.js"></script>
+<script src="../assets/js/modules/bio5-calculators/03-redox-free-energy-calculator.js"></script>
+<script src="../assets/js/modules/bio5-calculators/04-sab-association-calculator.js"></script>
+<script src="../assets/js/modules/bio5-calculators/05-mutation-supply-calculator.js"></script>
+<script src="../assets/js/modules/bio5-calculators/06-selection-on-resistance-calculator.js"></script>
+<script src="../assets/js/modules/bio5-calculators/07-antibiotics-log-reduction-calculator.js"></script>
+<script src="../assets/js/modules/bio5-calculators/08-resistance-lag-calculator.js"></script>
+<script src="../assets/js/modules/bio5-calculators/09-biofilms-diffusion-time-calculator.js"></script>
+<script src="../assets/js/modules/bio5-calculators/10-biofilms-log-reduction-calculator.js"></script>
+<script src="../assets/js/modules/bio5-calculators/11-ocean-acidification-calculator.js"></script>
+<script src="../assets/js/modules/bio5-calculators/12-methanisation-stoichiometry-calculator.js"></script>
+<script src="../assets/js/modules/bio5-calculators/13-average-gene-length-calculator.js"></script>
+<script src="../assets/js/modules/bio5-calculators/14-shannon-diversity-calculator.js"></script>
+<script src="../assets/js/modules/bio5-sims/01-biofilm-limits.js"></script>
+<script src="../assets/js/modules/bio5-sims/02-resistance-kill.js"></script>
+<script src="../assets/js/modules/bio5-sims/03-methane-budget.js"></script>
+<script src="../assets/js/modules/bio5-sims/04-community-diversity.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

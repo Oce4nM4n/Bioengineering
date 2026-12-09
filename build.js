@@ -35,6 +35,7 @@ const ALG = require('./src/_shared/js/algebra.js');
 const UNITS = require('./src/_shared/js/units.js');
 const CALC = require('./src/_shared/js/calculator.js');
 const SIMS = require('./src/_shared/js/sims.js');
+const marked = require('marked');
 
 /* ------------------------------------------------------------------ *
  * Small helpers
@@ -727,6 +728,88 @@ ${parts.join('\n')}`;
 }
 
 /* ------------------------------------------------------------------ *
+ * Exam workflow pages (markdown in docs/exam-workflows/, rendered with
+ * KaTeX math and the standard page shell).
+ * ------------------------------------------------------------------ */
+
+/* Decide whether a <code> span holds LaTeX math (KaTeX-render it) or a
+ * plain identifier / file path (leave as monospace text). */
+function isMathCode(text) {
+  /* Simple identifier: letters, numbers, hyphens, underscores only. */
+  if (/^[a-zA-Z0-9\-_]+$/.test(text)) return false;
+  /* File path: contains / or ends with a known extension. */
+  if (text.includes('/') || /\.(md|json|pdf|py|js|txt|csv|html)$/i.test(text)) return false;
+  /* URL. */
+  if (/^https?:\/\//i.test(text)) return false;
+  /* Everything else: treat as math. */
+  return true;
+}
+
+function renderWorkflowsPage(mod) {
+  const mdPath = path.join(ROOT, 'docs', 'exam-workflows', `${mod.id}-workflows.md`);
+  if (!fs.existsSync(mdPath)) {
+    return {
+      file: 'workflows.html',
+      html: renderPage({
+        mod, pageKey: 'workflows', pageTitle: 'Exam workflows',
+        description: `Exam problem-solving workflows for ${mod.meta.code}`,
+        bodyHtml: '<p class="muted">No exam workflows available for this module yet.</p>',
+        toc: []
+      })
+    };
+  }
+
+  const md = fs.readFileSync(mdPath, 'utf8');
+
+  const renderer = new marked.Renderer();
+  const originalCodespan = renderer.codespan.bind(renderer);
+  renderer.codespan = function (token) {
+    const text = token && token.text ? String(token.text) : '';
+    if (isMathCode(text)) {
+      try {
+        const rendered = texToHtml(text, false);
+        return `<span class="math-inline">${rendered}</span>`;
+      } catch (e) {
+        return originalCodespan(token);
+      }
+    }
+    return originalCodespan(token);
+  };
+
+  let html = marked.parse(md, { renderer });
+
+  /* Extract TOC entries (h2 and h3) from the rendered HTML so the sidebar
+   * "On this page" nav can link to each section. */
+  const toc = [];
+  const headingRe = /<h[23]\s+id="([^"]+)"[^>]*>(.*?)<\/h[23]>/g;
+  let match;
+  while ((match = headingRe.exec(html))) {
+    const id = match[1];
+    const title = match[2].replace(/<[^>]*>/g, '');
+    toc.push({ id, title });
+  }
+
+  const body = `
+<div class="page-head">
+  <div class="eyebrow">${esc(mod.meta.code)} · Exam workflows</div>
+  <h1>Exam problem-solving workflows</h1>
+  <p class="lede">Step-by-step procedures for every exam question type in ${esc(mod.meta.code)}, linking each question to the formula, calculator and worked example that solves it. Generalise each procedure so it applies to any question of the same kind.</p>
+</div>
+${html}
+`;
+
+  return {
+    file: 'workflows.html',
+    html: renderPage({
+      mod, pageKey: 'workflows', pageTitle: 'Exam workflows',
+      description: `Exam problem-solving workflows for ${mod.meta.code}`,
+      bodyHtml: body,
+      toc
+    })
+  };
+}
+
+/* ------------------------------------------------------------------ *
  * Glossary rendering
  * ------------------------------------------------------------------ */
 
@@ -1065,7 +1148,8 @@ const MODULE_PAGES = [
   { key: 'simulations', title: 'Simulations', file: 'simulations.html' },
   { key: 'glossary', title: 'Glossary', file: 'glossary.html' },
   { key: 'tables', title: 'Quick facts & tables', file: 'tables.html' },
-  { key: 'exam', title: 'Exam prep', file: 'exam.html' }
+  { key: 'exam', title: 'Exam prep', file: 'exam.html' },
+  { key: 'workflows', title: 'Exam workflows', file: 'workflows.html' }
 ];
 
 function renderSidebar(mod, currentKey, toc) {
@@ -1507,6 +1591,9 @@ ${renderSourceMaterial(mod)}
 
     /* ---------------- tables ---------------- */
     out.push(renderTablesPage(mod));
+
+    /* ---------------- exam workflows ---------------- */
+    out.push(renderWorkflowsPage(mod));
 
     return out;
 }

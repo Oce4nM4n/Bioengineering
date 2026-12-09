@@ -32,7 +32,7 @@ A central landing site plus **6 independent module sites** for 27020 Bioengineer
 | BIO5 — The role of microorganisms | `site/bio5/` | `site/bio5/index.html` |
 | BIO6 — AI and big data in biology | `site/bio6/` | `site/bio6/index.html` |
 
-Each module site has the same seven pages, so nothing has to be relearned
+Each module site has the same eight pages, so nothing has to be relearned
 when you move from one module to the next:
 
 | Page | What it holds |
@@ -44,6 +44,7 @@ when you move from one module to the next:
 | `calculators.html` | Working calculators — enter what you know, choose the unknown |
 | `simulations.html` | Live models — move a parameter and watch the physics respond |
 | `exam.html` | Focus list with evidence, question patterns, traps, practice with solutions |
+| `workflows.html` | Step-by-step exam problem-solving workflows, linking each question type to its formula, calculator and worked example |
 
 ## Module by module
 
