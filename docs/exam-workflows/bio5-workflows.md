@@ -884,3 +884,604 @@ Penalty: P/P' = 2^(15−11.25) = 2^3.75 = 13.5× less protein
 **Common mistakes:** μ = 1/g instead of ln 2/g; titre = P/volume forgotten; m₀ = m_kept + m_lost not additive confusion.
 
 **Theory→formulas→calculators→practice links:** Theory (cell factory sizing) → formula `bio5-f-applications-and-hazards-batch-growth-kinetics` → calculator `calc-batch-growth` → practice `bio5-q-applications-and-hazards-2`.
+---
+
+## 4. Per-Practice-Question Deep Dives (All 39 Questions)
+
+Each entry gives: ID, what it asks, formula(s), calculator ID or HAND CALCULATION, step-by-step solution, generalized variation, common mistakes.
+
+### 4.1 Growth kinetics — 4 questions
+
+#### `bio5-q-growth-kinetics-1` — Time to reach target density (easy)
+
+**What it asks:** Recombinant *E. coli*, generation time 35 min, inoculated at 1.5×10⁶ cells/mL at t₀ = 0 h. (a) μ in h⁻¹? (b) Time to reach 3.0×10⁸ cells/mL? (c) Cell density at t = 2.5 h?
+
+**Formula(s):** `bio5-f-growth-kinetics-generation-time`, `bio5-f-growth-kinetics-exponential-growth`
+
+**Calculator:** `calc-batch-growth` (inputs g = 0.5833 h, N₀ = 1.5×10⁶, N = 3.0×10⁸, target t → 4.46 h)
+
+**Step-by-step solution:**
+1. Convert g to hours: 35 min = 35/60 h = 0.5833 h. (Trap: 0.693/35 = 0.0198 labelled h⁻¹ is 60× too small.)
+2. μ = 0.693/0.5833 = 1.188 h⁻¹.
+3. Time to target: t = ln(N/N₀)/μ = ln(3.0×10⁸/1.5×10⁶)/1.188 = ln(200)/1.188 = 5.2983/1.188 = 4.46 h.
+4. Cross-check by doublings: n = ln(200)/ln(2) = 7.64 doublings × 35 min = 268 min = 4.46 h.
+5. Density at 2.5 h: N = 1.5×10⁶ × e^(1.188×2.5) = 1.5×10⁶ × 19.5 = 2.9×10⁷ cells/mL.
+
+**Generalized variation:** Different target (10⁸ instead of 10⁹) → t shifts earlier; ask for doublings instead of time → n = log₂(N/N₀).
+
+**Common mistakes:** g in minutes not hours; 0.693 vs 2.303 confusion; target 10⁸ vs 10⁹.
+
+---
+
+#### `bio5-q-growth-kinetics-2` — Growth rate from two counts (medium)
+
+**What it asks:** 6.0×10⁵ cells/mL at t = 0.5 h and 7.5×10⁸ cells/mL at t = 4.0 h. (a) μ in h⁻¹ and log₁₀ slope? (b) generation time g in minutes? (c) density at t = 5.5 h?
+
+**Formula(s):** `bio5-f-growth-kinetics-two-point-growth-rate`, `bio5-f-growth-kinetics-generation-time`
+
+**Calculator:** `calc-batch-growth` (inputs N₀, N, t₀, t → μ, then g)
+
+**Step-by-step solution:**
+1. μ = (ln N − ln N₀)/Δt = ln(7.5×10⁸/6.0×10⁵)/3.5 = ln(1250)/3.5 = 7.1309/3.5 = 2.037 h⁻¹.
+2. log₁₀ slope = (log₁₀(7.5×10⁸) − log₁₀(6.0×10⁵))/3.5 = (8.8751 − 5.7782)/3.5 = 0.8848 log₁₀ units/h.
+3. Check: μ = 2.303 × 0.8848 = 2.037 h⁻¹ (multiply by 2.303, never divide).
+4. g = 0.693/2.037 = 0.340 h = 20.4 min.
+5. N(5.5 h) = 7.5×10⁸ × e^(2.037×1.5) = 7.5×10⁸ × 21.2 = 1.59×10¹⁰ cells/mL.
+
+**Generalized variation:** log₁₀ plate-readout slopes instead of raw counts → slope = μ/2.303, so μ = 2.303 × slope.
+
+**Common mistakes:** dividing slope by 2.303 instead of multiplying; dividing by cell number instead of Δt; using counts from different phases.
+
+---
+
+#### `bio5-q-growth-kinetics-3` — Inoculum for target at fixed time (hard)
+
+**What it asks:** Three isolates must reach 6.0×10⁸ cells/mL at t = 5.0 h. Generation times 25, 40, 90 min. (a) μ of each? (b) inoculum density each needs? (c) base-10 check for isolate 1? (d) doublings for isolate 3 and inoculum ratio?
+
+**Formula(s):** `bio5-f-growth-kinetics-exponential-growth`, `bio5-f-growth-kinetics-generation-time`
+
+**Calculator:** `calc-batch-growth` (rearrange for N₀)
+
+**Step-by-step solution:**
+1. μ₁ = 0.693/(25/60) = 1.664 h⁻¹; μ₂ = 0.693/(40/60) = 1.040 h⁻¹; μ₃ = 0.693/(90/60) = 0.462 h⁻¹.
+2. N₀ = N·e^(−μt). Isolate 1: 6.0×10⁸ × e^(−1.664×5) = 1.46×10⁵ cells/mL. Isolate 2: 3.31×10⁶. Isolate 3: 5.95×10⁷.
+3. Base-10 check isolate 1: log₁₀N₀ = 8.778 − (1.664×5)/2.303 = 8.778 − 3.612 = 5.166 → N₀ = 10^5.166 = 1.46×10⁵. ✓
+4. Isolate 3 doublings: n = μt/ln2 = 0.462×5/0.693 = 3.33 doublings. Inoculum ratio isolate 3 / isolate 1 = 5.95×10⁷ / 1.46×10⁵ ≈ 408×.
+
+**Generalized variation:** Ask for product titre P = Y·N at harvest; different target time.
+
+**Common mistakes:** 2.303 divides μt in base-10 form (rearranging for N₀); slower isolate needs far larger inoculum.
+
+---
+
+#### `bio5-q-growth-kinetics-4` — Growth-curve interpretation (medium)
+
+**What it asks:** log₁₀ plot slope 0.42/h between t = 4–7 h; flattens at 4.0×10⁸ from 8–20 h; declines after 20 h. (a) μ and g? (b) phase at t = 5, 15, 22 h and what limits each? (c) why harvest at knick point t = 20 h? (d) why can't N = N₀·e^(μ(t−t₀)) predict t = 15 or 25 h?
+
+**Formula(s):** `bio5-f-growth-kinetics-two-point-growth-rate`, `bio5-f-growth-kinetics-generation-time`
+
+**Calculator:** HAND CALCULATION / conceptual (no calculator)
+
+**Step-by-step solution:**
+1. μ = 2.303 × 0.42 = 0.967 h⁻¹ (multiply slope by 2.303). g = 0.693/0.967 = 0.717 h ≈ 43 min.
+2. t = 5 h: exponential phase, resources in excess, μ constant. t = 15 h: stationary phase, nutrient depletion balances waste (μ ≈ 0). t = 22 h: death phase, death exceeds division (μ < 0).
+3. Knick point t = 20 h: population maximal, product accumulated; past it maintenance cost exceeds return and culture declines.
+4. Equation assumes constant μ, resources in excess, no cell loss — fails in stationary (μ ≈ 0) and death (μ < 0) phases.
+
+**Generalized variation:** Sketch curve with N on log scale (straight line in exponential phase); ask what limits each phase.
+
+**Common mistakes:** slope ÷ 2.303 instead of × 2.303 (~5.5× too small μ); confusing stationary with death; harvest too late.
+
+---
+
+### 4.2 Microbial taxonomy — 4 questions
+
+#### `bio5-q-microbial-taxonomy-1` — Molecular clock dating (easy)
+
+**What it asks:** 16S rRNA aligned over 1,480 nt, 37 differing sites. (a) divergence d and percent identity? (b) 99.5% identity reported for a 200-nt window (1 site differs) — explain disagreement, which comparison may be combined with whole-gene clock rate?
+
+**Formula(s):** `bio5-f-microbial-taxonomy-sequence-divergence`, `bio5-f-microbial-taxonomy-molecular-clock`
+
+**Calculator:** `calc-molecular-clock` (inputs D, L → d; d, r → t)
+
+**Step-by-step solution:**
+1. d = D/L = 37/1480 = 0.025 differences/site = 2.5% difference; identity = 97.5%.
+2. Window: d = 1/200 = 0.005 = 0.5% difference, 99.5% identity. Figures disagree because divergence is region-dependent (window is more conserved).
+3. Only the full-gene distance d = 0.025 may be dated with a whole-gene rate; clock takes d, never identity.
+
+**Generalized variation:** one lineage vs outgroup (t = d/r); calibrate rate from fossil pair.
+
+**Common mistakes:** clock needs d not identity; whole-gene rate must not be applied to a 200-nt window.
+
+---
+
+#### `bio5-q-microbial-taxonomy-2` — Molecular clock with calibration (medium)
+
+**What it asks:** 16S rRNA over 1,200 nt, 36 sites differ, r = 1.2×10⁻⁹. (a) date split? (b) change per side? (c) student omits factor 2 (t = d/r) — what age, too old or young? (d) third strain differs at 60 sites/1,200 nt, ash layer dates split at 20 Myr — calibrate rate and re-date pair (a).
+
+**Formula(s):** `bio5-f-microbial-taxonomy-molecular-clock`, `bio5-f-microbial-taxonomy-sequence-divergence`
+
+**Calculator:** `calc-molecular-clock` (step 2: D=36, L=1200, r→t = 12.5 Myr; step 4: D=60, L=1200, t=20e6 → r = 1.25e-9)
+
+**Step-by-step solution:**
+1. d = 36/1200 = 0.030/site. t = d/(2r) = 0.030/(2×1.2×10⁻⁹) = 1.25×10⁷ years = 12.5 Myr.
+2. Change per side: d/2 = 0.015; t_side = 0.015/(1.2×10⁻⁹) = 12.5 Myr.
+3. Student: t = 0.030/(1.2×10⁻⁹) = 2.5×10⁷ years = 25 Myr — twice true age, too old by factor 2.
+4. Calibrate: d₃ = 60/1200 = 0.050; r = 0.050/(2×20×10⁶) = 1.25×10⁻⁹. Re-date: t = 0.030/(2×1.25×10⁻⁹) = 1.2×10⁷ years = 12.0 Myr.
+
+**Generalized variation:** divergence expected at given age (D = 2rtL); which rate to trust.
+
+**Common mistakes:** forgetting factor 2; using uncalibrated rate after calibration; confusing D (count) with d (fraction).
+
+---
+
+#### `bio5-q-microbial-taxonomy-3` — S_AB association matrix (hard)
+
+**What it asks:** Four organisms B1, B2 (bacteria), A (archaeon), E (eukaryote). Pairwise coincidences (N_ij, N′_ij): B1-B2 (48,16),(30,12),(10,8); B1-A (8,10),(5,7); B1-E (5,9),(3,5); A-E (14,10),(9,7). (a) S_AB each pair? (b) chance baseline and ratio? (c) rank and group? (d) extra coincidences needed for B1-A above chance?
+
+**Formula(s):** `bio5-f-microbial-taxonomy-sab-association`
+
+**Calculator:** `sab-association-calculator` (pairwise S_AB only; full matrix + ranking by hand — GAP)
+
+**Step-by-step solution:**
+1. S_B1B2 = 48×16 + 30×12 + 10×8 = 1208. S_B1A = 8×10 + 5×7 = 115. S_B1E = 5×9 + 3×5 = 60. S_AE = 14×10 + 9×7 = 203.
+2. Baselines: S_chance = Σ(N′)²: B1B2 = 16²+12²+8² = 464; B1A = 10²+7² = 149; B1E = 9²+5² = 106; AE = 10²+7² = 149. Ratios: 2.60, 0.77, 0.57, 1.36.
+3. Rank: B1B2 (2.60) > AE (1.36) > B1A (0.77) > B1E (0.57). B1+B2 = one group (bacteria); A-E above chance but below B1-B2 → archaea+eukaryotes closer than either to bacteria; bacteria-off-diagonal at/below chance → separate lines.
+4. B1-A needs 115 + n×10 > 149 → n ≥ 4 (three more = 145, still below). A comparison on few fragments can flip its conclusion.
+
+**Generalized variation:** more fragment pairs; different baselines; self-association S_AA as maximum.
+
+**Common mistakes:** ranking by raw S_AB not ratio; forgetting chance baseline; treating S_AB as a date.
+
+---
+
+#### `bio5-q-microbial-taxonomy-4` — rRNA clock interpretation (medium)
+
+**What it asks:** Why rRNA is a molecular clock; two assumptions; what d = 2rt means; why "prokaryote" ≠ "primitive"; why branch length ≠ time?
+
+**Formula(s):** `bio5-f-microbial-taxonomy-molecular-clock`
+
+**Calculator:** HAND CALCULATION / conceptual (no calculator)
+
+**Step-by-step solution:**
+1. rRNA: universal, present in every cell, functionally constrained (slow) yet variable enough, long → many independent sites.
+2. Assumptions: substitutions approximately neutral (rate tracks time not selection); both lineages same average rate since divergence; rate calibrated against independent timescale.
+3. d = 2rt: both lineages accumulate change after split → factor 2; t = d/(2r).
+4. "Prokaryote" = no nucleus, not primitive; bacteria/archaea have same ~3.8 Gyr evolution as eukaryotes.
+5. Branch length = evolutionary distance (d), not time; needs clock rate r; no scale bar on Tree of Life drawing.
+
+**Generalized variation:** three lines of descent from Woese; HGT complication; why rRNA specifically.
+
+**Common mistakes:** branch length = time; "prokaryotes are primitive"; missing factor 2 in d = 2rt.
+
+---
+
+### 4.3 Microbial metabolism — 3 questions
+
+#### `bio5-q-microbial-metabolism-1` — Energy/carbon classification (easy)
+
+**What it asks:** Classify (i) cyanobacterium in lake, (ii) purple non-sulfur bacterium on light + acetate carbon, (iii) soil bacterium oxidising NH₃ to nitrite fixing CO₂, (iv) brewer's yeast no oxygen. For (iv) balanced reaction and ATP yield.
+
+**Formula(s):** `bio5-f-microbial-metabolism-overall-reactions`, `bio5-f-microbial-metabolism-atp-yield`
+
+**Calculator:** HAND CALCULATION / classification (no calculator)
+
+**Step-by-step solution:**
+1. Energy axis: phototrophic (light) vs chemotrophic (chemical). Carbon axis: autotrophic (CO₂) vs heterotrophic (organic).
+2. (i) photoautotroph, oxygenic photosynthesis. (ii) photoheterotroph: light energy, acetate carbon. (iii) chemoautotroph: energy from NH₃ oxidation, carbon from CO₂. (iv) chemoheterotroph fermenting glucose: C₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂, 2 ATP/glucose.
+
+**Generalized variation:** name one organism per combination; compare ATP yields aerobic (~32) vs fermentation (2).
+
+**Common mistakes:** mixing energy axis and carbon axis; forgetting fermentation has no external acceptor.
+
+---
+
+#### `bio5-q-microbial-metabolism-2` — Redox free energy calculation (medium)
+
+**What it asks:** H₂ donor E = −0.41 V; acceptors Fe³⁺/Fe²⁺ E = +0.77 V or S⁰/H₂S E = −0.27 V; F = 96485 C/mol. (a) balanced reaction each acceptor, n? (b) ΔG°′ each? (c) preference, energy ratio, where use S⁰?
+
+**Formula(s):** `bio5-f-microbial-metabolism-redox-free-energy`
+
+**Calculator:** `redox-free-energy-calculator` (inputs n, E → G)
+
+**Step-by-step solution:**
+1. Half-reactions: H₂ → 2H⁺ + 2e⁻; Fe³⁺ + e⁻ → Fe²⁺ (×2); S⁰ + 2H⁺ + 2e⁻ → H₂S. Both n = 2.
+2. Balanced: H₂ + 2Fe³⁺ → 2H⁺ + 2Fe²⁺; H₂ + S⁰ → H₂S.
+3. ΔE(Fe³⁺) = 0.77 − (−0.41) = +1.18 V; ΔE(S⁰) = −0.27 − (−0.41) = +0.14 V.
+4. ΔG(Fe³⁺) = −(2)(96.485)(1.18) = −227.7 kJ/mol; ΔG(S⁰) = −(2)(96.485)(0.14) = −27.0 kJ/mol.
+5. Preference: Fe³⁺ (8.4× more energy); use S⁰ only where Fe³⁺ depleted.
+
+**Generalized variation:** different donor/acceptor; per-mole-electron ΔG/n = −FΔE; which acceptor supports growth.
+
+**Common mistakes:** donor−acceptor sign flip; J vs kJ (÷1000); n = 2 for H₂ but CO₂→CH₄ needs n = 8.
+
+---
+
+#### `bio5-q-microbial-metabolism-3` — Energy route interpretation (hard)
+
+**What it asks:** Lake sediment, 100 mol CH₂O/yr. 40% of methane oxidised by methanotrophs, rest escapes. (a) mol CO₂ and CH₄ per year, O₂ consumed by methanotrophs, mol CO₂ returned? (b) compare aerobic route? (c) interpret: more CO₂ which route, why methane holds carbon, process to limit emissions, where?
+
+**Formula(s):** `bio5-f-microbial-metabolism-overall-reactions`, `bio5-f-microbial-metabolism-atp-yield`
+
+**Calculator:** HAND CALCULATION / interpretation (no calculator)
+
+**Step-by-step solution:**
+1. Anaerobic: 2 CH₂O → CO₂ + CH₄ → 50 mol CO₂ + 50 mol CH₄/yr.
+2. Methanotrophs oxidise 0.40×50 = 20 mol CH₄: CH₄ + 2O₂ → CO₂ + 2H₂O → 40 mol O₂, 20 mol CO₂.
+3. CO₂ returned = 50 + 20 = 70 mol/yr (3.08 kg); CH₄ escaped = 30 mol (0.48 kg).
+4. Aerobic: CH₂O + O₂ → CO₂ + H₂O → 100 mol CO₂ (4.40 kg), 100 mol O₂ (3.20 kg).
+5. Interpretation: aerobic returns more CO₂ (100 vs 70); methane route holds 30 mol as CH₄ (C +4→−4, 8 e⁻ stored, stronger greenhouse gas, less ATP); methanotrophy needs O₂ → acts at oxic-anoxic interface.
+
+**Generalized variation:** different split fraction; different detritus amount.
+
+**Common mistakes:** methanogenesis doesn't release all carbon as CH₄ (50:50 split without external H₂); methanotrophy costs 2 O₂ per CH₄, not free.
+
+---
+
+### 4.4 Carbon and climate — 4 questions
+
+#### `bio5-q-carbon-and-climate-1` — Ocean acidification factor (easy)
+
+**What it asks:** pH 8.179 (1751) → 8.104 (1994) → 7.8 (2100). (a) factor [H⁺] risen 1751→1994, concentrations? (b) % of projected pH fall and % of final H⁺ increase occurred by 1994? (c) mol H⁺/L still to add?
+
+**Formula(s):** `bio5-f-carbon-and-climate-ocean-acidification`
+
+**Calculator:** `ocean-acidification-calculator` (inputs pH₁, pH₂ → ratio)
+
+**Step-by-step solution:**
+1. Ratio = 10^(8.179−8.104) = 10^0.075 = 1.19-fold.
+2. [H⁺]₁₇₅₁ = 10^(−8.179) = 6.62×10⁻⁹ mol/L; [H⁺]₁₉₉₄ = 10^(−8.104) = 7.87×10⁻⁹ mol/L.
+3. pH-fall share = 0.075/0.379 = 19.8%; H⁺-added share = (7.87−6.62)/(15.85−6.62) = 1.25/9.23 = 13.5%.
+4. Still to add: 10^(−7.8) − 10^(−8.179) = 1.585×10⁻⁸ − 6.62×10⁻⁹ = 9.23×10⁻⁹ mol/L.
+
+**Generalized variation:** different pH values; [H⁺] in mol/L; Δ[H⁺] mole-difference frame.
+
+**Common mistakes:** pH is logarithmic (0.075 units = 19% rise, not 0.075%); pH-drop share ≠ H⁺-added share.
+
+---
+
+#### `bio5-q-carbon-and-climate-2` — DMS–cloud–albedo chain (medium)
+
+**What it asks:** Explain DMSP → DMS → CCN → radiation budget chain; feedback signs; rising CO₂ effect on coccolithophore calcification and carbon pump.
+
+**Formula(s):** `bio5-f-carbon-and-climate-acrylic-acid-pka`, `bio5-f-carbon-and-climate-ocean-acidification`
+
+**Calculator:** HAND CALCULATION / mechanism chain (no calculator)
+
+**Step-by-step solution:**
+1. DMSP lyase: DMSP → DMS + acrylic acid (pKa 4.4 → acrylate at ocean pH). Volatile DMS leaves ocean.
+2. DMS oxidises to sulfate aerosol → CCN over remote ocean.
+3. More CCN at fixed liquid water → more/smaller droplets → higher albedo → cooling (negative feedback on warming).
+4. Loop signs: DMS→CCN→brighter cloud cools (negative on T); cloud→phytoplankton→DMSP→DMS self-amplifies (positive on DMS).
+5. Falling pH: CO₃²⁻→HCO₃⁻, free Ca²⁺ demand ~6.3× (0.717→4.52 µM); calcification more expensive, less CaCO₃ sinks, carbon pump weakens.
+
+**Generalized variation:** DMS production drops → less CCN, lower albedo, warming; iron fertilisation on DMSP producers.
+
+**Common mistakes:** reversing feedback sign; confusing CCN with cloud droplets; omitting DMS→sulfate oxidation step.
+
+---
+
+#### `bio5-q-carbon-and-climate-3` — Glacial rock flour interpretation (medium)
+
+**What it asks:** GRF chlorophyll: 0.075 µg/L (Days 1-3), 0.20 (Day 4), 0.205 (Day 6); error bars. (a) fold change Day 4 and 6 vs Days 1-3 vs "about threefold"? (b) increased Day 4→6? larger/smaller than error? (c) decide direct-mineral vs microbiome? (d) domoic acid toxin, syndrome, structural features?
+
+**Formula(s):** none directly — graph reading
+
+**Calculator:** HAND CALCULATION / graph reading (no calculator)
+
+**Step-by-step solution:**
+1. Fold change: 0.20/0.075 = 2.67; 0.205/0.075 = 2.73 ≈ 2.7×, consistent with "about threefold" within axis-reading precision.
+2. Day 4→6 rise = 0.005 µg/L (2.5%), inside ~0.10 µg/L error bars → plateaued, not distinguishable.
+3. No — both hypotheses predict same chlorophyll increase; need axenic/microbiome-suppressed control.
+4. Domoic acid: Pseudo-nitzschia neurotoxin; amnesic shellfish poisoning in humans; skeletal structure with three carboxylic acid groups, branched conjugated dienoic chain, five-membered N-H ring.
+
+**Generalized variation:** different fold-change threshold; different error-bar size; domoic acid mechanism.
+
+**Common mistakes:** claiming significance for changes inside error bars; overclaiming causality from correlation.
+
+---
+
+#### `bio5-q-carbon-and-climate-4` — Methanisation stoichiometry (hard)
+
+**What it asks:** Electrolyser 1750 mol H₂/h, reactor 320 mol CO₂/h. (a) balanced equation, electron counts, H₂:CO₂ ratio? (b) limiting reactant, CH₄ and H₂O output, CH₄ mass/yr at 8000 h? (c) electrolyser H₂ and O₂, H₂ leftover? (d) mol e⁻/h, electron acceptor? (e) mass balance close? (f) fraction of H₂ energy in CH₄?
+
+**Formula(s):** `bio5-f-carbon-and-climate-methanisation-stoichiometry`
+
+**Calculator:** `methanisation-stoichiometry-calculator` (inputs n_CO₂ = 320 → n_H₂=1280, n_CH₄=320, n_H₂O=640 mol/h)
+
+**Step-by-step solution:**
+1. C: +4 (CO₂) → −4 (CH₄), accepts 8 e⁻. Each H₂ donates 2 e⁻ → 4 H₂ per CO₂. Equation: CO₂ + 4H₂ → CH₄ + 2H₂O.
+2. H₂ needed for 320 mol CO₂ = 1280 mol/h < 1750 supplied → CO₂ limiting.
+3. n_CH₄ = 320 mol/h = 5.13 kg/h; n_H₂O = 640 mol/h = 11.53 kg/h; CH₄/yr = 320×8000×16.04 g = 41.1 t/yr.
+4. Electrolyser: O₂ = 1750/2 = 875 mol/h = 28.0 kg/h; H₂ leftover = 1750 − 1280 = 470 mol/h.
+5. n_e⁻ = 2×1280 = 2560 mol/h = 8×320 = 2560 mol/h. Acceptor = CO₂ carbon (anaerobic).
+6. Mass balance: m_in = 320×44.01 + 1280×2.016 = 16663.7 g/h; m_out = 320×16.04 + 640×18.02 = 16665.6 g/h (0.01% gap — closes).
+7. Energy: E_CH₄ = 320×802 = 256.6 MJ/h; E_H₂(used) = 1280×240 = 307.2 MJ/h; η = 83.5%. Counting all H₂ made: 61.1%.
+
+**Generalized variation:** H₂ limiting instead; different CO₂ feed; CO₂ conversion fraction.
+
+**Common mistakes:** factor 4 (H₂:CO₂); mixing CH₄/H₂O stoichiometry; O₂ produced not consumed; only consumed H₂ enters reactor.
+
+---
+
+### 4.5 Microbial planet — 4 questions
+
+#### `bio5-q-microbial-planet-1` — Early Earth / microbial ubiquity (easy)
+
+**What it asks:** (a) how do all other life forms depend on microorganisms? (b) early atmosphere, carbon/energy/electron sources of first cells? (c) cyanobacteria appearance, why eukaryotes/plants/animals only after?
+
+**Formula(s):** none — conceptual recall
+
+**Calculator:** HAND CALCULATION / conceptual (no calculator)
+
+**Step-by-step solution:**
+1. Microbes run global material/energy cycles, soil fertility, support plant/human health, hold largest gene pool; other life depends on and inherits their chemistry.
+2. Atmosphere anoxic (N₂, CO₂, CH₄, no O₂). First cells chemolithoautotrophs: carbon from CO₂, energy/electrons from H₂, H₂S, Fe²⁺ or light without water splitting. >20 terminal electron acceptors.
+3. Cyanobacteria split water, released O₂, oxygenated atmosphere to 20%; only then aerobic metabolism, eukaryotes, algae, plants, animals.
+
+**Generalized variation:** three extreme environments; why O₂ toxic to early anaerobes; one ecosystem service per category.
+
+**Common mistakes:** "life began only after oxygen"; Earth microbial-only ~3.8 Gyr; CO₂ as carbon source, H₂/H₂S/Fe²⁺/light as energy.
+
+---
+
+#### `bio5-q-microbial-planet-2` — Shannon diversity calculation (medium)
+
+**What it asks:** Mat P (4000, 600, 400 of 5000) and Mat Q (2000, 1800, 1200 of 5000). (a) H each? (b) E each? (c) which more diverse, richness alone?
+
+**Formula(s):** `bio5-f-microbial-planet-shannon-diversity`
+
+**Calculator:** `shannon-diversity-calculator` (inputs p₁…p₃ → H)
+
+**Step-by-step solution:**
+1. Proportions: P p = (0.80, 0.12, 0.08); Q p = (0.40, 0.36, 0.24).
+2. H_P = −(0.80 ln 0.80 + 0.12 ln 0.12 + 0.08 ln 0.08) = 0.635. H_Q = −(0.40 ln 0.40 + 0.36 ln 0.36 + 0.24 ln 0.24) = 1.077.
+3. H_max = ln 3 = 1.0986. E_P = 0.635/1.0986 = 0.578. E_Q = 1.077/1.0986 = 0.980.
+4. Mat Q more diverse and more even. Same richness S=3 and total N=5000, yet H differs → richness alone is not diversity.
+
+**Generalized variation:** four/five taxa; evenness only; robustness to species loss.
+
+**Common mistakes:** log₁₀ instead of ln; counts not proportions; comparing H across different S without evenness.
+
+---
+
+#### `bio5-q-microbial-planet-3` — Binary fission doublings (medium)
+
+**What it asks:** Doubling time 20 min, 240 min run, inoculum 5.0×10⁴. (a) doublings and cells at harvest? (b) from one cell, doublings to 10⁹, whole doublings to exceed, time at 20 min? (c) 10× smaller inoculum, doublings to same harvest, how much longer? (d) 10⁹ cells after 5 further doublings (100 min), inoculum size?
+
+**Formula(s):** `bio5-f-microbial-planet-binary-fission-doublings`
+
+**Calculator:** `calc-batch-growth` (N₀, N → n) or HAND CALCULATION
+
+**Step-by-step solution:**
+1. n = 240/20 = 12 doublings. N = 5.0×10⁴ × 2¹² = 2.048×10⁸ cells.
+2. n = log₂(10⁹) = 29.9 → 30 whole doublings (2²⁹ = 5.37×10⁸ < 10⁹; 2³⁰ = 1.074×10⁹ > 10⁹). t = 30×20 min = 600 min = 10 h.
+3. n = log₂(2.048×10⁸/5.0×10³) = log₂(40960) = 15.32 → 16 whole doublings. Δt = (16−12)×20 = 80 min longer.
+4. N₀ = 10⁹ × 2^(−5) = 3.125×10⁷ cells.
+
+**Generalized variation:** n for 1000× fold change; g from t and n; final N from n and N₀.
+
+**Common mistakes:** log₁₀(10⁹) = 9 counts decades not generations; n = log₂(10⁹) = 29.9 ≈ 30; smaller inoculum adds generations, doesn't slow rate.
+
+---
+
+#### `bio5-q-microbial-planet-4` — Plate count anomaly + Chao1 (hard)
+
+**What it asks:** Plate 4.0×10⁴ CFU/mL, microscopy 2.4×10⁶ cells/mL. (a) underestimate factor, inside 10-100 band?, culturable fraction? (b) amplicon 470 taxa, 210 singletons, 70 doubletons — Chao1, fraction missed? (c) why ×60 can't convert relative abundances to absolute? (d) two digester consequences?
+
+**Formula(s):** `bio5-f-microbial-planet-chao1-richness`, `bio5-f-omics-and-microbiomes-plate-count-anomaly`
+
+**Calculator:** HAND CALCULATION (no calculator)
+
+**Step-by-step solution:**
+1. F = 2.4×10⁶/4.0×10⁴ = 60 fold (inside 10-100 band). Culturable = 1/60 = 1.7%.
+2. S_Chao1 = 470 + 210²/(2×70) = 470 + 44100/140 = 470 + 315 = 785 taxa. Missed = 315/785 = 40.1%.
+3. Sequencing gives proportions not absolute counts; 60-fold belongs to culturable subset under one condition; plate over-represents fast generalists, misses anaerobes; absolute counts need calibration (spike-in, flow cytometry, qPCR).
+4. Plate says nothing about strictly anaerobic methanogens (die in O₂ on aerobic agar) → assess with DNA-based/anaerobic methods; cultured subset over-represents fast generalists → colony counts/composition biased → process control on them rests on non-representative population.
+
+**Generalized variation:** f₂ = 0 → bias-corrected Chao1; different F; culturable fraction.
+
+**Common mistakes:** plate count not merely 10-100× off but also biases composition; f₁, f₂ count taxa not reads; factor 2 kept.
+
+---
+
+### 4.6 Omics and microbiomes — 4 questions
+
+#### `bio5-q-omics-and-microbiomes-1` — Average gene length (easy)
+
+**What it asks:** 6 MAGs, combined 2.7×10⁷ bp, 24,000 genes. (a) mean gene length? (b) vs one 5×10⁶ bp genome — how many times larger, inside 1.0-1.25 kbp band?
+
+**Formula(s):** `bio5-f-omics-and-microbiomes-average-gene-length`
+
+**Calculator:** `average-gene-length-calculator` (inputs L_genome=2.7e7, n_genes=24000 → L̄_gene=1125 bp)
+
+**Step-by-step solution:**
+1. L̄_gene = L_total/n_genes = 2.7×10⁷/24000 = 1125 bp = 1.13 kbp.
+2. Community/genome ratio = 2.7×10⁷/5×10⁶ = 5.4× larger.
+3. Band: 5×10⁶/5000 = 1000 bp to 5×10⁶/4000 = 1250 bp. 1125 inside.
+
+**Generalized variation:** different MAG count/length; community vs single-genome ratio; genes per Mbp (24000/27 = 889).
+
+**Common mistakes:** dividing community total by single-genome gene count (4000-5000); bp vs kbp units.
+
+---
+
+#### `bio5-q-omics-and-microbiomes-2` — Plate count anomaly (medium)
+
+**What it asks:** Diluted 10⁻⁴, 0.50 mL spread → 192 colonies. DAPI undiluted 3.84×10⁸ cells/mL. (a) CFU/mL undiluted? (b) F and % culturable? (c) cells/mL missed, CFU/mL if 10-fold anomaly?
+
+**Formula(s):** `bio5-f-omics-and-microbiomes-plate-count-anomaly`
+
+**Calculator:** HAND CALCULATION (no calculator)
+
+**Step-by-step solution:**
+1. C_dil = 192/0.50 = 384 CFU/mL. C_orig = 384 × 10⁴ = 3.84×10⁶ CFU/mL.
+2. F = 3.84×10⁸/3.84×10⁶ = 100-fold. Culturable = 1/100 = 1%.
+3. Missed = 3.84×10⁸ − 3.84×10⁶ = 3.80×10⁸ cells/mL. 10-fold → 3.84×10⁸/10 = 3.84×10⁷ CFU/mL.
+
+**Generalized variation:** different F (10×, 60×, 100×); missed cells as %; why anaerobes under-represented.
+
+**Common mistakes:** 10⁻⁴ dilution must be undone before comparing; "10 or 100 fold" is factor not percentage.
+
+---
+
+#### `bio5-q-omics-and-microbiomes-3` — Number of doublings (medium)
+
+**What it asks:** One cell → visible at ~10⁹ cells/mL. (a) doublings? (b) vibrio g=15 min, Pelagibacter g=30 h — time each to 10⁹? (c) how many times longer Pelagibacter, reach 10⁹ in 48 h?
+
+**Formula(s):** `bio5-f-omics-and-microbiomes-number-of-doublings`
+
+**Calculator:** `calc-batch-growth` (N₀, N → n) or HAND CALCULATION
+
+**Step-by-step solution:**
+1. n = log₂(10⁹/1) = 29.9 ≈ 30 doublings.
+2. Vibrio: t = 29.9 × 15 min = 449 min = 7.48 h. Pelagibacter: t = 29.9 × 30 h = 897 h = 37.4 days.
+3. Ratio = 897/7.48 = 120× longer. 897 h > 48 h → cannot reach in 48 h.
+
+**Generalized variation:** n for fold change; g from t and n; N from n and N₀.
+
+**Common mistakes:** log₁₀ gives 9 not 29.9; t = n·g needs same units.
+
+---
+
+#### `bio5-q-omics-and-microbiomes-4` — Omics comparison (hard)
+
+**What it asks:** C. difficile patient: shotgun metagenomics 2.6×10⁹ bp → 380 MAGs (one with butyrate pathway), 16S shows Escherichia 0.4%. Metatranscriptomics: no butyrate transcripts. Metabolomics: 5 µM butyrate vs 100 µM healthy. Plating 100× below DAPI. (a) which result shows genes present, which shows working? (b) conclude what? (c) mechanism metagenomics counts cells agar misses? (d) FMT four steps and two routes?
+
+**Formula(s):** none — conceptual comparison
+
+**Calculator:** HAND CALCULATION / conceptual (no calculator)
+
+**Step-by-step solution:**
+1. Metagenomics/MAG binning shows genes present; metatranscriptomics + metabolomics show whether working.
+2. Conclude: pathway genes and Escherichia present; little butyrate made (5 vs 100 µM, no transcripts). Cannot conclude pathway expressed/active from metagenome alone (DNA from dormant/dead cells).
+3. All DNA extracted and sequenced without culturing; reads → contigs → binning (coverage, tetranucleotide, marker genes) → MAGs; ~99% of cells agar misses still counted; plate is biased sample.
+4. FMT: donor stool → processing → pills/liquid → delivery; routes: nasal/duodenal tube, colonoscopy (both end in colon). Metagenomics monitors engraftment, tracks changes, identifies key species.
+
+**Generalized variation:** which omics layer answers "who" vs "what doing"; MAG advantage over reference genomes; FMT indication and routes.
+
+**Common mistakes:** DNA presence ≠ activity; MAG is consensus not isolated cell; name which omics layer answers which question.
+
+---
+
+## 5. Calculator Coverage Matrix
+
+### 5.1 Calculator → topic → variables → practice questions
+
+| Calculator ID | Name | Topics covered | Variables solved | Practice questions covered |
+|---|---|---|---|---|
+| `calc-batch-growth` | Batch culture exponential growth | Growth kinetics | μ, g, N₀, N, t, doublings | q-growth-kinetics-1, -2, -3; q-omics-and-microbiomes-3 (doublings route); q-microbial-planet-3 |
+| `calc-molecular-clock` | Molecular clock divergence time | Microbial taxonomy | d, t, r | q-microbial-taxonomy-1, -2 |
+| `sab-association-calculator` | Woese–Fox S_AB association | Microbial taxonomy | S_AB per pair | q-microbial-taxonomy-3; q-applications-and-hazards-1 |
+| `redox-free-energy-calculator` | Redox free energy | Microbial metabolism | ΔG°′, ΔE°′, n | q-microbial-metabolism-2 |
+| `mutation-supply-calculator` | Mutation supply | Evolution and gene transfer | M = N·μ | q-evolution-and-gene-transfer-1 |
+| `selection-on-resistance-calculator` | Selection on resistance | Evolution and gene transfer | odds_t | q-evolution-and-gene-transfer-2 |
+| `antibiotics-log-reduction-calculator` | Antibiotic log reduction | Antibiotics and resistance | R = log₁₀(N₀/N_t) | q-antibiotics-and-resistance-1 |
+| `resistance-lag-calculator` | Resistance lag time | Antibiotics and resistance | lag generations | (none — GAP, see 5.3) |
+| `biofilms-diffusion-time-calculator` | Biofilm diffusion time | Biofilms | t ∼ L²/D | q-biofilms-1, -3 |
+| `biofilms-log-reduction-calculator` | Biofilm log reduction | Biofilms | R, % killed | q-biofilms-2, -3 |
+| `ocean-acidification-calculator` | Ocean acidification H⁺ factor | Carbon and climate | [H⁺]₂/[H⁺]₁ = 10^(pH₁−pH₂) | q-carbon-and-climate-1; q-applications-and-hazards-2 |
+| `methanisation-stoichiometry-calculator` | Methanisation CO₂+4H₂ | Carbon and climate | n_CH₄, n_H₂O, n_H₂ needed | q-carbon-and-climate-4; q-applications-and-hazards-3 |
+| `average-gene-length-calculator` | Average gene length | Omics and microbiomes | L̄_gene = L_genome/n_genes | q-omics-and-microbiomes-1 |
+| `shannon-diversity-calculator` | Shannon diversity | Microbial planet | H, E | q-microbial-planet-2 |
+
+Total: 14 calculators, 12 covered by at least one practice question; 2 with no direct practice-question mapping (`resistance-lag-calculator` — numerical gap; `sab-association-calculator` — pairwise only, full matrix not computed by the tool).
+
+### 5.2 Practice question → calculator / HAND CALCULATION (verification column)
+
+| Practice question | Calculator used | Verification (ID matches source? real ID?) |
+|---|---|---|
+| `bio5-q-growth-kinetics-1` | `calc-batch-growth` | ✓ real calculator ID; inputs g=0.5833 h, N₀=1.5e6, N=3.0e8 → t=4.46 h |
+| `bio5-q-growth-kinetics-2` | `calc-batch-growth` | ✓ real; two-point μ then g |
+| `bio5-q-growth-kinetics-3` | `calc-batch-growth` | ✓ real; rearranged for N₀ |
+| `bio5-q-microbial-taxonomy-1` | `calc-molecular-clock` | ✓ real; D=37, L=1480 → d=0.025 |
+| `bio5-q-microbial-taxonomy-2` | `calc-molecular-clock` | ✓ real; D=36, L=1200, r=1.2e-9 → t=12.5 Myr; recalibrated r=1.25e-9 |
+| `bio5-q-microbial-taxonomy-3` | `sab-association-calculator` | ✓ real; pairwise S_AB only — full matrix + ranking by hand (GAP: matrix) |
+| `bio5-q-microbial-metabolism-2` | `redox-free-energy-calculator` | ✓ real; n=2, ΔE=1.18 V → ΔG=−227.7 kJ/mol |
+| `bio5-q-evolution-and-gene-transfer-1` | `mutation-supply-calculator` | ✓ real; N=1e9, μ=1e-9 → M=1 |
+| `bio5-q-evolution-and-gene-transfer-2` | `selection-on-resistance-calculator` | ✓ real; odds₀=1e-6, s=0.05, t=20 → odds=2.72e-6 |
+| `bio5-q-antibiotics-and-resistance-1` | `antibiotics-log-reduction-calculator` | ✓ real; N₀=1e6, N=1e2 → R=4 |
+| `bio5-q-biofilms-1` | `biofilms-diffusion-time-calculator` | ✓ real; L=1e-4 m, D=1e-9 → t=10 s |
+| `bio5-q-biofilms-2` | `biofilms-log-reduction-calculator` | ✓ real; N₀=1e8, N=1e4 → R=4 |
+| `bio5-q-biofilms-3` | `biofilms-diffusion-time-calculator` + `biofilms-log-reduction-calculator` | ✓ real; two calculators chained |
+| `bio5-q-carbon-and-climate-1` | `ocean-acidification-calculator` | ✓ real; pH 8.179→8.104 → 1.19× |
+| `bio5-q-carbon-and-climate-4` | `methanisation-stoichiometry-calculator` | ✓ real; CO₂=320 mol/h limiting → CH₄=320 mol/h |
+| `bio5-q-omics-and-microbiomes-1` | `average-gene-length-calculator` | ✓ real; 2.7e7/24000 = 1125 bp |
+| `bio5-q-omics-and-microbiomes-2` | HAND CALCULATION | ✓ plate-count formula F=N_total/N_colonies — no dedicated calculator input for dilution |
+| `bio5-q-omics-and-microbiomes-3` | `calc-batch-growth` / HAND CALCULATION | ✓ n=log₂(10⁹)=29.9 |
+| `bio5-q-microbial-planet-2` | `shannon-diversity-calculator` | ✓ real; P: H=0.635, E=0.578; Q: H=1.077, E=0.980 |
+| `bio5-q-microbial-planet-3` | `calc-batch-growth` / HAND CALCULATION | ✓ n=12, N=2.048e8; n=30, t=600 min |
+| `bio5-q-microbial-planet-4` | HAND CALCULATION | ✓ F=60, Chao1=785 |
+| Remaining 18 questions | HAND CALCULATION / conceptual | ✓ classification, mechanism, figure, design, recall questions — no numeric calculator applies |
+
+### 5.3 Coverage notes
+
+- **12 of 14 calculators** appear in at least one practice question; the two not directly mapped are `resistance-lag-calculator` (resistance-lag numerical gap — see Section 6) and `sab-association-calculator` (pairwise S_AB only; full matrix and ranking must be done by hand — see Section 6).
+- **Dilution/plate-count**: no calculator accepts dilution factor; `F = N_total/N_colonies` is always HAND CALCULATION with dilution undone first.
+- **Molecular clock single-lineage form** `t = d/r` (rearrangement) used conceptually in q-microbial-taxonomy-2 part (b); calculator solves `t = d/(2r)`.
+- **Gap practice questions** (classification, mechanisms, figures, design proposals, name-recall-define) legitimately have no calculator — marked HAND CALCULATION / conceptual in Section 4.
+
+
+---
+
+## 6. Calculator Gap Analysis
+
+Four notable gaps identified across the 14 calculators and 39 practice questions:
+
+### 6.1 sab-association — full matrix gap
+
+**The gap:** `sab-association-calculator` computes one pairwise `S_AB = Σ N_ij·N′_ij` per call. Practice question `bio5-q-microbial-taxonomy-3` asks for a **four-organism matrix** (6 pairwise values), a **chance baseline per pair**, a **ratio ranking**, and a **"how many more coincidences" threshold** — none of which the single-pair tool produces.
+
+**Impact on exam:** A matrix question requires 6 separate calculator calls plus hand-computed baselines `S_chance = Σ(N′)²` and ratios. The tool does not rank, does not store prior pairs, and does not output "× chance".
+
+**Workaround:** Compute each pair in the calculator, record S_AB, then by hand: baseline, ratio, rank, threshold. In q-microbial-taxonomy-3: S_B1B2=1208 (base 464, ratio 2.60), S_AE=203 (base 149, ratio 1.36), S_B1A=115 (base 149, ratio 0.77), S_B1E=60 (base 106, ratio 0.57) — ranking and grouping all hand-derived.
+
+**Fix candidate:** extend the calculator to accept multiple pairs and return S_AB, S_chance, and ratio in one table.
+
+---
+
+### 6.2 resistance-lag — numerical gap
+
+**The gap:** `resistance-lag-calculator` exists in the registrations but **no practice question maps to it**, and no Section 4 entry uses it. The resistance–lag numerical (how many generations until a resistant subpopulation becomes detectable under selection) is a standard exam type: given initial resistant frequency, selection coefficient, detection threshold, find generations to reach it.
+
+**Impact on exam:** Students must derive `odds_t = odds₀·e^(s·t)` and invert for `t = ln(odds_t/odds₀)/s` by hand, or adapt `selection-on-resistance-calculator` iteratively (try t values until odds cross threshold).
+
+**Example (hand):** odds₀ = 10⁻⁸, s = 0.69/gen, detection at frequency 0.5 (odds = 1). `t = ln(1/10⁻⁸)/0.69 = 18.42/0.69 ≈ 27 generations`.
+
+**Fix candidate:** add an inverse "generations to threshold" mode to `resistance-lag-calculator`, or add a practice question `bio5-q-evolution-and-gene-transfer-5` using it.
+
+---
+
+### 6.3 plate-count anomaly — dilution handling gap
+
+**The gap:** No calculator accepts a dilution factor. The formula `F = N_total/N_colonies` is simple, but every plate-count practice question (`bio5-q-omics-and-microbiomes-2`, `bio5-q-microbial-planet-4`) requires **undoing the dilution first** (`C_orig = C_dil × dilution⁻¹`) before comparing to microscopy/DAPI counts. A student who forgets the dilution is off by exactly the dilution factor (10⁴ in q-omics-2 → F off by 10⁴).
+
+**Impact on exam:** This is the single most common plate-count error. No calculator step catches it because the tool takes raw counts.
+
+**Workaround:** always compute undiluted CFU/mL first: `(colonies / volume mL) × dilution⁻¹`, then `F = N_microscopy / N_CFU_undiluted`.
+
+**Fix candidate:** add optional dilution and volume inputs to a plate-count calculator so it outputs undiluted CFU/mL and F directly.
+
+---
+
+### 6.4 MIC corrosion — conceptual gap (no calculator exists)
+
+**The gap:** "MIC corrosion" (microbially influenced corrosion) appears in the module's application context (corrosion by sulfate-reducing bacteria, iron oxidisers) but **no calculator registration covers it** and no practice question is built around a numerical corrosion calculation. The exam may ask for mechanism (SRB: SO₄²⁻ → H₂S, H₂S corrodes steel; MIC = microbiologically influenced corrosion, not minimum inhibitory concentration — same acronym, different field) but there is no numeric tool.
+
+**Impact on exam:** A name/recall/define question on MIC is answerable from theory only; no formula ID, no calculator, no practice question. Students may confuse MIC (minimum inhibitory concentration) with MIC (microbially influenced corrosion).
+
+**Workaround:** treat as HAND CALCULATION / conceptual: know the acronym disambiguation, the SRB reaction `SO₄²⁻ + 4H₂ → H₂S + 4H₂O` (or `4H₂ + SO₄²⁻ → HS⁻ + OH⁻ + 3H₂O`), and that corrosion current/electron flow is the quantitative handle (no module calculator).
+
+**Fix candidate:** add `mic-corrosion-calculator` (corrosion rate from current density `v = I·M/(n·F·ρ·A)`) or a practice question on SRB stoichiometry.
+
+---
+
+### 6.5 Summary of gap severity
+
+| Gap | Calculator affected | Practice questions affected | Severity | Primary workaround |
+|---|---|---|---|---|
+| sab-association full matrix | `sab-association-calculator` | q-taxonomy-3, q-applications-1 | Medium | 6 pairwise calls + hand baselines/ratios |
+| resistance-lag numerical | `resistance-lag-calculator` | none | Medium | invert selection equation by hand |
+| plate-count dilution | (none) | q-omics-2, q-planet-4 | High | undo dilution before F |
+| MIC corrosion | (none) | none | Low | conceptual only, acronym disambiguation |
+

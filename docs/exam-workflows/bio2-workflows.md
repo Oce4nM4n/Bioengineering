@@ -1430,6 +1430,9 @@ M1/M4: L=0.5 mM, G=2 mM → Low. M2: L=0.5, G=0 → High. M3: L=0, G=0 → Off.
 - [ ] Memorize anchors: 64 codons, 61 sense + 3 stop, 20 amino acids, degenerate but unambiguous; AUG start, UAA/UAG/UGA stop.
 - [ ] Know which calculator maps to which topic (Section 5) and which items are HAND CALCULATION (Section 6).
 - [ ] Practice the six workflows (Section 4) until automatic.
+- [ ] Memorize the three reading frames per strand and six frames for dsDNA; know that an ORF runs ATG → first in-frame stop.
+- [ ] Memorize the lac operon AND gate: High needs lactose present AND glucose absent; know the four truth-table cells.
+- [ ] Memorize the Boltzmann and kinetic proofreading error-rate forms and that k_BT ≈ 0.026 eV at 298 K.
 
 ### During the exam — every numerical answer
 - [ ] Identify topic + question type + formula before computing.
@@ -1475,3 +1478,35 @@ M1/M4: L=0.5 mM, G=2 mM → Low. M2: L=0.5, G=0 → High. M3: L=0, G=0 → Off.
 - `src/bio2/parts/formulas-translation-proofreading.json`
 
 **Note:** `src/bio2/content.json` and `src/bio2/calculators.js` (singular) do not exist — content is split into `src/bio2/parts/` and calculators are individual files under `src/bio2/calculators/`. `src/bio2/parts/practice-biomolecular-structures.json` does not exist (0 practice questions for that topic).
+
+---
+
+## Appendix — one-line verification summary (memorize these)
+
+| Quantity | Rule / formula | Anchor value |
+|---|---|---|
+| Codons total | 4³ | 64 |
+| Sense vs stop codons | 64 − 3 | 61 sense, 3 stop |
+| Amino acids | distinct meanings | 20 |
+| Bits per base pair | log₂4 | 2 |
+| Bits per amino acid | ⌈log₂20⌉ | 5 |
+| Bits per byte | — | 8 |
+| Copy-number field | ⌈log₂ N⌉ | rounds up |
+| ORF probability | (1/64)(61/64)^(n−1)(3/64) | exponent n−1 |
+| Expected chance ORFs | 2 × L_genome × P(n) | factor 2 = two strands |
+| ORF aa length | (j − i)/3 | j−i divisible by 3 |
+| ORF nt length incl. stop | 3(n+1) | stop not an aa |
+| Reading frames (dsDNA) | 3 per strand × 2 | 6 total |
+| PCR copies | N₀(1+E)ⁿ | E=1 → doubles |
+| PCR cycles | ln(N_t/N₀)/ln(1+E) | round UP |
+| Coverage | C = B/G | multiply |
+| Reads | R = B/L | — |
+| Data volume GB | B×b/(8×10⁹) | ÷8 once |
+| Concentration nM | N×10²⁴/(N_A·V_fL) | 1 copy/fL ≈ 1.66 nM |
+| Compaction ratio | L_DNA/d_nucleus | — |
+| Density gain | (d_cell/d_nucleus)³ | cube the ratio |
+| Lac High gate | 1_{L>0} · 1_{G=0} | AND gate |
+| CRISPR match prob | 4^{−(n_g+n_PAM)} | PAM in exponent |
+| Restriction sites | N/4ⁿ | — |
+| Boltzmann selectivity | e^(ΔG/k_BT) | k_BT≈0.026 eV at 298 K |
+| Kinetic error rate | (k_off/k_pep)(k_c/k_cat) | multiply checkpoints |
