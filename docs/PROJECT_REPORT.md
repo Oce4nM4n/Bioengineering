@@ -32,7 +32,7 @@ A central landing site plus **6 independent module sites** for 27020 Bioengineer
 | BIO5 — The role of microorganisms | `site/bio5/` | `site/bio5/index.html` |
 | BIO6 — AI and big data in biology | `site/bio6/` | `site/bio6/index.html` |
 
-Each module site has the same eight pages, so nothing has to be relearned
+Each module site has the same seven pages, so nothing has to be relearned
 when you move from one module to the next:
 
 | Page | What it holds |
@@ -44,7 +44,6 @@ when you move from one module to the next:
 | `calculators.html` | Working calculators — enter what you know, choose the unknown |
 | `simulations.html` | Live models — move a parameter and watch the physics respond |
 | `exam.html` | Focus list with evidence, question patterns, traps, practice with solutions |
-| `workflows.html` | Step-by-step exam problem-solving workflows, linking each question type to its formula, calculator and worked example |
 
 ## Module by module
 
@@ -788,7 +787,7 @@ All of it is shared: a module file never contains a line of HTML or CSS.
 | Content audit | `npm run audit` | 6 modules, 77 calculators, 25 simulations — all audit checks passed |
 | Part files | `npm run check:content` | 348 files OK across 6 modules |
 | Numeric claims | `npm run check:numbers` | 1,494 numeric claims re-derived; all agree; 6,052 strings skipped as non-arithmetic |
-| Build | `npm run build` | 6 modules, 61 topics, 164 formulas, 186 examples, 77 calculators, 25 simulations, 257 practice, 1,807 search records, 2,712 links, 0 broken |
+| Build | `npm run build` | 6 modules, 61 topics, 164 formulas, 186 examples, 77 calculators, 25 simulations, 257 practice, 1,807 search records, 3,063 links, 0 broken |
 | Unit tests | `npm test` | 161 tests: 161 pass, 0 fail |
 
 6 of 6 commands exited successfully. The full output of each command is in `docs/TEST_RESULTS.md`.

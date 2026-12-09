@@ -67,90 +67,74 @@
   <p class="lede">Step-by-step procedures for every exam question type in BIO6, linking each question to the formula, calculator and worked example that solves it. Generalise each procedure so it applies to any question of the same kind.</p>
 </div>
 <h1>BIO6 — Exam Problem-Solving Workflows</h1>
-<p><strong>Module:</strong> BIO6 — AI and big data in biology
-<strong>Status:</strong> definitive exam-prep guide (derived only from <code>src/bio6/</code>)
-<strong>Constraint honoured:</strong> no source file was modified. This document is new documentation only.</p>
+<p><strong>Module:</strong> BIO6 — AI and big data in biology, DTU 27020 Bioengineering.
+<strong>Document:</strong> <code>docs/exam-workflows/bio6-workflows.md</code>
+<strong>Purpose:</strong> Map every potential exam question to the theory formulas, calculators and worked examples that answer it, and give step-by-step generalized procedures so every question falls under a named problem-solving route.</p>
+<p><strong>Constraint honored:</strong> no source files were modified. Only this documentation file was written.</p>
 <hr>
-<h2>How to use this document</h2>
-<ol>
-<li>Read the module overview (Section 1) to fix scope and priority.</li>
-<li>For each topic you are revising, work the per-topic section in order: theory formulas → calculators → practice questions → general procedure → worked-example walkthrough.</li>
-<li>Use the calculator coverage matrix (Section 12) to pick the right tool for a question, and the gaps section (Section 13) to see what no calculator can answer — those must be memorised and reasoned through by hand.</li>
-<li>Section 14 gives the step-by-step procedures for each exam question type (multiple choice, conceptual, combination, interpretation, calculation).</li>
-</ol>
-<p>The BIO6 exam has <strong>no arithmetic</strong>: of the 16 listed items, 9 are multiple choice, 6 conceptual and 1 discussion, and none asks for a calculation, derivation or any arithmetic. The drilling target is reading the CASP/GDT bars and the loss curves, not computing from them. Calculators and worked examples exist so you can verify mechanisms and build number sense; on the exam itself you quote memorised constants and read figures.</p>
-<hr>
-<h2>1. Module overview</h2>
+<h2>1. Module overview &amp; exam structure</h2>
+<h3>1.1 Module identity</h3>
 <table>
 <thead>
 <tr>
-<th>Item</th>
-<th>Count</th>
-<th>Notes</th>
+<th>Field</th>
+<th>Value</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Module code</td>
-<td>BIO6</td>
-<td>&quot;AI and big data in biology&quot;</td>
+<td><code>BIO6</code></td>
 </tr>
 <tr>
-<td>Topics</td>
-<td>10</td>
-<td>tiers high / medium / low</td>
+<td>Module title</td>
+<td>AI and big data in biology</td>
 </tr>
 <tr>
-<td>Topics at high priority</td>
-<td>5</td>
-<td>protein-structure-prediction, model-training-and-validation, ml-foundations-and-methods, omics-and-big-data, neural-networks-for-biology</td>
+<td>Short title</td>
+<td>AI and big data in biology</td>
 </tr>
 <tr>
-<td>Topics at medium priority</td>
-<td>4</td>
-<td>ai-in-biology-framing, transformers-and-attention, quantum-computing-ethics-and-outlook, diffusion-and-generative-models</td>
+<td>Course</td>
+<td>DTU 27020 Bioengineering</td>
 </tr>
 <tr>
-<td>Topics at low priority</td>
-<td>1</td>
-<td>de-novo-design-and-therapeutics</td>
-</tr>
-<tr>
-<td>Distinct formulas</td>
-<td>~20</td>
-<td>two or three per topic</td>
-</tr>
-<tr>
-<td>Calculators</td>
-<td>14</td>
-<td>one or more per topic except de-novo-design</td>
-</tr>
-<tr>
-<td>Practice questions</td>
-<td>40</td>
-<td>four per topic, <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">bi</span><span class="mord mathnormal">o</span><span class="mord">6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">q</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="mord mathnormal">o</span><span class="mord mathnormal">p</span><span class="mord mathnormal">i</span><span class="mord mathnormal">c</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">4</span></span></span></span></span></span></td>
-</tr>
-<tr>
-<td>Worked examples</td>
-<td>30</td>
-<td>three per topic, <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">bi</span><span class="mord mathnormal">o</span><span class="mord">6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">e</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="mord mathnormal">o</span><span class="mord mathnormal">p</span><span class="mord mathnormal">i</span><span class="mord mathnormal">c</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">3</span></span></span></span></span></span></td>
-</tr>
-<tr>
-<td>Exam items</td>
-<td>16</td>
-<td>9 MC, 6 conceptual, 1 discussion (E1–E16)</td>
-</tr>
-<tr>
-<td>Live polls (Vevox)</td>
-<td>14</td>
-<td>P01–P14; several never rendered, no arithmetic</td>
-</tr>
-<tr>
-<td>Arithmetic on the exam</td>
-<td>0</td>
-<td>numbers are memorised constants with units</td>
+<td>Document</td>
+<td><code>docs/exam-workflows/bio6-workflows.md</code></td>
 </tr>
 </tbody></table>
-<h3>Topic map (tiered)</h3>
+<p>BIO6 treats biology as an extreme-scale information problem and follows how big biological data and machine learning are combined to move from description to prediction to design. It builds from the AI/ML/DL taxonomy and classical methods through training, validation and neural architectures to AlphaFold, Transformers, diffusion models and de novo protein design, closing with therapeutic case studies, quantum-assisted peptide design, and the ethics of AI in the biosciences. It matters because the exam-tested core of the module is precisely this bridge: matching a data type, a model family and a biological task.</p>
+<p><strong>Module:</strong> <code>bioengineering-course</code> — 10 topics, ~20 theory formulas, 14 calculators, 4 simulations, 40 practice questions, 30 worked examples, 16 exam items (9 MC, 6 conceptual, 1 discussion). High-priority topics are protein structure prediction, model training and validation, ML foundations and methods, omics and big data, and neural networks for biology — the five high-tier topics.</p>
+<h3>1.2 Exam structure</h3>
+<p>The BIO6 exam has <strong>no arithmetic</strong>: of the 16 listed items, 9 are multiple choice, 6 conceptual and 1 discussion, and none asks for a calculation, derivation or any arithmetic. The drilling target is reading the CASP/GDT bars and the loss curves, not computing from them. Calculators and worked examples exist so you can verify mechanisms and build number sense; on the exam itself you quote memorised constants and read figures.</p>
+<table>
+<thead>
+<tr>
+<th>Entry type</th>
+<th>Count</th>
+<th>IDs</th>
+<th>Nature</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Multiple choice</td>
+<td>9</td>
+<td>E1, E2, E5, E6, E7, E8, E11, E12, E13</td>
+<td>Recall and best-statement selection</td>
+</tr>
+<tr>
+<td>Conceptual</td>
+<td>6</td>
+<td>E3, E4, E9, E14, E15, E16</td>
+<td>Mechanism and explanation</td>
+</tr>
+<tr>
+<td>Discussion</td>
+<td>1</td>
+<td>E10</td>
+<td>Ethics and bias in dataset training</td>
+</tr>
+</tbody></table>
+<h3>1.3 Topic map (tiered)</h3>
 <table>
 <thead>
 <tr>
@@ -168,7 +152,7 @@
 <td><code>ai-in-biology-framing</code></td>
 <td>Why AI in biology: from discovery to engineering</td>
 <td>medium</td>
-<td>framing thesis underpins all 16</td>
+<td>P01, P02 (framing underpins all 16)</td>
 <td>bio6-q-ai-in-biology-framing-1..4</td>
 <td>genome-information-calculator</td>
 </tr>
@@ -254,7 +238,7 @@
 <td>circuit-success-probability-calculator</td>
 </tr>
 </tbody></table>
-<h3>Top priorities (where marks concentrate)</h3>
+<h3>1.4 Top priorities (where marks concentrate)</h3>
 <ol>
 <li><strong>Protein structure prediction</strong> — 7 items (E1, E3, E5, E6, P10–P12), the largest cluster: why folding was hard, CASP/GDT, AlphaFold step changes, PDB / AlphaFold DB.</li>
 <li><strong>Model training and validation</strong> — 5 items (E13, E14, P05, P06, P09): overfitting, train/validation/test, k-fold cross-validation, why biology is hard for AI.</li>
@@ -273,6 +257,7 @@
 <li><strong>General procedure</strong> — the repeatable steps for any question on this topic.</li>
 <li><strong>Worked-example walkthrough</strong> — how the three worked examples map onto the procedure.</li>
 </ol>
+<hr>
 <h3>2.1. Topic 1 — ai-in-biology-framing</h3>
 <p><strong>Why AI in biology: from discovery to engineering</strong> (medium). Biology as an extreme-scale information problem: DNA as a 3-billion-character codebase; the thesis that AI turns biology into an engineering discipline; the AI-in-Biosciences map of 3 capabilities, 4 application domains and 7 PROTEIN embedding tasks.</p>
 <h4>Theory formulas</h4>
@@ -1047,7 +1032,7 @@
 <tr>
 <td><code>reverse-diffusion-step-calculator</code></td>
 <td>$x_{t-1}$</td>
-<td>$x_{t-1} = \frac{1}{\sqrt{\alpha_t}}(x_t - \frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\epsilon_\theta) + \sigma_t z$</td>
+<td>$x_{t-1} = \frac1{\sqrt{\alpha_t}}(x_t - \frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\epsilon_\theta) + \sigma_t z$</td>
 </tr>
 </tbody></table>
 <h4>Practice questions</h4>
@@ -1294,9 +1279,9 @@
 </ol>
 <h4>Worked-example walkthrough</h4>
 <ul>
-<li>`bio6-e-quantum-computing-ethics-and-outlook-1$: $|\psi\rangle = (\sqrt3/2)|0\rangle + (1/2)|1\rangle$ → $P(0)=0.75$, $P(1)=0.25$; over 1000 shots ≈750 zeros, 250 ones. Maps to q-1.</li>
-<li>`bio6-e-quantum-computing-ethics-and-outlook-2$: $f_2 = 99.9%$, $T_{\mathrm{coherence}}=500,\mu$s, $T_{\mathrm{gate}}=10$ ns → $\varepsilon=10^{-3}$; $P_{10^4} \approx e^{-10} \approx 4.5\times10^{-5}$ (1 in 22,000); $N_{\mathrm{gates}} = 5.0\times10^4$ per window. Maps to q-2 and q-3.</li>
-<li>`bio6-e-quantum-computing-ethics-and-outlook-3$: ethics tiles and pipeline constants (106,970 ligands, 126 HLA-I, 180 features, 1,000 peptides → NetMHCpan → top-20 ELISA = 2 %); the sampler measures no affinity. Maps to q-4.</li>
+<li><code>bio6-e-quantum-computing-ethics-and-outlook-1</code>: $|\psi\rangle = (\sqrt3/2)|0\rangle + (1/2)|1\rangle$ → $P(0)=0.75$, $P(1)=0.25$; over 1000 shots ≈750 zeros, 250 ones. Maps to q-1.</li>
+<li><code>bio6-e-quantum-computing-ethics-and-outlook-2</code>: $f_2 = 99.9%$, $T_{\mathrm{coherence}}=500,\mu$s, $T_{\mathrm{gate}}=10$ ns → $\varepsilon=10^{-3}$; $P_{10^4} \approx e^{-10} \approx 4.5\times10^{-5}$ (1 in 22,000); $N_{\mathrm{gates}} = 5.0\times10^4$ per window. Maps to q-2 and q-3.</li>
+<li><code>bio6-e-quantum-computing-ethics-and-outlook-3</code>: ethics tiles and pipeline constants (106,970 ligands, 126 HLA-I, 180 features, 1,000 peptides → NetMHCpan → top-20 ELISA = 2 %); the sampler measures no affinity. Maps to q-4.</li>
 </ul>
 <p><em>(Note: worked-example numbering <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">bi</span><span class="mord mathnormal">o</span><span class="mord">6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">e</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8095em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">q</span><span class="mord mathnormal">u</span><span class="mord mathnormal">an</span><span class="mord mathnormal">t</span><span class="mord mathnormal">u</span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">co</span><span class="mord mathnormal">m</span><span class="mord mathnormal">p</span><span class="mord mathnormal">u</span><span class="mord mathnormal">t</span><span class="mord mathnormal">in</span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">e</span><span class="mord mathnormal">t</span><span class="mord mathnormal">hi</span><span class="mord mathnormal">cs</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">an</span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">o</span><span class="mord mathnormal">u</span><span class="mord mathnormal" style="margin-right:0.01968em;">tl</span><span class="mord mathnormal">oo</span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1..3</span></span></span></span></span> as listed in topics.json.)</em></p>
 <hr>
@@ -1415,11 +1400,11 @@
 <li><code>de-novo-design-and-therapeutics</code> — all four formulas (discovery speed-up, binder excess ratio, A375 growth) are hand-worked or memorised; no calculator exists. This is the only calculator-free topic.</li>
 </ul>
 <hr>
-<h2>4. Gaps: questions no calculator can answer</h2>
+<h2>4. Coverage gaps: questions no calculator can answer</h2>
 <p>These must be memorised and reasoned through by hand; no tool computes them.</p>
-<h3>4.1. Whole topic with no calculator</h3>
+<h3>4.1 Whole topic with no calculator</h3>
 <p><strong>de-novo-design-and-therapeutics</strong> (low priority, zero exam-list coverage): hybridoma vs Mimibinder speed-up, binder excess ratios, A375 confluence, pipeline constants (106,970 ligands, 126 HLA-I, 9-mer one-hot 180 features, quantum interferometer vs Gaussian/Bernoulli, TENT-VAE, 1,000 peptides → NetMHCpan 4.2 → top-20 ELISA), and the four ethics tiles. Learn the constants; no arithmetic tool helps.</p>
-<h3>4.2. Conceptual / explanation questions (never arithmetic)</h3>
+<h3>4.2 Conceptual / explanation questions (never arithmetic)</h3>
 <ul>
 <li>E3: why self-attention suits protein sequences; mechanism over name.</li>
 <li>E4: why combining omics layers helps (complementary evidence, not noise cancellation).</li>
@@ -1429,16 +1414,16 @@
 <li>E16: how a denoising diffusion model operates (forward noising untrained; reverse subtracts noise).</li>
 <li>All interpretation/explanation practice questions (q-3 of most topics, plus the hard explanation items).</li>
 </ul>
-<h3>4.3. Interpretation / figure-reading questions</h3>
+<h3>4.3 Interpretation / figure-reading questions</h3>
 <ul>
 <li>CASP/GDT bar chart (median free-modelling accuracy, 0–100; flat 30–41 band then steps to 57 and 87).</li>
 <li>Underfit / good-fit / overfit scatter; learning-rate and early-stopping curves; A375 confluence time course (0–80 h, data to ~66 h).</li>
 <li>pLDDT bands (&gt;90, 70–90, 50–70, &lt;50) vs PAE matrix (per-residue vs pairwise).</li>
 <li>Poll results that never render: do not quote &quot;the audience answered X&quot;; only the lecturer&#39;s stated intent survives.</li>
 </ul>
-<h3>4.4. Calculation questions where the exam itself needs no arithmetic</h3>
+<h3>4.4 Calculation questions where the exam itself needs no arithmetic</h3>
 <p>The exam carries <strong>no calculation items</strong> (0 of 30 analysed items ask for arithmetic). Practice questions q-1/q-2 of each topic are calculation, but on the exam the same numbers appear as memorised constants (GDT ≈ 34/41/34/30/30/41/57/87; QM9 133,885; SAMPL 437,829; 12 h → 0.5 h; BLEU 28.4 / 41.8; &gt;1000 qubits; ~200 million proteins; 64 codons / 3 STOP; 106,970 ligands). Quote them as approximate gridline reads with units attached.</p>
-<h3>4.5. Traps that no calculator avoids</h3>
+<h3>4.5 Traps that no calculator avoids</h3>
 <table>
 <thead>
 <tr>
@@ -1708,7 +1693,33 @@
 <li><input disabled="" type="checkbox"> One shot collapses to one classical bit; probabilities are squared amplitudes.</li>
 </ul>
 <hr>
-<p><em>End of document. Derived solely from <code>src/bio6/</code> (module.json, topics.json, parts/</em>.json, calculators/<em>.js). No source file was modified.</em></p>
+<h2>8. Source files read (not modified)</h2>
+<ul>
+<li><code>src/bio6/module.json</code></li>
+<li><code>src/bio6/topics.json</code> (all 10 topics with formulaIds, exampleIds, calculatorIds, simIds, examIds, examListIds)</li>
+<li><code>src/bio6/calculators/01-genome-information-calculator.js</code></li>
+<li><code>src/bio6/calculators/02-squares-fit-calculator.js</code></li>
+<li><code>src/bio6/calculators/03-attention-calculator.js</code></li>
+<li><code>src/bio6/calculators/04-structure_score-calculator.js</code></li>
+<li><code>src/bio6/calculators/05-soft-margin-svm-calculator.js</code></li>
+<li><code>src/bio6/calculators/06-training-loss-calculator.js</code></li>
+<li><code>src/bio6/calculators/07-early-stopping-gap-calculator.js</code></li>
+<li><code>src/bio6/calculators/08-mlp-forward-pass-calculator.js</code></li>
+<li><code>src/bio6/calculators/09-cnn-convolution-calculator.js</code></li>
+<li><code>src/bio6/calculators/10-standard-error-scaling-calculator.js</code></li>
+<li><code>src/bio6/calculators/11-multi-head-attention-calculator.js</code></li>
+<li><code>src/bio6/calculators/12-circuit-success-probability-calculator.js</code></li>
+<li><code>src/bio6/calculators/13-forward-diffusion-calculator.js</code></li>
+<li><code>src/bio6/calculators/14-reverse-diffusion-step-calculator.js</code></li>
+<li><code>src/bio6/parts/exam.json</code></li>
+<li><code>src/bio6/parts/formulas-*.json</code> (10 files, ~20 formulas)</li>
+<li><code>src/bio6/parts/practice-*.json</code> (10 files, 40 questions)</li>
+<li><code>src/bio6/parts/examples-*.json</code> (10 files, 30 worked examples)</li>
+<li><code>src/bio6/parts/theory-*.json</code> (10 theory pages)</li>
+<li><code>src/bio6/sims/01-lab-sim.js</code>, <code>02-diffusion-denoising-sim.js</code>, <code>03-circuit-sim.js</code>, <code>04-kinetics-sim.js</code></li>
+<li><code>src/bio6/glossary.json</code>, <code>src/bio6/source-items.json</code></li>
+</ul>
+<p><em>End of document. Derived solely from <code>src/bio6/</code> (module.json, topics.json, parts/</em>.json, calculators/<em>.js, sims/</em>.js). No source file was modified.*</p>
 
 
     </main>

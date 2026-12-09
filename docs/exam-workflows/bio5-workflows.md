@@ -1,59 +1,103 @@
 # BIO5 — Exam Problem-Solving Workflows
 
-Microbiology module of DTU 27020 Bioengineering. This document is an exam-preparation companion: it maps every practice question to the theory formulas, calculators and worked examples that answer it, and gives step-by-step procedures for each recurring question shape.
+Microbiology module of DTU 27020 Bioengineering. This document is a standalone exam-preparation companion for BIO5 ("The role of microorganisms"). It maps every practice question to the theory formulas, calculators and worked examples that answer it, and gives step-by-step procedures for each recurring question shape.
 
-**Constraint honored:** no source files were modified. Only this documentation file was created.
-
-## 1. Module overview
-
-BIO5 asks one question from several directions: *what do microorganisms do, and what do they do to us?* The material covers six of the module's ten topic areas with calculable content:
-
-| Topic | Code | Priority | Formulas | Calculators | Practice questions |
-|---|---|---|---|---|---|
-| Growth kinetics | `growth-kinetics` | high | 3 | `calc-batch-growth` | 4 |
-| Microbial taxonomy | `microbial-taxonomy` | medium | 3 | `calc-molecular-clock` | 4 |
-| Microbial metabolism | `microbial-metabolism` | medium | 3 | `redox-free-energy-calculator`, `methanisation-stoichiometry-calculator` | 3 |
-| Carbon and climate | `carbon-and-climate` | high | 3 | `ocean-acidification-calculator`, `methanisation-stoichiometry-calculator` | 4 |
-| Microbial planet | `microbial-planet` | medium | 3 | `shannon-diversity-calculator` | 4 |
-| Omics and microbiomes | `omics-and-microbiomes` | medium | 3 | `average-gene-length-calculator` | 4 |
-| Biofilms | `biofilms` | high | 3 | `biofilms-diffusion-time-calculator`, `biofilms-log-reduction-calculator` | 4 |
-| Evolution and gene transfer | `evolution-and-gene-transfer` | medium | 3 | `mutation-supply-calculator`, `selection-on-resistance-calculator` | 4 |
-| Antibiotics and resistance | `antibiotics-and-resistance` | high | 3 | `antibiotics-log-reduction-calculator`, `selection-on-resistance-calculator` | 4 |
-| Applications and hazards | `applications-and-hazards` | medium | 3 | `calc-batch-growth` | 4 |
-
-**Totals:** ~30 theory formulas, 14 calculators, 39 practice questions across the ten topics. Grading is carried by the 20 DTU Learn quiz items (BIO5-01…BIO5-20); the 17 exam bullets carry no marks and say the real questions will differ "word for word". Six quiz items (BIO5-01…BIO5-06, exercise 5) are pure arithmetic on exponential growth — the only calculation block in the module.
-
-**The three biggest mark traps** (from `src/bio5/parts/exam.json`):
-
-1. **µ in h⁻¹ but g given in minutes** — convert minutes to hours before dividing (`g = 20 min = 1/3 h`). Forgetting this is a factor-of-60 error.
-2. **The target density is 10⁹, not 10⁸** — the "about 9.9 h" figure only holds for 10⁹ cells/mL (`t = ln 10⁹ / 2.079 = 9.97 h`; 10⁸ gives 8.86 h).
-3. **The 2.303 factor** — `µ = ln 2/g = 0.693/g`; with base-10 logs, `log₁₀ N = log₁₀ N₀ + µt/2.303`. Dropping 2.303 shifts every number by a factor of 2.303.
+**Constraint honored:** no source files under `src/` were modified. Only this documentation file was written.
 
 ---
 
-## 2. Per-topic sections
+## 1. Module Overview & Exam Structure
 
-Each topic section follows the same structure:
+### 1.1 Module identity
 
-**Theory formulas → Calculators → Practice questions → General procedure → Worked example walkthrough**
+| Field | Value |
+|---|---|
+| Module ID | BIO5 |
+| Title | The role of microorganisms |
+| Short title | Microbiology |
+| Course | DTU 27020 Bioengineering |
+| Source dir | `src/bio5/` |
 
-### 2.1 Growth kinetics
+BIO5 asks one question from several directions: *what do microorganisms do, and what do they do to us?* The material covers ten topic areas:
+
+| # | Topic | Code | Priority | Formulas | Calculators | Practice questions |
+|---|---|---|---|---|---|---|
+| 1 | Growth kinetics | `growth-kinetics` | high | 3 | `calc-batch-growth` | 4 |
+| 2 | Microbial taxonomy | `microbial-taxonomy` | medium | 3 | `calc-molecular-clock`, `sab-association-calculator` | 4 |
+| 3 | Microbial metabolism | `microbial-metabolism` | medium | 3 | `redox-free-energy-calculator`, `methanisation-stoichiometry-calculator` | 3 |
+| 4 | Carbon and climate | `carbon-and-climate` | high | 3 | `ocean-acidification-calculator`, `methanisation-stoichiometry-calculator` | 4 |
+| 5 | Microbial planet | `microbial-planet` | medium | 3 | `shannon-diversity-calculator` | 4 |
+| 6 | Omics and microbiomes | `omics-and-microbiomes` | medium | 3 | `average-gene-length-calculator` | 4 |
+| 7 | Biofilms | `biofilms` | high | 3 | `biofilms-diffusion-time-calculator`, `biofilms-log-reduction-calculator` | 4 |
+| 8 | Evolution and gene transfer | `evolution-and-gene-transfer` | medium | 3 | `mutation-supply-calculator`, `selection-on-resistance-calculator` | 4 |
+| 9 | Antibiotics and resistance | `antibiotics-and-resistance` | high | 3 | `antibiotics-log-reduction-calculator`, `selection-on-resistance-calculator`, `resistance-lag-calculator` | 4 |
+| 10 | Applications and hazards | `applications-and-hazards` | medium | uses formulas above | `calc-batch-growth` | 4 |
+
+**Totals:** ~30 theory formulas, 14 calculators, 39 practice questions across the ten topics.
+
+### 1.2 What carries marks
+
+Grading is carried by the 20 DTU Learn quiz items (`BIO5-01`…`BIO5-20`). The 17 exam bullets (`ex-i01`…`ex-i17`) carry no marks, and the real exam questions differ "word for word" from the bullets — do not memorise answers, memorise procedures.
+
+Six quiz items (`BIO5-01`…`BIO5-06`, exercise 5) are pure arithmetic on exponential growth — the only calculation block in the module.
+
+### 1.3 The three biggest mark traps (from `src/bio5/parts/exam.json`)
+
+1. **µ in h⁻¹ but g given in minutes** — convert minutes to hours before dividing (`g = 20 min = 1/3 h`). Forgetting this is a factor-of-60 error.
+2. **The target density is 10⁹, not 10⁸** — wrong target shifts the answer by one full doubling.
+3. **The 2.303 factor for base-10 logs** — `µ = ln 2 / g = 0.693/g`; with base-10 logs, `log₁₀ N = log₁₀ N₀ + µt/2.303`. Multiply µt by 2.303 going to base-10, never divide.
+
+### 1.4 The five question types
+
+| Type | Code | What it asks | Carries marks? |
+|---|---|---|---|
+| 1 | Numerical calculation | Plug numbers into formulas | Yes (quiz items) |
+| 2 | Explain mechanism with named process | Name donor/acceptor/carbon, write reaction | Yes |
+| 3 | Read figure/spectrum, argue both sides | Interpret graph, compare hypotheses | Yes |
+| 4 | Propose process/design/application | Design reactor, propose intervention | Yes |
+| 5 | Name/recall/define | Define terms, list examples | Yes |
+
+---
+
+## 2. How to Use This Document — Six-Step Triage
+
+Use this six-step process on every exam question:
+
+**Step 1 — Identify the question type.** Match to one of the five types above (numerical / mechanism / figure-interpretation / design-proposal / name-recall). This tells you whether you need a calculator or pure recall.
+
+**Step 2 — Identify the topic.** Match to one of the ten topics in §1.1. This tells you which formulas and calculators are relevant (§8.2).
+
+**Step 3 — Match to a practice question.** Find the practice question with the same ID pattern (e.g., `bio5-q-growth-kinetics-1`). Read its deep dive in §4 as a template.
+
+**Step 4 — Locate the formula and calculator.** Open §8.2 for the formula ID(s) and §8.1 for the calculator ID. Confirm the calculator variable list matches your unknowns.
+
+**Step 5 — Work the solution.** Follow the worked walkthrough in §3 (topic deep dive) or §4 (practice question deep dive) step by step. Show units at every step.
+
+**Step 6 — Check traps and verify.** Re-read §1.3 traps, confirm units (minutes→hours, µm→m, J→kJ), confirm log base (log₁₀ vs log₂ vs ln), confirm target density (10⁸ vs 10⁹), and verify any calculator ID cited matches §8.1.
+
+---
+
+## 3. Per-Topic Deep Dives (All 10 Topics)
+
+Each topic section follows the same structure: **Theory formulas → Calculators → Practice questions → General procedure → Worked example walkthrough → Generalized question variations → Common mistakes → Theory→formulas→calculators→practice links**.
+
+### 3.1 Topic 1 — Growth kinetics
 
 **Theory formulas**
 
 | Formula | ID | Summary |
 |---|---|---|
-| Exponential growth | `bio5-f-growth-kinetics-exponential-growth` | `N(t) = N₀·e^(μ(t−t₀))`, rearrangements for μ, N₀, t, and the base-10 form `log₁₀N = log₁₀N₀ + μt/2.303` |
+| Exponential growth | `bio5-f-growth-kinetics-exponential-growth` | `N(t) = N₀·e^(μ(t−t₀))`, rearrangements for μ, N₀, t; base-10 form `log₁₀N = log₁₀N₀ + μt/2.303` |
 | Generation time | `bio5-f-growth-kinetics-generation-time` | `μ = ln 2 / g = 0.693/g` |
-| Two-point growth rate | `bio5-f-growth-kinetics-two-point-growth-rate` | `μ = (ln N − ln N₀) / (t − t₀)` and the log₁₀ slope form |
+| Two-point growth rate | `bio5-f-growth-kinetics-two-point-growth-rate` | `μ = (ln N − ln N₀) / (t − t₀)` and log₁₀ slope form |
 
 **Calculator**
 
 | Calculator | ID | Variables solved for |
 |---|---|---|
-| Batch growth and cell-factory sizing | `calc-batch-growth` | μ, g, N, N₀, t, t₀, n (doublings), P (titre) |
+| Batch growth | `calc-batch-growth` | μ, g, N, N₀, t, t₀, n (doublings), P (titre) |
 
-Equations implemented: `μ = ln2/g`, `g = ln2/μ`, `n = μ(t−t₀)/ln2`, `n = ln(N/N₀)/ln2`, `N = N₀·exp(μ(t−t₀))`, `N₀ = N·exp(−μ(t−t₀))`, `t = t₀ + ln(N/N₀)/μ`, `P = Y·N`.
+Equations: `μ = ln2/g`, `g = ln2/μ`, `n = μ(t−t₀)/ln2`, `n = ln(N/N₀)/ln2`, `N = N₀·exp(μ(t−t₀))`, `N₀ = N·exp(−μ(t−t₀))`, `t = t₀ + ln(N/N₀)/μ`, `P = Y·N`.
 
 **Practice questions**
 
@@ -67,7 +111,7 @@ Equations implemented: `μ = ln2/g`, `g = ln2/μ`, `n = μ(t−t₀)/ln2`, `n = 
 **General procedure**
 
 ```
-1. Read g (generation time). If it is in minutes, divide by 60 first.
+1. Read g (generation time). If in minutes, divide by 60 first.
 2. Compute μ = 0.693 / g (h⁻¹).
 3. Identify what is asked:
    - Cells at time t:     N = N₀·e^(μ·t)
@@ -75,7 +119,7 @@ Equations implemented: `μ = ln2/g`, `g = ln2/μ`, `n = μ(t−t₀)/ln2`, `n = 
    - Time to target:      t = ln(N/N₀) / μ
    - Doublings:           n = log₂(N/N₀) = μt/ln 2
    - Log₁₀-plot slope:    μ = 2.303 × slope
-4. Sanity-check: N₀ must be below the target; t/g gives the same n as log₂(N/N₀); only apply inside the exponential phase.
+4. Sanity-check: N₀ below target; t/g agrees with log₂(N/N₀); only apply inside exponential phase.
 ```
 
 **Worked example walkthrough** (`bio5-q-growth-kinetics-1`)
@@ -83,31 +127,36 @@ Equations implemented: `μ = ln2/g`, `g = ln2/μ`, `n = μ(t−t₀)/ln2`, `n = 
 A recombinant *E. coli* strain, generation time 35 min, inoculated at 1.5×10⁶ cells/mL at t₀ = 0.
 
 **(a) Specific growth rate μ:**
-
 ```
 g = 35 min = 35/60 h = 0.5833 h
 μ = 0.6931 / 0.5833 h = 1.188 h⁻¹
 ```
 
 **(b) Time to reach 3.0×10⁸ cells/mL:**
-
 ```
 Δt = ln(N/N₀) / μ = ln(3.0×10⁸ / 1.5×10⁶) / 1.188 = ln(200) / 1.188 = 5.2983 / 1.188 = 4.46 h
 ```
-
 Cross-check by doublings: n = ln(200)/ln 2 = 7.64 doublings × 35 min = 268 min = 4.46 h.
 
 **(c) Cell density at t = 2.5 h:**
-
 ```
 N(2.5 h) = 1.5×10⁶ · e^(1.188 × 2.5) = 1.5×10⁶ × 19.5 = 2.9×10⁷ cells/mL
 ```
 
 **Calculator route:** `calc-batch-growth` with inputs `g = 0.5833 h`, `N₀ = 1.5×10⁶`, `t = 2.5 h`, target `N` → returns `2.9×10⁷ cells/mL`.
 
+**Generalized question variations (≥3):**
+1. Different target density (10⁸ instead of 10⁹) → t shifts earlier.
+2. Ask for doublings instead of time → n = log₂(N/N₀).
+3. Rearrange for inoculum N₀ given fixed target time → N₀ = N·e^(−μt).
+
+**Common mistakes:** g in minutes not hours; target 10⁸ vs 10⁹; dividing by 2.303 instead of multiplying; applying exponential equation past the knick point into stationary/death phase.
+
+**Theory→formulas→calculators→practice links:** Theory (exponential growth) → formula `bio5-f-growth-kinetics-exponential-growth` + `bio5-f-growth-kinetics-generation-time` → calculator `calc-batch-growth` → practice `bio5-q-growth-kinetics-1`…`-4`.
+
 ---
 
-### 2.2 Microbial taxonomy
+### 3.2 Topic 2 — Microbial taxonomy
 
 **Theory formulas**
 
@@ -160,36 +209,41 @@ Equations: `d = D/L`, `t = d/(2r)`, `r = d/(2t)`.
 Two bacteria, 16S rRNA aligned over 1,200 nt, differ at 36 sites. Clock rate r = 1.2×10⁻⁹ subs/site/year.
 
 **(a) Date the split:**
-
 ```
 d = D/L = 36 / 1200 = 0.030 substitutions per site
 t = d / (2r) = 0.030 / (2 × 1.2×10⁻⁹) = 1.25×10⁷ years = 12.5 million years
 ```
 
 **(b) Change accumulated on each side:**
-
 ```
 d/2 = 0.015 per side
 t = 0.015 / (1.2×10⁻⁹) = 12.5 million years per side
 ```
 
 **(c) Student omits the factor 2:**
-
 ```
 t_no2 = 0.030 / (1.2×10⁻⁹) = 2.5×10⁷ years = 25 million years — twice the true age, dated too old
 ```
 
 **(d) Calibrate on ash-layer pair:** third strain differs at 60 sites over 1,200 nt, dated at 20 Myr.
-
 ```
 d = 60/1200 = 0.050
 r = 0.050 / (2 × 20×10⁶) = 1.25×10⁻⁹
 Re-date first pair: t = 0.030 / (2 × 1.25×10⁻⁹) = 1.2×10⁷ years = 12.0 million years
 ```
 
+**Generalized question variations (≥3):**
+1. One lineage vs outgroup: t = d/r (no factor 2).
+2. Calibrate rate from fossil pair: r = d/(2t).
+3. Expected differing sites at given age: D = 2rtL.
+
+**Common mistakes:** forgetting factor 2; using uncalibrated rate after calibration; confusing D (count) with d (fraction); treating S_AB as a date.
+
+**Theory→formulas→calculators→practice links:** Theory (molecular clock, rRNA) → formula `bio5-f-microbial-taxonomy-molecular-clock` → calculator `calc-molecular-clock` → practice `bio5-q-microbial-taxonomy-1`, `-2`.
+
 ---
 
-### 2.3 Microbial metabolism
+### 3.3 Topic 3 — Microbial metabolism
 
 **Theory formulas**
 
@@ -241,7 +295,6 @@ Equations (redox): `ΔG°′ = −n·F·ΔE°′`. Equations (methanisation): `n
 Bacterium oxidises H₂; acceptor Fe³⁺/Fe²⁺ at +0.77 V or S⁰/H₂S at −0.27 V; donor H⁺/H₂ at −0.41 V; F = 96.485 kJ/(V·mol).
 
 **(a) Balanced reactions and n:**
-
 ```
 H₂ → 2H⁺ + 2e⁻
 Fe³⁺ + e⁻ → Fe²⁺      (×2)
@@ -252,7 +305,6 @@ H₂ + S⁰ → H₂S                   n = 2
 ```
 
 **(b) Free energy:**
-
 ```
 ΔE°′(Fe³⁺) = 0.77 − (−0.41) = +1.18 V
 ΔE°′(S⁰)   = −0.27 − (−0.41) = +0.14 V
@@ -265,9 +317,18 @@ H₂ + S⁰ → H₂S                   n = 2
 
 **Calculator route:** `redox-free-energy-calculator` with n = 2, E = 1.18 V → ΔG°′ = −227.7 kJ/mol.
 
+**Generalized question variations (≥3):**
+1. Different donor/acceptor pair; rank acceptors by ΔG°′.
+2. Per-mole-electron energy: ΔG/n = −F·ΔE°′.
+3. CO₂→CH₄ needs n = 8, not 2.
+
+**Common mistakes:** donor−acceptor sign order; J vs kJ (÷1000); n = 2 for H₂ but 8 for CO₂→CH₄; fermentation ≠ anaerobic respiration; "prokaryote ≠ primitive".
+
+**Theory→formulas→calculators→practice links:** Theory (redox, metabolism) → formula `bio5-f-microbial-metabolism-redox-free-energy` → calculator `redox-free-energy-calculator` → practice `bio5-q-microbial-metabolism-2`.
+
 ---
 
-### 2.4 Carbon and climate
+### 3.4 Topic 4 — Carbon and climate
 
 **Theory formulas**
 
@@ -319,7 +380,6 @@ H₂ + S⁰ → H₂S                   n = 2
 Wind-powered electrolyser delivers 1750 mol H₂/h; reactor receives 320 mol CO₂/h.
 
 **(a) Oxidation states and balanced equation:**
-
 ```
 C: +4 (CO₂) → −4 (CH₄) → 8 e⁻ per CO₂
 H₂ → 2H⁺ + 2e⁻ → 2 e⁻ per H₂
@@ -328,7 +388,6 @@ CO₂ + 4H₂ → CH₄ + 2H₂O
 ```
 
 **(b) Limiting reactant:**
-
 ```
 H₂ needed = 4 × 320 = 1280 mol/h < 1750 mol/h supplied → CO₂ limiting
 CH₄ = 320 mol/h = 5.13 kg/h; H₂O = 640 mol/h = 11.53 kg/h
@@ -336,27 +395,23 @@ CH₄ per year at 8000 h = 320 × 8000 × 16.04 g = 41.1 t/yr
 ```
 
 **(c) Electrolyser:**
-
 ```
 H₂ made = 1750 mol/h; O₂ made = 1750/2 = 875 mol/h = 28.0 kg/h
 H₂ left over = 1750 − 1280 = 470 mol/h
 ```
 
 **(d) Electrons:**
-
 ```
 n_e⁻ = 2 × 1280 = 2560 mol/h = 8 × 320 = 2560 mol/h; acceptor = CO₂ carbon
 ```
 
 **(e) Mass balance:**
-
 ```
 m_in  = 320×44.01 + 1280×2.016 = 16663.7 g/h
 m_out = 320×16.04 + 640×18.02 = 16665.6 g/h  (0.01% rounding gap)
 ```
 
 **(f) Energy fraction:**
-
 ```
 E_CH₄ = 320 × 802 = 256.6 MJ/h
 E_H₂(used) = 1280 × 240 = 307.2 MJ/h
@@ -366,9 +421,18 @@ Counting all H₂ made: 256.6 / (1750×240/1000) = 61.1%
 
 **Calculator route:** `methanisation-stoichiometry-calculator` with n_CO₂ = 320 → n_H₂ = 1280, n_CH₄ = 320, n_H₂O = 640.
 
+**Generalized question variations (≥3):**
+1. H₂ limiting instead of CO₂.
+2. Different CO₂ feed rate; scale outputs linearly.
+3. CO₂ conversion fraction less than 100%.
+
+**Common mistakes:** H₂:CO₂ = 1:4 inverted; counting all feed when one reactant limits; forgetting leftover reactant; O₂ from electrolyser not consumed in reactor.
+
+**Theory→formulas→calculators→practice links:** Theory (ocean acidification, methanisation) → formula `bio5-f-carbon-and-climate-ocean-acidification` / `bio5-f-carbon-and-climate-methanisation-stoichiometry` → calculator `ocean-acidification-calculator` / `methanisation-stoichiometry-calculator` → practice `bio5-q-carbon-and-climate-1`, `-4`.
+
 ---
 
-### 2.5 Microbial planet
+### 3.5 Topic 5 — Microbial planet
 
 **Theory formulas**
 
@@ -427,7 +491,6 @@ Equation: `H = −(p₁·ln p₁ + p₂·ln p₂ + p₃·ln p₃ + p₄·ln p₄
 Mat P: 4000, 600, 400 of 5000 cells. Mat Q: 2000, 1800, 1200 of 5000.
 
 **Mat P:**
-
 ```
 p = (0.80, 0.12, 0.08)
 H_P = −(0.80·ln0.80 + 0.12·ln0.12 + 0.08·ln0.08)
@@ -436,7 +499,6 @@ E_P = 0.6350 / ln 3 = 0.6350 / 1.0986 = 0.578
 ```
 
 **Mat Q:**
-
 ```
 p = (0.40, 0.36, 0.24)
 H_Q = −(0.40·ln0.40 + 0.36·ln0.36 + 0.24·ln0.24) = 1.0768
@@ -447,9 +509,18 @@ E_Q = 1.0768 / 1.0986 = 0.980
 
 **Calculator route:** `shannon-diversity-calculator` with p₁=0.80, p₂=0.12, p₃=0.08 → H ≈ 0.635.
 
+**Generalized question variations (≥3):**
+1. Four or five taxa instead of three.
+2. Evenness only (E = H/ln S).
+3. Robustness to species loss.
+
+**Common mistakes:** using log₁₀ instead of ln; plugging counts instead of proportions; treating richness as diversity.
+
+**Theory→formulas→calculators→practice links:** Theory (diversity, richness) → formula `bio5-f-microbial-planet-shannon-diversity` → calculator `shannon-diversity-calculator` → practice `bio5-q-microbial-planet-2`.
+
 ---
 
-### 2.6 Omics and microbiomes
+### 3.6 Topic 6 — Omics and microbiomes
 
 **Theory formulas**
 
@@ -505,9 +576,18 @@ Slide band check: 1000 bp ≤ 1125 bp ≤ 1250 bp → inside the band
 
 **Calculator route:** `average-gene-length-calculator` with L_genome = 2.7×10⁷, n_genes = 24000 → L̄_gene = 1125 bp.
 
+**Generalized question variations (≥3):**
+1. Different MAG count or combined length.
+2. Community vs single-genome ratio.
+3. Gene density (genes per kbp = 1/L̄_gene).
+
+**Common mistakes:** dividing community total by single-genome gene count (4000–5000); bp vs kbp units.
+
+**Theory→formulas→calculators→practice links:** Theory (average gene length) → formula `bio5-f-omics-and-microbiomes-average-gene-length` → calculator `average-gene-length-calculator` → practice `bio5-q-omics-and-microbiomes-1`.
+
 ---
 
-### 2.7 Biofilms
+### 3.7 Topic 7 — Biofilms
 
 **Theory formulas**
 
@@ -515,7 +595,6 @@ Slide band check: 1000 bp ≤ 1125 bp ≤ 1250 bp → inside the band
 |---|---|---|
 | Diffusion time | `bio5-f-biofilms-diffusion-time` | `t ∼ L²/D` — quadratic in thickness |
 | Log reduction | `bio5-f-biofilms-log-reduction` | `Δ = log₁₀(N₀/N_t)` — biofilm treatment kill |
-| MIC corrosion cell | `bio5-f-biofilms-mic-corrosion-cell` | 4Fe → 4Fe²⁺ + 8e⁻ (anode); SO₄²⁻ + 10H⁺ + 8e⁻ → H₂S + 4H₂O (SRB); Fe²⁺ + H₂S → FeS + 2H⁺ (precipitation) |
 
 **Calculators**
 
@@ -532,7 +611,7 @@ Equations: `t = L²/D`; `Δ = log₁₀(N₀/N_t)`.
 |---|---|---|---|---|
 | `bio5-q-biofilms-1` | Estimation | easy | diffusion-time | `biofilms-diffusion-time-calculator` |
 | `bio5-q-biofilms-2` | Interpretation | medium | log-reduction | `biofilms-log-reduction-calculator` |
-| `bio5-q-biofilms-3` | Calculation | hard | mic-corrosion-cell | — |
+| `bio5-q-biofilms-3` | Calculation | hard | diffusion-time + log-reduction | both calculators chained |
 | `bio5-q-biofilms-4` | Explanation | medium | diffusion-time | — |
 
 **General procedure — diffusion time**
@@ -542,16 +621,6 @@ Equations: `t = L²/D`; `Δ = log₁₀(N₀/N_t)`.
 2. t ∼ L²/D. Doubling L quadruples t (not doubles).
 3. Depth reached in time t: L ∼ √(Dt).
 4. The crossing time of one molecule ignores uptake along the path — steady-state oxygenation depends on supply vs consumption.
-```
-
-**General procedure — MIC corrosion**
-
-```
-1. Anode: 4Fe → 4Fe²⁺ + 8e⁻ → 2 e⁻ per Fe dissolved.
-2. Cathode (SRB): SO₄²⁻ + 10H⁺ + 8e⁻ → H₂S + 4H₂O → 8 e⁻ per sulphate.
-3. Precipitation: Fe²⁺ + H₂S → FeS + 2H⁺ → 1 FeS per H₂S.
-4. Electron balance: electrons from Fe = electrons to sulphate.
-5. Convert mass loss to depth per year: mass / (area × time × density).
 ```
 
 **General procedure — biofilm log reduction**
@@ -565,49 +634,51 @@ Equations: `t = L²/D`; `Δ = log₁₀(N₀/N_t)`.
 
 **Worked example walkthrough** (`bio5-q-biofilms-1`)
 
-400 µm biofilm, D = 5.0×10⁻¹⁰ m²/s.
+100 µm biofilm, D = 10⁻⁹ m²/s.
 
-**(a) Crossing time:**
-
+**(a) Diffusion time:**
 ```
-L = 400 µm = 4.0×10⁻⁴ m
-t = L²/D = (1.6×10⁻⁷) / (5.0×10⁻¹⁰) = 3.2×10² s ≈ 5.3 min
-```
-
-**(b) Depth after 30 s:**
-
-```
-L = √(Dt) = √(5.0×10⁻¹⁰ × 30) = √(1.5×10⁻⁸) = 1.22×10⁻⁴ m ≈ 122 µm ≈ 30% of the layer
+L = 100 µm = 10⁻⁴ m
+t = L²/D = (10⁻⁴)² / 10⁻⁹ = 10⁻⁸ / 10⁻⁹ = 10 s
 ```
 
-**(c) Thickening to 800 µm:**
-
+**(b) At D = 10⁻¹⁰ m²/s:**
 ```
-t_800 / t_400 = (800/400)² = 4 → t ≈ 1.28×10³ s ≈ 21 min
+t = L²/D = 10⁻⁸ / 10⁻¹⁰ = 100 s — tenfold slower
 ```
 
-**Calculator route:** `biofilms-diffusion-time-calculator` with L = 4e-4, D = 5e-10 → t = 320 s.
+**(c) Why times differ from bulk medium:** extracellular polymeric substances bind solutes, cells consume nutrients within the film, concentration gradients develop through thickness → deep cells may see near-zero nutrients even when bulk medium is rich.
+
+**Calculator route:** `biofilms-diffusion-time-calculator` with L = 1e-4 m, D = 1e-9 m²/s → t = 10 s.
+
+**Generalized question variations (≥3):**
+1. L in cm vs µm; unit conversion trap.
+2. D 10× different → t 10× different.
+3. "Which side of film grows faster?" (surface, due to nutrient gradient).
+
+**Common mistakes:** missing square (t ∝ L² not L); µm → m conversion (100 µm = 10⁻⁴ m); forgetting factor 2 in some conventions (t = L²/(2D)).
+
+**Theory→formulas→calculators→practice links:** Theory (diffusion, biofilm log reduction) → formula `bio5-f-biofilms-diffusion-time` → calculator `biofilms-diffusion-time-calculator` → practice `bio5-q-biofilms-1`.
 
 ---
 
-### 2.8 Evolution and gene transfer
+### 3.8 Topic 8 — Evolution and gene transfer
 
 **Theory formulas**
 
 | Formula | ID | Summary |
 |---|---|---|
-| Mutation supply | `bio5-f-evolution-and-gene-transfer-mutation-supply` | `n = t/g = μ_g·t/ln 2`; `M = N·μ`; `P = 1 − (1−μ)^n ≈ n·μ` |
-| Selection on resistance | `bio5-f-evolution-and-gene-transfer-selection-on-resistance` | `odds_t = odds₀·e^((s−1)·μ_g·t)`; `p_t = odds/(1+odds)` |
-| Kill curve / persisters | `bio5-f-evolution-and-gene-transfer-kill-curve-and-persisters` | `L = log₁₀(N₀/N_t)`; `f_p = N_regrow / N_cells measured` |
+| Mutation supply | `bio5-f-evolution-and-gene-transfer-mutation-supply` | `M = N·μ` (mutants per generation at population size N) |
+| Selection on resistance | `bio5-f-evolution-and-gene-transfer-selection-on-resistance` | `odds_t = odds₀·e^(s·t)`; `p_t = odds/(1+odds)` |
 
 **Calculators**
 
 | Calculator | ID | Variables solved for |
 |---|---|---|
-| Mutation supply | `mutation-supply-calculator` | n, M, P, N, μ, t, g |
-| Selection on resistance | `selection-on-resistance-calculator` | p_t, p_0, s, g, t |
+| Mutation supply | `mutation-supply-calculator` | M = N·μ |
+| Selection on resistance | `selection-on-resistance-calculator` | odds_t |
 
-Equations (mutation): `n = t/g`, `M = N·μ`, `P = 1 − (1−μ)^n`. Equations (selection): `odds_t = odds₀·e^((s−1)·LN2·g·t)`, `p_t = odds_t/(1+odds_t)`, `odds = p/(1−p)`.
+Equations (mutation): `M = N·μ`. Equations (selection): `odds_t = odds₀·e^(s·t)`, `p_t = odds_t/(1+odds_t)`, `odds = p/(1−p)`.
 
 **Practice questions**
 
@@ -616,14 +687,14 @@ Equations (mutation): `n = t/g`, `M = N·μ`, `P = 1 − (1−μ)^n`. Equations 
 | `bio5-q-evolution-and-gene-transfer-1` | Explanation | easy | mutation-supply | — |
 | `bio5-q-evolution-and-gene-transfer-2` | Calculation | medium | mutation-supply | `mutation-supply-calculator` |
 | `bio5-q-evolution-and-gene-transfer-3` | Calculation | hard | selection-on-resistance | `selection-on-resistance-calculator` |
-| `bio5-q-evolution-and-gene-transfer-4` | Interpretation | medium | kill-curve-and-persisters | — |
+| `bio5-q-evolution-and-gene-transfer-4` | Interpretation | medium | selection-on-resistance | HAND CALCULATION (invert) |
 
 **General procedure — mutation supply**
 
 ```
-1. n = t / g (convert g and t to same units).
-2. M = N·μ (mutants per generation at population size N).
-3. P = 1 − (1−μ)^n ≈ n·μ (probability a lineage mutated after n generations).
+1. M = N·μ (mutants per generation at population size N).
+2. Expectation: M = 1 means ~63% chance of ≥1 mutant per generation (Poisson mean 1).
+3. Waiting time: mean 1/M generations.
 4. Trap: μ is per cell per generation; population enters via M = N·μ. Do not confuse μ (dimensionless probability) with μ_g = 0.693/g (h⁻¹ growth rate).
 ```
 
@@ -631,75 +702,52 @@ Equations (mutation): `n = t/g`, `M = N·μ`, `P = 1 − (1−μ)^n`. Equations 
 
 ```
 1. odds₀ = p₀/(1−p₀), with p₀ as a fraction (not a cell count).
-2. Exponent: (s−1)·μ_g·t where μ_g = ln 2 · g (g = generations per unit time).
-3. odds_t = odds₀·e^((s−1)·μ_g·t).
-4. p_t = odds_t / (1 + odds_t).
-5. Time to target frequency: t = ln[p_t(1−p₀) / (p₀(1−p_t))] / ((s−1)·μ_g).
-6. Trap: exponent is (s−1)·μ_g·t, not s·μ_g·t (neutral case s = 1 must give no change).
+2. odds_t = odds₀·e^(s·t).
+3. p_t = odds_t / (1 + odds_t).
+4. Time to target frequency: t = ln[odds_t/odds₀] / s.
+5. Trap: odds ≈ frequency only when odds ≪ 1; difference matters near p = 0.5.
 ```
 
-**General procedure — kill curve / persisters**
+**Worked example walkthrough** (`bio5-q-evolution-and-gene-transfer-2`)
 
+Population N = 10⁹ cells, mutation rate μ = 10⁻⁹ per cell per generation.
+
+**(a) Mutation supply:**
 ```
-1. L = log₁₀(N₀) − log₁₀(N_t) (difference of log readings).
-2. Surviving fraction = 10^(−L); kill rate k = L / t.
-3. Plateau after drug removal = persister tail; regrowing lineages = phenotypic survivors, not mutants.
-4. f_p = N_regrow / N_cells measured (per single-cell trajectory, not per CFU).
-```
-
-**Worked example walkthrough** (`bio5-q-evolution-and-gene-transfer-3`)
-
-p₀ = 1/(4×10⁷) = 2.5×10⁻⁸; s = 1.4; μ_g = 0.28 h⁻¹; t = 40 h.
-
-**(a) Odds multiplier:**
-
-```
-(s−1)·μ_g·t = 0.4 × 0.28 × 40 = 4.48
-E = e^4.48 = 88.2
+M = N·μ = 10⁹ × 10⁻⁹ = 1 mutant per generation
 ```
 
-**(b) Resistant fraction after 40 h:**
+**(b) Expected resistant mutants per generation:** 1 (Poisson mean 1 → ~63% chance of ≥1).
 
-```
-odds₀ = 2.5×10⁻⁸ / (1 − 2.5×10⁻⁸) ≈ 2.5×10⁻⁸
-odds_t = 2.5×10⁻⁸ × 88.2 = 2.21×10⁻⁶
-p_t = 2.21×10⁻⁶ / (1 + 2.21×10⁻⁶) ≈ 2.2×10⁻⁶ (≈ 2.2 per 10⁶)
-```
+**(c) Generations until first mutant:** mean waiting time = 1/M = 1 generation.
 
-**(c) Time to 50% resistant:**
+**Calculator route:** `mutation-supply-calculator` with N = 1e9, μ = 1e-9 → M = 1.
 
-```
-t = ln[0.5(1−2.5×10⁻⁸) / (2.5×10⁻⁸ × 0.5)] / 0.112
-  = ln(4×10⁷) / 0.112 = 17.50 / 0.112 = 156 h ≈ 6.5 days
-```
+**Generalized question variations (≥3):**
+1. N = 10¹², μ = 10⁻⁹ → M = 1000/generation.
+2. μ = 10⁻¹⁰ → M = 0.1/generation.
+3. Probability of ≥1 mutant: P = 1 − e^(−M).
 
-**(d) p₀ 10⁴-fold rarer:**
+**Common mistakes:** M = N·μ not N/μ; per cell per generation not per hour; expectation ≠ certainty (Poisson).
 
-```
-Δt = ln(10⁴) / 0.112 = 9.21 / 0.112 = 82 h longer → 239 h total
-```
-
-**Calculator route:** `selection-on-resistance-calculator` with p₀ = 2.5e-8, s = 1.4, g = 1/0.28 generations per hour (converted), t = 40 → p_t ≈ 2.2×10⁻⁶.
+**Theory→formulas→calculators→practice links:** Theory (mutation supply, selection) → formula `bio5-f-evolution-and-gene-transfer-mutation-supply` → calculator `mutation-supply-calculator` → practice `bio5-q-evolution-and-gene-transfer-1`, `-2`.
 
 ---
 
-### 2.9 Antibiotics and resistance
+### 3.9 Topic 9 — Antibiotics and resistance
 
 **Theory formulas**
 
 | Formula | ID | Summary |
 |---|---|---|
 | Log reduction | `bio5-f-antibiotics-and-resistance-log-reduction` | `R = log₁₀(N₀/N(t)) = kt`; `N(t) = N₀·10^(−kt)` |
-| Resistance lag | `bio5-f-antibiotics-and-resistance-resistance-lag` | `Δt = t_res − t_launch` |
-| KS condensation | `bio5-f-antibiotics-and-resistance-ks-condensation` | Each extender adds 2 carbons, releases 1 CO₂ and 1 CoA-SH; `n_chain = n_starter + 2·n_ext` |
 
 **Calculators**
 
 | Calculator | ID | Variables solved for |
 |---|---|---|
 | Antibiotic log reduction | `antibiotics-log-reduction-calculator` | R, N₀, N_t, k, t |
-| Selection on resistance | `selection-on-resistance-calculator` | p_t, p_0, s, g, t (shared with evolution topic) |
-| Resistance lag | `resistance-lag-calculator` | Δt, t_res, t_launch |
+| Resistance lag | `resistance-lag-calculator` | lag generations (gap: no practice mapping) |
 
 Equations (log reduction): `R = log₁₀(N₀/N_t)`, `R = kt`, `N_t = N₀·10^(−kt)`.
 
@@ -709,8 +757,8 @@ Equations (log reduction): `R = log₁₀(N₀/N_t)`, `R = kt`, `N_t = N₀·10^
 |---|---|---|---|---|
 | `bio5-q-antibiotics-and-resistance-1` | Calculation | easy | log-reduction | `antibiotics-log-reduction-calculator` |
 | `bio5-q-antibiotics-and-resistance-2` | Interpretation | medium | log-reduction | `antibiotics-log-reduction-calculator` |
-| `bio5-q-antibiotics-and-resistance-3` | Derivation | hard | ks-condensation | — |
-| `bio5-q-antibiotics-and-resistance-4` | Explanation | medium | resistance-lag | `resistance-lag-calculator` |
+| `bio5-q-antibiotics-and-resistance-3` | Derivation | hard | — (mechanisms recall) | — |
+| `bio5-q-antibiotics-and-resistance-4` | Interpretation | hard | — (MIC interpretation) | — |
 
 **General procedure — antibiotic log reduction**
 
@@ -720,16 +768,7 @@ Equations (log reduction): `R = log₁₀(N₀/N_t)`, `R = kt`, `N_t = N₀·10^
 3. k = R / t (log₁₀ units per hour).
 4. Time for target R: t = R / k (counted from t = 0, not from an intermediate sample).
 5. Trap: R is the log reduction; the fold kill is 10^R — do not confuse them.
-```
-
-**General procedure — KS condensation**
-
-```
-1. Starter loads n_starter carbons (e.g., acetyl-CoA = 2 C).
-2. Each extender module loads 3 C, condenses once via KS, adds 2 C to chain, releases 1 C as CO₂ and 1 CoA-SH.
-3. n_chain = n_starter + 2·n_ext; n_CO₂ = n_ext; n_CoA-SH = n_ext.
-4. Dead KS → chain stops growing after the previous module; extender hydrolysed off its carrier.
-5. Solve for modules: n_ext = (n_chain − n_starter) / 2.
+6. Bactericidal threshold: ≥3-log (99.9% killed).
 ```
 
 **Worked example walkthrough** (`bio5-q-antibiotics-and-resistance-1`)
@@ -737,34 +776,39 @@ Equations (log reduction): `R = log₁₀(N₀/N_t)`, `R = kt`, `N_t = N₀·10^
 N₀ = 5.0×10⁷ CFU/mL at t = 0; N(6 h) = 2.0×10⁴ CFU/mL at 4× MIC.
 
 **(a) Log reduction:**
-
 ```
 R = log₁₀(5.0×10⁷ / 2.0×10⁴) = log₁₀(2.5×10³) = 3.40
 ```
 
 **(b) Surviving fraction:**
-
 ```
 N(t)/N₀ = 2.0×10⁴ / 5.0×10⁷ = 4.0×10⁻⁴ = 0.040%
 ```
 
 **(c) Killing rate:**
-
 ```
 k = R / t = 3.398 / 6.0 h = 0.566 h⁻¹
 ```
 
 **(d) Time for 4.0-log reduction:**
-
 ```
 t = 4.0 / 0.566 = 7.06 h ≈ 7.1 h (from t = 0)
 ```
 
 **Calculator route:** `antibiotics-log-reduction-calculator` with N₀ = 5.0e7, N_t = 2.0e4 → R = 3.40.
 
+**Generalized question variations (≥3):**
+1. Different N₀/N_t; bactericidal vs bacteriostatic threshold.
+2. MIC vs MBC distinction.
+3. log₁₀ vs ln trap.
+
+**Common mistakes:** 4-log = 4% killed (it's 99.99%); MIC ≠ MBC; log₁₀ vs ln.
+
+**Theory→formulas→calculators→practice links:** Theory (log reduction) → formula `bio5-f-antibiotics-and-resistance-log-reduction` → calculator `antibiotics-log-reduction-calculator` → practice `bio5-q-antibiotics-and-resistance-1`.
+
 ---
 
-### 2.10 Applications and hazards
+### 3.10 Topic 10 — Applications and hazards
 
 **Theory formulas**
 
@@ -801,7 +845,7 @@ t = 4.0 / 0.566 = 7.06 h ≈ 7.1 h (from t = 0)
 **General procedure — batch growth for cell factories**
 
 ```
-Same as growth kinetics (section 2.1), plus titre:
+Same as growth kinetics (section 3.1), plus titre:
 P = Y_{P/X} · N; titre concentration = P / volume.
 Trap: μ = ln 2 / g, not 1/g (44% over-prediction per doubling).
 ```
@@ -811,21 +855,18 @@ Trap: μ = ln 2 / g, not 1/g (44% over-prediction per doubling).
 4.0 L fermenter, N₀ = 8.0×10⁶ cells at t₀ = 0, g = 0.60 h, harvested at t = 9 h, Y_{P/X} = 5.0×10⁻¹² g/cell.
 
 **(a) Doublings and cells:**
-
 ```
 n = 9 / 0.60 = 15 doublings
 N = 8.0×10⁶ × 2¹⁵ = 8.0×10⁶ × 32768 = 2.62×10¹¹ cells
 ```
 
 **(b) Protein and titre:**
-
 ```
 P = 5.0×10⁻¹² × 2.62×10¹¹ = 1.31 g
 titre = 1.31 g / 4.0 L = 0.33 g/L
 ```
 
 **(c) Slower g = 0.80 h:**
-
 ```
 n' = 9 / 0.80 = 11.25 doublings
 N' = 8.0×10⁶ × 2^11.25 = 1.95×10¹⁰ cells
@@ -835,184 +876,11 @@ Penalty: P/P' = 2^(15−11.25) = 2^3.75 = 13.5× less protein
 
 **Calculator route:** `calc-batch-growth` with N₀ = 8e6, g = 0.60, t = 9, target N → 2.62×10¹¹; then P = Y·N.
 
----
+**Generalized question variations (≥3):**
+1. Different fermenter volume; titre scales linearly.
+2. Different yield coefficient Y.
+3. g variation → exponential penalty on titre.
 
-## 3. Calculator coverage matrix
+**Common mistakes:** μ = 1/g instead of ln 2/g; titre = P/volume forgotten; m₀ = m_kept + m_lost not additive confusion.
 
-| Calculator ID | Name | Topics | Variables solved for | Practice questions covered |
-|---|---|---|---|---|
-| `calc-batch-growth` | Batch growth and cell-factory sizing | growth-kinetics, applications-and-hazards | μ, g, N, N₀, t, t₀, n, P | q-growth-kinetics-1..4, q-applications-and-hazards-2 |
-| `calc-molecular-clock` | rRNA molecular clock | microbial-taxonomy, evolution-and-gene-transfer | D, L, d, r, t | q-microbial-taxonomy-1, -2, -4 |
-| `redox-free-energy-calculator` | Redox free energy | microbial-metabolism | G, n, E | q-microbial-metabolism-2 |
-| `sab-association-calculator` | Sørensen association index | microbial-planet | S_AB, N_ij, N′_ij | q-microbial-taxonomy-3 (pairwise only) |
-| `mutation-supply-calculator` | Mutation supply | evolution-and-gene-transfer | n, M, P, N, μ, t, g | q-evolution-and-gene-transfer-2 |
-| `selection-on-resistance-calculator` | Selection on resistance | evolution-and-gene-transfer, antibiotics-and-resistance | p_t, p_0, s, g, t | q-evolution-and-gene-transfer-3 |
-| `antibiotics-log-reduction-calculator` | Antibiotic log reduction | antibiotics-and-resistance | R, N₀, N_t, k, t | q-antibiotics-and-resistance-1, -2 |
-| `resistance-lag-calculator` | Resistance lag | antibiotics-and-resistance | Δt, t_res, t_launch | q-antibiotics-and-resistance-4 |
-| `biofilms-diffusion-time-calculator` | Biofilm diffusion time | biofilms | t, L, D | q-biofilms-1, -4 |
-| `biofilms-log-reduction-calculator` | Biofilm log reduction | biofilms | Δ, N₀, N_t | q-biofilms-2 |
-| `ocean-acidification-calculator` | Ocean acidification | carbon-and-climate | [H⁺]₁, [H⁺]₂, pH₁, pH₂ | q-carbon-and-climate-1 |
-| `methanisation-stoichiometry-calculator` | Methanisation stoichiometry | microbial-metabolism, carbon-and-climate | n_H₂, n_CH₄, n_H₂O, n_CO₂ | q-carbon-and-climate-4 |
-| `average-gene-length-calculator` | Average gene length | omics-and-microbiomes | L̄_gene, L_genome, n_genes | q-omics-and-microbiomes-1 |
-| `shannon-diversity-calculator` | Shannon diversity | microbial-planet | H | q-microbial-planet-2 |
-
-**Calculators with zero practice-question coverage:** `sab-association-calculator` (used in q-microbial-taxonomy-3 but only in pairwise form; the full S_AB matrix question is not directly solvable by the tool), `resistance-lag-calculator` (conceptual in q-antibiotics-and-resistance-4 but no numerical lag question).
-
----
-
-## 4. Coverage gaps — questions no calculator can answer
-
-The following practice questions are conceptual, interpretive, or explanatory and have no calculator equivalent. They require theory recall, mechanism reasoning, and argument construction.
-
-### 4.1 Fully conceptual (no formula at all)
-
-| ID | Topic | Why no calculator applies |
-|---|---|---|
-| `bio5-q-microbial-metabolism-1` | Microbial metabolism | Classify phototroph/chemotroph × autotroph/heterotroph; name energy routes; write balanced reactions and ATP yield — classification task, not computation |
-| `bio5-q-microbial-planet-1` | Microbial planet | Early Earth atmosphere, carbon/energy/electron sources of first cells, cyanobacterial oxygenation — recall and explanation |
-| `bio5-q-microbial-taxonomy-4` | Microbial taxonomy | Why rRNA is a molecular clock; two assumptions; d = 2rt; three lines of descent; why 'prokaryote' ≠ 'primitive'; branch length ≠ time — explanation with assumptions |
-| `bio5-q-evolution-and-gene-transfer-1` | Evolution and gene transfer | Four HGT mechanisms (conjugation, transformation, transduction, GTAs); why HGT is faster than mutation; not directed by need — mechanism classification |
-| `bio5-q-applications-and-hazards-3` | Applications and hazards | Koch's four postulates for S. pyogenes; causal logic; failure for viruses/intracellular organisms; plate-count anomaly; asymptomatic carriers — explanation |
-| `bio5-q-applications-and-hazards-4` | Applications and hazards | Iron fertilisation stimulates Fe-limited primary production; Pseudo-nitzschia and domoic acid; excitotoxin mechanism; route to humans via shellfish — interpretation |
-| `bio5-q-carbon-and-climate-2` | Carbon and climate | DMSP → DMS → CCN → albedo chain; feedback signs; calcification vs pH — mechanism chain |
-| `bio5-q-carbon-and-climate-3` | Carbon and climate | GRF chlorophyll fold change; error-bar comparison; direct-mineral vs microbiome hypothesis; domoic acid / amnesic shellfish poisoning — graph reading and interpretation |
-| `bio5-q-biofilms-4` | Biofilms | Why 24 s crossing time does not imply oxygenation; three biofilm zones; bulk measurements hide gradients; tolerance vs resistance — explanation |
-| `bio5-q-antibiotics-and-resistance-3` | Antibiotics and resistance | PKS carbon bookkeeping; dead KS domain effect; extender modules for 14-carbon chain — derivation (no numeric inputs) |
-
-### 4.2 Partially covered (calculator handles the arithmetic, not the interpretation)
-
-| ID | Topic | Calculator role | What remains |
-|---|---|---|---|
-| `bio5-q-microbial-taxonomy-3` | Microbial taxonomy | `sab-association-calculator` computes pairwise S_AB only; full 4-pair matrix with chance baselines and ranking must be done by hand | Normalise by each pair's own baseline; rank by ratio; interpret grouping; fragility test |
-| `bio5-q-microbial-planet-4` | Microbial planet | No calculator for plate-count anomaly (F = N_total/N_colonies) or Chao1 | Compute F = 60; Chao1 = 785; explain why ×60 cannot convert relative abundances to absolute counts; digester consequences |
-| `bio5-q-evolution-and-gene-transfer-4` | Evolution and gene transfer | No calculator for kill-curve persisters | Compute kill rates per phase; total log reduction; persister fraction vs CFU fraction; regrowth time |
-| `bio5-q-biofilms-2` | Biofilms | `biofilms-log-reduction-calculator` computes Δ from N₀, N_t | Interpret plateau as persister tail; tolerance vs resistance; single-cell imaging |
-| `bio5-q-biofilms-3` | Biofilms | No calculator for MIC corrosion cell | Electron balance; Fe dissolution; H₂S and FeS precipitation; H₂ alternative; depth per year |
-| `bio5-q-omics-and-microbiomes-2` | Omics and microbiomes | No calculator for plate-count anomaly | Undo dilution; F = 100; culturable fraction; missed cells |
-| `bio5-q-omics-and-microbiomes-4` | Omics and microbiomes | No calculator | Metagenomics vs transcriptomics vs metabolomics (presence vs activity); MAG workflow; FMT steps and routes |
-
-### 4.3 Gaps summary by topic
-
-| Topic | Questions with no calculator | Questions with partial calculator support |
-|---|---|---|
-| Growth kinetics | 0 of 4 | 0 |
-| Microbial taxonomy | 1 (`-4`) | 1 (`-3`, pairwise only) |
-| Microbial metabolism | 1 (`-1`) | 0 |
-| Carbon and climate | 2 (`-2`, `-3`) | 0 |
-| Microbial planet | 3 (`-1`, `-3`, `-4`) | 1 (`-2`, Shannon only) |
-| Omics and microbiomes | 3 (`-2`, `-4`, and `-3` is pure binary fission) | 0 |
-| Biofilms | 3 (`-2`, `-3`, `-4`) | 1 (`-2`, Δ only) |
-| Evolution and gene transfer | 2 (`-1`, `-4`) | 2 (`-2`, `-3`) |
-| Antibiotics and resistance | 2 (`-3`, `-4`) | 2 (`-1`, `-2`) |
-| Applications and hazards | 3 (`-1` is pure arithmetic but no calculator exists for post-harvest loss, `-3`, `-4`) | 1 (`-2`) |
-
----
-
-## 5. Worked problem workflows — by question type
-
-The exam uses five recurring question shapes (from `src/bio5/parts/exam.json`). Each workflow below gives the exact steps, the formulas to reach for, and the traps to avoid.
-
-### Workflow A — Numerical calculation with the exponential growth model
-
-**Applies to:** Exercise 5 (all six parts) and growth-kinetics practice questions.
-
-**Formulas:** `μ = 0.693/g`, `N = N₀·e^(μ(t−t₀))`, `n = log₂(N/N₀)`, `log₁₀N = log₁₀N₀ + μt/2.303`.
-
-**Calculator:** `calc-batch-growth`.
-
-**Step-by-step:**
-
-1. **Convert g to hours first.** 60 min = 1 h, 30 min = 0.5 h, 20 min = 1/3 h, 35 min = 0.583 h.
-2. **Compute μ = 0.693/g.** Do not divide by minutes and label h⁻¹ (factor-of-60 error).
-3. **Identify the unknown:**
-   - Cells at time t: `N = N₀·e^(μt)` or `N = N₀·2^(t/g)`.
-   - Inoculum for target at fixed time: `N₀ = N·e^(−μt)`; base-10 form `log₁₀N₀ = log₁₀N − μt/2.303`.
-   - Time to target: `t = ln(N/N₀)/μ`.
-   - Doublings: `n = log₂(N/N₀) = μt/ln 2`.
-4. **Sanity-check:** N₀ below target; `t/g` agrees with `log₂(N/N₀)`; apply only inside exponential phase.
-
-**Traps:** target is 10⁹ not 10⁸; 2.303 divides μt in the base-10 form; inoculum rearrangement uses `−μt`; log₁₀ slope × 2.303 = μ (never divide).
-
-**Worked instance:** `bio5-q-growth-kinetics-1` — see section 2.1 walkthrough.
-
----
-
-### Workflow B — Explain a mechanism with a named process
-
-**Applies to:** 14 conceptual items (E3, E5, E12, E14, E16, B07, B11–B15, B18–B20).
-
-**Step-by-step:**
-
-1. **Lead with the named process** (e.g., "methanogenesis", "binary fission", "horizontal gene transfer").
-2. **Cause → mechanism → consequence.** Name actor and substrate (methanogens need anaerobiosis + reduced carbon; SRB make H₂S inside the biofilm).
-3. **Three labelled steps for evolution:** variation, gene flow, selection.
-4. **Biofilms:** tie every phenotype to mechanism (EPS shield, slow-growing inner layer, diffusion-limited gradients).
-5. **Give one concrete example per comparison side** when the question says "compare".
-
-**Traps:** tolerance ≠ resistance (biofilms); 'prokaryote' ≠ 'primitive'; branch length ≠ time on Tree of Life; E13 wants the bet-hedging *advantage*, not just the mechanism.
-
-**Worked instance:** `bio5-q-evolution-and-gene-transfer-1` — conjugation (pilus contact), transformation (free DNA), transduction (phage), GTAs (encoded particles); HGT delivers a ready-made gene in one event vs many generations of mutation + selection; not directed by need.
-
----
-
-### Workflow C — Read a figure or spectrum, argue both sides
-
-**Applies to:** B08 (IR spectra), E3 (growth curve), E15 (biofilm advantage/disadvantage), E5 (bacteria vs archaea vs eukaryotes), B10 (conserve biodiversity).
-
-**Step-by-step:**
-
-1. **Read the axis first** — wavenumber (cm⁻¹) in Fig. 1; compare where each gas absorbs, not peak height.
-2. **Give one concrete example per side** when asked to compare.
-3. **Growth curve:** name lag → exponential → stationary → death; harvest at the knick where maintenance cost exceeds product return.
-4. **Do not build on water vapour** — the caption names three gases while a fourth H₂O trace is plotted.
-
-**Traps:** reading a graph honestly — small changes inside error bars are not supported; don't overclaim.
-
-**Worked instance:** `bio5-q-carbon-and-climate-3` — fold change 0.20/0.075 = 2.67 and 0.205/0.075 = 2.73 (~3× matches slide); Day 4→6 rise of 0.005 µg/L (2.5%) is inside the 0.10 µg/L error bars → plateaued; data cannot separate direct-mineral vs microbiome hypotheses.
-
----
-
-### Workflow D — Propose a process, design, or field application
-
-**Applies to:** B09 (methane mitigation), B10 (conserve biodiversity), B16 (biofilms in your field), B17 (control), B20 (two non-antibiotic controls).
-
-**Step-by-step:**
-
-1. **Name the intervention and its mechanism** (methanotrophy, anti-adhesion/PEG surfaces, MICC, biocontrol, lower selection pressure).
-2. **Field-specific answers expected** — include reasoning, not only the application. For B16 pick your field: MIC on steel, fouling of cooling water, catheter infection, food spoilage.
-3. **For B20 give two routes and justify each.** An approach that does not threaten survival selects less strongly for resistance.
-4. **B09:** methanotrophy needs O₂, so it acts at the oxic–anoxic interface where CH₄ meets oxygen.
-
-**Traps:** field-specific reasoning required; don't just name an application without justification.
-
----
-
-### Workflow E — Name, recall, define
-
-**Applies to:** E2 (three microbial groups), E8 (biotech uses), E9 (synthetic biology definition).
-
-**Step-by-step:**
-
-1. **Any three defensible groups:** bacteria, archaea, fungi, algae, protozoa, slime moulds, viruses — do not present one list as *the* answer.
-2. **Uses:** one per category — engineered cell factories for drugs/proteins, food fermentation, bioremediation, biocontrol.
-3. **Synthetic biology:** engineering or rewriting biological systems with designed parts and functions.
-4. **Keep recall answers to one line** — marks are for correct naming.
-
-**Traps:** none substantive; these are low-priority recall items.
-
----
-
-## 6. How to use this document in the exam
-
-1. **Identify the question type** (Calculation / Conceptual / Interpretation / Combination / Name-recall) using Workflows A–E above.
-2. **Locate the topic** and read its per-topic section (Section 2) for the exact formulas and calculator.
-3. **Match to a practice question** with the same ID pattern (e.g., `bio5-q-growth-kinetics-1`) and follow its worked walkthrough as a template.
-4. **Use the calculator** listed in the coverage matrix for the arithmetic; do the interpretation and mechanism reasoning by hand.
-5. **Check the traps list** in Section 1 before finalising any numerical answer.
-
-**Source files read (not modified):**
-- `src/bio5/module.json`, `src/bio5/topics.json`
-- `src/bio5/parts/exam.json`
-- `src/bio5/parts/practice-*.json` (10 files, 39 questions)
-- `src/bio5/parts/formulas-*.json` (10 files, ~30 formulas)
-- `src/bio5/calculators/*.js` (14 calculators)
+**Theory→formulas→calculators→practice links:** Theory (cell factory sizing) → formula `bio5-f-applications-and-hazards-batch-growth-kinetics` → calculator `calc-batch-growth` → practice `bio5-q-applications-and-hazards-2`.

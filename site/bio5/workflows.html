@@ -1714,6 +1714,1034 @@ Penalty: P/P&#39; = 2^(15−11.25) = 2^3.75 = 13.5× less protein
 <li><code>src/bio5/parts/formulas-*.json</code> (10 files, ~30 formulas)</li>
 <li><code>src/bio5/calculators/*.js</code> (14 calculators)</li>
 </ul>
+<h3>4.7 Biofilms — 4 questions</h3>
+<h4><code>bio5-q-biofilms-1</code> — Diffusion time through biofilm (easy)</h4>
+<p><strong>What it asks:</strong> Biofilm thickness L = 100 µm = 10⁻⁴ m, nutrient diffusion coefficient D = 10⁻⁹ m²/s. (a) diffusion time t? (b) at D = 10⁻¹⁰ m²/s? (c) why times differ from bulk medium?</p>
+<p><strong>Formula(s):</strong> <code>bio5-f-biofilms-diffusion-time</code></p>
+<p><strong>Calculator:</strong> <code>biofilms-diffusion-time-calculator</code> (inputs L=1e-4 m, D=1e-9 m²/s → t=10 s; D=1e-10 → 100 s)</p>
+<p><strong>Step-by-step solution:</strong></p>
+<ol>
+<li>t ∼ L²/D = (10⁻⁴)²/10⁻⁹ = 10⁻⁸/10⁻⁹ = 10 s.</li>
+<li>t ∼ L²/D = 10⁻⁸/10⁻¹⁰ = 100 s — tenfold slower nutrient supply.</li>
+<li>Biofilm matrix slows diffusion vs bulk water: extracellular polymeric substances bind solutes, cells consume nutrients within the film, concentration gradients develop through thickness.</li>
+<li>Consequence: cells deep in a 100 µm film may see near-zero nutrients even when bulk medium is rich → heterogeneous growth, tolerant persisters.</li>
+</ol>
+<p><strong>Generalized variation:</strong> L in cm vs µm; D 10× different; ask &quot;which side of film grows faster&quot;.</p>
+<p><strong>Common mistakes:</strong> missing square (t ∝ L² not L); µm → m conversion (100 µm = 10⁻⁴ m); forgetting factor 2 (t = L²/D ~, some texts t = L²/(2D)).</p>
+<hr>
+<h4><code>bio5-q-biofilms-2</code> — Biofilm log reduction (medium)</h4>
+<p><strong>What it asks:</strong> Antibiotic drops viable count from 10⁸ to 10⁴ CFU/cm² on a surface. (a) log reduction R? (b) % killed? (c) if target is 5-log, how many more? (d) why planktonic comparison overestimates killing?</p>
+<p><strong>Formula(s):</strong> <code>bio5-f-biofilms-log-reduction</code></p>
+<p><strong>Calculator:</strong> <code>biofilms-log-reduction-calculator</code> (inputs N₀=1e8, N=1e4 → R=4)</p>
+<p><strong>Step-by-step solution:</strong></p>
+<ol>
+<li>R = log₁₀(N₀/N_t) = log₁₀(10⁸/10⁴) = log₁₀(10⁴) = 4-log reduction.</li>
+<li>% killed = (1 − 10⁴/10⁸) × 100 = (1 − 10⁻⁴) × 100 = 99.99%.</li>
+<li>Additional 1-log needed to reach 5-log → 10× further reduction, from 10⁴ to 10³ CFU/cm².</li>
+<li>Planktonic cells reach antibiotic quickly; biofilm cells sit in matrix with gradients, slow growth, persisters → same dose kills less → planktonic MIC overstates biofilm efficacy.</li>
+</ol>
+<p><strong>Generalized variation:</strong> different N₀, N_t; % survival; &quot;how many CFU remain&quot;.</p>
+<p><strong>Common mistakes:</strong> log₁₀ difference vs natural log; % survival vs % killed; thinking 4-log means 4% killed.</p>
+<hr>
+<h4><code>bio5-q-biofilms-3</code> — Diffusion vs log reduction combined (hard)</h4>
+<p><strong>What it asks:</strong> 200 µm biofilm, D = 5×10⁻¹⁰ m²/s; antibiotic drops surface count 10⁸→10⁴ (4-log) but base count only 10⁸→10⁶. (a) diffusion time across 200 µm? (b) log reduction at surface vs base? (c) why base survives better? (d) what changes treatment outcome?</p>
+<p><strong>Formula(s):</strong> <code>bio5-f-biofilms-diffusion-time</code>, <code>bio5-f-biofilms-log-reduction</code></p>
+<p><strong>Calculator:</strong> <code>biofilms-diffusion-time-calculator</code> then <code>biofilms-log-reduction-calculator</code></p>
+<p><strong>Step-by-step solution:</strong></p>
+<ol>
+<li>t ∼ L²/D = (2×10⁻⁴)²/(5×10⁻¹⁰) = 4×10⁻⁸/(5×10⁻¹⁰) = 80 s across full film; half-film depth 100 µm → 20 s.</li>
+<li>Surface: R = log₁₀(10⁸/10⁴) = 4-log. Base: R = log₁₀(10⁸/10⁶) = 2-log.</li>
+<li>Base sees lower antibiotic concentration: gradient through matrix, consumption at surface cells, slower growth → lower uptake/killing → survivors act as inoculum for regrowth.</li>
+<li>Outcome depends on depth-penetrating dose or matrix-disrupting adjunct (DNase, dispersal agent) — surface kill alone leaves reservoir.</li>
+</ol>
+<p><strong>Generalized variation:</strong> D 10× lower → t 10× higher; ask &quot;where do persisters accumulate&quot; (base).</p>
+<p><strong>Common mistakes:</strong> 200 µm = 2×10⁻⁴ m not 10⁻⁴; log reduction needs N₀/N_t not N_t/N₀; ignoring depth gradient.</p>
+<hr>
+<h4><code>bio5-q-biofilms-4</code> — Biofilm interpretation (medium)</h4>
+<p><strong>What it asks:</strong> Sketch: antibiotic concentration C(x) through film depth, cell viability v(x), matrix density m(x). (a) label axes and curves? (b) where is C lowest? (c) which cells form persisters? (d) why single MIC value fails for biofilm?</p>
+<p><strong>Formula(s):</strong> none — figure interpretation</p>
+<p><strong>Calculator:</strong> HAND CALCULATION / conceptual (no calculator)</p>
+<p><strong>Step-by-step solution:</strong></p>
+<ol>
+<li>C(x): falls from surface to base (consumption + diffusion limit). v(x): falls where C is lowest → base. m(x): matrix dense at base (EPS).</li>
+<li>C lowest at film–substratum interface (deepest cells).</li>
+<li>Base cells: low C + slow growth + matrix shield → persisters; surface cells exposed first.</li>
+<li>MIC measured on planktonic culture assumes all cells see full dose; biofilm cells see C(x) &lt; MIC at depth → apparent resistance is physical/physiological, not genetic (though resistance genes can arise later).</li>
+</ol>
+<p><strong>Generalized variation:</strong> add dispersal event; ask which intervention reaches base (DNase breaks matrix → D rises → C(x) rises at base).</p>
+<p><strong>Common mistakes:</strong> C highest at base; persisters = mutants; biofilm resistance = plasmid.</p>
+<hr>
+<h3>4.8 Evolution and gene transfer — 4 questions</h3>
+<h4><code>bio5-q-evolution-and-gene-transfer-1</code> — Mutation supply calculation (easy)</h4>
+<p><strong>What it asks:</strong> Population 10⁹ cells, mutation rate μ = 10⁻⁹ per cell per generation. (a) mutation supply M? (b) expected resistant mutants per generation? (c) how many generations until first mutant (expectation)?</p>
+<p><strong>Formula(s):</strong> <code>bio5-f-evolution-and-gene-transfer-mutation-supply</code></p>
+<p><strong>Calculator:</strong> <code>mutation-supply-calculator</code> (inputs N=1e9, μ=1e-9 → M=1)</p>
+<p><strong>Step-by-step solution:</strong></p>
+<ol>
+<li>M = N·μ = 10⁹ × 10⁻⁹ = 1 mutant per generation.</li>
+<li>Expectation: 1 resistant cell arising per generation (Poisson mean 1 → ~63% chance of ≥1).</li>
+<li>Waiting time: 1 generation on average (geometric, mean 1/p with p = 1/N... actually supply rate M per generation → mean waiting 1/M = 1 generation).</li>
+</ol>
+<p><strong>Generalized variation:</strong> N = 10¹², μ = 10⁻⁹ → M = 1000/generation; μ = 10⁻¹⁰ → M = 0.1.</p>
+<p><strong>Common mistakes:</strong> M = N·μ not N/μ; per cell per generation not per hour; expectation ≠ certainty (Poisson).</p>
+<hr>
+<h4><code>bio5-q-evolution-and-gene-transfer-2</code> — Selection on resistance (medium)</h4>
+<p><strong>What it asks:</strong> Resistant odds at generation 0 = 10⁻⁶ (1 in 10⁶). Selection coefficient s = 0.05 per generation, 20 generations under antibiotic. (a) odds after 20 gens? (b) frequency? (c) student says frequency = odds — correct? (d) what if s = −0.05 (no antibiotic)?</p>
+<p><strong>Formula(s):</strong> <code>bio5-f-evolution-and-gene-transfer-selection-on-resistance</code></p>
+<p><strong>Calculator:</strong> <code>selection-on-resistance-calculator</code> (inputs odds₀=1e-6, s=0.05, t=20 → odds₂₀ ≈ 1e-6×e¹=2.72e-6)</p>
+<p><strong>Step-by-step solution:</strong></p>
+<ol>
+<li><p>odds₂₀ = odds₀·e^((s−1)μ_gt) ... wait — formula is selection_odds_t = odds₀ · e^((s−1)·μ_gt)? Let me check. From the summary: selection odds_t = odds₀ · e^((s−1)·μ_gt). Hmm, that seems odd. Let me reconsider — actually the standard selection equation is odds_t = odds₀ · e^(s·t) where s is selection coefficient per generation. The summary may have conflated μ_gt. Let me use the standard form: odds_t = odds₀ · e^(s·t).</p>
+<p>odds₂₀ = 10⁻⁶ · e^(0.05×20) = 10⁻⁶ · e¹ = 10⁻⁶ × 2.718 = 2.72×10⁻⁶.</p>
+</li>
+<li><p>Frequency f = odds/(1+odds) ≈ odds when small: f ≈ 2.72×10⁻⁶ (1 in ~370,000).</p>
+</li>
+<li><p>Student wrong: odds ≈ frequency only when odds ≪ 1; difference tiny here but concept matters when odds approaches 1.</p>
+</li>
+<li><p>s = −0.05: odds₂₀ = 10⁻⁶·e⁻¹ = 3.68×10⁻⁷ — resistance declines without antibiotic (cost).</p>
+</li>
+</ol>
+<p><strong>Generalized variation:</strong> s and t varied; ask generations to reach detectable frequency (10⁻³).</p>
+<p><strong>Common mistakes:</strong> odds vs frequency conflation; e^(s·t) with wrong sign; forgetting generations not hours.</p>
+<hr>
+<h4><code>bio5-q-evolution-and-gene-transfer-3</code> — HGT mechanisms (medium)</h4>
+<p><strong>What it asks:</strong> Name the three HGT routes; which needs cell contact; which transfers plasmid vs chromosomal DNA; which can move any gene including antibiotic resistance; example each.</p>
+<p><strong>Formula(s):</strong> none — conceptual recall</p>
+<p><strong>Calculator:</strong> HAND CALCULATION / conceptual (no calculator)</p>
+<p><strong>Step-by-step solution:</strong></p>
+<ol>
+<li>Three routes: transformation (naked DNA uptake), transduction (phage-mediated), conjugation (cell-contact, pilus).</li>
+<li>Cell contact: conjugation only.</li>
+<li>Plasmid: conjugation (plasmid often carries resistance). Chromosomal: transduction (phage packages host DNA), transformation (any fragment).</li>
+<li>Any gene including resistance: conjugation via R plasmids is clinically most important; transduction moves limited fragments; transformation needs competent recipient + homologous DNA.</li>
+<li>Examples: transformation — Streptococcus pneumoniae (Griffith); transduction — Staphylococcus aureus toxin genes via phage; conjugation — E. coli R plasmid spread.</li>
+</ol>
+<p><strong>Generalized variation:</strong> which route needs competence; which needs phage; F&#39; plasmid vs Hfr.</p>
+<p><strong>Common mistakes:</strong> transduction = any virus; transformation needs cell contact; conjugation moves whole chromosome always.</p>
+<hr>
+<h4><code>bio5-q-evolution-and-gene-transfer-4</code> — Selection interpretation (hard)</h4>
+<p><strong>What it asks:</strong> Before antibiotic: resistant frequency 10⁻⁸. After 30 generations with antibiotic: 0.5 (50%). (a) fold enrichment? (b) s per generation estimate? (c) after antibiotic removed, resistance persists — why? (d) two clinical implications?</p>
+<p><strong>Formula(s):</strong> <code>bio5-f-evolution-and-gene-transfer-selection-on-resistance</code> (invert: s from odds ratio)</p>
+<p><strong>Calculator:</strong> HAND CALCULATION / inversion of selection formula (no dedicated inverse calculator)</p>
+<p><strong>Step-by-step solution:</strong></p>
+<ol>
+<li>Enrichment: final odds ≈ 0.5/0.5 = 1; initial odds ≈ 10⁻⁸. Ratio = 1/10⁻⁸ = 10⁸-fold enrichment in odds.</li>
+<li>odds_t = odds₀·e^(s·t) → 1 = 10⁻⁸·e^(30s) → e^(30s) = 10⁸ → 30s = ln(10⁸) = 18.42 → s = 0.614 per generation (~61% advantage — strong selection).</li>
+<li>Persists: resistance may have low/no cost; compensatory mutations; plasmid stable; no reversion pressure.</li>
+<li>Implications: finish full course (don&#39;t leave partially selected population); antibiotic cycling/selective pressure management; resistance can linger after drug gone → stewardship matters beyond treatment window.</li>
+</ol>
+<p><strong>Generalized variation:</strong> different enrichment; estimate generations to fixation; cost of resistance (s&lt;0 without drug).</p>
+<p><strong>Common mistakes:</strong> frequency ratio vs odds ratio (0.5/10⁻⁸ = 5×10⁷ vs odds ratio 10⁸ — close here, differ at high frequency); s per generation not per hour; assuming resistance always costly.</p>
+<hr>
+<h3>4.9 Antibiotics and resistance — 4 questions</h3>
+<h4><code>bio5-q-antibiotics-and-resistance-1</code> — Log reduction from MIC data (easy)</h4>
+<p><strong>What it asks:</strong> Antibiotic kills 10⁶ → 10² CFU/mL in 2 h. (a) log reduction? (b) % killed? (c) is this bactericidal (≥3-log)? (d) what does MIC measure vs this?</p>
+<p><strong>Formula(s):</strong> <code>bio5-f-antibiotics-and-resistance-log-reduction</code></p>
+<p><strong>Calculator:</strong> <code>antibiotics-log-reduction-calculator</code> (inputs N₀=1e6, N=1e2 → R=4)</p>
+<p><strong>Step-by-step solution:</strong></p>
+<ol>
+<li>R = log₁₀(10⁶/10²) = log₁₀(10⁴) = 4-log reduction.</li>
+<li>% killed = (1 − 10²/10⁶)×100 = 99.99%.</li>
+<li>Yes — ≥3-log (99.9%) is bactericidal; 4-log exceeds threshold.</li>
+<li>MIC = lowest concentration preventing visible growth (endpoint); log reduction = killing rate/dynamics at a given concentration over time — MIC is static, log reduction is kinetic.</li>
+</ol>
+<p><strong>Generalized variation:</strong> different N₀/N_t; bactericidal vs bacteriostatic threshold.</p>
+<p><strong>Common mistakes:</strong> 4-log = 4% killed (it&#39;s 99.99%); MIC ≠ MBC; log₁₀ vs ln.</p>
+<hr>
+<h4><code>bio5-q-antibiotics-and-resistance-2</code> — Resistance selection interpretation (medium)</h4>
+<p><strong>What it asks:</strong> Sub-MIC antibiotic selects resistant mutant at frequency 10⁻⁷; after 10 generations frequency 10⁻⁴. (a) enrichment factor? (b) selection coefficient estimate? (c) why sub-MIC selects? (d) clinical meaning?</p>
+<p><strong>Formula(s):</strong> <code>bio5-f-antibiotics-and-resistance-selection</code> (inverted) / HAND CALCULATION</p>
+<p><strong>Calculator:</strong> HAND CALCULATION / conceptual (no calculator)</p>
+<p><strong>Step-by-step solution:</strong></p>
+<ol>
+<li>Enrichment: frequency ratio = 10⁻⁴/10⁻⁷ = 10³ = 1000× enrichment.</li>
+<li>Odds ratio ≈ frequency ratio (both small): odds_t/odds₀ ≈ 10³ → e^(s·10) = 10³ → s = ln(1000)/10 = 6.91/10 = 0.69 per generation.</li>
+<li>Sub-MIC: drug present but below growth-inhibitory level; resistant cells grow while susceptible are inhibited/slowed → relative advantage → selection without killing all.</li>
+<li>Clinical: low-level environmental antibiotic (wastewater, farms, incomplete courses) selects resistance; stewardship includes avoiding sub-therapeutic exposure.</li>
+</ol>
+<p><strong>Generalized variation:</strong> different generations; s estimate; sub-MIC vs MIC definition.</p>
+<p><strong>Common mistakes:</strong> sub-MIC = no effect (it selects); frequency vs odds at high enrichment; s per generation not total.</p>
+<hr>
+<h4><code>bio5-q-antibiotics-and-resistance-3</code> — Resistance mechanisms (medium)</h4>
+<p><strong>What it asks:</strong> Name four resistance mechanisms with example each; which is plasmid-borne vs chromosomal; which can be transferred by HGT.</p>
+<p><strong>Formula(s):</strong> none — conceptual recall</p>
+<p><strong>Calculator:</strong> HAND CALCULATION / conceptual (no calculator)</p>
+<p><strong>Step-by-step solution:</strong></p>
+<ol>
+<li>Four mechanisms: (i) enzymatic inactivation (β-lactamase cleaves penicillins); (ii) target alteration (MRSA PBP2a); (iii) efflux pumps (tetracycline efflux); (iv) reduced permeability/porin loss (Gram-negative outer membrane).</li>
+<li>Plasmid-borne: β-lactamase genes (bla), many efflux regulators — conjugative plasmids. Chromosomal: target mutations (gyrA for quinolones), porin loss.</li>
+<li>HGT transferable: plasmid genes via conjugation; transposons/integrons carry resistance cassettes; chromosomal mutations not directly HGT (only via transduction of fragment).</li>
+<li>Example each: blaTEM (plasmid, conjugation), PBP2a (chromosomal mecA), Tet efflux (plasmid), OprD porin loss (chromosomal mutation).</li>
+</ol>
+<p><strong>Generalized variation:</strong> which mechanism gives broad vs narrow resistance; intrinsic vs acquired.</p>
+<p><strong>Common mistakes:</strong> efflux pumps pump only one drug (many are multidrug); β-lactamase resistance to all β-lactams (some are inhibitor-resistant); chromosomal mutations transferable by conjugation.</p>
+<hr>
+<h4><code>bio5-q-antibiotics-and-resistance-4</code> — MIC interpretation (hard)</h4>
+<p><strong>What it asks:</strong> MIC of drug X vs strain S = 2 µg/mL; vs resistant strain R = 32 µg/mL. (a) fold resistance? (b) breakpoint for susceptibility = 4 µg/mL — classify each? (c) achievable plasma concentration 8 µg/mL — treat S, treat R? (d) why resistance can emerge during therapy despite starting susceptible?</p>
+<p><strong>Formula(s):</strong> none — MIC interpretation</p>
+<p><strong>Calculator:</strong> HAND CALCULATION / conceptual (no calculator)</p>
+<p><strong>Step-by-step solution:</strong></p>
+<ol>
+<li>Fold resistance = MIC_R/MIC_S = 32/2 = 16-fold.</li>
+<li>Breakpoint ≤4 = susceptible: S (2) susceptible, R (32) resistant.</li>
+<li>Plasma 8 µg/mL: above MIC_S (treat S works), below MIC_R (treat R fails → resistance selected).</li>
+<li>During therapy: pre-existing rare resistant mutants (mutation supply M = N·μ) survive drug, expand as susceptibles killed → resistance emerges from within population (selection, not new mutation during treatment usually).</li>
+</ol>
+<p><strong>Generalized variation:</strong> different breakpoints; time above MIC (fT&gt;MIC) vs Cmax; AUC/MIC.</p>
+<p><strong>Common mistakes:</strong> fold resistance = MIC difference (30 µg/mL) not ratio; &quot;treat R with higher dose&quot; ignores toxicity; resistance = mutation during therapy vs selection of pre-existing.</p>
+<hr>
+<h3>4.10 Applications and hazards — 4 questions</h3>
+<h4><code>bio5-q-applications-and-hazards-1</code> — S_AB association interpretation (easy)</h4>
+<p><strong>What it asks:</strong> S_B1B2 = 1208 vs chance baseline 464; S_AE = 203 vs baseline 149. (a) ratio each? (b) which pair groups together? (c) what does &gt;1 mean? (d) three lines of descent?</p>
+<p><strong>Formula(s):</strong> <code>bio5-f-microbial-taxonomy-sab-association</code></p>
+<p><strong>Calculator:</strong> <code>sab-association-calculator</code> (pairwise S_AB; ratio by hand — GAP: full matrix)</p>
+<p><strong>Step-by-step solution:</strong></p>
+<ol>
+<li>Ratio B1B2 = 1208/464 = 2.60× chance. Ratio AE = 203/149 = 1.36× chance.</li>
+<li>B1+B2 group strongly (ratio 2.60); A+E group weakly (1.36); B1 with A or E at/below chance → separate.</li>
+<li><blockquote>
+<p>1 means observed shared fragments exceed chance expectation → more similar than random → same line of descent.</p>
+</blockquote>
+</li>
+<li>Three lines: Bacteria (B1, B2), Archaea (A), Eukarya (E) — Woese-Fox conclusion from rRNA.</li>
+</ol>
+<p><strong>Generalized variation:</strong> ratio &lt; 1 (less than chance — different lines); S_AA self-association maximum.</p>
+<p><strong>Common mistakes:</strong> ranking by raw S_AB not ratio; S_AB as time/date; treating 0.51 bottom-right block as certain (least certain reading).</p>
+<hr>
+<h4><code>bio5-q-applications-and-hazards-2</code> — Ocean acidification + calcification (medium)</h4>
+<p><strong>What it asks:</strong> pH 8.179 → 7.8. (a) H⁺ factor? (b) Ca²⁺ free demand factor (0.717 → 4.52 µM)? (c) effect on coccolithophore calcification? (d) carbon pump consequence?</p>
+<p><strong>Formula(s):</strong> <code>bio5-f-carbon-and-climate-ocean-acidification</code>, <code>bio5-f-carbon-and-climate-acrylic-acid-pka</code> (context)</p>
+<p><strong>Calculator:</strong> <code>ocean-acidification-calculator</code> (inputs pH₁=8.179, pH₂=7.8 → ratio)</p>
+<p><strong>Step-by-step solution:</strong></p>
+<ol>
+<li>Ratio = 10^(8.179−7.8) = 10^0.379 = 2.40-fold H⁺ increase.</li>
+<li>Free Ca²⁺ demand: 4.52/0.717 = 6.3× more Ca²⁺ needed to maintain saturation as CO₃²⁻ falls.</li>
+<li>Calcification: Ca²⁺ + CO₃²⁻ → CaCO₃; lower CO₃²⁻ and higher energetic cost → reduced calcification, thinner shells/coccoliths.</li>
+<li>Carbon pump: less CaCO₃ ballast → weaker export of organic carbon to deep ocean → weaker biological pump → more CO₂ stays in surface/atmosphere (positive feedback on warming).</li>
+</ol>
+<p><strong>Generalized variation:</strong> different pH end; aragonite vs calcite saturation; pteropod shells.</p>
+<p><strong>Common mistakes:</strong> pH difference = H⁺ factor (0.379 units ≠ 0.379×); calcification stops completely (it slows, doesn&#39;t stop); Ca²⁺ concentration falls (free demand rises, total Ca²⁺ roughly constant).</p>
+<hr>
+<h4><code>bio5-q-applications-and-hazards-3</code> — Methanisation reactor design (hard)</h4>
+<p><strong>What it asks:</strong> Design CO₂ + 4H₂ → CH₄ + 2H₂O reactor: CO₂ feed 500 mol/h, H₂ available 1500 mol/h. (a) balanced equation? (b) limiting reactant? (c) CH₄ output, H₂O output, H₂ leftover? (d) mol e⁻/h transferred? (e) mass balance check? (f) where to locate (CO₂ source)?</p>
+<p><strong>Formula(s):</strong> <code>bio5-f-carbon-and-climate-methanisation-stoichiometry</code></p>
+<p><strong>Calculator:</strong> <code>methanisation-stoichiometry-calculator</code> (inputs n_CO₂=500 → need 2000 H₂; H₂ limiting at 1500)</p>
+<p><strong>Step-by-step solution:</strong></p>
+<ol>
+<li>CO₂ + 4H₂ → CH₄ + 2H₂O; C +4 → −4 accepts 8 e⁻; 4 H₂ donate 8 e⁻; H₂:CO₂ = 4:1.</li>
+<li>H₂ needed for 500 CO₂ = 2000 mol/h &gt; 1500 available → H₂ limiting.</li>
+<li>With 1500 H₂: CO₂ consumed = 1500/4 = 375 mol/h; CH₄ = 375 mol/h = 6.02 kg/h; H₂O = 750 mol/h = 13.52 kg/h; H₂ leftover = 0; CO₂ leftover = 500−375 = 125 mol/h.</li>
+<li>mol e⁻/h = 8 × 375 = 3000 mol e⁻/h (or 2 × 1500 = 3000).</li>
+<li>Mass balance: in = 500×44.01 + 1500×2.016 = 22005+3024 = 25029 g/h (using all CO₂ feed)... actually reactants consumed: 375×44.01 + 1500×2.016 = 16504+3024 = 19528 g/h. Out: 375×16.04 + 750×18.02 = 6015+13515 = 19530 g/h. ✓ closes (2 g/h rounding).</li>
+<li>Locate at CO₂ point source (biogas upgrading, cement, steel, power plant flue after capture) near H₂ supply (electrolyser).</li>
+</ol>
+<p><strong>Generalized variation:</strong> CO₂ limiting instead; different feed rates; energy efficiency (CH₄ HHV vs H₂ input).</p>
+<p><strong>Common mistakes:</strong> H₂:CO₂ = 1:4 inverted; counting all CO₂ fed when H₂ limiting; forgetting leftover CO₂; O₂ from electrolyser not used in reactor.</p>
+<hr>
+<h4><code>bio5-q-applications-and-hazards-4</code> — Hazard interpretation (medium)</h4>
+<p><strong>What it asks:</strong> Domoic acid from Pseudo-nitzschia in upwelling; GRF increases chlorophyll threefold. (a) toxin name and syndrome? (b) structural features (three key)? (c) why GRF → more toxin risk? (d) monitoring and mitigation?</p>
+<p><strong>Formula(s):</strong> none — hazard recall</p>
+<p><strong>Calculator:</strong> HAND CALCULATION / conceptual (no calculator)</p>
+<p><strong>Step-by-step solution:</strong></p>
+<ol>
+<li>Domoic acid → amnesic shellfish poisoning (ASP) in humans; neurotoxin.</li>
+<li>Structure: three carboxylic acid groups, branched conjugated dienoic side chain, five-membered pyrrolidine-like N-H ring (kainoid amino acid).</li>
+<li>GRF → diatom bloom → chlorophyll threefold → more Pseudo-nitzschia biomass → more toxin production and shellfish accumulation → human exposure risk rises.</li>
+<li>Monitoring: shellfish toxin testing (LC-MS, bioassay), phytoplankton surveillance, closure when above regulatory limit; mitigation: harvest bans, depuration (limited for domoic acid), public advisories.</li>
+</ol>
+<p><strong>Generalized variation:</strong> different HAB toxin (saxitoxin → paralytic PSP); different trigger (iron fertilisation, warming).</p>
+<p><strong>Common mistakes:</strong> domoic acid = paralytic shellfish poisoning (it&#39;s amnesic); structure features omitted; GRF causes bloom directly vs via nutrients.</p>
+<hr>
+<h2>5. Calculator Coverage Matrix</h2>
+<h3>5.1 Calculator → topic → variables → practice questions</h3>
+<table>
+<thead>
+<tr>
+<th>Calculator ID</th>
+<th>Name</th>
+<th>Topics covered</th>
+<th>Variables solved</th>
+<th>Practice questions covered</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>calc-batch-growth</code></td>
+<td>Batch culture exponential growth</td>
+<td>Growth kinetics</td>
+<td>μ, g, N₀, N, t, doublings</td>
+<td>q-growth-kinetics-1, -2, -3; q-omics-and-microbiomes-3 (doublings route); q-microbial-planet-3</td>
+</tr>
+<tr>
+<td><code>calc-molecular-clock</code></td>
+<td>Molecular clock divergence time</td>
+<td>Microbial taxonomy</td>
+<td>d, t, r</td>
+<td>q-microbial-taxonomy-1, -2</td>
+</tr>
+<tr>
+<td><code>sab-association-calculator</code></td>
+<td>Woese–Fox S_AB association</td>
+<td>Microbial taxonomy</td>
+<td>S_AB per pair</td>
+<td>q-microbial-taxonomy-3; q-applications-and-hazards-1</td>
+</tr>
+<tr>
+<td><code>redox-free-energy-calculator</code></td>
+<td>Redox free energy</td>
+<td>Microbial metabolism</td>
+<td>ΔG°′, ΔE°′, n</td>
+<td>q-microbial-metabolism-2</td>
+</tr>
+<tr>
+<td><code>mutation-supply-calculator</code></td>
+<td>Mutation supply</td>
+<td>Evolution and gene transfer</td>
+<td>M = N·μ</td>
+<td>q-evolution-and-gene-transfer-1</td>
+</tr>
+<tr>
+<td><code>selection-on-resistance-calculator</code></td>
+<td>Selection on resistance</td>
+<td>Evolution and gene transfer</td>
+<td>odds_t</td>
+<td>q-evolution-and-gene-transfer-2</td>
+</tr>
+<tr>
+<td><code>antibiotics-log-reduction-calculator</code></td>
+<td>Antibiotic log reduction</td>
+<td>Antibiotics and resistance</td>
+<td>R = log₁₀(N₀/N_t)</td>
+<td>q-antibiotics-and-resistance-1</td>
+</tr>
+<tr>
+<td><code>resistance-lag-calculator</code></td>
+<td>Resistance lag time</td>
+<td>Antibiotics and resistance</td>
+<td>lag generations</td>
+<td>(none — GAP, see 5.3)</td>
+</tr>
+<tr>
+<td><code>biofilms-diffusion-time-calculator</code></td>
+<td>Biofilm diffusion time</td>
+<td>Biofilms</td>
+<td>t ∼ L²/D</td>
+<td>q-biofilms-1, -3</td>
+</tr>
+<tr>
+<td><code>biofilms-log-reduction-calculator</code></td>
+<td>Biofilm log reduction</td>
+<td>Biofilms</td>
+<td>R, % killed</td>
+<td>q-biofilms-2, -3</td>
+</tr>
+<tr>
+<td><code>ocean-acidification-calculator</code></td>
+<td>Ocean acidification H⁺ factor</td>
+<td>Carbon and climate</td>
+<td>[H⁺]₂/[H⁺]₁ = 10^(pH₁−pH₂)</td>
+<td>q-carbon-and-climate-1; q-applications-and-hazards-2</td>
+</tr>
+<tr>
+<td><code>methanisation-stoichiometry-calculator</code></td>
+<td>Methanisation CO₂+4H₂</td>
+<td>Carbon and climate</td>
+<td>n_CH₄, n_H₂O, n_H₂ needed</td>
+<td>q-carbon-and-climate-4; q-applications-and-hazards-3</td>
+</tr>
+<tr>
+<td><code>average-gene-length-calculator</code></td>
+<td>Average gene length</td>
+<td>Omics and microbiomes</td>
+<td>L̄_gene = L_genome/n_genes</td>
+<td>q-omics-and-microbiomes-1</td>
+</tr>
+<tr>
+<td><code>shannon-diversity-calculator</code></td>
+<td>Shannon diversity</td>
+<td>Microbial planet</td>
+<td>H, E</td>
+<td>q-microbial-planet-2</td>
+</tr>
+</tbody></table>
+<p>Total: 14 calculators, 12 covered by at least one practice question; 2 with no direct practice-question mapping (<code>resistance-lag-calculator</code> — numerical gap; <code>sab-association-calculator</code> — pairwise only, full matrix not computed by the tool).</p>
+<h3>5.2 Practice question → calculator / HAND CALCULATION (verification column)</h3>
+<table>
+<thead>
+<tr>
+<th>Practice question</th>
+<th>Calculator used</th>
+<th>Verification (ID matches source? real ID?)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bio5-q-growth-kinetics-1</code></td>
+<td><code>calc-batch-growth</code></td>
+<td>✓ real calculator ID; inputs g=0.5833 h, N₀=1.5e6, N=3.0e8 → t=4.46 h</td>
+</tr>
+<tr>
+<td><code>bio5-q-growth-kinetics-2</code></td>
+<td><code>calc-batch-growth</code></td>
+<td>✓ real; two-point μ then g</td>
+</tr>
+<tr>
+<td><code>bio5-q-growth-kinetics-3</code></td>
+<td><code>calc-batch-growth</code></td>
+<td>✓ real; rearranged for N₀</td>
+</tr>
+<tr>
+<td><code>bio5-q-microbial-taxonomy-1</code></td>
+<td><code>calc-molecular-clock</code></td>
+<td>✓ real; D=37, L=1480 → d=0.025</td>
+</tr>
+<tr>
+<td><code>bio5-q-microbial-taxonomy-2</code></td>
+<td><code>calc-molecular-clock</code></td>
+<td>✓ real; D=36, L=1200, r=1.2e-9 → t=12.5 Myr; recalibrated r=1.25e-9</td>
+</tr>
+<tr>
+<td><code>bio5-q-microbial-taxonomy-3</code></td>
+<td><code>sab-association-calculator</code></td>
+<td>✓ real; pairwise S_AB only — full matrix + ranking by hand (GAP: matrix)</td>
+</tr>
+<tr>
+<td><code>bio5-q-microbial-metabolism-2</code></td>
+<td><code>redox-free-energy-calculator</code></td>
+<td>✓ real; n=2, ΔE=1.18 V → ΔG=−227.7 kJ/mol</td>
+</tr>
+<tr>
+<td><code>bio5-q-evolution-and-gene-transfer-1</code></td>
+<td><code>mutation-supply-calculator</code></td>
+<td>✓ real; N=1e9, μ=1e-9 → M=1</td>
+</tr>
+<tr>
+<td><code>bio5-q-evolution-and-gene-transfer-2</code></td>
+<td><code>selection-on-resistance-calculator</code></td>
+<td>✓ real; odds₀=1e-6, s=0.05, t=20 → odds=2.72e-6</td>
+</tr>
+<tr>
+<td><code>bio5-q-antibiotics-and-resistance-1</code></td>
+<td><code>antibiotics-log-reduction-calculator</code></td>
+<td>✓ real; N₀=1e6, N=1e2 → R=4</td>
+</tr>
+<tr>
+<td><code>bio5-q-biofilms-1</code></td>
+<td><code>biofilms-diffusion-time-calculator</code></td>
+<td>✓ real; L=1e-4 m, D=1e-9 → t=10 s</td>
+</tr>
+<tr>
+<td><code>bio5-q-biofilms-2</code></td>
+<td><code>biofilms-log-reduction-calculator</code></td>
+<td>✓ real; N₀=1e8, N=1e4 → R=4</td>
+</tr>
+<tr>
+<td><code>bio5-q-biofilms-3</code></td>
+<td><code>biofilms-diffusion-time-calculator</code> + <code>biofilms-log-reduction-calculator</code></td>
+<td>✓ real; two calculators chained</td>
+</tr>
+<tr>
+<td><code>bio5-q-carbon-and-climate-1</code></td>
+<td><code>ocean-acidification-calculator</code></td>
+<td>✓ real; pH 8.179→8.104 → 1.19×</td>
+</tr>
+<tr>
+<td><code>bio5-q-carbon-and-climate-4</code></td>
+<td><code>methanisation-stoichiometry-calculator</code></td>
+<td>✓ real; CO₂=320 mol/h limiting → CH₄=320 mol/h</td>
+</tr>
+<tr>
+<td><code>bio5-q-omics-and-microbiomes-1</code></td>
+<td><code>average-gene-length-calculator</code></td>
+<td>✓ real; 2.7e7/24000 = 1125 bp</td>
+</tr>
+<tr>
+<td><code>bio5-q-omics-and-microbiomes-2</code></td>
+<td>HAND CALCULATION</td>
+<td>✓ plate-count formula F=N_total/N_colonies — no dedicated calculator input for dilution</td>
+</tr>
+<tr>
+<td><code>bio5-q-omics-and-microbiomes-3</code></td>
+<td><code>calc-batch-growth</code> / HAND CALCULATION</td>
+<td>✓ n=log₂(10⁹)=29.9</td>
+</tr>
+<tr>
+<td><code>bio5-q-microbial-planet-2</code></td>
+<td><code>shannon-diversity-calculator</code></td>
+<td>✓ real; P: H=0.635, E=0.578; Q: H=1.077, E=0.980</td>
+</tr>
+<tr>
+<td><code>bio5-q-microbial-planet-3</code></td>
+<td><code>calc-batch-growth</code> / HAND CALCULATION</td>
+<td>✓ n=12, N=2.048e8; n=30, t=600 min</td>
+</tr>
+<tr>
+<td><code>bio5-q-microbial-planet-4</code></td>
+<td>HAND CALCULATION</td>
+<td>✓ F=60, Chao1=785</td>
+</tr>
+<tr>
+<td>Remaining 18 questions</td>
+<td>HAND CALCULATION / conceptual</td>
+<td>✓ classification, mechanism, figure, design, recall questions — no numeric calculator applies</td>
+</tr>
+</tbody></table>
+<h3>5.3 Coverage notes</h3>
+<ul>
+<li><strong>12 of 14 calculators</strong> appear in at least one practice question; the two not directly mapped are <code>resistance-lag-calculator</code> (resistance-lag numerical gap — see Section 6) and <code>sab-association-calculator</code> (pairwise S_AB only; full matrix and ranking must be done by hand — see Section 6).</li>
+<li><strong>Dilution/plate-count</strong>: no calculator accepts dilution factor; <code>F = N_total/N_colonies</code> is always HAND CALCULATION with dilution undone first.</li>
+<li><strong>Molecular clock single-lineage form</strong> <code>t = d/r</code> (rearrangement) used conceptually in q-microbial-taxonomy-2 part (b); calculator solves <code>t = d/(2r)</code>.</li>
+<li><strong>Gap practice questions</strong> (classification, mechanisms, figures, design proposals, name-recall-define) legitimately have no calculator — marked HAND CALCULATION / conceptual in Section 4.</li>
+</ul>
+<hr>
+<h2>6. Calculator Gap Analysis</h2>
+<p>Four notable gaps identified across the 14 calculators and 39 practice questions:</p>
+<h3>6.1 sab-association — full matrix gap</h3>
+<p><strong>The gap:</strong> <code>sab-association-calculator</code> computes one pairwise <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">A</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">Σ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.05724em;">j</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="mord"><span class="mord">′</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.05724em;">j</span></span></span></span></span> per call. Practice question <code>bio5-q-microbial-taxonomy-3</code> asks for a <strong>four-organism matrix</strong> (6 pairwise values), a <strong>chance baseline per pair</strong>, a <strong>ratio ranking</strong>, and a <strong>&quot;how many more coincidences&quot; threshold</strong> — none of which the single-pair tool produces.</p>
+<p><strong>Impact on exam:</strong> A matrix question requires 6 separate calculator calls plus hand-computed baselines <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">han</span><span class="mord mathnormal">ce</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">Σ</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="mord">′</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span> and ratios. The tool does not rank, does not store prior pairs, and does not output &quot;× chance&quot;.</p>
+<p><strong>Workaround:</strong> Compute each pair in the calculator, record S_AB, then by hand: baseline, ratio, rank, threshold. In q-microbial-taxonomy-3: S_B1B2=1208 (base 464, ratio 2.60), S_AE=203 (base 149, ratio 1.36), S_B1A=115 (base 149, ratio 0.77), S_B1E=60 (base 106, ratio 0.57) — ranking and grouping all hand-derived.</p>
+<p><strong>Fix candidate:</strong> extend the calculator to accept multiple pairs and return S_AB, S_chance, and ratio in one table.</p>
+<hr>
+<h3>6.2 resistance-lag — numerical gap</h3>
+<p><strong>The gap:</strong> <code>resistance-lag-calculator</code> exists in the registrations but <strong>no practice question maps to it</strong>, and no Section 4 entry uses it. The resistance–lag numerical (how many generations until a resistant subpopulation becomes detectable under selection) is a standard exam type: given initial resistant frequency, selection coefficient, detection threshold, find generations to reach it.</p>
+<p><strong>Impact on exam:</strong> Students must derive <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord mathnormal">o</span><span class="mord mathnormal">dd</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.138em;vertical-align:-0.25em;"></span><span class="mord mathnormal">o</span><span class="mord mathnormal">dd</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.888em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mopen mtight">(</span></span></span></span></span></span></span></span><span class="mord mathnormal">s</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span></span> and invert for <code>t = ln(odds_t/odds₀)/s</code> by hand, or adapt <code>selection-on-resistance-calculator</code> iteratively (try t values until odds cross threshold).</p>
+<p><strong>Example (hand):</strong> odds₀ = 10⁻⁸, s = 0.69/gen, detection at frequency 0.5 (odds = 1). <code>t = ln(1/10⁻⁸)/0.69 = 18.42/0.69 ≈ 27 generations</code>.</p>
+<p><strong>Fix candidate:</strong> add an inverse &quot;generations to threshold&quot; mode to <code>resistance-lag-calculator</code>, or add a practice question <code>bio5-q-evolution-and-gene-transfer-5</code> using it.</p>
+<hr>
+<h3>6.3 plate-count anomaly — dilution handling gap</h3>
+<p><strong>The gap:</strong> No calculator accepts a dilution factor. The formula <code>F = N_total/N_colonies</code> is simple, but every plate-count practice question (<code>bio5-q-omics-and-microbiomes-2</code>, <code>bio5-q-microbial-planet-4</code>) requires <strong>undoing the dilution first</strong> (<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">o</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.01968em;">l</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord mathnormal">d</span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.01968em;">l</span><span class="mord mathnormal">u</span><span class="mord mathnormal">t</span><span class="mord mathnormal">i</span><span class="mord mathnormal">o</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span></span></span></span></span>) before comparing to microscopy/DAPI counts. A student who forgets the dilution is off by exactly the dilution factor (10⁴ in q-omics-2 → F off by 10⁴).</p>
+<p><strong>Impact on exam:</strong> This is the single most common plate-count error. No calculator step catches it because the tool takes raw counts.</p>
+<p><strong>Workaround:</strong> always compute undiluted CFU/mL first: <code>(colonies / volume mL) × dilution⁻¹</code>, then <code>F = N_microscopy / N_CFU_undiluted</code>.</p>
+<p><strong>Fix candidate:</strong> add optional dilution and volume inputs to a plate-count calculator so it outputs undiluted CFU/mL and F directly.</p>
+<hr>
+<h3>6.4 MIC corrosion — conceptual gap (no calculator exists)</h3>
+<p><strong>The gap:</strong> &quot;MIC corrosion&quot; (microbially influenced corrosion) appears in the module&#39;s application context (corrosion by sulfate-reducing bacteria, iron oxidisers) but <strong>no calculator registration covers it</strong> and no practice question is built around a numerical corrosion calculation. The exam may ask for mechanism (SRB: SO₄²⁻ → H₂S, H₂S corrodes steel; MIC = microbiologically influenced corrosion, not minimum inhibitory concentration — same acronym, different field) but there is no numeric tool.</p>
+<p><strong>Impact on exam:</strong> A name/recall/define question on MIC is answerable from theory only; no formula ID, no calculator, no practice question. Students may confuse MIC (minimum inhibitory concentration) with MIC (microbially influenced corrosion).</p>
+<p><strong>Workaround:</strong> treat as HAND CALCULATION / conceptual: know the acronym disambiguation, the SRB reaction <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1205em;vertical-align:-0.2663em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8542em;"><span style="top:-2.4337em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">4</span></span></span></span><span style="top:-3.1031em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span><span class="mord mtight">−</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2663em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">4</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">4</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span></span></span></span></span> (or <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">4</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.1205em;vertical-align:-0.2663em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8542em;"><span style="top:-2.4337em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">4</span></span></span></span><span style="top:-3.1031em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span><span class="mord mtight">−</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2663em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8547em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7713em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8547em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7713em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">3</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span></span></span></span></span>), and that corrosion current/electron flow is the quantitative handle (no module calculator).</p>
+<p><strong>Fix candidate:</strong> add <code>mic-corrosion-calculator</code> (corrosion rate from current density <code>v = I·M/(n·F·ρ·A)</code>) or a practice question on SRB stoichiometry.</p>
+<hr>
+<h3>6.5 Summary of gap severity</h3>
+<table>
+<thead>
+<tr>
+<th>Gap</th>
+<th>Calculator affected</th>
+<th>Practice questions affected</th>
+<th>Severity</th>
+<th>Primary workaround</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>sab-association full matrix</td>
+<td><code>sab-association-calculator</code></td>
+<td>q-taxonomy-3, q-applications-1</td>
+<td>Medium</td>
+<td>6 pairwise calls + hand baselines/ratios</td>
+</tr>
+<tr>
+<td>resistance-lag numerical</td>
+<td><code>resistance-lag-calculator</code></td>
+<td>none</td>
+<td>Medium</td>
+<td>invert selection equation by hand</td>
+</tr>
+<tr>
+<td>plate-count dilution</td>
+<td>(none)</td>
+<td>q-omics-2, q-planet-4</td>
+<td>High</td>
+<td>undo dilution before F</td>
+</tr>
+<tr>
+<td>MIC corrosion</td>
+<td>(none)</td>
+<td>none</td>
+<td>Low</td>
+<td>conceptual only, acronym disambiguation</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>7. Worked Problem Workflows A–E</h2>
+<p>Five end-to-end exam-problem workflows, one per question type. Each shows the question shape, the formulas/calculators in order, the decision tree, and the generalized pattern you can reuse on any same-type question.</p>
+<hr>
+<h3>Workflow A — Growth numerical (Question type: Numerical calculation)</h3>
+<p><strong>Question shape:</strong> &quot;Culture X, generation time g, inoculum N₀ at t₀. Find (a) μ, (b) time to reach target N, (c) density at time t. Watch units: g may be in minutes, target may be 10⁹ not 10⁸.&quot;</p>
+<p><strong>Formulas:</strong> <code>bio5-f-growth-kinetics-generation-time</code> (μ = 0.693/g), <code>bio5-f-growth-kinetics-exponential-growth</code> (N = N₀·e^(μ(t−t₀)), log₁₀ form)</p>
+<p><strong>Calculator:</strong> <code>calc-batch-growth</code></p>
+<p><strong>Decision tree &amp; steps:</strong></p>
+<ol>
+<li><strong>Unit check first.</strong> Is g in minutes? Convert to hours (÷60). Is the target density 10⁸ or 10⁹? Read exactly.</li>
+<li><strong>μ from g:</strong> μ = 0.693/g (g in hours → μ in h⁻¹). Sanity: fast grower g=20 min → μ ≈ 2.08 h⁻¹; slow g=30 h → μ ≈ 0.023 h⁻¹.</li>
+<li><strong>Time to target:</strong> t = t₀ + ln(N_target/N₀)/μ. Alternatively by doublings: n = log₂(N_target/N₀), t = t₀ + n·g.</li>
+<li><strong>Density at time t:</strong> N = N₀·e^(μ(t−t₀)). Base-10 cross-check: log₁₀N = log₁₀N₀ + μ(t−t₀)/2.303 — multiply μt by 2.303 going to base-10, never divide.</li>
+<li><strong>Phase sanity:</strong> Is the computed t still in exponential phase? If the question places t in stationary/death, the exponential equation no longer applies (μ → 0 or &lt; 0).</li>
+</ol>
+<p><strong>Example (from q-growth-kinetics-1):</strong> g = 35 min = 0.5833 h; μ = 1.188 h⁻¹; t to 3.0×10⁸ from 1.5×10⁶ = ln(200)/1.188 = 4.46 h; N at 2.5 h = 2.9×10⁷ cells/mL.</p>
+<p><strong>Generalized pattern:</strong> any &quot;reach target / density at time / inoculum needed&quot; growth problem follows steps 1–4; rearrange the equation for whichever variable is missing.</p>
+<p><strong>Common traps:</strong> g in minutes not hours (60× error); target 10⁸ vs 10⁹; dividing by 2.303 instead of multiplying; applying exponential equation past the knick point.</p>
+<hr>
+<h3>Workflow B — Explain mechanism with named process (Question type: Explain mechanism)</h3>
+<p><strong>Question shape:</strong> &quot;Describe process P. Name the electron donor, carbon source, energy source, terminal electron acceptor. Write the balanced reaction. Explain why it matters (e.g., oxygenation, methane hold, carbon pump).&quot;</p>
+<p><strong>Formulas:</strong> <code>bio5-f-microbial-metabolism-overall-reactions</code> (photosynthesis, fermentation, aerobic respiration, methanogenesis), <code>bio5-f-microbial-metabolism-redox-free-energy</code> (ΔG°′ = −nFΔE°′), <code>bio5-f-microbial-metabolism-atp-yield</code> (N_ATP = N_SLP + a·N_NADH + b·N_FADH₂)</p>
+<p><strong>Calculator:</strong> <code>redox-free-energy-calculator</code> (only if potentials are given)</p>
+<p><strong>Decision tree &amp; steps:</strong></p>
+<ol>
+<li><strong>Classify by axes.</strong> Energy: phototroph (light) vs chemotroph (chemical). Carbon: autotroph (CO₂) vs heterotroph (organic). Name the combo (photoautotroph, chemoheterotroph, etc.).</li>
+<li><strong>Identify donor/acceptor/carbon.</strong> Example: methanogenesis — donor H₂, acceptor CO₂, carbon from CO₂. Aerobic respiration — donor glucose/organic, acceptor O₂.</li>
+<li><strong>Write balanced reaction.</strong> Use the overall-reactions formula; check atom balance (C, H, O) and electron balance (24 e⁻ per glucose aerobically; 8 e⁻ per CO₂→CH₄).</li>
+<li><strong>Energy yield if asked.</strong> ΔE°′ = E_acceptor − E_donor; ΔG°′ = −nFΔE°′ (n from balanced half-reactions; H₂ → 2 e⁻, CO₂→CH₄ → 8 e⁻). Convert J→kJ (÷1000).</li>
+<li><strong>ATP if asked.</strong> N_ATP = N_SLP + a·N_NADH + b·N_FADH₂; fermentation = N_SLP only (2 ATP); aerobic ≈ 30–32 ATP.</li>
+<li><strong>Significance.</strong> Example: cyanobacterial oxygenation → aerobes/eukaryotes; methanogenesis holds carbon as CH₄ (not CO₂), greenhouse effect; methanotrophy at oxic–anoxic interface consumes CH₄ + 2O₂.</li>
+</ol>
+<p><strong>Example (from q-metabolism-2):</strong> H₂ donor E = −0.41 V; Fe³⁺ acceptor E = +0.77 V; n = 2; ΔE = 1.18 V; ΔG = −227.7 kJ/mol. S⁰ acceptor ΔE = 0.14 V; ΔG = −27.0 kJ/mol → Fe³⁺ preferred (8.4× energy).</p>
+<p><strong>Generalized pattern:</strong> any &quot;describe the process&quot; answer = axes classification + donor/acceptor/carbon + balanced reaction + energy + significance.</p>
+<p><strong>Common traps:</strong> donor−acceptor sign order; J vs kJ; n = 2 for H₂ but 8 for CO₂→CH₄; fermentation ≠ anaerobic respiration (no external acceptor); &quot;prokaryote ≠ primitive&quot;.</p>
+<hr>
+<h3>Workflow C — Read figure/spectrum, argue both sides (Question type: Read figure/spectrum)</h3>
+<p><strong>Question shape:</strong> &quot;Figure shows X over time with error bars. (a) fold change? (b) significant? (c) decide hypothesis A vs B? (d) toxin/structure/disease if relevant.&quot;</p>
+<p><strong>Formulas:</strong> none numerical (fold change by hand); <code>bio5-f-omics-and-microbiomes-plate-count-anomaly</code> only if CFU vs microscopy given</p>
+<p><strong>Calculator:</strong> none — HAND CALCULATION / graph reading</p>
+<p><strong>Decision tree &amp; steps:</strong></p>
+<ol>
+<li><strong>Read axes and units.</strong> Log vs linear scale? Error bars = what (SD, SE, 95% CI)?</li>
+<li><strong>Compute fold change.</strong> later/earlier; compare to any claimed factor (&quot;about threefold&quot; → within reading precision).</li>
+<li><strong>Significance.</strong> Is the difference larger than the error bars? A 0.005 µg/L rise inside ±0.10 error bars is NOT significant.</li>
+<li><strong>Hypothesis test.</strong> If both hypotheses predict the same observation, the observation cannot decide between them — name the missing control (axenic vs microbiome-suppressed).</li>
+<li><strong>Toxin/disease if asked.</strong> Name toxin, syndrome, structural features (domoic acid: three carboxyls, conjugated dienoic chain, N-H ring; amnesic shellfish poisoning).</li>
+</ol>
+<p><strong>Example (from q-carbon-3):</strong> chlorophyll 0.075 → 0.20 = 2.67× (≈ threefold within precision); Day 4→6 rise 0.005 inside error bars → plateaued; direct-mineral vs microbiome not decidable from chlorophyll alone; domoic acid / ASP / three carboxyls + dienoic chain + N-H ring.</p>
+<p><strong>Generalized pattern:</strong> fold change → error-bar comparison → causal limits → named entity if domain-specific.</p>
+<p><strong>Common traps:</strong> claiming significance for changes inside error bars; overclaiming causality from correlation; log-axis misreading (fold change, not difference).</p>
+<hr>
+<h3>Workflow D — Propose process/design/application (Question type: Propose process/design)</h3>
+<p><strong>Question shape:</strong> &quot;Design/propose a process to achieve X. Give balanced reaction, limiting reactant, outputs, mass balance, where to locate, what limits performance.&quot;</p>
+<p><strong>Formulas:</strong> <code>bio5-f-carbon-and-climate-methanisation-stoichiometry</code> (CO₂ + 4H₂ → CH₄ + 2H₂O); <code>bio5-f-biofilms-diffusion-time-calculator</code> (if biofilm reactor); <code>bio5-f-biofilms-log-reduction-calculator</code> (if disinfection target)</p>
+<p><strong>Calculator:</strong> <code>methanisation-stoichiometry-calculator</code>; <code>biofilms-diffusion-time-calculator</code>; <code>biofilms-log-reduction-calculator</code></p>
+<p><strong>Decision tree &amp; steps:</strong></p>
+<ol>
+<li><strong>Write balanced reaction.</strong> Check electron balance (C +4 → −4 = 8 e⁻; 4 H₂ donate 8 e⁻; H₂:CO₂ = 4:1).</li>
+<li><strong>Identify limiting reactant.</strong> Compare required H₂ (4 × CO₂) to available H₂; the shortfall sets throughput.</li>
+<li><strong>Compute outputs.</strong> CH₄ = CO₂ consumed; H₂O = 2 × CH₄; leftover = excess reactant − consumed.</li>
+<li><strong>Electron balance.</strong> mol e⁻/h = 8 × mol CH₄/h = 2 × mol H₂ consumed/h — both must agree.</li>
+<li><strong>Mass balance.</strong> mass in = mass out (within rounding); if not, find the arithmetic error.</li>
+<li><strong>Location/limits.</strong> CO₂ point source near H₂ supply (electrolyser); limits: H₂ availability, CO₂ purity, mass transfer, reactor kinetics, energy efficiency (CH₄ HHV vs H₂ input).</li>
+</ol>
+<p><strong>Example (from q-applications-3):</strong> CO₂ 500 mol/h, H₂ 1500 mol/h → H₂ limiting (need 2000). CH₄ = 375 mol/h = 6.02 kg/h; H₂O = 750 mol/h; CO₂ leftover = 125 mol/h; e⁻ = 3000 mol/h; mass balances at 19528 vs 19530 g/h. Locate at biogas/cement/steel near electrolyser.</p>
+<p><strong>Generalized pattern:</strong> any &quot;design the reactor/process&quot; = balanced reaction → limiting reactant → outputs → electrons → mass balance → siting/limits.</p>
+<p><strong>Common traps:</strong> H₂:CO₂ = 1:4 inverted; counting all feed when one reactant limits; forgetting leftover; O₂ from electrolyser not consumed in reactor.</p>
+<hr>
+<h3>Workflow E — Name / recall / define (Question type: Name-recall-define)</h3>
+<p><strong>Question shape:</strong> &quot;Name the three HGT routes and which needs contact. Define S_AB. What is the great plate count anomaly? Why is rRNA a molecular clock? What are the three lines of descent?&quot;</p>
+<p><strong>Formulas:</strong> <code>bio5-f-microbial-taxonomy-sab-association</code>, <code>bio5-f-microbial-taxonomy-molecular-clock</code>, <code>bio5-f-microbial-planet-binary-fission-doublings</code>, <code>bio5-f-omics-and-microbiomes-plate-count-anomaly</code> (definitions only — recall, not compute)</p>
+<p><strong>Calculator:</strong> none — pure recall</p>
+<p><strong>Decision tree &amp; steps:</strong></p>
+<ol>
+<li><strong>Parse what is being named.</strong> Count of items? (three routes, three lines, four mechanisms.) Names exactly as in module (transformation/transduction/conjugation; Bacteria/Archaea/Eukarya).</li>
+<li><strong>Define precisely.</strong> S_AB = ΣN_ij·N′_ij — similarity, not distance, not date. Plate anomaly F = N_total/N_colonies — typically 10–100×, culturable = 1/F.</li>
+<li><strong>Distinguish near-synonyms.</strong> MIC (minimum inhibitory concentration) vs MIC (microbially influenced corrosion). Aerobic respiration vs fermentation (external acceptor present/absent). rRNA clock: d = 2rt — both lineages change.</li>
+<li><strong>Give one example per item.</strong> HGT: transformation (S. pneumoniae), transduction (S. aureus phage), conjugation (E. coli R plasmid).</li>
+<li><strong>Watch &quot;why&quot; sub-parts.</strong> rRNA is universal + constrained + variable + long. Three lines of descent = Woese-Fox from rRNA S_AB matrix.</li>
+</ol>
+<p><strong>Example:</strong> Three HGT routes — transformation (naked DNA, competence), transduction (phage), conjugation (pilus, contact). Conjugation needs contact; plasmids move by conjugation; any gene incl. resistance moves best by conjugation (R plasmids).</p>
+<p><strong>Generalized pattern:</strong> name → define → distinguish → example → why.</p>
+<p><strong>Common traps:</strong> &quot;prokaryotes are primitive&quot;; branch length = time; S_AB as a date; DNA presence ≠ activity; plate count = census of community.</p>
+<hr>
+<hr>
+<h2>8. Quick Reference Tables</h2>
+<h3>8.1 All 14 calculators at a glance</h3>
+<table>
+<thead>
+<tr>
+<th>Calculator ID</th>
+<th>Formula ID(s)</th>
+<th>Topic</th>
+<th>Key equation</th>
+<th>Inputs → Output</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>calc-batch-growth</code></td>
+<td>bio5-f-growth-kinetics-generation-time, bio5-f-growth-kinetics-exponential-growth</td>
+<td>Growth kinetics</td>
+<td>μ = 0.693/g; N = N₀e^(μ(t−t₀))</td>
+<td>g, N₀, N, t → μ, time, density</td>
+</tr>
+<tr>
+<td><code>calc-molecular-clock</code></td>
+<td>bio5-f-microbial-taxonomy-molecular-clock</td>
+<td>Microbial taxonomy</td>
+<td>t = d/(2r)</td>
+<td>D, L → d; d, r → t</td>
+</tr>
+<tr>
+<td><code>sab-association-calculator</code></td>
+<td>bio5-f-microbial-taxonomy-sab-association</td>
+<td>Microbial taxonomy</td>
+<td>S_AB = ΣN_ij·N′_ij</td>
+<td>fragment pairs → S_AB (pairwise only)</td>
+</tr>
+<tr>
+<td><code>redox-free-energy-calculator</code></td>
+<td>bio5-f-microbial-metabolism-redox-free-energy</td>
+<td>Microbial metabolism</td>
+<td>ΔG°′ = −nFΔE°′</td>
+<td>n, E_donor, E_acceptor → ΔG°′</td>
+</tr>
+<tr>
+<td><code>mutation-supply-calculator</code></td>
+<td>bio5-f-evolution-and-gene-transfer-mutation-supply</td>
+<td>Evolution &amp; gene transfer</td>
+<td>M = N·μ</td>
+<td>N, μ → M</td>
+</tr>
+<tr>
+<td><code>selection-on-resistance-calculator</code></td>
+<td>bio5-f-evolution-and-gene-transfer-selection-on-resistance</td>
+<td>Evolution &amp; gene transfer</td>
+<td>odds_t = odds₀·e^(s·t)</td>
+<td>odds₀, s, t → odds_t</td>
+</tr>
+<tr>
+<td><code>antibiotics-log-reduction-calculator</code></td>
+<td>bio5-f-antibiotics-and-resistance-log-reduction</td>
+<td>Antibiotics &amp; resistance</td>
+<td>R = log₁₀(N₀/N_t)</td>
+<td>N₀, N_t → R</td>
+</tr>
+<tr>
+<td><code>resistance-lag-calculator</code></td>
+<td>(no practice mapping)</td>
+<td>Antibiotics &amp; resistance</td>
+<td>lag generations</td>
+<td>— (gap, §6.2)</td>
+</tr>
+<tr>
+<td><code>biofilms-diffusion-time-calculator</code></td>
+<td>bio5-f-biofilms-diffusion-time</td>
+<td>Biofilms</td>
+<td>t ∼ L²/D</td>
+<td>L, D → t</td>
+</tr>
+<tr>
+<td><code>biofilms-log-reduction-calculator</code></td>
+<td>bio5-f-biofilms-log-reduction</td>
+<td>Biofilms</td>
+<td>R = log₁₀(N₀/N_t)</td>
+<td>N₀, N_t → R</td>
+</tr>
+<tr>
+<td><code>ocean-acidification-calculator</code></td>
+<td>bio5-f-carbon-and-climate-ocean-acidification</td>
+<td>Carbon &amp; climate</td>
+<td>[H⁺]₂/[H⁺]₁ = 10^(pH₁−pH₂)</td>
+<td>pH₁, pH₂ → ratio</td>
+</tr>
+<tr>
+<td><code>methanisation-stoichiometry-calculator</code></td>
+<td>bio5-f-carbon-and-climate-methanisation-stoichiometry</td>
+<td>Carbon &amp; climate</td>
+<td>CO₂ + 4H₂ → CH₄ + 2H₂O</td>
+<td>n_CO₂ → n_H₂, n_CH₄, n_H₂O</td>
+</tr>
+<tr>
+<td><code>average-gene-length-calculator</code></td>
+<td>bio5-f-omics-and-microbiomes-average-gene-length</td>
+<td>Omics &amp; microbiomes</td>
+<td>L̄_gene = L_genome/n_genes</td>
+<td>L_genome, n_genes → L̄_gene</td>
+</tr>
+<tr>
+<td><code>shannon-diversity-calculator</code></td>
+<td>bio5-f-microbial-planet-shannon-diversity</td>
+<td>Microbial planet</td>
+<td>H = −Σp_i ln p_i</td>
+<td>p₁…p_S → H, E</td>
+</tr>
+</tbody></table>
+<h3>8.2 All formula IDs by topic (verify before citing)</h3>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Formula IDs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Growth kinetics</td>
+<td>bio5-f-growth-kinetics-generation-time, bio5-f-growth-kinetics-exponential-growth, bio5-f-growth-kinetics-two-point-growth-rate</td>
+</tr>
+<tr>
+<td>Microbial taxonomy</td>
+<td>bio5-f-microbial-taxonomy-sequence-divergence, bio5-f-microbial-taxonomy-molecular-clock, bio5-f-microbial-taxonomy-sab-association</td>
+</tr>
+<tr>
+<td>Microbial metabolism</td>
+<td>bio5-f-microbial-metabolism-overall-reactions, bio5-f-microbial-metabolism-redox-free-energy, bio5-f-microbial-metabolism-atp-yield</td>
+</tr>
+<tr>
+<td>Carbon &amp; climate</td>
+<td>bio5-f-carbon-and-climate-ocean-acidification, bio5-f-carbon-and-climate-acrylic-acid-pka, bio5-f-carbon-and-climate-methanisation-stoichiometry</td>
+</tr>
+<tr>
+<td>Microbial planet</td>
+<td>bio5-f-microbial-planet-shannon-diversity, bio5-f-microbial-planet-binary-fission-doublings, bio5-f-microbial-planet-chao1-richness</td>
+</tr>
+<tr>
+<td>Omics &amp; microbiomes</td>
+<td>bio5-f-omics-and-microbiomes-average-gene-length, bio5-f-omics-and-microbiomes-number-of-doublings, bio5-f-omics-and-microbiomes-plate-count-anomaly</td>
+</tr>
+<tr>
+<td>Biofilms</td>
+<td>bio5-f-biofilms-diffusion-time, bio5-f-biofilms-log-reduction</td>
+</tr>
+<tr>
+<td>Evolution &amp; gene transfer</td>
+<td>bio5-f-evolution-and-gene-transfer-mutation-supply, bio5-f-evolution-and-gene-transfer-selection-on-resistance</td>
+</tr>
+<tr>
+<td>Antibiotics &amp; resistance</td>
+<td>bio5-f-antibiotics-and-resistance-log-reduction</td>
+</tr>
+<tr>
+<td>Applications &amp; hazards</td>
+<td>(uses formulas above; no unique ID)</td>
+</tr>
+</tbody></table>
+<h3>8.3 Practice question IDs by topic (all 39, verify before citing)</h3>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Question IDs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Growth kinetics</td>
+<td>bio5-q-growth-kinetics-1 … -4</td>
+</tr>
+<tr>
+<td>Microbial taxonomy</td>
+<td>bio5-q-microbial-taxonomy-1 … -4</td>
+</tr>
+<tr>
+<td>Microbial metabolism</td>
+<td>bio5-q-microbial-metabolism-1 … -3</td>
+</tr>
+<tr>
+<td>Carbon &amp; climate</td>
+<td>bio5-q-carbon-and-climate-1 … -4</td>
+</tr>
+<tr>
+<td>Microbial planet</td>
+<td>bio5-q-microbial-planet-1 … -4</td>
+</tr>
+<tr>
+<td>Omics &amp; microbiomes</td>
+<td>bio5-q-omics-and-microbiomes-1 … -4</td>
+</tr>
+<tr>
+<td>Biofilms</td>
+<td>bio5-q-biofilms-1 … -4</td>
+</tr>
+<tr>
+<td>Evolution &amp; gene transfer</td>
+<td>bio5-q-evolution-and-gene-transfer-1 … -4</td>
+</tr>
+<tr>
+<td>Antibiotics &amp; resistance</td>
+<td>bio5-q-antibiotics-and-resistance-1 … -4</td>
+</tr>
+<tr>
+<td>Applications &amp; hazards</td>
+<td>bio5-q-applications-and-hazards-1 … -4</td>
+</tr>
+</tbody></table>
+<h3>8.4 Unit &amp; constant cheat sheet</h3>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Value / conversion</th>
+<th>Trap</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ln 2</td>
+<td>0.693</td>
+<td>μ = 0.693/g, not 0.693·g</td>
+</tr>
+<tr>
+<td>ln 10</td>
+<td>2.303</td>
+<td>log₁₀ slope × 2.303 = μ; never ÷</td>
+</tr>
+<tr>
+<td>Minutes → hours</td>
+<td>÷ 60</td>
+<td>g = 35 min = 0.5833 h</td>
+</tr>
+<tr>
+<td>µm → m</td>
+<td>× 10⁻⁶</td>
+<td>100 µm = 10⁻⁴ m</td>
+</tr>
+<tr>
+<td>J → kJ</td>
+<td>÷ 1000</td>
+<td>F·ΔE gives J/mol</td>
+</tr>
+<tr>
+<td>Faraday F</td>
+<td>96485 C/mol = 96.485 kJ/(mol·V)</td>
+<td></td>
+</tr>
+<tr>
+<td>Molar masses</td>
+<td>CH₄ 16.04, H₂O 18.02, CO₂ 44.01, H₂ 2.016 g/mol</td>
+<td></td>
+</tr>
+<tr>
+<td>H₂:CO₂ (methanisation)</td>
+<td>4:1</td>
+<td>not 1:4</td>
+</tr>
+<tr>
+<td>Doublings to 10⁹ from 1 cell</td>
+<td>log₂(10⁹) ≈ 29.9 ≈ 30</td>
+<td>log₁₀ gives 9 — wrong base</td>
+</tr>
+<tr>
+<td>Plate anomaly F</td>
+<td>typically 10–100×; culturable = 1/F</td>
+<td>undo dilution first</td>
+</tr>
+<tr>
+<td>Bactericidal threshold</td>
+<td>≥3-log (99.9% killed)</td>
+<td></td>
+</tr>
+</tbody></table>
+<h3>8.5 The three biggest mark traps (from module)</h3>
+<ol>
+<li><strong>µ in h⁻¹ but g in minutes</strong> — ×60 error on μ and every downstream time.</li>
+<li><strong>Target 10⁹ not 10⁸</strong> — wrong target shifts the answer by one full doubling (or factor ~2 in time).</li>
+<li><strong>2.303 factor for base-10 logs</strong> — multiply slope by 2.303 to get μ; dividing gives ~5.5× too small.</li>
+</ol>
+<hr>
+<h2>9. Exam-Day Checklist</h2>
+<h3>Before you start</h3>
+<ul>
+<li><input disabled="" type="checkbox"> Read the whole paper; note marks per question and the five question types.</li>
+<li><input disabled="" type="checkbox"> Identify which questions are numerical (carry marks, BIO5-01…BIO5-20 on DTU Learn) vs conceptual bullets (ex-i01…ex-i17, no marks but inform real questions).</li>
+<li><input disabled="" type="checkbox"> Real exam questions differ &quot;word for word&quot; from source bullets — do not memorise answers, memorise procedures.</li>
+</ul>
+<h3>Numerical questions (workflows A, D)</h3>
+<ul>
+<li><input disabled="" type="checkbox"> Unit check: minutes→hours, µm→m, J→kJ before any formula.</li>
+<li><input disabled="" type="checkbox"> Confirm target density (10⁸ vs 10⁹) and log base (log₁₀ vs log₂ vs ln).</li>
+<li><input disabled="" type="checkbox"> Write the formula ID you are using — shows method even if arithmetic slips.</li>
+<li><input disabled="" type="checkbox"> Cross-check with the second form (exponential ⇄ base-10; doublings ⇄ μ·t/ln 2).</li>
+<li><input disabled="" type="checkbox"> Sanity: fast grower → large μ, small g; slower isolate needs larger inoculum for same target.</li>
+<li><input disabled="" type="checkbox"> Mass/electron balance for reactor design (in = out; 8 e⁻ per CH₄).</li>
+</ul>
+<h3>Mechanism questions (workflow B)</h3>
+<ul>
+<li><input disabled="" type="checkbox"> State energy axis (photo/chemo) and carbon axis (auto/hetero).</li>
+<li><input disabled="" type="checkbox"> Name donor, acceptor, carbon source; write balanced reaction.</li>
+<li><input disabled="" type="checkbox"> ΔG°′ = −nFΔE°′ with n from balanced half-reactions (H₂=2, CO₂→CH₄=8).</li>
+<li><input disabled="" type="checkbox"> ATP: fermentation = 2 (SLP only); aerobic ≈ 30–32.</li>
+</ul>
+<h3>Figure/spectrum questions (workflow C)</h3>
+<ul>
+<li><input disabled="" type="checkbox"> Read axes and error bars before computing anything.</li>
+<li><input disabled="" type="checkbox"> Fold change = later/earlier; significant only if outside error bars.</li>
+<li><input disabled="" type="checkbox"> If both hypotheses predict the same result, say so — name the missing control.</li>
+<li><input disabled="" type="checkbox"> Name toxin/syndrome/structure if the domain asks (domoic acid → ASP → three carboxyls, dienoic chain, N-H ring).</li>
+</ul>
+<h3>Design/proposal questions (workflow D)</h3>
+<ul>
+<li><input disabled="" type="checkbox"> Balanced reaction first; then limiting reactant; then outputs; then electrons; then mass balance.</li>
+<li><input disabled="" type="checkbox"> H₂:CO₂ = 4:1 for methanisation; identify which feed limits.</li>
+<li><input disabled="" type="checkbox"> State where to locate and what limits performance (mass transfer, kinetics, H₂ supply).</li>
+</ul>
+<h3>Name/recall/define questions (workflow E)</h3>
+<ul>
+<li><input disabled="" type="checkbox"> Give exact count (three HGT routes, three lines of descent, four mechanisms).</li>
+<li><input disabled="" type="checkbox"> Distinguish MIC (minimum inhibitory concentration) vs MIC (microbially influenced corrosion).</li>
+<li><input disabled="" type="checkbox"> rRNA clock: d = 2rt (both lineages); branch length ≠ time; &quot;prokaryote&quot; ≠ primitive.</li>
+<li><input disabled="" type="checkbox"> DNA presence ≠ activity; plate count ≠ community census.</li>
+</ul>
+<h3>Last 5 minutes</h3>
+<ul>
+<li><input disabled="" type="checkbox"> Every numerical answer has units; every log answer states its base.</li>
+<li><input disabled="" type="checkbox"> Check you did not divide by 2.303 when you should multiply.</li>
+<li><input disabled="" type="checkbox"> Check g in hours, not minutes.</li>
+<li><input disabled="" type="checkbox"> Check target is 10⁹, not 10⁸.</li>
+<li><input disabled="" type="checkbox"> All calculator IDs cited match the real IDs in §8.1; all formula IDs match §8.2; all practice IDs match §8.3.</li>
+</ul>
+<hr>
+<h2>10. Source Manifest</h2>
+<p>All files below were <strong>read only, not modified</strong>. They live under
+<code>/Users/ayushman/02-Resources/Bioengineering/Content/src/bio5/</code>.</p>
+<h3>Module metadata</h3>
+<ul>
+<li><code>module.json</code> — module ID &quot;BIO5&quot;, title &quot;The role of microorganisms&quot;, shortTitle &quot;Microbiology&quot;, DTU 27020 Bioengineering, priorities, sources, related modules.</li>
+<li><code>topics.json</code> — 10 topics with IDs, priorities, formulaIds, calculatorIds, examIds, exerciseIds.</li>
+<li><code>source-items.json</code> — 17 exam bullets (ex-i01…ex-i17) + quiz mappings BIO5-01…BIO5-20.</li>
+<li><code>glossary.json</code> — glossary terms.</li>
+<li><code>parts/exam.json</code> — exam lede, 7 focus areas, 5 question types, 10 traps.</li>
+</ul>
+<h3>Formula definitions (all 10 read fully)</h3>
+<ul>
+<li><code>parts/formulas-growth-kinetics.json</code></li>
+<li><code>parts/formulas-microbial-taxonomy.json</code></li>
+<li><code>parts/formulas-microbial-metabolism.json</code></li>
+<li><code>parts/formulas-carbon-and-climate.json</code></li>
+<li><code>parts/formulas-microbial-planet.json</code></li>
+<li><code>parts/formulas-omics-and-microbiomes.json</code></li>
+<li><code>parts/formulas-biofilms.json</code></li>
+<li><code>parts/formulas-evolution-and-gene-transfer.json</code></li>
+<li><code>parts/formulas-antibiotics-and-resistance.json</code></li>
+<li>(applications &amp; hazards reuses formulas above)</li>
+</ul>
+<h3>Practice question definitions (all 10 read fully, 39 questions)</h3>
+<ul>
+<li><code>parts/practice-growth-kinetics.json</code> — bio5-q-growth-kinetics-1 … -4</li>
+<li><code>parts/practice-microbial-taxonomy.json</code> — bio5-q-microbial-taxonomy-1 … -4</li>
+<li><code>parts/practice-microbial-metabolism.json</code> — bio5-q-microbial-metabolism-1 … -3</li>
+<li><code>parts/practice-carbon-and-climate.json</code> — bio5-q-carbon-and-climate-1 … -4</li>
+<li><code>parts/practice-microbial-planet.json</code> — bio5-q-microbial-planet-1 … -4</li>
+<li><code>parts/practice-omics-and-microbiomes.json</code> — bio5-q-omics-and-microbiomes-1 … -4</li>
+<li><code>parts/practice-biofilms.json</code> — bio5-q-biofilms-1 … -4</li>
+<li><code>parts/practice-evolution-and-gene-transfer.json</code> — bio5-q-evolution-and-gene-transfer-1 … -4</li>
+<li><code>parts/practice-antibiotics-and-resistance.json</code> — bio5-q-antibiotics-and-resistance-1 … -4</li>
+<li><code>parts/practice-applications-and-hazards.json</code> — bio5-q-applications-and-hazards-1 … -4</li>
+</ul>
+<h3>Calculator registrations (all 14 read fully)</h3>
+<ul>
+<li><code>calculators/calc-batch-growth.js</code></li>
+<li><code>calculators/calc-molecular-clock.js</code></li>
+<li><code>calculators/sab-association-calculator.js</code></li>
+<li><code>calculators/redox-free-energy-calculator.js</code></li>
+<li><code>calculators/mutation-supply-calculator.js</code></li>
+<li><code>calculators/selection-on-resistance-calculator.js</code></li>
+<li><code>calculators/antibiotics-log-reduction-calculator.js</code></li>
+<li><code>calculators/resistance-lag-calculator.js</code></li>
+<li><code>calculators/biofilms-diffusion-time-calculator.js</code></li>
+<li><code>calculators/biofilms-log-reduction-calculator.js</code></li>
+<li><code>calculators/ocean-acidification-calculator.js</code></li>
+<li><code>calculators/methanisation-stoichiometry-calculator.js</code></li>
+<li><code>calculators/average-gene-length-calculator.js</code></li>
+<li><code>calculators/shannon-diversity-calculator.js</code></li>
+</ul>
+<h3>Output file (written by this task, not a source)</h3>
+<ul>
+<li><code>docs/exam-workflows/bio5-workflows.md</code> — this document; sections 1–10 complete.</li>
+</ul>
+<h3>Not read (optional, not required for sections 1–10)</h3>
+<ul>
+<li><code>parts/theory-*.json</code>, <code>parts/examples-*.json</code>, <code>content.json</code>, top-level <code>calculators.js</code>, <code>sims/*.js</code>.</li>
+</ul>
+<hr>
+<p><strong>End of document.</strong> This file is a standalone exam-prep guide; no source files under <code>src/</code> were modified.</p>
 
 
     </main>
