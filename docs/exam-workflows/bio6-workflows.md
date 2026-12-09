@@ -736,59 +736,74 @@ Ethics: dataset bias toward well-studied proteins (E10) — models trained on bi
 
 Each entry gives: question type, difficulty, formula cards, linked calculator (or HAND CALCULATION), the generalized procedure, and the trap to avoid.
 
-## 4.1 ai-in-biology-framing (4 questions)
+## 4.1 AI in biology framing (4 questions)
 
-**`bio6-q-ai-in-biology-framing-1`** — Recall · easy · genome-information · genome-information-calculator  
-Procedure: Compute `I = 2L` bits for genome length L. Convert bits→bytes (÷8).  
-Trap: bits vs bytes.
+### bio6-q-ai-in-biology-framing-1 — Genome information, E. coli (easy, Calculation)
+**Question gist:** E. coli K-12: 4.6×10⁶ bp chromosome, haploid, 4-letter alphabet, 90% coding, 5000 genomes stored uncompressed binary. (a) bits/base uniform? (b) bits and bytes per genome? (c) coding bases and coding bits? (d) GB for 5000 genomes (1 GB = 10⁹ bytes)?
+**Answer:** (a) 2 bits/base; (b) 9.2×10⁶ bits = 1.15×10⁶ bytes = 1.15 MB/genome; (c) 4.14×10⁶ coding bases carrying 8.28×10⁶ bits (90% of genome information); (d) 5.75×10⁹ bytes = 5.75 GB.
+**Key steps:** log₂4 = 2 bits/base; I = 4.6×10⁶×2 = 9.2×10⁶ bits, bytes = ÷8; coding bases = 0.90×4.6×10⁶ = 4.14×10⁶; collection = 5000×1.15×10⁶ = 5.75×10⁹ bytes = 5.75 GB.
+**Trap:** Bacteria are haploid — no factor 2 for ploidy. The logarithm trap: log₂4 = 2 bits/base, not log₁₀4 = 0.602 (100× too small).
+**Calculator/formula:** `genome-information-calculator`, formula `bio6-f-ai-in-biology-framing-genome-information`.
 
-**`bio6-q-ai-in-biology-framing-2`** — Recall · easy · sequence-space · HAND CALCULATION  
-Procedure: Compute `4^L` (DNA) or `20^L` (protein) for sequence length L.  
-Trap: exponential, not linear, growth.
+### bio6-q-ai-in-biology-framing-2 — Shannon entropy, M. tuberculosis (medium, Interpretation)
+**Question gist:** M. tuberculosis genome 4.4×10⁶ bases, G+C 65% (G=32.5%, C=32.5%, A=17.5%, T=17.5%), 1200 haploid genomes. (a) bits/base at these frequencies? (b) bytes/genome entropy-coded vs fixed 2-bit? (c) % saved, GB for collection? (d) Explain why "G+C-rich genomes store more information because G and C are more complex" is wrong.
+**Answer:** (a) H = 1.934 bits/base; (b) entropy-coded 8.51×10⁶ bits = 1.064×10⁶ bytes = 1.064 MB/genome, vs fixed 2-bit 8.8×10⁶ bits = 1.10×10⁶ bytes = 1.10 MB; (c) saving 3.3%, collection = 1200×1.064×10⁶ = 1.28 GB; (d) entropy depends on frequency distribution, not base identity — same 65/35 split gives 1.934 bits/base regardless; skew (not identity) reduces information below 2 bits/base.
+**Key steps:** H = −(2×0.325·log₂0.325 + 2×0.175·log₂0.175) = 1.0540 + 0.8801 = 1.9341; I = 4.4×10⁶×1.9341 = 8.510×10⁶ bits, bytes = ÷8; fixed = 4.4×10⁶×2/8 = 1.10×10⁶ bytes, saving = (1.100−1.064)/1.100×100% = 3.3%; bank = 1200×1.064×10⁶ = 1.28 GB.
+**Trap:** Entropy is symmetric in base labels — "GC-rich is more complex" is false. Saving quoted against the fixed 2-bit code (3.3%), not the genome.
+**Calculator/formula:** `genome-information-calculator`, formula `bio6-f-ai-in-biology-framing-genome-information`.
 
-**`bio6-q-ai-in-biology-framing-3`** — Explanation · medium · — · HAND CALCULATION  
-Procedure: Explain why AI converts biology from descriptive to predictive/design engineering.  
-Trap: don't just say "AI is faster" — name the information-to-action bridge.
+### bio6-q-ai-in-biology-framing-3 — Discovery vs engineering mode (medium, Explanation)
+**Question gist:** Biotech moves from "what does a novel deep-sea enzyme do?" to "deliver 200 g/L in a fed-batch bioreactor, titre and purity as objectives." (a) What changed, and the indicator of mode? (b) Which of the 3 AI capabilities matter most? (c) Why doesn't AI remove the wet lab? (d) Why is "genome is a compilable program" wrong?
+**Answer:** (a) First: no specification/objective, success = new fact, bottleneck = experimental throughput. Second: specification (200 g/L fed-batch), measured objectives (titre, purity), success criterion; bottleneck moves to model error + validation. Indicator = whether a measurable objective exists before the experiment. (b) Research & Data Analysis (signal from omics/imaging to select enzyme/strain) and Smart Decision Making (which condition to run next); Reduction in Human Error guards fermentation control. (c) AI multiplies candidates/unit time and makes the objective computable, but every panel of the applications map ends in a measured biological outcome — only the fermenter reports titre/purity, so the wet lab stays as source of truth. (d) Genome is not compilable: in humans ~2% of 3×10⁹ bases are coding and the rest controls when/where genes switch; the gene must be located, expressed in a host, optimised against a physical process.
+**Key steps:** Separate modes by whether a measurable objective pre-exists; bottleneck = model error + validation once objective is computable; 3 capabilities → 4 domains loop ends in measured outcome; coding fraction ≈ 0.02 × 6×10⁹ = 1.2×10⁸ bits; 1 embedding → 7 prediction heads → 7 physical validations.
+**Trap:** Practise naming the mechanism (3 capabilities, 4 domains, 7 PROTEIN tasks, 5 reasons biology is hard for AI), not just the slogan.
+**Calculator/formula:** `genome-information-calculator`, formula `bio6-f-ai-in-biology-framing-genome-information`.
 
-**`bio6-q-ai-in-biology-framing-4`** — Comparison · medium · — · HAND CALCULATION  
-Procedure: Compare discovery vs engineering approaches in biology.  
-Trap: don't equate "more data" with "better understanding" without integration.
+### bio6-q-ai-in-biology-framing-4 — Sequence space vs universe (hard, Estimation)
+**Question gist:** De novo binder, 140 residues, 20 amino acids per position. Assay tests 2×10⁵ variants/day, every day. Observable universe ~10⁸⁰ atoms. (a) distinct sequences, vs atoms? (b) years to test all at throughput, fraction of space one day covers? (c) factor by which space exceeds one day's budget, and what it means for AI (can/cannot do).
+**Answer:** (a) N = 20^140 ≈ 1.39×10^182 sequences, ~1.39×10^102 times the 10⁸⁰ atoms; (b) 1.39×10^182/(2×10⁵/day) = 6.95×10^176 days ≈ 1.9×10^174 years (~10^164 times the age of the universe); one day covers ≈1.4×10^-177 of the space; (c) space exceeds one day's budget by ≈7×10^176, so brute force is impossible — the model cannot enumerate the space either; it must compress it: encode sequence once into an embedding, read cheap prediction heads, hand the assay a handful of informed candidates. AI steers candidate generation and makes the objective computable; it does not perform the assay and does not guarantee any candidate works.
+**Key steps:** log₁₀N = 140×log₁₀20 = 182.14 → N ≈ 1.39×10^182; N/10⁸⁰ ≈ 1.39×10^102; t = 1.39×10^182/(2×10⁵) = 6.95×10^176 days = 1.9×10^174 years; fraction = 2×10⁵/1.39×10^182 ≈ 1.4×10^-177; ratio N/N_day ≈ 7×10^176 → compress, propose, test.
+**Trap:** Each residue adds 1.301 decades, so 140 residues give 10^182, not 10^140. The exam skill is connecting combinatorial size to the engineering conclusion — model proposes, experiment decides.
+**Calculator/formula:** formula `bio6-f-ai-in-biology-framing-sequence-space`. No dedicated calculator (hand calculation).
 
-## 4.2 omics-and-big-data (4 questions)
+## 4.2 Omics and big data (4 questions)
 
-**`bio6-q-omics-and-big-data-1`** — Recall · easy · shannon-entropy · HAND CALCULATION  
-Procedure: `H_max = log₂(4) = 2` bits/base.  
-Trap: don't use log₂(20) (that's amino acids).
+### bio6-q-omics-and-big-data-1 — Shannon entropy storage (medium, Calculation)
+**Question gist:** Bacterium chromosome N = 4.6×10⁶ bases, A 25%, C 25%, G 35%, T 15%, 1 MB = 10⁶ bytes. (a) Shannon entropy H/base? (b) bits and MB of genome? (c) fixed 2-bit code bits and MB, how much larger? (d) fraction of fixed-width code carrying no information?
+**Answer:** (a) H = 1.9406 bits/base. (b) I = NH = 8.93×10⁶ bits = 1.12 MB (1.116×10⁶ bytes). (c) Fixed 2-bit: 9.2×10⁶ bits = 1.15 MB, i.e. 2.73×10⁵ bits = 34.1 kB (~3.0%) more than entropy coding. (d) (2−1.9406)/2 = 2.97% of fixed-width code is redundant.
+**Key steps:** H = −[2×0.25·log₂0.25 + 0.35·log₂0.35 + 0.15·log₂0.15] = 1.0000 + 0.5301 + 0.4105 = 1.9406; I = 4.6×10⁶×1.9406 = 8.93×10⁶ bits = 1.116×10⁶ bytes = 1.12 MB; fixed = 2N = 9.2×10⁶ bits = 1.15 MB; gap = 9.2×10⁶ − 8.927×10⁶ = 2.73×10⁵ bits = 34.1 kB; redundancy = (2−1.9406)/2 = 2.97%.
+**Trap:** N is the base count (4.6×10⁶) as given; don't use log₁₀ or forget the minus sign; H < log₂4 = 2.
+**Calculator/formula:** formula `bio6-f-omics-and-big-data-shannon-entropy`. No dedicated calculator (hand calculation).
 
-**`bio6-q-omics-and-big-data-2`** — Explanation · medium · standard-error-scaling · HAND CALCULATION  
-Procedure: SE ∝ 1/√n; doubling data → √2 noise reduction.  
-Trap: don't claim linear improvement with sample size.
+### bio6-q-omics-and-big-data-2 — Standard error scaling (easy, Calculation)
+**Question gist:** Metabolite at 250 µmol/L, per-measurement σ = 24 µmol/L. (a) SE for n=16? (b) n for SE=1.5 µmol/L? (c) σ lowered to 3 µmol/L, n=16: SE and vs 256-replicate result? (d) n at original noise to match SE from (c)?
+**Answer:** (a) SE = 24/√16 = 6.0 µmol/L. (b) n = (24/1.5)² = 256. (c) SE = 3/√16 = 0.75 µmol/L, half of 1.5 µmol/L reached with 16× more replicates (error factor 0.125 vs 0.25). (d) n = (24/0.75)² = 1024.
+**Key steps:** SE = σ/√n = 24/4 = 6.0; n = (σ/SE)² = (24/1.5)² = 256; check 24/√256 = 1.5; SE' = 3/4 = 0.75, SE(16n)/SE(n) = 1/√16 = 0.25, SE(σ/8)/SE(σ) = 3/24 = 0.125; n = (24/0.75)² = 1024.
+**Trap:** State both scalings — 16× more replicates give only 4× better error (1/√16 = 0.25), while 8× less noise gives 8× better error. Averaging removes random noise, not systematic bias; correlated replicates make effective n smaller.
+**Calculator/formula:** `standard-error-scaling-calculator`, formula `bio6-f-omics-and-big-data-standard-error-scaling`.
 
-**`bio6-q-omics-and-big-data-3`** — Explanation · medium · multiomics-factorisation · HAND CALCULATION  
-Procedure: Multiomics integrates layers via factorisation `X ≈ WH`.  
-Trap: omics ≠ genomics alone; heterogeneity matters more than size.
+### bio6-q-omics-and-big-data-3 — Multiomics chain rule (hard, Interpretation)
+**Question gist:** 2400 patients, variant V (present/absent), protein P (high/low), metabolite M (high/low). 40% carry V. Among V carriers 70% high P; non-carriers 20% high P. Among high-P 60% high M; low-P 15% high M. (a) chain-rule factorisation + assumption? (b) patients positive on all three? (c) p(M high\|V), p(M high\|not V), LR? (d) p(V\|M high) vs 40% prior? (e) colleague multiplies marginals p(V)·p(M high) = 0.132 — error and correct value? (f) when does combining over-count, and why does combining help?
+**Answer:** (a) p(V,P,M) = p(V)·p(P\|V)·p(M\|P), usable because M is independent of V given P (all measured on same patients). (b) 2400×0.40×0.70×0.60 = 403.2 ≈ 403 patients. (c) p(M⁺\|V) = 0.70×0.60+0.30×0.15 = 0.465; p(M⁺\|¬V) = 0.20×0.60+0.80×0.15 = 0.24; LR = 0.465/0.24 = 1.94. (d) p(M⁺) = 0.33, so p(V\|M⁺) = 0.186/0.33 = 0.564 (56% vs 40% prior). (e) product of marginals assumes V and M independent — they're not (V acts on M through P); correct p(V,M⁺) = 0.40×0.465 = 0.186 (446 patients). (f) over-counts when layers aren't conditionally independent given the cascade (shared upstream factor or measurement noise — same evidence counted twice); combining helps because modalities capture complementary processes at different scales, evidence adds in log-likelihood, joint is sharper than any single layer.
+**Key steps:** factorise p(V,P,M)=p(V)p(P\|V)p(M\|P); triple-positive = 403.2; marginalise P: p(M⁺\|V)=0.465, p(M⁺\|¬V)=0.24; LR=1.94; p(M⁺)=0.33, p(V\|M⁺)=0.186/0.33=0.564; p(V)p(M⁺)=0.132≠0.186.
+**Trap:** Layers are not independent — product of marginals under-counts the joint (0.132 vs 0.186, 317 vs 446 patients). Don't reverse the cascade; factorisation ≠ noise-free measurement.
+**Calculator/formula:** formula `bio6-f-omics-and-big-data-multiomics-factorisation`. No dedicated calculator (hand calculation).
 
-**`bio6-q-omics-and-big-data-4`** — Comparison · medium · — · HAND CALCULATION  
-Procedure: Compare single-omics vs multiomics.  
-Trap: don't say multiomics always wins — it's harder (alignment, batch effects).
+### bio6-q-omics-and-big-data-4 — Why big data, mechanisms not slogans (medium, Explanation)
+**Question gist:** (a) Why is modern biology called big data — not because datasets are huge? (b) Human genome 3×10⁹ letters, ~2% protein-coding: how many encode, how many don't, why is predicting regulation (AlphaGenome) the next step? (c) Ancestry report changed when reference DB updated — why not broken, limits of omics? (d) Why combine genomics/proteomics/imaging, and what's the wrong reason?
+**Answer:** (a) Because understanding biology requires integrating heterogeneous, multi-scale data types with different statistical properties (units, noise, resolution, sparsity). Volume alone rejected — no single layer explains a phenotype, more of the same adds little. (b) 0.02×3×10⁹ = 6×10⁷ letters encode proteins; 2.94×10⁹ (98%) non-coding set when/where genes active. Sequencing solved, interpretation not — models predicting expression/regulatory elements from sequence attack the 98%; bottleneck moved from producing sequence to interpreting it. (c) Report is a model output, not direct measurement — percentages come from comparing against reference populations in the DB, so the partition depends on reference set and weights. Updating references re-estimates the same genome against a different panel. An omics answer is only as good as its reference population; numbers are estimates with uncertainty. (d) Different modalities capture complementary processes at different scales; joint factorises as marginal × conditionals, each layer constrains the hidden ones. Wrong reason: modalities cancel each other's noise (rejected poll option) — complementary measurements add evidence, they don't average error away.
+**Key steps:** (b) N_protein = 6×10⁷, N_non-coding = 2.94×10⁹ (98%); (c) p(ancestry\|reference DB), change DB ⇒ change estimate; (d) LR_joint = LR₁×LR₂ only if conditionally independent.
+**Trap:** Never answer "the datasets are huge"; never quote poll percentages (render as placeholders). Exam skill: mechanism — heterogeneity/multimodality, complementarity at different scales, stochastic interactions across coupled scales.
+**Calculator/formula:** formula `bio6-f-omics-and-big-data-multiomics-factorisation`. No dedicated calculator.
 
-## 4.3 ml-foundations-and-methods (4 questions)
+## 4.3 ML foundations and methods (4 questions)
 
-**`bio6-q-ml-foundations-and-methods-1`** — Comparison · easy · — · HAND CALCULATION  
-Procedure: AI ⊃ ML ⊃ DL nesting.  
-Trap: don't say AI = ML.
-
-**`bio6-q-ml-foundations-and-methods-2`** — Comparison · easy · — · HAND CALCULATION  
-Procedure: Supervised vs unsupervised vs RL.  
-Trap: unsupervised has no labels; RL uses rewards.
-
-**`bio6-q-ml-foundations-and-methods-3`** — Explanation · medium · ols-least-squares · least-squares-fit-calculator  
-Procedure: OLS fits `min ||y − Xβ||²`; continuous output.  
-Trap: regression is for continuous, not categorical, targets.
-
-**`bio6-q-ml-foundations-and-methods-4`** — Explanation · medium · soft-margin-svm · HAND CALCULATION  
-Procedure: SVM = maximum-margin classifier with slack variables.  
-Trap: soft margin allows misclassification (ξᵢ > 0).
+### bio6-q-ml-foundations-and-methods-1 — AI/ML/DL nesting, five systems (easy, Explanation)
+**Question gist:** Five systems: (1) bedside monitor with 40 hard-coded rules, never fitted; (2) gradient-boosted trees predict readmission from 9 biomarkers, trained on 4000 admissions; (3) CNN reads 512×512 cryo-EM micrographs, trained on 5000 images with masks; (4) k-means k=4 on 20000 single-cell profiles, no labels; (5) simulated gripper paid +/-1 for lifting/dropping, improves from feedback. (a) AI only / ML / DL + paradigm per system? (b) For the two labelled systems: target type (class/value), p-030 flowchart model family + branch? (c) Why is calling system (1) ML wrong? (d) Why are deep nets useful for biological sequences?
+**Answer:** (1) AI only, not ML — human wrote rules, nothing fitted. (2) ML, supervised classification (labels available, target = class = readmitted/not); p-030 selects SVM/random forest/gradient boosting, not DL because 9 features are hand-made. (3) DL, supervised (masks are labels); flowchart selects 2D CNN for raw spatial/image data. (4) ML, unsupervised clustering k=4 — groups invented by similarity, no labels. (5) ML, reinforcement learning — signal is reward after each action; exploration vs exploitation. (c) ML ⊂ AI, and ML additionally requires parameters fitted to data; hard-coded rules fit nothing, so AI but not ML. (d) Deep nets approximate complex nonlinear functions and learn representation from raw sequences — no hand-crafted residue/base features needed.
+**Key steps:** Nesting test: AI ⊃ ML ⊃ DL; ML ⇒ parameters fitted to data, DL ⇒ features learned too. System 1: 40 human rules, no fitted parameter ⇒ AI only. System 2: labelled (xᵢ,yᵢ), y∈{+1,−1} ⇒ supervised, class target ⇒ classification; class+labels+9 features ⇒ SVM/RF/GB. System 3: masks are labels ⇒ supervised; raw pixels, many, spatial ⇒ 2D CNN, DL. System 4: no labels ⇒ unsupervised; class-shaped output without labels ⇒ clustering k=4. System 5: reward after each action ⇒ RL.
+**Trap:** AI, ML, DL strictly nested — "human wrote the rules" (AI) ≠ "human supplied data and objective" (ML). On the flowchart, data-sufficiency and feature-count come before class-vs-value, so CNN picked because data are images, not because target is a class.
+**Calculator/formula:** none (conceptual). No formulaIds.
 
 ## 4.4 model-training-and-validation (4 questions)
 
