@@ -1268,6 +1268,235 @@ Walk through each of the four rules with numbers attached.</p>
 </ol>
 <p><strong>Traps:</strong> comparing by length only (alphabet matters); linear where cubic applies.</p>
 <hr>
+<h3>4.7 Worked-example walkthroughs — full step-by-step (all topics)</h3>
+<p>Each walkthrough below mirrors one source worked example end-to-end, showing every substitution and the verification habit to apply. Use these as templates: replace the numbers with your exam values and follow the same sequence.</p>
+<h4>Central dogma</h4>
+<p><strong><code>bio2-e-central-dogma-1</code> — transcription/translation mechanism (given a DNA template strand, produce mRNA then peptide).</strong></p>
+<ul>
+<li>Step 1: transcribe 5′→3′, replacing T with U on the RNA side (complementary base pairing). Example: template 3′-TAC-5′ → mRNA 5′-AUG-3′.</li>
+<li>Step 2: read the mRNA in triplets from the start codon AUG (Met).</li>
+<li>Step 3: look up each codon in the genetic code table; emit one amino acid per sense codon.</li>
+<li>Step 4: stop at the first in-frame stop codon (UAA/UAG/UGA); the stop adds no residue. Report the peptide chain and its length in amino acids.
+<strong>Verification habit:</strong> back-translate each amino acid to confirm at least one codon maps to it; confirm the final codon is an in-frame stop and was not counted as a residue.</li>
+</ul>
+<p><strong><code>bio2-e-central-dogma-2</code> — DNA vs RNA chemistry, archive vs messenger.</strong></p>
+<ul>
+<li>Step 1: compare sugar — DNA deoxyribose (no 2′-OH), RNA ribose (2′-OH present).</li>
+<li>Step 2: compare base — DNA uses T; RNA uses U (A pairs with T in DNA, A with U in RNA).</li>
+<li>Step 3: compare strandedness — DNA typically double-stranded duplex; RNA typically single-stranded.</li>
+<li>Step 4: compare half-life — DNA long (stable archive); RNA short (short-lived working copy).</li>
+<li>Step 5: assign roles — DNA stores genotype; RNA carries working information (mRNA, tRNA, rRNA) toward phenotype.
+<strong>Verification habit:</strong> state exactly one difference per category; do not claim RNA is double-stranded or DNA uses U.</li>
+</ul>
+<p><strong><code>bio2-e-central-dogma-3</code> — comparison of information storage, DNA vs SSD.</strong></p>
+<ul>
+<li>Step 1: bring both quantities into one unit (bits per gram, GB per cubic metre).</li>
+<li>Step 2: compute DNA data density using 2 bits/bp and the DNA mass/volume.</li>
+<li>Step 3: compute SSD density using capacity ÷ device volume.</li>
+<li>Step 4: take the ratio; DNA beats SSD by ~6 orders of magnitude per volume.
+<strong>Verification habit:</strong> confirm units match before dividing; confirm 1 GB = 10⁹ bytes.</li>
+</ul>
+<h4>Genetic code</h4>
+<p><strong><code>bio2-e-genetic-code-1</code> — encode a peptide; count synonymous encodings.</strong></p>
+<ul>
+<li>Step 1: look up each residue&#39;s synonymous codons (Met 1, Leu 6, Ser 6).</li>
+<li>Step 2: multiply across residues: 1 × 6 × 6 = 36 distinct DNA encodings.</li>
+<li>Step 3: append one stop codon (3 choices) if the full ORF including termination is requested: 36 × 3 = 108.</li>
+<li>Step 4: state nucleotide length: 4 codons × 3 nt = 12 nt.
+<strong>Verification habit:</strong> back-translate the peptide; confirm the stop terminates translation and is not counted as a residue; confirm RNA U → DNA T only in notation.</li>
+</ul>
+<p><strong><code>bio2-e-genetic-code-2</code> — sequence space; minimal codon length.</strong></p>
+<ul>
+<li>Step 1: given peptide length L, compute DNA space 4^(3L) vs protein space 20^L; compare at equal length.</li>
+<li>Step 2: minimal codon length: solve 2^k ≥ 20 → k = 5 (2^4 = 16 &lt; 20, so k = 4 fails; use 32 ≥ 20).</li>
+<li>Step 3: state k_min = ⌈log₂ 20⌉ = 5 bases per codon; code size 2^5 = 32 codons.
+<strong>Verification habit:</strong> recompute 2^4 = 16 and 2^5 = 32; confirm ceiling rounds UP (k = 4 is too short).</li>
+</ul>
+<p><strong><code>bio2-e-genetic-code-3</code> — comparison: degeneracy and redundancy across the code.</strong></p>
+<ul>
+<li>Step 1: compare one-block families (17 amino acids, vary only in third base) with split families (Leu, Ser, Arg at 6 codons each over two blocks).</li>
+<li>Step 2: quantify redundancy as surplus synonyms / total codons: (64 − 21) / 64 = 67%.</li>
+<li>Step 3: state extremes: Met/Trp = 1 codon; Leu/Ser/Arg = 6 codons.
+<strong>Verification habit:</strong> 61 sense codons ÷ 20 amino acids = 3.05 average; 64 − 21 = 43 surplus.</li>
+</ul>
+<h4>Reading frames and ORFs</h4>
+<p><strong><code>bio2-e-reading-frames-orfs-1</code> — find ORFs in a printed sequence.</strong></p>
+<ul>
+<li>Step 1: join the printed lines into one sequence (ORFs cross line breaks); write the three forward frames and three reverse-complement frames.</li>
+<li>Step 2: locate ATG starts; in each frame read triplets until TAA/TAG/TGA.</li>
+<li>Step 3: record the longest forward ORF (e.g. 32 aa) and shorter forward ORFs; note a reverse-complement ORF; a trailing ATG with no stop is not an ORF.</li>
+<li>Step 4: report the longest ORF and its frame.
+<strong>Verification habit:</strong> nt = 3 × aa + 3 (start included, stop excluded from aa count but present in nt); confirm j − i divisible by 3; confirm the last forward ATG has no downstream stop so it is not an ORF.</li>
+</ul>
+<p><strong><code>bio2-e-reading-frames-orfs-2</code> — chance ORF probability applied to a genome.</strong></p>
+<ul>
+<li>Step 1: given genome length L and target protein length n, compute P(n) = (1/64)(61/64)^(n−1)(3/64).</li>
+<li>Step 2: candidate start positions = 2 × L (both strands).</li>
+<li>Step 3: expected count E = 2 × L × P(n).</li>
+<li>Step 4: check whether E &lt; 1 (below one chance ORF → gene-like).
+<strong>Verification habit:</strong> confirm exponent n−1 not n; confirm 61/64 for internal codons; confirm factor of 2 for strands.</li>
+</ul>
+<p><strong><code>bio2-e-reading-frames-orfs-3</code> — printed-sequence ORF search across all six frames.</strong></p>
+<ul>
+<li>Step 1: scan a printed block in all six frames (3 forward + 3 reverse-complement).</li>
+<li>Step 2: report the longest ORF, its frame, and its aa and nt length.</li>
+<li>Step 3: state whether any ATG lacks a downstream stop (not an ORF).
+<strong>Verification habit:</strong> cross-check length in nt = 3 × aa + 3; confirm stop not counted as amino acid.</li>
+</ul>
+<h4>Information content of cell</h4>
+<p><strong><code>bio2-e-information-content-of-cell-1</code> — layer-by-layer bit budget of P. aeruginosa.</strong>
+Genome 5.0 Mbp; 2500 mRNA species × 900 nt max 4 copies; 1900 protein species × 350 aa max 5×10⁵ copies; 250 metabolite species max 2×10⁶ copies.</p>
+<ul>
+<li>Step 1: fix fields — b_bp = 2; b_aa = 5; b_mRNA_copy = ⌈log₂4⌉ = 2; b_prot_copy = ⌈log₂(5×10⁵)⌉ = 19; b_met_id = ⌈log₂250⌉ = 8; b_met_copy = ⌈log₂(2×10⁶)⌉ = 21.</li>
+<li>Step 2: genome = 5.0×10⁶ × 2 = 1.0×10⁷ bits = 1.25 MB.</li>
+<li>Step 3: transcriptome = 2500 × (900×2 + 2) = 4.505×10⁶ bits = 0.563 MB.</li>
+<li>Step 4: proteome = 1900 × (350×5 + 19) = 3.361×10⁶ bits = 0.420 MB.</li>
+<li>Step 5: metabolome = 250 × (8 + 21) = 7.25×10³ bits ≈ 0.91 kB.</li>
+<li>Step 6: total ≈ 2.23 MB; DNA share ≈ 56%.
+<strong>Verification habit:</strong> back-substitute bytes per layer and re-add; metabolome ~4 orders below genome; ⌈log₂20⌉ rounds up to 5 not 4.</li>
+</ul>
+<p><strong><code>bio2-e-information-content-of-cell-2</code> — density per volume and per mass; SSD comparison.</strong></p>
+<ul>
+<li>Step 1: convert chromosome to bytes: I = N_bp × 2 bits → ÷8.</li>
+<li>Step 2: cell volume in m³ (1 µm³ = 10⁻¹⁸ m³); bytes per m³ and GB per m³.</li>
+<li>Step 3: per gram — only DNA&#39;s own mass counts (DNA fraction of cell mass).</li>
+<li>Step 4: SSD: capacity ÷ whole-device volume; take the ratio (DNA ~4.6×10⁶× denser per volume).
+<strong>Verification habit:</strong> 1 µm³ = 10⁻¹⁸ m³ (10⁻¹⁵ is litres); 1 GB = 10⁹ bytes; per-mass uses DNA mass not cell mass.</li>
+</ul>
+<p><strong><code>bio2-e-information-content-of-cell-3</code> — human cell vs bacterium; interpretation.</strong></p>
+<ul>
+<li>Step 1: DNA layer: 2 bits per base pair for whole diploid content (6×10⁹ bp → 1.2×10¹⁰ bits).</li>
+<li>Step 2: proteome (sequence + ⌈log₂N⌉ copy number per species) and metabolome (identifier + copy number, no sequence).</li>
+<li>Step 3: compare layers; DNA holds ~10³× proteome and ~10⁴× metabolome in a human cell.</li>
+<li>Step 4: mechanism — metabolome molecules numerous but summarised; proteome bits almost all sequence.
+<strong>Verification habit:</strong> metabolome ~4 orders below genome; coding fraction (not genome size) decides DNA vs rest.</li>
+</ul>
+<p><strong><code>bio2-e-information-content-of-cell-4</code> — rule-by-rule justification.</strong></p>
+<ul>
+<li>Rule 1: base pair four states → log₂4 = 2 bits; Watson-Crick pairing makes second strand deterministic → no double-count.</li>
+<li>Rule 2: amino acid field must hold 20 values as integer bits → 5 (2⁴=16&lt;20≤32=2⁵).</li>
+<li>Rule 3: copy field sized by largest representable count (19 bits for N=300000), not molecule count.</li>
+<li>Rule 4: E. coli metabolome — 100 species × (7-bit id + 20-bit copy) = 2700 bits; compare with genome (4.6×10⁶ bp × 2 bits).
+<strong>Verification habit:</strong> attach a rule to every number — bits per symbol, integer fields rounded up, one copy-number integer per species, complementary strand adds nothing.</li>
+</ul>
+<h4>PCR and sequencing</h4>
+<p><strong><code>bio2-e-pcr-sequencing-1</code> — diagnostic PCR, E = 0.90, n = 32, N₀ = 30, V = 50 µL.</strong></p>
+<ul>
+<li>Step 1: growth factor = 1.9 per cycle; N_32 = 30 × 1.9^32.</li>
+<li>Step 2: 1.9^16 = 2.8844×10⁴; 1.9^32 = (2.8844×10⁴)² = 8.320×10⁸.</li>
+<li>Step 3: N_32 = 30 × 8.320×10⁸ = 2.496×10¹⁰ molecules.</li>
+<li>Step 4: concentration = 2.496×10¹⁰ / 50 µL = 4.99×10⁸ molecules/µL.</li>
+<li>Step 5: penalty vs ideal = (2/1.9)^32 = 5.2-fold lower than 2^32.
+<strong>Verification habit:</strong> cross-check with ln route: ln(1.9) = 0.641854 → 1.9^32 = e^20.5393 = 8.3198×10⁸; confirm 25 cycles fall short and 26 exceed when solving for cycles.</li>
+</ul>
+<p><strong><code>bio2-e-pcr-sequencing-2</code> — PCR cycles for a target.</strong></p>
+<ul>
+<li>Step 1: n = ln(N_t/N₀) / ln(1+E); round UP.</li>
+<li>Step 2: plug rounded n back into N₀(1+E)^n to confirm target reached.
+<strong>Verification habit:</strong> confirm rounding direction (UP for minimum threshold).</li>
+</ul>
+<p><strong><code>bio2-e-pcr-sequencing-3</code> — sequencing coverage, reads, GB.</strong></p>
+<ul>
+<li>Step 1: B = C × G; R = B / L; V = B × b / (8×10⁹) GB.</li>
+<li>Step 2: 30× human genome (3×10⁹ bp), 150 bp reads, 2 bits/base → B = 9×10¹⁰, R = 6×10⁸, V = 22.5 GB.
+<strong>Verification habit:</strong> B = C × G (multiply); bits÷8→bytes→GB; haploid not diploid genome size.</li>
+</ul>
+<h4>Chromatin and epigenetics</h4>
+<p><strong><code>bio2-e-chromatin-epigenetics-1</code> — nucleosome mechanism and euchromatin vs heterochromatin.</strong></p>
+<ul>
+<li>Step 1: DNA negative polyelectrolyte + positive histones → nucleosomes (beads-on-a-string).</li>
+<li>Step 2: euchromatin = loose/accessible/expressed; heterochromatin = tight/condensed/silenced.</li>
+<li>Step 3: epigenetic marks (methylation repressive, acetylation active) switch expression without sequence change.
+<strong>Verification habit:</strong> name one mark and its effect; do not claim epigenetics changes sequence.</li>
+</ul>
+<p><strong><code>bio2-e-chromatin-epigenetics-2</code> — packing DNA into a nucleus; ×125 density gain.</strong>
+Cell 50 µm → nucleus 10 µm.</p>
+<ul>
+<li>Step 1: diameter ratio = 50/10 = 5.</li>
+<li>Step 2: density gain = 5³ = 125 (not 5 — volume is cubic).</li>
+<li>Step 3: confirm with volumes V = πd³/6; ratio = 125.
+<strong>Verification habit:</strong> cube the diameter ratio; never use the linear ratio.</li>
+</ul>
+<p><strong><code>bio2-e-chromatin-epigenetics-3</code> — compaction ratio C = L_DNA / d_nucleus.</strong></p>
+<ul>
+<li>Step 1: consistent units (both µm or both bp-equivalent).</li>
+<li>Step 2: C = L_DNA ÷ d_nucleus.
+<strong>Verification habit:</strong> confirm units match before dividing.</li>
+</ul>
+<h4>Gene regulation</h4>
+<p><strong><code>bio2-e-gene-regulation-1</code> — lac output in four media.</strong>
+M1/M4: L=0.5 mM, G=2 mM → Low. M2: L=0.5, G=0 → High. M3: L=0, G=0 → Off.</p>
+<ul>
+<li>Step 1: M1 — repressor released (L&gt;0) but glucose keeps cAMP low → CAP empty → Low.</li>
+<li>Step 2: M2 — repressor released AND cAMP–CRP on CAP site → High.</li>
+<li>Step 3: M3 — CAP occupied but active repressor on operator → Off.</li>
+<li>Step 4: M4 same as M1 → Low; moving M1→M2 raises output via the activator arm only.
+<strong>Verification habit:</strong> truth-table cross-check (Yes/Yes=Low, No/Yes=Off, Yes/No=High, No/No=Off); allolactose — not lactose — is the inducer.</li>
+</ul>
+<p><strong><code>bio2-e-gene-regulation-2</code> — medium switch glucose 2 mM → 0 mM.</strong></p>
+<ul>
+<li>Step 1: before L&gt;0,G&gt;0 → Low; after L&gt;0,G=0 → High.</li>
+<li>Step 2: only activator arm changed (cAMP rises, CRP occupies CAP).
+<strong>Verification habit:</strong> confirm exactly one arm changed; state cAMP–CRP→CAP→polymerase chain.</li>
+</ul>
+<p><strong><code>bio2-e-gene-regulation-3</code> — regulon vs operon.</strong></p>
+<ul>
+<li>Step 1: operon = one promoter, co-transcribed cluster; regulon = one TF, many dispersed promoters.</li>
+<li>Step 2: fan-out = TF molecules × promoters per TF.
+<strong>Verification habit:</strong> distinguish regulon TF (one protein, many promoters) from operon (one promoter, many genes).</li>
+</ul>
+<h4>DNA editing / CRISPR</h4>
+<p><strong><code>bio2-e-dna-editing-tools-1</code> — CRISPR guide specificity in a human genome.</strong></p>
+<ul>
+<li>Step 1: n_g = 20, n_PAM = 3 (NGG); total = 23.</li>
+<li>Step 2: p_match = 4⁻²³ = 2⁻⁴⁶ ≈ 1.4×10⁻¹⁴.</li>
+<li>Step 3: N_matches = 3×10⁹ × 1.4×10⁻¹⁴ ≈ 4.2×10⁻⁵ → about one expected match in the genome (unique targeting).
+<strong>Verification habit:</strong> confirm PAM in exponent but not base-paired by guide; haploid vs diploid genome size as stated.</li>
+</ul>
+<p><strong><code>bio2-e-dna-editing-tools-2</code> — restriction-site frequency.</strong></p>
+<ul>
+<li>Step 1: P(site) = (1/4)^n = 4⁻ⁿ.</li>
+<li>Step 2: N_sites ≈ N / 4ⁿ; 6-cutter ≈ once per 4096 bp.
+<strong>Verification habit:</strong> recompute 4ⁿ; confirm N is searchable length (~genome minus edge effects).</li>
+</ul>
+<p><strong><code>bio2-e-dna-editing-tools-3</code> — PAM role and guide structure.</strong></p>
+<ul>
+<li>Step 1: crRNA base-pairs with target DNA; tracrRNA scaffolds Cas9; Cas9 cuts.</li>
+<li>Step 2: PAM (e.g. NGG) required for cutting but NOT base-paired by crRNA.</li>
+<li>Step 3: cut ~3 bp upstream of PAM.
+<strong>Verification habit:</strong> explicitly state PAM required for cleavage but not base-paired by crRNA.</li>
+</ul>
+<h4>Translation and proofreading</h4>
+<p><strong><code>bio2-e-translation-proofreading-1</code> — Boltzmann selectivity.</strong></p>
+<ul>
+<li>Step 1: k_BT = 8.617×10⁻⁵ eV/K × 298 K = 0.0257 eV ≈ 0.026 eV.</li>
+<li>Step 2: selectivity P_c/P_i = exp(ΔG/k_BT) = exp(0.1/0.026) = exp(3.85) ≈ 47.</li>
+<li>Step 3: error fraction P_err = 1/(1+47) = 0.021 ≈ 2% wrong.</li>
+<li>Step 4: measured ΔG = 0.0001 eV → exp(0.0038) = 1.004 → P_err ≈ 50% wrong.
+<strong>Verification habit:</strong> recompute e^(ΔG/0.026); confirm ΔG=0.1 eV is the hydrogen-bonding prediction and 0.0001 eV the measured (too-small) value.</li>
+</ul>
+<p><strong><code>bio2-e-translation-proofreading-2</code> — kinetic error rate.</strong></p>
+<ul>
+<li>Step 1: k_cat = 100 s⁻¹; k_pep = 10² × 100 = 10⁴ s⁻¹; k_off = 10⁻⁶ × 100 = 10⁻⁴ s⁻¹.</li>
+<li>Step 2: first checkpoint specificity D1 = k_pep/k_off = 10⁸ → error contribution 10⁻⁸.</li>
+<li>Step 3: k_c = 10⁻⁴ × 100 = 10⁻² s⁻¹; second checkpoint specificity k_cat/k_c = 10⁴ → error contribution 10⁻⁴.</li>
+<li>Step 4: P_err = 10⁻⁸ × 10⁻⁴ = 10⁻¹² (one wrong residue per 10¹² incorporations).
+<strong>Verification habit:</strong> multiply (don&#39;t add) the two escape probabilities; detachment points are reactions 1 and 3.</li>
+</ul>
+<p><strong><code>bio2-e-translation-proofreading-3</code> — ribosome translation mechanism.</strong></p>
+<ul>
+<li>Step 1: mRNA read 5′→3′; tRNAs deliver amino acids; peptidyl-transferase forms bonds; chain grows N→C.</li>
+<li>Step 2: stop codon → release factor → polypeptide released.
+<strong>Verification habit:</strong> state 5′→3′ mRNA and N→C polypeptide; name the peptide-bond step.</li>
+</ul>
+<h4>Applied biotech</h4>
+<p><strong><code>bio2-e-applied-biotech-1</code> — chance ORFs in an engineered genome.</strong></p>
+<ul>
+<li>Step 1: P(n) = (1/64)(61/64)^(n−1)(3/64); E = 2·L_genome·P(n).</li>
+<li>Step 2: long ORFs interpreted as designed, not chance.
+<strong>Verification habit:</strong> recompute E; confirm factor of 2 for both strands.</li>
+</ul>
+<hr>
 <h2>5. Calculator coverage matrix</h2>
 <table>
 <thead>
@@ -1727,6 +1956,9 @@ Walk through each of the four rules with numbers attached.</p>
 <li><input disabled="" type="checkbox"> Memorize anchors: 64 codons, 61 sense + 3 stop, 20 amino acids, degenerate but unambiguous; AUG start, UAA/UAG/UGA stop.</li>
 <li><input disabled="" type="checkbox"> Know which calculator maps to which topic (Section 5) and which items are HAND CALCULATION (Section 6).</li>
 <li><input disabled="" type="checkbox"> Practice the six workflows (Section 4) until automatic.</li>
+<li><input disabled="" type="checkbox"> Memorize the three reading frames per strand and six frames for dsDNA; know that an ORF runs ATG → first in-frame stop.</li>
+<li><input disabled="" type="checkbox"> Memorize the lac operon AND gate: High needs lactose present AND glucose absent; know the four truth-table cells.</li>
+<li><input disabled="" type="checkbox"> Memorize the Boltzmann and kinetic proofreading error-rate forms and that k_BT ≈ 0.026 eV at 298 K.</li>
 </ul>
 <h3>During the exam — every numerical answer</h3>
 <ul>
@@ -1739,6 +1971,10 @@ Walk through each of the four rules with numbers attached.</p>
 <li><input disabled="" type="checkbox"> CRISPR: PAM in exponent, not base-paired by guide.</li>
 <li><input disabled="" type="checkbox"> Proofreading: multiply escape probabilities (two checkpoints); kinetic proofreading costs GTP.</li>
 <li><input disabled="" type="checkbox"> Lac operon: AND gate; L=0 → Off regardless of glucose; glucose present → Low (not High).</li>
+<li><input disabled="" type="checkbox"> If the question gives printed letters, join lines before scanning; every ATG can start an ORF — find all, take longest.</li>
+<li><input disabled="" type="checkbox"> For &quot;highest/lowest&quot; information questions, compare layers in the same unit (bits or bytes), not molecule counts.</li>
+<li><input disabled="" type="checkbox"> For concentration questions, convert volume to litres (or use 1 copy/fL ≈ 1.66 nM) and divide molecule count by volume exactly once.</li>
+<li><input disabled="" type="checkbox"> For coverage questions, B = C × G (multiply), then R = B / L, then V = B × b / (8×10⁹) GB.</li>
 </ul>
 <h3>After computing, before moving on</h3>
 <ul>
@@ -1746,6 +1982,8 @@ Walk through each of the four rules with numbers attached.</p>
 <li><input disabled="" type="checkbox"> Sanity-check magnitude (PCR 30 cycles ≈ 10⁹-fold; genome bits ≈ billions; metabolome ≪ genome).</li>
 <li><input disabled="" type="checkbox"> State units and assumptions (stop included/excluded; both strands; haploid genome).</li>
 <li><input disabled="" type="checkbox"> If no calculator exists for the item, confirm HAND CALCULATION by hand, not guessed.</li>
+<li><input disabled="" type="checkbox"> Confirm the stop codon was never counted as an amino acid and that j − i is divisible by 3 for any ORF.</li>
+<li><input disabled="" type="checkbox"> Confirm you rounded UP for cycle counts and threshold lengths, and DOWN only when a maximum fitting length is requested.</li>
 </ul>
 <hr>
 <h2>Source files read (not modified)</h2>
@@ -1767,6 +2005,142 @@ Walk through each of the four rules with numbers attached.</p>
 <li><code>src/bio2/parts/formulas-translation-proofreading.json</code></li>
 </ul>
 <p><strong>Note:</strong> <code>src/bio2/content.json</code> and <code>src/bio2/calculators.js</code> (singular) do not exist — content is split into <code>src/bio2/parts/</code> and calculators are individual files under <code>src/bio2/calculators/</code>. <code>src/bio2/parts/practice-biomolecular-structures.json</code> does not exist (0 practice questions for that topic).</p>
+<hr>
+<h2>Appendix — one-line verification summary (memorize these)</h2>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Rule / formula</th>
+<th>Anchor value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Codons total</td>
+<td>4³</td>
+<td>64</td>
+</tr>
+<tr>
+<td>Sense vs stop codons</td>
+<td>64 − 3</td>
+<td>61 sense, 3 stop</td>
+</tr>
+<tr>
+<td>Amino acids</td>
+<td>distinct meanings</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Bits per base pair</td>
+<td>log₂4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Bits per amino acid</td>
+<td>⌈log₂20⌉</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Bits per byte</td>
+<td>—</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Copy-number field</td>
+<td>⌈log₂ N⌉</td>
+<td>rounds up</td>
+</tr>
+<tr>
+<td>ORF probability</td>
+<td>(1/64)(61/64)^(n−1)(3/64)</td>
+<td>exponent n−1</td>
+</tr>
+<tr>
+<td>Expected chance ORFs</td>
+<td>2 × L_genome × P(n)</td>
+<td>factor 2 = two strands</td>
+</tr>
+<tr>
+<td>ORF aa length</td>
+<td>(j − i)/3</td>
+<td>j−i divisible by 3</td>
+</tr>
+<tr>
+<td>ORF nt length incl. stop</td>
+<td>3(n+1)</td>
+<td>stop not an aa</td>
+</tr>
+<tr>
+<td>Reading frames (dsDNA)</td>
+<td>3 per strand × 2</td>
+<td>6 total</td>
+</tr>
+<tr>
+<td>PCR copies</td>
+<td>N₀(1+E)ⁿ</td>
+<td>E=1 → doubles</td>
+</tr>
+<tr>
+<td>PCR cycles</td>
+<td>ln(N_t/N₀)/ln(1+E)</td>
+<td>round UP</td>
+</tr>
+<tr>
+<td>Coverage</td>
+<td>C = B/G</td>
+<td>multiply</td>
+</tr>
+<tr>
+<td>Reads</td>
+<td>R = B/L</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Data volume GB</td>
+<td>B×b/(8×10⁹)</td>
+<td>÷8 once</td>
+</tr>
+<tr>
+<td>Concentration nM</td>
+<td>N×10²⁴/(N_A·V_fL)</td>
+<td>1 copy/fL ≈ 1.66 nM</td>
+</tr>
+<tr>
+<td>Compaction ratio</td>
+<td>L_DNA/d_nucleus</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Density gain</td>
+<td>(d_cell/d_nucleus)³</td>
+<td>cube the ratio</td>
+</tr>
+<tr>
+<td>Lac High gate</td>
+<td>1_{L&gt;0} · 1_{G=0}</td>
+<td>AND gate</td>
+</tr>
+<tr>
+<td>CRISPR match prob</td>
+<td>4^{−(n_g+n_PAM)}</td>
+<td>PAM in exponent</td>
+</tr>
+<tr>
+<td>Restriction sites</td>
+<td>N/4ⁿ</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Boltzmann selectivity</td>
+<td>e^(ΔG/k_BT)</td>
+<td>k_BT≈0.026 eV at 298 K</td>
+</tr>
+<tr>
+<td>Kinetic error rate</td>
+<td>(k_off/k_pep)(k_c/k_cat)</td>
+<td>multiply checkpoints</td>
+</tr>
+</tbody></table>
 
 
     </main>
