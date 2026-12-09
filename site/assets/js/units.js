@@ -139,12 +139,13 @@
     'mol/l':   { dim: 'molarity', factor: 1000 },
 
     /* diffusion coefficient — base m^2/s */
-    'm²/s':  { dim: 'diffusivity', factor: 1 },
-    'm2/s':  { dim: 'diffusivity', factor: 1 },
-    'cm²/s': { dim: 'diffusivity', factor: 1e-4 },
-    'µm²/s': { dim: 'diffusivity', factor: 1e-12 },
-    'um²/s': { dim: 'diffusivity', factor: 1e-12 },
-    'nm²/s': { dim: 'diffusivity', factor: 1e-18 },
+    'm²/s':   { dim: 'diffusivity', factor: 1 },
+    'm2/s':   { dim: 'diffusivity', factor: 1 },
+    'cm²/s':  { dim: 'diffusivity', factor: 1e-4 },
+    'mm²/s':  { dim: 'diffusivity', factor: 1e-6 },
+    'µm²/s':  { dim: 'diffusivity', factor: 1e-12 },
+    'um²/s':  { dim: 'diffusivity', factor: 1e-12 },
+    'nm²/s':  { dim: 'diffusivity', factor: 1e-18 },
 
     /* viscosity — base Pa·s (declared twice in some curricula) */
     'mPa·s': { dim: 'viscosity', factor: 1e-3 },
