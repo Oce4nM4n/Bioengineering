@@ -1485,3 +1485,127 @@ Four notable gaps identified across the 14 calculators and 39 practice questions
 | plate-count dilution | (none) | q-omics-2, q-planet-4 | High | undo dilution before F |
 | MIC corrosion | (none) | none | Low | conceptual only, acronym disambiguation |
 
+
+---
+
+## 7. Worked Problem Workflows A–E
+
+Five end-to-end exam-problem workflows, one per question type. Each shows the question shape, the formulas/calculators in order, the decision tree, and the generalized pattern you can reuse on any same-type question.
+
+---
+
+### Workflow A — Growth numerical (Question type: Numerical calculation)
+
+**Question shape:** "Culture X, generation time g, inoculum N₀ at t₀. Find (a) μ, (b) time to reach target N, (c) density at time t. Watch units: g may be in minutes, target may be 10⁹ not 10⁸."
+
+**Formulas:** `bio5-f-growth-kinetics-generation-time` (μ = 0.693/g), `bio5-f-growth-kinetics-exponential-growth` (N = N₀·e^(μ(t−t₀)), log₁₀ form)
+
+**Calculator:** `calc-batch-growth`
+
+**Decision tree & steps:**
+1. **Unit check first.** Is g in minutes? Convert to hours (÷60). Is the target density 10⁸ or 10⁹? Read exactly.
+2. **μ from g:** μ = 0.693/g (g in hours → μ in h⁻¹). Sanity: fast grower g=20 min → μ ≈ 2.08 h⁻¹; slow g=30 h → μ ≈ 0.023 h⁻¹.
+3. **Time to target:** t = t₀ + ln(N_target/N₀)/μ. Alternatively by doublings: n = log₂(N_target/N₀), t = t₀ + n·g.
+4. **Density at time t:** N = N₀·e^(μ(t−t₀)). Base-10 cross-check: log₁₀N = log₁₀N₀ + μ(t−t₀)/2.303 — multiply μt by 2.303 going to base-10, never divide.
+5. **Phase sanity:** Is the computed t still in exponential phase? If the question places t in stationary/death, the exponential equation no longer applies (μ → 0 or < 0).
+
+**Example (from q-growth-kinetics-1):** g = 35 min = 0.5833 h; μ = 1.188 h⁻¹; t to 3.0×10⁸ from 1.5×10⁶ = ln(200)/1.188 = 4.46 h; N at 2.5 h = 2.9×10⁷ cells/mL.
+
+**Generalized pattern:** any "reach target / density at time / inoculum needed" growth problem follows steps 1–4; rearrange the equation for whichever variable is missing.
+
+**Common traps:** g in minutes not hours (60× error); target 10⁸ vs 10⁹; dividing by 2.303 instead of multiplying; applying exponential equation past the knick point.
+
+---
+
+### Workflow B — Explain mechanism with named process (Question type: Explain mechanism)
+
+**Question shape:** "Describe process P. Name the electron donor, carbon source, energy source, terminal electron acceptor. Write the balanced reaction. Explain why it matters (e.g., oxygenation, methane hold, carbon pump)."
+
+**Formulas:** `bio5-f-microbial-metabolism-overall-reactions` (photosynthesis, fermentation, aerobic respiration, methanogenesis), `bio5-f-microbial-metabolism-redox-free-energy` (ΔG°′ = −nFΔE°′), `bio5-f-microbial-metabolism-atp-yield` (N_ATP = N_SLP + a·N_NADH + b·N_FADH₂)
+
+**Calculator:** `redox-free-energy-calculator` (only if potentials are given)
+
+**Decision tree & steps:**
+1. **Classify by axes.** Energy: phototroph (light) vs chemotroph (chemical). Carbon: autotroph (CO₂) vs heterotroph (organic). Name the combo (photoautotroph, chemoheterotroph, etc.).
+2. **Identify donor/acceptor/carbon.** Example: methanogenesis — donor H₂, acceptor CO₂, carbon from CO₂. Aerobic respiration — donor glucose/organic, acceptor O₂.
+3. **Write balanced reaction.** Use the overall-reactions formula; check atom balance (C, H, O) and electron balance (24 e⁻ per glucose aerobically; 8 e⁻ per CO₂→CH₄).
+4. **Energy yield if asked.** ΔE°′ = E_acceptor − E_donor; ΔG°′ = −nFΔE°′ (n from balanced half-reactions; H₂ → 2 e⁻, CO₂→CH₄ → 8 e⁻). Convert J→kJ (÷1000).
+5. **ATP if asked.** N_ATP = N_SLP + a·N_NADH + b·N_FADH₂; fermentation = N_SLP only (2 ATP); aerobic ≈ 30–32 ATP.
+6. **Significance.** Example: cyanobacterial oxygenation → aerobes/eukaryotes; methanogenesis holds carbon as CH₄ (not CO₂), greenhouse effect; methanotrophy at oxic–anoxic interface consumes CH₄ + 2O₂.
+
+**Example (from q-metabolism-2):** H₂ donor E = −0.41 V; Fe³⁺ acceptor E = +0.77 V; n = 2; ΔE = 1.18 V; ΔG = −227.7 kJ/mol. S⁰ acceptor ΔE = 0.14 V; ΔG = −27.0 kJ/mol → Fe³⁺ preferred (8.4× energy).
+
+**Generalized pattern:** any "describe the process" answer = axes classification + donor/acceptor/carbon + balanced reaction + energy + significance.
+
+**Common traps:** donor−acceptor sign order; J vs kJ; n = 2 for H₂ but 8 for CO₂→CH₄; fermentation ≠ anaerobic respiration (no external acceptor); "prokaryote ≠ primitive".
+
+---
+
+### Workflow C — Read figure/spectrum, argue both sides (Question type: Read figure/spectrum)
+
+**Question shape:** "Figure shows X over time with error bars. (a) fold change? (b) significant? (c) decide hypothesis A vs B? (d) toxin/structure/disease if relevant."
+
+**Formulas:** none numerical (fold change by hand); `bio5-f-omics-and-microbiomes-plate-count-anomaly` only if CFU vs microscopy given
+
+**Calculator:** none — HAND CALCULATION / graph reading
+
+**Decision tree & steps:**
+1. **Read axes and units.** Log vs linear scale? Error bars = what (SD, SE, 95% CI)?
+2. **Compute fold change.** later/earlier; compare to any claimed factor ("about threefold" → within reading precision).
+3. **Significance.** Is the difference larger than the error bars? A 0.005 µg/L rise inside ±0.10 error bars is NOT significant.
+4. **Hypothesis test.** If both hypotheses predict the same observation, the observation cannot decide between them — name the missing control (axenic vs microbiome-suppressed).
+5. **Toxin/disease if asked.** Name toxin, syndrome, structural features (domoic acid: three carboxyls, conjugated dienoic chain, N-H ring; amnesic shellfish poisoning).
+
+**Example (from q-carbon-3):** chlorophyll 0.075 → 0.20 = 2.67× (≈ threefold within precision); Day 4→6 rise 0.005 inside error bars → plateaued; direct-mineral vs microbiome not decidable from chlorophyll alone; domoic acid / ASP / three carboxyls + dienoic chain + N-H ring.
+
+**Generalized pattern:** fold change → error-bar comparison → causal limits → named entity if domain-specific.
+
+**Common traps:** claiming significance for changes inside error bars; overclaiming causality from correlation; log-axis misreading (fold change, not difference).
+
+---
+
+### Workflow D — Propose process/design/application (Question type: Propose process/design)
+
+**Question shape:** "Design/propose a process to achieve X. Give balanced reaction, limiting reactant, outputs, mass balance, where to locate, what limits performance."
+
+**Formulas:** `bio5-f-carbon-and-climate-methanisation-stoichiometry` (CO₂ + 4H₂ → CH₄ + 2H₂O); `bio5-f-biofilms-diffusion-time-calculator` (if biofilm reactor); `bio5-f-biofilms-log-reduction-calculator` (if disinfection target)
+
+**Calculator:** `methanisation-stoichiometry-calculator`; `biofilms-diffusion-time-calculator`; `biofilms-log-reduction-calculator`
+
+**Decision tree & steps:**
+1. **Write balanced reaction.** Check electron balance (C +4 → −4 = 8 e⁻; 4 H₂ donate 8 e⁻; H₂:CO₂ = 4:1).
+2. **Identify limiting reactant.** Compare required H₂ (4 × CO₂) to available H₂; the shortfall sets throughput.
+3. **Compute outputs.** CH₄ = CO₂ consumed; H₂O = 2 × CH₄; leftover = excess reactant − consumed.
+4. **Electron balance.** mol e⁻/h = 8 × mol CH₄/h = 2 × mol H₂ consumed/h — both must agree.
+5. **Mass balance.** mass in = mass out (within rounding); if not, find the arithmetic error.
+6. **Location/limits.** CO₂ point source near H₂ supply (electrolyser); limits: H₂ availability, CO₂ purity, mass transfer, reactor kinetics, energy efficiency (CH₄ HHV vs H₂ input).
+
+**Example (from q-applications-3):** CO₂ 500 mol/h, H₂ 1500 mol/h → H₂ limiting (need 2000). CH₄ = 375 mol/h = 6.02 kg/h; H₂O = 750 mol/h; CO₂ leftover = 125 mol/h; e⁻ = 3000 mol/h; mass balances at 19528 vs 19530 g/h. Locate at biogas/cement/steel near electrolyser.
+
+**Generalized pattern:** any "design the reactor/process" = balanced reaction → limiting reactant → outputs → electrons → mass balance → siting/limits.
+
+**Common traps:** H₂:CO₂ = 1:4 inverted; counting all feed when one reactant limits; forgetting leftover; O₂ from electrolyser not consumed in reactor.
+
+---
+
+### Workflow E — Name / recall / define (Question type: Name-recall-define)
+
+**Question shape:** "Name the three HGT routes and which needs contact. Define S_AB. What is the great plate count anomaly? Why is rRNA a molecular clock? What are the three lines of descent?"
+
+**Formulas:** `bio5-f-microbial-taxonomy-sab-association`, `bio5-f-microbial-taxonomy-molecular-clock`, `bio5-f-microbial-planet-binary-fission-doublings`, `bio5-f-omics-and-microbiomes-plate-count-anomaly` (definitions only — recall, not compute)
+
+**Calculator:** none — pure recall
+
+**Decision tree & steps:**
+1. **Parse what is being named.** Count of items? (three routes, three lines, four mechanisms.) Names exactly as in module (transformation/transduction/conjugation; Bacteria/Archaea/Eukarya).
+2. **Define precisely.** S_AB = ΣN_ij·N′_ij — similarity, not distance, not date. Plate anomaly F = N_total/N_colonies — typically 10–100×, culturable = 1/F.
+3. **Distinguish near-synonyms.** MIC (minimum inhibitory concentration) vs MIC (microbially influenced corrosion). Aerobic respiration vs fermentation (external acceptor present/absent). rRNA clock: d = 2rt — both lineages change.
+4. **Give one example per item.** HGT: transformation (S. pneumoniae), transduction (S. aureus phage), conjugation (E. coli R plasmid).
+5. **Watch "why" sub-parts.** rRNA is universal + constrained + variable + long. Three lines of descent = Woese-Fox from rRNA S_AB matrix.
+
+**Example:** Three HGT routes — transformation (naked DNA, competence), transduction (phage), conjugation (pilus, contact). Conjugation needs contact; plasmids move by conjugation; any gene incl. resistance moves best by conjugation (R plasmids).
+
+**Generalized pattern:** name → define → distinguish → example → why.
+
+**Common traps:** "prokaryotes are primitive"; branch length = time; S_AB as a date; DNA presence ≠ activity; plate count = census of community.
+
