@@ -287,6 +287,62 @@ Type: Calculation · Difficulty: medium · Formulas: reading-frame formula.</p>
 </ol>
 <p><strong>Trap:</strong> (d) extends the chain instead of truncating it, a silent mutation still changes the codon, and transition vs transversion is decided by purine or pyrimidine class, not base similarity.</p>
 <hr>
+<h3>3.2 Darwin&#39;s framework: variation, inheritance, selection, gene pool</h3>
+<p><strong>Priority:</strong> high · <strong>4 exam items</strong> (bio4-q-darwinian-framework-1 through -4) · 3 of 24 questions name this topic · high because it carries the gene-pool concept, the Hardy-Weinberg null model, the one-generation selection result and the fluctuation test.</p>
+<p><strong>Theory.</strong> Darwin enters BIO4 phenomenologically: three pillars, with no mechanism for inheritance — the gap the later mutation/repair slides fill. The three pillars are natural variation (individuals differ in traits affecting survival and reproduction), inheritance (differences pass parent to offspring) and selection (carriers of a heritable trait that leaves more offspring become more common). &quot;Survival of the fittest&quot; is shorthand for differential reproductive success, not a fight to the death; fitness is measured in offspring contributed. Evolution is a change in allele frequencies in a population — the population, not the individual, is the unit of evolution, and the gene pool is where that change is recorded. Hardy-Weinberg gives the null genotype frequencies from allele frequencies; selection shifts them one generation at a time; the fluctuation test distinguishes random mutation during growth from mutation only at plating.</p>
+<p><strong>Key formulas:</strong> <code>bio4-f-darwinian-framework-hardy-weinberg</code>, <code>bio4-f-darwinian-framework-selection-change</code>, <code>bio4-f-darwinian-framework-fluctuation-test</code>.</p>
+<p>$$ p^{2} + 2pq + q^{2} = (p+q)^{2} = 1, \qquad p + q = 1 $$</p>
+<p>$$ \Delta p = \frac{s p q^{2}}{1 - s q^{2}} \quad (\text{recessive}), \qquad \Delta p = -\frac{s p q^{2}}{1 - s + s q^{2}} \quad (\text{dominant}) $$</p>
+<p>$$ \mathrm{Var}(N) = \langle N \rangle \quad (\text{constant variance}), \qquad \mathrm{Var}(N) \approx \langle N \rangle^{2} \quad (\text{mutation during growth}) $$</p>
+<p>| Calculators | gene-pool-and-selection-calculator |
+| Sims | none |
+| Practice questions | 4: <code>bio4-q-darwinian-framework-1</code> through <code>-4</code> |
+| Worked examples | 3 (Hardy-Weinberg, selection change, fluctuation test) |</p>
+<p><strong>General procedure.</strong></p>
+<ol>
+<li>Count gene copies, not individuals: a diploid sample of N individuals has 2N gene copies; p = (2N_AA + N_Aa)/(2N), q = 1 − p.</li>
+<li>Hardy-Weinberg prediction: expected genotype frequencies p², 2pq, q²; expected counts multiply by N.</li>
+<li>Selection: choose recessive vs dominant form; compute mean fitness, then Δp; a recessive allele is sheltered in heterozygotes and falls slowly, a dominant one is exposed and falls faster.</li>
+<li>Fluctuation test: compare Var(N)/⟨N⟩ to 1 (Poisson, mutations at plating) vs ⟨N⟩ (random mutation during growth); variance &gt;&gt; mean means early mutations were cloned.</li>
+</ol>
+<p><strong>Worked-example walkthrough — <code>bio4-q-darwinian-framework-1</code> (Hardy-Weinberg).</strong>
+300 moths: 150 AA, 100 Aa, 50 aa.</p>
+<ol>
+<li>Gene copies: 2 × 300 = 600.</li>
+<li>Allele counts: A = 2(150) + 100 = 400 → p = 400/600 = 0.667; a = 100 + 2(50) = 200 → q = 200/600 = 0.333.</li>
+<li>Expected frequencies: p² = 0.444 (AA), 2pq = 0.444 (Aa), q² = 0.111 (aa).</li>
+<li>Expected counts in 300: 133 AA, 133 Aa, 33 aa.</li>
+<li>Compare: homozygotes over-represented, heterozygote under-represented → heterozygote deficit (inbreeding, assortative mating, or selection against heterozygotes).</li>
+</ol>
+<p><strong>Trap:</strong> p and q are fractions of gene copies (denominator 2N), not fractions of individuals; the heterozygote term carries the factor 2 because Aa can arise in two orders; Hardy-Weinberg is a null prediction for the next generation, not a claim that genotypes never change.</p>
+<hr>
+<h3>3.3 Sources of genetic variability: mutation, recombination, HGT, duplication, GWAS</h3>
+<p><strong>Priority:</strong> high · <strong>4 exam items</strong> (bio4-q-sources-of-genetic-variability-1 through -4) · 3 of 24 questions name this topic · high because it answers where biodiversity comes from and carries GWAS, Manhattan plots and heritability.</p>
+<p><strong>Theory.</strong> Three natural processes generate variability within a species — mutation, recombination in sexual reproduction, and horizontal transfer of DNA — and with duplication they answer where biodiversity comes from; selection can only sort what these processes supply. A mutation is a base-pair change escaping repair (proofreading, mismatch repair, excision repair); a transition swaps within a base class (A↔G, T↔C), a transversion swaps between classes (A↔T, G↔C), and transitions dominate (cytosine deamination gives C→T). Mutation outcomes: silent, missense, nonsense, loss-of-stop, frameshift. GWAS tests each SNP with a Z-test and plots −log₁₀P on a Manhattan plot; the genome-wide threshold Bonferroni-corrects α/m; broad-sense heritability h² = V_G/V_P measures the genetic share of phenotypic variance.</p>
+<p><strong>Key formulas:</strong> <code>bio4-f-sources-of-genetic-variability-gwas-z-test</code>, <code>bio4-f-sources-of-genetic-variability-manhattan-bonferroni</code>, <code>bio4-f-sources-of-genetic-variability-heritability</code>.</p>
+<p>$$ Z = \frac{\hat{\beta}}{\mathrm{SE}(\hat{\beta})}, \quad P = 2,\Phi(-|Z|) $$</p>
+<p>$$ H = -\log_{10} P, \quad P_{\mathrm{thr}} = \frac{\alpha}{m} $$</p>
+<p>$$ h^{2} = \frac{V_G}{V_P}, \qquad V_P = V_G + V_E $$</p>
+<p>| Calculators | gwas-and-heritability-calculator |
+| Sims | none |
+| Practice questions | 4: <code>bio4-q-sources-of-genetic-variability-1</code> through <code>-4</code> |
+| Worked examples | 2 (GWAS/Manhattan, heritability) |</p>
+<p><strong>General procedure.</strong></p>
+<ol>
+<li>Classify each base change as transition (within class) or transversion (between classes), then silent/missense/nonsense/loss-of-stop/frameshift by codon effect.</li>
+<li>Name the three natural variability generators with mechanism + example: mutation (replication errors, e.g. C→T deamination), recombination (crossing-over in meiosis), horizontal transfer (virus-mediated uptake, transposons); plus duplication (extra gene copy).</li>
+<li>GWAS: Z = β̂/SE(β̂), P = 2Φ(−|Z|); Manhattan height H = −log₁₀P; genome-wide threshold P_thr = α/m; a peak is significant only if its P &lt; P_thr.</li>
+<li>Heritability: h² = V_G/V_P; it is a population- and environment-specific fraction of variance, not a fixed property of the trait.</li>
+</ol>
+<p><strong>Worked-example walkthrough — <code>bio4-q-sources-of-genetic-variability-3</code> (GWAS/Manhattan).</strong>
+1,800 adults, 800,000 SNPs, family-wise α = 0.05.</p>
+<ol>
+<li>Threshold: P_thr = 0.05/800,000 = 6.25×10⁻⁸; Manhattan height = −log₁₀(6.25×10⁻⁸) = 7.20.</li>
+<li>rs5001: β̂ = 0.90, SE = 0.30 → Z = 3.00; P = 2Φ(−3) = 2.70×10⁻³; height 2.57; not significant (P &gt; P_thr).</li>
+<li>rs9002: β̂ = 2.40, SE = 0.30 → Z = 8.00; P = 1.24×10⁻¹⁵; height 14.91; significant (P &lt; P_thr).</li>
+</ol>
+<p><strong>Trap:</strong> The genome-wide threshold is α/m with m = number of independent tests, not α alone; a per-test threshold of 10⁻⁴ is not genome-wide significant when m is large; heritability describes variance across individuals in one population/environment, not the fraction of an individual&#39;s trait that is genetic; Manhattan height must be compared against −log₁₀(P_thr), not read as a p-value directly.</p>
+<hr>
 <h3>3.4 Molecular phylogenetics: tree of life, rRNA alignments, molecular clocks and LUCA</h3>
 <p><strong>Priority:</strong> medium · <strong>2 exam items</strong> (Q2, Q3) · Q2 is one of only 3 derive-skill questions · 4 deep dives below · medium because only two exam-list questions reach it, but Q2 carries the derivation skill.</p>
 <p><strong>Theory.</strong> The tree of life is built from rRNA sequence comparisons; LUCA is reconstructed at about 4.2 billion years ago. Sequence comparison uses alignments scored match +1 / mismatch −1 / gap −1 (Needleman-Wunsch); distances feed distance-based trees; molecular clocks date divergence with c = kt (equivalently t = c/k) using anchor points (1.8, 3.4, 20.0 MY).</p>
@@ -829,6 +885,971 @@ Type: Argument · Difficulty: medium · Formulas: none (conceptual). Maps to pro
 </ol>
 <p><strong>Trap:</strong> For E7 there is no single &quot;right&quot; answer; the answer must weigh both sides and state a condition — a one-sided answer loses marks.</p>
 <hr>
+<h3>3.11 Exercise-sheet deep dives (remaining practice questions)</h3>
+<p>Fifteen exercise-sheet questions sit outside the numbered exam list (Q1–Q24). Two were already deep-dived in their topic sections (<code>bio4-q-exercise-02</code>, <code>bio4-q-exercise-08</code> in section 3.1). The remaining fourteen are covered here, grouped by topic, each with question, answer, solution steps and trap.</p>
+<h4>3.11.1 Darwin&#39;s framework</h4>
+<p><strong>Deep-dive: <code>bio4-q-exercise-01</code> (Hardy-Weinberg from genotype counts).</strong>
+Type: Calculation · Difficulty: medium · Topic: Darwin&#39;s framework · Formulas: Hardy-Weinberg.</p>
+<p><strong>Question:</strong> In a sample of 400 individuals scored at one locus, 144 are AA, 192 are Aa and 64 are aa. (a) What are the allele frequencies p (of A) and q (of a)? (b) What are the Hardy-Weinberg expected genotype frequencies f(AA), f(Aa), f(aa)? (c) Does the observed sample match Hardy-Weinberg expectations, and what would a mismatch mean?</p>
+<p><strong>Answer:</strong> (a) p = (2·144 + 192)/(2·400) = 480/800 = 0.60 and q = 0.40. (b) f(AA) = 0.36, f(Aa) = 0.48, f(aa) = 0.16; expected counts out of 400: 144 AA, 192 Aa, 64 aa. (c) The observed counts (144, 192, 64) equal the Hardy-Weinberg expectations exactly, so the population is consistent with random mating and no selection, mutation, migration or drift at this locus. A mismatch would signal departure from one of those conditions.</p>
+<p><strong>Solution steps:</strong></p>
+<ol>
+<li>Convert genotype counts to allele frequencies: each individual carries two copies, so p = (2·N(AA) + N(Aa)) / (2·N). — <code>p = 480/800 = 0.60, q = 0.40</code></li>
+<li>Apply Hardy-Weinberg: f(AA) = p², f(Aa) = 2pq, f(aa) = q². — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">0.36</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0.48</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0.16</span></span></span></span></span></li>
+<li>Multiply by N = 400: 144, 192, 64 — identical to observed. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">o</span><span class="mord mathnormal">b</span><span class="mord mathnormal" style="margin-right:0.02778em;">ser</span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="mord mathnormal">e</span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">e</span><span class="mord mathnormal">x</span><span class="mord mathnormal">p</span><span class="mord mathnormal">ec</span><span class="mord mathnormal">t</span><span class="mord mathnormal">e</span><span class="mord mathnormal">d</span></span></span></span></span></li>
+<li>Match means no detectable evolutionary force at this locus; mismatch signals a violated condition. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">W</span><span class="mord mathnormal">e</span><span class="mord mathnormal" style="margin-right:0.03588em;">q</span><span class="mord mathnormal">u</span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.01968em;">l</span><span class="mord mathnormal">ib</span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mord mathnormal">i</span><span class="mord mathnormal">u</span><span class="mord mathnormal">mh</span><span class="mord mathnormal">o</span><span class="mord mathnormal" style="margin-right:0.01968em;">l</span><span class="mord mathnormal">d</span><span class="mord mathnormal">s</span></span></span></span></span></li>
+</ol>
+<p><strong>Trap:</strong> Allele frequency p counts both copies of AA (2 per individual) and one copy of Aa (1 per individual); the denominator is 2·N = 800 gene copies, not N = 400 individuals.</p>
+<hr>
+<h4>3.11.2 Molecular phylogenetics</h4>
+<p><strong>Deep-dive: <code>bio4-q-exercise-03</code> (Needleman-Wunsch score, identity, percent change, clock date).</strong>
+Type: Calculation · Difficulty: medium · Topic: Molecular phylogenetics · Formulas: needleman-wunsch, molecular-clock.</p>
+<p><strong>Question:</strong> Two protein fragments align as ACDE / A-GE over four columns: three matches (A, D, E) and one gap, with no mismatches. Using match +1, mismatch −1, gap −1: (a) What is the optimal alignment score? (b) What is the identity fraction? (c) What is the percent amino-acid change? (d) If the molecular clock rate is k = 0.05 %/Myr (cytochrome c), how long ago did the two proteins diverge?</p>
+<p><strong>Answer:</strong> (a) Score = 3(+1) + 0(−1) + 1(−1) = 2. (b) Identity = 3/4 = 0.75. (c) c = 100×(1 − 0.75) = 25%. (d) t = c/k = 25/0.05 = 500 Myr.</p>
+<p><strong>Solution steps:</strong></p>
+<ol>
+<li>Sum column scores: match +1, mismatch −1, gap −1. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></span></li>
+<li>Identity = matches / aligned columns = 3/4 = 0.75. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">i</span><span class="mord mathnormal">d</span><span class="mord mathnormal">e</span><span class="mord mathnormal">n</span><span class="mord mathnormal">t</span><span class="mord mathnormal">i</span><span class="mord mathnormal">t</span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.75</span></span></span></span></span></li>
+<li>Percent change c = 100×(1 − identity) = 25%. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">25</span></span></span></span></span></li>
+<li>Clock: t = c/k = 25/0.05 = 500 Myr. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">500</span><span class="mord mathnormal" style="margin-right:0.10903em;">M</span><span class="mord mathnormal" style="margin-right:0.02778em;">yr</span></span></span></span></span></li>
+</ol>
+<p><strong>Trap:</strong> The gap contributes −1 to the score but is not a mismatch; identity counts only matches over aligned columns (3/4), and the clock converts percent change c (25) divided by rate k (0.05 %/Myr).</p>
+<p><strong>Deep-dive: <code>bio4-q-exercise-09</code> (NW alignment score, percent change, two clock rates).</strong>
+Type: Derivation · Difficulty: hard · Topic: Molecular phylogenetics · Formulas: needleman-wunsch, molecular-clock.</p>
+<p><strong>Question:</strong> Two rRNA sequences align over 120 columns with 96 matches, 14 mismatches and 10 gaps. Using match +1, mismatch −1, gap −1: (a) What is the alignment score? (b) What is the percent sequence change c? (c) Using the fibrinopeptides clock (k = 1.8 %/Myr), how long ago did they diverge? (d) Using the cytochrome c clock (k = 0.05 %/Myr), how long ago? (e) Why do the two clocks give different answers?</p>
+<p><strong>Answer:</strong> (a) S = 96 − 14 − 10 = 72. (b) identity = 96/120 = 0.80, c = 20%. (c) t = 20/1.8 ≈ 11.1 Myr. (d) t = 20/0.05 = 400 Myr. (e) Fibrinopeptides evolve ~36× faster than cytochrome c (1.8 vs 0.05 %/Myr), so the same 20% change implies a much more recent divergence under the fast clock; the clock rate must match the protein being dated.</p>
+<p><strong>Solution steps:</strong></p>
+<ol>
+<li>Score = matches − mismatches − gaps = 96 − 14 − 10 = 72. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">72</span></span></span></span></span></li>
+<li>identity = 96/120 = 0.80; c = 100×(1−0.80) = 20%. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">20</span></span></span></span></span></li>
+<li>t = c/k for each clock: 20/1.8 ≈ 11.1 Myr; 20/0.05 = 400 Myr. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">11.1</span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="mord mathnormal">s</span><span class="mord">400</span><span class="mord mathnormal" style="margin-right:0.10903em;">M</span><span class="mord mathnormal" style="margin-right:0.02778em;">yr</span></span></span></span></span></li>
+<li>Fast clock → recent date; slow clock → ancient date; rate must match the protein. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mord mathnormal">a</span><span class="mord mathnormal">t</span><span class="mord mathnormal">ec</span><span class="mord mathnormal">a</span><span class="mord mathnormal" style="margin-right:0.01968em;">l</span><span class="mord mathnormal">ib</span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mord mathnormal">a</span><span class="mord mathnormal">t</span><span class="mord mathnormal">i</span><span class="mord mathnormal">o</span><span class="mord mathnormal">nma</span><span class="mord mathnormal">tt</span><span class="mord mathnormal">ers</span></span></span></span></span></li>
+</ol>
+<p><strong>Trap:</strong> The same observed percent change (20%) gives 11 Myr on the fast fibrinopeptides clock but 400 Myr on the slow cytochrome c clock — always state which clock you use.</p>
+<hr>
+<h4>3.11.3 Sources of genetic variability</h4>
+<p><strong>Deep-dive: <code>bio4-q-exercise-10</code> (GWAS z-test, Bonferroni, missing heritability).</strong>
+Type: Derivation · Difficulty: hard · Topic: Sources of genetic variability · Formulas: gwas-z-test, manhattan-bonferroni, heritability.</p>
+<p><strong>Question:</strong> In a GWAS of 2,000 individuals (1,000 cases, 1,000 controls), a SNP has allele frequency 0.34 in cases and 0.26 in controls. (a) Compute the z-test statistic for the allele-frequency difference. (b) With one million SNPs tested, what is the Bonferroni-corrected significance threshold? (c) Is this SNP genome-wide significant at p &lt; 5×10⁻⁸? (d) What does &#39;missing heritability&#39; mean in this context?</p>
+<p><strong>Answer:</strong> (a) z = (0.34 − 0.26) / sqrt(p_pool(1−p_pool)(1/1000 + 1/1000)) with p_pool ≈ 0.30: z ≈ 0.08 / sqrt(0.30×0.70×0.002) = 0.08/0.0205 ≈ 3.90, p ≈ 1×10⁻⁴. (b) Bonferroni threshold = 0.05/1,000,000 = 5×10⁻⁸. (c) p ≈ 1×10⁻⁴ &gt; 5×10⁻⁸, so NOT genome-wide significant after correction. (d) Missing heritability: GWAS-significant SNPs explain only a fraction of the trait&#39;s heritability; many small-effect variants below detection power account for the rest.</p>
+<p><strong>Solution steps:</strong></p>
+<ol>
+<li>Two-proportion z-test with pooled p ≈ 0.30. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4831em;"></span><span class="mord mathnormal" style="margin-right:0.04398em;">z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3.90</span></span></span></span></span></li>
+<li>Bonferroni: α/m = 0.05/10⁶ = 5×10⁻⁸. — <code>5e-8</code></li>
+<li>p ≈ 10⁻⁴ &gt; 5×10⁻⁸ → not significant after correction. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8095em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">n</span><span class="mord mathnormal">o</span><span class="mord mathnormal">t</span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mord mathnormal">e</span><span class="mord mathnormal">n</span><span class="mord mathnormal">o</span><span class="mord mathnormal">m</span><span class="mord mathnormal">e</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.02691em;">w</span><span class="mord mathnormal">i</span><span class="mord mathnormal">d</span><span class="mord mathnormal">es</span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mord mathnormal">ni</span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mord mathnormal">i</span><span class="mord mathnormal">c</span><span class="mord mathnormal">an</span><span class="mord mathnormal">t</span></span></span></span></span></li>
+<li>Missing heritability = h²_total − h²_GWAS-explained; most heritability is in undetected small-effect variants. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">G</span><span class="mord mathnormal" style="margin-right:0.13889em;">W</span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="mord mathnormal">e</span><span class="mord mathnormal">x</span><span class="mord mathnormal" style="margin-right:0.01968em;">pl</span><span class="mord mathnormal">ain</span><span class="mord mathnormal">so</span><span class="mord mathnormal">n</span><span class="mord mathnormal" style="margin-right:0.01968em;">l</span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="mord mathnormal">a</span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mord mathnormal">a</span><span class="mord mathnormal">c</span><span class="mord mathnormal">t</span><span class="mord mathnormal">i</span><span class="mord mathnormal">o</span><span class="mord mathnormal">n</span></span></span></span></span></li>
+</ol>
+<p><strong>Trap:</strong> A nominal p ≈ 10⁻⁴ looks small but is far above the genome-wide threshold 5×10⁻⁸ after Bonferroni correction for one million tests.</p>
+<p><strong>Deep-dive: <code>bio4-q-exercise-12</code> (Manhattan plot interpretation).</strong>
+Type: Interpretation · Difficulty: medium · Topic: Sources of genetic variability · Formulas: manhattan-bonferroni, heritability.</p>
+<p><strong>Question:</strong> A Manhattan plot for a height GWAS shows −log10(p) on the y-axis (1 at the bottom, 10 at the top) and chromosome position on the x-axis. The tallest peak on chromosome 15 reaches −log10(p) = 4.2 near the IGF1 gene. (a) What is the p-value of this peak? (b) Does it cross the genome-wide significance threshold of 5×10⁻⁸? (c) The y-axis runs upside down (small p at top): explain why the tallest peak is the most significant. (d) If 180 genes lie within associated loci and these explain 10% of height variance, what does this say about missing heritability?</p>
+<p><strong>Answer:</strong> (a) p = 10^(−4.2) ≈ 6.3×10⁻⁵. (b) No: 6.3×10⁻⁵ &gt; 5×10⁻⁸, so it does not reach genome-wide significance. (c) The y-axis plots −log10(p): smaller p-values give larger −log10(p) values, so the tallest peak (highest on the plot) is the smallest p-value and hence most significant. (d) 180 genes explaining only 10% of height variance illustrates missing heritability: GWAS hits account for a small fraction of the trait&#39;s heritability, with the rest in variants below detection power.</p>
+<p><strong>Solution steps:</strong></p>
+<ol>
+<li>p = 10^(−4.2) ≈ 6.3×10⁻⁵. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6776em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">6.3</span><span class="mord mathnormal">e</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span></span></li>
+<li>Compare 6.3×10⁻⁵ vs 5×10⁻⁸ → not significant. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">6.3</span><span class="mord mathnormal">e</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6835em;vertical-align:-0.0391em;"></span><span class="mord">5</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">5</span><span class="mord mathnormal">e</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">8</span></span></span></span></span></li>
+<li>−log10(p) is large when p is small: high on the plot = significant. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">in</span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="mord mathnormal" style="margin-right:0.02778em;">er</span><span class="mord mathnormal">t</span><span class="mord mathnormal">e</span><span class="mord mathnormal">d</span><span class="mord mathnormal">a</span><span class="mord mathnormal">x</span><span class="mord mathnormal">i</span><span class="mord mathnormal">s</span></span></span></span></span></li>
+<li>Missing heritability: 10% explained ≪ total h² (~80–90%). — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">10</span></span></span></span></span></li>
+</ol>
+<p><strong>Trap:</strong> The Manhattan y-axis is inverted: small p (significant) is high on the plot. Tallest peak = most significant, not least.</p>
+<hr>
+<h4>3.11.4 Viruses</h4>
+<p><strong>Deep-dive: <code>bio4-q-exercise-05</code> (EC50 fold-shift, two routes).</strong>
+Type: Calculation · Difficulty: easy · Topic: Viruses · Formulas: ec50-fold-shift.</p>
+<p><strong>Question:</strong> A variant virus has EC50 = 40 nM against a neutralising antibody, while wild type has EC50 = 5 nM. (a) What is the fold shift F = EC50_variant/EC50_WT? (b) Is the variant more or less sensitive to the antibody? (c) If the wild-type dose that gives half-maximal neutralisation is d_WT = 100 nM and the variant needs d_variant = 25 nM for the same effect, what is F = d_WT/d_variant? (d) Are the two F values consistent?</p>
+<p><strong>Answer:</strong> (a) F = 40/5 = 8, so the variant is 8-fold shifted. (b) The variant needs 8× more antibody for the same effect, so it is LESS sensitive (resistant). (c) F = 100/25 = 4. (d) The two F values differ (8 vs 4), so the EC50 ratio and the dose ratio are not measuring the same comparison in this example; they would agree only if EC50_variant/EC50_WT = d_WT/d_variant.</p>
+<p><strong>Solution steps:</strong></p>
+<ol>
+<li>F from EC50: 40/5 = 8. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">F</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">8</span></span></span></span></span></li>
+<li>F &gt; 1 → variant needs more antibody → less sensitive (resistant). — <code>resistant</code></li>
+<li>F from doses: 100/25 = 4. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">F</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span></span></li>
+<li>8 ≠ 4 → the two routes measure different things here; they agree only when EC50 ratio = inverse dose ratio. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">in</span><span class="mord mathnormal">co</span><span class="mord mathnormal">n</span><span class="mord mathnormal">s</span><span class="mord mathnormal">i</span><span class="mord mathnormal">s</span><span class="mord mathnormal">t</span><span class="mord mathnormal">e</span><span class="mord mathnormal">n</span><span class="mord mathnormal">t</span><span class="mord mathnormal">b</span><span class="mord mathnormal">yco</span><span class="mord mathnormal">n</span><span class="mord mathnormal">s</span><span class="mord mathnormal">t</span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mord mathnormal">u</span><span class="mord mathnormal">c</span><span class="mord mathnormal">t</span><span class="mord mathnormal">i</span><span class="mord mathnormal">o</span><span class="mord mathnormal">n</span></span></span></span></span></li>
+</ol>
+<p><strong>Trap:</strong> Fold-shift F = EC50_variant/EC50_WT ≥ 1 means resistance (less sensitive); F = d_WT/d_variant is the inverse-dose convention. The two agree only when both measure the same neutralisation comparison.</p>
+<p><strong>Deep-dive: <code>bio4-q-exercise-11</code> (Baltimore class IV, information flow, RT).</strong>
+Type: Conceptual · Difficulty: easy · Topic: Viruses · Formulas: genome-economy (conceptual).</p>
+<p><strong>Question:</strong> A virus packages a single-stranded RNA genome that functions directly as mRNA and is replicated by an RNA-dependent RNA polymerase (RdRp). (a) Which Baltimore group does this virus belong to? (b) What is the information-flow route (genome → mRNA → protein)? (c) Does the virus need reverse transcriptase? (d) If the genome were instead single-stranded DNA, which Baltimore group would it be?</p>
+<p><strong>Answer:</strong> (a) Baltimore group IV: (+)ssRNA viruses, whose genome serves directly as mRNA. (b) (+)ssRNA → mRNA (directly, since genome IS mRNA) → protein; replication via RdRp makes a complementary (−)ssRNA intermediate, then new (+)ssRNA genomes. (c) No: reverse transcriptase is for RNA→DNA (Baltimore groups VI and VII), not for RNA→RNA replication. (d) Baltimore group II: ssDNA viruses.</p>
+<p><strong>Solution steps:</strong></p>
+<ol>
+<li>Genome = (+)ssRNA that is directly mRNA → Baltimore group IV. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mord mathnormal">ro</span><span class="mord mathnormal">u</span><span class="mord mathnormal">p</span><span class="mord mathnormal" style="margin-right:0.07847em;">I</span><span class="mord mathnormal" style="margin-right:0.22222em;">V</span></span></span></span></span></li>
+<li>Route: genome ≡ mRNA → protein; RdRp replicates RNA→RNA. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">+</span><span class="mclose">)</span><span class="mord mathnormal">ss</span><span class="mord mathnormal" style="margin-right:0.10903em;">RN</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mord mathnormal">ro</span><span class="mord mathnormal">t</span><span class="mord mathnormal">e</span><span class="mord mathnormal">in</span></span></span></span></span></li>
+<li>Reverse transcriptase (RNA→DNA) is absent; only RdRp (RNA→RNA) is used. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">n</span><span class="mord mathnormal">o</span><span class="mord mathnormal" style="margin-right:0.13889em;">RT</span></span></span></span></span></li>
+<li>ssDNA → Baltimore group II. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mord mathnormal">ro</span><span class="mord mathnormal">u</span><span class="mord mathnormal">p</span><span class="mord mathnormal" style="margin-right:0.07847em;">II</span></span></span></span></span></li>
+</ol>
+<p><strong>Trap:</strong> Group IV (ssRNA+) uses RdRp, not reverse transcriptase; RT belongs to groups VI (retroviruses) and VII.</p>
+<hr>
+<h4>3.11.5 Biodiversity and mass extinction</h4>
+<p><strong>Deep-dive: <code>bio4-q-exercise-07</code> (background extinction over Myr timescales).</strong>
+Type: Calculation · Difficulty: easy · Topic: Biodiversity and mass extinction · Formulas: background-extinction-rate.</p>
+<p><strong>Question:</strong> The background extinction rate is r_bg ≈ 2×10⁻⁶ extinctions per species per year. (a) What fraction of species is expected to go extinct over 1 million years? (b) Over 10 million years? (c) Express the 1-million-year loss as a percentage. (d) How does this background rate compare with current extinction rates?</p>
+<p><strong>Answer:</strong> (a) Fraction lost = r_bg × Δt = 2×10⁻⁶ × 10⁶ = 2, i.e. two times the standing diversity (a per-species rate summed over many species can exceed 1). (b) 2×10⁻⁶ × 10⁷ = 20. (c) 2 × 100% = 200%. (d) Current extinction rates vastly exceed the background rate of 2 per million species per year, which is the signal of the sixth mass extinction.</p>
+<p><strong>Solution steps:</strong></p>
+<ol>
+<li>Fraction = r_bg × Δt: 1 Myr → 2×10⁻⁶ × 10⁶ = 2; 10 Myr → 20. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">2</span><span class="mord mathnormal">an</span><span class="mord mathnormal">d</span><span class="mord">20</span></span></span></span></span></li>
+<li>Percentage = fraction × 100 → 200% for 1 Myr. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">200</span></span></span></span></span></li>
+<li>Current rates ≫ 2 per million species per year → sixth mass extinction. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6542em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">c</span><span class="mord mathnormal">u</span><span class="mord mathnormal">rre</span><span class="mord mathnormal">n</span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ba</span><span class="mord mathnormal">c</span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mord mathnormal">ro</span><span class="mord mathnormal">u</span><span class="mord mathnormal">n</span><span class="mord mathnormal">d</span></span></span></span></span></li>
+</ol>
+<p><strong>Trap:</strong> The fraction can exceed 1 (200%) because it&#39;s a per-species expectation summed across all species — not a cap at 100% of one species.</p>
+<p><strong>Deep-dive: <code>bio4-q-exercise-13</code> (biomass partition, human footprint).</strong>
+Type: Interpretation · Difficulty: easy · Topic: Biodiversity and mass extinction · Formulas: standing-biomass (context).</p>
+<p><strong>Question:</strong> Earth&#39;s biomass partitions as 450/70/12/7/4/2/0.2 Gt C across plants, bacteria, fungi, animals, protists, archaea and viruses. Humans are about 0.06 Gt C while wild mammals are about 7 Gt C and livestock about 4 Gt C. (a) What is the total biomass? (b) What fraction of animal biomass is human? (c) How do humans, livestock and wild mammals compare? (d) What does this say about humanity&#39;s footprint on the biosphere?</p>
+<p><strong>Answer:</strong> (a) Total = 450+70+12+7+4+2+0.2 = 545.2 Gt C. (b) Animal biomass = 12 Gt C; human fraction = 0.06/12 = 0.005 = 0.5%. (c) Livestock (~4 Gt C) ≈ wild mammals (~7 Gt C); humans (0.06 Gt C) are a tiny fraction of animal biomass but dominate through livestock and land use. (d) Humans are a small fraction of biomass but have outsized impact: livestock biomass rivals wild mammals, and human activity drives the sixth mass extinction.</p>
+<p><strong>Solution steps:</strong></p>
+<ol>
+<li>Sum all categories: 545.2 Gt C. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">545.2</span><span class="mord mathnormal" style="margin-right:0.07153em;">GtC</span></span></span></span></span></li>
+<li>Human share of animal biomass: 0.06/12 = 0.5%. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.5</span></span></span></span></span></li>
+<li>Compare: 0.06 (human) ≪ 4 (livestock) ≲ 7 (wild mammals) Gt C. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">h</span><span class="mord mathnormal">u</span><span class="mord mathnormal">man</span><span class="mord mathnormal">s</span><span class="mord mathnormal">t</span><span class="mord mathnormal">in</span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.01968em;">l</span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="mord mathnormal">es</span><span class="mord mathnormal">t</span><span class="mord mathnormal">oc</span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mord mathnormal" style="margin-right:0.01968em;">l</span><span class="mord mathnormal">a</span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mord mathnormal">e</span></span></span></span></span></li>
+<li>Biomass share ≠ impact: small biomass, large impact via land use and extinction. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">s</span><span class="mord mathnormal">ma</span><span class="mord mathnormal" style="margin-right:0.01968em;">ll</span><span class="mord mathnormal">bi</span><span class="mord mathnormal">o</span><span class="mord mathnormal">ma</span><span class="mord mathnormal">ss</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.01968em;">l</span><span class="mord mathnormal">a</span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mord mathnormal">e</span><span class="mord mathnormal">im</span><span class="mord mathnormal">p</span><span class="mord mathnormal">a</span><span class="mord mathnormal">c</span><span class="mord mathnormal">t</span></span></span></span></span></li>
+</ol>
+<p><strong>Trap:</strong> Humans are 0.5% of animal biomass by mass but dominate the biosphere through livestock, land use and extinction — biomass share ≠ impact.</p>
+<hr>
+<h4>3.11.6 Ecosystem engineering</h4>
+<p><strong>Deep-dive: <code>bio4-q-exercise-04</code> (gene drive transmission rate and Δp).</strong>
+Type: Calculation · Difficulty: medium · Topic: Ecosystem engineering · Formulas: gene-drive-transmission, gene-drive-sweep-time.</p>
+<p><strong>Question:</strong> A gene drive with conversion rate c = 0.90 is released at drive-allele frequency p = 0.05. (a) What is the transmission rate t = (1+c)/2? (b) What is the allele-frequency change Δp = c·p(1−p) in the first generation? (c) At what drive frequency p is Δp largest? (d) If p reaches 0.50, what is Δp then?</p>
+<p><strong>Answer:</strong> (a) t = (1+0.90)/2 = 0.95. (b) Δp = 0.90 × 0.05 × 0.95 = 0.04275 ≈ 0.043. (c) Δp = c·p(1−p) is largest at p = 0.50. (d) At p = 0.50, Δp = 0.90 × 0.50 × 0.50 = 0.225.</p>
+<p><strong>Solution steps:</strong></p>
+<ol>
+<li>Transmission: t = (1+c)/2 = (1+0.90)/2 = 0.95. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.95</span></span></span></span></span></li>
+<li>Δp = c·p(1−p) = 0.90 × 0.05 × 0.95 = 0.04275. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">Δ</span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.043</span></span></span></span></span></li>
+<li>p(1−p) peaks at p = 0.50. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.50</span></span></span></span></span></li>
+<li>At p = 0.50: Δp = 0.90 × 0.25 = 0.225. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">Δ</span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.225</span></span></span></span></span></li>
+</ol>
+<p><strong>Trap:</strong> Δp peaks at p = 0.50, so a gene drive spreads fastest at intermediate frequency, not when rare or near fixation. t = 0.95 is far above the Mendelian 0.50 baseline — that is the drive.</p>
+<p><strong>Deep-dive: <code>bio4-q-exercise-14</code> (gene-drive trajectory interpretation).</strong>
+Type: Interpretation · Difficulty: medium · Topic: Ecosystem engineering · Formulas: gene-drive-transmission, gene-drive-sweep-time.</p>
+<p><strong>Question:</strong> A gene drive allele is tracked in caged Anopheles mosquitoes over five generations: p = 0.01, 0.09, 0.34, 0.71, 0.95. (a) Estimate Δp between consecutive generations. (b) Does Δp match c·p(1−p) for a constant conversion rate c? (c) Estimate c from the generation where p ≈ 0.50 (Δp largest). (d) What does the trajectory say about fixation time?</p>
+<p><strong>Answer:</strong> (a) Δp values: 0.08, 0.25, 0.37, 0.24 between consecutive generations. (b) Δp is not constant: it rises from 0.08 to a peak near p = 0.34–0.50 then falls to 0.24, matching c·p(1−p) which peaks at p = 0.50. (c) At p ≈ 0.50, Δp ≈ 0.37: c ≈ 0.37/(0.50×0.50) ≈ 1.48 — above 1, so real data deviate from the simple model (or include noise). (d) The drive rises from 1% to 95% in five generations, indicating fast fixation — consistent with a high-conversion gene drive.</p>
+<p><strong>Solution steps:</strong></p>
+<ol>
+<li>Successive differences: 0.08, 0.25, 0.37, 0.24. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">0.08</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0.25</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0.37</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0.24</span></span></span></span></span></li>
+<li>Δp peaks near p = 0.50, matching c·p(1−p). — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mord mathnormal">e</span><span class="mord mathnormal">aka</span><span class="mord mathnormal">tp</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.50</span></span></span></span></span></li>
+<li>c ≈ Δp/(p(1−p)) ≈ 0.37/0.25 ≈ 1.48 &gt; 1 → simple model exceeded (noise or refinements). — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4831em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1.48</span></span></span></span></span></li>
+<li>1% → 95% in five generations = fast sweep/fixation. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mord mathnormal">a</span><span class="mord mathnormal">s</span><span class="mord mathnormal">t</span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mord mathnormal">i</span><span class="mord mathnormal">x</span><span class="mord mathnormal">a</span><span class="mord mathnormal">t</span><span class="mord mathnormal">i</span><span class="mord mathnormal">o</span><span class="mord mathnormal">n</span></span></span></span></span></li>
+</ol>
+<p><strong>Trap:</strong> The fitted c ≈ 1.48 exceeds 1, which is impossible in the simple model — real drive data include noise and fitness costs; don&#39;t force c ≤ 1 from noisy data.</p>
+<hr>
+<h4>3.11.7 Agriculture and planetary cycles</h4>
+<p><strong>Deep-dive: <code>bio4-q-exercise-06</code> (methane one-box budget).</strong>
+Type: Calculation · Difficulty: medium · Topic: Agriculture and planetary cycles · Formulas: methane-one-box-budget.</p>
+<p><strong>Question:</strong> The 2017 methane budget reports 592 TgCH4 emitted and 571 TgCH4 sunk, with an atmospheric lifetime τ = 9 years. Using the one-box model C_ss = E·τ: (a) What is the steady-state concentration implied by the emissions? (b) What is the net imbalance (emissions minus sink)? (c) If emissions were held at 592 TgCH4/yr indefinitely, what steady state would result? (d) Why is cutting methane a faster climate lever than cutting CO2?</p>
+<p><strong>Answer:</strong> (a) C_ss = E·τ = 592 × 9 = 5328 TgCH4 (model units). (b) Net imbalance = 592 − 571 = +21 TgCH4/yr, so methane is accumulating. (c) At 592 TgCH4/yr with τ = 9 yr, C_ss = 5328; the system relaxes toward this value with time constant 9 years. (d) Methane&#39;s 9±2 year lifetime is short compared with centuries for CO2, so cutting methane emissions lowers atmospheric methane within a decade, whereas CO2 persists for centuries.</p>
+<p><strong>Solution steps:</strong></p>
+<ol>
+<li>C_ss = E·τ = 592 × 9 = 5328. — <code>5328</code></li>
+<li>Net = 592 − 571 = +21 TgCH4/yr. — <code>+21 TgCH4/yr</code></li>
+<li>Steady state at 592/yr = 5328; relaxation time constant 9 yr. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">5328</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">9</span><span class="mord mathnormal" style="margin-right:0.02778em;">yr</span></span></span></span></span></li>
+<li>τ_CH4 ≈ 9 yr ≪ τ_CO2 centuries → methane cuts act within a decade. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mord mathnormal">a</span><span class="mord mathnormal">s</span><span class="mord mathnormal" style="margin-right:0.01968em;">tl</span><span class="mord mathnormal">e</span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="mord mathnormal" style="margin-right:0.02778em;">er</span></span></span></span></span></li>
+</ol>
+<p><strong>Trap:</strong> C_ss = E·τ is a one-box model construct (5328 TgCH4), not the observed atmospheric burden (~571 TgCH4); don&#39;t equate them.</p>
+<p><strong>Deep-dive: <code>bio4-q-exercise-15</code> (nitrogen flux interpretation).</strong>
+Type: Interpretation · Difficulty: medium · Topic: Agriculture and planetary cycles · Formulas: n-flux-unit-conversion.</p>
+<p><strong>Question:</strong> A nitrogen block diagram shows marine denitrification at 17.0 ×10⁹ mol/yr and Haber-Bosch fertilizer production at 3.3 ×10⁹ mol/yr. (a) Which flux is larger, and by what factor? (b) What problem results from excess nitrogen entering the biosphere through fertilizer? (c) Is marine denitrification the main environmental concern? (d) How do the units (×10⁹ mol/yr vs TgN) differ?</p>
+<p><strong>Answer:</strong> (a) Marine denitrification (17.0) is larger than Haber-Bosch (3.3) by a factor of 17.0/3.3 ≈ 5.2. (b) Excess nitrogen causes eutrophication: algal blooms, oxygen depletion and dead zones in water bodies. (c) No: marine denitrification is a natural flux; the concern is the anthropogenic addition of reactive nitrogen via Haber-Bosch fertilizer, which overloads ecosystems. (d) ×10⁹ mol/yr is a molar flux rate; TgN is a mass inventory — different dimensions, not directly comparable without conversion (×14 g/mol for N).</p>
+<p><strong>Solution steps:</strong></p>
+<ol>
+<li>Compare: 17.0/3.3 ≈ 5.2×; denitrification larger. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5.2</span><span class="mord mathnormal">x</span></span></span></span></span></li>
+<li>Excess N → eutrophication: blooms, O₂ depletion, dead zones. — <code>eutrophication</code></li>
+<li>Natural denitrification ≠ anthropogenic fertilizer perturbation. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">na</span><span class="mord mathnormal">t</span><span class="mord mathnormal">u</span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mord mathnormal">a</span><span class="mord mathnormal" style="margin-right:0.01968em;">l</span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="mord mathnormal">s</span><span class="mord mathnormal">an</span><span class="mord mathnormal">t</span><span class="mord mathnormal">h</span><span class="mord mathnormal">ro</span><span class="mord mathnormal">p</span><span class="mord mathnormal">o</span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mord mathnormal">e</span><span class="mord mathnormal">ni</span><span class="mord mathnormal">c</span></span></span></span></span></li>
+<li>mol/yr is a rate (flux); TgN is a mass (inventory). — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">d</span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.10764em;">ff</span><span class="mord mathnormal">ere</span><span class="mord mathnormal">n</span><span class="mord mathnormal">t</span><span class="mord mathnormal">d</span><span class="mord mathnormal">im</span><span class="mord mathnormal">e</span><span class="mord mathnormal">n</span><span class="mord mathnormal">s</span><span class="mord mathnormal">i</span><span class="mord mathnormal">o</span><span class="mord mathnormal">n</span><span class="mord mathnormal">s</span></span></span></span></span></li>
+</ol>
+<p><strong>Trap:</strong> The larger number (denitrification 17.0) is natural; the environmental concern is the smaller anthropogenic Haber-Bosch flux (3.3) because it adds reactive nitrogen to ecosystems.</p>
+<p><strong>Deep-dive: <code>bio4-q-exercise-16</code> (methane budget net growth and 23% share).</strong>
+Type: Interpretation · Difficulty: medium · Topic: Agriculture and planetary cycles · Formulas: methane-one-box-budget.</p>
+<p><strong>Question:</strong> The 2017 methane budget shows 592 TgCH4 emitted vs 571 TgCH4 sunk, lifetime 9±2 years. (a) What is the net growth rate? (b) Methane causes 23% of the warming from CO2+CH4+N2O — is this its share of all warming? (c) Why is cutting methane a faster climate lever than cutting CO2? (d) If methane emissions were cut by 21 TgCH4/yr to balance the budget, how long would it take for atmospheric methane to approach the new steady state?</p>
+<p><strong>Answer:</strong> (a) Net growth = 592 − 571 = +21 TgCH4/yr; atmospheric methane is increasing. (b) No: 23% is CH4&#39;s share of the warming from CO2+CH4+N2O combined, not of all warming including other forcings. (c) Methane&#39;s 9±2 year lifetime is short vs centuries for CO2, so emission cuts lower atmospheric methane within about a decade; CO2 persists for centuries. (d) With time constant τ ≈ 9 years, the system approaches the new steady state within ~3τ ≈ 27 years (about 95% of the way).</p>
+<p><strong>Solution steps:</strong></p>
+<ol>
+<li>Net = 592 − 571 = +21 TgCH4/yr (accumulating). — <code>+21 TgCH4/yr</code></li>
+<li>23% is share among CO2+CH4+N2O warming, not total warming. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">23</span></span></span></span></span></li>
+<li>τ_CH4 ≈ 9 yr ≪ centuries for CO2 → decade-scale response. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mord mathnormal">a</span><span class="mord mathnormal">s</span><span class="mord mathnormal" style="margin-right:0.01968em;">tl</span><span class="mord mathnormal">e</span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="mord mathnormal" style="margin-right:0.02778em;">er</span></span></span></span></span></li>
+<li>~3τ ≈ 27 years to reach ~95% of new steady state. — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mspace nobreak"> </span><span class="mord">27</span><span class="mord mathnormal">ye</span><span class="mord mathnormal">a</span><span class="mord mathnormal">rs</span></span></span></span></span></li>
+</ol>
+<p><strong>Trap:</strong> The 23% figure is methane&#39;s share of warming from the three greenhouse gases CO2+CH4+N2O, not of all anthropogenic warming (which includes other forcings).</p>
+<hr>
+<h2>4. Exam question types — workflow per type</h2>
+<p>Six question types appear across Q1–Q24. Each has a fixed workflow; match the question to its type before touching formulas.</p>
+<h3>4.1 Explain a mechanism (17 questions)</h3>
+<p><strong>Examples:</strong> Q4 (conditions for evolution), Q5 (allele/gene pool), Q6 (diversity), Q7 (mutagens/repair), Q8 (mutation → gene expression / HIV), Q9 (duplication), Q10 (HGT), Q13 (convergent evolution), Q15 (lytic vs lysogenic), Q16 (retrovirus/HIV), Q18 (gene drive), Q20 (de-extinction), Q21 (de-extinction), Q24 (GE vs breeding), plus mechanism parts of Q2/Q3/Q12/Q14.</p>
+<p><strong>Workflow:</strong></p>
+<ol>
+<li>Name the mechanism and its inputs/outputs.</li>
+<li>Order the steps (infection → replication → lysis; entry → RT → integration → transcription → assembly → budding).</li>
+<li>Name the molecules/enzymes at each step (reverse transcriptase, RdRp, integrase, protease, Cas9, etc.).</li>
+<li>State the outcome (cell fate, allele frequency, protein effect).</li>
+<li>If comparing, use a two-column table (lytic vs lysogenic; breeding vs GE).</li>
+</ol>
+<p><strong>Trap:</strong> Listing steps out of order (e.g. integration before reverse transcription in HIV) loses marks; mechanism questions are sequence-sensitive.</p>
+<h3>4.2 Interpret a graph/data set (5 questions: Q11, Q17, Q18, Q22, Q23)</h3>
+<p><strong>Examples:</strong> Q11 (GWAS Manhattan plot, p = 10⁻⁴, 180 genes, 10% height variance), Q17 (biomass panel 450/70/12/7/4/2/0.2 Gt C), Q18 (gene-drive allele-frequency-to-fixation bars; 241 M malaria cases, 627 000 deaths 2020), Q22 (nitrogen fluxes ×10⁹ mol/yr), Q23 (methane budget 592 vs 571 TgCH₄ 2017).</p>
+<p><strong>Workflow:</strong></p>
+<ol>
+<li>Read axes and units before values (Gt C, TgCH₄, ×10⁹ mol/yr, −log₁₀(P)).</li>
+<li>Identify the dominant term (plants 450 Gt C; denitrification 17.0 vs HB 3.3; emissions 592 vs sinks 571).</li>
+<li>Compute any derived quantity (fold-change, ratio, fraction).</li>
+<li>State the conclusion the data supports (eutrophication, mass extinction, fixation, balanced budget).</li>
+<li>Quote one number to anchor the answer.</li>
+</ol>
+<p><strong>Trap:</strong> Reading the y-axis of a Manhattan plot as P instead of −log₁₀(P); inverting fold-shift (WT/variant vs variant/WT); forgetting ×10⁹ scaling.</p>
+<h3>4.3 Derivation (3 questions: Q2, Q11, Q14)</h3>
+<p><strong>Examples:</strong> Q2 (alignment → phylogenetic tree via NW), Q11 (GWAS Z → P → Manhattan), Q14 (central-dogma extensions with RT/RdRp).</p>
+<p><strong>Workflow:</strong></p>
+<ol>
+<li>State the rule being applied (match +1 / mismatch −1 / gap −1; Z = β/SE; RT: RNA → DNA).</li>
+<li>Show the computation step-by-step with numbers (NW matrix cell; Z value; information-flow arrows).</li>
+<li>State the result (optimal score/alignment; Z and P; extended central dogma).</li>
+<li>Box or highlight the final derived quantity.</li>
+</ol>
+<p><strong>Trap:</strong> Skipping the intermediate matrix cell or Z computation and jumping to the answer; derivation questions award marks for the steps, not only the result.</p>
+<h3>4.4 Compare two systems (3 questions)</h3>
+<p><strong>Examples:</strong> Q15 (lytic vs lysogenic), Q24 (genetic engineering vs breeding), plus comparison parts of Q13 (convergent lineages).</p>
+<p><strong>Workflow:</strong></p>
+<ol>
+<li>Create a two-column comparison (lytic | lysogenic; breeding | GE).</li>
+<li>Rows: entry, genome fate, host fate, timing, output, medical implication.</li>
+<li>State the key difference in one sentence.</li>
+<li>Name one shared feature (both use phage infection; both alter phenotypes).</li>
+</ol>
+<p><strong>Trap:</strong> Comparing only one axis (e.g. only host fate) and missing the others; full comparison = all rows.</p>
+<h3>4.5 Definition and pure recall (3 questions)</h3>
+<p><strong>Examples:</strong> Q3 (evidence for LUCA), Q12 (ALE / directed evolution terms), Q19 (background extinction rate).</p>
+<p><strong>Workflow:</strong></p>
+<ol>
+<li>Define the term precisely (background extinction = r_bg × Δt × 100%; LUCA = MRCA of all surviving life).</li>
+<li>Give the number with units (2 per million species per year; 4.2 BYA).</li>
+<li>Give one example (bacteria/archaea/eukaryotes share rRNA; Lenski LTEE).</li>
+<li>State why it matters (mass-extinction benchmark; laboratory timescale).</li>
+</ol>
+<p><strong>Trap:</strong> Giving a definition without the number, or the number without units.</p>
+<h3>4.6 Open-ended argument (2 questions: E1, E7)</h3>
+<p><strong>Examples:</strong> E1 (gain of function: should it be done?), E7 (net positive or negative?).</p>
+<p><strong>Workflow:</strong></p>
+<ol>
+<li>State the for-side with mechanism (preparedness, countermeasures).</li>
+<li>State the against-side with mechanism (escape, misuse).</li>
+<li>Weigh them (condition: containment, oversight, named benefit).</li>
+<li>State a defensible position with an explicit condition.</li>
+<li>Acknowledge the opposite position has merit (balanced answers score higher).</li>
+</ol>
+<p><strong>Trap:</strong> One-sided answers; no condition stated; ignoring the against side.</p>
+<hr>
+<h2>5. Calculator coverage matrix</h2>
+<p>Each topic&#39;s calculators and what they compute. Use a calculator to <strong>verify</strong> arithmetic after you know the formula — never as a substitute for knowing it.</p>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Calculator(s)</th>
+<th>Computes</th>
+<th>Exam use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mutation and genetic code</td>
+<td>mutation-effect-calculator</td>
+<td>codon, amino acid, mutation class from a base change</td>
+<td>Q1 verify, Q6/Q7/Q8 check</td>
+</tr>
+<tr>
+<td></td>
+<td>morphogen-gradient-calculator</td>
+<td>C(x) = C₀·e^(−x/λ), x_th = λ·ln(C₀/C_th)</td>
+<td>Q1 verify</td>
+</tr>
+<tr>
+<td>Darwin&#39;s framework</td>
+<td>gene-pool-and-selection-calculator</td>
+<td>H-W genotype frequencies, Δp selection</td>
+<td>Q4/Q5 verify</td>
+</tr>
+<tr>
+<td>Sources of genetic variability</td>
+<td>gwas-and-heritability-calculator</td>
+<td>Z = β/SE, P = 2Φ(−</td>
+<td>Z</td>
+</tr>
+<tr>
+<td>Molecular phylogenetics</td>
+<td>needleman-wunsch-calculator</td>
+<td>alignment score and traceback</td>
+<td>Q2 verify</td>
+</tr>
+<tr>
+<td></td>
+<td>alignment-and-clock-calculator</td>
+<td>c = kt, t = c/k</td>
+<td>Q2/Q3 verify</td>
+</tr>
+<tr>
+<td>Viruses</td>
+<td>ec50-fold-shift-calculator</td>
+<td>F = d_variant/d_WT, d = log₂(1/F)</td>
+<td>Q14/Q15/Q16 verify</td>
+</tr>
+<tr>
+<td>Laboratory evolution</td>
+<td>generations-per-transfer-calculator</td>
+<td>g = log₂(N_final/N_initial)</td>
+<td>Q12 verify</td>
+</tr>
+<tr>
+<td></td>
+<td>folding-free-energy-shift-calculator</td>
+<td>ΔG_mut = ΔG_parent + ΔG_f</td>
+<td>Q12 verify</td>
+</tr>
+<tr>
+<td>Biodiversity and mass extinction</td>
+<td>standing-biomass-calculator</td>
+<td>B = P/λ</td>
+<td>Q17 verify</td>
+</tr>
+<tr>
+<td></td>
+<td>background-extinction-rate-calculator</td>
+<td>L_bg = r_bg·Δt·100%</td>
+<td>Q17/Q19 verify</td>
+</tr>
+<tr>
+<td>Ecosystem engineering</td>
+<td>gene-drive-transmission-calculator</td>
+<td>p&#39; from t and p</td>
+<td>Q18 verify</td>
+</tr>
+<tr>
+<td>Agriculture and planetary cycles</td>
+<td>methane-one-box-budget-calculator</td>
+<td>C_ss = E·τ</td>
+<td>Q22/Q23 verify</td>
+</tr>
+<tr>
+<td>Designing biology and governance</td>
+<td>ga-selection-mutation-calculator</td>
+<td>p_mut = n_mut/N_genes, Δp = c·p(1−p)</td>
+<td>E1/E7 verify</td>
+</tr>
+</tbody></table>
+<p><strong>Calculator-to-topic reverse map:</strong></p>
+<ul>
+<li>mutation-effect-calculator → mutation and genetic code</li>
+<li>morphogen-gradient-calculator → mutation and genetic code</li>
+<li>gene-pool-and-selection-calculator → darwinian framework</li>
+<li>gwas-and-heritability-calculator → sources of genetic variability</li>
+<li>needleman-wunsch-calculator → molecular phylogenetics</li>
+<li>alignment-and-clock-calculator → molecular phylogenetics</li>
+<li>ec50-fold-shift-calculator → viruses</li>
+<li>generations-per-transfer-calculator → laboratory evolution</li>
+<li>folding-free-energy-shift-calculator → laboratory evolution</li>
+<li>standing-biomass-calculator → biodiversity and mass extinction</li>
+<li>background-extinction-rate-calculator → biodiversity and mass extinction</li>
+<li>gene-drive-transmission-calculator → ecosystem engineering</li>
+<li>methane-one-box-budget-calculator → agriculture and planetary cycles</li>
+<li>ga-selection-mutation-calculator → designing biology and governance</li>
+</ul>
+<p><strong>Coverage note:</strong> All 14 calculators map 1:1 to topic formula families; no topic lacks a calculator except designing biology (its one calculator is GA-focused, matching its two formula cards).</p>
+<hr>
+<h2>6. Calculator verification gap analysis</h2>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Exam-list question(s)</th>
+<th>Has calculator?</th>
+<th>Gap?</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mutation and genetic code</td>
+<td>Q1, Q6, Q7, Q8</td>
+<td>Yes (mutation-effect, morphogen-gradient)</td>
+<td>No</td>
+<td>Q1 is the only calc question; both calculators cover it</td>
+</tr>
+<tr>
+<td>Darwin&#39;s framework</td>
+<td>Q4, Q5, Q8, Q13</td>
+<td>Yes (gene-pool-and-selection)</td>
+<td>No</td>
+<td>H-W and Δp covered</td>
+</tr>
+<tr>
+<td>Sources of genetic variability</td>
+<td>Q6, Q9, Q10, Q11</td>
+<td>Yes (gwas-and-heritability)</td>
+<td>No</td>
+<td>GWAS Z/P/Manhattan covered</td>
+</tr>
+<tr>
+<td>Molecular phylogenetics</td>
+<td>Q2, Q3</td>
+<td>Yes (NW, alignment-and-clock)</td>
+<td>No</td>
+<td>Both derivation tools covered</td>
+</tr>
+<tr>
+<td>Viruses</td>
+<td>Q14, Q15, Q16</td>
+<td>Yes (ec50-fold-shift)</td>
+<td>No</td>
+<td>EC50 fold-shift covered</td>
+</tr>
+<tr>
+<td>Laboratory evolution</td>
+<td>Q12</td>
+<td>Yes (generations-per-transfer, folding-free-energy)</td>
+<td>No</td>
+<td>Both covered</td>
+</tr>
+<tr>
+<td>Biodiversity and mass extinction</td>
+<td>Q17, Q19</td>
+<td>Yes (standing-biomass, background-extinction)</td>
+<td>No</td>
+<td>Both covered</td>
+</tr>
+<tr>
+<td>Ecosystem engineering</td>
+<td>Q18, Q20, Q21, Q24</td>
+<td>Yes (gene-drive-transmission)</td>
+<td>No</td>
+<td>Gene drive covered; de-extinction/breeding are conceptual</td>
+</tr>
+<tr>
+<td>Agriculture and planetary cycles</td>
+<td>Q22, Q23</td>
+<td>Yes (methane-one-box-budget)</td>
+<td>Partial</td>
+<td>Methane covered; nitrogen flux has no dedicated calculator (use unit conversion manually)</td>
+</tr>
+<tr>
+<td>Designing biology and governance</td>
+<td>none (E1, E7 only)</td>
+<td>Yes (ga-selection-mutation)</td>
+<td>N/A</td>
+<td>Not exam-list; GA only</td>
+</tr>
+</tbody></table>
+<p><strong>Overall:</strong> No exam-list question lacks a calculator for its computational part. The single genuine gap: <strong>nitrogen-flux unit conversion</strong> (Q22) has no dedicated calculator — convert mol → kg (×14 g/mol) → Tg manually. All other computational items are covered.</p>
+<p><strong>Verification rule:</strong> For Q1 (the only exam calculation), run the mutation-effect calculator on your base change and the morphogen-gradient calculator on your threshold position before writing the final answer; disagreement means re-check the formula, not the calculator.</p>
+<hr>
+<h2>7. Worked problem workflows</h2>
+<p>Each workflow mirrors one worked example from the module. Use it as a template for same-shaped exam questions.</p>
+<h3>W1 — Reading frame and mutation classification (mirrors <code>bio4-e-mutation-and-genetic-code-1</code>)</h3>
+<p><strong>Trigger:</strong> A DNA position and a base change; classify silent/missense/nonsense/loss-of-stop/frameshift.
+<strong>Steps:</strong></p>
+<ol>
+<li>Transcribe coding strand (T→U), split into triplets from position 1.</li>
+<li>n_c = ⌈p/3⌉; b = ((p−1) mod 3) + 1 → codon number and slot.</li>
+<li>Translate wild-type and mutant codon; classify.</li>
+<li>For indel: Δn mod 3 ≠ 0 → frameshift; recompute downstream.</li>
+<li>State chain length (stop codon not counted).
+<strong>Check:</strong> p = 3·(n_c−1) + b recovers the position.</li>
+</ol>
+<h3>W2 — Hardy-Weinberg genotype frequencies (mirrors <code>bio4-e-darwinian-framework-1</code>)</h3>
+<p><strong>Trigger:</strong> p (or q) and population size N; equilibrium assumed.
+<strong>Steps:</strong></p>
+<ol>
+<li>q = 1 − p.</li>
+<li>f_AA = p², f_Aa = 2pq, f_aa = q².</li>
+<li>Expected counts = f × N.</li>
+<li>Compare observed vs expected (χ² if asked).
+<strong>Check:</strong> f_AA + f_Aa + f_aa = 1.</li>
+</ol>
+<h3>W3 — Selection change Δp (mirrors <code>bio4-e-darwinian-framework-2</code>)</h3>
+<p><strong>Trigger:</strong> p, q, c, dominant vs recessive.
+<strong>Steps:</strong></p>
+<ol>
+<li>Dominant advantage: Δp = c·p(1−p).</li>
+<li>Recessive disadvantage: Δp = −c·p²q/(1 − c·q²).</li>
+<li>Iterate p ← p + Δp until threshold; count generations.
+<strong>Check:</strong> sign negative = allele falling (disadvantage).</li>
+</ol>
+<h3>W4 — Needleman-Wunsch alignment (mirrors <code>bio4-e-molecular-phylogenetics-1</code>)</h3>
+<p><strong>Trigger:</strong> Two short sequences; match +1 / mismatch −1 / gap −1.
+<strong>Steps:</strong></p>
+<ol>
+<li>Initialise borders with gap penalties.</li>
+<li>Fill M[i][j] = max(diagonal + score, up −1, left −1).</li>
+<li>Trace back; read alignment; score = bottom-right cell.</li>
+<li>Distance = mismatches / aligned non-gap pairs.
+<strong>Check:</strong> trace-back ends at top-left; score in bottom-right.</li>
+</ol>
+<h3>W5 — Molecular-clock dating (mirrors <code>bio4-e-molecular-phylogenetics-2</code>)</h3>
+<p><strong>Trigger:</strong> Anchor distance+time; target distance; rate k.
+<strong>Steps:</strong></p>
+<ol>
+<li>k = c_anchor / t_anchor.</li>
+<li>t_target = c_target / k.</li>
+<li>Report in MY.
+<strong>Check:</strong> t = c/k (divide, not multiply).</li>
+</ol>
+<h3>W6 — EC50 fold-shift (mirrors <code>bio4-e-viruses-1</code>)</h3>
+<p><strong>Trigger:</strong> WT and variant EC50; escape magnitude.
+<strong>Steps:</strong></p>
+<ol>
+<li>F = d_variant / d_WT.</li>
+<li>d = log₂(1/F) (drop in sensitivity) or log₂(F) (magnitude).</li>
+<li>F &gt; 1 = escape; F = 30.5 = large (Omicron).
+<strong>Check:</strong> F ≥ 1 for escape; invert if &lt; 1.</li>
+</ol>
+<h3>W7 — Generations per transfer (mirrors <code>bio4-e-laboratory-evolution-1</code>)</h3>
+<p><strong>Trigger:</strong> Dilution ratio; generations per day; total over days.
+<strong>Steps:</strong></p>
+<ol>
+<li>ratio = N_final / N_initial.</li>
+<li>g = log₂(ratio).</li>
+<li>total = g × days.
+<strong>Check:</strong> doubling → g = 1; 1000× → g ≈ 10.</li>
+</ol>
+<h3>W8 — Mutation accumulation rate (mirrors <code>bio4-e-laboratory-evolution-2</code>)</h3>
+<p><strong>Trigger:</strong> n_mut, N_genes, generations.
+<strong>Steps:</strong></p>
+<ol>
+<li>μ = n_mut / (N_genes × generations).</li>
+<li>Per population = n_mut / populations.
+<strong>Check:</strong> denominator = N_genes × generations, not generations alone.</li>
+</ol>
+<h3>W9 — Folding free-energy shift (mirrors <code>bio4-e-laboratory-evolution-3</code>)</h3>
+<p><strong>Trigger:</strong> ΔG_parent, ΔG_f.
+<strong>Steps:</strong></p>
+<ol>
+<li>ΔG_mut = ΔG_parent + ΔG_f.</li>
+<li>More negative = more stable; positive ΔG_f destabilises.
+<strong>Check:</strong> sign of ΔG_f determines direction.</li>
+</ol>
+<h3>W10 — Standing biomass (mirrors <code>bio4-e-biodiversity-and-mass-extinction-1</code>)</h3>
+<p><strong>Trigger:</strong> P and λ.
+<strong>Steps:</strong></p>
+<ol>
+<li>B = P/λ.</li>
+<li>Units: Gt C.
+<strong>Check:</strong> time cancels.</li>
+</ol>
+<h3>W11 — Background extinction (mirrors <code>bio4-e-biodiversity-and-mass-extinction-2</code>)</h3>
+<p><strong>Trigger:</strong> r_bg, species pool, Δt.
+<strong>Steps:</strong></p>
+<ol>
+<li>Losses/year = pool × r_bg / 1 000 000.</li>
+<li>Over Δt = ×Δt.</li>
+<li>Fraction % = r_bg / 1 000 000 × 100.
+<strong>Check:</strong> per-million scaling.</li>
+</ol>
+<h3>W12 — Gene drive transmission (mirrors <code>bio4-e-ecosystem-engineering-1</code>)</h3>
+<p><strong>Trigger:</strong> t, p.
+<strong>Steps:</strong></p>
+<ol>
+<li>p&#39; = t·p / (t·p + (1−t)(1−p)).</li>
+<li>t = 0.5 → p&#39; = p (Mendelian); t &gt; 0.5 → spread; t = 1 → fixation.
+<strong>Check:</strong> t = 0.5 is the no-drive baseline.</li>
+</ol>
+<h3>W13 — Methane one-box budget (mirrors <code>bio4-e-agriculture-and-planetary-cycles-1</code>)</h3>
+<p><strong>Trigger:</strong> E, τ.
+<strong>Steps:</strong></p>
+<ol>
+<li>C_ss = E·τ.</li>
+<li>Compare to observed burden; check emissions vs sinks balance.</li>
+<li>τ = 9 ± 2 yr → decadal response.
+<strong>Check:</strong> C_ss is a box-model construct, not the observed burden.</li>
+</ol>
+<h3>W14 — GWAS Z-test / Manhattan (mirrors <code>bio4-e-sources-of-genetic-variability-1</code>)</h3>
+<p><strong>Trigger:</strong> β, SE, m tests.
+<strong>Steps:</strong></p>
+<ol>
+<li>Z = β/SE.</li>
+<li>P = 2·Φ(−|Z|).</li>
+<li>H = −log₁₀(P); compare to −log₁₀(α/m).
+<strong>Check:</strong> |Z| large → P small → H large → significant.</li>
+</ol>
+<hr>
+<h2>8. Recurring traps (one-page trap list)</h2>
+<ol>
+<li><strong>Position-to-codon:</strong> n_c = ⌈p/3⌉ then b = ((p−1) mod 3) + 1 — position 7 is codon 3 slot 1, not codon 2.</li>
+<li><strong>Stop codon not counted:</strong> chain length = residues before stop; loss-of-stop extends the chain.</li>
+<li><strong>Transition vs transversion:</strong> purine↔purine or pyrimidine↔pyrimidine = transition; otherwise transversion. C→T (deamination) is a transition.</li>
+<li><strong>Silent ≠ harmless:</strong> synonymous changes can alter splicing, mRNA stability, translation.</li>
+<li><strong>GWAS Bonferroni:</strong> P_thr = α/m; m = 1 000 000 → 5×10⁻¹⁴, not 5×10⁻⁸.</li>
+<li><strong>Manhattan y-axis:</strong> −log₁₀(P); bigger = more significant; do not read as P.</li>
+<li><strong>EC50 fold-shift:</strong> F = d_variant/d_WT ≥ 1 for escape; invert if &lt; 1.</li>
+<li><strong>Gene drive threshold:</strong> t = 0.5 = Mendelian (no drive); only t &gt; 0.5 drives.</li>
+<li><strong>Molecular clock:</strong> t = c/k (divide by rate); do not multiply.</li>
+<li><strong>Gap ≠ mismatch:</strong> decide whether gaps count toward distance; state convention.</li>
+<li><strong>Mutation accumulation μ:</strong> denominator = N_genes × generations.</li>
+<li><strong>ΔG sign:</strong> negative ΔG_f stabilises (more negative ΔG); positive destabilises.</li>
+<li><strong>Standing biomass vs abundance:</strong> biomass (Gt C) ≠ species count; animals are conspicuous but small in carbon.</li>
+<li><strong>Per-million scaling:</strong> background extinction 2 per million species per year — divide by 1 000 000.</li>
+<li><strong>Nitrous acid deamination:</strong> C → U → read as T → fixed as T:A (transition), escapes proofreading.</li>
+<li><strong>One-base insertion:</strong> Δn = 1 → frameshift (1 mod 3 ≠ 0).</li>
+<li><strong>C_ss = E·τ:</strong> one-box construct ≠ observed atmospheric burden.</li>
+<li><strong>E1/E7 are two-sided:</strong> state for and against; give a condition; one-sided loses marks.</li>
+<li><strong>Q1 is the only calculation:</strong> do not spend exam time drilling arithmetic on 23 qualitative questions.</li>
+<li><strong>No mark split printed:</strong> priority = coverage of the question list, not marks.</li>
+</ol>
+<hr>
+<h2>9. One-page pre-exam checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox"> I can convert any DNA position p to codon number n_c = ⌈p/3⌉ and slot b = ((p−1) mod 3) + 1.</li>
+<li><input disabled="" type="checkbox"> I can classify silent / missense / nonsense / loss-of-stop / frameshift from a base change.</li>
+<li><input disabled="" type="checkbox"> I know the four Darwin conditions and that mutation is their source, not a fifth condition.</li>
+<li><input disabled="" type="checkbox"> I can compute H-W frequencies p², 2pq, q² and Δp for dominant vs recessive selection.</li>
+<li><input disabled="" type="checkbox"> I can name five sources of variability and distinguish recombination (shuffles) from mutation (creates).</li>
+<li><input disabled="" type="checkbox"> I can run a GWAS Z-test: Z = β/SE, P = 2Φ(−|Z|), H = −log₁₀(P), Bonferroni α/m.</li>
+<li><input disabled="" type="checkbox"> I can fill a Needleman-Wunsch matrix (match +1 / mismatch −1 / gap −1) and trace back.</li>
+<li><input disabled="" type="checkbox"> I can date a divergence with t = c/k using an anchor calibration.</li>
+<li><input disabled="" type="checkbox"> I can draw central-dogma extensions for Baltimore classes I, IV, VI, VII and name RT/RdRp.</li>
+<li><input disabled="" type="checkbox"> I can compare lytic vs lysogenic (entry, genome fate, host fate, virions, switch).</li>
+<li><input disabled="" type="checkbox"> I can list the six HIV stages and map each drug class to its stage.</li>
+<li><input disabled="" type="checkbox"> I can compute EC50 fold-shift F and interpret Omicron-scale escape (30.5×).</li>
+<li><input disabled="" type="checkbox"> I can compute generations per transfer g = log₂(ratio) and mutation accumulation μ.</li>
+<li><input disabled="" type="checkbox"> I can compute ΔG_mut = ΔG_parent + ΔG_f and read the stability sign.</li>
+<li><input disabled="" type="checkbox"> I can read the biomass panel (plants 450 Gt C dominate; animals 4 Gt C) and compute B = P/λ.</li>
+<li><input disabled="" type="checkbox"> I can compute background extinction 2 per million per year and the 100-year loss.</li>
+<li><input disabled="" type="checkbox"> I can compute gene drive p&#39; and sweep time; t = 0.5 = no drive.</li>
+<li><input disabled="" type="checkbox"> I can convert nitrogen flux mol → kg → Tg and describe the eutrophication chain.</li>
+<li><input disabled="" type="checkbox"> I can compute methane C_ss = E·τ and state τ = 9 ± 2 yr → decadal response.</li>
+<li><input disabled="" type="checkbox"> I can state for/against gain of function with a condition (E1/E7).</li>
+<li><input disabled="" type="checkbox"> I have verified Q1 arithmetic with the mutation-effect and morphogen-gradient calculators.</li>
+<li><input disabled="" type="checkbox"> I know Q1 is the only calculation; the other 23 questions are qualitative.</li>
+</ul>
+<hr>
+<h2>10. Source-file index</h2>
+<p>All claims in this document are traceable to these source files. No source file was modified.</p>
+<table>
+<thead>
+<tr>
+<th>Source file</th>
+<th>Role</th>
+<th>Content used</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>docs/exam-workflows/bio4-workflows.md</code></td>
+<td>Target (this file)</td>
+<td>compiled exam guide; not a source</td>
+</tr>
+<tr>
+<td><code>src/bio4/module.json</code></td>
+<td>Module metadata</td>
+<td>code, title, priorities, related modules, evidence</td>
+</tr>
+<tr>
+<td><code>src/bio4/topics.json</code></td>
+<td>10 topic definitions</td>
+<td>formulaIds, exampleIds, calculatorIds, simIds, examIds, evidence, priorities</td>
+</tr>
+<tr>
+<td><code>src/bio4/calculators/mutation-effect-calculator.js</code></td>
+<td>Calculator</td>
+<td>codon/amino acid/mutation-class logic</td>
+</tr>
+<tr>
+<td><code>src/bio4/calculators/morphogen-gradient-calculator.js</code></td>
+<td>Calculator</td>
+<td>C(x), x_th</td>
+</tr>
+<tr>
+<td><code>src/bio4/calculators/gene-pool-and-selection-calculator.js</code></td>
+<td>Calculator</td>
+<td>H-W frequencies, Δp</td>
+</tr>
+<tr>
+<td><code>src/bio4/calculators/gwas-and-heritability-calculator.js</code></td>
+<td>Calculator</td>
+<td>Z, P, −log₁₀(P), h²</td>
+</tr>
+<tr>
+<td><code>src/bio4/calculators/needleman-wunsch-calculator.js</code></td>
+<td>Calculator</td>
+<td>alignment score, traceback</td>
+</tr>
+<tr>
+<td><code>src/bio4/calculators/alignment-and-clock-calculator.js</code></td>
+<td>Calculator</td>
+<td>c = kt, t = c/k</td>
+</tr>
+<tr>
+<td><code>src/bio4/calculators/ec50-fold-shift-calculator.js</code></td>
+<td>Calculator</td>
+<td>F = d_variant/d_WT</td>
+</tr>
+<tr>
+<td><code>src/bio4/calculators/generations-per-transfer-calculator.js</code></td>
+<td>Calculator</td>
+<td>g = log₂(ratio)</td>
+</tr>
+<tr>
+<td><code>src/bio4/calculators/folding-free-energy-shift-calculator.js</code></td>
+<td>Calculator</td>
+<td>ΔG_mut</td>
+</tr>
+<tr>
+<td><code>src/bio4/calculators/standing-biomass-calculator.js</code></td>
+<td>Calculator</td>
+<td>B = P/λ</td>
+</tr>
+<tr>
+<td><code>src/bio4/calculators/background-extinction-rate-calculator.js</code></td>
+<td>Calculator</td>
+<td>L_bg = r_bg·Δt·100%</td>
+</tr>
+<tr>
+<td><code>src/bio4/calculators/gene-drive-transmission-calculator.js</code></td>
+<td>Calculator</td>
+<td>p&#39; from t, p</td>
+</tr>
+<tr>
+<td><code>src/bio4/calculators/methane-one-box-budget-calculator.js</code></td>
+<td>Calculator</td>
+<td>C_ss = E·τ</td>
+</tr>
+<tr>
+<td><code>src/bio4/calculators/ga-selection-mutation-calculator.js</code></td>
+<td>Calculator</td>
+<td>p_mut, Δp</td>
+</tr>
+<tr>
+<td><code>docs/FORMULA_REFERENCE.md</code> (BIO4 section, lines 3044–4001)</td>
+<td>Formula cards</td>
+<td>26 formula cards across 10 topic families</td>
+</tr>
+<tr>
+<td><code>docs/PRACTICE_QUESTIONS_REFERENCE.md</code> (BIO4 section, lines 2594–3730)</td>
+<td>Practice questions</td>
+<td>all 55 questions with answers, steps, notes, traps</td>
+</tr>
+<tr>
+<td><code>docs/WORKED_EXAMPLES_REFERENCE.md</code> (BIO4 section)</td>
+<td>Worked examples</td>
+<td>36 worked examples with prompts, givens, steps, answers</td>
+</tr>
+<tr>
+<td><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mord mathnormal" style="margin-right:0.07847em;">I</span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mord">04.</span><span class="mord mathnormal">ppt</span><span class="mord mathnormal">x</span></span></span></span></span></td>
+<td>Lecture slides (88 slides)</td>
+<td>primary theory source</td>
+</tr>
+<tr>
+<td><code>BIO4_exam_questions.pdf</code></td>
+<td>Exam-question list</td>
+<td>Q1–Q24, E1–E7 structure</td>
+</tr>
+</tbody></table>
+<h3>Topic index (question → topic → section)</h3>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Topic</th>
+<th>Deep-dive section</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>bio4-q-mutation-and-genetic-code-1</td>
+<td>Mutation and genetic code</td>
+<td>3.1</td>
+</tr>
+<tr>
+<td>bio4-q-mutation-and-genetic-code-2</td>
+<td>Mutation and genetic code</td>
+<td>3.1</td>
+</tr>
+<tr>
+<td>bio4-q-mutation-and-genetic-code-3</td>
+<td>Mutation and genetic code</td>
+<td>3.1</td>
+</tr>
+<tr>
+<td>bio4-q-mutation-and-genetic-code-4</td>
+<td>Mutation and genetic code</td>
+<td>3.1</td>
+</tr>
+<tr>
+<td>bio4-q-darwinian-framework-1</td>
+<td>Darwin&#39;s framework</td>
+<td>3.2</td>
+</tr>
+<tr>
+<td>bio4-q-darwinian-framework-2</td>
+<td>Darwin&#39;s framework</td>
+<td>3.2</td>
+</tr>
+<tr>
+<td>bio4-q-darwinian-framework-3</td>
+<td>Darwin&#39;s framework</td>
+<td>3.2</td>
+</tr>
+<tr>
+<td>bio4-q-darwinian-framework-4</td>
+<td>Darwin&#39;s framework</td>
+<td>3.2</td>
+</tr>
+<tr>
+<td>bio4-q-sources-of-genetic-variability-1</td>
+<td>Sources of genetic variability</td>
+<td>3.3</td>
+</tr>
+<tr>
+<td>bio4-q-sources-of-genetic-variability-2</td>
+<td>Sources of genetic variability</td>
+<td>3.3</td>
+</tr>
+<tr>
+<td>bio4-q-sources-of-genetic-variability-3</td>
+<td>Sources of genetic variability</td>
+<td>3.3</td>
+</tr>
+<tr>
+<td>bio4-q-sources-of-genetic-variability-4</td>
+<td>Sources of genetic variability</td>
+<td>3.3</td>
+</tr>
+<tr>
+<td>bio4-q-molecular-phylogenetics-1</td>
+<td>Molecular phylogenetics</td>
+<td>3.4</td>
+</tr>
+<tr>
+<td>bio4-q-molecular-phylogenetics-2</td>
+<td>Molecular phylogenetics</td>
+<td>3.4</td>
+</tr>
+<tr>
+<td>bio4-q-molecular-phylogenetics-3</td>
+<td>Molecular phylogenetics</td>
+<td>3.4</td>
+</tr>
+<tr>
+<td>bio4-q-molecular-phylogenetics-4</td>
+<td>Molecular phylogenetics</td>
+<td>3.4</td>
+</tr>
+<tr>
+<td>bio4-q-viruses-1</td>
+<td>Viruses</td>
+<td>3.5</td>
+</tr>
+<tr>
+<td>bio4-q-viruses-2</td>
+<td>Viruses</td>
+<td>3.5</td>
+</tr>
+<tr>
+<td>bio4-q-viruses-3</td>
+<td>Viruses</td>
+<td>3.5</td>
+</tr>
+<tr>
+<td>bio4-q-viruses-4</td>
+<td>Viruses</td>
+<td>3.5</td>
+</tr>
+<tr>
+<td>bio4-q-laboratory-evolution-1</td>
+<td>Laboratory evolution</td>
+<td>3.6</td>
+</tr>
+<tr>
+<td>bio4-q-laboratory-evolution-2</td>
+<td>Laboratory evolution</td>
+<td>3.6</td>
+</tr>
+<tr>
+<td>bio4-q-laboratory-evolution-3</td>
+<td>Laboratory evolution</td>
+<td>3.6</td>
+</tr>
+<tr>
+<td>bio4-q-laboratory-evolution-4</td>
+<td>Laboratory evolution</td>
+<td>3.6</td>
+</tr>
+<tr>
+<td>bio4-q-biodiversity-and-mass-extinction-1</td>
+<td>Biodiversity and mass extinction</td>
+<td>3.7</td>
+</tr>
+<tr>
+<td>bio4-q-biodiversity-and-mass-extinction-2</td>
+<td>Biodiversity and mass extinction</td>
+<td>3.7</td>
+</tr>
+<tr>
+<td>bio4-q-biodiversity-and-mass-extinction-3</td>
+<td>Biodiversity and mass extinction</td>
+<td>3.7</td>
+</tr>
+<tr>
+<td>bio4-q-ecosystem-engineering-1</td>
+<td>Ecosystem engineering</td>
+<td>3.8</td>
+</tr>
+<tr>
+<td>bio4-q-ecosystem-engineering-2</td>
+<td>Ecosystem engineering</td>
+<td>3.8</td>
+</tr>
+<tr>
+<td>bio4-q-ecosystem-engineering-3</td>
+<td>Ecosystem engineering</td>
+<td>3.8</td>
+</tr>
+<tr>
+<td>bio4-q-ecosystem-engineering-4</td>
+<td>Ecosystem engineering</td>
+<td>3.8</td>
+</tr>
+<tr>
+<td>bio4-q-agriculture-and-planetary-cycles-1</td>
+<td>Agriculture and planetary cycles</td>
+<td>3.9</td>
+</tr>
+<tr>
+<td>bio4-q-agriculture-and-planetary-cycles-2</td>
+<td>Agriculture and planetary cycles</td>
+<td>3.9</td>
+</tr>
+<tr>
+<td>bio4-q-agriculture-and-planetary-cycles-3</td>
+<td>Agriculture and planetary cycles</td>
+<td>3.9</td>
+</tr>
+<tr>
+<td>bio4-q-agriculture-and-planetary-cycles-4</td>
+<td>Agriculture and planetary cycles</td>
+<td>3.9</td>
+</tr>
+<tr>
+<td>bio4-q-designing-biology-and-governance-1</td>
+<td>Designing biology and governance</td>
+<td>3.10</td>
+</tr>
+<tr>
+<td>bio4-q-designing-biology-and-governance-2</td>
+<td>Designing biology and governance</td>
+<td>3.10</td>
+</tr>
+<tr>
+<td>bio4-q-designing-biology-and-governance-3</td>
+<td>Designing biology and governance</td>
+<td>3.10</td>
+</tr>
+<tr>
+<td>bio4-q-designing-biology-and-governance-4</td>
+<td>Designing biology and governance</td>
+<td>3.10</td>
+</tr>
+<tr>
+<td>bio4-q-exercise-02</td>
+<td>Mutation and genetic code</td>
+<td>3.1</td>
+</tr>
+<tr>
+<td>bio4-q-exercise-08</td>
+<td>Mutation and genetic code</td>
+<td>3.1</td>
+</tr>
+</tbody></table>
+<p><strong>End of guide.</strong> Good luck on the BIO4 exam — Q1 is the only calculation; the rest is mechanism, interpretation, and argument. Know the formulas, verify with the calculators, and check the traps before you write.</p>
 
 
     </main>
