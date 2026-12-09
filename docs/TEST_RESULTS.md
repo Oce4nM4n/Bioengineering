@@ -17,18 +17,52 @@ executed against the working tree; the results are its real output.*
 
 ```
 
+Validated 6 modules, 77 calculators, 25 simulations.
+bio1 — 10 topics, 0 error(s), 0 warning(s)
+  + bioengineering-course — theory 1, formulas 3, examples 3, practice 4
+  + what-is-life — theory 1, formulas 2, examples 3, practice 4
+  + energy-and-dissipation — theory 1, formulas 2, examples 3, practice 4
+  + water — theory 1, formulas 2, examples 3, practice 4
+  + origin-of-life — theory 1, formulas 2, examples 3, practice 4
+  + electrostatics — theory 1, formulas 4, examples 3, practice 4
+  + diffusion — theory 1, formulas 4, examples 3, practice 4
+  + osmosis — theory 1, formulas 3, examples 4, practice 4
+  + capillarity-and-flow — theory 1, formulas 3, examples 4, practice 4
+  + physical-constraints-and-biomimicry — theory 1, formulas 2, examples 4, practice 4
+bio2 — 11 topics, 0 error(s), 0 warning(s)
+  + central-dogma — theory 1, formulas 3, examples 3, practice 4
+  + chromatin-epigenetics — theory 1, formulas 2, examples 3, practice 4
+  + translation-proofreading — theory 1, formulas 2, examples 3, practice 4
+  + genetic-code — theory 1, formulas 3, examples 3, practice 4
+  + reading-frames-orfs — theory 1, formulas 2, examples 3, practice 4
+  + information-content-of-cell — theory 1, formulas 3, examples 4, practice 4
+  + gene-regulation — theory 1, formulas 4, examples 3, practice 4
+  + pcr-sequencing — theory 1, formulas 3, examples 3, practice 4
+  + dna-editing-tools — theory 1, formulas 3, examples 3, practice 4
+  + applied-biotech — theory 1, formulas 4, examples 3, practice 3
+  + biomolecular-structures — theory 1, formulas 0, examples 0, practice 0
+bio3 — 10 topics, 0 error(s), 0 warning(s)
+  + protein-structure-and-folding — theory 1, formulas 3, examples 4, practice 4
+  + misfolding-and-aggregation — theory 1, formulas 3, examples 3, practice 4
+  + entropic-elasticity — theory 1, formulas 2, examples 3, practice 4
+  + protein-machines-and-allostery — theory 1, formulas 3, examples 3, practice 4
+  + enzyme-catalysis — theory 1, formulas 5, examples 5, practice 6
+  + protein-engineering — theory 1, formulas 4, examples 4, practice 4
+  + antibodies-and-antivenom — theory 1, formulas 2, examples 3, practice 4
+  + protein-production-and-turnover — theory 1, formulas 2, examples 3, practice 4
+  + proteins-as-materials-and-food — theory 1, formulas 3, examples 3, practice 4
+  + module-orientation-and-take-homes — theory 1, formulas 0, examples 0, practice 2
 bio4 — 10 topics, 0 error(s), 0 warning(s)
   + mutation-and-genetic-code — theory 1, formulas 3, examples 3, practice 6
   + darwinian-framework — theory 1, formulas 3, examples 3, practice 5
   + sources-of-genetic-variability — theory 1, formulas 3, examples 3, practice 6
-  + molecular-phylogenetics — theory 1, formulas 2, examples 3, practice 6
+  + molecular-phylogenetics — theory 1, formulas 3, examples 3, practice 6
   + viruses — theory 1, formulas 3, examples 3, practice 6
   + laboratory-evolution — theory 1, formulas 3, examples 3, practice 4
   + biodiversity-and-mass-extinction — theory 1, formulas 3, examples 3, practice 5
   + ecosystem-engineering — theory 1, formulas 2, examples 3, practice 6
   + agriculture-and-planetary-cycles — theory 1, formulas 2, examples 3, practice 7
   + designing-biology-and-governance — theory 1, formulas 2, examples 3, practice 4
-
 bio5 — 10 topics, 0 error(s), 0 warning(s)
   + growth-kinetics — theory 1, formulas 3, examples 3, practice 4
   + microbial-taxonomy — theory 1, formulas 3, examples 3, practice 4
@@ -40,7 +74,6 @@ bio5 — 10 topics, 0 error(s), 0 warning(s)
   + evolution-and-gene-transfer — theory 1, formulas 3, examples 3, practice 4
   + antibiotics-and-resistance — theory 1, formulas 3, examples 3, practice 4
   + applications-and-hazards — theory 1, formulas 3, examples 3, practice 4
-
 bio6 — 10 topics, 0 error(s), 0 warning(s)
   + ai-in-biology-framing — theory 1, formulas 2, examples 3, practice 4
   + omics-and-big-data — theory 1, formulas 3, examples 3, practice 4
@@ -83,62 +116,180 @@ Build complete.
   search       1807 records over 6 modules
   links        3063 checked, 0 broken
 No character metrics for '½' in style 'Main-Regular' and mode 'text'
-No character metrics for '½' in style 'Main-Regular' and mode 'text'
-No character metrics for '½' in style 'Main-Regular' and mode 'text'
-No character metrics for '½' in style 'Main-Regular' and mode 'text'
-No character metrics for '½' in style 'Main-Regular' and mode 'text'
-No character metrics for '½' in style 'Main-Regular' and mode 'text'
-No character metrics for '½' in style 'Main-Regular' and mode 'text'
-No character metrics for '½' in style 'Main-Regular' and mode 'text'
-No character metrics for '½' in style 'Main-Regular' and mode 'text'
 No character metrics for 'µ' in style 'Main-Regular' and mode 'text'
-No character metrics for 'µ' in style 'Main-Regular' and mode 'text'
-No character metrics for 'µ' in style 'Main-Regular' and mode 'text'
-No character metrics for 'µ' in style 'Main-Regular' and mode 'text'
-No character metrics for '½' in style 'Main-Regular' and mode 'text'
-No character metrics for '½' in style 'Main-Regular' and mode 'text'
-No character metrics for '½' in style 'Main-Regular' and mode 'text'
-No character metrics for '½' in style 'Main-Regular' and mode 'text'
-No character metrics for '½' in style 'Main-Regular' and mode 'text'
-No character metrics for '½' in style 'Main-Regular' and mode 'text'
-No character metrics for '½' in style 'Main-Regular' and mode 'text'
 ```
 
 ### Unit and property tests
 
 ```
-✔ a correction changes the named topic's priority and nothing else (2.672ms)
-✔ a decision whose "from" does not match the spine is skipped, not forced (1.012708ms)
-✔ a decision naming a topic that does not exist is skipped and reported (0.951625ms)
-✔ a dry run reports what it would do and writes nothing (0.606833ms)
-✔ a module with no spine is reported rather than silently ignored (0.590083ms)
-✔ a spine stored as {topics:[...]} keeps its wrapper (3.015666ms)
-✔ bio1-cell-tonicity: the trajectory follows the exact solution of the ODE (36.076541ms)
-✔ bio1-cell-tonicity: the endpoints are the analytic ones (16.051875ms)
-✔ bio1-cell-tonicity: the wall is reached at the analytic time in pure water (2.39925ms)
-✔ bio1-flow-regimes: the printed numbers are the closed-form ones (1.451584ms)
-✔ converts within a dimension (0.942542ms)
-✔ refuses to convert across dimensions (0.311916ms)
-✔ handles affine temperature units (0.097792ms)
-✔ parses user input with an explicit unit (0.4705ms)
-✔ interprets a bare number in the display unit (0.078625ms)
-✔ rejects a unit of the wrong dimension (0.083292ms)
-✔ formats values with sensible precision (2.47175ms)
-✔ formatIn converts from the unit the value is expressed in (0.832ms)
-✔ formatIn is correct when the source unit is not the dimension base (0.170125ms)
-✔ formatIn handles affine temperature units (0.1615ms)
-✔ the script accepts plain arrays (3.095125ms)
-✔ the script accepts the shape the runtime actually delivers (0.362417ms)
-✔ both argument shapes produce the same build (1.680291ms)
-✔ the theory list decides which topics get a theory agent (0.358333ms)
-✔ a topic array and a topic object are read the same way (1.469666ms)
-✔ a prompt names the topic it is about (0.261125ms)
-✔ no prompt asks the agent to check its own work the hard way (0.827125ms)
-✔ the interactive stages name the interactive checker (0.223583ms)
-✔ a stage that is already on disk is not run again (3.351333ms)
-✔ a skipped stage still hands its ids to the stage after it (0.308375ms)
-✔ the topics are read from the spine file when the arguments do not carry them (0.314292ms)
-✔ the topics in the arguments are used as they are (0.72525ms)
+
+✔ parses arithmetic with correct precedence (2.241083ms)
+✔ evaluates functions and constants (0.255417ms)
+✔ collects the variables of an expression (0.657334ms)
+✔ isolates a variable that is already on the left (0.613125ms)
+✔ rearranges an equation to solve for a different unknown (0.216042ms)
+✔ solves for a variable that appears in a power (8.187375ms)
+✔ solves for a variable that appears in a denominator (0.132417ms)
+✔ solves for a variable under an invertible function (0.212625ms)
+✔ reports which inputs are missing instead of guessing (0.185292ms)
+✔ falls back to numerical root finding when the variable repeats (13.599584ms)
+✔ formats expressions for display (0.166791ms)
+✔ substitutes known values into an expression (0.121709ms)
+✔ a link to a file that exists is not broken (6.491291ms)
+✔ a link to a file that does not exist is broken and is reported with its page (1.79475ms)
+✔ a cross-module link that forgets its ../ is caught (3.073916ms)
+✔ external, anchor and data links are ignored (1.174917ms)
+✔ a fragment is dropped before the file is looked up (1.216250ms)
+✔ a link to a directory resolves through its index.html (1.750875ms)
+✔ a link with no extension resolves to the matching .html file (1.334667ms)
+✔ the same link twice on one page is checked once (0.729ms)
+✔ single-quoted attributes are checked too (0.856833ms)
+✔ solves a chained calculation and reports the intermediate steps (9.66375ms)
+✔ the chain is ordered so each step only uses values available earlier (0.696292ms)
+✔ solving for a different unknown in the same network gives the same physics (0.646333ms)
+✔ the stored membrane energy converts into a number of ATP molecules (0.200792ms)
+✔ reports the missing input rather than inventing one (3.8335ms)
+✔ rejects physically impossible inputs (0.570334ms)
+✔ multi-stage solver reaches the final integer answer (0.531250ms)
+✔ the share-weighted molar mass is right (0.196458ms)
+✔ the multi-stage chain can also be inspected at any intermediate stage (0.503458ms)
+✔ a sound calculator passes (172.84175ms)
+✔ an example that does not solve is reported (136.284708ms)
+✔ a symbol declared as both a variable and a constant is reported (117.948041ms)
+✔ a symbol the equations use but never declare is reported (107.650125ms)
+✔ a file that does not load is reported (157.093583ms)
+✔ a sound simulation passes (115.894041ms)
+✔ a series with one point is reported (108.636458ms)
+✔ a parameter that changes nothing is reported as decorative (100.646916ms)
+✔ a default value outside the range is reported (96.917542ms)
+✔ a compute that throws is reported (105.69275ms)
+✔ a sound theory file passes (168.171875ms)
+✔ invalid JSON is reported with the line and the line itself (149.589875ms)
+✔ a hand-written formula block is refused (136.598125ms)
+✔ LaTeX that does not compile is refused (128.062333ms)
+✔ inline maths in the prose is checked too (296.040542ms)
+✔ a topic id that is not a topic of the module is refused (112.223833ms)
+✔ a missing field is named (112.721375ms)
+✔ a formula card missing a field is named (120.57575ms)
+✔ a formula card id that does not carry the module prefix is refused (115.861125ms)
+✔ a practice question without a difficulty is refused (125.575041ms)
+✔ a focus item whose evidence has no number is refused (116.038666ms)
+✔ a file with the wrong top-level key is refused (121.102875ms)
+✔ an unknown part kind is refused (113.977167ms)
+✔ list keys concatenate across part files, content.json first (3.524458ms)
+✔ a module with only parts and no content.json loads (1.94075ms)
+✔ exam merges field by field and its list fields concatenate (1.639125ms)
+✔ a top-level practice list is folded into exam.practice (1.61575ms)
+✔ contentParts reports which keys are lists and which are single values (1.538292ms)
+✔ a single value that two parts both define is reported as a collision (2.47175ms)
+✔ moduleScriptFiles finds the single-file form and the directory form (1.48625ms)
+✔ a topic described in both module.json and topics.json appears once (1.458ms)
+✔ a module with only module.json keeps its own topics (0.753041ms)
+✔ the module loader finds at least one built module (0.9015ms)
+✔ the residual check accepts a correct value and rejects a wrong one (1.473417ms)
+✔ the two-definitions rule reports a symbol that means two things and accepts one that does not (5.424167ms)
+✔ bio1: every calculator solves for every variable it declares (129.749042ms)
+✔ bio1: no symbol stands for two different quantities (0.684209ms)
+✔ bio1: every calculator example solves (2.085792ms)
+✔ bio1: every simulation is deterministic and every parameter matters (1345.071125ms)
+✔ bio2: every calculator solves for every variable it declares (199.733791ms)
+✔ bio2: no symbol stands for two different quantities (0.385041ms)
+✔ bio2: every calculator example solves (0.447375ms)
+✔ bio2: every simulation is deterministic and every parameter matters (5.905458ms)
+✔ bio3: every calculator solves for every variable it declares (1766.386625ms)
+✔ bio3: no symbol stands for two different quantities (0.264041ms)
+✔ bio3: every calculator example solves (0.906959ms)
+✔ bio3: every simulation is deterministic and every parameter matters (3.840458ms)
+✔ bio4: every calculator solves for every variable it declares (1096.100958ms)
+✔ bio4: no symbol stands for two different quantities (0.275666ms)
+✔ bio4: every calculator example solves (3.377209ms)
+✔ bio4: every simulation is deterministic and every parameter matters (28.180583ms)
+✔ bio5: every calculator solves for every variable it declares (44.620584ms)
+✔ bio5: no symbol stands for two different quantities (0.292ms)
+✔ bio5: every calculator example solves (0.558083ms)
+✔ bio5: every simulation is deterministic and every parameter matters (40.7155ms)
+✔ bio6: every calculator solves for every variable it declares (39.585291ms)
+✔ bio6: no symbol stands for two different quantities (0.07675ms)
+✔ bio6: every calculator example solves (0.704708ms)
+✔ bio6: every simulation is deterministic and every parameter matters (3677.713583ms)
+✔ an explicit TODO is caught (1.577083ms)
+✔ a TODO with a note after it is caught (0.246917ms)
+✔ a bare "to be added" is caught (0.187166ms)
+✔ "to be added" at the end of a sentence is caught (0.103666ms)
+✔ a short "to be added: ..." note is caught (0.073ms)
+✔ a bare "placeholder" is caught (0.06775ms)
+✔ "placeholder for the diagram" is caught (0.052125ms)
+✔ the unambiguous markers are caught (1.0705ms)
+✔ a mass-balance step that says ions are "to be added" is not a stub (1.146791ms)
+✔ prose that quotes a literal placeholder artefact is not a stub (0.180708ms)
+✔ prose that warns against quoting a placeholder artefact is not a stub (0.279416ms)
+✔ prose that quotes a placeholder artefact mid-sentence is not a stub (0.084125ms)
+✔ the scan finds every occurrence, not just the first (0.097708ms)
+✔ the scan reports where the marker is, so the error can point at it (0.0485ms)
+✔ a stub in one sentence and a false positive in another are told apart (0.124834ms)
+✔ clean prose is clean (0.391792ms)
+✔ the solver's answer satisfies the original equation (all platform equations) (7.238583ms)
+✔ the solver is self-consistent over randomised inputs (9.293917ms)
+✔ converts units against independently computed factors (0.469292ms)
+✔ temperature conversions account for the affine offset (0.121875ms)
+✔ a displayed value parses back to the value it came from (5.188083ms)
+✔ scientific notation survives the round trip in every spelling (2.210792ms)
+✔ formatIn converts from the unit the value is expressed in (0.1885ms)
+✔ every unit in the registry has a coherent dimension and factor (0.271625ms)
+✔ aliases resolve to the same unit as the canonical name (0.136916ms)
+✔ LaTeX is reduced to the words a reader would type (0.918208ms)
+✔ HTML is reduced to its text (0.169083ms)
+✔ a fraction reads as "over" rather than as markup (0.085417ms)
+✔ the client splits a query into terms and keeps quoted phrases together (1.287625ms)
+✔ a title match outranks a mention in the body (0.801834ms)
+✔ every term has to match before a record counts as a full match (0.447291ms)
+✔ a quoted phrase is worth more than the same words scattered (0.510209ms)
+✔ the filter can narrow the search to one module or one kind (0.265333ms)
+✔ the index covers every module of the course (0.817375ms)
+✔ every record has a title, some text, a kind and a target (12.928416ms)
+✔ the course's published exam questions and exercises are all indexed (2.665417ms)
+✔ a published exercise can be found by the words in its question (2.130208ms)
+✔ every formula card, worked example and practice question is indexed (26.717ms)
+✔ the index contains no markup (3.367417ms)
+✔ every search result lands on a page and an anchor that exist (330.7895ms)
+bioX: topic "alpha" high → medium
+bioX: topic "alpha" is "high", not "low" as the decision expects — skipped.
+bioX: topic "gamma" is not in the spine — skipped.
+bioX: topic "alpha" high → medium (dry run)
+bioMissing: no topics.json — 1 decision(s) skipped.
+bioY: topic "beta" medium → high
+✔ a correction changes the named topic's priority and nothing else (5.639417ms)
+✔ a decision whose "from" does not match the spine is skipped, not forced (3.078291ms)
+✔ a decision naming a topic that does not exist is skipped and reported (3.482333ms)
+✔ a dry run reports what it would do and writes nothing (2.978333ms)
+✔ a module with no spine is reported rather than silently ignored (0.687458ms)
+✔ a spine stored as {topics:[...]} keeps its wrapper (3.022291ms)
+✔ bio1-cell-tonicity: the trajectory follows the exact solution of the ODE (31.293ms)
+✔ bio1-cell-tonicity: the endpoints are the analytic ones (15.649167ms)
+✔ bio1-cell-tonicity: the wall is reached at the analytic time in pure water (3.787334ms)
+✔ bio1-flow-regimes: the printed numbers are the closed-form ones (1.857709ms)
+✔ converts within a dimension (0.767875ms)
+✔ refuses to convert across dimensions (0.449166ms)
+✔ handles affine temperature units (0.2065ms)
+✔ parses user input with an explicit unit (0.52425ms)
+✔ interprets a bare number in the display unit (0.089709ms)
+✔ rejects a unit of the wrong dimension (0.100416ms)
+✔ formats values with sensible precision (0.241916ms)
+✔ formatIn converts from the unit the value is expressed in (0.971208ms)
+✔ formatIn is correct when the source unit is not the dimension base (0.152375ms)
+✔ formatIn handles affine temperature units (0.176958ms)
+✔ the script accepts plain arrays (3.443625ms)
+✔ the script accepts the shape the runtime actually delivers (0.38725ms)
+✔ both argument shapes produce the same build (1.653ms)
+✔ the theory list decides which topics get a theory agent (0.544375ms)
+✔ a topic array and a topic object are read the same way (1.198625ms)
+✔ a prompt names the topic it is about (0.310166ms)
+✔ no prompt asks the agent to check its own work the hard way (1.078458ms)
+✔ the interactive stages name the interactive checker (0.340458ms)
+✔ a stage that is already on disk is not run again (3.742542ms)
+✔ a skipped stage still hands its ids to the stage after it (0.440083ms)
+✔ the topics are read from the spine file when the arguments do not carry them (0.538916ms)
+✔ the topics in the arguments are used as they are (0.815125ms)
 ℹ tests 161
 ℹ suites 0
 ℹ pass 161
@@ -146,7 +297,7 @@ No character metrics for '½' in style 'Main-Regular' and mode 'text'
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 7819.495959
+ℹ duration_ms 8610.044375
 ```
 
 ### End-to-end tests
