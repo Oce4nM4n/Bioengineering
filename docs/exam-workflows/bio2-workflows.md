@@ -159,7 +159,7 @@ Each topic contains: theory paragraph, examiner's perspective, timing guide, for
 **Priority:** medium  
 **Formula IDs:** `bio2-f-central-dogma-codon-count`, `bio2-f-central-dogma-duplex-base-composition`  
 **Calculator IDs:** `seqspace-codon`, `sequence-space`, `codon-space`, `transcript-concentration`  
-**Practice Q IDs:** `bio2-q-central-dogma-1`, `bio2-q-central-dogma-2`, `bio2-q-central-dogma-3`  
+**Practice Q IDs:** `bio2-q-central-dogma-1`, `bio2-q-central-dogma-2`, `bio2-q-central-dogma-3`, `bio2-q-central-dogma-4`  
 **Worked examples:** `bio2-e-central-dogma-1`, `bio2-e-central-dogma-2`, `bio2-e-central-dogma-3`  
 **Exam items:** `ex-i-qual-02`, `ex-i-qual-03`, `ex-i-qual-07`, `ex-i-qual-08`
 
@@ -1403,6 +1403,33 @@ All 39 practice questions (`bio2-q-*`) from `src/bio2/parts/practice-*.json`. Ea
 
 ---
 
+#### bio2-q-central-dogma-4 — Chance ORFs in a bacterial genome
+
+**What it asks:** Probability and expected count of chance ORFs of a given length in a bacterial genome searched on both strands.
+
+**Formula:** `bio2-f-reading-frames-orfs-orf-probability` P(n) = (1/64)·(61/64)^(n−1)·(3/64); E = 2·L_genome·P(n) (also listed as `bio2-f-applied-biotech-orf-probability` / `bio2-f-applied-biotech-chance-orfs-in-genome`)
+
+**Calculator:** `orf-finder-chance`
+
+**Step-by-step:**
+1. P(n) = (1/64) × (61/64)^(n−1) × (3/64): one ATG start, n−1 non-stop internal codons, one terminal stop.
+2. For n=40: P(40) = (1/64)(61/64)^39(3/64) ≈ 0.0156 × 0.154 × 0.0469 ≈ 1.13×10⁻⁴ per codon position.
+3. Candidate start positions: 2 strands × L_genome base positions = 2 × 4.2×10⁶ = 8.4×10⁶.
+4. E = N_pos × P(n) = 8.4×10⁶ × 1.13×10⁻⁴ ≈ 9.5×10² ≈ 950 chance 40-aa ORFs (common by chance — not a real gene signal).
+5. For n=250: P(250) = (1/64)(61/64)^249(3/64) ≈ 4.7×10⁻⁹; E = 8.4×10⁶ × 4.7×10⁻⁹ ≈ 4.0×10⁻² (essentially none — real gene territory).
+6. The probability collapses because each extra residue multiplies by 61/64 ≈ 0.953; 210 extra residues give (0.953)^210 ≈ 4.2×10⁻⁵.
+
+**Generalized variations:**
+- (a) "P(30) in a 4 Mbp genome?" → P(30) ≈ 1.82×10⁻⁴; E = 2×4×10⁶ × 1.82×10⁻⁴ ≈ 1.46×10³.
+- (b) "P(100) in a 4.2 Mbp genome?" → P(100) ≈ 1.5×10⁻⁴; E = 8.4×10⁶ × 1.5×10⁻⁴ ≈ 1260.
+- (c) "E for 300-aa ORFs in a 1 Mbp genome?" → P(300) ≈ 4.27×10⁻¹⁰; E = 2×10⁶ × 4.27×10⁻¹⁰ ≈ 8.5×10⁻⁴.
+
+**Common mistakes:** Forgetting ×2 for two strands; counting the stop as a residue (40 residues need 1 start + 39 non-stop + 1 stop); counting positions in base pairs instead of codons (divide by 3).
+
+**Section 3 link:** Theory paragraph in 3.5 (chance ORFs, E = 2·L·P(n)) → formula `bio2-f-reading-frames-orfs-orf-probability` → calculator `orf-finder-chance` → practice Q4 (tagged central-dogma in source; covered here with reading-frames-orfs machinery).
+
+---
+
 ### 4.2 genetic-code practice questions
 
 #### bio2-q-genetic-code-1 — Minimum codon length
@@ -2312,13 +2339,16 @@ All 39 practice questions (`bio2-q-*`) from `src/bio2/parts/practice-*.json`. Ea
 ---
 
 **Section 4 complete — all 39 practice questions covered.**
-**Calculator coverage:** 22 of 39 questions use a calculator; 17 are HAND CALCULATION or qualitative (see Section 5 for the full matrix and Section 6 for gap analysis).## 5. Calculator Coverage Matrix
+**Calculator coverage:** 23 of 39 questions use a calculator; 16 are HAND CALCULATION or qualitative (see Section 5 for the full matrix and Section 6 for gap analysis).
+
+## 5. Calculator Coverage Matrix
 
 ### 5.1 Topic → calculator mapping
 
 | # | Topic | Calculator ID | What it computes | Practice Qs covered |
 |---|-------|--------------|------------------|---------------------|
 | 1 | central-dogma | `transcript-concentration` | c(nM) = N·10²⁴/(N_A·V_fL); 1 copy/fL ≈ 1.66 nM | bio2-q-central-dogma-3 |
+| 2 | central-dogma | `orf-finder-chance` | P(n); E=2·L·P(n) (chance ORFs) | bio2-q-central-dogma-4 |
 | 2 | central-dogma | `seqspace-codon` | N=A^n, synonymous DNA N_DNA=∏g_i·g_stop, I=n·log₂A | (shared with genetic-code) |
 | 3 | central-dogma | `sequence-space` | N=A^n; N_DNA=4^n; N_protein=20^n; n=log_A N | (shared with genetic-code) |
 | 4 | central-dogma | `codon-space` | N_codons=A^k; k_min=ceil(log_A N_aa) | (shared with genetic-code) |
@@ -2348,6 +2378,7 @@ All 39 practice questions (`bio2-q-*`) from `src/bio2/parts/practice-*.json`. Ea
 | 1 | bio2-q-central-dogma-1 | central-dogma | — | HAND CALCULATION (complement lookup; %GC fraction) |
 | 2 | bio2-q-central-dogma-2 | central-dogma | — | qualitative (archive vs working copy) |
 | 3 | bio2-q-central-dogma-3 | central-dogma | `transcript-concentration` | — |
+| 4 | bio2-q-central-dogma-4 | central-dogma | `orf-finder-chance` | — |
 | 4 | bio2-q-genetic-code-1 | genetic-code | `codon-space` | — |
 | 5 | bio2-q-genetic-code-2 | genetic-code | `sequence-space` | — |
 | 6 | bio2-q-genetic-code-3 | genetic-code | `seqspace-codon` | — |
@@ -2385,7 +2416,7 @@ All 39 practice questions (`bio2-q-*`) from `src/bio2/parts/practice-*.json`. Ea
 | 38 | bio2-q-applied-biotech-3 | applied-biotech | `orf-finder-chance` (reused) | — |
 | 39 | (topic 11 biomolecular-structures) | biomolecular-structures | — | none (no practice questions) |
 
-**Coverage summary:** 22 of 39 practice questions (56%) have a calculator; 17 are HAND CALCULATION or qualitative.
+**Coverage summary:** 23 of 39 practice questions (59%) have a calculator; 16 are HAND CALCULATION or qualitative.
 
 ### 5.3 Calculator → question reverse index
 
@@ -2393,7 +2424,7 @@ All 39 practice questions (`bio2-q-*`) from `src/bio2/parts/practice-*.json`. Ea
 - `codon-space` → bio2-q-genetic-code-1
 - `sequence-space` → bio2-q-genetic-code-2
 - `seqspace-codon` → bio2-q-genetic-code-3
-- `orf-finder-chance` → bio2-q-reading-frames-orfs-1, -2, -3; bio2-q-applied-biotech-3
+- `orf-finder-chance` → bio2-q-reading-frames-orfs-1, -2, -3; bio2-q-applied-biotech-3; bio2-q-central-dogma-4
 - `cell-information-budget` → bio2-q-information-content-of-cell-1, -2, -3, -4
 - `pcr-amplification` → bio2-q-pcr-sequencing-1, -2
 - `crispr-specificity` → bio2-q-dna-editing-tools-2

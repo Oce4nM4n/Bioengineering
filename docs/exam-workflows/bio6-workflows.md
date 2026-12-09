@@ -879,95 +879,155 @@ Each entry gives: question type, difficulty, formula cards, linked calculator (o
 **Trap:** Weight sharing keeps A at 208 regardless of image size; output is signed column difference (14, 24), not a sum.
 **Calculator/formula:** `cnn-convolution-calculator`, formula `bio6-f-neural-networks-for-biology-cnn-convolution-weight-sharing`.
 
-## 4.6 protein-structure-prediction (4 questions)
+## 4.6 Protein structure prediction (4 questions)
 
-**`bio6-q-protein-structure-prediction-1`** — Recall · easy · — · HAND CALCULATION  
-Procedure: AlphaFold breakthrough = structure prediction; CASP/GDT 0–100.  
-Trap: AlphaFold predicts structure, not function.
+### bio6-q-protein-structure-prediction-1 — GDT score (easy, Calculation)
+**Question gist:** CASP model, 14 residues, per-residue displacements (Å): 0.4, 1.6, 2.2, 3.9, 0.9, 5.5, 7.8, 1.1, 4.4, 3.4, 9.6, 0.6, 6.2, 2.0. (a) GDT? (b) where on CASP benchmark: flat 30–41 band (CASP7–12), just under AlphaFold ~57 (CASP13), or near AlphaFold2 ~87 (CASP14)?
+**Answer:** GDT = 55.36/100 (55.4 points): above flat 30–41 band CASP7–CASP12, just below AlphaFold's ~57 at CASP13, far below AlphaFold2's ~87 at CASP14.
+**Key steps:** shells: d=1 → residues 1,5,12 (0.4,0.9,0.6); d=2 adds 2,8,14 (1.6,1.1,2.0, on threshold counts); d=4 adds 3,4,10 (2.2,3.9,3.4); d=8 adds 6,7,9,13 (5.5,7.8,4.4,6.2). Only residue 11 (9.6) outside all shells. n₁=3, n₂=6, n₄=9, n₈=13; P₁=21.43%, P₂=42.86%, P₄=64.29%, P₈=92.86%; GDT = (21.43+42.86+64.29+92.86)/4 = 55.36 = (3+6+9+13)/(4×14)×100.
+**Trap:** GDT is the mean of four nested counts, not RMSD and not the sum of the four percentages (221.4 — impossible score).
+**Calculator/formula:** `structure-score-calculator`, formula `bio6-f-protein-structure-prediction-gdt-score`.
 
-**`bio6-q-protein-structure-prediction-2`** — Explanation · medium · gdt-score · structure-score-calculator  
-Procedure: GDT-TS = average fraction of residues within thresholds.  
-Trap: GDT 100 = perfect; 0 = random.
+### bio6-q-protein-structure-prediction-2 — Sequence vs conformation space (medium, Calculation)
+**Question gist:** Gene coding region 543 nt ending in one stop codon, standard code. (a) residues, how many different proteins of that length? (b) exhaustive search over ~3 (φ,ψ) basins/residue at 1 ns/conformation — conformations, years, vs age of universe 1.38×10¹⁰ years?
+**Answer:** 180 residues; ~1.53×10^234 different proteins; ~7.61×10^85 conformations/protein; ~2.41×10^69 years at 1 ns/conformation; ~1.75×10^59 times the age of the universe.
+**Key steps:** n = 543/3 − 1 = 180; N_seq = 20^180, log₁₀ = 180×1.30103 = 234.19 → 1.53×10^234; N_conf = 3^180, log₁₀ = 180×0.47712 = 85.88 → 7.61×10^85; t = 7.61×10^85×10⁻⁹ s = 7.61×10^76 s = 2.41×10^69 yr; vs 1.38×10¹⁰ yr = 1.75×10^59.
+**Trap:** 20ⁿ counts different proteins, 3ⁿ counts foldings of one protein — swapping exponents, or forgetting the stop codon, is the standard error. This is Levinthal's paradox: brute force outlasts the universe.
+**Calculator/formula:** formula `bio6-f-protein-structure-prediction-sequence-and-conformation-space`. No dedicated calculator (hand calculation).
 
-**`bio6-q-protein-structure-prediction-3`** — Recall · easy · sequence-and-conformation-space · HAND CALCULATION  
-Procedure: `20^L` sequences; Levinthal search is impossible exhaustively.  
-Trap: conformational space grows faster than sequence space.
+### bio6-q-protein-structure-prediction-3 — AlphaFold mechanism (medium, Explanation)
+**Question gist:** Explain AlphaFold's success: (i) why brute-force folding hopeless — energetic terms + space growth; (ii) why CASP7–CASP12 stayed flat 30–41 GDT despite a decade of physics methods; (iii) what self-attention adds over local models; (iv) two things AlphaFold2's ~87 GDT at CASP14 does NOT imply.
+**Answer:** Native fold minimises total energy whose decisive terms are non-local; conformation space grows ~3ⁿ, brute force outlasts the universe. Pre-2018 methods only re-searched that space with heuristics limited by known templates — hence flat 30–41 GDT 2006–2016, no new information entered the pipeline. Self-attention lets every residue read every other position, so long-range contacts represented directly instead of searched; AlphaFold2 reached ~87 GDT at CASP14. Does NOT imply: folding is simple (space unchanged, only enumeration replaced by learned map), or physics is obsolete (learned implicitly from data). Also doesn't imply sequences lack information to fix the fold.
+**Key steps:** E = E_local + E_nonlocal, N_conf(n) ≈ 3ⁿ, t_brute = 3ⁿ·t_step; CASP7→CASP12: 34, 41, 34, 30, 30, 41 GDT ⇒ no sustained gain in 10 years; Attn(i) = ΣwᵢⱼVⱼ, wᵢⱼ free for any |i−j|; 57−41=16, 87−57=30, 100−87=13 (gridline reads, approximate).
+**Trap:** "Folding turned out simple" and "physics-based simulation now useless" are both wrong; sequences do determine the fold. Values read off gridlines — approximate.
+**Calculator/formula:** formulas `bio6-f-protein-structure-prediction-gdt-score`, `bio6-f-protein-structure-prediction-sequence-and-conformation-space`.
 
-**`bio6-q-protein-structure-prediction-4`** — Explanation · medium · gdt-score · HAND CALCULATION  
-Procedure: Read CASP bar: ~41 (pre-AlphaFold) → ~57 (CASP13) → ~87 (CASP14).  
-Trap: the jump was at CASP13/14, not gradual.
+### bio6-q-protein-structure-prediction-4 — pLDDT vs PAE, domains (hard, Interpretation)
+**Question gist:** AlphaFold model, 240 residues, pLDDT: 120 >90, 70 in 70–90, 30 in 50–70, 20 below 50. PAE: dark green diagonal inside two ~120-residue blocks, pale off-diagonal between blocks. Experimental GDT 61. (a) % chain confident-or-better (pLDDT>70), % below 50? (b) 61 GDT — above AlphaFold ~57 (CASP13), below AlphaFold2 ~87 (CASP14). Which confidence measure explains shortfall, why? (c) what can/cannot be concluded about relative orientation of two domains, and about 20 residues below pLDDT 50? (d) design small-molecule binder contacting both domains?
+**Answer:** 79.2% (190/240) at pLDDT>70, 8.3% (20/240) below 50. The PAE, not pLDDT, explains the 61 GDT: each domain internally reliable but relative orientation uncertain; a wholly mis-placed 120-residue domain alone caps GDT at 50. Inter-domain arrangement must not be relied on; the 20 residues below pLDDT 50 have no fixed conformation; no binder spanning both domains from this model — design against one domain's site.
+**Key steps:** (120+70)/240×100 = 79.2%, 20/240×100 = 8.3%, 30/240×100 = 12.5%; PAE_intra small ⇒ fold reliable, PAE_inter large ⇒ relative placement uncertain; GDT_max with one domain misplaced = (4×240−4×120)/(4×240)×100 = 50.
+**Trap:** pLDDT is local per-residue — model can be confident almost everywhere and still globally wrong in domain arrangement; a below-50 stretch is not a conformation.
+**Calculator/formula:** formula `bio6-f-protein-structure-prediction-gdt-score`. No dedicated calculator (hand calculation).
 
-## 4.7 transformers-and-attention (4 questions)
+## 4.7 Transformers and attention (4 questions)
 
-**`bio6-q-transformers-and-attention-1`** — Explanation · easy · scaled-dot-product · HAND CALCULATION  
-Procedure: `softmax(QKᵀ/√dₖ)V` — every token attends to every token.  
-Trap: attention is global, not local.
+### bio6-q-transformers-and-attention-1 — Scaled dot-product attention (easy, Calculation)
+**Question gist:** Single head, d_k = 4. Query q=(1,1,0,0). Keys k1=(1,0,0,0), k2=(0,1,0,0), k3=(1,1,0,0). Values v1=(2,0,0), v2=(0,3,0), v3=(1,1,1). (a) scaled attention output? (b) without 1/√d_k factor, which key gains weight?
+**Answer:** (a) weights (0.274, 0.274, 0.452), output (1.000, 1.274, 0.452). (b) without scaling weights (0.212, 0.212, 0.576), output (1.000, 1.212, 0.576); best-matching key k3 rises from 0.452 to 0.576.
+**Key steps:** scores s = qᵀk: s₁=1, s₂=1, s₃=2; √d_k = 2, logits (0.5, 0.5, 1.0); e^ℓ = (1.64872, 1.64872, 2.71828), Σ = 6.01572, α = (0.27407, 0.27407, 0.45186); output = 0.27407(2,0,0)+0.27407(0,3,0)+0.45186(1,1,1) = (1.000, 1.274, 0.452). Without scaling: Σ′ = 2e¹+e² = 12.82562, α′ = (0.21194, 0.21194, 0.57612), o′ = (1.000, 1.212, 0.576).
+**Trap:** Normalise over keys, not value components — softmax runs along key axis, weights must sum to 1. Dropping √d_k changes weights, not just arithmetic.
+**Calculator/formula:** `attention-calculator`, formula `bio6-f-transformers-and-attention-scaled-dot-product`.
 
-**`bio6-q-transformers-and-attention-2`** — Explanation · easy · multi-head · HAND CALCULATION  
-Procedure: Multiple heads attend in parallel subspaces.  
-Trap: multi-head ≠ multiple independent models.
+### bio6-q-transformers-and-attention-2 — Causal mask, encoder vs decoder (medium, Interpretation)
+**Question gist:** Protein Transformer, n=250 residues. Decoder self-attention at position 150 (0-indexed) reports weight exactly 0 on position 151; encoder at 150 reports 0.06 on 151. (a) why differ, direction each may look? (b) how many key positions may each query use, as fraction of 250? (c) which map for residue-residue contact map, which for next-residue prediction?
+**Answer:** (a) Decoder sets future logits to −∞ before softmax ⇒ weight exp(−∞) = 0, decoder looks only backwards (positions 0–150). Encoder unmasked, looks both ways ⇒ position 151 competes on score, takes 0.06. (b) decoder uses 151/250 = 0.604 (60.4%); encoder uses 250/250 = 1.000 (100%). (c) Encoder map for contact map (two-way dependency any two residues); decoder map for next-residue prediction (conditioned only on past, no future leak).
+**Key steps:** decoder: ℓ₁₅₀,ⱼ = −∞ (j>150) ⇒ α₁₅₀,ⱼ = 0, Σⱼ₌₀¹⁵⁰ α₁₅₀,ⱼ = 1; encoder: Σⱼ₌₀²⁴⁹ α₁₅₀,ⱼ = 1, α₁₅₀,₁₅₁ = 0.06.
+**Trap:** The decoder's 0 is structural (a prohibition), not evidence position 151 is irrelevant — unlike 0.06 in the encoder (a learned judgement). Don't call the decoder's second attention layer self-attention (its keys/values come from the encoder).
+**Calculator/formula:** `attention-calculator`, formula `bio6-f-transformers-and-attention-scaled-dot-product`.
 
-**`bio6-q-transformers-and-attention-3`** — Explanation · medium · positional-encoding · HAND CALCULATION  
-Procedure: Positional encoding injects sequence order (Transformers have no recurrence).  
-Trap: without positional encoding, Transformers are permutation-invariant.
+### bio6-q-transformers-and-attention-3 — How attention reaches 40 positions away (medium, Explanation)
+**Question gist:** Explain how a Transformer encoder makes one residue's representation depend on a residue 40 positions away: sub-layers, how weights formed, what positional encoding is for. Two things it does NOT do, one reason it suits proteins.
+**Answer:** Multi-head self-attention is the only sub-layer moving information between positions: every position forms query/key/value from its embedding, all pairwise scores from one matrix product, so link i→i+40 exists directly in layer 1. Softmax over key axis turns scores into weights summing to 1 over keys, so output at each position is a learned convex combination of values at all positions; multi-head runs h lookups on different projections and concatenates, so heads specialise. Attention alone is permutation-equivariant, so fixed sinusoidal positional vector added element-wise to each embedding restores order. Does NOT encode folding physics/thermodynamic rules (learns statistical regularities); does NOT shorten sequence or use fewer parameters than a recurrent network; cost O(n²d_model) vs O(n·d_model²) recurrent, but every position in parallel — suits proteins whose residues interact over long distances.
+**Key steps:** sᵢⱼ = qᵢᵀkⱼ/√d_k, all pairs in one matmul; oᵢ = Σαᵢⱼvⱼ, Σαᵢⱼ = 1; MultiHead = Concat(head₁…headₕ)Wᴼ, d_k = d_model/h; x_pos = Embed(token_pos) + PE(pos).
+**Trap:** Exam skill: give the mechanism (weights over positions), not just the layer name. Transformer suits proteins because it learns contextual relationships between distant positions — not because it shortens sequences, encodes thermodynamic rules, or needs fewer parameters than recurrent nets.
+**Calculator/formula:** `multi-head-attention-calculator`, formulas `bio6-f-transformers-and-attention-scaled-dot-product`, `bio6-f-transformers-and-attention-multi-head`, `bio6-f-transformers-and-attention-positional-encoding`.
 
-**`bio6-q-transformers-and-attention-4`** — Comparison · medium · — · HAND CALCULATION  
-Procedure: Compare Transformer vs RNN vs CNN for sequences.  
-Trap: RNN = sequential/slow; CNN = local; Transformer = global/parallel.
+### bio6-q-transformers-and-attention-4 — Why 1/√d_k (hard, Derivation)
+**Question gist:** Transformer block d_model=512, h=8 heads, d_k each. Q,K entries independent, mean 0, variance 1. (a) mean and variance of q·k? (b) justify 1/√d_k? (c) d_k=64, how far does softmax saturate without factor, what breaks?
+**Answer:** (a) E[q·k] = 0, Var(q·k) = d_k, std of raw score = √d_k. (b) dividing by √d_k restores unit variance, keeping logits at softmax's non-saturating scale; d_k = 512/8 = 64, every head divides by √64 = 8. (c) one-std-dev gap between two keys = 8 logits ⇒ weight ratio e⁸ = 2981 unscaled vs e¹ = 2.72 scaled (4σ gap: e³² = 7.9×10¹³ vs e⁴ = 54.6). Without factor softmax puts all mass on one key, output collapses to a single value, softmax gradient ∝ α(1−α) vanishes, layer stops learning.
+**Key steps:** s = qᵀk = Σqᵢkᵢ, E[s] = 0; Var(qᵢkᵢ) = 1, Var(s) = Σ1 = d_k, std = √d_k; Var(s/√d_k) = 1; αᵢ/αⱼ = e^(ℓᵢ−ℓⱼ); gap 8 ⇒ e⁸ = 2981, gap 1 ⇒ e¹ = 2.72; gap 32 ⇒ e³² = 7.9×10¹³ vs e⁴ = 54.6; ∂αᵢ/∂ℓⱼ = αᵢ(δᵢⱼ−αⱼ) → 0 when αᵢ → 1.
+**Trap:** Derive Var(q·k) = d_k rather than quoting it; d_k = d_model/h (using d_model under the root is the classic error); divisor is the same in every head.
+**Calculator/formula:** `multi-head-attention-calculator`, formulas `bio6-f-transformers-and-attention-scaled-dot-product`, `bio6-f-transformers-and-attention-multi-head`.
 
-## 4.8 diffusion-and-generative-models (4 questions)
+## 4.8 Diffusion and generative models (4 questions)
 
-**`bio6-q-diffusion-and-generative-models-1`** — Explanation · easy · forward-diffusion · forward-diffusion-calculator  
-Procedure: Forward adds Gaussian noise (structure → noise).  
-Trap: forward is noising, not denoising.
+### bio6-q-diffusion-and-generative-models-1 — Forward diffusion crossover (easy, Calculation)
+**Question gist:** 2D bacterial colony images, unit variance pixels. Schedule β = 0.15 constant, ᾱ_t = 0.85^t. (a) smallest integer t where noise variance (1−ᾱ_t) > signal variance ᾱ_t? (b) at that level: ᾱ_t, signal weight √ᾱ_t, noise weight √(1−ᾱ_t)? (c) clean pixel x₀ = 1.2 corrupted at that level with ε = −0.5: x_t, and clean-pixel estimate if ε_θ = −0.2?
+**Answer:** (a) t = 5. (b) ᾱ₅ = 0.4437, signal weight 0.6661, noise weight 0.7459. (c) x₅ = 0.4264; clean estimate 0.8641 (0.3359 below true 1.200).
+**Key steps:** 0.85^t < 0.5 ⇒ t > ln0.5/ln0.85 = 4.265 ⇒ t = 5; ᾱ₄ = 0.5220 > 0.5, ᾱ₅ = 0.4437 < 0.5; √0.4437 = 0.6661, √0.5563 = 0.7459; x₅ = 0.6661×1.2 + 0.7459×(−0.5) = 0.7993 − 0.3729 = 0.4264; x̂₀ = (0.4264 − 0.7459×(−0.2))/0.6661 = 0.5756/0.6661 = 0.8641.
+**Trap:** ᾱ_t is a product over t steps — exponentiate it; crossing to "more noise than signal" at t=5, not t=4.
+**Calculator/formula:** `forward-diffusion-calculator`, formula `bio6-f-diffusion-and-generative-models-forward-diffusion`.
 
-**`bio6-q-diffusion-and-generative-models-2`** — Explanation · easy · reverse-step · reverse-diffusion-step-calculator  
-Procedure: Reverse removes noise (noise → structure).  
-Trap: reverse is the generative direction.
+### bio6-q-diffusion-and-generative-models-2 — Predict noise vs x₀ (medium, Interpretation)
+**Question gist:** Student argues denoising network should predict x₀ directly — costs nothing. Forward x_t = √ᾱ_t·x₀ + √(1−ᾱ_t)·ε, ᾱ_t = 0.80 at one level, 0.20 at another. (a) conditional distribution of x₀ given x_t, variance, at both levels? (b) why predicting noise better conditioned, how does noise error enter reconstruction? (c) what makes two runs from same start differ, what does DDIM change?
+**Answer:** (a) given x_t, x₀ Gaussian with variance (1−ᾱ_t)/ᾱ_t: 0.25 at ᾱ=0.80, 4.00 at ᾱ=0.20 (factor 16); noise target ε has variance 1 at every level. (b) x₀ target high-variance and tiny at high noise — fixed MSE budget spent mostly on irreducible noise; predicting ε keeps target unit variance everywhere, error enters reconstruction as √((1−ᾱ_t)/ᾱ_t)×noise error: 0.5× at ᾱ=0.80, 2.0× at 0.20. (c) reverse step adds fresh draw σ_t z ⇒ runs differ; DDIM sets z = 0 and re-uses model on sub-sequence of timesteps, reproducible at cost of diversity.
+**Key steps:** x₀ = (x_t − √(1−ᾱ_t)ε)/√ᾱ_t ⇒ q(x₀\|x_t) = N(x_t/√ᾱ_t, (1−ᾱ_t)/ᾱ_t); 0.20/0.80 = 0.25, 0.80/0.20 = 4.00; ratio 16; x̂₀ − x₀ = √((1−ᾱ_t)/ᾱ_t)(ε − ε_θ) = 0.5(ε−ε_θ) at ᾱ=0.80, 2.0 at 0.20.
+**Trap:** x₀ target is not merely "smaller" at high noise — given x_t its conditional variance (1−ᾱ_t)/ᾱ_t blows up as ᾱ_t → 0; unit-variance noise target is the well-scaled choice.
+**Calculator/formula:** `forward-diffusion-calculator`, `reverse-diffusion-step-calculator`, formulas `bio6-f-diffusion-and-generative-models-forward-diffusion`, `bio6-f-diffusion-and-generative-models-reverse-step`.
 
-**`bio6-q-diffusion-and-generative-models-3`** — Explanation · medium · forward-diffusion, reverse-step · HAND CALCULATION  
-Procedure: RFdiffusion = diffusion + RoseTTAFold conditioning.  
-Trap: RFdiffusion generates structures; AlphaFold predicts from sequence.
+### bio6-q-diffusion-and-generative-models-3 — RFdiffusion mechanism (medium, Explanation)
+**Question gist:** RFdiffusion generates binder from N(0,1). (a) forward tier does what, needs no training why? (b) reverse tier does what, where does RoseTTAFold enter? (c) self-conditioning X_{t−1} → RF → X₀ → inpaint(X₀, X₀+ε) → X_{t−1} does what? (d) four conditioning regimes besides unconditional — conditioning object + result? (e) why guide every reverse step, not filter final structure?
+**Answer:** (a) Forward adds Gaussian noise along fixed schedule until structure indistinguishable from noise; no learned parameters because noised training pairs generated free from real structures. (b) Reverse starts X_T ~ N(0,1), repeatedly subtracts predicted noise stepping down one level until X₀; RoseTTAFold takes noised structure, returns clean structure prediction the denoiser is steered towards. (c) RoseTTAFold predicts X₀ from X_{t−1}, prediction re-noised with fresh ε (inpaint(X₀, X₀+ε)) to next level, X₀ fed back as extra conditioning — network always knows what it predicted one step earlier, trajectory can't wander. (d) Symmetric Noise → C2-symmetric oligomers; Binding Target (target structure) → binder design; Functional Motif (fixed motif) → motif scaffolding; Symmetric Motif (symmetric motif) → symmetric scaffolding. (e) chain must land on physically plausible protein, not arbitrary coordinate blob; guidance every step steers whole path; final filter merely discards non-physical trajectories.
+**Key steps:** x_t = √ᾱ_t·x₀ + √(1−ᾱ_t)·ε, L(θ) = E[‖ε − ε_θ(x_t,t)‖²]; X_T ~ N(0,1), x_{t−1} = (1/√α_t)(x_t − β_t/√(1−ᾱ_t)·ε_θ) + σ_t·z; X_{t−1} → RF → X₀ → inpaint(X₀, X₀+ε) → X_{t−1}.
+**Trap:** Generative direction is X_T → X_0; forward noising fixed/untrained; self-conditioning means previous step's X₀ prediction re-noised and fed back — not simple repetition.
+**Calculator/formula:** `forward-diffusion-calculator`, `reverse-diffusion-step-calculator`, formulas `bio6-f-diffusion-and-generative-models-forward-diffusion`, `bio6-f-diffusion-and-generative-models-reverse-step`.
 
-**`bio6-q-diffusion-and-generative-models-4`** — Comparison · medium · — · HAND CALCULATION  
-Procedure: Compare four conditioning regimes.  
-Trap: motif scaffolding fixes part of the structure; others don't.
+### bio6-q-diffusion-and-generative-models-4 — 3-level reverse chain (hard, Calculation)
+**Question gist:** Protein backbone coordinates, unit variance. β₁=0.15, β₂=0.25, β₃=0.35, α_t = 1−β_t, ᾱ_t = Π(1−β_s), σ_t = √β_t. Clean x₀ = 1.00 corrupted to level 3 with ε = 0.40. Denoiser ε_θ(x₃,3) = 0.25, ε_θ(x₂,2) = 0.55, draws z₃ = −0.40, z₂ = 0.80. (a) x₃? (b) clean-coordinate estimate from level-3 prediction, error vs true? (c) reverse step 3→2 with z₃ = −0.40? (d) reverse step 2→1 with z₂ = 0.80? (e) repeat with z=0 (deterministic), x₁, gap to stochastic?
+**Answer:** (a) x₃ = 0.9498. (b) estimate 1.1783, 0.1783 above true x₀ = 1.000. (c) x₂ = 0.7997. (d) x₁ = 1.0597. (e) z=0 → x₂ = 1.0363, x₁ = 0.9329, 0.1267 below stochastic value; gap = propagated fresh randomness.
+**Key steps:** ᾱ₂ = 0.85×0.75 = 0.6375, ᾱ₃ = 0.6375×0.65 = 0.414375; √(1−ᾱ₃) = 0.76526, √(1−ᾱ₂) = 0.60208, √α₃ = 0.80623, √α₂ = 0.86603, σ₃ = 0.59161, σ₂ = 0.5; x₃ = √0.414375×1.00 + √0.585625×0.40 = 0.64372 + 0.30610 = 0.94982; x̂₀ = (0.94982 − 0.76526×0.25)/0.64372 = 1.17832, error = √((1−ᾱ₃)/ᾱ₃)(0.40−0.25) = 1.18881×0.15 = +0.17832; x₂ = (0.94982 − 0.45736×0.25)/0.80623 + 0.59161×(−0.40) = 1.03629 − 0.23664 = 0.79965; x₁ = (0.79965 − 0.41523×0.55)/0.86603 + 0.5×0.80 = 0.65965 + 0.40000 = 1.05965; z=0: x₂ = 1.03629, x₁ = (1.03629 − 0.41523×0.55)/0.86603 = 0.93290; gap = σ₃z₃/√α₂ + σ₂z₂ = −0.23664/0.86603 + 0.4 = 0.12675.
+**Trap:** Chain runs level t down to t−1; the 1/√α_t prefactor must not be dropped; σ_t z is exactly what makes two runs differ — removing it is DDIM, not oversight.
+**Calculator/formula:** `forward-diffusion-calculator`, `reverse-diffusion-step-calculator`, formulas `bio6-f-diffusion-and-generative-models-forward-diffusion`, `bio6-f-diffusion-and-generative-models-reverse-step`.
 
-## 4.9 de-novo-design-and-therapeutics (4 questions)
+## 4.9 De novo design and therapeutics (4 questions) — no calculator
 
-**`bio6-q-de-novo-design-and-therapeutics-1`** — Recall · easy · — · HAND CALCULATION  
-Procedure: 2024 Nobel Prize in Chemistry = de novo protein design.  
-Trap: don't confuse with AlphaFold (prediction vs design).
+### bio6-q-de-novo-design-and-therapeutics-1 — Hybridoma vs mimibinder speed-up (easy, Calculation)
+**Question gist:** Hybridoma 8 months/binder, mimibinder 12 days/binder, same endpoint (screened, expressed binder). (a) fold speed-up? (b) calendar time saved per binder, hours and days, fraction of hybridoma timeline deleted? (c) two hybridoma steps absent from mimibinder, why deleting them (not faster screening) produces speed-up?
+**Answer:** (a) S = 20-fold. (b) 5472 h (228 days = 7.6 months) saved, 95% of hybridoma timeline deleted. (c) Animal immunisation and plasma-cell/myeloma fusion to make/expand hybridomas absent — binder designed in silico, no animal, no hybridoma cloning. Screening and expression occur in both, so saving comes from deleting immunological bottlenecks, not faster screening.
+**Key steps:** t_hybridoma = 8×30×24 = 5760 h, t_mimibinder = 12×24 = 288 h; S = 5760/288 = 20; Δt = 5760−288 = 5472 h = 228 d; Δt/t_hybridoma = 5472/5760 = 0.95 = 95%; check 1 − 1/S = 0.95.
+**Trap:** Don't add the two durations; don't credit faster screening — screening common to both pipelines; saving = deleted immunisation + hybridoma fusion.
+**Calculator/formula:** formula `bio6-f-de-novo-design-and-therapeutics-discovery-speedup`. **No calculator** — hand calculation (de novo topic has none).
 
-**`bio6-q-de-novo-design-and-therapeutics-2`** — Explanation · medium · discovery-speedup · HAND CALCULATION  
-Procedure: 6 months (hybridoma) vs 1 month (mimibinder) = 6× speed-up.  
-Trap: design time, not total development time.
+### bio6-q-de-novo-design-and-therapeutics-2 — Binder excess ratio (medium, Calculation)
+**Question gist:** Mouse rescue: 40 µL of 2.5 µM cobra neurotoxin + SHRT binder stock 0.50 mM, dose 1:5 toxin:binder (molar). Final volume 100 µL with buffer. (a) volume of 0.50 mM binder stock? (b) molar excess R, delivered concentrations in 100 µL? (c) mass of binder, 12 kDa? (d) more binder stock + extra µg to reach 1:10, delivered binder concentration?
+**Answer:** (a) 1.0 µL stock, 500 pmol binder. (b) R = 5; injection contains 1.0 µM toxin and 5.0 µM binder. (c) 6.0 µg binder. (d) 1.0 µL more stock (2.0 µL total, 12 µg protein, +6 µg) → R = 10, delivers 10 µM binder with 1.0 µM toxin.
+**Key steps:** '1:5 toxin:binder' lists toxin first ⇒ 5 binder per toxin, R = 5; n_toxin = 2.5 µM × 40 µL = 100 pmol; n_binder = 5×100 = 500 pmol; V_binder = 500 pmol / 500 pmol/µL = 1.0 µL; c_toxin = 100 pmol/100 µL = 1.0 µM, c_binder = 500 pmol/100 µL = 5.0 µM; m = 5.0×10⁻¹⁰ mol × 1.2×10⁴ g/mol = 6.0 µg; R=10: n_binder = 1000 pmol, V = 2.0 µL, ΔV = 1.0 µL, Δm = 6.0 µg, c_binder = 10 µM.
+**Trap:** '1:5 toxin:binder' — toxin listed first, binder in 5× excess (R=5); wrong reading gives factor-5 error. Hold final injection volume fixed so adding binder doesn't dilute toxin.
+**Calculator/formula:** formula `bio6-f-de-novo-design-and-therapeutics-binder-excess-ratio`. **No calculator** — hand calculation.
 
-**`bio6-q-de-novo-design-and-therapeutics-3`** — Explanation · medium · binder-excess-ratio · HAND CALCULATION  
-Procedure: Venom binders neutralize toxins at specific molar ratios.  
-Trap: SHRT vs LNG survival percentages differ.
+### bio6-q-de-novo-design-and-therapeutics-3 — A375 CAR-T kinetics (hard, Interpretation)
+**Question gist:** A375 melanoma, NY1-B04*BIKE CAR T at 1:1 E:T. Treated confluence (normalised to day 0 = 100%) flat 100% first 8 h, falls to 70% by 60 h. UTD control rises 100% → 340% at 60 h. Model A(t) = A₀e^(k(t−t₀)), t₀=8 h treated, t₀=0 control. (a) treated net growth constant k + e-folding (cell-loss) time, sign meaning? (b) time after decline starts to 50% baseline, imaging time? (c) control growth constant + doubling time? (d) at 60 h, factor and e-foldings lower in CAR T arm?
+**Answer:** (a) k = −6.86×10⁻³ h⁻¹, e-folding time τ = 146 h; negative sign = CAR T destroys tumour faster than tumour divides, area falls (killing, not arrest). (b) 101 h after decline starts, imaging time 109 h. (c) k_control = 2.04×10⁻² h⁻¹, doubling time 34 h. (d) 4.86-fold lower area at 60 h, 1.58 e-foldings (ln 4.86 = 1.58).
+**Key steps:** k = ln(70/100)/(60−8) = −0.3567/52 = −6.86×10⁻³ h⁻¹; τ = 1/|k| = 146 h; Δt = ln(0.5)/k = 101 h, t = 8 + 101 = 109 h; k_control = ln(3.40)/60 = 1.2238/60 = 2.04×10⁻² h⁻¹, t₁/₂ = ln2/k = 34.0 h; ratio 340/70 = 4.86, ln4.86 = 1.58.
+**Trap:** 70% is fold change 0.70 not 70; 8 h flat lag not part of decay; halving time = 0.693τ not τ; falling curve ⇒ negative net constant (killing), not growth arrest.
+**Calculator/formula:** formula `bio6-f-de-novo-design-and-therapeutics-a375-confluence-growth`. **No calculator** — hand calculation. Sim: `a375-kinetics-sim`.
 
-**`bio6-q-de-novo-design-and-therapeutics-4`** — Explanation · medium · a375-confluence-growth · HAND CALCUL  
-Procedure: A375 confluence untreated ~375–420%; CAR-T ~55–65%.  
-Trap: CAR-T reduces confluence (kills cancer cells), doesn't increase it.
+### bio6-q-de-novo-design-and-therapeutics-4 — NY1 pMHC CAR (medium, Explanation)
+**Question gist:** De novo protein for NY-ESO-1 breast cancer. (a) why conventional antibody can't reach intracellular NY-ESO-1, why TCR alone hard to engineer? (b) how de novo pMHC binder as binding module of NY1-B04 CAR (CD8α–CD28–CD3ζ) circumvents both? (c) three computational tools of closed-loop pipeline, knob/filter metric each, two diversification routes feeding loop back? (d) NY1 library size, NY-ESO-1 epitope, HLA allele, PDB ID of solved binder–pMHC?
+**Answer:** (a) Antibodies too large/polar to cross plasma membrane — see only surface antigens (CD19, BCMA, HER2), never cytosolic neoantigens (KRAS, p53, BRCA2) or shared antigens (NY-ESO-1, MAGE-A4, Gp100, Melan-A). TCR reaches them because cytosolic protein cleaved into peptides, loaded on MHC in APC cytosol, delivered to surface as pMHC; but TCR recognises peptide only in MHC groove — specificity depends on whole pMHC surface, hard to engineer for specificity/affinity. (b) NY1 minibinder designed against pMHC itself, binds displayed NY-ESO-1 peptide–HLA-A*02:01 on cell surface — nothing enters cytosol, reads surface pMHC not free peptide, escapes TCR's MHC-context constraint; fused to CAR (CD8α–CD28–CD3ζ) on engineered T cell, binding converted into killing of NY-ESO-positive target. (c) RFdiffusion generates backbone (knob: hotspot placement on pMHC target), ProteinMPNN designs sequence (knob: sampling temperature), AlphaFold2 filters (metrics IpAE and pLDDT); after lab testing, diversify by sequence diversification with ProteinMPNN (temperature) and partial diffusion with RFdiffusion (number of diffusion timesteps), feeding back into design/filtering. (d) 44 minibinders; epitope SLLMWITQC; HLA-A*02:01; PDB ID 2bnr.
+**Key steps:** Ab → surface antigen, Ab ↛ cytosolic antigen; cytosolic protein → peptides → pMHC → surface pMHC, TCR ← pMHC peptide; minibinder ← surface pMHC peptide ⇒ CAR T cell ⇒ target killed; pMHC target → RFdiffusion → ProteinMPNN → AF2 → lab → diversification {MPNN, RFdiffusion} → loop.
+**Trap:** Antibodies fail on accessibility not affinity; TCR limitation is MHC context not peptide identity. RFdiffusion designs backbone, ProteinMPNN designs sequence. NY1 slide's 190 Å value is clipped/unlabelled.
+**Calculator/formula:** none (no formulaIds). **No calculator** — hand calculation/conceptual. Sim: `a375-kinetics-sim` (context).
 
-## 4.10 quantum-computing-ethics-and-outlook (4 questions)
+## 4.10 Quantum computing, ethics and outlook (4 questions)
 
-**`bio6-q-quantum-computing-ethics-and-outlook-1`** — Explanation · easy · — · HAND CALCULATION  
-Procedure: Name quantum platforms (superconducting, photonic, etc.).  
-Trap: quantum for biology is prospective, not deployed.
+### bio6-q-quantum-computing-ethics-and-outlook-1 — Qubit measurement (easy, Calculation)
+**Question gist:** Qubit |ψ⟩ = (√6/4)|0⟩ + (√10/4)|1⟩. (a) P(0), P(1), sum to 1? (b) in 3200 shots, how many 0s and 1s expected? (c) shots for 1000 zeros on average? (d) one sentence: why one shot returns one classical bit although state was superposition?
+**Answer:** P(0) = 6/16 = 0.375, P(1) = 10/16 = 0.625, sum 1; ~1200 zeros and 2000 ones in 3200 shots; ~2667 shots for 1000 zeros on average; each shot collapses the superposition to one random classical bit — amplitudes interfere only before classical readout.
+**Key steps:** P(0) = (√6/4)² = 6/16 = 0.375, P(1) = (√10/4)² = 10/16 = 0.625, 0.375+0.625 = 1; N₀ = 3200×0.375 = 1200, N₁ = 3200×0.625 = 2000; N_shots = 1000/0.375 = 2666.7 ≈ 2667.
+**Trap:** Amplitude (√6/4) is not a probability — square it, never add amplitudes to normalise. Exam skill: turning prepared state into shot statistics.
+**Calculator/formula:** `circuit-success-probability-calculator` (context), formula `bio6-f-quantum-computing-ethics-and-outlook-qubit-state-and-measurement`.
 
-**`bio6-q-quantum-computing-ethics-and-outlook-2`** — Explanation · easy · circuit-success-probability · circuit-success-probability-calculator  
-Procedure: `P(success) = (1−ε)^g`; errors compound with gate count.  
-Trap: more gates = lower success probability (exponentially).
+### bio6-q-quantum-computing-ethics-and-outlook-2 — Two quantum devices (medium, Calculation)
+**Question gist:** Ligand-binding kernel, depth D = 5000 two-qubit gate layers. Device A: superconducting transmon, two-qubit fidelity 99.9%, coherence 500 µs, gate 10 ns. Device B: NV-centre room temperature, fidelity 99.93%, coherence 1 ms, gate 100 ns. (a) per-device: two-qubit error/gate, P(circuit error-free over 5000), gates per coherence window? (b) which to buy, what limits it? (c) NV cryogenic coherence 1 s — how window changes, at what depth does room-temperature window bind?
+**Answer:** (a) A: ε = 1.0×10⁻³, P = 6.7×10⁻³ (~1 clean run in 149), window 5.0×10⁴ gates. B: ε = 7.0×10⁻⁴, P = 0.030 (~1 in 33), window 1.0×10⁴ gates. (b) Buy B: higher two-qubit fidelity ⇒ higher success probability (0.030 vs 0.0067) and higher 99%-success depth ceiling (~6.6×10³ vs ~4.6×10³ layers); limited by gate error, not coherence. (c) Cryogenic: 1 s / 100 ns = 1.0×10⁷ gates, 1000× the room-temperature window; RT window caps device at D = 10,000 layers, but 99%-success fidelity ceiling (~6,600) reached first — gate error binds before window.
+**Key steps:** ε_A = 1−0.999 = 1.0×10⁻³, ε_B = 1−0.9993 = 7.0×10⁻⁴; P_A = 0.999^5000 = e^(5000·ln0.999) = e⁻⁵·⁰⁰²⁵ = 6.7×10⁻³; P_B = 0.9993^5000 = e⁻³·⁵⁰¹² = 0.030; N_A = 500×10⁻⁶/10×10⁻⁹ = 5.0×10⁴, N_B = 1×10⁻³/100×10⁻⁹ = 1.0×10⁴; D₉₉,A = ln(1/0.99)/ε_A = 4.605/10⁻³ = 4.6×10³, D₉₉,B = 4.605/7×10⁻⁴ = 6.6×10³.
+**Trap:** Use two-qubit fidelity (not single-qubit 99.99%/99.999%); convert prefixes before dividing (500 µs / 10 ns = 5.0×10⁴, not 50). Exam skill: choose platform by ε and coherence window, not qubit count.
+**Calculator/formula:** `circuit-success-probability-calculator`, formula `bio6-f-quantum-computing-ethics-and-outlook-circuit-success-probability`.
 
-**`bio6-q-quantum-computing-ethics-and-outlook-3`** — Discussion · hard · — · HAND CALCULATION  
-Procedure: E10 — dataset bias toward well-studied proteins; argue both sides.  
-Trap: no single right answer; acknowledge trade-offs.
+### bio6-q-quantum-computing-ethics-and-outlook-3 — Depth ceiling derivation (hard, Derivation)
+**Question gist:** Chemistry kernel depth D = 12000 two-qubit layers, need ≥1 error-free result per 1000 repetitions. (a) derive P(error-free) from ε = 1−f₂, independent gates, small-εD limit? (b) chips f₂ = 99.95% and 99.94%: P at D=12000 (exact product), which meets requirement? minimum fidelity exponential demands? (c) trapped-ion f₂ = 99.97%, coherence >10 min, gate 1–100 µs: P at D=12000, expected repetitions for one clean result, gates per coherence window, which limit binds? (d) one sentence: why more physical qubits can still be wrong choice?
+**Answer:** (a) P = (1−ε)^D = f₂^D ≈ e^(−εD) for small εD. (b) f₂=99.95%: P = 2.48×10⁻³ (~1 in 400) passes; f₂=99.94%: P = 7.45×10⁻⁴ (~1 in 1342) fails; exponential needs ε ≤ ln(1000)/12000 = 5.76×10⁻⁴, i.e. f₂ ≥ 99.9424%. (c) trapped ion: P = 2.73×10⁻², one clean result every ≈37 runs, window 6.0×10⁶ gates (slowest 100 µs) to 6.0×10⁸ (fastest 1 µs), 12000 layers fit easily — gate error, not coherence, binds. (d) Qubit count only says how many amplitudes exist at once; usable depth set by ε and coherence window.
+**Key steps:** P_circuit = Π(1−ε) = (1−ε)^D = f₂^D, lnP = D·ln(1−ε) ≈ −εD ⇒ P ≈ e^(−εD); e^(−εD) ≥ 10⁻³ ⇒ ε ≤ ln(1000)/12000 = 5.76×10⁻⁴ ⇒ f₂ ≥ 0.999424 (99.9424%); P_99.95 = 0.9995^12000 = e⁻⁶·⁰⁰¹⁵ = 2.48×10⁻³; P_99.94 = 0.9994^12000 = e⁻⁷·²⁰²² = 7.45×10⁻⁴; P_ion = 0.9997^12000 = e⁻³·⁶⁰⁰⁵ = 2.73×10⁻², N_runs = 1/2.73×10⁻² ≈ 37, N_gates = 600 s/100×10⁻⁶ = 6.0×10⁶ (slowest) → 600/1×10⁻⁶ = 6.0×10⁸ (fastest).
+**Trap:** Exponential only accurate for small εD — at D=12000 check with (1−ε)^D; only two-qubit errors enter per-layer product. Exam skill: derive depth ceiling from ε, check against coherence window.
+**Calculator/formula:** `circuit-success-probability-calculator`, formula `bio6-f-quantum-computing-ethics-and-outlook-circuit-success-probability`.
 
-**`bio6-q-quantum-computing-ethics-and-outlook-4`** — Explanation · medium · qubit-state-and-measurement · HAND CALCULATION  
-Procedure: `|ψ⟩ = α|0⟩ + β|1⟩`; measurement collapses to |0⟩ with |α|².  
-Trap: measurement is probabilistic, not deterministic.
+### bio6-q-quantum-computing-ethics-and-outlook-4 — Hybrid quantum-classical MHC pipeline + ethics (medium, Explanation)
+**Question gist:** Describe hybrid quantum–classical MHC peptide-design pipeline end to end: training set size, HLA class-I molecules, peptide length + encoding, quantum interferometer contribution vs classical Gaussian/Bernoulli baseline, TENT-VAE role, how many peptides generated, two validation steps + tools. Mechanism: why quantum sampler alone can't show binding, which parts stay classical. Four ethical/societal challenges + one concrete measure reducing accessibility-harm.
+**Answer:** Pipeline: 106,970 curated ligands spanning 126 HLA class-I molecules, 9-mers one-hot encoded (9×20 = 180 binary features/peptide); quantum interferometer simulation (phase plates θ₁–θ₄, nodes O2–O4) supplies a sample distribution contrasted with classical Gaussian/Bernoulli baseline; that distribution conditions the TENT-VAE (generator and discriminator), proposing 1,000 candidate peptides; NetMHCpan 4.2 scores binding strength in silico, top 20 go to ELISA in vitro — only 2% reach the bench. Mechanism: quantum part only shapes the probability distribution the generator samples from — qubit holds amplitudes not values, readout is random classical bit — so sampler measures no binding affinity; every binding claim made by classical NetMHCpan 4.2 and classical ELISA. Ethics: AI-designed pathogens, data privacy, bias in medical AI, accessibility. Concrete accessibility measure: publish pipeline open source and serve via public quantum cloud with tiered academic pricing — small health system need not buy hardware, fixed service cost shared rather than concentrated.
+**Key steps:** 9×20 = 180 binary features/peptide; quantum sampler (θ₁…θ₄, O₂O₃O₄) vs Gaussian/Bernoulli → TENT-VAE → 1000 peptides → NetMHCpan 4.2 → top 20 → ELISA; 20/1000 = 2%; cost per peptide ∝ 1/N_runs.
+**Trap:** Interferometer panel is a simulation of a quantum sampler used as generator, not a quantum computer doing biology — every candidate still checked classically. Four ethics tiles are peers, unranked; poll slide rendered no tallies, so risks come from the answer slide not audience vote.
+**Calculator/formula:** formula `bio6-f-quantum-computing-ethics-and-outlook-qubit-state-and-measurement` (context). **No calculator** — conceptual.
 
 ---
 
