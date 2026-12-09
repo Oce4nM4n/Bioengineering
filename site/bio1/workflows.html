@@ -70,7 +70,8 @@
 <p><strong>Module:</strong> BIO1 — The characteristics and physical requirements of life
 <strong>Document:</strong> <code>docs/exam-workflows/bio1-workflows.md</code>
 <strong>Constraint:</strong> This document only references source material; no source files under <code>src/</code> are modified.
-<strong>Target length:</strong> ~2500–4000 lines</p>
+<strong>Target length:</strong> ~2500–4000 lines
+<strong>Purpose:</strong> A deep, comprehensive exam-prep guide for DTU 27020 BIO1, covering every topic, every practice question, every calculator, every formula, and every trap.</p>
 <hr>
 <h1>1. Module Overview &amp; Exam Structure</h1>
 <h2>1.1 Module identity (from module.json)</h2>
@@ -79,30 +80,42 @@
 <tr>
 <th>Field</th>
 <th>Value</th>
+<th>Source</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Module code</td>
 <td><code>BIO1</code></td>
+<td><code>src/bio1/module.json</code></td>
 </tr>
 <tr>
 <td>Title</td>
 <td>The characteristics and physical requirements of life</td>
+<td><code>src/bio1/module.json</code></td>
 </tr>
 <tr>
 <td>Short title</td>
 <td>Physical principles of life</td>
+<td><code>src/bio1/module.json</code></td>
 </tr>
 <tr>
 <td>Subtitle</td>
 <td>What life is, what it needs to exist, and the physics — energy, water and transport — that decides how any living system can possibly work.</td>
+<td><code>src/bio1/module.json</code></td>
 </tr>
 <tr>
 <td>Assessment</td>
 <td>Graded 2-hour multiple-choice paper, 80 % of final grade</td>
+<td><code>src/bio1/module.json</code></td>
 </tr>
 <tr>
-<td>Related source</td>
+<td>Poster + presentation</td>
+<td>40 % of final grade</td>
+<td><code>src/bio1/module.json</code></td>
+</tr>
+<tr>
+<td>Priority structure</td>
+<td>Quantitative Q1–Q5 high; conceptual C5/C6/C11/C12 high; EX1 discussion parts high</td>
 <td><code>src/bio1/module.json</code></td>
 </tr>
 </tbody></table>
@@ -130,7 +143,7 @@
 <td>Interpretation, explanation, derivation</td>
 </tr>
 </tbody></table>
-<h2>1.3 Quantitative core (Q1–Q5)</h2>
+<h3>Quantitative core Q1–Q5</h3>
 <table>
 <thead>
 <tr>
@@ -138,6 +151,7 @@
 <th>Topic</th>
 <th>Formula</th>
 <th>Calculator</th>
+<th>Depth</th>
 </tr>
 </thead>
 <tbody><tr>
@@ -145,40 +159,130 @@
 <td>Diffusion</td>
 <td><code>t ≈ x²/(2D)</code></td>
 <td><code>bio1-diffusion-time</code></td>
+<td>Factor-2 trap, 3D variant <code>r²/(6D)</code></td>
 </tr>
 <tr>
 <td>Q2</td>
 <td>Osmotic pressure</td>
 <td><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Π</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">i</span><span class="mord mathnormal">c</span><span class="mord mathnormal" style="margin-right:0.13889em;">RT</span></span></span></span></span></td>
 <td><code>bio1-osmotic-pressure</code></td>
+<td>van &#39;t Hoff factor i, °C→K</td>
 </tr>
 <tr>
 <td>Q3</td>
 <td>Poiseuille flow</td>
 <td><code>Q = πΔp·d⁴/(128ηl)</code></td>
 <td><code>bio1-poiseuille-flow</code></td>
+<td>Diameter d⁴, laminar check</td>
 </tr>
 <tr>
 <td>Q4</td>
 <td>Capillarity (Jurin)</td>
 <td><code>h = 2γcosθ/(ρgr₀)</code></td>
 <td><code>bio1-capillary-rise</code></td>
+<td>Radius r₀, not diameter</td>
 </tr>
 <tr>
 <td>Q5</td>
 <td>Electrostatics (capacitor + energy)</td>
 <td><code>C = ε₀εᵣA/d</code>, <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">½</span><span class="mord mathnormal">Q</span><span class="mord mathnormal" style="margin-right:0.22222em;">V</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">½</span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.22222em;">V</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span></td>
 <td><code>bio1-membrane-capacitor</code>, <code>bio1-excess-membrane-charge</code></td>
+<td>Sphere area 4πr², factor ½</td>
 </tr>
 </tbody></table>
-<h2>1.4 Priorities</h2>
+<h3>Conceptual entries C1–C12</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Topic</th>
+<th>Priority</th>
+<th>Nature</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C1</td>
+<td>Water polarity</td>
+<td>medium</td>
+<td>H-bond explanation</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>Requirements for life</td>
+<td>medium</td>
+<td>Liquid water, energy, temperature</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>Characteristics of living systems</td>
+<td>medium</td>
+<td>Viruses not alive</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>Geological structures</td>
+<td>medium</td>
+<td>Life as geological force</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>ATP / energy conversion</td>
+<td>high</td>
+<td>Stoichiometric conversion</td>
+</tr>
+<tr>
+<td>C6</td>
+<td>Forms of energy / storage</td>
+<td>high</td>
+<td>ATP, gradients, fat</td>
+</tr>
+<tr>
+<td>C7</td>
+<td>RNA-world argument</td>
+<td>medium</td>
+<td>RNA as catalyst + store</td>
+</tr>
+<tr>
+<td>C8</td>
+<td>Physical constraints</td>
+<td>medium</td>
+<td>Scaling laws</td>
+</tr>
+<tr>
+<td>C9</td>
+<td>Transport processes</td>
+<td>medium</td>
+<td>Diffusion, osmosis, flow</td>
+</tr>
+<tr>
+<td>C10</td>
+<td>Dissipative structures</td>
+<td>medium</td>
+<td>Prigogine, England</td>
+</tr>
+<tr>
+<td>C11</td>
+<td>Energy/dissipation</td>
+<td>medium</td>
+<td>Entropy production</td>
+</tr>
+<tr>
+<td>C12</td>
+<td>Diffusion-driven pattern formation</td>
+<td>high</td>
+<td>Turing, reaction-diffusion</td>
+</tr>
+</tbody></table>
+<h3>Exercise sheet EX1</h3>
+<p>EX1 contains <strong>13 arrow-marked quiz items</strong> plus <strong>4 discussion parts</strong>. Every arrow-marked item sits in the high-priority quantitative core or in ATP/energy conversion. Every discussion part does too. This is the most reliable predictor of what the actual paper will ask.</p>
+<h2>1.3 Priorities</h2>
 <h3>High — the quantitative core (9 of 17 entries)</h3>
 <p>Q1–Q5 plus C5 (ATP/stoichiometric energy conversion), C6 (forms of energy, storage in cells), C11 (transport processes), C12 (diffusion leading to pattern formation). The exercise sheet EX1 reinforces these: all 13 arrow-marked quiz items sit in these areas or in ATP/energy conversion, and all four discussion parts do too.</p>
 <h3>Medium — conceptual support</h3>
 <p>C1 why water is special, C2 requirements for life, C3 characteristics of living systems and why viruses are often not counted as alive, C4 living organisms generating large-scale geological structures, C7 RNA-world argument, C8 physical constraints on properties of living systems, C10 dissipative structures. No exercise items; worth reading, not calculating.</p>
 <h3>Low — slides only</h3>
 <p>Reynolds number and allometric scaling law each have <strong>0 exam entries and 0 exercise items</strong>. Course administration/tracks, search for life beyond Earth, resilience/mass extinction, biomimicry closing block.</p>
-<h2>1.5 All ten topics with priority, exam items, formulas, calculators, sims, practice questions</h2>
+<h2>1.4 All ten topics with priority, exam items, formulas, calculators, sims, practice questions</h2>
 <table>
 <thead>
 <tr>
@@ -299,17 +403,21 @@
 <td>medium</td>
 <td>C8</td>
 <td>allometric-law, size-limit-scaling</td>
-<td>bio1-allometric-law, bio1-ecoli-ribosomes, bio1-fat-cell-energy-density</td>
+<td>bio1-allometric-law, bio1-size-limit-scaling, bio1-ecoli-ribosomes, bio1-fat-cell-energy-density</td>
 <td>—</td>
 <td>bio1-q-physical-constraints-and-biomimicry-1..4</td>
 </tr>
 </tbody></table>
-<p><strong>Honest gaps (never practised, pure-recall risk):</strong> C10 dissipative structures and C12 diffusion-driven pattern formation are named on the slides, explained in theory, but never appear in any practice question. Reynolds number and allometric scaling have formulas but 0 exam entries and 0 exercise items.</p>
+<h3>Honest gaps (never practised, pure-recall risk)</h3>
+<ul>
+<li><strong>C10 dissipative structures</strong> and <strong>C12 diffusion-driven pattern formation</strong> are named on the slides, explained in theory, but never appear in any practice question. Memorise one sentence each.</li>
+<li>Reynolds number and allometric scaling have formulas but <strong>0 exam entries and 0 exercise items</strong>. Know them anyway; they may appear as part of another question.</li>
+</ul>
 <hr>
 <h1>2. How to Use This Document</h1>
 <p>Six-step triage for any BIO1 exam question:</p>
 <h3>Step 1 — Identify topic (10 topics)</h3>
-<p>Map the question to one topic ID from Section 1.5. Topic tells you which formula table, calculators and practice questions apply.</p>
+<p>Map the question to one topic ID from Section 1.4. Topic tells you which formula table, calculators and practice questions apply.</p>
 <h3>Step 2 — Identify question type</h3>
 <table>
 <thead>
@@ -395,9 +503,9 @@
 </tbody></table>
 <p><strong>Key trap:</strong> Weights 80 % and 40 % sum to 120 %. Maximum possible grade is 12.0, not 10.</p>
 <h3>General procedure</h3>
-<p><strong>Grade calculation:</strong> convert weights to fractions, multiply each component grade by its weight, add. Sanity-check: max <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">G</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.80</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.40</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">12.0</span></span></span></span></span>.
-<strong>Pass rule:</strong> read exam flag <code>E</code> and project flag <code>R</code>; <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.00773em;">R</span></span></span></span></span>; only <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span> passes.
-<strong>Menu counts:</strong> <code>N_topics = n_tracks × n_topics/track</code>; <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">a</span><span class="mord mathnormal">pp</span><span class="mord mathnormal">e</span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">a</span><span class="mord mathnormal">pp</span><span class="mord mathnormal">e</span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span></span>; groups = <code>N_capped / group_size</code>.</p>
+<p><strong>Grade calculation:</strong> convert weights to fractions, multiply each component grade by its weight, add. Sanity-check: max <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">G</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.80</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.40</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">12.0</span></span></span></span></span>.</p>
+<p><strong>Pass rule:</strong> read exam flag <code>E</code> and project flag <code>R</code>; <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.00773em;">R</span></span></span></span></span>; only <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span> passes.</p>
+<p><strong>Menu counts:</strong> <code>N_topics = n_tracks × n_topics/track</code>; <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">a</span><span class="mord mathnormal">pp</span><span class="mord mathnormal">e</span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">a</span><span class="mord mathnormal">pp</span><span class="mord mathnormal">e</span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span></span>; groups = <code>N_capped / group_size</code>.</p>
 <h3>Worked example walkthrough</h3>
 <p><code>bio1-e-bioengineering-course-1</code> — final grade of 27020 from exam and poster.
 Given: exam weight 80 %, project weight 40 %, exam grade 8.5, poster grade 7.0.</p>
@@ -460,14 +568,14 @@ Given: exam weight 80 %, project weight 40 %, exam grade 8.5, poster grade 7.0.<
 <p>4: <code>bio1-q-what-is-life-1</code> (explanation), <code>-2</code> (calculation), <code>-3</code> (interpretation), <code>-4</code> (calculation).</p>
 <h3>Worked example walkthrough</h3>
 <p><code>bio1-e-what-is-life-1</code> — waste heat a vent bacterium must dump.
-Given: cell at 360 K, seawater <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">e</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">n</span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">300</span><span class="mord mathnormal" style="margin-right:0.07153em;">K</span></span></span></span></span>, <code>ΔS_life = −210 J/mol/K</code>, <code>Q_out = 80 kJ/mol</code>.
-(a) Minimum waste heat: <code>Q_out,min = −T_env·ΔS_life = −300 × (−210) = 63,000 J/mol = 63 kJ/mol</code>.
-(b) Total entropy with actual 80 kJ/mol: <code>ΔS_env = 80,000/300 = 266.7 J/mol/K</code>; <code>ΔS_total = −210 + 266.7 = +56.7 J/mol/K ≥ 0</code>. No violation.
-(c) Maximum ordering at 80 kJ/mol: <code>ΔS_life,min = −ΔS_env = −266.7 J/mol/K</code>.</p>
+Given: cell at 360 K, seawater <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">e</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">n</span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">300</span><span class="mord mathnormal" style="margin-right:0.07153em;">K</span></span></span></span></span>, <code>ΔS_life = −210 J/mol/K</code>, <code>Q_out = 80 kJ/mol</code>.</p>
+<p><strong>(a) Minimum waste heat:</strong> <code>Q_out,min = −T_env·ΔS_life = −300 × (−210) = 63,000 J/mol = 63 kJ/mol</code>.
+<strong>(b) Total entropy with actual 80 kJ/mol:</strong> <code>ΔS_env = 80,000/300 = 266.7 J/mol/K</code>; <code>ΔS_total = −210 + 266.7 = +56.7 J/mol/K ≥ 0</code>. No violation.
+<strong>(c) Maximum ordering at 80 kJ/mol:</strong> <code>ΔS_life,min = −ΔS_env = −266.7 J/mol/K</code>.</p>
 <p><strong>Answer:</strong> (a) 63 kJ/mol; (b) <code>ΔS_total = +56.7 J/mol/K</code>, no law broken; (c) up to −266.7 J/mol/K ordering.</p>
 <h3>Generalized procedure</h3>
-<p><strong>Entropy budget:</strong> write <code>ΔS_total = ΔS_life + Q_out/T_env ≥ 0</code>; use <code>T_env</code>; set <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">o</span><span class="mord mathnormal">t</span><span class="mord mathnormal">a</span><span class="mord mathnormal" style="margin-right:0.01968em;">l</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span> for minimum heat <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">o</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">u</span><span class="mord mathnormal">t</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">min</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">−</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">e</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">n</span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.01968em;">l</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mord mathnormal">e</span></span></span></span></span>; for actual heat compute <code>ΔS_env = Q_out/T_env</code> then <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">o</span><span class="mord mathnormal">t</span><span class="mord mathnormal">a</span><span class="mord mathnormal" style="margin-right:0.01968em;">l</span></span></span></span></span>; check <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span>.
-<strong>Gibbs free energy:</strong> <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal">G</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span></span> (match units); <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span> forward favoured, <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span> reverse, <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span> equilibrium; crossover <code>T* = ΔH/ΔS</code>; <code>ln K = −ΔG/(RT)</code>; coupled reactions add ΔG.</p>
+<p><strong>Entropy budget:</strong> write <code>ΔS_total = ΔS_life + Q_out/T_env ≥ 0</code>; use <code>T_env</code>; set <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">o</span><span class="mord mathnormal">t</span><span class="mord mathnormal">a</span><span class="mord mathnormal" style="margin-right:0.01968em;">l</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span> for minimum heat <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">o</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">u</span><span class="mord mathnormal">t</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">min</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">−</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">e</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">n</span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.01968em;">l</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mord mathnormal">e</span></span></span></span></span>; for actual heat compute <code>ΔS_env = Q_out/T_env</code> then <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">o</span><span class="mord mathnormal">t</span><span class="mord mathnormal">a</span><span class="mord mathnormal" style="margin-right:0.01968em;">l</span></span></span></span></span>; check <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span>.</p>
+<p><strong>Gibbs free energy:</strong> <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal">G</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span></span> (match units); <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span> forward favoured, <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span> reverse, <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span> equilibrium; crossover <code>T* = ΔH/ΔS</code>; <code>ln K = −ΔG/(RT)</code>; coupled reactions add ΔG.</p>
 <h3>Generalized question variations (≥3)</h3>
 <ol>
 <li><strong>T_env changes:</strong> recompute <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">o</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">u</span><span class="mord mathnormal">t</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">min</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">−</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">e</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">n</span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.01968em;">l</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mord mathnormal">e</span></span></span></span></span> with <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">e</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">n</span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">275</span><span class="mord mathnormal" style="margin-right:0.07153em;">K</span></span></span></span></span> instead of 300 K.</li>
@@ -534,8 +642,8 @@ Given: spherical cell r = 0.50 µm, bilayer d = 4.0 nm, εᵣ = 2.0, Q = 3.1×10
 </ol>
 <p><strong>Answer:</strong> C = 1.39×10⁻¹⁴ F, V = 0.223 V, E = 3.46×10⁻¹⁶ J/cell, P = 1.73×10⁻¹⁴ W, ≈ 2.1×10⁵ ATP/s.</p>
 <h3>Generalized procedure</h3>
-<p><strong>Stored energy (capacitor-energy):</strong> <code>C = ε₀εᵣA/d</code>; <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.22222em;">V</span><span class="mord">∣</span></span></span></span></span>; <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">½</span><span class="mord mathnormal">Q</span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.22222em;">V</span><span class="mord">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">½</span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.22222em;">V</span><span class="mord"><span class="mord">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span>; if ATP cost given <code>N_ATP = E·N_A/ΔG_ATP</code>; if turnover rate given <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mord mathnormal">a</span><span class="mord mathnormal">t</span><span class="mord mathnormal">e</span></span></span></span></span>, ATP/s = <code>P/(ΔG_ATP/N_A)</code>.
-<strong>Entropy production (entropy-production):</strong> <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal">G</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span></span>; <code>ΔS_universe = −ΔG/T</code>; steady state <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">i</span><span class="mord mathnormal">ss</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">Δ</span><span class="mord mathnormal">G</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">u</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">ni</span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="mord mathnormal">erse</span></span></span></span></span>; check <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">u</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">ni</span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="mord mathnormal">erse</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span>.</p>
+<p><strong>Stored energy (capacitor-energy):</strong> <code>C = ε₀εᵣA/d</code>; <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.22222em;">V</span><span class="mord">∣</span></span></span></span></span>; <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">½</span><span class="mord mathnormal">Q</span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.22222em;">V</span><span class="mord">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">½</span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.22222em;">V</span><span class="mord"><span class="mord">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span>; if ATP cost given <code>N_ATP = E·N_A/ΔG_ATP</code>; if turnover rate given <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mord mathnormal">a</span><span class="mord mathnormal">t</span><span class="mord mathnormal">e</span></span></span></span></span>, ATP/s = <code>P/(ΔG_ATP/N_A)</code>.</p>
+<p><strong>Entropy production (entropy-production):</strong> <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal">G</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span></span>; <code>ΔS_universe = −ΔG/T</code>; steady state <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">i</span><span class="mord mathnormal">ss</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">Δ</span><span class="mord mathnormal">G</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">u</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">ni</span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="mord mathnormal">erse</span></span></span></span></span>; check <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">u</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">ni</span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="mord mathnormal">erse</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span>.</p>
 <h3>Generalized question variations (≥3)</h3>
 <ol>
 <li><strong>Rebuild rate changes:</strong> at 100 rebuilds/s instead of 50, power and ATP/s double.</li>
@@ -597,8 +705,8 @@ Given: ice block 2.0 m side (V = 8.0 m³), ρ_ice = 917 kg/m³, ρ_water(4 °C) 
 </ol>
 <p><strong>Answer:</strong> Freeboard 16.6 cm; sinking raises level 3.3 mm; melting leaves level unchanged; cooling 4 °C→0 °C expands 0.020 %, freezing expands 9.05 %.</p>
 <h3>Generalized procedure</h3>
-<p><strong>Density/anomaly:</strong> <code>ρ = m/V</code>; floating: displaced mass = object mass; submerged fraction = ρ_object/ρ_liquid; freeboard = total height − draft; freezing expansion <code>ΔV/V = ρ_liquid/ρ_ice − 1 ≈ 9.05 %</code>.
-<strong>Dipole:</strong> <code>μ = 2ql·cos(θ/2)</code>; <code>q = μ/(2l·cos(θ/2))</code>; <code>d = μ/q</code>; naive <code>2ql</code> overestimates by <code>1/cos(θ/2) ≈ 1.63</code>.</p>
+<p><strong>Density/anomaly:</strong> <code>ρ = m/V</code>; floating: displaced mass = object mass; submerged fraction = ρ_object/ρ_liquid; freeboard = total height − draft; freezing expansion <code>ΔV/V = ρ_liquid/ρ_ice − 1 ≈ 9.05 %</code>.</p>
+<p><strong>Dipole:</strong> <code>μ = 2ql·cos(θ/2)</code>; <code>q = μ/(2l·cos(θ/2))</code>; <code>d = μ/q</code>; naive <code>2ql</code> overestimates by <code>1/cos(θ/2) ≈ 1.63</code>.</p>
 <h3>Generalized question variations (≥3)</h3>
 <ol>
 <li><strong>Contact angle changes:</strong> Jurin&#39;s law with <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">cos</span><span class="mord mathnormal" style="margin-right:0.02778em;">θ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.5</span></span></span></span></span> halves the rise.</li>
@@ -660,8 +768,8 @@ Given: k_A = 0.020, k_B = 0.045 L/(mol·s), [S] = 0.50 mM, [A]₀ = 10⁻⁸, [B
 </ol>
 <p><strong>Answer:</strong> r_A = 1.0×10⁻⁵ s⁻¹ (t₁/₂ = 19.3 h), r_B = 2.25×10⁻⁵ s⁻¹ (t₁/₂ = 8.56 h), B overtakes at 8.53 days after 24 doublings, B wins.</p>
 <h3>Generalized procedure</h3>
-<p><strong>Carbon isotope ratio:</strong> <code>R = f₁₃/f₁₂</code>; <code>f₁₃ = R/(1+R)</code>, <code>f₁₂ = 1/(1+R)</code>; <code>δ¹³C = (R_sample/R_std − 1)×1000</code>; positive δ = enriched in ¹³C = ¹²C preferentially consumed.
-<strong>Autocatalytic growth:</strong> <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="mclose">]</span></span></span></span></span>; <code>t₁/₂ = ln2/r</code>; <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">‘</span><span class="mopen">[</span><span class="mord mathnormal">A</span><span class="mclose">]</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mord">‘</span></span></span></span></span> = [A]₀e^(rt); catch-up <code>t* = ln([A]₀/[B]₀)/(r_B − r_A)</code>.</p>
+<p><strong>Carbon isotope ratio:</strong> <code>R = f₁₃/f₁₂</code>; <code>f₁₃ = R/(1+R)</code>, <code>f₁₂ = 1/(1+R)</code>; <code>δ¹³C = (R_sample/R_std − 1)×1000</code>; positive δ = enriched in ¹³C = ¹²C preferentially consumed.</p>
+<p><strong>Autocatalytic growth:</strong> <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="mclose">]</span></span></span></span></span>; <code>t₁/₂ = ln2/r</code>; <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord mathnormal">A</span><span class="mclose">]</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.138em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord mathnormal">A</span><span class="mclose"><span class="mclose">]</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.888em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mopen mtight">(</span></span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span></span>; catch-up <code>t* = ln([A]₀/[B]₀)/(r_B − r_A)</code>.</p>
 <h3>Generalized question variations (≥3)</h3>
 <ol>
 <li><strong>Standard ratio changes:</strong> recompute δ¹³C with R_std = 0.011 (slightly different VPDB).</li>
@@ -826,10 +934,10 @@ Given: c_in = 0.50 mM, c_out = 5.0 mM, d = 4.0 nm, D = 1.0×10⁻¹¹ m²/s, r =
 </ol>
 <p><strong>Answer:</strong> (a) gradient +1.1×10⁹ mol/m⁴, j = −1.1×10⁻² mol/(m²·s) inward; (b) 2.1×10¹² molecules/s; (c) halves to 5.6×10⁻³ mol/(m²·s) and 1.1×10¹² molecules/s.</p>
 <h3>Generalized procedure</h3>
-<p><strong>Diffusion time:</strong> <code>t = x²/(2D)</code>; units x in m, D in m²/s, t in s; rearranged <code>D = x²/(2t)</code>, <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.05em;vertical-align:-0.25em;"></span><span class="mord">√</span><span class="mopen">(</span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.02778em;">D</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span></span>; 3D <code>t = r²/(6D)</code>.
-<strong>Fick&#39;s law flux:</strong> gradient <code>∂c/∂x = (c₂ − c₁)/d</code>; <code>j = −D·∂c/∂x</code>; total rate <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.09618em;">J</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.05724em;">j</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">A</span></span></span></span></span>, molecules/s = <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal" style="margin-right:0.09618em;">J</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">A</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>.
-<strong>Stokes–Einstein:</strong> <code>D = k_BT/(6πηr)</code>; <code>r = k_BT/(6πηD)</code>.
-<strong>Swimming vs waiting:</strong> <code>t* = 2D/v²</code>, <code>x* = 2D/v</code>; swimming wins beyond x*.</p>
+<p><strong>Diffusion time:</strong> <code>t = x²/(2D)</code>; units x in m, D in m²/s, t in s; rearranged <code>D = x²/(2t)</code>, <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.05em;vertical-align:-0.25em;"></span><span class="mord">√</span><span class="mopen">(</span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.02778em;">D</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span></span>; 3D <code>t = r²/(6D)</code>.</p>
+<p><strong>Fick&#39;s law flux:</strong> gradient <code>∂c/∂x = (c₂ − c₁)/d</code>; <code>j = −D·∂c/∂x</code>; total rate <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.09618em;">J</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.05724em;">j</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">A</span></span></span></span></span>, molecules/s = <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal" style="margin-right:0.09618em;">J</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">A</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>.</p>
+<p><strong>Stokes–Einstein:</strong> <code>D = k_BT/(6πηr)</code>; <code>r = k_BT/(6πηD)</code>.</p>
+<p><strong>Swimming vs waiting:</strong> <code>t* = 2D/v²</code>, <code>x* = 2D/v</code>; swimming wins beyond x*.</p>
 <h3>Generalized question variations (≥3)</h3>
 <ol>
 <li><strong>Distance quadruples:</strong> time ×16 (t ∝ x²).</li>
@@ -897,8 +1005,8 @@ Given: saturated NaCl, 26.3 % by weight, density 1.202 kg/L, M = 58.44 g/mol, T 
 </ol>
 <p><strong>Answer:</strong> Π ≈ 2.68×10⁷ Pa ≈ 26.8 MPa ≈ 265 atm.</p>
 <h3>Generalized procedure</h3>
-<p><strong>Osmotic pressure (osmosis-ideal):</strong> determine particle concentration c (mol/m³); apply van &#39;t Hoff factor i (2 for NaCl, 1 for glucose); <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Π</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">i</span><span class="mord mathnormal">c</span><span class="mord mathnormal" style="margin-right:0.13889em;">RT</span></span></span></span></span>; rearranged <code>c = Π/(iRT)</code>; unit check Pa = (mol/m³)(J/(mol·K))(K).
-<strong>U-tube height (osmosis-u-tube):</strong> <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Π</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mord">Δ</span><span class="mord mathnormal">h</span></span></span></span></span>; <code>Δh = Π/(ρg)</code>.</p>
+<p><strong>Osmotic pressure (osmosis-ideal):</strong> determine particle concentration c (mol/m³); apply van &#39;t Hoff factor i (2 for NaCl, 1 for glucose); <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Π</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">i</span><span class="mord mathnormal">c</span><span class="mord mathnormal" style="margin-right:0.13889em;">RT</span></span></span></span></span>; rearranged <code>c = Π/(iRT)</code>; unit check Pa = (mol/m³)(J/(mol·K))(K).</p>
+<p><strong>U-tube height (osmosis-u-tube):</strong> <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Π</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mord">Δ</span><span class="mord mathnormal">h</span></span></span></span></span>; <code>Δh = Π/(ρg)</code>.</p>
 <h3>Generalized question variations (≥3)</h3>
 <ol>
 <li><strong>i changes:</strong> glucose i = 1 halves Π vs NaCl at same molarity.</li>
@@ -970,8 +1078,8 @@ Given: blood η = 3.5 mPa·s, ρ = 1060 kg/m³, d₁ = 30 µm, l = 2.0 mm, Δp =
 </ol>
 <p><strong>Answer:</strong> (a) Q₁ = 0.85 nL/s; (b) Q₂ = 5.3×10⁻¹⁴ m³/s (1/16), Δp needed = 4.8 kPa; (c) u = 1.2×10⁻³ m/s, Re = 1.1×10⁻², firmly laminar.</p>
 <h3>Generalized procedure</h3>
-<p><strong>Jurin&#39;s law (capillary rise):</strong> <code>h = 2γcosθ/(ρgr₀)</code>; use <strong>radius</strong> r₀ in metres; cos θ = 1 for clean glass; capillary length check <code>l_c = √(γ/ρg)</code>; valid if 2r₀ &lt; l_c; rearranged <code>r₀ = 2γcosθ/(ρgh)</code>, <code>d = 4γcosθ/(ρgh)</code>, <code>γ = ρghr₀/(2cosθ)</code>; scaling h ∝ 1/r₀.
-<strong>Poiseuille flow:</strong> <code>Q = πΔp·d⁴/(128ηl)</code>; use <strong>diameter</strong> d; <code>v = Q/A = Δp·d²/(32ηl)</code>; rearranged <code>Δp = 128ηlQ/(πd⁴)</code>, <code>d = (128ηlQ/(πΔp))^(1/4)</code>; scaling Q ∝ d⁴; laminar check <code>Re = ρud/η ≪ 10</code>.</p>
+<p><strong>Jurin&#39;s law (capillary rise):</strong> <code>h = 2γcosθ/(ρgr₀)</code>; use <strong>radius</strong> r₀ in metres; cos θ = 1 for clean glass; capillary length check <code>l_c = √(γ/ρg)</code>; valid if 2r₀ &lt; l_c; rearranged <code>r₀ = 2γcosθ/(ρgh)</code>, <code>d = 4γcosθ/(ρgh)</code>, <code>γ = ρghr₀/(2cosθ)</code>; scaling h ∝ 1/r₀.</p>
+<p><strong>Poiseuille flow:</strong> <code>Q = πΔp·d⁴/(128ηl)</code>; use <strong>diameter</strong> d; <code>v = Q/A = Δp·d²/(32ηl)</code>; rearranged <code>Δp = 128ηlQ/(πd⁴)</code>, <code>d = (128ηlQ/(πΔp))^(1/4)</code>; scaling Q ∝ d⁴; laminar check <code>Re = ρud/η ≪ 10</code>.</p>
 <h3>Generalized question variations (≥3)</h3>
 <ol>
 <li><strong>Diameter halves:</strong> Q ÷16; to restore Q need 16× Δp.</li>
@@ -1038,8 +1146,8 @@ Given: mouse M₁ = 0.020 kg, Y₁ = 1.0 W, elephant M₂ = 5000 kg, b = 0.75.</
 </ol>
 <p><strong>Answer:</strong> (a) 11 kW; (b) mouse 50 W/kg, elephant 2.2 W/kg; (c) Y/M ∝ M^(−0.25), so 250,000× more mass gives ~22× less per kg.</p>
 <h3>Generalized procedure</h3>
-<p><strong>Allometric scaling:</strong> ratio form <code>Y₂ = Y₁ × (M₂/M₁)ᵇ</code> (Y₀ cancels); b = 0.75 for metabolic rate/flow; b = 1.0 for volumes; mass-specific <code>(Y₂/M₂)/(Y₁/M₁) = (M₂/M₁)^(b−1)</code>; log form <code>log(Y₂/Y₁) = b·log(M₂/M₁)</code>.
-<strong>Size limit (stress scaling):</strong> <code>σ = F/A = mg/A</code>; scaling <code>σ₂/σ₁ = l₂/l₁</code>; max size <code>σ_max = F/A</code> → <code>A_required = mg/σ_allow</code> or solve for l_max.</p>
+<p><strong>Allometric scaling:</strong> ratio form <code>Y₂ = Y₁ × (M₂/M₁)ᵇ</code> (Y₀ cancels); b = 0.75 for metabolic rate/flow; b = 1.0 for volumes; mass-specific <code>(Y₂/M₂)/(Y₁/M₁) = (M₂/M₁)^(b−1)</code>; log form <code>log(Y₂/Y₁) = b·log(M₂/M₁)</code>.</p>
+<p><strong>Size limit (stress scaling):</strong> <code>σ = F/A = mg/A</code>; scaling <code>σ₂/σ₁ = l₂/l₁</code>; max size <code>σ_max = F/A</code> → <code>A_required = mg/σ_allow</code> or solve for l_max.</p>
 <h3>Generalized question variations (≥3)</h3>
 <ol>
 <li><strong>b changes:</strong> b = 1.0 (isometric) → Y₂/Y₁ = M₂/M₁ (linear), no quarter-power.</li>
@@ -2364,6 +2472,1393 @@ Given: mouse M₁ = 0.020 kg, Y₁ = 1.0 W, elephant M₂ = 5000 kg, b = 0.75.</
 <li><input disabled="" type="checkbox"> <strong>Calculator check:</strong> confirm calculator ID exists before relying on it; otherwise hand calculation.</li>
 <li><input disabled="" type="checkbox"> <strong>Order-of-magnitude:</strong> round to 1 significant figure, state dominant assumption (all EX1 items).</li>
 </ul>
+<hr>
+<h1>10. Source Manifest</h1>
+<p>The following source files were read (none were modified):</p>
+<ol>
+<li><code>src/bio1/module.json</code> — module metadata, title, subtitle, priorities, sources</li>
+<li><code>src/bio1/topics.json</code> — 10 topics with formula/calculator/example/sim/exam mappings and priorities</li>
+<li><code>src/bio1/content.json</code> — 2 formulas (capacitor, diffusion-time) and 1 example (capacitor)</li>
+<li><code>src/bio1/calculators.js</code> — calculator registrations (bio1-diffusion-time, bio1-membrane-capacitor, bio1-osmotic-pressure)</li>
+<li><code>src/bio1/calculators/01-capillary-rise.js</code> — bio1-capillary-rise</li>
+<li><code>src/bio1/calculators/02-poiseuille-flow.js</code> — bio1-poiseuille-flow</li>
+<li><code>src/bio1/calculators/03-atp-budget.js</code> — bio1-atp-budget</li>
+<li><code>src/bio1/calculators/04-free-energy-budget.js</code> — bio1-free-energy-budget</li>
+<li><code>src/bio1/calculators/05-stokes-einstein.js</code> — bio1-stokes-einstein</li>
+<li><code>src/bio1/calculators/06-swim-vs-wait.js</code> — bio1-swim-vs-wait</li>
+<li><code>src/bio1/calculators/07-excess-membrane-charge.js</code> — bio1-excess-membrane-charge</li>
+<li><code>src/bio1/calculators/08-capacitor-energy.js</code> — bio1-capacitor-energy</li>
+<li><code>src/bio1/calculators/09-allometric-law.js</code> — bio1-allometric-law</li>
+<li><code>src/bio1/calculators/10-carbon-isotope-ratio.js</code> — bio1-carbon-isotope-ratio</li>
+<li><code>src/bio1/calculators/11-ficks-law.js</code> — bio1-ficks-law</li>
+<li><code>src/bio1/calculators/12-turgor-pressure.js</code> — bio1-turgor-pressure</li>
+<li><code>src/bio1/calculators/13-atp-storage.js</code> — bio1-atp-storage</li>
+<li><code>src/bio1/calculators/14-atp-vs-electrical.js</code> — bio1-atp-vs-electrical</li>
+<li><code>src/bio1/calculators/14-ecoli-ribosomes.js</code> — bio1-ecoli-ribosomes</li>
+<li><code>src/bio1/calculators/15-fat-cell-energy-density.js</code> — bio1-fat-cell-energy-density</li>
+<li><code>src/bio1/calculators/16-reynolds-number.js</code> — bio1-reynolds-number</li>
+<li><code>src/bio1/calculators/17-trna-discrimination.js</code> — bio1-trna-discrimination</li>
+<li><code>src/bio1/sims.js</code> — bio1-diffusion-vs-swimming, bio1-surface-to-volume</li>
+<li><code>src/bio1/parts/exam.json</code> — exam structure, question types, traps, focus areas</li>
+<li><code>src/bio1/parts/practice-diffusion.json</code> — bio1-q-diffusion-neurotransmitter, bio1-q-diffusion-1..6</li>
+<li><code>src/bio1/parts/practice-osmosis.json</code> — bio1-q-osmosis-1..4</li>
+<li><code>src/bio1/parts/practice-electrostatics.json</code> — bio1-q-electrostatics-1..4</li>
+<li><code>src/bio1/parts/practice-water.json</code> — bio1-q-water-1..4</li>
+<li><code>src/bio1/parts/practice-origin-of-life.json</code> — bio1-q-origin-of-life-1..4</li>
+<li><code>src/bio1/parts/practice-energy-and-dissipation.json</code> — bio1-q-energy-and-dissipation-1..6</li>
+<li><code>src/bio1/parts/practice-capillarity-and-flow.json</code> — bio1-q-capillarity-and-flow-1..4</li>
+<li><code>src/bio1/parts/practice-physical-constraints-and-biomimicry.json</code> — bio1-q-physical-constraints-and-biomimicry-1..4</li>
+<li><code>src/bio1/parts/practice-what-is-life.json</code> — bio1-q-what-is-life-1..4</li>
+<li><code>src/bio1/parts/practice-bioengineering-course.json</code> — bio1-q-bioengineering-course-1..4</li>
+<li><code>src/bio1/parts/practice-00-pre-existing.json</code> — bio1-q-diffusion-neurotransmitter</li>
+<li><code>docs/exam-workflows/bio1-workflows.md</code> (existing baseline, read but not modified as a source)</li>
+</ol>
+<hr>
+<h1>11. Extended Worked Examples (Full Solutions, Every Step)</h1>
+<p>Each example below reproduces an actual worked example from <code>content.json</code> or <code>topics.json</code>, expanded to show every intermediate calculation, unit conversion, and sanity check. Use these as templates: copy the structure, substitute your own numbers.</p>
+<h2>11.1 Example E1 — Excess charge on a cell membrane (electrostatics, Q5)</h2>
+<p><strong>Source:</strong> <code>content.json</code> → formula <code>bio1-capacitor</code>, example <code>bio1-example-capacitor</code>.<br><strong>Calculator:</strong> <code>bio1-membrane-capacitor</code>, <code>bio1-excess-membrane-charge</code>, <code>bio1-atp-budget</code>.</p>
+<p><strong>Prompt:</strong> A spherical cell of diameter 10 µm contains 150 mM KCl and has a membrane potential of −70 mV. Its membrane is 5 nm thick with εᵣ = 5.<br><strong>(a)</strong> How many potassium ions are inside?<br><strong>(b)</strong> How many excess negative charges sit on the inner membrane surface?<br><strong>(c)</strong> Roughly how many ions is each excess charge shared with?</p>
+<h3>Step 0 — Unit hygiene</h3>
+<ul>
+<li>Diameter d = 10 µm → radius r = 5 µm = 5×10⁻⁶ m.</li>
+<li>Membrane thickness d_m = 5 nm = 5×10⁻⁹ m.</li>
+<li>Concentration c = 150 mM = 150 mol/m³ = 0.150 mol/L.</li>
+<li>Membrane potential V_m = −70 mV = −0.070 V (use magnitude |V| = 0.070 V).</li>
+<li>Elementary charge e = 1.60×10⁻¹⁹ C.</li>
+<li>Avogadro&#39;s number N_A = 6.022×10²³ mol⁻¹.</li>
+<li>ε₀ = 8.854×10⁻¹² F/m; εᵣ = 5.</li>
+</ul>
+<h3>Step 1 — Cell volume (sphere geometry)</h3>
+<pre><code>V_cell = (4/3) · π · r³
+       = (4/3) · π · (5×10⁻⁶ m)³
+       = (4/3) · π · 125×10⁻¹⁸ m³
+       = 523.6×10⁻¹⁸ m³
+       = 5.24×10⁻¹⁶ m³
+       = 5.24×10⁻¹³ L   (1 m³ = 1000 L)
+</code></pre>
+<h3>Step 2 — Potassium ion count (bulk)</h3>
+<pre><code>n(K⁺) = c · V_cell = 0.150 mol/L × 5.24×10⁻¹³ L = 7.86×10⁻¹⁴ mol
+N(K⁺) = n · N_A = 7.86×10⁻¹⁴ × 6.022×10²³ = 4.73×10¹⁰ ions
+</code></pre>
+<h3>Step 3 — Membrane area (sphere surface)</h3>
+<pre><code>A = 4πr² = 4π · (5×10⁻⁶ m)² = 4π · 25×10⁻¹² m² = 314×10⁻¹² m² = 3.14×10⁻¹⁰ m²
+</code></pre>
+<p><strong>Trap check:</strong> The cell diameter is 10 µm but the surface area uses radius r = 5 µm. Using diameter where radius is needed gives a 4× error in area.</p>
+<h3>Step 4 — Capacitance (parallel-plate model)</h3>
+<pre><code>C = ε₀ · εᵣ · A / d_m
+  = (8.854×10⁻¹² F/m) · 5 · (3.14×10⁻¹⁰ m²) / (5×10⁻⁹ m)
+  = 2.78×10⁻¹² F = 2.78 pF
+</code></pre>
+<h3>Step 5 — Charge on each membrane face</h3>
+<pre><code>|Q| = C · |V_m| = (2.78×10⁻¹² F) · (0.070 V) = 1.95×10⁻¹³ C = 195 fC
+</code></pre>
+<h3>Step 6 — Number of excess charges (integer count)</h3>
+<pre><code>N_excess = |Q| / e = (1.95×10⁻¹³ C) / (1.60×10⁻¹⁹ C) = 1.22×10⁶ charges
+</code></pre>
+<h3>Step 7 — Rarity (excess charges per bulk ion)</h3>
+<pre><code>Rarity = N(K⁺) / N_excess = (4.73×10¹⁰) / (1.22×10⁶) ≈ 3.9×10⁴
+</code></pre>
+<p>So roughly one excess charge per 40,000 potassium ions — a tiny fraction, which is physically sensible for a resting potential.</p>
+<h3>Final answer</h3>
+<p><strong>(a)</strong> ≈ 4.7×10¹⁰ potassium ions.<br><strong>(b)</strong> ≈ 1.2×10⁶ excess negative charges.<br><strong>(c)</strong> About one per 4×10⁴ ions.</p>
+<h3>Variations</h3>
+<ol>
+<li><strong>Potential −90 mV instead of −70 mV:</strong> Q and N_excess scale linearly with |V| → N_excess ≈ 1.57×10⁶.</li>
+<li><strong>Radius doubles to 20 µm:</strong> area ×4 → C ×4 → Q ×4 → N_excess ×4 ≈ 4.9×10⁶; volume ×8 → K⁺ ions ×8 ≈ 3.8×10¹¹; rarity ×2 ≈ 7.7×10⁴.</li>
+<li><strong>εᵣ = 2 instead of 5:</strong> C ÷2.5 → Q ÷2.5 → N_excess ÷2.5 ≈ 4.9×10⁵.</li>
+</ol>
+<h3>Common mistakes</h3>
+<ul>
+<li>Using cell diameter d = 10 µm where radius r = 5 µm is needed (4× area error).</li>
+<li>Using membrane thickness d_m = 5 nm where cell diameter is meant.</li>
+<li>Forgetting εᵣ (5× error in capacitance).</li>
+<li>Using E = QV instead of ½QV for energy.</li>
+<li>Reporting sign of Q without magnitude (inner surface is negative).</li>
+</ul>
+<hr>
+<h2>11.2 Example E2 — Diffusion across a synaptic cleft (diffusion, Q1)</h2>
+<p><strong>Source:</strong> <code>content.json</code> → formula <code>bio1-diffusion-time</code>.<br><strong>Calculator:</strong> <code>bio1-diffusion-time</code>.</p>
+<p><strong>Prompt:</strong> A neurotransmitter with D = 10⁻⁹ m²/s must cross a 20 nm synaptic cleft and then a 100 µm nerve cell. How long for each?</p>
+<h3>Step 0 — Unit hygiene</h3>
+<ul>
+<li>x₁ = 20 nm = 20×10⁻⁹ m = 2×10⁻⁸ m.</li>
+<li>x₂ = 100 µm = 100×10⁻⁶ m = 1×10⁻⁴ m.</li>
+<li>D = 10⁻⁹ m²/s.</li>
+</ul>
+<h3>Step 1 — Synaptic cleft crossing</h3>
+<pre><code>t₁ = x₁² / (2D) = (2×10⁻⁸ m)² / (2 × 10⁻⁹ m²/s)
+   = (4×10⁻¹⁶ m²) / (2×10⁻⁹ m²/s)
+   = 2×10⁻⁷ s = 0.2 µs
+</code></pre>
+<h3>Step 2 — Nerve cell crossing</h3>
+<pre><code>t₂ = x₂² / (2D) = (1×10⁻⁴ m)² / (2 × 10⁻⁹ m²/s)
+   = (1×10⁻⁸ m²) / (2×10⁻⁹ m²/s)
+   = 5×10⁰ s = 5 s
+</code></pre>
+<h3>Step 3 — Comparison and interpretation</h3>
+<ul>
+<li>Ratio: t₂/t₁ = 5 / 2×10⁻⁷ = 2.5×10⁷ — the cell crossing takes 25 million times longer.</li>
+<li>Diffusional signaling across 100 µm takes seconds — far too slow for neural signalling, which is why neurons use axons with active transport and voltage-gated channels.</li>
+</ul>
+<p><strong>Trap check:</strong> Don&#39;t drop the factor 2 in t = x²/(2D). Without it you&#39;d get 1 µs and 10 s, off by 2×.</p>
+<h3>Variations</h3>
+<ol>
+<li><strong>Distance quadruples (80 nm cleft):</strong> t ×16 → 3.2 µs (t ∝ x²).</li>
+<li><strong>D halves (more viscous medium):</strong> t ×2 → 0.4 µs and 10 s.</li>
+<li><strong>3D spreading to radius r:</strong> use t = r²/(6D) instead — factor 3 longer than 1D for same radius.</li>
+</ol>
+<hr>
+<h2>11.3 Example E3 — Osmotic pressure of saturated NaCl (osmosis, Q2)</h2>
+<p><strong>Source:</strong> <code>topics.json</code> → formula <code>bio1-f-osmosis-ideal</code>.<br><strong>Calculator:</strong> <code>bio1-osmotic-pressure</code>.</p>
+<p><strong>Prompt:</strong> Saturated NaCl brine is 26.3 % by weight, density 1.202 kg/L. M_NaCl = 58.44 g/mol, T = 298 K, i = 2. Compute osmotic pressure.</p>
+<h3>Step 0 — Unit hygiene</h3>
+<ul>
+<li>1 L of brine has mass 1202 g.</li>
+<li>NaCl mass fraction = 0.263.</li>
+<li>T = 298 K (already in K; if given as 25 °C, add 273.15).</li>
+<li>R = 8.314 J/(mol·K).</li>
+<li>c must be in mol/m³.</li>
+</ul>
+<h3>Step 1 — Mass of NaCl in 1 L</h3>
+<pre><code>m_NaCl = 0.263 × 1202 g = 316.1 g
+</code></pre>
+<h3>Step 2 — Moles of NaCl formula units</h3>
+<pre><code>n_NaCl = 316.1 g / 58.44 g/mol = 5.41 mol per L
+</code></pre>
+<h3>Step 3 — Particle concentration (van &#39;t Hoff factor)</h3>
+<p>NaCl dissociates into Na⁺ and Cl⁻ → i = 2:</p>
+<pre><code>c_particles = i · n_NaCl / V = 2 × 5.41 mol / 0.001 m³ = 10.82×10³ mol/m³
+</code></pre>
+<p><strong>Trap check:</strong> c is particle concentration, not formula-unit concentration. 5.41 mol/L formula units → 10.82 mol/L particles → 1.082×10⁴ mol/m³.</p>
+<h3>Step 4 — Osmotic pressure</h3>
+<pre><code>Π = i · c_formula · R · T   (equivalently Π = c_particles · R · T)
+   = 1.082×10⁴ mol/m³ × 8.314 J/(mol·K) × 298 K
+   = 2.68×10⁷ Pa = 26.8 MPa ≈ 265 atm
+</code></pre>
+<h3>Final answer</h3>
+<p>Π ≈ 2.68×10⁷ Pa ≈ 26.8 MPa ≈ 265 atm.</p>
+<h3>Variations</h3>
+<ol>
+<li><strong>Glucose instead of NaCl:</strong> i = 1 → Π halves to ≈ 13.4 MPa.</li>
+<li><strong>T = 310 K (37 °C):</strong> Π ∝ T → 2.68×10⁷ × 310/298 ≈ 2.79×10⁷ Pa (~4 % higher).</li>
+<li><strong>Given Π, find c:</strong> c = Π/(iRT).</li>
+</ol>
+<h3>Common mistakes</h3>
+<ul>
+<li>Forgetting van &#39;t Hoff factor i (2× error for NaCl).</li>
+<li>Using mol/L instead of mol/m³ (1000× error).</li>
+<li>Using °C instead of K.</li>
+</ul>
+<hr>
+<h2>11.4 Example E4 — Poiseuille flow through a capillary (capillarity-and-flow, Q3)</h2>
+<p><strong>Source:</strong> <code>topics.json</code> → formula <code>bio1-f-capillarity-and-flow-poiseuille</code>.<br><strong>Calculator:</strong> <code>bio1-poiseuille-flow</code>, <code>bio1-reynolds-number</code>.</p>
+<p><strong>Prompt:</strong> Blood η = 3.5 mPa·s, ρ = 1060 kg/m³ flows through a channel d = 30 µm, l = 2.0 mm, Δp = 300 Pa. Find flow rate Q, mean speed v, and Reynolds number Re.</p>
+<h3>Step 0 — Unit hygiene</h3>
+<ul>
+<li>d = 30 µm = 3.0×10⁻⁵ m (diameter!).</li>
+<li>l = 2.0 mm = 2.0×10⁻³ m.</li>
+<li>Δp = 300 Pa.</li>
+<li>η = 3.5 mPa·s = 3.5×10⁻³ Pa·s.</li>
+<li>ρ = 1060 kg/m³.</li>
+</ul>
+<h3>Step 1 — Volumetric flow rate (Poiseuille)</h3>
+<pre><code>Q = π · Δp · d⁴ / (128 · η · l)
+  = π · 300 · (3.0×10⁻⁵)⁴ / (128 × 3.5×10⁻³ × 2.0×10⁻³)
+  = π · 300 · 8.1×10⁻¹⁹ / (8.96×10⁻⁴)
+  = 7.63×10⁻¹⁶ / 8.96×10⁻⁴
+  = 8.52×10⁻¹³ m³/s = 0.85 nL/s
+</code></pre>
+<h3>Step 2 — Mean flow speed</h3>
+<pre><code>A = π · d² / 4 = π · (3.0×10⁻⁵)² / 4 = 7.07×10⁻¹⁰ m²
+v = Q / A = 8.52×10⁻¹³ / 7.07×10⁻¹⁰ = 1.21×10⁻³ m/s
+</code></pre>
+<h3>Step 3 — Reynolds number (laminar check)</h3>
+<pre><code>Re = ρ · v · d / η = 1060 × 1.21×10⁻³ × 3.0×10⁻⁵ / 3.5×10⁻³
+   = 1.1×10⁻²
+</code></pre>
+<p>Re ≪ 10 → firmly laminar. Poiseuille&#39;s law is valid.</p>
+<h3>Step 4 — Scaling check: halving diameter</h3>
+<pre><code>d → d/2: Q → Q/16 (Q ∝ d⁴)
+</code></pre>
+<p>Q₂ = 8.52×10⁻¹³ / 16 = 5.33×10⁻¹⁴ m³/s. To restore Q, need Δp ×16 = 4.8 kPa.</p>
+<p><strong>Trap check:</strong> Poiseuille uses <strong>diameter</strong> d, not radius. Using radius instead of diameter gives a 16× error in Q.</p>
+<h3>Final answer</h3>
+<p>Q = 8.52×10⁻¹³ m³/s = 0.85 nL/s; v = 1.21×10⁻³ m/s; Re = 1.1×10⁻² (laminar). Halving d → Q/16.</p>
+<hr>
+<h2>11.5 Example E5 — Jurin&#39;s law capillary rise (capillarity-and-flow, Q4)</h2>
+<p><strong>Source:</strong> <code>topics.json</code> → formula <code>bio1-f-capillarity-and-flow-jurin</code>.<br><strong>Calculator:</strong> <code>bio1-capillary-rise</code>.</p>
+<p><strong>Prompt:</strong> Clean glass capillary, inner diameter 0.60 mm (radius 0.30 mm), water at 20 °C: γ = 0.073 N/m, ρ = 1000 kg/m³, g = 9.81 m/s², θ = 0° (cos θ = 1). Find rise h.</p>
+<h3>Step 0 — Unit hygiene</h3>
+<ul>
+<li>r₀ = 0.30 mm = 3.0×10⁻⁴ m (radius!).</li>
+<li>γ = 0.073 N/m.</li>
+<li>ρ = 1000 kg/m³.</li>
+<li>g = 9.81 m/s².</li>
+<li>cos θ = cos 0° = 1.</li>
+</ul>
+<h3>Step 1 — Jurin&#39;s law</h3>
+<pre><code>h = 2 · γ · cosθ / (ρ · g · r₀)
+  = 2 · 0.073 · 1 / (1000 × 9.81 × 3.0×10⁻⁴)
+  = 0.146 / 2.943
+  = 4.96×10⁻² m = 4.96 cm
+</code></pre>
+<h3>Step 2 — Capillary length consistency check</h3>
+<pre><code>l_c = √(γ / ρg) = √(0.073 / (1000 × 9.81)) = √(7.44×10⁻⁶) = 2.73×10⁻³ m = 2.73 mm
+</code></pre>
+<p>Bore diameter 2r₀ = 0.60 mm &lt; l_c = 2.73 mm → narrow-tube approximation self-consistent.</p>
+<h3>Step 3 — Half radius variation</h3>
+<p>r₀ → r₀/2 → h ×2 → 9.92 cm (h ∝ 1/r₀).</p>
+<p><strong>Trap check:</strong> 0.60 mm is the <strong>diameter</strong>; Jurin&#39;s law needs the <strong>radius</strong> r₀ = 0.30 mm. Using the diameter doubles the (wrong) answer to 9.92 cm.</p>
+<h3>Final answer</h3>
+<p>h = 4.96 cm; half radius → 9.92 cm (×2); bore ≪ capillary length → valid.</p>
+<hr>
+<h2>11.6 Example E6 — Allometric scaling: shrew vs elephant (physical-constraints, C8)</h2>
+<p><strong>Source:</strong> <code>topics.json</code> → formula <code>bio1-f-physical-constraints-and-biomimicry-allometric-law</code>.<br><strong>Calculator:</strong> <code>bio1-allometric-law</code>.</p>
+<p><strong>Prompt:</strong> Shrew M₁ = 5.0 g = 0.005 kg, Y₁ = 0.10 W. Elephant M₂ = 5000 kg, Y₂ = 3160 W. Find exponent b, predict Y for 25 kg mammal, compare mass-specific rates, discuss blood volume exponent.</p>
+<h3>Step 1 — Exponent from two points (Y₀ cancels)</h3>
+<pre><code>b = ln(Y₂/Y₁) / ln(M₂/M₁)
+  = ln(3160/0.10) / ln(5000/0.005)
+  = ln(31600) / ln(10⁶)
+  = 10.36 / 13.82
+  = 0.750
+</code></pre>
+<h3>Step 2 — Prediction for 25 kg mammal</h3>
+<pre><code>M₃/M₁ = 25/0.005 = 5000
+Y₃ = Y₁ × (M₃/M₁)ᵇ = 0.10 × 5000^0.75
+   = 0.10 × e^(0.75 × ln 5000)
+   = 0.10 × e^(0.75 × 8.517)
+   = 0.10 × e^6.388
+   = 0.10 × 594.6
+   = 59.5 W
+</code></pre>
+<h3>Step 3 — Mass-specific comparison</h3>
+<pre><code>Shrew: Y₁/M₁ = 0.10/0.005 = 20 W/kg
+Elephant: Y₂/M₂ = 3160/5000 = 0.632 W/kg
+Ratio: 20/0.632 = 31.6 → shrew uses 31.6× more per kg
+</code></pre>
+<p>Equivalently: (M₂/M₁)^(b−1) = (10⁶)^(−0.25) = 0.0316 → elephant uses 0.0316 × shrew&#39;s per-kg rate.</p>
+<p><strong>Claim test:</strong> &quot;Large animals are more energy-efficient per kilogram&quot; — <strong>supported</strong>: elephant uses 31.6× less per kg.</p>
+<h3>Step 4 — Blood volume exponent</h3>
+<p>Blood volume is volumetric → isometric → b = 1.0, not 0.75. Stays proportional to mass.</p>
+<p><strong>Trap check:</strong> Don&#39;t apply b = 0.75 to volumes; don&#39;t read mass increase as linear rate increase (10^0.75 = 5.6× per decade of mass, not 7.5×).</p>
+<h3>Final answer</h3>
+<p>b = 0.750; Y(25 kg) = 59.5 W; shrew 20 W/kg vs elephant 0.632 W/kg (31.6× less per kg); blood volume b = 1.0.</p>
+<hr>
+<h2>11.7 Example E7 — Size limit from stress scaling (physical-constraints, C8)</h2>
+<p><strong>Source:</strong> <code>topics.json</code> → formula <code>bio1-f-physical-constraints-and-biomimicry-size-limit-scaling</code>.<br><strong>Calculator:</strong> <code>bio1-size-limit-scaling</code>.</p>
+<p><strong>Prompt:</strong> Cube animal, ρ = 1000 kg/m³, limbs A = k·l² with k = 0.020, σ_max = 50 MPa. Find stress scaling, α for size-independence, l_max.</p>
+<h3>Step 1 — Weight and stress</h3>
+<pre><code>F = m·g = ρ·l³·g = 1000 × l³ × 9.81 = 9.81×10³ l³ N
+A = k·l² = 0.020 l² m²
+σ = F/A = ρ·g·l/k = (1000 × 9.81 / 0.020) · l = 4.905×10⁵ · l Pa
+σ ∝ l
+</code></pre>
+<h3>Step 2 — Generalised area scaling A ∝ l^α</h3>
+<pre><code>σ ∝ l³ / l^α = l^(3−α)
+σ size-independent ⟺ 3 − α = 0 ⟺ α = 3
+</code></pre>
+<h3>Step 3 — Maximum length</h3>
+<pre><code>l_max = k · σ_max / (ρ · g)
+      = 0.020 × 50×10⁶ / (1000 × 9.81)
+      = 1.0×10⁶ / 9810
+      = 1.02×10² m = 102 m
+</code></pre>
+<h3>Step 4 — Interpretation</h3>
+<ul>
+<li>α = 2: stress grows ∝ l → hard limit at l_max = 102 m.</li>
+<li>α = 3: stress size-independent → no gravity limit from compression alone.</li>
+<li>Real limits lower: buckling, fatigue, muscle force ∝ l moving mass ∝ l³, allowable stress under cycling &lt; 50 MPa.</li>
+</ul>
+<p><strong>Trap check:</strong> F ∝ l³ but A ∝ l² — it&#39;s the ratio σ = F/A ∝ l that limits size, not F alone.</p>
+<h3>Final answer</h3>
+<p>σ = 4.905×10⁵·l Pa; α = 3 for size-independence; l_max ≈ 102 m (idealised, real animals much smaller).</p>
+<hr>
+<h1>12. Formula Derivations (From First Principles)</h1>
+<p>Each derivation below shows where a formula comes from, so you can re-derive it under exam pressure if you forget the exact form.</p>
+<h2>12.1 Diffusion time t ≈ x²/(2D) — from Einstein&#39;s relation</h2>
+<p>Start from the mean-squared displacement of a Brownian particle in 1D:</p>
+<pre><code>⟨x²⟩ = 2Dt
+</code></pre>
+<p>This is Einstein&#39;s diffusion relation: the mean-squared displacement grows linearly with time, with slope 2D. Solving for t:</p>
+<pre><code>t ≈ ⟨x²⟩ / (2D) ≈ x² / (2D)
+</code></pre>
+<p>where x is the rms displacement. In 3D, ⟨r²⟩ = 6Dt, so t ≈ r²/(6D) — factor 3 longer than 1D for the same radial distance.</p>
+<p><strong>When to use:</strong> order-of-magnitude estimate of how long a molecule takes to diffuse a distance x in an unbounded uniform medium with no convection.</p>
+<p><strong>Trap:</strong> factor 2 must not be dropped; 3D uses 6D not 2D.</p>
+<hr>
+<h2>12.2 Fick&#39;s first law j = −D·∂c/∂x</h2>
+<p>Flux j (mol/(m²·s)) is proportional to the negative concentration gradient. The minus sign means particles diffuse down the concentration gradient (from high c to low c). For a linear gradient across thickness d:</p>
+<pre><code>j = −D · (c₂ − c₁) / d
+</code></pre>
+<p>Total rate across area A: J = j·A (mol/s); molecules/s = J·N_A.</p>
+<p><strong>Trap:</strong> don&#39;t drop the minus sign; don&#39;t confuse flux density j (per area) with total rate J.</p>
+<hr>
+<h2>12.3 Stokes–Einstein D = k_BT/(6πηr)</h2>
+<p>A sphere of radius r moving at speed v through fluid of viscosity η experiences drag F_drag = 6πηrv (Stokes&#39; law). Under a thermal force, the Einstein relation connects mobility μ = v/F to diffusivity: D = μ·k_BT = k_BT/(6πηr).</p>
+<p><strong>When to use:</strong> estimate D for a molecule of radius r in fluid of viscosity η at temperature T; invert to find r from measured D.</p>
+<p><strong>Trap:</strong> r is the particle radius, not diameter; η in Pa·s, T in K.</p>
+<hr>
+<h2>12.4 Osmotic pressure Π = icRT</h2>
+<p>From the ideal-gas analogy: pressure p = (n/V)RT = cRT for solute particles. For electrolytes, each formula unit dissociates into i particles (NaCl → i = 2, glucose → i = 1):</p>
+<pre><code>Π = i · c_formula · R · T
+</code></pre>
+<p>c in mol/m³, T in K, R = 8.314 J/(mol·K), Π in Pa.</p>
+<p><strong>Trap:</strong> c counts particles, not formula units; use mol/m³ not mol/L; T in K not °C.</p>
+<hr>
+<h2>12.5 U-tube height Π = ρgΔh</h2>
+<p>Hydrostatic balance: a column of solution of height difference Δh and density ρ produces pressure ρgΔh. At osmotic equilibrium this equals Π:</p>
+<pre><code>Π = ρgΔh  ⟺  Δh = Π/(ρg)
+</code></pre>
+<hr>
+<h2>12.6 Capacitor C = ε₀εᵣA/d</h2>
+<p>From Gauss&#39;s law for parallel plates: field E = σ/(ε₀εᵣ) with σ = Q/A. Voltage V = E·d = Qd/(ε₀εᵣA). Capacitance C = Q/V = ε₀εᵣA/d.</p>
+<p><strong>Rearrangements:</strong> Q = CV; E = ½QV = ½CV² = Q²/(2C); N_excess = Q/e.</p>
+<p><strong>Trap:</strong> A is the plate (membrane) area — for a sphere A = 4πr² = πd², not πr². d is the dielectric (membrane) thickness, not cell size.</p>
+<hr>
+<h2>12.7 Stored energy E = ½QV = ½CV²</h2>
+<p>As charge Q builds on a capacitor, voltage rises linearly from 0 to V. Work to add dQ at voltage v: dW = v·dQ = (Q/C)·dQ. Integrate from 0 to Q:</p>
+<pre><code>E = ∫₀^Q (Q&#39;/C) dQ&#39; = Q²/(2C) = ½QV = ½CV²
+</code></pre>
+<p><strong>Trap:</strong> the factor ½ comes from the mean voltage being V/2 during charging, not V. Never use E = QV.</p>
+<hr>
+<h2>12.8 Excess membrane charge N = Q/e</h2>
+<p>Each excess charge is one elementary charge e = 1.60×10⁻¹⁹ C:</p>
+<pre><code>N_excess = Q / e = CV / e
+</code></pre>
+<hr>
+<h2>12.9 Jurin&#39;s law h = 2γcosθ/(ρgr₀)</h2>
+<p>Force balance on the meniscus: surface tension pulls up around the contact line 2πr₀ with vertical component γ·cosθ; weight of raised column is ρg·πr₀²·h:</p>
+<pre><code>2πr₀ · γ · cosθ = ρg · πr₀² · h
+h = 2γcosθ / (ρgr₀)
+</code></pre>
+<p><strong>Trap:</strong> r₀ is the <strong>radius</strong>, not diameter. cos θ = 1 for clean wetting glass; cos θ &lt; 0 → depression. Valid only if bore 2r₀ &lt; capillary length l_c = √(γ/ρg).</p>
+<hr>
+<h2>12.10 Hagen–Poiseuille Q = πΔp·d⁴/(128ηl)</h2>
+<p>For laminar flow in a circular pipe, the velocity profile is parabolic. Integrating the velocity over the cross-section gives:</p>
+<pre><code>Q = π · Δp · d⁴ / (128 · η · l)
+</code></pre>
+<p>Mean speed v = Q/A = Δp·d²/(32ηl).</p>
+<p><strong>Trap:</strong> d is <strong>diameter</strong> to the fourth power — halving d cuts Q by 16. Valid only for laminar flow (Re ≪ 10).</p>
+<hr>
+<h2>12.11 Reynolds number Re = ρuL/η</h2>
+<p>Ratio of inertial to viscous forces:</p>
+<pre><code>Re = ρ · u · L / η
+</code></pre>
+<p>Re ≪ 10 → laminar; Re ≈ 3000 → turbulent (e.g., aorta). Use characteristic length L (diameter for pipe flow).</p>
+<p><strong>Trap:</strong> don&#39;t use radius where diameter is meant (2× error in Re).</p>
+<hr>
+<h2>12.12 Gibbs free energy ΔG = ΔH − TΔS</h2>
+<p>For a process at constant T and P, the maximum useful work is −ΔG:</p>
+<ul>
+<li>ΔG &lt; 0: forward direction spontaneous (favoured).</li>
+<li>ΔG &gt; 0: reverse direction favoured.</li>
+<li>ΔG = 0: equilibrium.</li>
+<li>Crossover temperature: T* = ΔH/ΔS.</li>
+<li>Equilibrium constant: ln K = −ΔG/(RT).</li>
+</ul>
+<p><strong>Trap:</strong> ΔG &lt; 0 means thermodynamically favoured, not fast. Don&#39;t mix kJ and J.</p>
+<hr>
+<h2>12.13 Entropy budget ΔS_total = ΔS_life + Q_out/T_env ≥ 0</h2>
+<p>A living cell maintains order (ΔS_life &lt; 0) by exporting heat Q_out to surroundings at T_env:</p>
+<pre><code>ΔS_total = ΔS_life + Q_out/T_env ≥ 0
+</code></pre>
+<p>Minimum heat for given ordering: Q_out,min = −T_env·ΔS_life (set ΔS_total = 0).</p>
+<p><strong>Trap:</strong> use T_env (surroundings), not cell temperature. At steady state dS_cell = 0.</p>
+<hr>
+<h2>12.14 Allometric scaling Y = Y₀Mᵇ</h2>
+<p>Power law: quantity Y scales with body mass M with exponent b:</p>
+<pre><code>Y₂/Y₁ = (M₂/M₁)ᵇ   (Y₀ cancels in ratio form)
+b = 0.75 for metabolic rate / flow rates (quarter-power law)
+b = 1.0 for volumes (isometric)
+Mass-specific: Y/M ∝ M^(b−1)
+</code></pre>
+<p><strong>Trap:</strong> don&#39;t use 0.75 for volumes; compare like with like (total vs per-kg).</p>
+<hr>
+<h2>12.15 Stress scaling σ ∝ l</h2>
+<p>Weight F = mg ∝ l³ (mass ∝ volume ∝ l³). Load-bearing area A ∝ l². Stress:</p>
+<pre><code>σ = F/A ∝ l³/l² = l
+</code></pre>
+<p>Doubling size doubles stress. Max size: l_max = k·σ_max/(ρg) when A = k·l².</p>
+<p><strong>Trap:</strong> mass ∝ l³ not l²; stress ∝ l is what limits size.</p>
+<hr>
+<h1>13. Topic Cross-Reference Matrix</h1>
+<p>How the 10 topics connect — useful when a question draws on more than one topic.</p>
+<table>
+<thead>
+<tr>
+<th>From \ To</th>
+<th>diffusion</th>
+<th>osmosis</th>
+<th>capillarity</th>
+<th>electrostatics</th>
+<th>energy</th>
+<th>water</th>
+<th>origin-of-life</th>
+<th>what-is-life</th>
+<th>constraints</th>
+<th>course</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>diffusion</td>
+<td>—</td>
+<td>both use SI units;</td>
+<td>Poiseuille vs diffusion for transport</td>
+<td>—</td>
+<td>ATP cost of pumping</td>
+<td>solvent medium</td>
+<td>—</td>
+<td>entropy of mixing</td>
+<td>t ∝ x² limits cell size</td>
+<td>—</td>
+</tr>
+<tr>
+<td>osmosis</td>
+<td>—</td>
+<td>—</td>
+<td>both fluid phenomena</td>
+<td>membrane potential vs osmotic pressure</td>
+<td>ATP for ion pumps</td>
+<td>solvent</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>capillarity</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>pumping power</td>
+<td>γ, η</td>
+<td>—</td>
+<td>—</td>
+<td>pipe scaling</td>
+<td>—</td>
+</tr>
+<tr>
+<td>electrostatics</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>capacitor ↔ ATP energy</td>
+<td>dielectric</td>
+<td>—</td>
+<td>ΔG of charging</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>energy</td>
+<td>pumping cost</td>
+<td>pumping cost</td>
+<td>pumping power</td>
+<td>stored energy</td>
+<td>—</td>
+<td>—</td>
+<td>metabolic origin</td>
+<td>entropy budget</td>
+<td>allometric metabolism</td>
+<td>—</td>
+</tr>
+<tr>
+<td>water</td>
+<td>solvent</td>
+<td>solvent</td>
+<td>γ, ρ</td>
+<td>dielectric</td>
+<td>—</td>
+<td>—</td>
+<td>solvent for life</td>
+<td>conditions for life</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>origin-of-life</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>metabolism origin</td>
+<td>solvent</td>
+<td>—</td>
+<td>RNA world</td>
+<td>size limits</td>
+<td>—</td>
+</tr>
+<tr>
+<td>what-is-life</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>ΔG definition</td>
+<td>conditions</td>
+<td>chicken-and-egg</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>constraints</td>
+<td>t ∝ x²</td>
+<td>—</td>
+<td>pipe flow</td>
+<td>cell geometry</td>
+<td>metabolic scaling</td>
+<td>—</td>
+<td>geological force</td>
+<td>steady state</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>course</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h3>Key cross-topic links used in exam questions</h3>
+<ol>
+<li><strong>Diffusion vs Poiseuille:</strong> diffusion t ∝ x² limits cell size; Poiseuille flow needed for cm-scale transport (physical-constraints-1).</li>
+<li><strong>Capacitor ↔ ATP:</strong> stored electrical energy E = ½CV² converted to ATP count via ΔG_ATP (electrostatics-1, energy-and-dissipation-1).</li>
+<li><strong>Entropy budget + Gibbs:</strong> ΔS_total ≥ 0 and ΔG = ΔH − TΔS both constrain what a cell can do (what-is-life-2..4, energy-and-dissipation-2..6).</li>
+<li><strong>Jurin + Poiseuille:</strong> both fluid transport, different regimes (capillarity vs pressure-driven) (capillarity-and-flow-1..4).</li>
+<li><strong>Allometric + stress:</strong> b = 0.75 for metabolic rate; σ ∝ l for size limit (physical-constraints-2, -3).</li>
+</ol>
+<hr>
+<h1>14. EX1 Exercise Sheet Deep Dive (13 Arrow-Marked Items + 4 Discussion Parts)</h1>
+<p>EX1 is the most reliable predictor of the actual exam. Every arrow-marked item sits in the high-priority quantitative core or in ATP/energy conversion; every discussion part does too.</p>
+<h2>14.1 Structure</h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Count</th>
+<th>Content</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Arrow-marked quiz items</td>
+<td>13</td>
+<td>Quantitative + ATP/energy conversion</td>
+<td>high</td>
+</tr>
+<tr>
+<td>Discussion parts</td>
+<td>4</td>
+<td>Conceptual, tied to quantitative core</td>
+<td>high</td>
+</tr>
+</tbody></table>
+<h2>14.2 Arrow-marked items by topic</h2>
+<table>
+<thead>
+<tr>
+<th>Item(s)</th>
+<th>Topic</th>
+<th>Formula</th>
+<th>Calculator</th>
+<th>Trap</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>EX1-1</td>
+<td>Diffusion Q1</td>
+<td>t = x²/(2D)</td>
+<td>bio1-diffusion-time</td>
+<td>factor 2</td>
+</tr>
+<tr>
+<td>EX1-2</td>
+<td>Diffusion Q1</td>
+<td>t = x²/(2D)</td>
+<td>bio1-diffusion-time</td>
+<td>3D vs 1D</td>
+</tr>
+<tr>
+<td>EX1-3</td>
+<td>Osmotic pressure Q2</td>
+<td>Π = icRT</td>
+<td>bio1-osmotic-pressure</td>
+<td>i factor, °C→K</td>
+</tr>
+<tr>
+<td>EX1-4</td>
+<td>Osmotic pressure Q2</td>
+<td>Π = icRT</td>
+<td>bio1-osmotic-pressure</td>
+<td>mol/m³</td>
+</tr>
+<tr>
+<td>EX1-5</td>
+<td>Poiseuille Q3</td>
+<td>Q = πΔp·d⁴/(128ηl)</td>
+<td>bio1-poiseuille-flow</td>
+<td>diameter d⁴</td>
+</tr>
+<tr>
+<td>EX1-6</td>
+<td>Poiseuille Q3</td>
+<td>Q = πΔp·d⁴/(128ηl)</td>
+<td>bio1-poiseuille-flow</td>
+<td>laminar check</td>
+</tr>
+<tr>
+<td>EX1-7</td>
+<td>Jurin Q4</td>
+<td>h = 2γcosθ/(ρgr₀)</td>
+<td>bio1-capillary-rise</td>
+<td>radius not diameter</td>
+</tr>
+<tr>
+<td>EX1-8</td>
+<td>Jurin Q4</td>
+<td>h = 2γcosθ/(ρgr₀)</td>
+<td>bio1-capillary-rise</td>
+<td>cos θ sign</td>
+</tr>
+<tr>
+<td>EX1-9</td>
+<td>Capacitor Q5</td>
+<td>C = ε₀εᵣA/d</td>
+<td>bio1-membrane-capacitor</td>
+<td>sphere area</td>
+</tr>
+<tr>
+<td>EX1-10</td>
+<td>Capacitor Q5</td>
+<td>E = ½QV</td>
+<td>bio1-capacitor-energy</td>
+<td>factor ½</td>
+</tr>
+<tr>
+<td>EX1-11</td>
+<td>Excess charge Q5</td>
+<td>N = Q/e</td>
+<td>bio1-excess-membrane-charge</td>
+<td>integer count</td>
+</tr>
+<tr>
+<td>EX1-12</td>
+<td>ATP budget C5/C6</td>
+<td>N_ATP = E·N_A/ΔG_ATP</td>
+<td>bio1-atp-budget</td>
+<td>ΔG_ATP value</td>
+</tr>
+<tr>
+<td>EX1-13</td>
+<td>Entropy budget C11</td>
+<td>ΔS_total = ΔS_life + Q_out/T_env</td>
+<td>bio1-free-energy-budget</td>
+<td>T_env not cell T</td>
+</tr>
+</tbody></table>
+<h2>14.3 Discussion parts</h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Topic</th>
+<th>Nature</th>
+<th>Key concept</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>EX1-D1</td>
+<td>ATP/energy conversion</td>
+<td>Explanation</td>
+<td>Stoichiometric conversion, energy stores</td>
+</tr>
+<tr>
+<td>EX1-D2</td>
+<td>Entropy production</td>
+<td>Explanation</td>
+<td>Steady state vs equilibrium, second law</td>
+</tr>
+<tr>
+<td>EX1-D3</td>
+<td>Membrane capacitor</td>
+<td>Explanation</td>
+<td>Stored energy, excess charge rarity</td>
+</tr>
+<tr>
+<td>EX1-D4</td>
+<td>Diffusion limits</td>
+<td>Explanation</td>
+<td>Why cells stay small, t ∝ x²</td>
+</tr>
+</tbody></table>
+<h2>14.4 How to use EX1 for prep</h2>
+<ol>
+<li><strong>Work every arrow-marked item</strong> — these map directly to Q1–Q5 and C5/C6/C11.</li>
+<li><strong>Write out each discussion part in one paragraph</strong> — these test conceptual understanding.</li>
+<li><strong>Time yourself</strong> — 2-hour paper, 17 entries, ~7 minutes per entry.</li>
+<li><strong>Check traps</strong> — every EX1 item has at least one trap (factor 2, radius/diameter, i factor, °C→K, T_env).</li>
+</ol>
+<hr>
+<h1>15. Extended Trap Analysis with Example Wrong Answers</h1>
+<table>
+<thead>
+<tr>
+<th>Trap</th>
+<th>Correct</th>
+<th>Common wrong answer</th>
+<th>Error factor</th>
+<th>Where it appears</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Factor 2 in diffusion</td>
+<td>t = x²/(2D)</td>
+<td>t = x²/D</td>
+<td>2× too short</td>
+<td>Q1, diffusion-1..6</td>
+</tr>
+<tr>
+<td>Radius vs diameter (Jurin)</td>
+<td>h ∝ 1/r₀</td>
+<td>h ∝ 1/d</td>
+<td>2× wrong</td>
+<td>Q4, water-2</td>
+</tr>
+<tr>
+<td>Radius vs diameter (Poiseuille)</td>
+<td>Q ∝ d⁴</td>
+<td>Q ∝ r⁴</td>
+<td>16× wrong</td>
+<td>Q3</td>
+</tr>
+<tr>
+<td>Factor 2 in energy</td>
+<td>E = ½QV</td>
+<td>E = QV</td>
+<td>2× too high</td>
+<td>Q5, capacitor</td>
+</tr>
+<tr>
+<td>van &#39;t Hoff i</td>
+<td>i = 2 (NaCl), 1 (glucose)</td>
+<td>i = 1 (NaCl)</td>
+<td>2× wrong</td>
+<td>Q2, osmosis</td>
+</tr>
+<tr>
+<td>mM → mol/m³</td>
+<td>1 mM = 1 mol/m³</td>
+<td>1 mM = 10⁻³ mol/m³</td>
+<td>1000× wrong</td>
+<td>osmosis, electrostatics</td>
+</tr>
+<tr>
+<td>°C → K</td>
+<td>T = °C + 273.15</td>
+<td>T = °C</td>
+<td>large error</td>
+<td>osmosis, entropy</td>
+</tr>
+<tr>
+<td>T_env vs cell T</td>
+<td>use surroundings</td>
+<td>use cell temp</td>
+<td>wrong Q_min</td>
+<td>entropy budget</td>
+</tr>
+<tr>
+<td>Sphere area</td>
+<td>A = 4πr² = πd²</td>
+<td>A = πr²</td>
+<td>4× too low</td>
+<td>electrostatics</td>
+</tr>
+<tr>
+<td>Mass vs area scaling</td>
+<td>mass ∝ l³, area ∝ l²</td>
+<td>mass ∝ l²</td>
+<td>wrong stress</td>
+<td>physical constraints</td>
+</tr>
+<tr>
+<td>Allometric b</td>
+<td>b = 0.75 (rates), 1.0 (volumes)</td>
+<td>b = 0.75 (volumes)</td>
+<td>wrong exponent</td>
+<td>allometric scaling</td>
+</tr>
+<tr>
+<td>Osmolarity vs tonicity</td>
+<td>tonicity = non-permeant</td>
+<td>osmolarity = tonicity</td>
+<td>wrong interpretation</td>
+<td>osmosis-2</td>
+</tr>
+<tr>
+<td>Equilibrium = death</td>
+<td>steady state has flux</td>
+<td>equilibrium = alive</td>
+<td>conceptual error</td>
+<td>C10</td>
+</tr>
+</tbody></table>
+<h3>Worked wrong-answer analysis</h3>
+<p><strong>Wrong:</strong> &quot;For a 10 µm diameter cell, the membrane area is π(10 µm)² = 3.14×10⁻¹⁰ m².&quot;<br><strong>Error:</strong> Used diameter as radius in A = πr². Correct: r = 5 µm, A = 4π(5×10⁻⁶)² = 3.14×10⁻¹⁰ m². Same numerical result here only because 4πr² = πd² when r = d/2 — but the <em>reasoning</em> is wrong and will fail when radius ≠ d/2 is given.</p>
+<p><strong>Wrong:</strong> &quot;Poiseuille flow through a 30 µm radius capillary: Q = πΔp·r⁴/(128ηl).&quot;<br><strong>Error:</strong> Used radius where diameter is needed. Correct: Q = πΔp·d⁴/(128ηl) with d = 2r. If you plug r = 30 µm as d, you get Q 16× too small (or 16× too large if you plug d as r).</p>
+<p><strong>Wrong:</strong> &quot;Osmotic pressure of 154 mM NaCl: Π = cRT = 154 × 8.314 × 310.&quot;<br><strong>Error:</strong> Forgot i = 2 and used mol/L implicitly. Correct: c = 154 mol/m³ formula units, particles = 308 mol/m³, Π = 308 × 8.314 × 310 = 7.9×10⁵ Pa.</p>
+<hr>
+<h1>16. Order-of-Magnitude Estimation Drills (EX1 Style)</h1>
+<p>All EX1 items are order-of-magnitude: round to 1 significant figure, state the dominant assumption.</p>
+<h2>Drill 1 — Diffusion across a cell</h2>
+<p><strong>Estimate:</strong> time for a small molecule (D ≈ 10⁻⁹ m²/s) to diffuse across a 10 µm cell.</p>
+<pre><code>t ≈ x²/(2D) = (10×10⁻⁶)² / (2 × 10⁻⁹) = 10⁻¹⁰ / (2×10⁻⁹) = 0.05 s ≈ 0.1 s (1 sig fig)
+</code></pre>
+<p><strong>Assumption:</strong> unbounded uniform medium, no convection, 1D crossing.</p>
+<h2>Drill 2 — Osmotic pressure of cytoplasm</h2>
+<p><strong>Estimate:</strong> Π for cytoplasm at 300 mOsm, T = 310 K.</p>
+<pre><code>Π = icRT ≈ 300 mol/m³ × 8.314 × 310 ≈ 7.7×10⁵ Pa ≈ 8×10⁵ Pa ≈ 8 atm
+</code></pre>
+<p><strong>Assumption:</strong> ideal solution, i ≈ 1 for mixed solutes.</p>
+<h2>Drill 3 — Capillary rise in xylem</h2>
+<p><strong>Estimate:</strong> h for r₀ = 20 µm, water, clean glass.</p>
+<pre><code>h = 2γcosθ/(ρgr₀) = 2 × 0.073 × 1 / (1000 × 9.81 × 2×10⁻⁵) = 0.146 / 0.1962 ≈ 0.74 m ≈ 0.7 m
+</code></pre>
+<p><strong>Assumption:</strong> clean glass (cos θ = 1), narrow tube valid.</p>
+<h2>Drill 4 — Excess charge on a neuron</h2>
+<p><strong>Estimate:</strong> N_excess for r = 10 µm, V = 70 mV, εᵣ = 5, d_m = 5 nm.</p>
+<pre><code>A = 4πr² = 4π × 10⁻¹⁰ ≈ 1.3×10⁻⁹ m²
+C = ε₀εᵣA/d_m = 8.85×10⁻¹² × 5 × 1.3×10⁻⁹ / 5×10⁻⁹ ≈ 1.2×10⁻¹¹ F
+Q = CV ≈ 1.2×10⁻¹¹ × 0.07 ≈ 8×10⁻¹³ C
+N_excess = Q/e ≈ 8×10⁻¹³ / 1.6×10⁻¹⁹ ≈ 5×10⁶ ≈ 5 million
+</code></pre>
+<p><strong>Assumption:</strong> spherical cell, parallel-plate membrane model.</p>
+<h2>Drill 5 — Metabolic rate of a 70 kg human</h2>
+<p><strong>Estimate:</strong> Y from shrew reference (M₁ = 0.005 kg, Y₁ = 0.10 W, b = 0.75).</p>
+<pre><code>Y = 0.10 × (70/0.005)^0.75 = 0.10 × (14000)^0.75
+   = 0.10 × e^(0.75 × 9.55) = 0.10 × e^7.16 ≈ 0.10 × 1280 ≈ 130 W ≈ 100 W (1 sig fig)
+</code></pre>
+<p><strong>Assumption:</strong> same allometric group as shrew/elephant; b = 0.75.</p>
+<p><strong>Rules for EX1 order-of-magnitude:</strong></p>
+<ol>
+<li>Round to 1 significant figure.</li>
+<li>State the dominant assumption (e.g., &quot;unbounded medium,&quot; &quot;ideal solution,&quot; &quot;laminar flow&quot;).</li>
+<li>Identify the controlling formula and its key trap.</li>
+<li>Don&#39;t carry more than 2–3 significant figures through intermediate steps.</li>
+</ol>
+<hr>
+<h1>17. Final Review &amp; Self-Test</h1>
+<h2>17.1 Ten-question self-test (mix of calculation and conceptual)</h2>
+<ol>
+<li><p><strong>Diffusion:</strong> D = 10⁻⁹ m²/s, x = 50 µm. t = ?<br><em>Answer:</em> t = (50×10⁻⁶)²/(2×10⁻⁹) = 1.25 s ≈ 1 s.</p>
+</li>
+<li><p><strong>Osmotic pressure:</strong> 0.9 % NaCl (154 mol/m³ formula units), T = 310 K, i = 2. Π = ?<br><em>Answer:</em> Π = 2 × 154 × 8.314 × 310 = 7.9×10⁵ Pa ≈ 8×10⁵ Pa.</p>
+</li>
+<li><p><strong>Poiseuille:</strong> d = 20 µm, l = 1 mm, Δp = 200 Pa, η = 3.5×10⁻³ Pa·s. Q = ?<br><em>Answer:</em> Q = π × 200 × (20×10⁻⁶)⁴ / (128 × 3.5×10⁻³ × 10⁻³) ≈ 1.1×10⁻¹³ m³/s.</p>
+</li>
+<li><p><strong>Jurin:</strong> r₀ = 0.25 mm, water, θ = 0°. h = ?<br><em>Answer:</em> h = 2 × 0.073 / (1000 × 9.81 × 2.5×10⁻⁴) ≈ 6.0×10⁻² m = 6.0 cm.</p>
+</li>
+<li><p><strong>Capacitor:</strong> r = 5 µm cell, d_m = 5 nm, εᵣ = 5, V = 70 mV. C = ?<br><em>Answer:</em> C = 8.85×10⁻¹² × 5 × 4π(5×10⁻⁶)² / 5×10⁻⁹ ≈ 2.8×10⁻¹² F = 2.8 pF.</p>
+</li>
+<li><p><strong>Entropy budget:</strong> ΔS_life = −200 J/mol/K, T_env = 300 K. Q_out,min = ?<br><em>Answer:</em> Q_out,min = −300 × (−200) = 60,000 J/mol = 60 kJ/mol.</p>
+</li>
+<li><p><strong>Allometric:</strong> b = 0.75, M₂/M₁ = 1000. Y₂/Y₁ = ?<br><em>Answer:</em> Y₂/Y₁ = 1000^0.75 = 177.8 ≈ 180.</p>
+</li>
+<li><p><strong>Stress scaling:</strong> l doubles. σ changes by factor ?<br><em>Answer:</em> σ ∝ l → factor 2.</p>
+</li>
+<li><p><strong>Gibbs:</strong> ΔH = −50 kJ/mol, ΔS = −0.15 kJ/(mol·K), T = 300 K. ΔG = ?<br><em>Answer:</em> ΔG = −50 − 300×(−0.15) = −50 + 45 = −5 kJ/mol (forward favoured).</p>
+</li>
+<li><p><strong>van &#39;t Hoff:</strong> 100 mM glucose vs 100 mM NaCl at same T. Π ratio?<br><em>Answer:</em> glucose i = 1, NaCl i = 2 → Π_NaCl/Π_glucose = 2.</p>
+</li>
+</ol>
+<h2>17.2 Conceptual recall (C10, C12 — highest risk)</h2>
+<ul>
+<li><strong>C10 dissipative structures:</strong> Self-organising pattern maintained by continuous energy/matter flow; far from equilibrium; equilibrium = death. Memorise: &quot;Life is a dissipative structure maintained by energy flow.&quot;</li>
+<li><strong>C12 Turing patterns:</strong> Activator (slow-diffusing) + inhibitor (fast-diffusing, D_I &gt; D_A); local activation, lateral inhibition; fluctuations amplified into spots/stripes/coat patterns. Memorise: &quot;Activator-inhibitor with D_I &gt; D_A produces reaction-diffusion patterns.&quot;</li>
+</ul>
+<h2>17.3 Exam-day time budget (2 hours, 17 entries)</h2>
+<table>
+<thead>
+<tr>
+<th>Entry type</th>
+<th>Count</th>
+<th>Suggested time</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Quantitative Q1–Q5</td>
+<td>5</td>
+<td>10 min each</td>
+<td>50 min</td>
+</tr>
+<tr>
+<td>Conceptual C1–C12</td>
+<td>12</td>
+<td>6 min each</td>
+<td>72 min</td>
+</tr>
+<tr>
+<td>Review / buffer</td>
+<td>—</td>
+<td>—</td>
+<td>18 min</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>17</strong></td>
+<td></td>
+<td><strong>140 min</strong></td>
+</tr>
+</tbody></table>
+<p><strong>Strategy:</strong> Do Q1–Q5 first (most points, most calculable), then C5/C6/C11/C12 (high priority), then the rest. Flag any conceptual recall (C10, C12) and answer from memory.</p>
+<h2>17.4 Final checklist before submitting</h2>
+<ul>
+<li><input disabled="" type="checkbox"> All calculator IDs match actual source files (verified against src/bio1/).</li>
+<li><input disabled="" type="checkbox"> All formula IDs match <code>content.json</code> and <code>topics.json</code>.</li>
+<li><input disabled="" type="checkbox"> All practice question IDs match <code>src/bio1/parts/*.json</code>.</li>
+<li><input disabled="" type="checkbox"> No source files under <code>src/</code> were modified.</li>
+<li><input disabled="" type="checkbox"> Trap checks applied: factor 2, radius/diameter, i factor, °C→K, T_env, sphere area.</li>
+<li><input disabled="" type="checkbox"> Order-of-magnitude answers rounded to 1 significant figure with assumption stated.</li>
+<li><input disabled="" type="checkbox"> C10 and C12 memorised (pure recall, never practised).</li>
+<li><input disabled="" type="checkbox"> EX1 arrow-marked items all worked.</li>
+</ul>
+<hr>
+<h1>10. Source Manifest</h1>
+<p>The following source files were read (none were modified):</p>
+<ol>
+<li><code>src/bio1/module.json</code> — module metadata, title, subtitle, priorities, sources</li>
+<li><code>src/bio1/topics.json</code> — 10 topics with formula/calculator/example/sim/exam mappings and priorities</li>
+<li><code>src/bio1/content.json</code> — 2 formulas (capacitor, diffusion-time) and 1 example (capacitor)</li>
+<li><code>src/bio1/calculators.js</code> — calculator registrations (bio1-diffusion-time, bio1-membrane-capacitor, bio1-osmotic-pressure)</li>
+<li><code>src/bio1/calculators/01-capillary-rise.js</code> — bio1-capillary-rise</li>
+<li><code>src/bio1/calculators/02-poiseuille-flow.js</code> — bio1-poiseuille-flow</li>
+<li><code>src/bio1/calculators/03-atp-budget.js</code> — bio1-atp-budget</li>
+<li><code>src/bio1/calculators/04-free-energy-budget.js</code> — bio1-free-energy-budget</li>
+<li><code>src/bio1/calculators/05-stokes-einstein.js</code> — bio1-stokes-einstein</li>
+<li><code>src/bio1/calculators/06-swim-vs-wait.js</code> — bio1-swim-vs-wait</li>
+<li><code>src/bio1/calculators/07-excess-membrane-charge.js</code> — bio1-excess-membrane-charge</li>
+<li><code>src/bio1/calculators/08-capacitor-energy.js</code> — bio1-capacitor-energy</li>
+<li><code>src/bio1/calculators/09-allometric-law.js</code> — bio1-allometric-law</li>
+<li><code>src/bio1/calculators/10-carbon-isotope-ratio.js</code> — bio1-carbon-isotope-ratio</li>
+<li><code>src/bio1/calculators/11-ficks-law.js</code> — bio1-ficks-law</li>
+<li><code>src/bio1/calculators/12-turgor-pressure.js</code> — bio1-turgor-pressure</li>
+<li><code>src/bio1/calculators/13-atp-storage.js</code> — bio1-atp-storage</li>
+<li><code>src/bio1/calculators/14-atp-vs-electrical.js</code> — bio1-atp-vs-electrical</li>
+<li><code>src/bio1/calculators/14-ecoli-ribosomes.js</code> — bio1-ecoli-ribosomes</li>
+<li><code>src/bio1/calculators/15-fat-cell-energy-density.js</code> — bio1-fat-cell-energy-density</li>
+<li><code>src/bio1/calculators/16-reynolds-number.js</code> — bio1-reynolds-number</li>
+<li><code>src/bio1/calculators/17-trna-discrimination.js</code> — bio1-trna-discrimination</li>
+<li><code>src/bio1/sims.js</code> — bio1-diffusion-vs-swimming, bio1-surface-to-volume</li>
+<li><code>src/bio1/parts/exam.json</code> — exam structure, question types, traps, focus areas</li>
+<li><code>src/bio1/parts/practice-diffusion.json</code> — bio1-q-diffusion-neurotransmitter, bio1-q-diffusion-1..6</li>
+<li><code>src/bio1/parts/practice-osmosis.json</code> — bio1-q-osmosis-1..4</li>
+<li><code>src/bio1/parts/practice-electrostatics.json</code> — bio1-q-electrostatics-1..4</li>
+<li><code>src/bio1/parts/practice-water.json</code> — bio1-q-water-1..4</li>
+<li><code>src/bio1/parts/practice-origin-of-life.json</code> — bio1-q-origin-of-life-1..4</li>
+<li><code>src/bio1/parts/practice-energy-and-dissipation.json</code> — bio1-q-energy-and-dissipation-1..6</li>
+<li><code>src/bio1/parts/practice-capillarity-and-flow.json</code> — bio1-q-capillarity-and-flow-1..4</li>
+<li><code>src/bio1/parts/practice-physical-constraints-and-biomimicry.json</code> — bio1-q-physical-constraints-and-biomimicry-1..4</li>
+<li><code>src/bio1/parts/practice-what-is-life.json</code> — bio1-q-what-is-life-1..4</li>
+<li><code>src/bio1/parts/practice-bioengineering-course.json</code> — bio1-q-bioengineering-course-1..4</li>
+<li><code>src/bio1/parts/practice-00-pre-existing.json</code> — bio1-q-diffusion-neurotransmitter</li>
+<li><code>docs/exam-workflows/bio1-workflows.md</code> (existing baseline, read but not modified as a source)</li>
+</ol>
+<hr>
+<h1>18. Calculator-by-Calculator Detailed Reference</h1>
+<p>One subsection per calculator (21 total), listing inputs, outputs, governing equations, primary practice questions, and the trap to watch for.</p>
+<h2>18.1 <code>bio1-diffusion-time</code></h2>
+<p><strong>Topic:</strong> diffusion<br><strong>Formula:</strong> <code>bio1-diffusion-time</code> — <code>t ≈ x²/(2D)</code> (3D: <code>t ≈ r²/(6D)</code>)<br><strong>Inputs:</strong> x (distance, m), D (diffusion coefficient, m²/s)<br><strong>Outputs:</strong> t (time, s); rearranged: D = x²/(2t), x = √(2Dt)<br><strong>Primary questions:</strong> Q1, bio1-q-diffusion-neurotransmitter, bio1-q-diffusion-1, -3, bio1-q-physical-constraints-1<br><strong>Trap:</strong> factor 2 must not be dropped; 3D uses 6D; x in m, D in m²/s.</p>
+<h2>18.2 <code>bio1-stokes-einstein</code></h2>
+<p><strong>Topic:</strong> diffusion<br><strong>Formula:</strong> <code>bio1-f-diffusion-stokes-einstein</code> — <code>D = k_BT/(6πηr)</code><br><strong>Inputs:</strong> T (K), η (Pa·s), r (m)<br><strong>Outputs:</strong> D (m²/s); rearranged: r = k_BT/(6πηD)<br><strong>Primary questions:</strong> bio1-q-diffusion-3 (D sub-step)<br><strong>Trap:</strong> r is radius not diameter; T in K; η in Pa·s.</p>
+<h2>18.3 <code>bio1-ficks-law</code></h2>
+<p><strong>Topic:</strong> diffusion<br><strong>Formula:</strong> <code>bio1-f-diffusion-fick-law</code> — <code>j = −D·∂c/∂x</code>, <code>j = D(c₁−c₂)/d</code><br><strong>Inputs:</strong> D, concentration gradient, area<br><strong>Outputs:</strong> flux j (mol/(m²·s)), total rate J = j·A (mol/s), molecules/s = J·N_A<br><strong>Primary questions:</strong> bio1-q-diffusion-1 (flux sub-step)<br><strong>Trap:</strong> minus sign (flux down gradient); j is per-area, J is total; convert SI units.</p>
+<h2>18.4 <code>bio1-swim-vs-wait</code></h2>
+<p><strong>Topic:</strong> diffusion<br><strong>Formula:</strong> <code>bio1-f-diffusion-swim-vs-wait</code> — <code>t* = 2D/v²</code>, <code>x* = 2D/v</code><br><strong>Inputs:</strong> D (m²/s), v (swimming speed, m/s)<br><strong>Outputs:</strong> crossover time t* (s), crossover distance x* (m)<br><strong>Primary questions:</strong> bio1-q-diffusion-4 (crossover sub-step)<br><strong>Trap:</strong> unit consistency (D and v in same length unit); swimming wins beyond x*.</p>
+<h2>18.5 <code>bio1-osmotic-pressure</code></h2>
+<p><strong>Topic:</strong> osmosis<br><strong>Formula:</strong> <code>bio1-f-osmosis-ideal</code> — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Π</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">i</span><span class="mord mathnormal">c</span><span class="mord mathnormal" style="margin-right:0.13889em;">RT</span></span></span></span></span><br><strong>Inputs:</strong> i (van &#39;t Hoff factor), c (mol/m³), T (K)<br><strong>Outputs:</strong> Π (Pa); rearranged: c = Π/(iRT), T = Π/(icR)<br><strong>Primary questions:</strong> Q2, bio1-q-osmosis-1<br><strong>Trap:</strong> i = 2 for NaCl, 1 for glucose; c in mol/m³ not mol/L; T in K not °C.</p>
+<h2>18.6 <code>bio1-turgor-pressure</code></h2>
+<p><strong>Topic:</strong> osmosis (exam C9)<br><strong>Formula:</strong> <code>bio1-f-osmosis-ideal</code> variant — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord">Π</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">u</span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mord mathnormal" style="margin-right:0.02778em;">or</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">i</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">o</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">u</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mord mathnormal" style="margin-right:0.13889em;">RT</span></span></span></span></span><br><strong>Inputs:</strong> i, c_in, c_out, T<br><strong>Outputs:</strong> turgor pressure (Pa)<br><strong>Primary questions:</strong> C9 (named on slides, no practice question uses it)<br><strong>Trap:</strong> c counts particles, not formula units; difference (c_in − c_out), not sum.</p>
+<h2>18.7 <code>bio1-capillary-rise</code></h2>
+<p><strong>Topic:</strong> water / capillarity-and-flow<br><strong>Formula:</strong> <code>bio1-f-capillarity-and-flow-jurin</code> — <code>h = 2γcosθ/(ρgr₀)</code><br><strong>Inputs:</strong> γ (N/m), θ, ρ (kg/m³), g (m/s²), r₀ (radius, m)<br><strong>Outputs:</strong> h (m); rearranged: r₀ = 2γcosθ/(ρgh), d = 4γcosθ/(ρgh)<br><strong>Primary questions:</strong> Q4, bio1-q-water-2, bio1-q-capillarity-and-flow-1<br><strong>Trap:</strong> r₀ is <strong>radius</strong> not diameter; cos θ sign (hydrophobic → depression); capillary length check.</p>
+<h2>18.8 <code>bio1-poiseuille-flow</code></h2>
+<p><strong>Topic:</strong> capillarity-and-flow<br><strong>Formula:</strong> <code>bio1-f-capillarity-and-flow-poiseuille</code> — <code>Q = πΔp·d⁴/(128ηl)</code><br><strong>Inputs:</strong> Δp (Pa), d (diameter, m), l (m), η (Pa·s)<br><strong>Outputs:</strong> Q (m³/s); v = Q/A = Δp·d²/(32ηl)<br><strong>Primary questions:</strong> Q3, bio1-q-capillarity-and-flow-2, -4<br><strong>Trap:</strong> d is <strong>diameter</strong> to the fourth power; halving d → Q/16; laminar check Re ≪ 10.</p>
+<h2>18.9 <code>bio1-reynolds-number</code></h2>
+<p><strong>Topic:</strong> capillarity-and-flow<br><strong>Formula:</strong> <code>bio1-f-capillarity-and-flow-reynolds</code> — <code>Re = ρuL/η</code><br><strong>Inputs:</strong> ρ, u, L (characteristic length, m), η<br><strong>Outputs:</strong> Re (dimensionless)<br><strong>Primary questions:</strong> Q3 laminar check, bio1-q-capillarity-and-flow-2, -3, -4<br><strong>Trap:</strong> Re ≪ 10 laminar, Re ≈ 3000 turbulent; use diameter not radius for pipe flow (2× error).</p>
+<h2>18.10 <code>bio1-membrane-capacitor</code></h2>
+<p><strong>Topic:</strong> electrostatics<br><strong>Formula:</strong> <code>bio1-capacitor</code> — <code>C = ε₀εᵣA/d</code><br><strong>Inputs:</strong> ε₀, εᵣ, A (m²), d_membrane (m)<br><strong>Outputs:</strong> C (F); Q = CV; N = Q/e; E = ½QV<br><strong>Primary questions:</strong> Q5, bio1-q-electrostatics-1, -2<br><strong>Trap:</strong> sphere A = 4πr² = πd² (not πr²); d_membrane is bilayer thickness (~5 nm), not cell size; εᵣ ≈ 5.</p>
+<h2>18.11 <code>bio1-excess-membrane-charge</code></h2>
+<p><strong>Topic:</strong> electrostatics<br><strong>Formula:</strong> <code>bio1-f-electrostatics-excess-charge</code> — <code>N_excess = Q/e = CV/e</code><br><strong>Inputs:</strong> C (F), V (V), e (1.60×10⁻¹⁹ C)<br><strong>Outputs:</strong> N_excess (integer count of excess charges)<br><strong>Primary questions:</strong> Q5, bio1-q-electrostatics-2<br><strong>Trap:</strong> integer count (round sensibly); rarity = N_ions/N_excess; inner surface negative.</p>
+<h2>18.12 <code>bio1-atp-budget</code></h2>
+<p><strong>Topic:</strong> electrostatics / energy-and-dissipation<br><strong>Formula:</strong> <code>bio1-f-electrostatics-atp-budget</code> — <code>n_ATP = E/ΔG_ATP</code>, <code>N_ATP = E·N_A/ΔG_ATP</code><br><strong>Inputs:</strong> E (J), ΔG_ATP (J/mol or kJ/mol)<br><strong>Outputs:</strong> ATP moles, ATP molecules, ATP/s from power<br><strong>Primary questions:</strong> Q5 ATP part, bio1-q-electrostatics-1, -2, energy-and-dissipation-1<br><strong>Trap:</strong> match units (kJ vs J); ΔG_ATP ≈ 30–50 kJ/mol; N_A conversion.</p>
+<h2>18.13 <code>bio1-capacitor-energy</code></h2>
+<p><strong>Topic:</strong> energy-and-dissipation<br><strong>Formula:</strong> <code>bio1-f-energy-and-dissipation-capacitor-energy</code> — <code>E = ½QV = Q²/(2C) = ½CV²</code><br><strong>Inputs:</strong> C (F), V (V), or Q (C)<br><strong>Outputs:</strong> E (J); per mole × N_A<br><strong>Primary questions:</strong> bio1-q-energy-and-dissipation-1<br><strong>Trap:</strong> factor ½ (never E = QV); ε₀εᵣ not ε₀ alone; nm/µm → m.</p>
+<h2>18.14 <code>bio1-free-energy-budget</code></h2>
+<p><strong>Topic:</strong> what-is-life / energy-and-dissipation<br><strong>Formula:</strong> <code>bio1-f-what-is-life-entropy-budget</code> — <code>ΔS_total = ΔS_life + Q_out/T_env ≥ 0</code>; <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal">G</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span></span><br><strong>Inputs:</strong> ΔS_life, Q_out, T_env; or ΔH, ΔS, T<br><strong>Outputs:</strong> ΔS_total, Q_out,min, ΔG, T*, ln K<br><strong>Primary questions:</strong> Q? none directly; what-is-life-2, -3, -4; energy-and-dissipation-2, -4, -5, -6<br><strong>Trap:</strong> T_env not cell temperature; ΔG &lt; 0 ≠ fast; kJ/J mixing.</p>
+<h2>18.15 <code>bio1-allometric-law</code></h2>
+<p><strong>Topic:</strong> physical-constraints-and-biomimicry<br><strong>Formula:</strong> <code>bio1-f-physical-constraints-and-biomimicry-allometric-law</code> — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9991em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">M</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">b</span></span></span></span></span></span></span></span></span></span></span></span></span>, ratio <code>Y₂/Y₁ = (M₂/M₁)ᵇ</code><br><strong>Inputs:</strong> Y₁, M₁, M₂, b<br><strong>Outputs:</strong> Y₂; mass-specific ratio<br><strong>Primary questions:</strong> Q? none directly; bio1-q-physical-constraints-and-biomimicry-2<br><strong>Trap:</strong> b = 0.75 (rates/flow), b = 1.0 (volumes); Y₀ cancels in ratio form.</p>
+<h2>18.16 <code>bio1-size-limit-scaling</code></h2>
+<p><strong>Topic:</strong> physical-constraints-and-biomimicry<br><strong>Formula:</strong> <code>bio1-f-physical-constraints-and-biomimicry-size-limit-scaling</code> — <code>σ = F/A ∝ l</code><br><strong>Inputs:</strong> ρ, g, l, k (A = k·l²), σ_max<br><strong>Outputs:</strong> σ, l_max = k·σ_max/(ρg)<br><strong>Primary questions:</strong> bio1-q-physical-constraints-and-biomimicry-3<br><strong>Trap:</strong> mass ∝ l³, area ∝ l², stress ∝ l; α = 3 makes stress size-independent.</p>
+<h2>18.17 <code>bio1-carbon-isotope-ratio</code></h2>
+<p><strong>Topic:</strong> origin-of-life<br><strong>Formula:</strong> <code>bio1-f-origin-of-life-carbon-isotope-ratio</code> — <code>R = f₁₃/f₁₂</code>, <code>δ¹³C = (R_sample/R_std − 1)×1000</code><br><strong>Inputs:</strong> atom fractions or R, R_std = 0.0112372 (VPDB)<br><strong>Outputs:</strong> R, f₁₃, f₁₂, δ¹³C (per mil)<br><strong>Primary questions:</strong> bio1-q-origin-of-life-2<br><strong>Trap:</strong> positive δ ≠ proof of life; atom % not mass %.</p>
+<h2>18.18 <code>bio1-atp-storage</code></h2>
+<p><strong>Topic:</strong> electrostatics<br><strong>Formula:</strong> <code>bio1-f-electrostatics-atp-budget</code> variant — <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal">c</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">V</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">A</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.13889em;">TP</span></span></span></span></span><br><strong>Inputs:</strong> c (ATP concentration), V_cell, ΔG_ATP<br><strong>Outputs:</strong> energy stored in cell&#39;s ATP pool<br><strong>Primary questions:</strong> electrostatics ATP storage comparison<br><strong>Trap:</strong> c in mol/m³; V_cell = (4/3)πr³ for sphere.</p>
+<h2>18.19 <code>bio1-atp-vs-electrical</code></h2>
+<p><strong>Topic:</strong> electrostatics<br><strong>Formula:</strong> ratio <code>E_ATP / E_charge</code><br><strong>Inputs:</strong> ATP pool energy, capacitor energy<br><strong>Outputs:</strong> dimensionless ratio<br><strong>Primary questions:</strong> electrostatics energy-store comparison<br><strong>Trap:</strong> compare like with like (same cell, same conditions).</p>
+<h2>18.20 <code>bio1-ecoli-ribosomes</code></h2>
+<p><strong>Topic:</strong> physical-constraints-and-biomimicry<br><strong>Formula:</strong> ribosome count to copy proteome<br><strong>Inputs:</strong> proteome size, ribosome rate, cell cycle time<br><strong>Outputs:</strong> ribosomes needed<br><strong>Primary questions:</strong> physical constraints (ribosome budget)<br><strong>Trap:</strong> ribosome throughput limits growth rate.</p>
+<h2>18.21 <code>bio1-fat-cell-energy-density</code></h2>
+<p><strong>Topic:</strong> physical-constraints-and-biomimicry<br><strong>Formula:</strong> energy density fat vs ATP<br><strong>Inputs:</strong> fat mass, ATP moles<br><strong>Outputs:</strong> energy comparison<br><strong>Primary questions:</strong> physical constraints (energy storage density)<br><strong>Trap:</strong> fat stores far more energy per mass than ATP.</p>
+<h2>18.22 <code>bio1-trna-discrimination</code></h2>
+<p><strong>Topic:</strong> energy-and-dissipation<br><strong>Formula:</strong> equilibrium discrimination error rate<br><strong>Inputs:</strong> energy difference, temperature<br><strong>Outputs:</strong> error probability<br><strong>Primary questions:</strong> energy-and-dissipation (tRNA discrimination)<br><strong>Trap:</strong> equilibrium discrimination limit set by ΔG and k_BT.</p>
+<hr>
+<h1>19. Sims Deep Dive</h1>
+<p>Two simulations exist under <code>src/bio1/sims.js</code>. Neither is directly examined, but both build intuition for high-priority topics.</p>
+<h2>19.1 <code>bio1-diffusion-vs-swimming</code></h2>
+<p><strong>Topic:</strong> diffusion<br><strong>Purpose:</strong> Visualise the swim-vs-wait crossover: at short distances diffusion wins; beyond x* = 2D/v, directed swimming is faster.<br><strong>Linked formula:</strong> <code>bio1-f-diffusion-swim-vs-wait</code><br><strong>Linked questions:</strong> bio1-q-diffusion-4<br><strong>Exam relevance:</strong> intuition only — the crossover is computed by hand calculator <code>bio1-swim-vs-wait</code>.</p>
+<h2>19.2 <code>bio1-surface-to-volume</code></h2>
+<p><strong>Topic:</strong> physical-constraints-and-biomimicry<br><strong>Purpose:</strong> Show why cells stay small: surface-area-to-volume ratio A/V = 3/r for a sphere falls as radius grows, so diffusion-limited exchange can&#39;t support large cells.<br><strong>Linked formula:</strong> <code>bio1-diffusion-time</code> (t ∝ x²)<br><strong>Linked questions:</strong> bio1-q-physical-constraints-and-biomimicry-1<br><strong>Exam relevance:</strong> explains the Q1/C8 argument that cells must be small and organs need pressure-driven flow.</p>
+<hr>
+<h1>20. Practice Question Index by Topic</h1>
+<p>Quick lookup: every practice question, its topic, type, difficulty, and whether a calculator can answer it.</p>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Question ID</th>
+<th>Type</th>
+<th>Difficulty</th>
+<th>Calculator</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>diffusion</td>
+<td>bio1-q-diffusion-neurotransmitter</td>
+<td>Calculation</td>
+<td>easy</td>
+<td>bio1-diffusion-time</td>
+</tr>
+<tr>
+<td>diffusion</td>
+<td>bio1-q-diffusion-1</td>
+<td>Calculation</td>
+<td>easy</td>
+<td>bio1-ficks-law + bio1-diffusion-time</td>
+</tr>
+<tr>
+<td>diffusion</td>
+<td>bio1-q-diffusion-2</td>
+<td>Explanation</td>
+<td>easy</td>
+<td>HAND CALCULATION</td>
+</tr>
+<tr>
+<td>diffusion</td>
+<td>bio1-q-diffusion-3</td>
+<td>Calculation</td>
+<td>medium</td>
+<td>bio1-stokes-einstein + bio1-diffusion-time</td>
+</tr>
+<tr>
+<td>diffusion</td>
+<td>bio1-q-diffusion-4</td>
+<td>Calculation</td>
+<td>medium</td>
+<td>bio1-swim-vs-wait + bio1-diffusion-time</td>
+</tr>
+<tr>
+<td>diffusion</td>
+<td>bio1-q-diffusion-5</td>
+<td>Explanation</td>
+<td>medium</td>
+<td>HAND CALCULATION (C12 recall)</td>
+</tr>
+<tr>
+<td>diffusion</td>
+<td>bio1-q-diffusion-6</td>
+<td>Derivation</td>
+<td>hard</td>
+<td>HAND CALCULATION (C12)</td>
+</tr>
+<tr>
+<td>osmosis</td>
+<td>bio1-q-osmosis-1</td>
+<td>Calculation</td>
+<td>easy</td>
+<td>bio1-osmotic-pressure</td>
+</tr>
+<tr>
+<td>osmosis</td>
+<td>bio1-q-osmosis-2</td>
+<td>Interpretation</td>
+<td>medium</td>
+<td>HAND CALCULATION</td>
+</tr>
+<tr>
+<td>osmosis</td>
+<td>bio1-q-osmosis-3</td>
+<td>Derivation</td>
+<td>hard</td>
+<td>HAND CALCULATION</td>
+</tr>
+<tr>
+<td>osmosis</td>
+<td>bio1-q-osmosis-4</td>
+<td>Interpretation</td>
+<td>medium</td>
+<td>HAND CALCULATION</td>
+</tr>
+<tr>
+<td>electrostatics</td>
+<td>bio1-q-electrostatics-1</td>
+<td>Calculation</td>
+<td>medium</td>
+<td>bio1-membrane-capacitor + bio1-atp-budget</td>
+</tr>
+<tr>
+<td>electrostatics</td>
+<td>bio1-q-electrostatics-2</td>
+<td>Calculation</td>
+<td>medium</td>
+<td>bio1-excess-membrane-charge + bio1-membrane-capacitor</td>
+</tr>
+<tr>
+<td>electrostatics</td>
+<td>bio1-q-electrostatics-3</td>
+<td>Derivation</td>
+<td>hard</td>
+<td>HAND CALCULATION</td>
+</tr>
+<tr>
+<td>electrostatics</td>
+<td>bio1-q-electrostatics-4</td>
+<td>Explanation</td>
+<td>medium</td>
+<td>HAND CALCULATION</td>
+</tr>
+<tr>
+<td>water</td>
+<td>bio1-q-water-1</td>
+<td>Explanation</td>
+<td>easy</td>
+<td>HAND CALCULATION</td>
+</tr>
+<tr>
+<td>water</td>
+<td>bio1-q-water-2</td>
+<td>Calculation</td>
+<td>medium</td>
+<td>bio1-capillary-rise</td>
+</tr>
+<tr>
+<td>water</td>
+<td>bio1-q-water-3</td>
+<td>Interpretation</td>
+<td>medium</td>
+<td>HAND CALCULATION</td>
+</tr>
+<tr>
+<td>water</td>
+<td>bio1-q-water-4</td>
+<td>Derivation</td>
+<td>hard</td>
+<td>HAND CALCULATION</td>
+</tr>
+<tr>
+<td>origin-of-life</td>
+<td>bio1-q-origin-of-life-1</td>
+<td>Explanation</td>
+<td>easy</td>
+<td>HAND CALCULATION</td>
+</tr>
+<tr>
+<td>origin-of-life</td>
+<td>bio1-q-origin-of-life-2</td>
+<td>Calculation</td>
+<td>medium</td>
+<td>bio1-carbon-isotope-ratio</td>
+</tr>
+<tr>
+<td>origin-of-life</td>
+<td>bio1-q-origin-of-life-3</td>
+<td>Explanation</td>
+<td>easy</td>
+<td>HAND CALCULATION</td>
+</tr>
+<tr>
+<td>origin-of-life</td>
+<td>bio1-q-origin-of-life-4</td>
+<td>Derivation</td>
+<td>hard</td>
+<td>HAND CALCULATION (logistic)</td>
+</tr>
+<tr>
+<td>energy-and-dissipation</td>
+<td>bio1-q-energy-and-dissipation-1</td>
+<td>Calculation</td>
+<td>medium</td>
+<td>bio1-capacitor-energy</td>
+</tr>
+<tr>
+<td>energy-and-dissipation</td>
+<td>bio1-q-energy-and-dissipation-2</td>
+<td>Interpretation</td>
+<td>medium</td>
+<td>HAND CALCULATION</td>
+</tr>
+<tr>
+<td>energy-and-dissipation</td>
+<td>bio1-q-energy-and-dissipation-3</td>
+<td>Explanation</td>
+<td>easy</td>
+<td>HAND CALCULATION</td>
+</tr>
+<tr>
+<td>energy-and-dissipation</td>
+<td>bio1-q-energy-and-dissipation-4</td>
+<td>Derivation</td>
+<td>hard</td>
+<td>HAND CALCULATION</td>
+</tr>
+<tr>
+<td>energy-and-dissipation</td>
+<td>bio1-q-energy-and-dissipation-5</td>
+<td>Explanation</td>
+<td>medium</td>
+<td>HAND CALCULATION (C10 recall)</td>
+</tr>
+<tr>
+<td>energy-and-dissipation</td>
+<td>bio1-q-energy-and-dissipation-6</td>
+<td>Explanation</td>
+<td>medium</td>
+<td>HAND CALCULATION</td>
+</tr>
+<tr>
+<td>capillarity-and-flow</td>
+<td>bio1-q-capillarity-and-flow-1</td>
+<td>Calculation</td>
+<td>easy</td>
+<td>bio1-capillary-rise</td>
+</tr>
+<tr>
+<td>capillarity-and-flow</td>
+<td>bio1-q-capillarity-and-flow-2</td>
+<td>Calculation</td>
+<td>medium</td>
+<td>bio1-poiseuille-flow + bio1-reynolds-number</td>
+</tr>
+<tr>
+<td>capillarity-and-flow</td>
+<td>bio1-q-capillarity-and-flow-3</td>
+<td>Interpretation</td>
+<td>medium</td>
+<td>bio1-reynolds-number</td>
+</tr>
+<tr>
+<td>capillarity-and-flow</td>
+<td>bio1-q-capillarity-and-flow-4</td>
+<td>Interpretation</td>
+<td>medium</td>
+<td>bio1-poiseuille-flow + bio1-reynolds-number</td>
+</tr>
+<tr>
+<td>physical-constraints</td>
+<td>bio1-q-physical-constraints-and-biomimicry-1</td>
+<td>Calculation</td>
+<td>easy</td>
+<td>HAND CALCULATION (cross-topic)</td>
+</tr>
+<tr>
+<td>physical-constraints</td>
+<td>bio1-q-physical-constraints-and-biomimicry-2</td>
+<td>Interpretation</td>
+<td>medium</td>
+<td>bio1-allometric-law</td>
+</tr>
+<tr>
+<td>physical-constraints</td>
+<td>bio1-q-physical-constraints-and-biomimicry-3</td>
+<td>Derivation</td>
+<td>hard</td>
+<td>bio1-size-limit-scaling</td>
+</tr>
+<tr>
+<td>physical-constraints</td>
+<td>bio1-q-physical-constraints-and-biomimicry-4</td>
+<td>Explanation</td>
+<td>medium</td>
+<td>HAND CALCULATION</td>
+</tr>
+<tr>
+<td>what-is-life</td>
+<td>bio1-q-what-is-life-1</td>
+<td>Explanation</td>
+<td>easy</td>
+<td>HAND CALCULATION</td>
+</tr>
+<tr>
+<td>what-is-life</td>
+<td>bio1-q-what-is-life-2</td>
+<td>Calculation</td>
+<td>medium</td>
+<td>bio1-free-energy-budget</td>
+</tr>
+<tr>
+<td>what-is-life</td>
+<td>bio1-q-what-is-life-3</td>
+<td>Interpretation</td>
+<td>medium</td>
+<td>HAND CALCULATION</td>
+</tr>
+<tr>
+<td>what-is-life</td>
+<td>bio1-q-what-is-life-4</td>
+<td>Calculation</td>
+<td>medium</td>
+<td>bio1-free-energy-budget</td>
+</tr>
+<tr>
+<td>bioengineering-course</td>
+<td>bio1-q-bioengineering-course-1</td>
+<td>Calculation</td>
+<td>easy</td>
+<td>HAND CALCULATION</td>
+</tr>
+<tr>
+<td>bioengineering-course</td>
+<td>bio1-q-bioengineering-course-2</td>
+<td>Calculation</td>
+<td>easy</td>
+<td>HAND CALCULATION</td>
+</tr>
+<tr>
+<td>bioengineering-course</td>
+<td>bio1-q-bioengineering-course-3</td>
+<td>Calculation</td>
+<td>easy</td>
+<td>HAND CALCULATION</td>
+</tr>
+<tr>
+<td>bioengineering-course</td>
+<td>bio1-q-bioengineering-course-4</td>
+<td>Calculation</td>
+<td>easy</td>
+<td>HAND CALCULATION</td>
+</tr>
+</tbody></table>
+<p><strong>Total:</strong> 45 practice questions across 10 topics.<br><strong>Calculator-covered:</strong> 13 questions (directly or via sub-steps).<br><strong>Hand calculation required:</strong> 32 questions (derivations, interpretations, explanations, multi-step assemblies).</p>
 <hr>
 <h1>10. Source Manifest</h1>
 <p>The following source files were read (none were modified):</p>

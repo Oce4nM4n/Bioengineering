@@ -1466,6 +1466,239 @@ Normalise by protein fraction <code>w_p</code>; working capacity = measured occu
 <td>Section 3.10.2</td>
 </tr>
 </tbody></table>
+<h2>4.2 <code>bio3-q-protein-structure-and-folding-1</code> — HP classification and net charge</h2>
+<p><strong>What it tests:</strong> HP-model residue classification; net-charge summation at pH 7.0; minimum chain length for folding. Generalized problem type: residue-property classification and length-threshold assessment.</p>
+<p><strong>Key approach:</strong> Classify each residue as H (A,V,I,L,M,F,W,Y,P,G) or P (S,T,C,N,Q,D,E,K,R,H). Sum side-chain charges (K=+1,R=+1,D=−1,E=−1) plus termini (+1 N-term, −1 C-term). A 9-mer is too short for stable tertiary folding (≥30–50 residues needed).</p>
+<p><strong>Common trap:</strong> Calling proline polar because it breaks helices — proline&#39;s side chain is hydrophobic (H in HP model). Forgetting termini contribute ±1 to net charge.</p>
+<p><strong>Answer format:</strong> HP sequence pattern + net charge integer + length verdict (too short to fold alone).</p>
+<hr>
+<h2>4.3 <code>bio3-q-protein-structure-and-folding-2</code> — Levinthal state count</h2>
+<p><strong>What it tests:</strong> Levinthal state-count exponential q^n; conversion of state count to search time; logarithmic inversion for maximum chain length. Generalized problem type: exponential counting with time conversion.</p>
+<p><strong>Key approach:</strong> N_states = q^n. Use log10(N_states) = n·log10(q) for large n. Time = N_states × 10⁻⁹ s, convert to years (÷ 3.156×10⁷). Inversion: n = log(N_states)/log(q).</p>
+<p><strong>Common trap:</strong> Treating growth as linear (n×q) instead of exponential (q^n). Forgetting ns→year conversion factor. Not inverting when asked for chain length given time budget.</p>
+<p><strong>Answer format:</strong> State count (scientific notation) + time in years + comparison to age of universe.</p>
+<hr>
+<h2>4.4 <code>bio3-q-protein-structure-and-folding-3</code> — Folding free energy and marginal stability</h2>
+<p><strong>What it tests:</strong> Folding free energy ΔG = ΔH − TΔS; chain-entropy penalty −n·k_B·ln q; marginal stability at 298 K. Generalized problem type: thermodynamic stability accounting with per-residue decomposition.</p>
+<p><strong>Key approach:</strong> ΔS_folding = −n·k_B·ln q. −TΔS = +n·k_B·T·ln q (positive, destabilizing). ΔG = ΔH + n·k_B·T·ln q. Per-residue: ΔG/n. Melting temperature: T_m = ΔH/ΔS.</p>
+<p><strong>Common trap:</strong> Forgetting −TΔS is positive (destabilizing) because ΔS is negative. Unit mismatch: ΔS in J/(mol·K) vs ΔG in kJ/mol (factor 1000). Saying &quot;marginal stability means unstable&quot; — it means finely balanced.</p>
+<p><strong>Answer format:</strong> ΔG value (kJ/mol) + per-residue stability + marginal stability assessment.</p>
+<hr>
+<h2>4.5 <code>bio3-q-protein-structure-and-folding-4</code> — Why H-bonds don&#39;t drive folding; IDP function</h2>
+<p><strong>What it tests:</strong> Forces in folding (H-bond self-cancellation, hydrophobic effect); IDP functional mechanism. Generalized problem type: conceptual mechanism explanation.</p>
+<p><strong>Key approach:</strong> H-bonds in unfolded state already bond to water; in folded state they bond to each other — net ≈ 0 (self-cancelling). Hydrophobic effect: nonpolar side chains cluster, releasing ordered water (positive ΔS_solvent). IDP: lacks single native basin; function from conformational plasticity (binding-induced fold, MoRFs, scaffolding).</p>
+<p><strong>Common trap:</strong> Saying H-bonds &quot;drive&quot; folding — they stabilize but net energy ≈ 0. Calling hydrophobic effect a &quot;bond&quot; — it&#39;s an entropy-driven solvent effect. Saying IDPs are &quot;non-functional&quot; — disorder is a feature, not a defect.</p>
+<p><strong>Answer format:</strong> Explanation of H-bond self-cancellation + hydrophobic effect mechanism + IDP functional mechanism.</p>
+<hr>
+<h2>4.6 <code>bio3-q-misfolding-and-aggregation-1</code> — HbS sickling mechanism</h2>
+<p><strong>What it tests:</strong> Molecular mechanism of HbS sickling; conformational dependence; reversibility. Generalized problem type: mutation→structure→phenotype mechanism chain.</p>
+<p><strong>Key approach:</strong> β6 Glu→Val mutation creates hydrophobic sticky patch on deoxy-HbS surface. Patch binds complementary pocket on another deoxy-HbS tetramer, nucleating polymer. Oxygen shifts to R state, moving Val6 away, breaking polymer. Only deoxy (T-state) HbS polymerises.</p>
+<p><strong>Common trap:</strong> Saying mutation &quot;destabilises the fold&quot; — monomer is stable; problem is abnormal surface interaction. Saying oxygen &quot;breaks covalent bonds&quot; — no covalent bonds form. Saying sickling is irreversible — reoxygenation dissolves fibres (early stages).</p>
+<p><strong>Answer format:</strong> Mechanism chain: mutation → sticky patch → deoxy-only polymerisation → reoxygenation reverses.</p>
+<hr>
+<h2>4.7 <code>bio3-q-misfolding-and-aggregation-2</code> — HbS mass balance</h2>
+<p><strong>What it tests:</strong> HbS two-state polymerisation accounting; c* threshold; fibre concentration vs tetramer concentration. Generalized problem type: mass-balance with threshold switching.</p>
+<p><strong>Key approach:</strong> Check if c_T &gt; c*. If not, f_poly = 0. If yes, free tetramer pinned at c*. c_poly = c_T − c* (tetramer equivalents). f_poly = (c_T − c*)/c_T. [fibre] = c_poly/n. For target f: c_T = c*/(1−f).</p>
+<p><strong>Common trap:</strong> Reporting c_poly as fibre concentration instead of tetramer equivalents (must divide by n). Saying free tetramer = 0 above c* — it&#39;s pinned at c*. Applying c_T − c* when c_T &lt; c* (gives negative; correct answer is 0).</p>
+<p><strong>Answer format:</strong> f_poly (percentage) + [fibre] concentration + threshold check.</p>
+<hr>
+<h2>4.8 <code>bio3-q-misfolding-and-aggregation-3</code> — Flory-Huggins phase separation</h2>
+<p><strong>What it tests:</strong> Flory-Huggins lattice free energy of mixing; sign of ΔG_mix determines miscibility vs demixing; χ and φ_p dependence. Generalized problem type: free-energy sign evaluation for phase separation.</p>
+<p><strong>Key approach:</strong> ΔG_mix/(RT) = φ_p·ln(φ_p)/N + (1−φ_p)·ln(1−φ_p) + χ·φ_p·(1−φ_p). Log terms always negative (ln of fraction &lt; 1). χ term positive for χ &gt; 0. ΔG_mix &lt; 0 → miscible; ΔG_mix &gt; 0 → demixed.</p>
+<p><strong>Common trap:</strong> Forgetting log terms are negative (always favorable for mixing). Thinking same χ gives same verdict at all φ_p — balance shifts with composition. Using log10 instead of ln (factor 2.303 error).</p>
+<p><strong>Answer format:</strong> ΔG_mix/(RT) value + miscible/demixed verdict.</p>
+<hr>
+<h2>4.9 <code>bio3-q-misfolding-and-aggregation-4</code> — Amyloid taxonomy and critical chi</h2>
+<p><strong>What it tests:</strong> Amyloid structural principles; Flory-Huggins critical χ vs chain length N; conformational conversion. Generalized problem type: structural-thermodynamic interpretation across scales.</p>
+<p><strong>Key approach:</strong> Cross-β: strands perpendicular to fibre axis; H-bonds parallel to axis. Folded β-sheet-rich protein must partially unfold to expose strand-forming segments. χ_c ≈ ½(1 + 1/√N). Long IDR (N=100): χ_c ≈ 0.55. Short peptide (N=5): χ_c ≈ 0.72. Prion: PrP^Sc templates PrP^Sc conversion (protein-only inheritance).</p>
+<p><strong>Common trap:</strong> Saying cross-β strands are parallel to fibre axis — they&#39;re perpendicular; H-bonds are parallel. Saying amyloid forms directly from native fold — unfolding required. Saying shorter chains demix more easily — opposite (longer chains demix more readily).</p>
+<p><strong>Answer format:</strong> Cross-β architecture + χ_c comparison + prion mechanism explanation.</p>
+<hr>
+<h2>4.10 <code>bio3-q-entropic-elasticity-1</code> — Entropic force computation</h2>
+<p><strong>What it tests:</strong> Gaussian-chain entropic force formula; Kuhn length vs persistence length; unit consistency. Generalized problem type: direct force computation from chain parameters.</p>
+<p><strong>Key approach:</strong> Kuhn length l = 2p. N = L/l Kuhn segments. f = 3·k_B·T·R/(N·l²) = 3·k_B·T·R/(L·l). Substitute values with consistent units (nm, K, N).</p>
+<p><strong>Common trap:</strong> Using contour length L as coil size — coil is l·√N ≈ 20 nm for 200 nm ssDNA. Forgetting l = 2p (factor 2 in l, factor 4 in l²). Using N = L instead of N = L/l.</p>
+<p><strong>Answer format:</strong> Force value (pN or N) with unit check.</p>
+<hr>
+<h2>4.11 <code>bio3-q-entropic-elasticity-2</code> — Entropic force derivation</h2>
+<p><strong>What it tests:</strong> Derivation of force from entropy; Hookean spring constant; temperature dependence; validity limits. Generalized problem type: mathematical derivation of force law.</p>
+<p><strong>Key approach:</strong> ΔS(R) = −3·k_B·R²/(2·N·l²). ΔG = −T·ΔS = +3·k_B·T·R²/(2·N·l²). f = −dΔG/dR = −3·k_B·T·R/(N·l²) = −k_spring·R with k_spring = 3·k_B·T/(N·l²). f = T·dS/dR (NOT −T·S).</p>
+<p><strong>Common trap:</strong> Writing f = −T·S instead of f = −T·dS/dR (dimensionally wrong). Missing factor of 3 in k_spring. Saying force is enthalpic — at small extension it&#39;s purely entropic.</p>
+<p><strong>Answer format:</strong> Derivation steps + Hookean spring constant + validity range.</p>
+<hr>
+<h2>4.12 <code>bio3-q-entropic-elasticity-3</code> — ssDNA vs dsDNA force comparison</h2>
+<p><strong>What it tests:</strong> ssDNA vs dsDNA force ratio; persistence length vs Kuhn length; benchmarking vs each chain&#39;s own coil size. Generalized problem type: comparative force analysis across chain types.</p>
+<p><strong>Key approach:</strong> f_ss/f_ds = p_ds/p_ss (same L, same R). Since N·l² = L·l = 2·L·p, L cancels; ratio = p_ds/p_ss. ssDNA p ≈ 1–2.2 nm, dsDNA p ≈ 50 nm → dsDNA needs ~25–50× more force. Benchmark vs each chain&#39;s own coil size √(2·L·p).</p>
+<p><strong>Common trap:</strong> Using l = p instead of l = 2p (factor 4 error in N·l²). Comparing R to a universal coil size instead of each chain&#39;s own coil size.</p>
+<p><strong>Answer format:</strong> Force ratio + persistence length explanation + coil size comparison.</p>
+<hr>
+<h2>4.13 <code>bio3-q-entropic-elasticity-4</code> — Temperature dependence and work</h2>
+<p><strong>What it tests:</strong> ΔS temperature-independent (geometric); ΔG and force both ∝ T; work = ½·f·R; enthalpic near full extension. Generalized problem type: conceptual explanation with scaling.</p>
+<p><strong>Key approach:</strong> ΔS is temperature-independent (depends only on geometry). ΔG = −T·ΔS and f = −3·k_B·T·R/(N·l²) both ∝ T — force vanishes at 0 K. Work = ∫₀^R f·dR&#39; = ½·f·R (not f·R). Near full extension (R → L), enthalpic bond-stretching dominates.</p>
+<p><strong>Common trap:</strong> Saying ΔS depends on T — it&#39;s geometric, temperature-independent. Using work = f·R instead of ½·f·R. Applying Gaussian regime near full extension.</p>
+<p><strong>Answer format:</strong> Temperature scaling explanation + work formula + validity limits.</p>
+<hr>
+<h2>4.14 <code>bio3-q-protein-machines-and-allostery-1</code> — Nernst potential</h2>
+<p><strong>What it tests:</strong> Nernst reversal potential computation; ion ratio direction; unit conversion. Generalized problem type: direct electrochemical potential computation.</p>
+<p><strong>Key approach:</strong> E_ion = (RT/(z·F))·ln([ion]_out/[ion]_in). At 25 °C: E ≈ 59 mV·log₁₀(out/in) for monovalent. z = −1 (Cl⁻) flips sign. E_ion is reversal potential for perfectly selective channel, NOT resting potential.</p>
+<p><strong>Common trap:</strong> z = −1 flips sign. Ratio must be out/in, not in/out — flipping reverses sign. Not converting mV to V before multiplying by F in pump equation.</p>
+<p><strong>Answer format:</strong> E_ion value (mV) with sign and interpretation.</p>
+<hr>
+<h2>4.15 <code>bio3-q-protein-machines-and-allostery-2</code> — Hill binding and Bohr effect</h2>
+<p><strong>What it tests:</strong> Hill cooperative binding interpretation; P50 vs n; O₂ released per tetramer. Generalized problem type: cooperative binding interpretation.</p>
+<p><strong>Key approach:</strong> θ = r^n/(1+r^n), r = pO₂/P50. P50 moves with conditions (pH, CO₂), n unchanged (n ≈ 2.8 for Hb, empirical fit). O₂ released per tetramer = 4·Δθ. Myoglobin: n = 1, hyperbolic curve.</p>
+<p><strong>Common trap:</strong> P50 moves not n; number of haems fixed at 4. O₂ released = 4×Δθ not Δθ. Confusing n = 2.8 empirical fit with 4 binding sites.</p>
+<p><strong>Answer format:</strong> θ value + P50 shift interpretation + O₂ released per tetramer.</p>
+<hr>
+<h2>4.16 <code>bio3-q-protein-machines-and-allostery-3</code> — Pump free energy estimation</h2>
+<p><strong>What it tests:</strong> Ion pump free energy; ATP cost comparison; stoichiometry. Generalized problem type: energy accounting for active transport.</p>
+<p><strong>Key approach:</strong> ΔG_pump = RT·ln([ion]_in/[ion]_out) + z·F·Δψ. Convert mV to V before multiplying by F. Compare per-proton cost with per-ATP energy (~50 kJ/mol). Use 10/3 stoichiometry (H⁺/ATP) if applicable.</p>
+<p><strong>Common trap:</strong> Not converting mV to V. Outward chemical term uses out/in ratio. Margin ~11% means pump operates close to thermodynamic limit.</p>
+<p><strong>Answer format:</strong> ΔG_pump value (kJ/mol) + ATP comparison + feasibility assessment.</p>
+<hr>
+<h2>4.17 <code>bio3-q-protein-machines-and-allostery-4</code> — Hill coefficient interpretation</h2>
+<p><strong>What it tests:</strong> Hill coefficient meaning; denaturation vs Bohr effect; myoglobin vs haemoglobin. Generalized problem type: conceptual interpretation.</p>
+<p><strong>Key approach:</strong> n ≈ 2.8 is empirical cooperativity, not 4 binding sites. Denaturation and Bohr effect are different mechanisms — denaturation unfolds protein, Bohr shifts P50. Myoglobin n = 1 (hyperbola), haemoglobin n ≈ 2.8 (sigmoid).</p>
+<p><strong>Common trap:</strong> Confusing denaturation with Bohr effect. Saying n = 4 (number of sites) instead of n ≈ 2.8 (empirical cooperativity). Missing example for each mechanism.</p>
+<p><strong>Answer format:</strong> n interpretation + mechanism distinction + Mb vs Hb comparison.</p>
+<hr>
+<h2>4.18 <code>bio3-q-enzyme-catalysis-1</code> — Barrier-to-rate calculation</h2>
+<p><strong>What it tests:</strong> Arrhenius barrier-to-rate; rate enhancement from barrier difference. Generalized problem type: direct kinetic computation.</p>
+<p><strong>Key approach:</strong> k = A·e^(−ΔG‡/RT). k_cat/k_uncat = e^(ΔΔG‡/RT). RT ≈ 2.48 kJ/mol at 298 K — each RT ≈ one factor of e ≈ 2.7. Barrier lowering for speed-up: ΔE_a = RT·ln(speedup).</p>
+<p><strong>Common trap:</strong> Each RT ≈ one factor e (2.7), not 2.7× per kJ/mol. Catalyst never changes ΔG, K_eq, or products — only speeds both directions equally.</p>
+<p><strong>Answer format:</strong> Rate enhancement factor + rate constant value.</p>
+<hr>
+<h2>4.19 <code>bio3-q-enzyme-catalysis-2</code> — Enzyme mechanism explanation</h2>
+<p><strong>What it tests:</strong> Enzyme catalytic cycle; advantages vs costs; metal ion limitation. Generalized problem type: conceptual mechanism explanation.</p>
+<p><strong>Key approach:</strong> Binding → reaction → release cycle. Enzyme advantages: specificity, regulation, mild conditions, turnover. Costs: synthesis, fragility. Metal ion alone cannot work — needs proton relay (metal is Lewis acid, not complete catalyst).</p>
+<p><strong>Common trap:</strong> Saying metal ion alone can catalyze — needs proton relay. Missing advantages or costs. Confusing catalyst with reactant (enzyme is not consumed).</p>
+<p><strong>Answer format:</strong> Catalytic cycle steps + advantages list + costs list + metal ion limitation.</p>
+<hr>
+<h2>4.20 <code>bio3-q-enzyme-catalysis-3</code> — Nitrogenase energy and catalyst mass</h2>
+<p><strong>What it tests:</strong> Nitrogenase ATP cost; barrier-to-rate; catalyst mass calculation. Generalized problem type: multi-step energy and mass calculation.</p>
+<p><strong>Key approach:</strong> Nitrogenase: 16 ATP per 2 NH₃ = 8 ATP per NH₃. Haber-Bosch uses fossil-fuel H₂ at high T/P. Rate ratio: k_cat/k_uncat = e^(ΔΔG‡/RT). Catalyst mass: m_cat = n_NH3/a where a = activity per gram.</p>
+<p><strong>Common trap:</strong> 16 ATP per 2 NH₃ = 8 per NH₃, not 16 per NH₃. Converting tons → g → mol for catalyst mass. Speed-up is exponential of barrier removed.</p>
+<p><strong>Answer format:</strong> ATP per NH₃ + rate enhancement + catalyst mass.</p>
+<hr>
+<h2>4.21 <code>bio3-q-enzyme-catalysis-4</code> — Multi-step energy landscape</h2>
+<p><strong>What it tests:</strong> Rate-limiting step identification; barrier measurement from valleys; k_fwd/k_rev = K_eq. Generalized problem type: energy landscape analysis.</p>
+<p><strong>Key approach:</strong> Measure every barrier from its own valley (not from the highest point). Mutation deepening a valley switches rate-limiting step. k_fwd/k_rev of one step = equilibrium constant of that step. ΔG and K_eq unchanged by catalyst.</p>
+<p><strong>Common trap:</strong> Measuring barrier from wrong reference point (highest point instead of own valley). Missing that k_fwd/k_rev = K_eq for one step. Confusing kinetics (rates) with thermodynamics (equilibrium).</p>
+<p><strong>Answer format:</strong> Rate-limiting step identification + barrier values + K_eq relationship.</p>
+<hr>
+<h2>4.22 <code>bio3-q-enzyme-catalysis-5</code> — Michaelis-Menten calculation</h2>
+<p><strong>What it tests:</strong> K_M and V_max computation; substrate concentration for fraction of V_max. Generalized problem type: enzyme kinetics calculation.</p>
+<p><strong>Key approach:</strong> K_M = (k₋₂ + k₂)/k₁ (NOT k₋₂/k₁ unless k₂ ≪ k₋₂). V_max = k₂·[E]_T. v = V_max·[S]/(K_M + [S]). At [S] = K_M, v = V_max/2. For fraction f: [S] = K_M·f/(1−f) (90% → [S] = 9·K_M).</p>
+<p><strong>Common trap:</strong> K_M = (k₋₂ + k₂)/k₁ not k₋₂/k₁. Mixing μmol/L with mol/L shifts by 10⁶. Above K_M: diminishing returns (2×[S] from K_M to 2K_M raises v from ½ to ⅔ V_max).</p>
+<p><strong>Answer format:</strong> v value + [S] for target fraction + K_M interpretation.</p>
+<hr>
+<h2>4.23 <code>bio3-q-enzyme-catalysis-6</code> — Barrier rate ratio interpretation</h2>
+<p><strong>What it tests:</strong> Barrier difference in exponent; transition state theory; kinetics vs thermodynamics. Generalized problem type: kinetic interpretation.</p>
+<p><strong>Key approach:</strong> k_fwd/k_rev = e^(−(ΔG‡_fwd − ΔG‡_rev)/RT) = e^(−ΔG_step/RT) = K_eq,step. Lowering transition state raises both forward and reverse rates equally — K_eq unchanged. Barrier difference is in exponent, not division.</p>
+<p><strong>Common trap:</strong> Barrier difference in exponent not division. Thinking lowering TS changes K_eq — it doesn&#39;t (catalyst affects both directions equally). Confusing kinetics with thermodynamics.</p>
+<p><strong>Answer format:</strong> Rate ratio interpretation + K_eq unchanged + kinetic vs thermodynamic distinction.</p>
+<hr>
+<h2>4.24 <code>bio3-q-protein-engineering-1</code> — Phage display workflow</h2>
+<p><strong>What it tests:</strong> Phage display workflow; genotype-phenotype linkage; panning. Generalized problem type: workflow explanation.</p>
+<p><strong>Key approach:</strong> Library → display on phage → panning (bind target) → wash away non-binders → elute binders → amplify → repeat. Genotype-phenotype linkage: phage DNA encodes displayed protein. Panning at target pH selects binders at that pH. n_alt = 19 (not 20 — excludes wild type).</p>
+<p><strong>Common trap:</strong> Confusing panning (selects binders) with catalytic selection. n_alt = 19 not 20. Missing genotype-phenotype linkage explanation.</p>
+<p><strong>Answer format:</strong> Workflow steps + panning explanation + n_alt justification.</p>
+<hr>
+<h2>4.25 <code>bio3-q-protein-engineering-2</code> — Library size calculation</h2>
+<p><strong>What it tests:</strong> Single/double mutant library size; unordered pairs; total library including parent. Generalized problem type: combinatorial calculation.</p>
+<p><strong>Key approach:</strong> N_single = L × 19. N_double = C(L,2) × 19² (unordered pairs: C(L,2) not L²). N_total = N_single + N_double + 1 (+1 = parent/wild type). Real library ≪ sequence space 20^L.</p>
+<p><strong>Common trap:</strong> n_alt = 19 not 20 (exclude wild type from mutants). Using L² for doubles instead of C(L,2) (ordered vs unordered). Forgetting +1 for parent. Comparing library size to sequence space (vastly different scales).</p>
+<p><strong>Answer format:</strong> N_single + N_double + N_total values.</p>
+<hr>
+<h2>4.26 <code>bio3-q-protein-engineering-3</code> — Hit probability interpretation</h2>
+<p><strong>What it tests:</strong> Expected count vs probability; P_hit = 1−(1−p)^N; confidence calculation. Generalized problem type: probability interpretation.</p>
+<p><strong>Key approach:</strong> N·p = expected count (not probability). P_hit = 1 − (1−p)^N ≈ 1 − e^(−Np) = probability of ≥1 hit. For 90% confidence: N = ln(0.1)/ln(1−p), round UP. 1/p gives ~63% confidence, not 90%.</p>
+<p><strong>Common trap:</strong> N·p is expected count not probability. 1/p gives one expected hit (~63% confidence), not 90% confidence library. Per-clone cost caps N (can&#39;t just increase N indefinitely).</p>
+<p><strong>Answer format:</strong> P_hit value + N for target confidence + expected vs probability distinction.</p>
+<hr>
+<h2>4.27 <code>bio3-q-protein-engineering-4</code> — Arrhenius barrier lowering</h2>
+<p><strong>What it tests:</strong> Arrhenius equation; absolute temperature; stability-activity trade-off. Generalized problem type: thermodynamic-kinetic trade-off analysis.</p>
+<p><strong>Key approach:</strong> ΔE_a = RT·ln(speedup). E_a = R·ln(k₂/k₁)/(1/T₁ − 1/T₂) with absolute T in kelvin. R = 0.008314 kJ/(mol·K). Lost H-bonds cost 40–50 kJ/mol stability, far exceeding catalytic gain (~10 kJ/mol).</p>
+<p><strong>Common trap:</strong> Absolute temperature in kelvin (293 K not 20 °C). R = 0.008314 kJ/(mol·K) not 8.314. Stability loss from H-bonds far exceeds catalytic gain — trade-off limits engineering.</p>
+<p><strong>Answer format:</strong> ΔE_a value + stability-activity trade-off assessment.</p>
+<hr>
+<h2>4.28 <code>bio3-q-antibodies-and-antivenom-1</code> — LD50 victim count</h2>
+<p><strong>What it tests:</strong> LD50 per kg conversion; whole animal rounding; venom delivery comparison. Generalized problem type: dose calculation with rounding.</p>
+<p><strong>Key approach:</strong> LD50 is per kg of body mass — multiply by victim mass to get lethal dose per animal. m_lethal = m_venom/LD50. N = floor(m_lethal/m_victim). Round DOWN — 0.9 victims = 0 whole animals. Compare required venom with one bite delivery.</p>
+<p><strong>Common trap:</strong> LD50 per kg not per animal — must multiply by victim mass. Round DOWN for whole animals (not round to nearest). Not converting victim mass to kg before comparing.</p>
+<p><strong>Answer format:</strong> N victims (integer, rounded down) + lethal dose per animal.</p>
+<hr>
+<h2>4.29 <code>bio3-q-antibodies-and-antivenom-2</code> — Antivenom vial dose</h2>
+<p><strong>What it tests:</strong> Mean toxin molar mass normalisation; antibody stoichiometry; vial rounding up. Generalized problem type: multi-step dose calculation.</p>
+<p><strong>Key approach:</strong> M̄ = Σ(w_i·M_i)/Σw_i (normalise over relevant toxic share, not 100%). n_toxin = m_venom/M̄. m_Ab = r·n_toxin·M_Ab (r = 4, M_Ab = 150000 g/mol). N_vials = ceil(m_Ab/m_vial). Use delivered venom mass, not maximum. Round vials UP.</p>
+<p><strong>Common trap:</strong> Normalising M̄ over 100% instead of relevant toxic share (e.g. 75%). Using maximum venom yield instead of delivered (105 mg vs 300 mg). Rounding vials to nearest instead of UP.</p>
+<p><strong>Answer format:</strong> M̄ + n_toxin + m_Ab + N_vials (rounded up).</p>
+<hr>
+<h2>4.30 <code>bio3-q-antibodies-and-antivenom-3</code> — V(D)J diversity explanation</h2>
+<p><strong>What it tests:</strong> V(D)J recombination combinatorics; heavy vs light chain; junctional diversity. Generalized problem type: combinatorial immunology explanation.</p>
+<p><strong>Key approach:</strong> N_heavy = V_H × D_H × J_H (heavy chain has D segment). N_light = V_κ·J_κ + V_λ·J_λ (κ and λ ADD as alternatives, light chain has NO D). N_Ab = N_heavy × N_light (heavy×light MULTIPLY). Junctional diversity multiplies further. Somatic hypermutation refines after selection; class switching changes effector not specificity.</p>
+<p><strong>Common trap:</strong> Heavy chain needs D segment but light chain doesn&#39;t. κ and λ counts ADD (alternatives) — heavy×light MULTIPLY (both needed). Forgetting junctional diversity.</p>
+<p><strong>Answer format:</strong> N_heavy + N_light + N_Ab calculation + diversity mechanism explanation.</p>
+<hr>
+<h2>4.31 <code>bio3-q-antibodies-and-antivenom-4</code> — Antivenom interpretation</h2>
+<p><strong>What it tests:</strong> Mass ratio with stoichiometry; vial content vs molecular size; nanobody advantages. Generalized problem type: quantitative interpretation.</p>
+<p><strong>Key approach:</strong> Mass ratio includes stoichiometry: (4/6)×(150/12) = 8.3 not 12.5. Vial count follows vial content (0.05 g vs 1 g) not molecular size. Nanobody: ~8.3× less mass than IgG + recombinant manufacture. 1:2 ratio theoretical never reached.</p>
+<p><strong>Common trap:</strong> Mass ratio must include stoichiometry factor r = 4. Vial count depends on vial content not antibody size. Confusing theoretical 1:2 ratio with practical dosing.</p>
+<p><strong>Answer format:</strong> Mass ratio calculation + vial count + nanobody vs IgG comparison.</p>
+<hr>
+<h2>4.32 <code>bio3-q-protein-production-and-turnover-1</code> — SPPS yield calculation</h2>
+<p><strong>What it tests:</strong> SPPS yield multiplication; couplings vs residues; species count. Generalized problem type: exponential yield calculation.</p>
+<p><strong>Key approach:</strong> Y(n) = (Y_coupling)^n — yields MULTIPLY not add losses. n couplings → n+1 residues (first residue pre-loaded). N_species = 2^n (each coupling: success or failure). For 99% coupling: 0.99^21 = 0.9001 passes, 0.99^22 = 0.8913 fails.</p>
+<p><strong>Common trap:</strong> Adding per-step losses instead of multiplying (68 × 1% = 68% lost vs actual (0.99)^68 = 50.5%). Reporting 68 residues instead of 69 (n couplings → n+1 residues). Using 20^n for species count instead of 2^n.</p>
+<p><strong>Answer format:</strong> n_max + residues + N_species values.</p>
+<hr>
+<h2>4.33 <code>bio3-q-protein-production-and-turnover-2</code> — Peptide m/z derivation</h2>
+<p><strong>What it tests:</strong> Peptide mass from free AA masses; charge state at pH; m/z computation. Generalized problem type: mass spectrometry calculation.</p>
+<p><strong>Key approach:</strong> M = ΣM_i − (n−1)·M_H2O (n−1 waters for n residues). z = z_N + z_C + Σz_j. At very acidic pH: z = 1 + #Lys + #Arg + #His. m/z = (M + z·m_p)/z = M/z + m_p. Proton terms cancel in spacing between charge states.</p>
+<p><strong>Common trap:</strong> Subtracting n waters instead of n−1. Using z = 1 when multiple sites are protonated. Counting Glu as −1 at very acidic pH (it&#39;s protonated, neutral).</p>
+<p><strong>Answer format:</strong> M value + z value + m/z value.</p>
+<hr>
+<h2>4.34 <code>bio3-q-protein-production-and-turnover-3</code> — MS workflow interpretation</h2>
+<p><strong>What it tests:</strong> Top-down vs bottom-up MS; shared vs unique peptides; intact mass vs digested. Generalized problem type: MS workflow interpretation.</p>
+<p><strong>Key approach:</strong> Top-down: intact mass measurement, resolves isoforms. Bottom-up: digested peptides, shared peptide sums both isoforms (can&#39;t distinguish). Digest-or-not is sample prep not instrument. Three m/z peaks = one protein at three charge states, not three peptides.</p>
+<p><strong>Common trap:</strong> Three m/z peaks = three peptides (wrong — it&#39;s one protein at three charge states). Confusing top-down (intact) with bottom-up (digested). Thinking shared peptides can distinguish isoforms.</p>
+<p><strong>Answer format:</strong> Top-down vs bottom-up comparison + peak interpretation.</p>
+<hr>
+<h2>4.35 <code>bio3-q-proteins-as-materials-and-food-1</code> — Self-assembly calculation</h2>
+<p><strong>What it tests:</strong> ΔG, K_eq, f_assembled; unit conversion (kJ vs J). Generalized problem type: thermodynamic assembly calculation.</p>
+<p><strong>Key approach:</strong> ΔG° = ΔH − TΔS. Convert ΔS to kJ before subtracting from ΔH. K_eq = e^(−ΔG°/RT). f_assembled = K_eq/(1+K_eq). ΔG = 0 means f = 0.5 (equally populated), not &quot;stops&quot;.</p>
+<p><strong>Common trap:</strong> Not converting ΔS to kJ before subtracting from ΔH (1000× error). kJ vs J inside exp shifts K_eq by 1000. Saying ΔG = 0 means &quot;stops assembling&quot; — it means f = 0.5.</p>
+<p><strong>Answer format:</strong> ΔG + K_eq + f_assembled values.</p>
+<hr>
+<h2>4.36 <code>bio3-q-proteins-as-materials-and-food-2</code> — Fibre strength and toughness</h2>
+<p><strong>What it tests:</strong> Strength from F_max/A; toughness as area under curve; triangle + trapezium. Generalized problem type: mechanical property calculation.</p>
+<p><strong>Key approach:</strong> σ = F_max/A, A = πd²/4. Toughness U = ∫σ·dε = area under σ–ε curve. Triangle + trapezium for non-linear curves. U = ½·σ·ε_f only for linear-to-failure. Modulus = slope, not failure stress.</p>
+<p><strong>Common trap:</strong> Toughness is area not σ×ε (only for linear curve). Using stretched (true) area instead of original for strength. Confusing modulus (slope) with strength (failure stress).</p>
+<p><strong>Answer format:</strong> σ value + U value (area calculation).</p>
+<hr>
+<h2>4.37 <code>bio3-q-proteins-as-materials-and-food-3</code> — Metal-binding capacity estimation</h2>
+<p><strong>What it tests:</strong> Metal-binding capacity per g dry fibre; working capacity vs theoretical; batch sizing. Generalized problem type: capacity estimation with scaling.</p>
+<p><strong>Key approach:</strong> C = w_p·s·M_metal/M_protein (g metal per g dry fibre). Normalise by protein fraction w_p — capacity is per g dry fibre not per g protein. Working capacity = measured occupancy × theoretical. m_metal = C·m_fibre for batch sizing.</p>
+<p><strong>Common trap:</strong> Quoting capacity per g protein instead of per g dry fibre (forget w_p). Using theoretical capacity instead of measured working capacity for batch sizing. Assuming all sites occupied (buried/sterically blocked sites stay empty).</p>
+<p><strong>Answer format:</strong> C value (mg/g) + fibre mass for batch + working capacity note.</p>
+<hr>
+<h2>4.38 <code>bio3-q-proteins-as-materials-and-food-4</code> — Materials interpretation</h2>
+<p><strong>What it tests:</strong> Alternative proteins; biomass conversion loss; amyloid as material. Generalized problem type: conceptual interpretation with options analysis.</p>
+<p><strong>Key approach:</strong> Plant→animal conversion loses ~70–90% of biomass. Alternative proteins (recombinant, fermentation, cell-cultured) bypass whole-animal conversion. Amyloid cross-β structure makes it a candidate material (ordered, strong). Four options at 80% = 320% impossible (mock panel trap).</p>
+<p><strong>Common trap:</strong> Missing example for each BIO3 message. Not recognising that 4 options × 80% = 320% is impossible. Confusing alternative protein types.</p>
+<p><strong>Answer format:</strong> Biomass loss explanation + alternative protein examples + amyloid material assessment.</p>
+<hr>
+<h2>4.39 <code>bio3-q-module-orientation-and-take-homes-1</code> — BIO3 take-homes</h2>
+<p><strong>What it tests:</strong> BIO2 vs BIO3 take-home messages; examples for each. Generalized problem type: conceptual comparison.</p>
+<p><strong>Key approach:</strong> BIO2: central dogma, regulation, sequencing/editing. BIO3: (1) protein versatility — one polypeptide can fold, catalyse, bind, transport, signal, form materials; (2) non-animal sourcing — recombinant, fermentation, cell-cultured; (3) proteins as materials — silk, amyloid, fibres. Give an example for each BIO3 message.</p>
+<p><strong>Common trap:</strong> Swapping BIO2 and BIO3 take-homes. Missing example for each BIO3 message. Not giving concrete examples (e.g., silk for materials, fermentation for non-animal).</p>
+<p><strong>Answer format:</strong> Three BIO3 messages with examples + BIO2 vs BIO3 distinction.</p>
+<hr>
+<h2>4.40 <code>bio3-q-module-orientation-and-take-homes-2</code> — Sequence space and DNA insufficiency</h2>
+<p><strong>What it tests:</strong> Sequence space 20^n vs 4^n; 5^n ratio; DNA alone insufficiency. Generalized problem type: conceptual sequence analysis.</p>
+<p><strong>Key approach:</strong> N_aa = 20^n, N_DNA = 4^n, N_aa/N_DNA = 5^n. 5^120 counts sequences NOT functional folds (functional fraction unknown and tiny). 64 codons ≠ 4 bases (64 codons encode 20 AAs + stops). DNA alone insufficient — needs ribosome, chaperones, partners, PTMs, cofactors.</p>
+<p><strong>Common trap:</strong> 5^120 counts sequences not functional folds. Saying DNA alone is sufficient — it&#39;s not (needs cellular machinery). Confusing 64 codons with 4 bases.</p>
+<p><strong>Answer format:</strong> Sequence space values + functional fraction note + DNA insufficiency explanation.</p>
 <hr>
 <h1>Section 5 — Calculator Coverage Matrix</h1>
 <p>This matrix maps each of the six calculator apps to the topics, formula cards, and practice questions it covers. Use it to decide, for any given exam question, whether a calculator is available or whether hand calculation is required.</p>
