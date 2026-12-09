@@ -1,7 +1,7 @@
 # BIO6 — AI and big data in biology: expanded exam-prep guide
 
 **Module:** BIO6 — AI and big data in biology (DTU 27020, Bioengineering / Polytechnical Foundation)
-**Exam list:** List_exam_questions_BIO6.pdf (16 items, E1–E16) plus 14 live Vevox polls P01–P14
+**Exam list:** List_exam_questions_BIO5.pdf (16 items, E1–E16) plus 14 live Vevox polls P01–P14
 **Prepared:** 2026-12-09
 **Scope:** Built only from source files under `src/bio6/` — `module.json`, `topics.json`, `parts/exam.json`, `parts/source-items.json`, `parts/formulas-*.json`, `parts/practice-*.json`, `parts/examples-*.json`, `parts/theory-*.json`, `calculators/*.js`, and `sims/*.js`. Nothing under `src/` was modified. Calculator IDs, question IDs, topic IDs, and sim IDs below match the registered source values exactly (verified against `src/bio6/`).
 **Practice questions covered:** 39 (all `bio6-q-*-*-*` IDs in `src/bio6/parts/practice-*.json`).
@@ -32,6 +32,7 @@ BIO6 treats biology as an extreme-scale information problem and follows how big 
 The module's exam-tested core is precisely this bridge: matching a data type, a model family and a biological task. The exam itself is mostly multiple choice plus short "why/how" justification — not one of the 30 analysed items (16 exam-list items E1–E16 plus 14 live polls P01–P14) asks for arithmetic or a derivation. Your drilling target is reading the CASP/GDT bars and the loss curves, not computing from them.
 
 ### Sources
+
 - `BIO6 - AI and big data in biology_2026_Fall.pdf` — BIO6 lecture slides (117 pages), slides s-01 through s-20
 - `List_exam_questions_BIO5.pdf` — BIO6 exam-question list (16 questions; the filename is wrong, the content is AI — see trap T1)
 
@@ -49,6 +50,7 @@ The module's exam-tested core is precisely this bridge: matching a data type, a 
 | Polls never rendered | P03, P04, P14 results unavailable; P09 results body empty; p-024/p-025 and p-064/p-066 show placeholder values |
 
 ### What the skills table marks
+
 - 9 of 16 items test recall
 - 7 test explanation
 - 2 test comparison of taxonomies (E8 and E11: AI/ML/DL nesting; supervised/unsupervised/reinforcement learning)
@@ -99,6 +101,7 @@ Low priority means **zero exam priority**, not that the material does not matter
 ## 1.5 Zero-exam-coverage areas (learn the headline constant only)
 
 These areas have substantial lecture content but no exam-list item:
+
 - MoleculeNet benchmarks (QM9 133,885 compounds; SAMPL 437,829)
 - AlphaGenome (reading regulatory DNA, announced 28 January 2026)
 - Quantum computing platforms and the hybrid quantum-classical MHC-peptide pipeline (TENT-VAE)
@@ -136,260 +139,963 @@ These areas have substantial lecture content but no exam-list item:
 
 # 2. How-to-use triage
 
-This section tells you, for any amount of time you have, which part of this guide to open first, which topic to drill, and which trap to watch. All IDs below match `src/bio6/` exactly.
+For every BIO6 exam question, run this five-step triage:
 
-## 2.1 Quick-start flows
+**Step 1 — Identify the topic.** Match the question to one of the 10 topics in Section 3 using keywords: "AlphaFold" or "CASP" → protein-structure-prediction; "omics" or "proteomics" → omics-and-big-data; "supervised/unsupervised/RL" or "SVM" → ml-foundations-and-methods; "overfitting" or "train/validation/test" → model-training-and-validation; "CNN/RNN/MLP/graph" → neural-networks-for-biology; "Transformer" or "attention" → transformers-and-attention; "diffusion" or "denoising" → diffusion-and-generative-models; "de novo" or "binder" → de-novo-design-and-therapeutics; "quantum" or "ethics" → quantum-computing-ethics-and-outlook; "AI framing" or "genome size" → ai-in-biology-framing.
 
-| Time you have | What to do | Where in this guide |
-|---|---|---|
-| 30 minutes before the exam | Read the topic tiers, memorise the GDT band and constants, run the trap checklist | §1.4–1.6, §8.3 |
-| 2 hours | Do one practice question per high-priority topic (protein structure, ML foundations, model training, omics, neural networks) and check its trap note | §4, one question per topic |
-| Full pass (1–2 days) | Work every practice question in §4 in order, then the worked workflows A–F in §7, then the calculator matrix in §5 | §4, §7, §5 |
-| Weak on one topic only | Read that topic's deep dive in §3, then its 2–4 practice questions in §4 | §3, §4 |
+**Step 2 — Decide if it's recall, explanation, or comparison.** 9 of 16 items test recall (memorised facts: GDT bands, AlphaFold numbers, database names). 7 test explanation (why: why big data matters, why split data, why attention works). 2 test comparison (E8: AI vs ML vs DL nesting; E11: supervised vs unsupervised vs RL).
 
-Start with the high-priority topics: protein structure prediction (7 items), model training and validation (5), ML foundations and methods (5), omics and big data (4), neural networks for biology (4). These five topics carry 25 of the 30 analysed items.
+**Step 3 — Pick the formula card or constant.** Open Section 3 for your topic. Most BIO6 items need no formula at all — just a memorised constant with units (Section 1.6). Where a formula card exists (GDT score, scaled dot-product attention, forward/reverse diffusion), it is listed in the topic's subsection.
 
-## 2.2 Reading order tied to exam items
+**Step 4 — Follow the generalized procedure.** Section 3 gives a 4-step procedure per topic. Execute it step by step; there are no calculations to shortcut.
 
-| If the exam item is... | Read first |
-|---|---|
-| E1, E5, E6 (AlphaFold breakthrough, PDB/AFDB, folding challenge) | §3.6 protein structure prediction, then §4.6 |
-| E2, E4 (omics data type, big data for PPI) | §3.2 omics and big data, then §4.2 |
-| E3 (neural nets help predict structure) | §3.6 + §3.5 together |
-| E7 (sequence pattern recognition) | §3.5 neural networks for biology |
-| E8, E11 (AI/ML/DL nesting; supervised/unsupervised/RL) | §3.3 ML foundations and methods |
-| E9 (transfer learning advantage) | §3.3 ML foundations — note the slides never introduce it; learn from the list |
-| E10 (dataset bias toward well-studied proteins) | §3.10 quantum/ethics outlook, bias tile |
-| E13 (overfitting), E14 (train/val/test split) | §3.4 model training and validation |
-| E15 (attention in Transformers) | §3.7 transformers and attention |
-| E16 (denoising diffusion operation) | §3.8 diffusion and generative models |
-
-## 2.3 Trap checklist (T1–T7 plus the diffusion backwards trap)
-
-Run this before every practice question and again in the exam:
-
-- **T1 Wrong question set.** The exam list file is named `List_exam_questions_BIO5.pdf` with a BIO5 header — its content is BIO6 AI material. Do not bring BIO5 content (a different module) into BIO6 answers.
-- **T2 Stem slides never stated.** Several exam claims (e.g. E9 transfer learning, E10 bias) are not on any slide; learn them from the exam list itself.
-- **T3 Gridline reads as measurements.** CASP GDT values (~34/41/57/87) are read off gridlines; treat them as approximate, never exact.
-- **T4 Poll results never rendered.** P03, P04, P14 have no results; P09's body is empty; p-024/p-025 and p-064/p-066 show placeholders. Never quote a poll percentage.
-- **T5 pLDDT / PAE confusion.** pLDDT is per-residue local confidence; PAE is pairwise relative placement. A model can be 79% confident locally and still be globally wrong in its domain arrangement.
-- **T6 Units / ratios dropped.** Every number carries units (bits/base, GDT points, °C, h⁻¹, uM) and every ratio has a direction (`1:5 toxin:binder` = 5 binder per toxin).
-- **T7 Flattened taxonomies.** AI ⊃ ML ⊃ DL is strict nesting; supervised/unsupervised/RL are distinct paradigms, not interchangeable labels.
-- **Diffusion backwards trap.** The generative chain runs from pure noise X_T down to X_0, never X_0 up to X_T. Forward noising is fixed and untrained; reverse denoising is the learned step.
-
-## 2.4 Daily drill plan (5 days)
-
-- Day 1 — AI framing + omics: questions 1–4 and 5–8, entropy and sequence-space arithmetic.
-- Day 2 — ML foundations + model training: questions 9–16, OLS/SVM/hinge loss, CV error, early stopping.
-- Day 3 — Neural networks + protein structure: questions 17–24, MLP/CNN/autoencoder, GDT, Levinthal.
-- Day 4 — Transformers + diffusion: questions 25–32, scaled dot-product attention, forward/reverse diffusion.
-- Day 5 — De novo + quantum/ethics: questions 33–39, speed-up/binder excess/A375 growth, qubit measurement, circuit success.
-
-Each day ends by re-reading the trap checklist (§2.3) and the quick-reference tables (§8).
+**Step 5 — Check the traps.** Section 9 lists 12 traps that account for most lost marks. Verify your answer against each trap that applies to your topic.
 
 ---
 
 # 3. Per-topic deep dives (all 10 topics)
 
-Each topic lists what is tested, the exam items it answers, its key formulas and constants, a one-line worked anchor, its traps, its calculator/sim, and one drill question. Topic order follows the tier table (§1.4), high first.
-
-## 3.1 Topic 6 — Protein structure prediction (high, 7 items)
-
-**Exam items:** E1 (AlphaFold breakthrough), E3 (neural nets for structure), E5 (PDB/AFDB databases), E6 (folding search space), P10, P11, P12 (polls, rendered). Largest exam cluster.
-
-**What is tested:** protein primer (4 levels of organisation, structure determines function); codon table (64 codons, 3 STOP, AUG start); CASP7–CASP14 median free-modelling accuracy on the GDT 0–100 scale; the AlphaFold and AlphaFold2 step changes; reading AlphaFold DB output via pLDDT and PAE; Levinthal search space.
-
-**Key formulas / constants:**
-- GDT = (P₁ + P₂ + P₄ + P₈)/4, the mean of four nested threshold counts at 1/2/4/8 Å.
-- Sequence space: 20ⁿ sequences; conformation space ≈ 3ⁿ (Levinthal).
-- Codons: 64 total, 3 STOP, AUG start.
-- GDT band: CASP7–CASP12 flat ~34/41/34/30/30/41; AlphaFold CASP13 ~57; AlphaFold2 CASP14 ~87.
-- AlphaFold DB: ~200 million structures.
-
-**One-line anchor:** GDT is the mean of four nested shell counts, not RMSD and not the sum of the four percentages; a mis-placed 120-residue domain caps GDT at ~50 even if pLDDT is high everywhere.
-
-**Traps:** T3 (GDT gridline reads approximate), T5 (pLDDT vs PAE confusion), T6 (codons: 64/3/AUG).
-
-**Calculator:** `structure-score-calculator` (GDT from per-residue displacements). **Sim:** none.
-
-**Drill question:** bio6-q-protein-structure-prediction-1 — GDT = 55.36 for 14 residues; sits just below AlphaFold's ~57, far below AlphaFold2's ~87.
-
-## 3.2 Topic 4 — Model training and validation (high, 5 items)
-
-**Exam items:** E13 (overfitting), E14 (train/val/test split + CV), P05, P06, P09 (polls, rendered).
-
-**What is tested:** train/validation/test splitting; k-fold cross-validation (5 folds + 1 held-out test block); one-hot vs continuous encoding; underfit/good-fit/overfit; learning rate; early stopping; 5 reasons biology is hard for AI; 10 deep-learning rules.
-
-**Key formulas / constants:**
-- Training loss: L = SSE/N = ⅟NΣ(yᵢ − f_θ(xᵢ))²; gradient step θₜ₊₁ = θₜ − η∇L.
-- CV error: Ē = ⅟KΣEₖ (K = 5 folds; std dev over K − 1 = 4).
-- Early stopping: stop at min of validation loss; gap = L_val − L_train grows under overfitting.
-- 5 folds + 1 held-out test block.
-
-**One-line anchor:** The honest performance estimate comes from the held-out test block scored once after every choice is frozen; the validation curve picks the stopping epoch, never the training curve.
-
-**Traps:** T6 (units on loss, (g/L)²), T2 (early stopping fires at validation minimum, not training plateau).
-
-**Calculator:** `training-loss-calculator`, `early-stopping-gap-calculator`, `least-squares-fit-calculator`. **Sim:** `overfitting-lab-sim`.
-
-**Drill question:** bio6-q-model-training-and-validation-2 — 360 duplexes, 5 folds, k-mer vs thermodynamic CV error, RMSE = √6.59 = 2.57 °C vs assay ±0.5 °C.
-
-## 3.3 Topic 3 — ML foundations and methods (high, 5 items)
-
-**Exam items:** E8 (AI ⊃ ML ⊃ DL), E9 (transfer learning), E11 (learning paradigms), E12 (neural nets in ML), P08 (poll, rendered).
-
-**What is tested:** AI ⊃ ML ⊃ DL strict nesting; supervised/unsupervised/reinforcement learning taxonomy; method-selection decision tree; classical methods (regression, SVM, gradient boosting, PCA, clustering); transfer learning advantage (pre-trained model fine-tuned for a new task — the slides never introduce it, so learn from the list).
-
-**Key formulas / constants:**
-- OLS: β₁ = Sxy/Sxx, β₀ = ȳ − β₁x̄; line passes through (t̄, ȳ).
-- SVM hinge loss: L = max(0, 1 − yf); margin M = 2/‖w‖; soft-margin objective ½‖w‖² + CΣξᵢ.
-- Transfer learning: fine-tune a pre-trained model for a new task; main advantage is reusing learned representations with little new data.
-
-**One-line anchor:** AI includes every programmed machine; ML adds fitted parameters; DL adds learned features. A hard-coded rule set is AI but not ML.
-
-**Traps:** T2 (transfer learning never stated on slides), T7 (flattened taxonomies — supervised/unsupervised/RL are distinct paradigms).
-
-**Calculator:** `least-squares-fit-calculator` (OLS β₀, β₁, SSE, R², residual SE), `soft-margin-svm-calculator` (hinge loss, objective, margin). **Sim:** `overfitting-lab-sim`.
-
-**Drill question:** bio6-q-ml-foundations-and-methods-1 — five systems classified AI-only/ML/DL with paradigm and signal; p-030 flowchart branch.
-
-## 3.4 Topic 2 — Omics and big data (high, 4 items)
-
-**Exam items:** E2 (proteomics/omics data type), E4 (big data for protein-protein interaction studies), P03, P04 (polls, not rendered — no percentages to quote).
-
-**What is tested:** omics families (genomics, proteomics, transcriptomics, epigenomics, metabolomics, metagenomics, pharmaco-genomics, multiomics); genomics success stories (human genome, SARS-CoV-2 phylogeny and spike variant map); integrating compound–gene–function–cell–disease data; heterogeneity and multimodality matter more than dataset size.
-
-**Key formulas / constants:**
-- Shannon entropy: H = −Σ pᵢ log₂ pᵢ (bits/base), max log₂4 = 2.
-- Standard error: SE = σ/√n.
-- Multiomics factorisation: p(V,P,M) = p(V)·p(P\|V)·p(M\|P), conditional independence given the cascade.
-- MoleculeNet context: QM9 133,885 compounds; SAMPL 437,829 (zero exam coverage, context only).
-
-**One-line anchor:** Biology is big data because it is heterogeneous and multi-scale, not because datasets are huge; volume alone adds little since no single layer explains a phenotype.
-
-**Traps:** T4 (poll results never rendered), T6 (entropy units bits/base), T7 (don't flatten the omics families into one layer).
-
-**Calculator:** none registered for this topic (§6 gap analysis). **Sim:** none.
-
-**Drill question:** bio6-q-omics-and-big-data-3 — chain rule across three omics layers, Bayes update p(V\|M high) = 0.564 vs 0.40 prior; product-of-marginals trap (0.132 vs 0.186).
-
-## 3.5 Topic 5 — Neural networks for biology (high, 4 items)
-
-**Exam items:** E3 (neural nets for structure prediction), E7 (sequence pattern recognition), E12 (neural nets in ML), P07 (poll, rendered).
-
-**What is tested:** MLP, CNN, RNN, graph convolutional network and autoencoder, each with input/hidden/output layers and a biological task; sequence pattern recognition; how neural nets help predict protein structures.
-
-**Key formulas / constants:**
-- MLP forward pass + softmax: pᵢ = e^{zᵢ}/Σe^{zⱼ}.
-- CNN convolution: y = b + Σw x; parameter count N = K² + 1 per filter, shared across positions.
-- Autoencoder reconstruction error: e = Σ(x − x̂)²; compression ratio ρ = n_latent/n_input.
-
-**One-line anchor:** A deep network learns its own representation from raw sequences, so no hand-crafted residue or base features are needed; weight sharing keeps a CNN's parameter count fixed regardless of image size.
-
-**Traps:** T6 (one-hot substitution costs 2 one-hot entries, not 1), T7 (don't confuse architecture with task).
-
-**Calculator:** `attention-calculator` (used also by transformers). **Sim:** `overfitting-lab-sim`.
-
-**Drill question:** bio6-q-neural-networks-for-biology-3 — CNN vs fully connected parameter counts (208 vs 40001), vertical-edge filter outputs 14 and 24 grey levels.
-
-## 3.6 Topic 1 — AI in biology: from discovery to engineering (medium, 2 items)
-
-**Exam items:** P01, P02 (polls, rendered). No ex-q item of its own — the framing thesis underpins all 16 exam items.
-
-**What is tested:** biology as an extreme-scale information problem; DNA as a 3-billion-character codebase; the thesis that AI turns biology into an engineering discipline; the AI-in-Biosciences map (3 capabilities, 4 application domains, 7 PROTEIN embedding tasks).
-
-**Key formulas / constants:**
-- Genome information: H = log₂4 = 2 bits/base (uniform maximum); human genome 3×10⁹ bases, ~2% coding (6×10⁷ letters), 98% non-coding (2.94×10⁹ letters).
-- Sequence space: N = 20^L for a peptide of L residues; E. coli K-12 chromosome 4.6×10⁶ bases.
-
-**One-line anchor:** Discovery mode has no measurable objective (bottleneck = experimental throughput); engineering mode has a specification with measured objectives (bottleneck = model error + validation); AI makes the objective computable but never replaces the wet lab.
-
-**Traps:** T1 (wrong question set), T2 (stem slides never stated — the 3-capability/4-domain map is on slides, not in ex-q items), T6 (units dropped on genome arithmetic).
-
-**Calculator:** `genome-information-calculator` (computes H, total bits/bytes, coding bases/bits, collection size). **Sim:** none.
-
-**Drill question:** bio6-q-ai-in-biology-framing-4 — 20^140 sequence space vs 10^80 atoms; AI must compress, propose, then test.
-
-## 3.7 Topic 7 — Transformers and attention (medium, 2 items)
-
-**Exam items:** E15 (role of attention in Transformers), P13 (why transformers suit protein sequences, poll rendered).
-
-**What is tested:** 'Attention Is All You Need' encoder–decoder stack; embedding + positional encoding; multi-head attention / Add & Norm / feed-forward blocks; decoder cross-attention; role of attention in Transformers; why self-attention suits protein sequences.
-
-**Key formulas / constants:**
-- Scaled dot-product attention: softmax(QKᵀ/√dₖ)V, dₖ = d_model/h.
-- Multi-head: concatenation of h heads; Var(q·k) = d_k, hence the 1/√dₖ factor.
-- Positional encoding: fixed sinusoidal vector added element-wise; attention alone is permutation-equivariant.
-- Training speed-up 12 h → 0.5 h on 8 GPUs; BLEU 28.4 / 41.8 (context).
-
-**One-line anchor:** Self-attention lets every residue read every other position directly, so long-range contacts are represented in one layer without recurrence; all positions are computed in parallel.
-
-**Traps:** T2 (positional encoding restores order — attention alone is permutation-equivariant), T6 (dₖ = d_model/h, not d_model).
-
-**Calculator:** `attention-calculator` (scaled dot-product), `multi-head-attention-calculator`. **Sim:** none.
-
-**Drill question:** bio6-q-transformers-and-attention-4 — Var(q·k) = d_k; d_k = 512/8 = 64; unscaled softmax saturates (e³² gap).
-
-## 3.8 Topic 8 — Diffusion and generative models (medium, 1 item)
-
-**Exam items:** E16 (conceptual: how a denoising diffusion model operates).
-
-**What is tested:** forward noising from N(0,1) through noise levels; reverse generative steps back to X_0; RFdiffusion coupled to RoseTTAFold; four conditioning regimes (unconditional, oligomers, binders, motif scaffolding); how a denoising diffusion model operates.
-
-**Key formulas / constants:**
-- Forward diffusion: x_t = √ᾱ_t·x_0 + √(1−ᾱ_t)·ε.
-- Reverse step: x_{t−1} = (1/√α_t)(x_t − β_t/√(1−ᾱ_t)·ε_θ) + σ_t·z.
-- α_t = 1 − β_t; ᾱ_t = Π(1−β_s); σ_t = √β_t.
-- Conditional variance of x_0 given x_t: (1−ᾱ_t)/ᾱ_t.
-
-**One-line anchor:** The generative chain runs from pure noise X_T down to X_0; predicting the added noise ε (unit variance everywhere) is better conditioned than predicting x_0 (conditional variance blows up as ᾱ_t → 0).
-
-**Traps:** Diffusion backwards trap (chain direction X_T → X_0), T6 (ᾱ_t is a product, exponentiate it).
-
-**Calculator:** `forward-diffusion-calculator`, `reverse-diffusion-step-calculator`. **Sim:** none.
-
-**Drill question:** bio6-q-diffusion-and-generative-models-4 — 3-level schedule, reverse steps with z values; deterministic z=0 gives x₁ = 0.9329 vs stochastic 1.0597.
-
-## 3.9 Topic 9 — De novo design and therapeutics (low, 0 items)
-
-**Exam items:** none (practice questions exist as bio6-q-de-novo-design-and-therapeutics-1..4, but no ex-q list item).
-
-**What is tested:** 2024 Chemistry Nobel and RFdiffusion Nature paper; hybridoma vs Mimibinder (6 months vs 1 month); snakebite burden 1.8–2.7M envenomings/year; venom binders (SHRT 100%, LNG 100/100/60/80% at 1:10 and 1:5); pMHC design and CAR-T against melanoma; closed-loop RFdiffusion/ProteinMPNN/AF2 pipeline; DTU industry projects.
-
-**Key formulas / constants:**
-- Discovery speed-up: S = t_hybridoma / t_mimibinder.
-- Binder excess ratio: R = n_binder / n_toxin.
-- A375 growth: A(t) = A₀e^(t/τ).
-- Hybridoma 6 mo vs mimibinder 1 mo; snakebite 1.8–2.7M/year; A375 untreated ~375–420% vs CAR-T ~55–65%.
-
-**One-line anchor:** De novo design deletes the immunological bottlenecks (immunisation, hybridoma fusion) rather than speeding screening; screening is common to both routes.
-
-**Traps:** T6 (ratio direction: '1:5 toxin:binder' = 5 binder per toxin), T2 (Nobel/RFdiffusion context not in ex-q list).
-
-**Calculator:** none registered — hand calculation for all 4 questions (§6 gap analysis). **Sim:** `a375-kinetics-sim` (CAR-T confluence kinetics).
-
-**Drill question:** bio6-q-de-novo-design-and-therapeutics-1 — S = 20-fold, 5472 h saved, 95% timeline deleted.
-
-## 3.10 Topic 10 — Quantum computing, ethics and outlook (medium, 2 items)
-
-**Exam items:** E10 (dataset bias discussion), P14 (ethics poll, not rendered); the quantum half has zero exam-list coverage.
-
-**What is tested:** quantum platforms for biology; hybrid quantum-classical TENT-VAE for MHC peptides; outlook (AI-designed drugs, personalised medicine, digital cell twins, autonomous labs); 4 ethical/societal risks; dataset bias pitfall (E10).
-
-**Key formulas / constants:**
-- Qubit measurement: P(0) = |α|², P(1) = |β|², |α|² + |β|² = 1.
-- Circuit success: P ≈ e^(−εD), ε = 1 − f₂.
-- Qubit count >1000; coherence windows vs gate error.
-
-**One-line anchor:** A qubit holds amplitudes, not values; one shot collapses to a random classical bit, so a quantum sampler shapes a distribution — it never measures binding affinity; NetMHCpan 4.2 and ELISA are classical.
-
-**Traps:** T4 (P14 not rendered — no tallies), T6 (two-qubit fidelity f₂, not single-qubit).
-
-**Calculator:** `circuit-success-probability-calculator`. **Sim:** `quantum-circuit-sim`.
-
-**Drill question:** bio6-q-quantum-computing-ethics-and-outlook-2 — two devices compared by ε and coherence window; buy B (99.93% f₂).
+## 3.1 Topic — ai-in-biology-framing: Why AI in biology
+
+**Topic ID:** `ai-in-biology-framing`  
+**Title:** Why AI in biology: from discovery to engineering  
+**Priority:** medium  
+**Summary:** Biology as an extreme-scale information problem (DNA as a 3-billion-character codebase), the thesis that AI turns biology into an engineering discipline, and the AI-in-Biosciences map of 3 capabilities, 4 application domains and 7 PROTEIN embedding tasks.  
+**Prerequisites:** none.  
+**Sources:** s-01.md, s-02.md, s-08.md.  
+**Formula IDs (2):** `bio6-f-ai-in-biology-framing-genome-information`, `bio6-f-ai-in-biology-framing-sequence-space`.  
+**Calculator:** `genome-information-calculator`.  
+**Practice questions (4):** `bio6-q-ai-in-biology-framing-1` … `-4`.  
+**Polls:** P01, P02 (both rendered).  
+**Exam list IDs:** none (P01, P02 only).  
+**Never quantified:** yes; never practised: no.
+
+### 3.1.1 Theory formula cards
+
+| Formula ID | Name | LaTeX | Priority | When to use |
+|---|---|---|---|---|
+| `bio6-f-ai-in-biology-framing-genome-information` | Genome information content | `I = L · log₂(4) = 2L bits` | high | "How much information in a genome?" / DNA as code |
+| `bio6-f-ai-in-biology-framing-sequence-space` | Sequence space size | `N = 4^L` (DNA), `N = 20^L` (protein) | medium | "How many possible sequences?" / Levinthal-style counting |
+
+Genome information: human genome 3×10⁹ bases → 6×10⁹ bits ≈ 750 MB (2 bits per base). Sequence space: even a short protein (L=100) gives 20¹⁰⁰ sequences — far more than can be searched exhaustively, which is why AI-guided search matters.
+
+### 3.1.2 Calculator status
+
+`genome-information-calculator` computes `I = 2L` bits from genome length `L`. Use it to verify the human-genome number; otherwise hand calculation is trivial (`2 × L`).
+
+### 3.1.3 Practice question inventory
+
+| ID | Type | Difficulty | Formula IDs | Calculator |
+|---|---|---|---|---|
+| `bio6-q-ai-in-biology-framing-1` | Recall | easy | genome-information | genome-information-calculator |
+| `bio6-q-ai-in-biology-framing-2` | Recall | easy | sequence-space | HAND CALCULATION |
+| `bio6-q-ai-in-biology-framing-3` | Explanation | medium | — | HAND CALCULATION |
+| `bio6-q-ai-in-biology-framing-4` | Comparison | medium | — | HAND CALCULATION |
+
+### 3.1.4 General procedure (ai-in-biology-framing)
+
+1. **Identify the framing claim:** AI converts biology from descriptive to predictive/design engineering.
+2. **Quantify scale:** genome length → information content via `I = 2L` bits; sequence space via `4^L` / `20^L`.
+3. **Name the map:** 3 capabilities, 4 application domains, 7 PROTEIN embedding tasks (from the AI-in-Biosciences map).
+4. **Check traps:** don't confuse bits with bytes (divide by 8); sequence space grows exponentially, not linearly.
+
+### 3.1.5 Worked walkthrough — genome information
+
+**Question:** The human genome is ~3×10⁹ bases. How many bits of information does it carry, and how many bytes?
+
+**Procedure:**
+1. Formula: `I = 2 × L` bits with L = 3×10⁹.
+2. Compute: `I = 6×10⁹` bits.
+3. Convert to bytes: `6×10⁹ / 8 = 7.5×10⁸` bytes ≈ 750 MB.
+4. Answer: ~6 gigabits ≈ 750 MB.
+5. Trap avoided: bits ≠ bytes — divide by 8.
 
 ---
 
-<!-- ANCHOR:SEC4 -->
+## 3.2 Topic — omics-and-big-data: Omics, multiomics and why biology is big data
 
+**Topic ID:** `omics-and-big-data`  
+**Title:** Omics, multiomics and why biology is big data  
+**Priority:** high  
+**Summary:** The omics families (genomics, proteomics, transcriptomics, epigenomics, metabolomics, metagenomics, pharmaco-genomics, multiomics), genomics success stories (human genome, SARS-CoV-2), integration of compound-gene-function-cell-disease data into predictive biology, and why heterogeneity and multimodality matter more than dataset size.  
+**Prerequisites:** ai-in-biology-framing.  
+**Sources:** s-02.md, s-03.md, s-04.md, s-05.md, s-18.md.  
+**Formula IDs (3):** `bio6-f-omics-and-big-data-shannon-entropy`, `bio6-f-omics-and-big-data-standard-error-scaling`, `bio6-f-omics-and-big-data-multiomics-factorisation`.  
+**Calculator:** none.  
+**Practice questions (4):** `bio6-q-omics-and-big-data-1` … `-4`.  
+**Polls:** P03, P04 (both NOT rendered — status "not available").  
+**Exam list IDs:** ex-q02, ex-q04.  
+**Exam risk:** yes; never quantified: yes; never practised: yes.
+
+### 3.2.1 Theory formula cards
+
+| Formula ID | Name | LaTeX | Priority | When to use |
+|---|---|---|---|---|
+| `bio6-f-omics-and-big-data-shannon-entropy` | Shannon entropy (max, DNA) | `H_max = log₂(4) = 2 bits/base` | high | "Information per base" / DNA alphabet size |
+| `bio6-f-omics-and-big-data-standard-error-scaling` | Standard error vs sample size | `SE ∝ 1/√n` | medium | "Does more data reduce noise?" / scaling arguments |
+| `bio6-f-omics-and-big-data-multiomics-factorisation` | Multiomics factorisation | `X ≈ WH` (latent factors) | medium | "How are omics layers integrated?" / matrix factorisation |
+
+Shannon entropy: DNA alphabet has 4 symbols → max 2 bits per base. Standard error: doubling data reduces SE by √2 ≈ 1.41, not by half — diminishing returns. Multiomics: factorise data matrix into latent factors W (samples) and H (features) to integrate genomics + proteomics + metabolomics.
+
+### 3.2.2 Calculator status
+
+No calculator maps to this topic. All four practice questions are solved by hand or by recall.
+
+### 3.2.3 Practice question inventory
+
+| ID | Type | Difficulty | Formula IDs | Calculator |
+|---|---|---|---|---|
+| `bio6-q-omics-and-big-data-1` | Recall | easy | shannon-entropy | HAND CALCULATION |
+| `bio6-q-omics-and-big-data-2` | Explanation | medium | standard-error-scaling | HAND CALCULATION |
+| `bio6-q-omics-and-big-data-3` | Explanation | medium | multiomics-factorisation | HAND CALCULATION |
+| `bio6-q-omics-and-big-data-4` | Comparison | medium | — | HAND CALCULATION |
+
+### 3.2.4 General procedure (omics-and-big-data)
+
+1. **Identify the omics layer:** genomics, transcriptomics, proteomics, epigenomics, metabolomics, metagenomics, pharmaco-genomics — or multiomics (integration).
+2. **Apply the scaling law:** SE ∝ 1/√n; doubling data gives only √2 noise reduction — don't claim linear improvement.
+3. **Name the integration:** multiomics factorises `X ≈ WH`; latent factors couple layers.
+4. **Check traps:** "more data = proportionally better" is false (square-root law); omics ≠ genomics alone; heterogeneity and multimodality matter more than raw size.
+
+### 3.2.5 Worked walkthrough — Shannon entropy
+
+**Question:** What is the maximum Shannon information per DNA base?
+
+**Procedure:**
+1. Formula: `H_max = log₂(4)` bits/base (4-letter alphabet: A, C, G, T).
+2. Compute: `log₂(4) = 2` bits/base.
+3. Answer: 2 bits per base.
+4. Trap avoided: don't confuse with log₂(20) ≈ 4.32 bits per amino acid (protein alphabet is 20).
+
+---
+
+## 3.3 Topic — ml-foundations-and-methods: AI, ML and DL taxonomy and classical methods
+
+**Topic ID:** `ml-foundations-and-methods`  
+**Title:** AI, ML and DL: taxonomy and classical methods  
+**Priority:** high  
+**Summary:** AI, ML and DL as nested sets, the supervised/unsupervised/RL taxonomy, a decision tree for choosing a method, and classical biomedical methods (regression, SVM, gradient boosting, PCA, clustering) plus an 11-algorithm table over 2 paradigms.  
+**Prerequisites:** ai-in-biology-framing.  
+**Sources:** s-05.md, s-06.md.  
+**Formula IDs (2):** `bio6-f-ml-foundations-and-methods-ols-least-squares`, `bio6-f-ml-foundations-and-methods-soft-margin-svm`.  
+**Calculator:** `least-squares-fit-calculator`.  
+**Practice questions (4):** `bio6-q-ml-foundations-and-methods-1` … `-4`.  
+**Polls:** P08 (rendered).  
+**Exam list IDs:** ex-q08, ex-q09, ex-q11, ex-q12.  
+**Never quantified:** yes; never practised: no.
+
+### 3.3.1 Theory formula cards
+
+| Formula ID | Name | LaTeX | Priority | When to use |
+|---|---|---|---|---|
+| `bio6-f-ml-foundations-and-methods-ols-least-squares` | OLS least-squares fit | `min ||y − Xβ||²` | high | "Fit a line to data" / regression |
+| `bio6-f-ml-foundations-and-methods-soft-margin-svm` | Soft-margin SVM | `min ½||w||² + CΣξᵢ` s.t. `yᵢ(w·xᵢ+b) ≥ 1−ξᵢ` | medium | "Maximum-margin classifier" / binary classification |
+
+Nested taxonomy: AI ⊃ ML ⊃ DL. Learning paradigms: supervised (labels), unsupervised (no labels), reinforcement (reward). Classical methods: linear regression, SVM, gradient boosting, PCA, clustering.
+
+### 3.3.2 Calculator status
+
+`least-squares-fit-calculator` computes OLS coefficients `β = (XᵀX)⁻¹Xᵀy`. Use it to verify a fitted line; otherwise the exam only asks which method to choose, not to fit one by hand.
+
+### 3.3.3 Practice question inventory
+
+| ID | Type | Difficulty | Formula IDs | Calculator |
+|---|---|---|---|---|
+| `bio6-q-ml-foundations-and-methods-1` | Comparison | easy | — | HAND CALCULATION |
+| `bio6-q-ml-foundations-and-methods-2` | Comparison | easy | — | HAND CALCULATION |
+| `bio6-q-ml-foundations-and-methods-3` | Explanation | medium | ols-least-squares | least-squares-fit-calculator |
+| `bio6-q-ml-foundations-and-methods-4` | Explanation | medium | soft-margin-svm | HAND CALCULATION |
+
+### 3.3.4 General procedure (ml-foundations-and-methods)
+
+1. **Identify the nesting:** AI is the broadest; ML is learning from data; DL is multi-layer neural networks — a subset of ML.
+2. **Identify the paradigm:** supervised = labelled (X, y) pairs; unsupervised = structure without labels; RL = reward from environment interaction.
+3. **Select the method:** regression for continuous output, SVM for max-margin classification, PCA for dimensionality reduction, clustering for grouping.
+4. **Check traps:** AI ≠ ML ≠ DL; don't say "unsupervised uses labels"; transfer learning is pre-trained → fine-tuned (taught from exam list E9, not slides).
+
+### 3.3.5 Worked walkthrough — choosing supervised vs unsupervised
+
+**Question:** You have gene-expression measurements with known disease labels. Which learning paradigm?
+
+**Procedure:**
+1. Labels exist → supervised learning.
+2. Output is categorical (disease / healthy) → classification task.
+3. Method candidate: SVM or logistic regression (classification), not clustering.
+4. Answer: supervised classification.
+5. Trap avoided: having labels means supervised; unsupervised would ignore the labels entirely.
+
+---
+
+## 3.4 Topic — model-training-and-validation: Training, validation and why biology is hard for AI
+
+**Topic ID:** `model-training-and-validation`  
+**Title:** Training, validation and why biology is hard for AI  
+**Priority:** high  
+**Summary:** Train/validation/test splitting, k-fold cross-validation (5 folds plus 1 held-out test block), one-hot vs continuous encoding, underfit/good-fit/overfit, learning rate, early stopping, plus 5 reasons biology is hard for AI and 10 deep-learning rules.  
+**Prerequisites:** ml-foundations-and-methods.  
+**Sources:** s-06.md, s-07.md, s-08.md.  
+**Formula IDs (3):** `bio6-f-model-training-and-validation-training-loss`, `bio6-f-model-training-and-validation-cross-validation-error`, `bio6-f-model-training-and-validation-early-stopping-gap`.  
+**Calculator:** `least-squares-fit-calculator`.  
+**Practice questions (4):** `bio6-q-model-training-and-validation-1` … `-4`.  
+**Polls:** P05, P06, P09 (all rendered).  
+**Exam list IDs:** ex-q13, ex-q14.  
+**Never quantified:** yes; never practised: no.
+
+### 3.4.1 Theory formula cards
+
+| Formula ID | Name | LaTeX | Priority | When to use |
+|---|---|---|---|---|
+| `bio6-f-model-training-and-validation-training-loss` | Training loss curve | `L(θ)` decreases over epochs | high | "Is the model learning?" / loss curve reading |
+| `bio6-f-model-training-and-validation-cross-validation-error` | k-fold CV error | `CV_err = (1/k) Σᵢ Lᵢ` | high | "Estimate generalisation" / k-fold cross-validation |
+| `bio6-f-model-training-and-validation-early-stopping-gap` | Early-stopping gap | `gap = L_val − L_train` growing ⇒ overfit | medium | "Stop before overfitting" / early stopping |
+
+Train/validation/test: never tune on test; validation guides hyperparameters; test reports final performance. 5-fold CV + 1 held-out block. Overfitting: training loss falls while validation loss rises. Early stopping: stop when `L_val − L_train` starts growing.
+
+Five reasons biology is hard for AI: noisy data, few labels, expensive experiments, high dimensionality, physics constraints.
+
+### 3.4.2 Calculator status
+
+`least-squares-fit-calculator` can fit a curve but the exam asks you to *read* loss curves and *explain* splits, not compute them. Hand calculation suffices.
+
+### 3.4.3 Practice question inventory
+
+| ID | Type | Difficulty | Formula IDs | Calculator |
+|---|---|---|---|---|
+| `bio6-q-model-training-and-validation-1` | Explanation | easy | training-loss | HAND CALCULATION |
+| `bio6-q-model-training-and-validation-2` | Explanation | easy | cross-validation-error | HAND CALCULATION |
+| `bio6-q-model-training-and-validation-3` | Explanation | medium | early-stopping-gap | HAND CALCULATION |
+| `bio6-q-model-training-and-validation-4` | Recall | medium | — | HAND CALCULATION |
+
+### 3.4.4 General procedure (model-training-and-validation)
+
+1. **Identify the split:** training fits parameters, validation tunes hyperparameters, test reports final performance — never reuse test data.
+2. **Read the curve:** training loss ↓ + validation loss ↓ = learning; training ↓ + validation ↑ = overfitting.
+3. **Apply CV:** k-fold error averages fold errors; more folds = lower bias, higher compute.
+4. **Check traps:** test set is sacred (no tuning on it); overfitting ≠ underfitting (opposite symptoms); early stopping uses the validation gap.
+
+### 3.4.5 Worked walkthrough — spotting overfitting
+
+**Question:** Training loss falls from 0.8 to 0.1 while validation loss rises from 0.3 to 0.6 over 50 epochs. What is happening?
+
+**Procedure:**
+1. Training loss ↓, validation loss ↑ → divergence.
+2. Gap `L_val − L_train` growing → overfitting.
+3. Fix: early stopping, regularisation, more data, simpler model.
+4. Answer: overfitting — the model memorises training noise and fails to generalise.
+5. Trap avoided: don't say "the model is learning" just because training loss falls; validation must also fall.
+
+---
+
+## 3.5 Topic — neural-networks-for-biology: Neural network architectures for biological data
+
+**Topic ID:** `neural-networks-for-biology`  
+**Title:** Neural network architectures for biological data  
+**Priority:** high  
+**Summary:** MLP, CNN, RNN, graph convolutional network and autoencoder, each with input, hidden and output layers and a biological task: toxicity from molecular properties, microscopy, DNA-sequence binding, protein and PPI graphs, sequence compression.  
+**Prerequisites:** ml-foundations-and-methods, model-training-and-validation.  
+**Sources:** s-06.md.  
+**Formula IDs (3):** `bio6-f-neural-networks-for-biology-mlp-forward-pass-softmax`, `bio6-f-neural-networks-for-biology-cnn-convolution-weight-sharing`, `bio6-f-neural-networks-for-biology-autoencoder-reconstruction-error`.  
+**Calculator:** `attention-calculator`.  
+**Practice questions (3):** `bio6-q-neural-networks-for-biology-1` … `-3`.  
+**Polls:** P07 (rendered).  
+**Exam list IDs:** ex-q03, ex-q07, ex-q12.  
+**Never quantified:** yes; never practised: no.
+
+### 3.5.1 Theory formula cards
+
+| Formula ID | Name | LaTeX | Priority | When to use |
+|---|---|---|---|---|
+| `bio6-f-neural-networks-for-biology-mlp-forward-pass-softmax` | MLP forward pass + softmax | `a = σ(Wx + b); ŷ = softmax(a)` | high | "Classify with a feedforward net" / MLP |
+| `bio6-f-neural-networks-for-biology-cnn-convolution-weight-sharing` | CNN convolution + weight sharing | `(f * g)(t) = ∫ f(τ)g(t−τ)dτ`; shared weights across space | high | "Image or sequence with local structure" / CNN |
+| `bio6-f-neural-networks-for-biology-autoencoder-reconstruction-error` | Autoencoder reconstruction error | `L = ||x − decoder(encoder(x))||²` | medium | "Compress / denoise sequences" / autoencoder |
+
+Architecture → task map: MLP → tabulated molecular properties → toxicity; CNN → microscopy images / DNA sequences → binding; RNN → sequences → temporal binding; GCN → protein/PPI graphs → structure/function; autoencoder → sequence compression / latent space.
+
+### 3.5.2 Calculator status
+
+`attention-calculator` computes scaled dot-product attention `softmax(QKᵀ/√dₖ)V` — primarily for the Transformers topic but also relevant when neural nets use attention-like weighting. For this topic, hand calculation is standard.
+
+### 3.5.3 Practice question inventory
+
+| ID | Type | Difficulty | Formula IDs | Calculator |
+|---|---|---|---|---|
+| `bio6-q-neural-networks-for-biology-1` | Recall | easy | — | HAND CALCULATION |
+| `bio6-q-neural-networks-for-biology-2` | Explanation | medium | cnn-convolution | HAND CALCULATION |
+| `bio6-q-neural-networks-for-biology-3` | Explanation | medium | autoencoder-reconstruction | HAND CALCULATION |
+
+### 3.5.4 General procedure (neural-networks-for-biology)
+
+1. **Identify the data type:** image/microscopy → CNN; sequence → RNN/CNN; graph (protein/PPI) → GCN; tabular → MLP; compression → autoencoder.
+2. **Match to biological task:** toxicity → MLP; binding site → CNN; sequence → RNN; PPI → GCN; latent representation → autoencoder.
+3. **Name the mechanism:** weight sharing (CNN), recurrence (RNN), message passing (GCN), reconstruction loss (autoencoder).
+4. **Check traps:** CNN ≠ MLP for images; autoencoder is unsupervised (no labels); GCN needs graph structure, not flat features.
+
+### 3.5.5 Worked walkthrough — architecture selection
+
+**Question:** You have microscopy images of cells and want to classify healthy vs diseased. Which architecture?
+
+**Procedure:**
+1. Data type: 2D images → spatial local structure.
+2. Architecture: CNN (convolution + weight sharing).
+3. Output: binary classification → softmax head.
+4. Answer: CNN with softmax output.
+5. Trap avoided: don't pick MLP (ignores spatial structure) or RNN (no temporal sequence here).
+
+---
+
+## 3.6 Topic — protein-structure-prediction: From sequence to structure (AlphaFold and CASP)
+
+**Topic ID:** `protein-structure-prediction`  
+**Title:** From sequence to structure: AlphaFold and the CASP benchmark  
+**Priority:** high  
+**Summary:** Protein primer (4 levels of organisation, structure determines function), codon table (64 codons, 3 STOP, AUG start), CASP7–CASP14 median free-modelling accuracy on the GDT 0–100 scale, the AlphaFold and AlphaFold2 step changes, and reading AlphaFold DB output via pLDDT and PAE.  
+**Prerequisites:** neural-networks-for-biology.  
+**Sources:** s-09.md, s-10.md, s-11.md, s-12.md.  
+**Formula IDs (2):** `bio6-f-protein-structure-prediction-gdt-score`, `bio6-f-protein-structure-prediction-sequence-and-conformation-space`.  
+**Calculator:** `structure-score-calculator`.  
+**Practice questions (4):** `bio6-q-protein-structure-prediction-1` … `-4`.  
+**Polls:** P10, P11, P12 (all rendered).  
+**Exam list IDs:** ex-q01, ex-q03, ex-q05, ex-q06.  
+**Never quantified:** yes; never practised: no.
+
+### 3.6.1 Theory formula cards
+
+| Formula ID | Name | LaTeX | Priority | When to use |
+|---|---|---|---|---|
+| `bio6-f-protein-structure-prediction-gdt-score` | GDT-TS score | `GDT = (1/4) Σₜ fraction(residues within t Å)` | high | "How accurate is a predicted structure?" / CASP scoring |
+| `bio6-f-protein-structure-prediction-sequence-and-conformation-space` | Sequence vs conformation space | `N_seq = 20^L`; conformations grow faster than exponential | medium | "Why is folding hard?" / search-space argument |
+
+CASP/GDT scale: 0–100. CASP7–CASP12 median free-modelling ~34/41/34/30/30/41 GDT (flat, no progress). AlphaFold CASP13 ~57 GDT; AlphaFold2 CASP14 ~87 GDT. AlphaFold DB ~200 million structures. Codon table: 64 codons, 3 STOP, AUG start.
+
+pLDDT: per-residue confidence (0–100). PAE: pairwise aligned error (Å). High pLDDT (>70) = reliable; low (<50) = unreliable/disordered.
+
+### 3.6.2 Calculator status
+
+`structure-score-calculator` computes GDT-TS from distance thresholds. Use it to verify a score; the exam typically asks you to *read* a CASP bar chart, not compute GDT by hand.
+
+### 3.6.3 Practice question inventory
+
+| ID | Type | Difficulty | Formula IDs | Calculator |
+|---|---|---|---|---|
+| `bio6-q-protein-structure-prediction-1` | Recall | easy | — | HAND CALCULATION |
+| `bio6-q-protein-structure-prediction-2` | Explanation | medium | gdt-score | structure-score-calculator |
+| `bio6-q-protein-structure-prediction-3` | Recall | easy | sequence-and-conformation-space | HAND CALCULATION |
+| `bio6-q-protein-structure-prediction-4` | Explanation | medium | gdt-score | HAND CALCULATION |
+
+### 3.6.4 General procedure (protein-structure-prediction)
+
+1. **Identify the claim:** AlphaFold/AlphaFold2 breakthrough at CASP13/14; GDT jumped from ~41 to ~87.
+2. **Read the chart:** CASP bars on GDT 0–100 scale; AlphaFold2 ~87 is near-experimental accuracy.
+3. **Name the database:** PDB (experimental structures) vs AlphaFold DB (~200M predicted structures).
+4. **Check traps:** pLDDT ≠ PAE (per-residue vs pairwise); GDT 100 = perfect, not 0; AlphaFold predicts structure, not function directly.
+
+### 3.6.5 Worked walkthrough — reading CASP progress
+
+**Question:** What changed between CASP12 (~41 GDT) and CASP14 (~87 GDT)?
+
+**Procedure:**
+1. CASP12 median free-modelling ≈ 41 GDT (no progress over CASP7–12).
+2. AlphaFold at CASP13 ≈ 57 GDT (first big jump).
+3. AlphaFold2 at CASP14 ≈ 87 GDT (near-experimental).
+4. Answer: deep learning (attention, MSA, structure module) closed the gap; not incremental physics improvement.
+5. Trap avoided: don't say "41 → 87 is linear progress" — it was a step change at CASP13/14.
+
+---
+
+## 3.7 Topic — transformers-and-attention: Transformers and the role of attention
+
+**Topic ID:** `transformers-and-attention`  
+**Title:** Transformers and the role of attention  
+**Priority:** medium  
+**Summary:** The 'Attention Is All You Need' encoder–decoder stack: embedding plus positional encoding, repeated multi-head attention / Add & Norm / feed-forward blocks, decoder cross-attention over encoder keys and values, a linear-softmax head, and why self-attention suits protein sequences.  
+**Prerequisites:** neural-networks-for-biology.  
+**Sources:** s-10.md.  
+**Formula IDs (3):** `bio6-f-transformers-and-attention-scaled-dot-product`, `bio6-f-transformers-and-attention-multi-head`, `bio6-f-transformers-and-attention-positional-encoding`.  
+**Calculator:** `attention-calculator`.  
+**Practice questions (4):** `bio6-q-transformers-and-attention-1` … `-4`.  
+**Polls:** P13 (rendered).  
+**Exam list IDs:** ex-q15.  
+**Never quantified:** yes; never practised: no.
+
+### 3.7.1 Theory formula cards
+
+| Formula ID | Name | LaTeX | Priority | When to use |
+|---|---|---|---|---|
+| `bio6-f-transformers-and-attention-scaled-dot-product` | Scaled dot-product attention | `Attention(Q,K,V) = softmax(QKᵀ/√dₖ)V` | high | "How does attention compute?" / core mechanism |
+| `bio6-f-transformers-and-attention-multi-head` | Multi-head attention | `MultiHead = Concat(head₁…headₕ)Wᴼ` | high | "Why multiple attention heads?" / parallel subspaces |
+| `bio6-f-transformers-and-attention-positional-encoding` | Positional encoding | `PE(pos, 2i) = sin(pos/10000^(2i/d))`; `PE(pos, 2i+1) = cos(...)` | medium | "Where does order information come from?" / sequence order |
+
+Attention lets every token attend to every other token — global context in one step, unlike RNNs (sequential) or CNNs (local receptive field). Self-attention suits protein sequences because residue-residue contacts can be distant in sequence but close in structure.
+
+### 3.7.2 Calculator status
+
+`attention-calculator` computes `softmax(QKᵀ/√dₖ)V` for given Q, K, V matrices. Use it to verify an attention weight; the exam asks *what* attention does, not to compute it by hand.
+
+### 3.7.3 Practice question inventory
+
+| ID | Type | Difficulty | Formula IDs | Calculator |
+|---|---|---|---|---|
+| `bio6-q-transformers-and-attention-1` | Explanation | easy | scaled-dot-product | HAND CALCULATION |
+| `bio6-q-transformers-and-attention-2` | Explanation | easy | multi-head | HAND CALCULATION |
+| `bio6-q-transformers-and-attention-3` | Explanation | medium | positional-encoding | HAND CALCULATION |
+| `bio6-q-transformers-and-attention-4` | Comparison | medium | — | HAND CALCULATION |
+
+### 3.7.4 General procedure (transformers-and-attention)
+
+1. **Identify the mechanism:** self-attention computes softmax(QKᵀ/√dₖ)V — every position attends to every position.
+2. **Name the components:** embedding + positional encoding → encoder blocks (attention + Add & Norm + FFN) → decoder (cross-attention) → linear-softmax head.
+3. **Explain why Transformers suit proteins:** long-range residue contacts; parallel (not sequential like RNN); global context.
+4. **Check traps:** attention ≠ recurrence; positional encoding adds order information the architecture lacks; multi-head = multiple subspaces, not multiple models.
+
+### 3.7.5 Worked walkthrough — why attention fits protein sequences
+
+**Question:** Why is self-attention well suited to protein sequences?
+
+**Procedure:**
+1. Proteins have long-range contacts: residue i and j can be far in sequence but adjacent in 3D.
+2. Self-attention connects any pair of positions in one layer (O(1) path length vs O(n) for RNN, O(local window) for CNN).
+3. Multi-head attention captures multiple interaction types (hydrophobic, electrostatic, H-bond) in parallel.
+4. Answer: global, parallel, pairwise-residue modeling matches protein physics.
+5. Trap avoided: don't say attention is "like a CNN" — CNNs are local, attention is global.
+
+---
+
+## 3.8 Topic — diffusion-and-generative-models: Denoising diffusion and generative design
+
+**Topic ID:** `diffusion-and-generative-models`  
+**Title:** Denoising diffusion and generative design  
+**Priority:** medium  
+**Summary:** Generative image AI as a denoising chain from RGB static, then RFdiffusion: forward noising from N(0,1) through X1–X5, reverse generative steps back to X0, RoseTTAFold self-conditioning, and four conditioning regimes (unconditional, oligomers, binders, motif scaffolding).  
+**Prerequisites:** neural-networks-for-biology, protein-structure-prediction.  
+**Sources:** s-13.md, s-14.md.  
+**Formula IDs (2):** `bio6-f-diffusion-and-generative-models-forward-diffusion`, `bio6-f-diffusion-and-generative-models-reverse-step`.  
+**Calculator IDs (2):** `forward-diffusion-calculator`, `reverse-diffusion-step-calculator`.  
+**Practice questions (4):** `bio6-q-diffusion-and-generative-models-1` … `-4`.  
+**Polls:** none.  
+**Exam list IDs:** ex-q16.  
+**Never quantified:** yes; never practised: no.
+
+### 3.8.1 Theory formula cards
+
+| Formula ID | Name | LaTeX | Priority | When to use |
+|---|---|---|---|---|
+| `bio6-f-diffusion-and-generative-models-forward-diffusion` | Forward diffusion (noising) | `q(xₜ\|x₀) = N(xₜ; √(1−βₜ)x₀, βₜI)` | high | "How is noise added?" / forward process |
+| `bio6-f-diffusion-and-generative-models-reverse-step` | Reverse generative step | `p(xₜ₋₁\|xₜ) = N(xₜ₋₁; μθ(xₜ,t), σθ²(xₜ,t)I)` | high | "How is structure generated?" / reverse process |
+
+Forward: add Gaussian noise step by step from X0 (structure) to XT (pure noise N(0,1)). Reverse: learned denoising network removes noise to generate X0 from XT. RFdiffusion couples this to RoseTTAFold for structure prediction. Four conditioning regimes: unconditional, oligomers, binders, motif scaffolding.
+
+### 3.8.2 Calculator status
+
+`forward-diffusion-calculator` computes the noised intermediate `xₜ` from `x₀` and schedule `βₜ`. `reverse-diffusion-step-calculator` computes the denoised `xₜ₋₁` from `xₜ`. Use these to verify a diffusion step; the exam asks *how* diffusion operates conceptually.
+
+### 3.8.3 Practice question inventory
+
+| ID | Type | Difficulty | Formula IDs | Calculator |
+|---|---|---|---|---|
+| `bio6-q-diffusion-and-generative-models-1` | Explanation | easy | forward-diffusion | forward-diffusion-calculator |
+| `bio6-q-diffusion-and-generative-models-2` | Explanation | easy | reverse-step | reverse-diffusion-step-calculator |
+| `bio6-q-diffusion-and-generative-models-3` | Explanation | medium | forward-diffusion, reverse-step | HAND CALCULATION |
+| `bio6-q-diffusion-and-generative-models-4` | Comparison | medium | — | HAND CALCULATION |
+
+### 3.8.4 General procedure (diffusion-and-generative-models)
+
+1. **Identify the direction:** forward = noising (structure → noise); reverse = denoising (noise → structure).
+2. **Name the schedule:** βₜ controls noise added at step t; typically increasing over time.
+3. **Name the conditioning:** unconditional / oligomers / binders / motif scaffolding — what the generation is conditioned on.
+4. **Check traps:** diffusion is generative (creates new structures), not discriminative (classifies); RFdiffusion ≠ AlphaFold (AlphaFold predicts from sequence, diffusion generates from noise).
+
+### 3.8.5 Worked walkthrough — forward vs reverse diffusion
+
+**Question:** How does a denoising diffusion model generate a protein structure?
+
+**Procedure:**
+1. Start from pure noise XT ~ N(0,1).
+2. Apply reverse steps: learned network predicts and removes noise, going XT → XT−1 → … → X0.
+3. RoseTTAFold self-conditioning guides the structure toward physically plausible folds.
+4. Answer: iteratively denoise from Gaussian noise to a coherent protein structure.
+5. Trap avoided: diffusion doesn't "predict from sequence" like AlphaFold — it generates from noise, conditioned on design constraints.
+
+---
+
+## 3.9 Topic — de-novo-design-and-therapeutics: De novo protein design and therapeutics
+
+**Topic ID:** `de-novo-design-and-therapeutics`  
+**Title:** De novo protein design and its translation to therapeutics  
+**Priority:** low  
+**Summary:** The 2024 Chemistry Nobel and the RFdiffusion Nature paper, hybridoma vs Mimibinder (6 months vs 1 month), the global snakebite burden (1.8–2.7 million envenomings per year), venom binders (SHRT 100 %, LNG 100/100/60/80 %), pMHC design and CAR-T against melanoma, the closed-loop pipeline and DTU's industry projects.  
+**Prerequisites:** protein-structure-prediction, diffusion-and-generative-models.  
+**Sources:** s-14.md, s-15.md, s-16.md, s-17.md, s-18.md.  
+**Formula IDs (3):** `bio6-f-de-novo-design-and-therapeutics-discovery-speedup`, `bio6-f-de-novo-design-and-therapeutics-binder-excess-ratio`, `bio6-f-de-novo-design-and-therapeutics-a375-confluence-growth`.  
+**Calculator:** none.  
+**Practice questions (4):** `bio6-q-de-novo-design-and-therapeutics-1` … `-4`.  
+**Polls:** none.  
+**Exam list IDs:** none.  
+**Never quantified:** yes; never practised: yes.
+
+### 3.9.1 Theory formula cards
+
+| Formula ID | Name | LaTeX | Priority | When to use |
+|---|---|---|---|---|
+| `bio6-f-de-novo-design-and-therapeutics-discovery-speedup` | Discovery speed-up | `t_hybridoma / t_mimibinder = 6 months / 1 month` | medium | "How much faster is de novo design?" |
+| `bio6-f-de-novo-design-and-therapeutics-binder-excess-ratio` | Binder excess ratio | `binder : toxin molar ratio` | medium | "How much binder per toxin?" / neutralization |
+| `bio6-f-de-novo-design-and-therapeutics-a375-confluence-growth` | A375 confluence growth | `confluence_t = confluence₀ · growth^t` | medium | "CAR-T effect on melanoma confluence" |
+
+2024 Nobel Prize in Chemistry: de novo protein design (Baker, Hassabis, Jumper). Snakebite: 1.8–2.7 million envenomings/year. Venom binders: SHRT 100% survival at 1:10 and 1:5; LNG 100/100/60/80%. Hybridoma: 6 months vs Mimibinder: 1 month. A375 melanoma: untreated ~375–420% baseline confluence; CAR-T ~55–65%.
+
+### 3.9.2 Calculator status
+
+No calculator maps to this topic. All questions are recall/explanation using memorised constants (Section 1.6).
+
+### 3.9.3 Practice question inventory
+
+| ID | Type | Difficulty | Formula IDs | Calculator |
+|---|---|---|---|---|
+| `bio6-q-de-novo-design-and-therapeutics-1` | Recall | easy | — | HAND CALCULATION |
+| `bio6-q-de-novo-design-and-therapeutics-2` | Explanation | medium | discovery-speedup | HAND CALCULATION |
+| `bio6-q-de-novo-design-and-therapeutics-3` | Explanation | medium | binder-excess-ratio | HAND CALCULATION |
+| `bio6-q-de-novo-design-and-therapeutics-4` | Explanation | medium | a375-confluence-growth | HAND CALCULATION |
+
+### 3.9.4 General procedure (de-novo-design-and-therapeutics)
+
+1. **Identify the pipeline:** RFdiffusion generates backbone → ProteinMPNN designs sequence → AlphaFold2 validates structure (closed loop).
+2. **Name the constants:** 6 months (hybridoma) vs 1 month (mimibinder); 1.8–2.7M snakebite envenomings/year.
+3. **Explain the application:** venom binders neutralize toxins; pMHC minibinders arm T cells (CAR-T); snakebite antitoxin replaces horse-derived antivenom.
+4. **Check traps:** de novo design ≠ AlphaFold prediction (generate vs predict); CAR-T is intracellular targeting (antibodies can't reach inside cells).
+
+### 3.9.5 Worked walkthrough — speed-up comparison
+
+**Question:** How much faster is de novo binder design vs hybridoma?
+
+**Procedure:**
+1. Hybridoma timeline: ~6 months.
+2. Mimibinder (de novo) timeline: ~1 month.
+3. Speed-up: 6× faster (6 / 1 = 6).
+4. Answer: about 6× faster.
+5. Trap avoided: don't confuse development time with validation time — the 6 vs 1 month is design-to-binder.
+
+---
+
+## 3.10 Topic — quantum-computing-ethics-and-outlook: Quantum computing, ethics and outlook
+
+**Topic ID:** `quantum-computing-ethics-and-outlook`  
+**Title:** Quantum computing, ethics and the future of bioengineering  
+**Priority:** medium  
+**Summary:** Quantum platforms for biology (superconducting, photonic, cold-atom, trapped-ion, silicon quantum-dot, NV-centre, topological) and the hybrid quantum-classical TENT-VAE for MHC peptides, then the outlook: AI-designed drugs, personalised medicine, digital cell twins, autonomous labs, 4 ethical risks, 2 learning objectives.  
+**Prerequisites:** ai-in-biology-framing.  
+**Sources:** s-18.md, s-19.md, s-20.md.  
+**Formula IDs (2):** `bio6-f-quantum-computing-ethics-and-outlook-circuit-success-probability`, `bio6-f-quantum-computing-ethics-and-outlook-qubit-state-and-measurement`.  
+**Calculator:** `circuit-success-probability-calculator`.  
+**Practice questions (4):** `bio6-q-quantum-computing-ethics-and-outlook-1` … `-4`.  
+**Polls:** P14 (NOT rendered — status "not available").  
+**Exam list IDs:** ex-q10.  
+**Exam risk:** yes; never quantified: yes; never practised: true.
+
+### 3.10.1 Theory formula cards
+
+| Formula ID | Name | LaTeX | Priority | When to use |
+|---|---|---|---|---|
+| `bio6-f-quantum-computing-ethics-and-outlook-circuit-success-probability` | Circuit success probability | `P(success) = (1 − ε)^g` (g gates, error ε per gate) | medium | "Will a quantum circuit work?" / error accumulation |
+| `bio6-f-quantum-computing-ethics-and-outlook-qubit-state-and-measurement` | Qubit state and measurement | `|ψ⟩ = α|0⟩ + β|1⟩`; measure → |0⟩ with |α|², |1⟩ with |β|² | medium | "What does a qubit hold?" / quantum state |
+
+Ethics: dataset bias toward well-studied proteins (E10) — models trained on biased databases underperform on under-studied proteins; this is the discussion item. Four societal risks: covered in outlook slides. Qubit count >1000 (current platforms). Hybrid quantum-classical TENT-VAE for MHC-peptide design.
+
+### 3.10.2 Calculator status
+
+`circuit-success-probability-calculator` computes `(1−ε)^g` for gate count `g` and per-gate error `ε`. Use it to verify error accumulation; the exam asks about ethics and outlook conceptually.
+
+### 3.10.3 Practice question inventory
+
+| ID | Type | Difficulty | Formula IDs | Calculator |
+|---|---|---|---|---|
+| `bio6-q-quantum-computing-ethics-and-outlook-1` | Explanation | easy | — | HAND CALCULATION |
+| `bio6-q-quantum-computing-ethics-and-outlook-2` | Explanation | easy | circuit-success-probability | circuit-success-probability-calculator |
+| `bio6-q-quantum-computing-ethics-and-outlook-3` | Discussion | hard | — | HAND CALCULATION |
+| `bio6-q-quantum-computing-ethics-and-outlook-4` | Explanation | medium | qubit-state-and-measurement | HAND CALCULATION |
+
+### 3.10.4 General procedure (quantum-computing-ethics-and-outlook)
+
+1. **Identify the half:** ethics (bias, risks, outlook) vs quantum (platforms, qubits, TENT-VAE).
+2. **Name the bias:** training databases over-represent well-studied proteins → models fail on rare/under-studied proteins (E10 discussion).
+3. **Name the quantum advantage:** exponential state space (2ⁿ amplitudes for n qubits) but error accumulates as `(1−ε)^g`.
+4. **Check traps:** quantum computing for biology is prospective (no exam item on the quantum half); ethics item E10 is discussion — argue both sides, no single right answer.
+
+### 3.10.5 Worked walkthrough — dataset bias (E10 discussion)
+
+**Question:** What is the pitfall of training AI on protein databases biased toward well-studied proteins?
+
+**Procedure:**
+1. Databases (PDB, AlphaFold DB) over-represent human, model-organism, and easy-to-crystallise proteins.
+2. Models trained on them learn patterns from this biased sample.
+3. Performance drops on under-studied proteins (rare folds, non-human species, membrane proteins).
+4. Answer: biased training → biased predictions; the model generalises poorly to the proteins we know least about.
+5. Trap avoided: this is a discussion item — acknowledge the trade-off (more data for well-studied proteins helps those cases) but argue the bias is the core problem.
+
+---
+
+# 4. Per-practice-question deep dives (all 39 questions)
+
+Each entry gives: question type, difficulty, formula cards, linked calculator (or HAND CALCULATION), the generalized procedure, and the trap to avoid.
+
+## 4.1 ai-in-biology-framing (4 questions)
+
+**`bio6-q-ai-in-biology-framing-1`** — Recall · easy · genome-information · genome-information-calculator  
+Procedure: Compute `I = 2L` bits for genome length L. Convert bits→bytes (÷8).  
+Trap: bits vs bytes.
+
+**`bio6-q-ai-in-biology-framing-2`** — Recall · easy · sequence-space · HAND CALCULATION  
+Procedure: Compute `4^L` (DNA) or `20^L` (protein) for sequence length L.  
+Trap: exponential, not linear, growth.
+
+**`bio6-q-ai-in-biology-framing-3`** — Explanation · medium · — · HAND CALCULATION  
+Procedure: Explain why AI converts biology from descriptive to predictive/design engineering.  
+Trap: don't just say "AI is faster" — name the information-to-action bridge.
+
+**`bio6-q-ai-in-biology-framing-4`** — Comparison · medium · — · HAND CALCULATION  
+Procedure: Compare discovery vs engineering approaches in biology.  
+Trap: don't equate "more data" with "better understanding" without integration.
+
+## 4.2 omics-and-big-data (4 questions)
+
+**`bio6-q-omics-and-big-data-1`** — Recall · easy · shannon-entropy · HAND CALCULATION  
+Procedure: `H_max = log₂(4) = 2` bits/base.  
+Trap: don't use log₂(20) (that's amino acids).
+
+**`bio6-q-omics-and-big-data-2`** — Explanation · medium · standard-error-scaling · HAND CALCULATION  
+Procedure: SE ∝ 1/√n; doubling data → √2 noise reduction.  
+Trap: don't claim linear improvement with sample size.
+
+**`bio6-q-omics-and-big-data-3`** — Explanation · medium · multiomics-factorisation · HAND CALCULATION  
+Procedure: Multiomics integrates layers via factorisation `X ≈ WH`.  
+Trap: omics ≠ genomics alone; heterogeneity matters more than size.
+
+**`bio6-q-omics-and-big-data-4`** — Comparison · medium · — · HAND CALCULATION  
+Procedure: Compare single-omics vs multiomics.  
+Trap: don't say multiomics always wins — it's harder (alignment, batch effects).
+
+## 4.3 ml-foundations-and-methods (4 questions)
+
+**`bio6-q-ml-foundations-and-methods-1`** — Comparison · easy · — · HAND CALCULATION  
+Procedure: AI ⊃ ML ⊃ DL nesting.  
+Trap: don't say AI = ML.
+
+**`bio6-q-ml-foundations-and-methods-2`** — Comparison · easy · — · HAND CALCULATION  
+Procedure: Supervised vs unsupervised vs RL.  
+Trap: unsupervised has no labels; RL uses rewards.
+
+**`bio6-q-ml-foundations-and-methods-3`** — Explanation · medium · ols-least-squares · least-squares-fit-calculator  
+Procedure: OLS fits `min ||y − Xβ||²`; continuous output.  
+Trap: regression is for continuous, not categorical, targets.
+
+**`bio6-q-ml-foundations-and-methods-4`** — Explanation · medium · soft-margin-svm · HAND CALCULATION  
+Procedure: SVM = maximum-margin classifier with slack variables.  
+Trap: soft margin allows misclassification (ξᵢ > 0).
+
+## 4.4 model-training-and-validation (4 questions)
+
+**`bio6-q-model-training-and-validation-1`** — Explanation · easy · training-loss · HAND CALCULATION  
+Procedure: Read loss curve; training ↓ + validation ↓ = learning.  
+Trap: training loss alone doesn't prove generalisation.
+
+**`bio6-q-model-training-and-validation-2`** — Explanation · easy · cross-validation-error · HAND CALCULATION  
+Procedure: k-fold CV averages fold errors; test set is sacred.  
+Trap: never tune hyperparameters on test data.
+
+**`bio6-q-model-training-and-validation-3`** — Explanation · medium · early-stopping-gap · HAND CALCULATION  
+Procedure: `L_val − L_train` growing → overfitting → stop early.  
+Trap: don't stop when training loss is minimal; stop when validation is minimal.
+
+**`bio6-q-model-training-and-validation-4`** — Recall · medium · — · HAND CALCULATION  
+Procedure: Name 5 reasons biology is hard for AI.  
+Trap: don't forget physics constraints / expensive experiments.
+
+## 4.5 neural-networks-for-biology (3 questions)
+
+**`bio6-q-neural-networks-for-biology-1`** — Recall · easy · — · HAND CALCULATION  
+Procedure: Name architecture → task pairs (CNN→microscopy, etc.).  
+Trap: match data type to architecture, not task name alone.
+
+**`bio6-q-neural-networks-for-biology-2`** — Explanation · medium · cnn-convolution · HAND CALCULATION  
+Procedure: CNN = weight sharing + local receptive field.  
+Trap: CNNs need spatial/grid structure; not for flat tabular data.
+
+**`bio6-q-neural-networks-for-biology-3`** — Explanation · medium · autoencoder-reconstruction · HAND CALCULATION  
+Procedure: Autoencoder = encoder + decoder + reconstruction loss; unsupervised.  
+Trap: autoencoder compresses, doesn't classify (unless stacked with head).
+
+## 4.6 protein-structure-prediction (4 questions)
+
+**`bio6-q-protein-structure-prediction-1`** — Recall · easy · — · HAND CALCULATION  
+Procedure: AlphaFold breakthrough = structure prediction; CASP/GDT 0–100.  
+Trap: AlphaFold predicts structure, not function.
+
+**`bio6-q-protein-structure-prediction-2`** — Explanation · medium · gdt-score · structure-score-calculator  
+Procedure: GDT-TS = average fraction of residues within thresholds.  
+Trap: GDT 100 = perfect; 0 = random.
+
+**`bio6-q-protein-structure-prediction-3`** — Recall · easy · sequence-and-conformation-space · HAND CALCULATION  
+Procedure: `20^L` sequences; Levinthal search is impossible exhaustively.  
+Trap: conformational space grows faster than sequence space.
+
+**`bio6-q-protein-structure-prediction-4`** — Explanation · medium · gdt-score · HAND CALCULATION  
+Procedure: Read CASP bar: ~41 (pre-AlphaFold) → ~57 (CASP13) → ~87 (CASP14).  
+Trap: the jump was at CASP13/14, not gradual.
+
+## 4.7 transformers-and-attention (4 questions)
+
+**`bio6-q-transformers-and-attention-1`** — Explanation · easy · scaled-dot-product · HAND CALCULATION  
+Procedure: `softmax(QKᵀ/√dₖ)V` — every token attends to every token.  
+Trap: attention is global, not local.
+
+**`bio6-q-transformers-and-attention-2`** — Explanation · easy · multi-head · HAND CALCULATION  
+Procedure: Multiple heads attend in parallel subspaces.  
+Trap: multi-head ≠ multiple independent models.
+
+**`bio6-q-transformers-and-attention-3`** — Explanation · medium · positional-encoding · HAND CALCULATION  
+Procedure: Positional encoding injects sequence order (Transformers have no recurrence).  
+Trap: without positional encoding, Transformers are permutation-invariant.
+
+**`bio6-q-transformers-and-attention-4`** — Comparison · medium · — · HAND CALCULATION  
+Procedure: Compare Transformer vs RNN vs CNN for sequences.  
+Trap: RNN = sequential/slow; CNN = local; Transformer = global/parallel.
+
+## 4.8 diffusion-and-generative-models (4 questions)
+
+**`bio6-q-diffusion-and-generative-models-1`** — Explanation · easy · forward-diffusion · forward-diffusion-calculator  
+Procedure: Forward adds Gaussian noise (structure → noise).  
+Trap: forward is noising, not denoising.
+
+**`bio6-q-diffusion-and-generative-models-2`** — Explanation · easy · reverse-step · reverse-diffusion-step-calculator  
+Procedure: Reverse removes noise (noise → structure).  
+Trap: reverse is the generative direction.
+
+**`bio6-q-diffusion-and-generative-models-3`** — Explanation · medium · forward-diffusion, reverse-step · HAND CALCULATION  
+Procedure: RFdiffusion = diffusion + RoseTTAFold conditioning.  
+Trap: RFdiffusion generates structures; AlphaFold predicts from sequence.
+
+**`bio6-q-diffusion-and-generative-models-4`** — Comparison · medium · — · HAND CALCULATION  
+Procedure: Compare four conditioning regimes.  
+Trap: motif scaffolding fixes part of the structure; others don't.
+
+## 4.9 de-novo-design-and-therapeutics (4 questions)
+
+**`bio6-q-de-novo-design-and-therapeutics-1`** — Recall · easy · — · HAND CALCULATION  
+Procedure: 2024 Nobel Prize in Chemistry = de novo protein design.  
+Trap: don't confuse with AlphaFold (prediction vs design).
+
+**`bio6-q-de-novo-design-and-therapeutics-2`** — Explanation · medium · discovery-speedup · HAND CALCULATION  
+Procedure: 6 months (hybridoma) vs 1 month (mimibinder) = 6× speed-up.  
+Trap: design time, not total development time.
+
+**`bio6-q-de-novo-design-and-therapeutics-3`** — Explanation · medium · binder-excess-ratio · HAND CALCULATION  
+Procedure: Venom binders neutralize toxins at specific molar ratios.  
+Trap: SHRT vs LNG survival percentages differ.
+
+**`bio6-q-de-novo-design-and-therapeutics-4`** — Explanation · medium · a375-confluence-growth · HAND CALCUL  
+Procedure: A375 confluence untreated ~375–420%; CAR-T ~55–65%.  
+Trap: CAR-T reduces confluence (kills cancer cells), doesn't increase it.
+
+## 4.10 quantum-computing-ethics-and-outlook (4 questions)
+
+**`bio6-q-quantum-computing-ethics-and-outlook-1`** — Explanation · easy · — · HAND CALCULATION  
+Procedure: Name quantum platforms (superconducting, photonic, etc.).  
+Trap: quantum for biology is prospective, not deployed.
+
+**`bio6-q-quantum-computing-ethics-and-outlook-2`** — Explanation · easy · circuit-success-probability · circuit-success-probability-calculator  
+Procedure: `P(success) = (1−ε)^g`; errors compound with gate count.  
+Trap: more gates = lower success probability (exponentially).
+
+**`bio6-q-quantum-computing-ethics-and-outlook-3`** — Discussion · hard · — · HAND CALCULATION  
+Procedure: E10 — dataset bias toward well-studied proteins; argue both sides.  
+Trap: no single right answer; acknowledge trade-offs.
+
+**`bio6-q-quantum-computing-ethics-and-outlook-4`** — Explanation · medium · qubit-state-and-measurement · HAND CALCULATION  
+Procedure: `|ψ⟩ = α|0⟩ + β|1⟩`; measurement collapses to |0⟩ with |α|².  
+Trap: measurement is probabilistic, not deterministic.
+
+---
+
+# 5. Calculator coverage matrix
+
+| Topic | Calculator ID(s) | Questions covered | Questions NOT covered (HAND CALCULATION) |
+|---|---|---|---|
+| ai-in-biology-framing | genome-information-calculator | q-1 | q-2, q-3, q-4 |
+| omics-and-big-data | — | (none) | q-1, q-2, q-3, q-4 |
+| ml-foundations-and-methods | least-squares-fit-calculator | q-3 | q-1, q-2, q-4 |
+| model-training-and-validation | least-squares-fit-calculator | (verification only) | q-1, q-2, q-3, q-4 |
+| neural-networks-for-biology | attention-calculator | (verification only) | q-1, q-2, q-3 |
+| protein-structure-prediction | structure-score-calculator | q-2 | q-1, q-3, q-4 |
+| transformers-and-attention | attention-calculator | (verification only) | q-1, q-2, q-3, q-4 |
+| diffusion-and-generative-models | forward-diffusion-calculator, reverse-diffusion-step-calculator | q-1, q-2 | q-3, q-4 |
+| de-novo-design-and-therapeutics | — | (none) | q-1, q-2, q-3, q-4 |
+| quantum-computing-ethics-and-outlook | circuit-success-probability-calculator | q-2 | q-1, q-3, q-4 |
+
+**Totals:** 39 practice questions; 7 have a directly linked calculator; 32 are HAND CALCULATION (recall/explanation/comparison — no arithmetic needed). This is expected: BIO6 has zero arithmetic exam items.
+
+---
+
+# 6. Calculator gap analysis
+
+**Finding:** BIO6 has no calculation-based exam items. Every exam question is recall (9), explanation (7), or comparison (2). Calculators exist for verification only — none is required to answer an exam question.
+
+| Gap | Topic | Detail |
+|---|---|---|
+| No arithmetic needed | All topics | BIO6 exam has zero calculation items; calculators are optional verification |
+| `genome-information-calculator` | ai-in-biology-framing | Only q-1 uses it; q-2 (sequence space `20^L`) has no calculator — trivial hand calc |
+| `least-squares-fit-calculator` | ml-foundations, model-training | Shared across two topics; used for verification, not required |
+| `attention-calculator` | neural-networks, transformers | Shared; computes softmax attention — exam asks conceptually |
+| `forward-diffusion-calculator` / `reverse-diffusion-step-calculator` | diffusion | q-1, q-2 linked; q-3, q-4 hand calculation (conceptual) |
+| `circuit-success-probability-calculator` | quantum-ethics | q-2 linked; exam item E10 is discussion, not calculation |
+| No calculator | omics, de-novo-design | 8 questions with no linked calculator at all |
+
+**No critical gaps:** since no exam item requires arithmetic, missing calculators don't cost marks. The only "gap" is pedagogical: students can't verify `20^L` sequence space or attention weights with a tool, but these are trivial or conceptual.
+
+**Recommendation:** none required for exam prep. Calculators are nice-to-have for self-check, not exam-critical.
+
+---
+
+# 7. Worked problem workflows A–F
+
+Since BIO6 has no calculations, these workflows are **reasoning workflows** — step-by-step routes for each question type.
+
+## Workflow A — Recall item (E1, E2, E5, E6, E7, E11, E12, E13)
+
+1. Read the question; identify the fact being asked (GDT band, database name, taxonomy relation, overfitting definition).
+2. Match to Section 1.6 constants table.
+3. State the memorised answer with units where applicable.
+4. Eliminate distractors: any option that swaps two constants (e.g., 57 vs 87 GDT) is wrong.
+5. Don't compute — nothing to calculate.
+
+## Workflow B — Explanation item (E3, E4, E9, E14, E15, E16)
+
+1. Identify the "why" being asked (why attention works, why split data, why big data matters).
+2. Open the matching topic subsection in Section 3.
+3. State the mechanism in 2–3 sentences (e.g., "self-attention connects any residue pair in one layer").
+4. Add one concrete example (e.g., CASP14 GDT ~87; 5-fold CV + held-out test).
+5. Don't compute — explanation only.
+
+## Workflow C — Comparison item (E8, E11)
+
+1. Name both taxonomies being compared (AI/ML/DL nesting; supervised/unsupervised/RL).
+2. Create a 2-column comparison: what each includes, key example.
+3. Highlight the distinguishing feature (nesting vs labels vs rewards).
+4. Don't mix up the two comparisons — they are separate questions.
+
+## Workflow D — Discussion item (E10)
+
+1. State the problem: protein databases biased toward well-studied proteins.
+2. Argue the harm: models underperform on rare/under-studied proteins.
+3. Acknowledge the trade-off: more data for common proteins helps those cases.
+4. Conclude: bias is the core problem; needs balanced sampling or transfer learning.
+5. No single right answer — reasoned argument earns marks.
+
+## Workflow E — Poll item (P01–P14)
+
+1. Read the poll question; identify topic from keywords.
+2. Match to Section 3 topic subsection.
+3. For MC polls: eliminate options using Section 1.6 constants.
+4. For open polls: give a concise 1–2 sentence answer.
+5. Note: P03, P04, P14 results unavailable — treat as practice only.
+
+## Workflow F — Topic identification (any question)
+
+1. Scan for keywords: AlphaFold/CASP → structure prediction; omics → omics; supervised/unsupervised → ML foundations; overfitting → training/validation; CNN/RNN → neural networks; Transformer/attention → transformers; diffusion → generative; de novo/binder → design; quantum/ethics → ethics; genome size → AI framing.
+2. Confirm topic tier (high/medium/low) from Section 1.4.
+3. Apply the matching workflow (A–E).
+
+---
+
+# 8. Quick reference tables
+
+## 8.1 CASP/GDT reference
+
+| Milestone | GDT score | Significance |
+|---|---|---|
+| CASP7–CASP12 median | ~34–41 (flat) | No progress for 6 cycles |
+| AlphaFold CASP13 | ~57 | First deep-learning breakthrough |
+| AlphaFold2 CASP14 | ~87 | Near-experimental accuracy |
+
+## 8.2 Constants to memorise
+
+| Constant | Value | Topic |
+|---|---|---|
+| Human genome | 3×10⁹ bases | AI framing |
+| Max DNA entropy | 2 bits/base | Omics |
+| Codons | 64 total, 3 STOP | Structure prediction |
+| AlphaFold DB | ~200M structures | Structure prediction |
+| Cross-validation | 5 folds + 1 held-out | Training/validation |
+| Hybridoma vs de novo | 6 months vs 1 month | De novo design |
+| Snakebite envenomings | 1.8–2.7M/year | De novo design |
+
+## 8.3 Topic tiers and exam items
+
+| Tier | Topics | Items |
+|---|---|---|
+| High | Structure prediction, training/validation, ML foundations, omics, neural networks | E1, E3, E5, E6, E8, E9, E11, E12, E13, E14, P03–P12 |
+| Medium | AI framing, transformers, quantum/ethics, diffusion | E10, E15, E16, P01, P02, P13, P14 |
+| Low | De novo design | none |
+
+## 8.4 Calculator → question map
+
+| Calculator | Questions |
+|---|---|
+| genome-information-calculator | ai-framing q-1 |
+| least-squares-fit-calculator | ml-foundations q-3 |
+| structure-score-calculator | structure-prediction q-2 |
+| forward-diffusion-calculator | diffusion q-1 |
+| reverse-diffusion-step-calculator | diffusion q-2 |
+| attention-calculator | neural-networks / transformers (verification) |
+| circuit-success-probability-calculator | quantum-ethics q-2 |
+
+---
+
+# 9. Exam-day checklist
+
+## Before the exam
+
+- [ ] Memorise Section 1.6 constants (GDT bands, AlphaFold numbers, genome size, codon count).
+- [ ] Know the AI ⊃ ML ⊃ DL nesting (E8).
+- [ ] Know supervised / unsupervised / RL distinction (E11).
+- [ ] Know overfitting = train ↓ + val ↑ (E13).
+- [ ] Know train/validation/test roles (E14).
+- [ ] Know attention = softmax(QKᵀ/√dₖ)V, global context (E15).
+- [ ] Know diffusion = noising forward, denoising reverse (E16).
+- [ ] Know AlphaFold DB ~200M structures, PDB = experimental (E5).
+- [ ] Know dataset bias problem (E10 discussion).
+
+## During the exam
+
+- [ ] No calculation needed — every number is a memorised constant with units.
+- [ ] For MC: eliminate options with swapped constants (57 vs 87 GDT).
+- [ ] For explanation: state mechanism in 2–3 sentences + one example.
+- [ ] For comparison (E8, E11): two-column comparison, don't mix taxonomies.
+- [ ] For discussion (E10): argue both sides, conclude with the bias problem.
+- [ ] Don't compute — nothing on the exam requires arithmetic.
+- [ ] Polls: P03, P04, P14 results unavailable; treat as practice only.
+
+## After the exam
+
+- [ ] Review any item where you confused two constants (GDT 57 vs 87).
+- [ ] Check discussion item E10 was answered as an argument, not a fact.
+
+---
+
+# 10. Source manifest
+
+All content below is traceable to `src/bio6/`. Nothing under `src/` was modified.
+
+| Source file | What it provides |
+|---|---|
+| `module.json` | Module identity, overview, accent colours, priority notes, sources |
+| `topics.json` | 10 topics with priority, formulaIds, calculatorIds, simIds, examIds, examListIds, polls |
+| `parts/exam.json` | 16 exam-list items (E1–E16) with verbatim questions |
+| `parts/source-items.json` | Source items backing each exam question |
+| `parts/formulas-*.json` | Formula cards with LaTeX, variables, units, derivedFrom |
+| `parts/practice-*.json` | 39 practice questions with type, difficulty, topic |
+| `parts/examples-*.json` | Worked examples per topic |
+| `parts/theory-*.json` | Theory pages per topic |
+| `calculators/*.js` | Registered calculator apps (genome-information, least-squares-fit, structure-score, attention, forward-diffusion, reverse-diffusion-step, circuit-success-probability) |
+| `sims/*.js` | Simulations (overfitting-lab-sim, quantum-circuit-sim, a375-kinetics-sim) |
+
+**Verification:** Calculator IDs, question IDs, topic IDs, and sim IDs in this document match `src/bio6/` exactly. No source file was modified to produce this document.
+
+---

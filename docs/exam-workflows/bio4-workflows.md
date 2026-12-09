@@ -228,6 +228,79 @@ Type: Calculation · Difficulty: medium · Formulas: reading-frame formula.
 **Trap:** (d) extends the chain instead of truncating it, a silent mutation still changes the codon, and transition vs transversion is decided by purine or pyrimidine class, not base similarity.
 
 ---
+
+### 3.2 Darwin's framework: variation, inheritance, selection, gene pool
+
+**Priority:** high · **4 exam items** (bio4-q-darwinian-framework-1 through -4) · 3 of 24 questions name this topic · high because it carries the gene-pool concept, the Hardy-Weinberg null model, the one-generation selection result and the fluctuation test.
+
+**Theory.** Darwin enters BIO4 phenomenologically: three pillars, with no mechanism for inheritance — the gap the later mutation/repair slides fill. The three pillars are natural variation (individuals differ in traits affecting survival and reproduction), inheritance (differences pass parent to offspring) and selection (carriers of a heritable trait that leaves more offspring become more common). "Survival of the fittest" is shorthand for differential reproductive success, not a fight to the death; fitness is measured in offspring contributed. Evolution is a change in allele frequencies in a population — the population, not the individual, is the unit of evolution, and the gene pool is where that change is recorded. Hardy-Weinberg gives the null genotype frequencies from allele frequencies; selection shifts them one generation at a time; the fluctuation test distinguishes random mutation during growth from mutation only at plating.
+
+**Key formulas:** `bio4-f-darwinian-framework-hardy-weinberg`, `bio4-f-darwinian-framework-selection-change`, `bio4-f-darwinian-framework-fluctuation-test`.
+
+$$ p^{2} + 2pq + q^{2} = (p+q)^{2} = 1, \qquad p + q = 1 $$
+
+$$ \Delta p = \frac{s p q^{2}}{1 - s q^{2}} \quad (\text{recessive}), \qquad \Delta p = -\frac{s p q^{2}}{1 - s + s q^{2}} \quad (\text{dominant}) $$
+
+$$ \mathrm{Var}(N) = \langle N \rangle \quad (\text{constant variance}), \qquad \mathrm{Var}(N) \approx \langle N \rangle^{2} \quad (\text{mutation during growth}) $$
+
+| Calculators | gene-pool-and-selection-calculator |
+| Sims | none |
+| Practice questions | 4: `bio4-q-darwinian-framework-1` through `-4` |
+| Worked examples | 3 (Hardy-Weinberg, selection change, fluctuation test) |
+
+**General procedure.**
+1. Count gene copies, not individuals: a diploid sample of N individuals has 2N gene copies; p = (2N_AA + N_Aa)/(2N), q = 1 − p.
+2. Hardy-Weinberg prediction: expected genotype frequencies p², 2pq, q²; expected counts multiply by N.
+3. Selection: choose recessive vs dominant form; compute mean fitness, then Δp; a recessive allele is sheltered in heterozygotes and falls slowly, a dominant one is exposed and falls faster.
+4. Fluctuation test: compare Var(N)/⟨N⟩ to 1 (Poisson, mutations at plating) vs ⟨N⟩ (random mutation during growth); variance >> mean means early mutations were cloned.
+
+**Worked-example walkthrough — `bio4-q-darwinian-framework-1` (Hardy-Weinberg).**
+300 moths: 150 AA, 100 Aa, 50 aa.
+1. Gene copies: 2 × 300 = 600.
+2. Allele counts: A = 2(150) + 100 = 400 → p = 400/600 = 0.667; a = 100 + 2(50) = 200 → q = 200/600 = 0.333.
+3. Expected frequencies: p² = 0.444 (AA), 2pq = 0.444 (Aa), q² = 0.111 (aa).
+4. Expected counts in 300: 133 AA, 133 Aa, 33 aa.
+5. Compare: homozygotes over-represented, heterozygote under-represented → heterozygote deficit (inbreeding, assortative mating, or selection against heterozygotes).
+
+**Trap:** p and q are fractions of gene copies (denominator 2N), not fractions of individuals; the heterozygote term carries the factor 2 because Aa can arise in two orders; Hardy-Weinberg is a null prediction for the next generation, not a claim that genotypes never change.
+
+---
+
+### 3.3 Sources of genetic variability: mutation, recombination, HGT, duplication, GWAS
+
+**Priority:** high · **4 exam items** (bio4-q-sources-of-genetic-variability-1 through -4) · 3 of 24 questions name this topic · high because it answers where biodiversity comes from and carries GWAS, Manhattan plots and heritability.
+
+**Theory.** Three natural processes generate variability within a species — mutation, recombination in sexual reproduction, and horizontal transfer of DNA — and with duplication they answer where biodiversity comes from; selection can only sort what these processes supply. A mutation is a base-pair change escaping repair (proofreading, mismatch repair, excision repair); a transition swaps within a base class (A↔G, T↔C), a transversion swaps between classes (A↔T, G↔C), and transitions dominate (cytosine deamination gives C→T). Mutation outcomes: silent, missense, nonsense, loss-of-stop, frameshift. GWAS tests each SNP with a Z-test and plots −log₁₀P on a Manhattan plot; the genome-wide threshold Bonferroni-corrects α/m; broad-sense heritability h² = V_G/V_P measures the genetic share of phenotypic variance.
+
+**Key formulas:** `bio4-f-sources-of-genetic-variability-gwas-z-test`, `bio4-f-sources-of-genetic-variability-manhattan-bonferroni`, `bio4-f-sources-of-genetic-variability-heritability`.
+
+$$ Z = \frac{\hat{\beta}}{\mathrm{SE}(\hat{\beta})}, \quad P = 2\,\Phi(-|Z|) $$
+
+$$ H = -\log_{10} P, \quad P_{\mathrm{thr}} = \frac{\alpha}{m} $$
+
+$$ h^{2} = \frac{V_G}{V_P}, \qquad V_P = V_G + V_E $$
+
+| Calculators | gwas-and-heritability-calculator |
+| Sims | none |
+| Practice questions | 4: `bio4-q-sources-of-genetic-variability-1` through `-4` |
+| Worked examples | 2 (GWAS/Manhattan, heritability) |
+
+**General procedure.**
+1. Classify each base change as transition (within class) or transversion (between classes), then silent/missense/nonsense/loss-of-stop/frameshift by codon effect.
+2. Name the three natural variability generators with mechanism + example: mutation (replication errors, e.g. C→T deamination), recombination (crossing-over in meiosis), horizontal transfer (virus-mediated uptake, transposons); plus duplication (extra gene copy).
+3. GWAS: Z = β̂/SE(β̂), P = 2Φ(−|Z|); Manhattan height H = −log₁₀P; genome-wide threshold P_thr = α/m; a peak is significant only if its P < P_thr.
+4. Heritability: h² = V_G/V_P; it is a population- and environment-specific fraction of variance, not a fixed property of the trait.
+
+**Worked-example walkthrough — `bio4-q-sources-of-genetic-variability-3` (GWAS/Manhattan).**
+1,800 adults, 800,000 SNPs, family-wise α = 0.05.
+1. Threshold: P_thr = 0.05/800,000 = 6.25×10⁻⁸; Manhattan height = −log₁₀(6.25×10⁻⁸) = 7.20.
+2. rs5001: β̂ = 0.90, SE = 0.30 → Z = 3.00; P = 2Φ(−3) = 2.70×10⁻³; height 2.57; not significant (P > P_thr).
+3. rs9002: β̂ = 2.40, SE = 0.30 → Z = 8.00; P = 1.24×10⁻¹⁵; height 14.91; significant (P < P_thr).
+
+**Trap:** The genome-wide threshold is α/m with m = number of independent tests, not α alone; a per-test threshold of 10⁻⁴ is not genome-wide significant when m is large; heritability describes variance across individuals in one population/environment, not the fraction of an individual's trait that is genetic; Manhattan height must be compared against −log₁₀(P_thr), not read as a p-value directly.
+
+---
+
 ### 3.4 Molecular phylogenetics: tree of life, rRNA alignments, molecular clocks and LUCA
 
 **Priority:** medium · **2 exam items** (Q2, Q3) · Q2 is one of only 3 derive-skill questions · 4 deep dives below · medium because only two exam-list questions reach it, but Q2 carries the derivation skill.
@@ -918,6 +991,246 @@ Type: Argument · Difficulty: medium · Formulas: none (conceptual). Maps to pro
 **Trap:** For E7 there is no single "right" answer; the answer must weigh both sides and state a condition — a one-sided answer loses marks.
 
 ---
+
+### 3.11 Exercise-sheet deep dives (remaining practice questions)
+
+Fifteen exercise-sheet questions sit outside the numbered exam list (Q1–Q24). Two were already deep-dived in their topic sections (`bio4-q-exercise-02`, `bio4-q-exercise-08` in section 3.1). The remaining fourteen are covered here, grouped by topic, each with question, answer, solution steps and trap.
+
+#### 3.11.1 Darwin's framework
+
+**Deep-dive: `bio4-q-exercise-01` (Hardy-Weinberg from genotype counts).**
+Type: Calculation · Difficulty: medium · Topic: Darwin's framework · Formulas: Hardy-Weinberg.
+
+**Question:** In a sample of 400 individuals scored at one locus, 144 are AA, 192 are Aa and 64 are aa. (a) What are the allele frequencies p (of A) and q (of a)? (b) What are the Hardy-Weinberg expected genotype frequencies f(AA), f(Aa), f(aa)? (c) Does the observed sample match Hardy-Weinberg expectations, and what would a mismatch mean?
+
+**Answer:** (a) p = (2·144 + 192)/(2·400) = 480/800 = 0.60 and q = 0.40. (b) f(AA) = 0.36, f(Aa) = 0.48, f(aa) = 0.16; expected counts out of 400: 144 AA, 192 Aa, 64 aa. (c) The observed counts (144, 192, 64) equal the Hardy-Weinberg expectations exactly, so the population is consistent with random mating and no selection, mutation, migration or drift at this locus. A mismatch would signal departure from one of those conditions.
+
+**Solution steps:**
+1. Convert genotype counts to allele frequencies: each individual carries two copies, so p = (2·N(AA) + N(Aa)) / (2·N). — `p = 480/800 = 0.60, q = 0.40`
+2. Apply Hardy-Weinberg: f(AA) = p², f(Aa) = 2pq, f(aa) = q². — `0.36, 0.48, 0.16`
+3. Multiply by N = 400: 144, 192, 64 — identical to observed. — `observed = expected`
+4. Match means no detectable evolutionary force at this locus; mismatch signals a violated condition. — `H-W equilibrium holds`
+
+**Trap:** Allele frequency p counts both copies of AA (2 per individual) and one copy of Aa (1 per individual); the denominator is 2·N = 800 gene copies, not N = 400 individuals.
+
+---
+
+#### 3.11.2 Molecular phylogenetics
+
+**Deep-dive: `bio4-q-exercise-03` (Needleman-Wunsch score, identity, percent change, clock date).**
+Type: Calculation · Difficulty: medium · Topic: Molecular phylogenetics · Formulas: needleman-wunsch, molecular-clock.
+
+**Question:** Two protein fragments align as ACDE / A-GE over four columns: three matches (A, D, E) and one gap, with no mismatches. Using match +1, mismatch −1, gap −1: (a) What is the optimal alignment score? (b) What is the identity fraction? (c) What is the percent amino-acid change? (d) If the molecular clock rate is k = 0.05 %/Myr (cytochrome c), how long ago did the two proteins diverge?
+
+**Answer:** (a) Score = 3(+1) + 0(−1) + 1(−1) = 2. (b) Identity = 3/4 = 0.75. (c) c = 100×(1 − 0.75) = 25%. (d) t = c/k = 25/0.05 = 500 Myr.
+
+**Solution steps:**
+1. Sum column scores: match +1, mismatch −1, gap −1. — `S = 3 − 0 − 1 = 2`
+2. Identity = matches / aligned columns = 3/4 = 0.75. — `identity = 0.75`
+3. Percent change c = 100×(1 − identity) = 25%. — `c = 25%`
+4. Clock: t = c/k = 25/0.05 = 500 Myr. — `t = 500 Myr`
+
+**Trap:** The gap contributes −1 to the score but is not a mismatch; identity counts only matches over aligned columns (3/4), and the clock converts percent change c (25) divided by rate k (0.05 %/Myr).
+
+**Deep-dive: `bio4-q-exercise-09` (NW alignment score, percent change, two clock rates).**
+Type: Derivation · Difficulty: hard · Topic: Molecular phylogenetics · Formulas: needleman-wunsch, molecular-clock.
+
+**Question:** Two rRNA sequences align over 120 columns with 96 matches, 14 mismatches and 10 gaps. Using match +1, mismatch −1, gap −1: (a) What is the alignment score? (b) What is the percent sequence change c? (c) Using the fibrinopeptides clock (k = 1.8 %/Myr), how long ago did they diverge? (d) Using the cytochrome c clock (k = 0.05 %/Myr), how long ago? (e) Why do the two clocks give different answers?
+
+**Answer:** (a) S = 96 − 14 − 10 = 72. (b) identity = 96/120 = 0.80, c = 20%. (c) t = 20/1.8 ≈ 11.1 Myr. (d) t = 20/0.05 = 400 Myr. (e) Fibrinopeptides evolve ~36× faster than cytochrome c (1.8 vs 0.05 %/Myr), so the same 20% change implies a much more recent divergence under the fast clock; the clock rate must match the protein being dated.
+
+**Solution steps:**
+1. Score = matches − mismatches − gaps = 96 − 14 − 10 = 72. — `S = 72`
+2. identity = 96/120 = 0.80; c = 100×(1−0.80) = 20%. — `c = 20%`
+3. t = c/k for each clock: 20/1.8 ≈ 11.1 Myr; 20/0.05 = 400 Myr. — `11.1 vs 400 Myr`
+4. Fast clock → recent date; slow clock → ancient date; rate must match the protein. — `rate calibration matters`
+
+**Trap:** The same observed percent change (20%) gives 11 Myr on the fast fibrinopeptides clock but 400 Myr on the slow cytochrome c clock — always state which clock you use.
+
+---
+
+#### 3.11.3 Sources of genetic variability
+
+**Deep-dive: `bio4-q-exercise-10` (GWAS z-test, Bonferroni, missing heritability).**
+Type: Derivation · Difficulty: hard · Topic: Sources of genetic variability · Formulas: gwas-z-test, manhattan-bonferroni, heritability.
+
+**Question:** In a GWAS of 2,000 individuals (1,000 cases, 1,000 controls), a SNP has allele frequency 0.34 in cases and 0.26 in controls. (a) Compute the z-test statistic for the allele-frequency difference. (b) With one million SNPs tested, what is the Bonferroni-corrected significance threshold? (c) Is this SNP genome-wide significant at p < 5×10⁻⁸? (d) What does 'missing heritability' mean in this context?
+
+**Answer:** (a) z = (0.34 − 0.26) / sqrt(p_pool(1−p_pool)(1/1000 + 1/1000)) with p_pool ≈ 0.30: z ≈ 0.08 / sqrt(0.30×0.70×0.002) = 0.08/0.0205 ≈ 3.90, p ≈ 1×10⁻⁴. (b) Bonferroni threshold = 0.05/1,000,000 = 5×10⁻⁸. (c) p ≈ 1×10⁻⁴ > 5×10⁻⁸, so NOT genome-wide significant after correction. (d) Missing heritability: GWAS-significant SNPs explain only a fraction of the trait's heritability; many small-effect variants below detection power account for the rest.
+
+**Solution steps:**
+1. Two-proportion z-test with pooled p ≈ 0.30. — `z ≈ 3.90`
+2. Bonferroni: α/m = 0.05/10⁶ = 5×10⁻⁸. — `5e-8`
+3. p ≈ 10⁻⁴ > 5×10⁻⁸ → not significant after correction. — `not genome-wide significant`
+4. Missing heritability = h²_total − h²_GWAS-explained; most heritability is in undetected small-effect variants. — `GWAS explains only a fraction`
+
+**Trap:** A nominal p ≈ 10⁻⁴ looks small but is far above the genome-wide threshold 5×10⁻⁸ after Bonferroni correction for one million tests.
+
+**Deep-dive: `bio4-q-exercise-12` (Manhattan plot interpretation).**
+Type: Interpretation · Difficulty: medium · Topic: Sources of genetic variability · Formulas: manhattan-bonferroni, heritability.
+
+**Question:** A Manhattan plot for a height GWAS shows −log10(p) on the y-axis (1 at the bottom, 10 at the top) and chromosome position on the x-axis. The tallest peak on chromosome 15 reaches −log10(p) = 4.2 near the IGF1 gene. (a) What is the p-value of this peak? (b) Does it cross the genome-wide significance threshold of 5×10⁻⁸? (c) The y-axis runs upside down (small p at top): explain why the tallest peak is the most significant. (d) If 180 genes lie within associated loci and these explain 10% of height variance, what does this say about missing heritability?
+
+**Answer:** (a) p = 10^(−4.2) ≈ 6.3×10⁻⁵. (b) No: 6.3×10⁻⁵ > 5×10⁻⁸, so it does not reach genome-wide significance. (c) The y-axis plots −log10(p): smaller p-values give larger −log10(p) values, so the tallest peak (highest on the plot) is the smallest p-value and hence most significant. (d) 180 genes explaining only 10% of height variance illustrates missing heritability: GWAS hits account for a small fraction of the trait's heritability, with the rest in variants below detection power.
+
+**Solution steps:**
+1. p = 10^(−4.2) ≈ 6.3×10⁻⁵. — `p ≈ 6.3e-5`
+2. Compare 6.3×10⁻⁵ vs 5×10⁻⁸ → not significant. — `6.3e-5 > 5e-8`
+3. −log10(p) is large when p is small: high on the plot = significant. — `inverted axis`
+4. Missing heritability: 10% explained ≪ total h² (~80–90%). — `10% << h²_total`
+
+**Trap:** The Manhattan y-axis is inverted: small p (significant) is high on the plot. Tallest peak = most significant, not least.
+
+---
+
+#### 3.11.4 Viruses
+
+**Deep-dive: `bio4-q-exercise-05` (EC50 fold-shift, two routes).**
+Type: Calculation · Difficulty: easy · Topic: Viruses · Formulas: ec50-fold-shift.
+
+**Question:** A variant virus has EC50 = 40 nM against a neutralising antibody, while wild type has EC50 = 5 nM. (a) What is the fold shift F = EC50_variant/EC50_WT? (b) Is the variant more or less sensitive to the antibody? (c) If the wild-type dose that gives half-maximal neutralisation is d_WT = 100 nM and the variant needs d_variant = 25 nM for the same effect, what is F = d_WT/d_variant? (d) Are the two F values consistent?
+
+**Answer:** (a) F = 40/5 = 8, so the variant is 8-fold shifted. (b) The variant needs 8× more antibody for the same effect, so it is LESS sensitive (resistant). (c) F = 100/25 = 4. (d) The two F values differ (8 vs 4), so the EC50 ratio and the dose ratio are not measuring the same comparison in this example; they would agree only if EC50_variant/EC50_WT = d_WT/d_variant.
+
+**Solution steps:**
+1. F from EC50: 40/5 = 8. — `F = 8`
+2. F > 1 → variant needs more antibody → less sensitive (resistant). — `resistant`
+3. F from doses: 100/25 = 4. — `F = 4`
+4. 8 ≠ 4 → the two routes measure different things here; they agree only when EC50 ratio = inverse dose ratio. — `inconsistent by construction`
+
+**Trap:** Fold-shift F = EC50_variant/EC50_WT ≥ 1 means resistance (less sensitive); F = d_WT/d_variant is the inverse-dose convention. The two agree only when both measure the same neutralisation comparison.
+
+**Deep-dive: `bio4-q-exercise-11` (Baltimore class IV, information flow, RT).**
+Type: Conceptual · Difficulty: easy · Topic: Viruses · Formulas: genome-economy (conceptual).
+
+**Question:** A virus packages a single-stranded RNA genome that functions directly as mRNA and is replicated by an RNA-dependent RNA polymerase (RdRp). (a) Which Baltimore group does this virus belong to? (b) What is the information-flow route (genome → mRNA → protein)? (c) Does the virus need reverse transcriptase? (d) If the genome were instead single-stranded DNA, which Baltimore group would it be?
+
+**Answer:** (a) Baltimore group IV: (+)ssRNA viruses, whose genome serves directly as mRNA. (b) (+)ssRNA → mRNA (directly, since genome IS mRNA) → protein; replication via RdRp makes a complementary (−)ssRNA intermediate, then new (+)ssRNA genomes. (c) No: reverse transcriptase is for RNA→DNA (Baltimore groups VI and VII), not for RNA→RNA replication. (d) Baltimore group II: ssDNA viruses.
+
+**Solution steps:**
+1. Genome = (+)ssRNA that is directly mRNA → Baltimore group IV. — `group IV`
+2. Route: genome ≡ mRNA → protein; RdRp replicates RNA→RNA. — `(+)ssRNA → protein`
+3. Reverse transcriptase (RNA→DNA) is absent; only RdRp (RNA→RNA) is used. — `no RT`
+4. ssDNA → Baltimore group II. — `group II`
+
+**Trap:** Group IV (ssRNA+) uses RdRp, not reverse transcriptase; RT belongs to groups VI (retroviruses) and VII.
+
+---
+
+#### 3.11.5 Biodiversity and mass extinction
+
+**Deep-dive: `bio4-q-exercise-07` (background extinction over Myr timescales).**
+Type: Calculation · Difficulty: easy · Topic: Biodiversity and mass extinction · Formulas: background-extinction-rate.
+
+**Question:** The background extinction rate is r_bg ≈ 2×10⁻⁶ extinctions per species per year. (a) What fraction of species is expected to go extinct over 1 million years? (b) Over 10 million years? (c) Express the 1-million-year loss as a percentage. (d) How does this background rate compare with current extinction rates?
+
+**Answer:** (a) Fraction lost = r_bg × Δt = 2×10⁻⁶ × 10⁶ = 2, i.e. two times the standing diversity (a per-species rate summed over many species can exceed 1). (b) 2×10⁻⁶ × 10⁷ = 20. (c) 2 × 100% = 200%. (d) Current extinction rates vastly exceed the background rate of 2 per million species per year, which is the signal of the sixth mass extinction.
+
+**Solution steps:**
+1. Fraction = r_bg × Δt: 1 Myr → 2×10⁻⁶ × 10⁶ = 2; 10 Myr → 20. — `2 and 20`
+2. Percentage = fraction × 100 → 200% for 1 Myr. — `200%`
+3. Current rates ≫ 2 per million species per year → sixth mass extinction. — `current >> background`
+
+**Trap:** The fraction can exceed 1 (200%) because it's a per-species expectation summed across all species — not a cap at 100% of one species.
+
+**Deep-dive: `bio4-q-exercise-13` (biomass partition, human footprint).**
+Type: Interpretation · Difficulty: easy · Topic: Biodiversity and mass extinction · Formulas: standing-biomass (context).
+
+**Question:** Earth's biomass partitions as 450/70/12/7/4/2/0.2 Gt C across plants, bacteria, fungi, animals, protists, archaea and viruses. Humans are about 0.06 Gt C while wild mammals are about 7 Gt C and livestock about 4 Gt C. (a) What is the total biomass? (b) What fraction of animal biomass is human? (c) How do humans, livestock and wild mammals compare? (d) What does this say about humanity's footprint on the biosphere?
+
+**Answer:** (a) Total = 450+70+12+7+4+2+0.2 = 545.2 Gt C. (b) Animal biomass = 12 Gt C; human fraction = 0.06/12 = 0.005 = 0.5%. (c) Livestock (~4 Gt C) ≈ wild mammals (~7 Gt C); humans (0.06 Gt C) are a tiny fraction of animal biomass but dominate through livestock and land use. (d) Humans are a small fraction of biomass but have outsized impact: livestock biomass rivals wild mammals, and human activity drives the sixth mass extinction.
+
+**Solution steps:**
+1. Sum all categories: 545.2 Gt C. — `545.2 Gt C`
+2. Human share of animal biomass: 0.06/12 = 0.5%. — `0.5%`
+3. Compare: 0.06 (human) ≪ 4 (livestock) ≲ 7 (wild mammals) Gt C. — `humans tiny, livestock large`
+4. Biomass share ≠ impact: small biomass, large impact via land use and extinction. — `small biomass, large impact`
+
+**Trap:** Humans are 0.5% of animal biomass by mass but dominate the biosphere through livestock, land use and extinction — biomass share ≠ impact.
+
+---
+
+#### 3.11.6 Ecosystem engineering
+
+**Deep-dive: `bio4-q-exercise-04` (gene drive transmission rate and Δp).**
+Type: Calculation · Difficulty: medium · Topic: Ecosystem engineering · Formulas: gene-drive-transmission, gene-drive-sweep-time.
+
+**Question:** A gene drive with conversion rate c = 0.90 is released at drive-allele frequency p = 0.05. (a) What is the transmission rate t = (1+c)/2? (b) What is the allele-frequency change Δp = c·p(1−p) in the first generation? (c) At what drive frequency p is Δp largest? (d) If p reaches 0.50, what is Δp then?
+
+**Answer:** (a) t = (1+0.90)/2 = 0.95. (b) Δp = 0.90 × 0.05 × 0.95 = 0.04275 ≈ 0.043. (c) Δp = c·p(1−p) is largest at p = 0.50. (d) At p = 0.50, Δp = 0.90 × 0.50 × 0.50 = 0.225.
+
+**Solution steps:**
+1. Transmission: t = (1+c)/2 = (1+0.90)/2 = 0.95. — `t = 0.95`
+2. Δp = c·p(1−p) = 0.90 × 0.05 × 0.95 = 0.04275. — `Δp ≈ 0.043`
+3. p(1−p) peaks at p = 0.50. — `p = 0.50`
+4. At p = 0.50: Δp = 0.90 × 0.25 = 0.225. — `Δp = 0.225`
+
+**Trap:** Δp peaks at p = 0.50, so a gene drive spreads fastest at intermediate frequency, not when rare or near fixation. t = 0.95 is far above the Mendelian 0.50 baseline — that is the drive.
+
+**Deep-dive: `bio4-q-exercise-14` (gene-drive trajectory interpretation).**
+Type: Interpretation · Difficulty: medium · Topic: Ecosystem engineering · Formulas: gene-drive-transmission, gene-drive-sweep-time.
+
+**Question:** A gene drive allele is tracked in caged Anopheles mosquitoes over five generations: p = 0.01, 0.09, 0.34, 0.71, 0.95. (a) Estimate Δp between consecutive generations. (b) Does Δp match c·p(1−p) for a constant conversion rate c? (c) Estimate c from the generation where p ≈ 0.50 (Δp largest). (d) What does the trajectory say about fixation time?
+
+**Answer:** (a) Δp values: 0.08, 0.25, 0.37, 0.24 between consecutive generations. (b) Δp is not constant: it rises from 0.08 to a peak near p = 0.34–0.50 then falls to 0.24, matching c·p(1−p) which peaks at p = 0.50. (c) At p ≈ 0.50, Δp ≈ 0.37: c ≈ 0.37/(0.50×0.50) ≈ 1.48 — above 1, so real data deviate from the simple model (or include noise). (d) The drive rises from 1% to 95% in five generations, indicating fast fixation — consistent with a high-conversion gene drive.
+
+**Solution steps:**
+1. Successive differences: 0.08, 0.25, 0.37, 0.24. — `0.08, 0.25, 0.37, 0.24`
+2. Δp peaks near p = 0.50, matching c·p(1−p). — `peak at p ≈ 0.50`
+3. c ≈ Δp/(p(1−p)) ≈ 0.37/0.25 ≈ 1.48 > 1 → simple model exceeded (noise or refinements). — `c ≈ 1.48`
+4. 1% → 95% in five generations = fast sweep/fixation. — `fast fixation`
+
+**Trap:** The fitted c ≈ 1.48 exceeds 1, which is impossible in the simple model — real drive data include noise and fitness costs; don't force c ≤ 1 from noisy data.
+
+---
+
+#### 3.11.7 Agriculture and planetary cycles
+
+**Deep-dive: `bio4-q-exercise-06` (methane one-box budget).**
+Type: Calculation · Difficulty: medium · Topic: Agriculture and planetary cycles · Formulas: methane-one-box-budget.
+
+**Question:** The 2017 methane budget reports 592 TgCH4 emitted and 571 TgCH4 sunk, with an atmospheric lifetime τ = 9 years. Using the one-box model C_ss = E·τ: (a) What is the steady-state concentration implied by the emissions? (b) What is the net imbalance (emissions minus sink)? (c) If emissions were held at 592 TgCH4/yr indefinitely, what steady state would result? (d) Why is cutting methane a faster climate lever than cutting CO2?
+
+**Answer:** (a) C_ss = E·τ = 592 × 9 = 5328 TgCH4 (model units). (b) Net imbalance = 592 − 571 = +21 TgCH4/yr, so methane is accumulating. (c) At 592 TgCH4/yr with τ = 9 yr, C_ss = 5328; the system relaxes toward this value with time constant 9 years. (d) Methane's 9±2 year lifetime is short compared with centuries for CO2, so cutting methane emissions lowers atmospheric methane within a decade, whereas CO2 persists for centuries.
+
+**Solution steps:**
+1. C_ss = E·τ = 592 × 9 = 5328. — `5328`
+2. Net = 592 − 571 = +21 TgCH4/yr. — `+21 TgCH4/yr`
+3. Steady state at 592/yr = 5328; relaxation time constant 9 yr. — `5328, τ = 9 yr`
+4. τ_CH4 ≈ 9 yr ≪ τ_CO2 centuries → methane cuts act within a decade. — `fast lever`
+
+**Trap:** C_ss = E·τ is a one-box model construct (5328 TgCH4), not the observed atmospheric burden (~571 TgCH4); don't equate them.
+
+**Deep-dive: `bio4-q-exercise-15` (nitrogen flux interpretation).**
+Type: Interpretation · Difficulty: medium · Topic: Agriculture and planetary cycles · Formulas: n-flux-unit-conversion.
+
+**Question:** A nitrogen block diagram shows marine denitrification at 17.0 ×10⁹ mol/yr and Haber-Bosch fertilizer production at 3.3 ×10⁹ mol/yr. (a) Which flux is larger, and by what factor? (b) What problem results from excess nitrogen entering the biosphere through fertilizer? (c) Is marine denitrification the main environmental concern? (d) How do the units (×10⁹ mol/yr vs TgN) differ?
+
+**Answer:** (a) Marine denitrification (17.0) is larger than Haber-Bosch (3.3) by a factor of 17.0/3.3 ≈ 5.2. (b) Excess nitrogen causes eutrophication: algal blooms, oxygen depletion and dead zones in water bodies. (c) No: marine denitrification is a natural flux; the concern is the anthropogenic addition of reactive nitrogen via Haber-Bosch fertilizer, which overloads ecosystems. (d) ×10⁹ mol/yr is a molar flux rate; TgN is a mass inventory — different dimensions, not directly comparable without conversion (×14 g/mol for N).
+
+**Solution steps:**
+1. Compare: 17.0/3.3 ≈ 5.2×; denitrification larger. — `5.2x`
+2. Excess N → eutrophication: blooms, O₂ depletion, dead zones. — `eutrophication`
+3. Natural denitrification ≠ anthropogenic fertilizer perturbation. — `natural vs anthropogenic`
+4. mol/yr is a rate (flux); TgN is a mass (inventory). — `different dimensions`
+
+**Trap:** The larger number (denitrification 17.0) is natural; the environmental concern is the smaller anthropogenic Haber-Bosch flux (3.3) because it adds reactive nitrogen to ecosystems.
+
+**Deep-dive: `bio4-q-exercise-16` (methane budget net growth and 23% share).**
+Type: Interpretation · Difficulty: medium · Topic: Agriculture and planetary cycles · Formulas: methane-one-box-budget.
+
+**Question:** The 2017 methane budget shows 592 TgCH4 emitted vs 571 TgCH4 sunk, lifetime 9±2 years. (a) What is the net growth rate? (b) Methane causes 23% of the warming from CO2+CH4+N2O — is this its share of all warming? (c) Why is cutting methane a faster climate lever than cutting CO2? (d) If methane emissions were cut by 21 TgCH4/yr to balance the budget, how long would it take for atmospheric methane to approach the new steady state?
+
+**Answer:** (a) Net growth = 592 − 571 = +21 TgCH4/yr; atmospheric methane is increasing. (b) No: 23% is CH4's share of the warming from CO2+CH4+N2O combined, not of all warming including other forcings. (c) Methane's 9±2 year lifetime is short vs centuries for CO2, so emission cuts lower atmospheric methane within about a decade; CO2 persists for centuries. (d) With time constant τ ≈ 9 years, the system approaches the new steady state within ~3τ ≈ 27 years (about 95% of the way).
+
+**Solution steps:**
+1. Net = 592 − 571 = +21 TgCH4/yr (accumulating). — `+21 TgCH4/yr`
+2. 23% is share among CO2+CH4+N2O warming, not total warming. — `23% of three-GHG warming`
+3. τ_CH4 ≈ 9 yr ≪ centuries for CO2 → decade-scale response. — `fast lever`
+4. ~3τ ≈ 27 years to reach ~95% of new steady state. — `~27 years`
+
+**Trap:** The 23% figure is methane's share of warming from the three greenhouse gases CO2+CH4+N2O, not of all anthropogenic warming (which includes other forcings).
+
 ---
 
 ## 4. Exam question types — workflow per type
