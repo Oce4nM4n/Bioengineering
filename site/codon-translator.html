@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codon Translator — 27020 Bioengineering</title>
+<meta name="description" content="Translate codons into amino-acid sequences using the standard genetic code.">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/search.css">
+<style>
+:root {
+  --bg: #f5f9f4;
+  --fg: #13241c;
+  --accent: #167a4a;
+  --surface: #ffffff;
+  --muted: #64776a;
+  --border: #d4e0d4;
+  --start: #15803d;
+  --stop: #b91c1c;
+  --dim: #9bb0a5;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b110e;
+    --fg: #e6efe9;
+    --accent: #4ade80;
+    --surface: #111914;
+    --muted: #9bb0a5;
+    --border: #2d3d34;
+    --start: #4ade80;
+    --stop: #f87171;
+    --dim: #7aa091;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b110e;
+  --fg: #e6efe9;
+  --accent: #4ade80;
+  --surface: #111914;
+  --muted: #9bb0a5;
+  --border: #2d3d34;
+  --start: #4ade80;
+  --stop: #f87171;
+  --dim: #7aa091;
+  color-scheme: dark;
+}
+body {
+  background: var(--bg);
+  color: var(--fg);
+  margin: 0;
+  padding-block: 1rem max(16px, env(safe-area-inset-top, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  line-height: 1.55;
+}
+h1, h2, h3 { font-family: "Space Grotesk", Inter, sans-serif; margin: 0; }
+h1 { font-size: 1.75rem; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: 1.25rem; margin-top: 1.6rem; color: var(--accent); }
+h3 { font-size: 1rem; color: var(--muted); margin: 0.9rem 0 0.4rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+p { margin: 0 0 0.9rem; max-width: 62ch; }
+.top { padding-block: 1.2rem 1rem; border-bottom: 1px solid var(--border); }
+.sub { color: var(--muted); font-size: 0.95rem; max-width: 66ch; margin-top: 0.35rem; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.1rem; margin-top: 1rem; }
+.row { display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.75rem; }
+label { font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 0.25rem; }
+textarea, input[type="text"], select {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1rem; width: 100%; min-width: 0;
+  background: var(--bg); color: var(--fg); border: 1px solid var(--border);
+  border-radius: 6px; padding: 0.55rem 0.65rem; box-sizing: border-box;
+}
+textarea { min-height: 120px; resize: vertical; }
+select { width: auto; }
+button {
+  font-family: "Space Grotesk", Inter, sans-serif; font-size: 0.95rem;
+  background: var(--accent); color: #fff; border: none; border-radius: 6px;
+  padding: 0.55rem 1rem; cursor: pointer; align-self: flex-start;
+}
+button:hover { opacity: 0.9; }
+.hint { font-size: 0.82rem; color: var(--muted); margin-top: 0.3rem; }
+.out { margin-top: 1rem; }
+.seq { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.compact { margin-top: 0.5rem; }
+.note { font-size: 0.86rem; color: var(--muted); }
+table.codon { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 0.8rem; font-size: 0.86rem; }
+table.codon th, table.codon td { border: 1px solid var(--border); padding: 0.32rem 0.42rem; text-align: center; }
+table.codon th { background: var(--accent); color: #fff; font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; }
+table.codon td.rowhead { background: var(--surface); color: var(--accent); font-weight: 700; font-family: "JetBrains Mono", monospace; }
+table.codon td.cell { position: relative; min-height: 56px; vertical-align: top; font-size: 0.72rem; line-height: 1.25; }
+.codon-triplet { font-weight: 700; font-family: "JetBrains Mono", monospace; color: var(--accent); font-size: 0.78rem; display: block; margin-bottom: 0.12rem; }
+.codon-aa { font-size: 0.62rem; color: var(--fg); display: block; }
+.codon-aa.stop { color: var(--stop); font-weight: 700; }
+.codon-aa.start { color: var(--start); font-weight: 700; }
+.res { margin-top: 0.6rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.5rem; }
+.item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.55rem 0.65rem; position: relative; }
+.item .pos { position: absolute; top: 0.45rem; right: 0.55rem; font-size: 0.7rem; color: var(--muted); font-family: "JetBrains Mono", monospace; }
+.item .aa1 { font-family: "JetBrains Mono", monospace; font-size: 1.1rem; font-weight: 700; color: var(--accent); }
+.item .aa3 { font-size: 0.78rem; color: var(--fg); }
+.item.stop .aa1 { color: var(--stop); }
+.item.start .aa1 { color: var(--start); }
+.foot { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; max-width: 64ch; }
+.err { color: var(--stop); font-size: 0.86rem; margin-top: 0.4rem; }
+.hidden { display: none !important; }
+</style>
+</head>
+<body data-search-page="search.html" style="--accent:#167a4a;--accent-strong:#15803d;--accent-soft:#e8f0ec;--accent-border:#b6c9fb">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app" style="grid-template-columns:1fr">
+  <div class="main">
+    <header class="topbar">
+      <div class="crumbs"><a href="index.html">Course</a><span class="sep">/</span><span class="current">Codon Translator</span></div>
+      <div class="topbar-spacer"></div>
+      <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme">☾</button>
+    </header>
+    <main class="content" id="main">
+      
+<header class="top">
+  <h1>Codon Translator</h1>
+  <p class="sub">Translate codons (DNA/RNA triplets) into an amino-acid sequence using the standard genetic code. Paste codons separated by spaces, commas, or newlines — or paste a raw sequence and it will be chunked into triplets.</p>
+</header>
+
+<div class="panel">
+  <div class="row"><label for="codon-input">Codon / sequence input</label></div>
+  <textarea id="codon-input" placeholder="AUG UUU GCA UAA
+or a raw string: AUGUUUGCAUAA
+(DNA with T is auto-converted to RNA U)"></textarea>
+  <div class="row">
+    <label for="mode">Read input as</label>
+    <select id="mode" style="font-family:inherit;font-size:0.9rem;padding:0.4rem 0.5rem;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--fg);width:auto;">
+      <option value="codons">Codons (space/comma/newline separated)</option>
+      <option value="raw">Raw nucleotide sequence (chunked into triplets)</option>
+    </select>
+    <button id="translate">Translate</button>
+  </div>
+  <div id="hint" class="hint hidden">Tip: AUG codes for Methionine (start). UAA, UAG, UGA are stop codons.</div>
+  <div id="error" class="err hidden"></div>
+</div>
+
+<div class="out" id="output" hidden>
+  <h2 id="out-label">Amino-acid sequence</h2>
+  <div class="seq compact" id="seq-one"></div>
+  <div class="seq" id="seq-three"></div>
+  <div id="results" class="res"></div>
+  <p class="note" id="trailer"></p>
+</div>
+
+<h2 id="code-label">Standard genetic code (codon &rarr; amino acid)</h2>
+<p class="note">First base = row, second base = column, third base = the entry within each cell. Stop codons end translation; AUG is the start codon (Methionine).</p>
+<table class="codon">
+  <thead><tr><th>1st &blacktriangleright; 2nd</th><th>U</th><th>C</th><th>A</th><th>G</th></tr></thead>
+  <tbody id="codon-body"></tbody>
+</table>
+
+<p class="foot">Standard genetic code. DNA input (T) is treated as RNA (U). Trailing bases that do not form a complete codon are ignored when translating.</p>
+
+    </main>
+    <footer class="footer">
+      <span>27020 Bioengineering · interactive study platform</span>
+      <span>Built from the official lecture slides, exercise sheets and exam-question lists.</span>
+    </footer>
+  </div>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/search.js"></script>
+<script>
+(function () {
+  var CODE = {
+    UUU: { aa1: 'F', aa3: 'Phe' }, UUC: { aa1: 'F', aa3: 'Phe' },
+    UUA: { aa1: 'L', aa3: 'Leu' }, UUG: { aa1: 'L', aa3: 'Leu', start: true },
+    UCU: { aa1: 'S', aa3: 'Ser' }, UCC: { aa1: 'S', aa3: 'Ser' },
+    UCA: { aa1: 'S', aa3: 'Ser' }, UCG: { aa1: 'S', aa3: 'Ser' },
+    UAU: { aa1: 'Y', aa3: 'Tyr' }, UAC: { aa1: 'Y', aa3: 'Tyr' },
+    UAA: { aa1: '*', aa3: 'Stop', stop: true },
+    UAG: { aa1: '*', aa3: 'Stop', stop: true },
+    UGU: { aa1: 'C', aa3: 'Cys' }, UGC: { aa1: 'C', aa3: 'Cys' },
+    UGA: { aa1: '*', aa3: 'Stop', stop: true },
+    UGG: { aa1: 'W', aa3: 'Trp' },
+    CUU: { aa1: 'L', aa3: 'Leu' }, CUC: { aa1: 'L', aa3: 'Leu' },
+    CUA: { aa1: 'L', aa3: 'Leu' }, CUG: { aa1: 'L', aa3: 'Leu' },
+    CCU: { aa1: 'P', aa3: 'Pro' }, CCC: { aa1: 'P', aa3: 'Pro' },
+    CCA: { aa1: 'P', aa3: 'Pro' }, CCG: { aa1: 'P', aa3: 'Pro' },
+    CAU: { aa1: 'H', aa3: 'His' }, CAC: { aa1: 'H', aa3: 'His' },
+    CAA: { aa1: 'Q', aa3: 'Gln' }, CAG: { aa1: 'Q', aa3: 'Gln' },
+    CGU: { aa1: 'R', aa3: 'Arg' }, CGC: { aa1: 'R', aa3: 'Arg' },
+    CGA: { aa1: 'R', aa3: 'Arg' }, CGG: { aa1: 'R', aa3: 'Arg' },
+    AUU: { aa1: 'I', aa3: 'Ile' }, AUC: { aa1: 'I', aa3: 'Ile' },
+    AUA: { aa1: 'I', aa3: 'Ile' }, AUG: { aa1: 'M', aa3: 'Met', start: true },
+    ACU: { aa1: 'T', aa3: 'Thr' }, ACC: { aa1: 'T', aa3: 'Thr' },
+    ACA: { aa1: 'T', aa3: 'Thr' }, ACG: { aa1: 'T', aa3: 'Thr' },
+    AAU: { aa1: 'N', aa3: 'Asn' }, AAC: { aa1: 'N', aa3: 'Asn' },
+    AAA: { aa1: 'K', aa3: 'Lys' }, AAG: { aa1: 'K', aa3: 'Lys' },
+    AGU: { aa1: 'S', aa3: 'Ser' }, AGC: { aa1: 'S', aa3: 'Ser' },
+    AGA: { aa1: 'R', aa3: 'Arg' }, AGG: { aa1: 'R', aa3: 'Arg' },
+    GUU: { aa1: 'V', aa3: 'Val' }, GUC: { aa1: 'V', aa3: 'Val' },
+    GUA: { aa1: 'V', aa3: 'Val' }, GUG: { aa1: 'V', aa3: 'Val' },
+    GCU: { aa1: 'A', aa3: 'Ala' }, GCC: { aa1: 'A', aa3: 'Ala' },
+    GCA: { aa1: 'A', aa3: 'Ala' }, GCG: { aa1: 'A', aa3: 'Ala' },
+    GAU: { aa1: 'D', aa3: 'Asp' }, GAC: { aa1: 'D', aa3: 'Asp' },
+    GAA: { aa1: 'E', aa3: 'Glu' }, GAG: { aa1: 'E', aa3: 'Glu' },
+    GGU: { aa1: 'G', aa3: 'Gly' }, GGC: { aa1: 'G', aa3: 'Gly' },
+    GGA: { aa1: 'G', aa3: 'Gly' }, GGG: { aa1: 'G', aa3: 'Gly' }
+  };
+  var inputEl = document.getElementById('codon-input');
+  var modeSel = document.getElementById('mode');
+  var translateBtn = document.getElementById('translate');
+  var outputEl = document.getElementById('output');
+  var errorEl = document.getElementById('error');
+  var seqOneEl = document.getElementById('seq-one');
+  var seqThreeEl = document.getElementById('seq-three');
+  var resultsEl = document.getElementById('results');
+  var trailerEl = document.getElementById('trailer');
+  var codonBody = document.getElementById('codon-body');
+  function clean(s) { return String(s).toUpperCase().replace(/[^ACGTU]/g, ''); }
+  function chunk(s) {
+    var out = [];
+    for (var i = 0; i + 2 < s.length; i += 3) out.push(s.slice(i, i + 3));
+    return out;
+  }
+  function parseCodons(s) {
+    var codons = [];
+    String(s).split(/[\s,]+/).filter(Boolean).forEach(function (tok) {
+      var t = clean(tok);
+      if (t.length === 3) codons.push(t);
+    });
+    return codons;
+  }
+  function translate() {
+    errorEl.hidden = true;
+    var cleaned = clean(inputEl.value).replace(/T/g, 'U');
+    var codons = modeSel.value === 'raw' ? chunk(cleaned) : parseCodons(inputEl.value);
+    if (codons.length === 0) {
+      errorEl.hidden = false;
+      errorEl.textContent = 'Enter at least one codon (e.g. AUG UUU GCA) or a raw nucleotide sequence.';
+      outputEl.hidden = true;
+      return;
+    }
+    var one = [], three = [], items = [], stopped = false;
+    codons.forEach(function (c, i) {
+      var info = CODE[c];
+      var aa1 = info ? info.aa1 : '?';
+      var aa3 = info ? info.aa3 : 'Unknown';
+      var isStart = Boolean(info && info.start);
+      var isStop = Boolean(info && info.stop);
+      one.push(aa1); three.push(aa3);
+      items.push({ pos: i + 1, codon: c, aa1: aa1, aa3: aa3, start: isStart, stop: isStop });
+      if (isStop) stopped = true;
+    });
+    seqOneEl.textContent = one.join(' ');
+    seqThreeEl.textContent = three.join(' - ');
+    resultsEl.innerHTML = '';
+    items.forEach(function (it) {
+      var div = document.createElement('div');
+      div.className = 'item' + (it.stop ? ' stop' : '') + (it.start ? ' start' : '');
+      div.innerHTML = '<span class="pos">' + it.pos + '</span>' +
+        '<span class="aa1">' + (it.aa1 === '*' ? '*' : it.aa1) + '</span>' +
+        '<span class="aa3">' + it.aa3 + '</span>' +
+        '<span style="display:block;font-family:JetBrains Mono,monospace;font-size:0.7rem;color:var(--dim);margin-top:0.2rem;">' + it.codon + '</span>';
+      resultsEl.appendChild(div);
+    });
+    var tail = '';
+    if (modeSel.value === 'raw' && cleaned.length % 3 !== 0) tail = ' (' + (cleaned.length % 3) + ' trailing base' + (cleaned.length % 3 !== 1 ? 's' : '') + ' ignored)';
+    if (stopped) tail += ' — translation stops at the first stop codon.';
+    trailerEl.textContent = codons.length + ' codon' + (codons.length !== 1 ? 's' : '') + ' translated' + tail;
+    outputEl.hidden = false;
+    outputEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  translateBtn.addEventListener('click', translate);
+  var html = '';
+  ['U', 'C', 'A', 'G'].forEach(function (f) {
+    html += '<tr><td class="rowhead">' + f + '</td>';
+    ['U', 'C', 'A', 'G'].forEach(function (s) {
+      html += '<td class="cell">';
+      ['U', 'C', 'A', 'G'].forEach(function (t) {
+        var c = f + s + t, info = CODE[c];
+        if (!info) html += '<span class="codon-triplet">' + c + '</span><span class="codon-aa">—</span>';
+        else html += '<span class="codon-triplet">' + c + '</span><span class="codon-aa' + (info.stop ? ' stop' : '') + (info.start ? ' start' : '') + '">' + info.aa3 + ' (' + info.aa1 + ')</span>';
+      });
+      html += '</td>';
+    });
+    html += '</tr>';
+  });
+  codonBody.innerHTML = html;
+  inputEl.value = 'AUG UUU GCA UAA';
+})();
+</script>
+</body>
+</html>
