@@ -1609,3 +1609,519 @@ Five end-to-end exam-problem workflows, one per question type. Each shows the qu
 
 **Common traps:** "prokaryotes are primitive"; branch length = time; S_AB as a date; DNA presence ≠ activity; plate count = census of community.
 
+
+---
+
+## 8. Quick Reference Tables
+
+### 8.1 All 14 calculators at a glance
+
+| Calculator ID | Name | Topic | Key equation | Inputs → Output |
+|---|---|---|---|---|
+| `calc-batch-growth` | Batch culture exponential growth | Growth kinetics | μ = 0.693/g; N = N₀e^(μ(t−t₀)) | g, N₀, N, t → μ, time, density |
+| `calc-molecular-clock` | Molecular clock divergence time | Microbial taxonomy | t = d/(2r) | D, L → d; d, r → t |
+| `sab-association-calculator` | Woese–Fox S_AB association | Microbial taxonomy | S_AB = ΣN_ij·N′_ij | fragment pairs → S_AB (pairwise only) |
+| `redox-free-energy-calculator` | Redox free energy | Microbial metabolism | ΔG°′ = −nFΔE°′ | n, E_donor, E_acceptor → ΔG°′ |
+| `mutation-supply-calculator` | Mutation supply | Evolution and gene transfer | M = N·μ | N, μ → M |
+| `selection-on-resistance-calculator` | Selection on resistance | Evolution and gene transfer | odds_t = odds₀·e^(s·t) | odds₀, s, t → odds_t |
+| `antibiotics-log-reduction-calculator` | Antibiotic log reduction | Antibiotics and resistance | R = log₁₀(N₀/N_t) | N₀, N_t → R |
+| `resistance-lag-calculator` | Resistance lag time | Antibiotics and resistance | lag generations | — (gap, §6.2) |
+| `biofilms-diffusion-time-calculator` | Biofilm diffusion time | Biofilms | t ∼ L²/D | L, D → t |
+| `biofilms-log-reduction-calculator` | Biofilm log reduction | Biofilms | R = log₁₀(N₀/N_t) | N₀, N_t → R |
+| `ocean-acidification-calculator` | Ocean acidification H⁺ factor | Carbon and climate | [H⁺]₂/[H⁺]₁ = 10^(pH₁−pH₂) | pH₁, pH₂ → ratio |
+| `methanisation-stoichiometry-calculator` | Methanisation CO₂+4H₂ | Carbon and climate | CO₂ + 4H₂ → CH₄ + 2H₂O | n_CO₂ → n_H₂, n_CH₄, n_H₂O |
+| `average-gene-length-calculator` | Average gene length | Omics and microbiomes | L̄_gene = L_genome/n_genes | L_genome, n_genes → L̄_gene |
+| `shannon-diversity-calculator` | Shannon diversity | Microbial planet | H = −Σp_i ln p_i | p₁…p_S → H, E |
+
+### 8.2 All formula IDs by topic (verify before citing)
+
+| Topic | Formula IDs |
+|---|---|
+| Growth kinetics | bio5-f-growth-kinetics-generation-time, bio5-f-growth-kinetics-exponential-growth, bio5-f-growth-kinetics-two-point-growth-rate |
+| Microbial taxonomy | bio5-f-microbial-taxonomy-sequence-divergence, bio5-f-microbial-taxonomy-molecular-clock, bio5-f-microbial-taxonomy-sab-association |
+| Microbial metabolism | bio5-f-microbial-metabolism-overall-reactions, bio5-f-microbial-metabolism-redox-free-energy, bio5-f-microbial-metabolism-atp-yield |
+| Carbon & climate | bio5-f-carbon-and-climate-ocean-acidification, bio5-f-carbon-and-climate-acrylic-acid-pka, bio5-f-carbon-and-climate-methanisation-stoichiometry |
+| Microbial planet | bio5-f-microbial-planet-shannon-diversity, bio5-f-microbial-planet-binary-fission-doublings, bio5-f-microbial-planet-chao1-richness |
+| Omics & microbiomes | bio5-f-omics-and-microbiomes-average-gene-length, bio5-f-omics-and-microbiomes-number-of-doublings, bio5-f-omics-and-microbiomes-plate-count-anomaly |
+| Biofilms | bio5-f-biofilms-diffusion-time, bio5-f-biofilms-log-reduction |
+| Evolution & gene transfer | bio5-f-evolution-and-gene-transfer-mutation-supply, bio5-f-evolution-and-gene-transfer-selection-on-resistance |
+| Antibiotics & resistance | bio5-f-antibiotics-and-resistance-log-reduction |
+| Applications & hazards | bio5-f-applications-and-hazards-batch-growth-kinetics, bio5-f-applications-and-hazards-generations-and-target-time, bio5-f-applications-and-hazards-post-harvest-food-loss |
+
+### 8.3 Practice question IDs by topic (all 39, verify before citing)
+
+| Topic | Question IDs |
+|---|---|
+| Growth kinetics | bio5-q-growth-kinetics-1 … -4 |
+| Microbial taxonomy | bio5-q-microbial-taxonomy-1 … -4 |
+| Microbial metabolism | bio5-q-microbial-metabolism-1 … -3 |
+| Carbon & climate | bio5-q-carbon-and-climate-1 … -4 |
+| Microbial planet | bio5-q-microbial-planet-1 … -4 |
+| Omics & microbiomes | bio5-q-omics-and-microbiomes-1 … -4 |
+| Biofilms | bio5-q-biofilms-1 … -4 |
+| Evolution & gene transfer | bio5-q-evolution-and-gene-transfer-1 … -4 |
+| Antibiotics & resistance | bio5-q-antibiotics-and-resistance-1 … -4 |
+| Applications & hazards | bio5-q-applications-and-hazards-1 … -4 |
+
+### 8.4 Unit & constant cheat sheet
+
+| Quantity | Value / conversion | Trap |
+|---|---|---|
+| ln 2 | 0.693 | μ = 0.693/g, not 0.693·g |
+| ln 10 | 2.303 | log₁₀ slope × 2.303 = μ; never ÷ |
+| Minutes → hours | ÷ 60 | g = 35 min = 0.5833 h |
+| µm → m | × 10⁻⁶ | 100 µm = 10⁻⁴ m |
+| J → kJ | ÷ 1000 | F·ΔE gives J/mol |
+| Faraday F | 96485 C/mol = 96.485 kJ/(mol·V) | |
+| Molar masses | CH₄ 16.04, H₂O 18.02, CO₂ 44.01, H₂ 2.016 g/mol | |
+| H₂:CO₂ (methanisation) | 4:1 | not 1:4 |
+| Doublings to 10⁹ from 1 cell | log₂(10⁹) ≈ 29.9 ≈ 30 | log₁₀ gives 9 — wrong base |
+| Plate anomaly F | typically 10–100×; culturable = 1/F | undo dilution first |
+| Bactericidal threshold | ≥3-log (99.9% killed) | |
+
+### 8.5 The three biggest mark traps (from module)
+
+1. **µ in h⁻¹ but g in minutes** — ×60 error on μ and every downstream time.
+2. **Target 10⁹ not 10⁸** — wrong target shifts the answer by one full doubling (or factor ~2 in time).
+3. **2.303 factor for base-10 logs** — multiply slope by 2.303 to get μ; dividing gives ~5.5× too small.
+
+---
+
+## 9. Exam-Day Checklist
+
+### Before you start
+- [ ] Read the whole paper; note marks per question and the five question types.
+- [ ] Identify which questions are numerical (carry marks, BIO5-01…BIO5-20 on DTU Learn) vs conceptual bullets (ex-i01…ex-i17, no marks but inform real questions).
+- [ ] Real exam questions differ "word for word" from source bullets — do not memorise answers, memorise procedures.
+
+### Numerical questions (workflows A, D)
+- [ ] Unit check: minutes→hours, µm→m, J→kJ before any formula.
+- [ ] Confirm target density (10⁸ vs 10⁹) and log base (log₁₀ vs log₂ vs ln).
+- [ ] Write the formula ID you are using — shows method even if arithmetic slips.
+- [ ] Cross-check with the second form (exponential ⇄ base-10; doublings ⇄ μ·t/ln 2).
+- [ ] Sanity: fast grower → large μ, small g; slower isolate needs larger inoculum for same target.
+- [ ] Mass/electron balance for reactor design (in = out; 8 e⁻ per CH₄).
+
+### Mechanism questions (workflow B)
+- [ ] State energy axis (photo/chemo) and carbon axis (auto/hetero).
+- [ ] Name donor, acceptor, carbon source; write balanced reaction.
+- [ ] ΔG°′ = −nFΔE°′ with n from balanced half-reactions (H₂=2, CO₂→CH₄=8).
+- [ ] ATP: fermentation = 2 (SLP only); aerobic ≈ 30–32.
+
+### Figure/spectrum questions (workflow C)
+- [ ] Read axes and error bars before computing anything.
+- [ ] Fold change = later/earlier; significant only if outside error bars.
+- [ ] If both hypotheses predict the same result, say so — name the missing control.
+- [ ] Name toxin/syndrome/structure if the domain asks (domoic acid → ASP → three carboxyls, dienoic chain, N-H ring).
+
+### Design/proposal questions (workflow D)
+- [ ] Balanced reaction first; then limiting reactant; then outputs; then electrons; then mass balance.
+- [ ] H₂:CO₂ = 4:1 for methanisation; identify which feed limits.
+- [ ] State where to locate and what limits performance (mass transfer, kinetics, H₂ supply).
+
+### Name/recall/define questions (workflow E)
+- [ ] Give exact count (three HGT routes, three lines of descent, four mechanisms).
+- [ ] Distinguish MIC (minimum inhibitory concentration) vs MIC (microbially influenced corrosion).
+- [ ] rRNA clock: d = 2rt (both lineages); branch length ≠ time; "prokaryote" ≠ primitive.
+- [ ] DNA presence ≠ activity; plate count ≠ community census.
+
+### Last 5 minutes
+- [ ] Every numerical answer has units; every log answer states its base.
+- [ ] Check you did not divide by 2.303 when you should multiply.
+- [ ] Check g in hours, not minutes.
+- [ ] Check target is 10⁹, not 10⁸.
+- [ ] All calculator IDs cited match the real IDs in §8.1; all formula IDs match §8.2; all practice IDs match §8.3.
+
+---
+
+## 10. Source Manifest
+
+All files below were **read only, not modified**. They live under
+`/Users/ayushman/02-Resources/Bioengineering/Content/src/bio5/`.
+
+### Module metadata
+- `module.json` — module ID "BIO5", title "The role of microorganisms", shortTitle "Microbiology", DTU 27020 Bioengineering, priorities, sources, related modules.
+- `topics.json` — 10 topics with IDs, priorities, formulaIds, calculatorIds, examIds, exerciseIds.
+- `source-items.json` — 17 exam bullets (ex-i01…ex-i17) + quiz mappings BIO5-01…BIO5-20.
+- `glossary.json` — glossary terms.
+- `parts/exam.json` — exam lede, 7 focus areas, 5 question types, 10 traps.
+
+### Formula definitions (all 10 read fully)
+- `parts/formulas-growth-kinetics.json`
+- `parts/formulas-microbial-taxonomy.json`
+- `parts/formulas-microbial-metabolism.json`
+- `parts/formulas-carbon-and-climate.json`
+- `parts/formulas-microbial-planet.json`
+- `parts/formulas-omics-and-microbiomes.json`
+- `parts/formulas-biofilms.json`
+- `parts/formulas-evolution-and-gene-transfer.json`
+- `parts/formulas-antibiotics-and-resistance.json`
+- (applications & hazards reuses formulas above)
+
+### Practice question definitions (all 10 read fully, 39 questions)
+- `parts/practice-growth-kinetics.json` — bio5-q-growth-kinetics-1 … -4
+- `parts/practice-microbial-taxonomy.json` — bio5-q-microbial-taxonomy-1 … -4
+- `parts/practice-microbial-metabolism.json` — bio5-q-microbial-metabolism-1 … -3
+- `parts/practice-carbon-and-climate.json` — bio5-q-carbon-and-climate-1 … -4
+- `parts/practice-microbial-planet.json` — bio5-q-microbial-planet-1 … -4
+- `parts/practice-omics-and-microbiomes.json` — bio5-q-omics-and-microbiomes-1 … -4
+- `parts/practice-biofilms.json` — bio5-q-biofilms-1 … -4
+- `parts/practice-evolution-and-gene-transfer.json` — bio5-q-evolution-and-gene-transfer-1 … -4
+- `parts/practice-antibiotics-and-resistance.json` — bio5-q-antibiotics-and-resistance-1 … -4
+- `parts/practice-applications-and-hazards.json` — bio5-q-applications-and-hazards-1 … -4
+
+### Calculator registrations (all 14 read fully)
+- `calculators/calc-batch-growth.js`
+- `calculators/calc-molecular-clock.js`
+- `calculators/sab-association-calculator.js`
+- `calculators/redox-free-energy-calculator.js`
+- `calculators/mutation-supply-calculator.js`
+- `calculators/selection-on-resistance-calculator.js`
+- `calculators/antibiotics-log-reduction-calculator.js`
+- `calculators/resistance-lag-calculator.js`
+- `calculators/biofilms-diffusion-time-calculator.js`
+- `calculators/biofilms-log-reduction-calculator.js`
+- `calculators/ocean-acidification-calculator.js`
+- `calculators/methanisation-stoichiometry-calculator.js`
+- `calculators/average-gene-length-calculator.js`
+- `calculators/shannon-diversity-calculator.js`
+
+### Output file (written by this task, not a source)
+- `docs/exam-workflows/bio5-workflows.md` — this document; sections 1–10 complete.
+
+### Not read (optional, not required for sections 1–10)
+- `parts/theory-*.json`, `parts/examples-*.json`, `content.json`, top-level `calculators.js`, `sims/*.js`.
+
+---
+
+**End of document.** This file is a standalone exam-prep guide; no source files under `src/` were modified.
+
+
+### 4.7 Biofilms — 4 questions
+
+#### `bio5-q-biofilms-1` — Diffusion time through biofilm (easy)
+
+**What it asks:** Biofilm thickness L = 100 µm = 10⁻⁴ m, nutrient diffusion coefficient D = 10⁻⁹ m²/s. (a) diffusion time t? (b) at D = 10⁻¹⁰ m²/s? (c) why times differ from bulk medium?
+
+**Formula(s):** `bio5-f-biofilms-diffusion-time`
+
+**Calculator:** `biofilms-diffusion-time-calculator` (inputs L=1e-4 m, D=1e-9 m²/s → t=10 s; D=1e-10 → 100 s)
+
+**Step-by-step solution:**
+1. t ∼ L²/D = (10⁻⁴)²/10⁻⁹ = 10⁻⁸/10⁻⁹ = 10 s.
+2. t ∼ L²/D = 10⁻⁸/10⁻¹⁰ = 100 s — tenfold slower nutrient supply.
+3. Biofilm matrix slows diffusion vs bulk water: extracellular polymeric substances bind solutes, cells consume nutrients within the film, concentration gradients develop through thickness.
+4. Consequence: cells deep in a 100 µm film may see near-zero nutrients even when bulk medium is rich → heterogeneous growth, tolerant persisters.
+
+**Generalized variation:** L in cm vs µm; D 10× different; ask "which side of film grows faster".
+
+**Common mistakes:** missing square (t ∝ L² not L); µm → m conversion (100 µm = 10⁻⁴ m); forgetting factor 2 (t = L²/D ~, some texts t = L²/(2D)).
+
+---
+
+#### `bio5-q-biofilms-2` — Biofilm log reduction (medium)
+
+**What it asks:** Antibiotic drops viable count from 10⁸ to 10⁴ CFU/cm² on a surface. (a) log reduction R? (b) % killed? (c) if target is 5-log, how many more? (d) why planktonic comparison overestimates killing?
+
+**Formula(s):** `bio5-f-biofilms-log-reduction`
+
+**Calculator:** `biofilms-log-reduction-calculator` (inputs N₀=1e8, N=1e4 → R=4)
+
+**Step-by-step solution:**
+1. R = log₁₀(N₀/N_t) = log₁₀(10⁸/10⁴) = log₁₀(10⁴) = 4-log reduction.
+2. % killed = (1 − 10⁴/10⁸) × 100 = (1 − 10⁻⁴) × 100 = 99.99%.
+3. Additional 1-log needed to reach 5-log → 10× further reduction, from 10⁴ to 10³ CFU/cm².
+4. Planktonic cells reach antibiotic quickly; biofilm cells sit in matrix with gradients, slow growth, persisters → same dose kills less → planktonic MIC overstates biofilm efficacy.
+
+**Generalized variation:** different N₀, N_t; % survival; "how many CFU remain".
+
+**Common mistakes:** log₁₀ difference vs natural log; % survival vs % killed; thinking 4-log means 4% killed.
+
+---
+
+#### `bio5-q-biofilms-3` — Diffusion vs log reduction combined (hard)
+
+**What it asks:** 200 µm biofilm, D = 5×10⁻¹⁰ m²/s; antibiotic drops surface count 10⁸→10⁴ (4-log) but base count only 10⁸→10⁶. (a) diffusion time across 200 µm? (b) log reduction at surface vs base? (c) why base survives better? (d) what changes treatment outcome?
+
+**Formula(s):** `bio5-f-biofilms-diffusion-time`, `bio5-f-biofilms-log-reduction`
+
+**Calculator:** `biofilms-diffusion-time-calculator` then `biofilms-log-reduction-calculator`
+
+**Step-by-step solution:**
+1. t ∼ L²/D = (2×10⁻⁴)²/(5×10⁻¹⁰) = 4×10⁻⁸/(5×10⁻¹⁰) = 80 s across full film; half-film depth 100 µm → 20 s.
+2. Surface: R = log₁₀(10⁸/10⁴) = 4-log. Base: R = log₁₀(10⁸/10⁶) = 2-log.
+3. Base sees lower antibiotic concentration: gradient through matrix, consumption at surface cells, slower growth → lower uptake/killing → survivors act as inoculum for regrowth.
+4. Outcome depends on depth-penetrating dose or matrix-disrupting adjunct (DNase, dispersal agent) — surface kill alone leaves reservoir.
+
+**Generalized variation:** D 10× lower → t 10× higher; ask "where do persisters accumulate" (base).
+
+**Common mistakes:** 200 µm = 2×10⁻⁴ m not 10⁻⁴; log reduction needs N₀/N_t not N_t/N₀; ignoring depth gradient.
+
+---
+
+#### `bio5-q-biofilms-4` — Biofilm interpretation (medium)
+
+**What it asks:** Sketch: antibiotic concentration C(x) through film depth, cell viability v(x), matrix density m(x). (a) label axes and curves? (b) where is C lowest? (c) which cells form persisters? (d) why single MIC value fails for biofilm?
+
+**Formula(s):** none — figure interpretation
+
+**Calculator:** HAND CALCULATION / conceptual (no calculator)
+
+**Step-by-step solution:**
+1. C(x): falls from surface to base (consumption + diffusion limit). v(x): falls where C is lowest → base. m(x): matrix dense at base (EPS).
+2. C lowest at film–substratum interface (deepest cells).
+3. Base cells: low C + slow growth + matrix shield → persisters; surface cells exposed first.
+4. MIC measured on planktonic culture assumes all cells see full dose; biofilm cells see C(x) < MIC at depth → apparent resistance is physical/physiological, not genetic (though resistance genes can arise later).
+
+**Generalized variation:** add dispersal event; ask which intervention reaches base (DNase breaks matrix → D rises → C(x) rises at base).
+
+**Common mistakes:** C highest at base; persisters = mutants; biofilm resistance = plasmid.
+
+---
+
+### 4.8 Evolution and gene transfer — 4 questions
+
+#### `bio5-q-evolution-and-gene-transfer-1` — Mutation supply calculation (easy)
+
+**What it asks:** Population 10⁹ cells, mutation rate μ = 10⁻⁹ per cell per generation. (a) mutation supply M? (b) expected resistant mutants per generation? (c) how many generations until first mutant (expectation)?
+
+**Formula(s):** `bio5-f-evolution-and-gene-transfer-mutation-supply`
+
+**Calculator:** `mutation-supply-calculator` (inputs N=1e9, μ=1e-9 → M=1)
+
+**Step-by-step solution:**
+1. M = N·μ = 10⁹ × 10⁻⁹ = 1 mutant per generation.
+2. Expectation: 1 resistant cell arising per generation (Poisson mean 1 → ~63% chance of ≥1).
+3. Waiting time: 1 generation on average (geometric, mean 1/p with p = 1/N... actually supply rate M per generation → mean waiting 1/M = 1 generation).
+
+**Generalized variation:** N = 10¹², μ = 10⁻⁹ → M = 1000/generation; μ = 10⁻¹⁰ → M = 0.1.
+
+**Common mistakes:** M = N·μ not N/μ; per cell per generation not per hour; expectation ≠ certainty (Poisson).
+
+---
+
+#### `bio5-q-evolution-and-gene-transfer-2` — Selection on resistance (medium)
+
+**What it asks:** Resistant odds at generation 0 = 10⁻⁶ (1 in 10⁶). Selection coefficient s = 0.05 per generation, 20 generations under antibiotic. (a) odds after 20 gens? (b) frequency? (c) student says frequency = odds — correct? (d) what if s = −0.05 (no antibiotic)?
+
+**Formula(s):** `bio5-f-evolution-and-gene-transfer-selection-on-resistance`
+
+**Calculator:** `selection-on-resistance-calculator` (inputs odds₀=1e-6, s=0.05, t=20 → odds₂₀ ≈ 2.72e-6)
+
+**Step-by-step solution:**
+1. odds₂₀ = odds₀·e^(s·t) = 10⁻⁶·e^(0.05×20) = 10⁻⁶·e¹ = 10⁻⁶ × 2.718 = 2.72×10⁻⁶.
+2. Frequency f = odds/(1+odds) ≈ odds when small: f ≈ 2.72×10⁻⁶ (1 in ~370,000).
+3. Student wrong: odds ≈ frequency only when odds ≪ 1; difference tiny here but concept matters when odds approaches 1.
+4. s = −0.05: odds₂₀ = 10⁻⁶·e⁻¹ = 3.68×10⁻⁷ — resistance declines without antibiotic (cost).
+
+**Generalized variation:** s and t varied; ask generations to reach detectable frequency (10⁻³).
+
+**Common mistakes:** odds vs frequency conflation; e^(s·t) with wrong sign; forgetting generations not hours.
+
+---
+
+#### `bio5-q-evolution-and-gene-transfer-3` — HGT mechanisms (medium)
+
+**What it asks:** Name the three HGT routes; which needs cell contact; which transfers plasmid vs chromosomal DNA; which can move any gene including antibiotic resistance; example each.
+
+**Formula(s):** none — conceptual recall
+
+**Calculator:** HAND CALCULATION / conceptual (no calculator)
+
+**Step-by-step solution:**
+1. Three routes: transformation (naked DNA uptake), transduction (phage-mediated), conjugation (cell-contact, pilus).
+2. Cell contact: conjugation only.
+3. Plasmid: conjugation (plasmid often carries resistance). Chromosomal: transduction (phage packages host DNA), transformation (any fragment).
+4. Any gene including resistance: conjugation via R plasmids is clinically most important; transduction moves limited fragments; transformation needs competent recipient + homologous DNA.
+5. Examples: transformation — Streptococcus pneumoniae (Griffith); transduction — Staphylococcus aureus toxin genes via phage; conjugation — E. coli R plasmid spread.
+
+**Generalized variation:** which route needs competence; which needs phage; F' plasmid vs Hfr.
+
+**Common mistakes:** transduction = any virus; transformation needs cell contact; conjugation moves whole chromosome always.
+
+---
+
+#### `bio5-q-evolution-and-gene-transfer-4` — Selection interpretation (hard)
+
+**What it asks:** Before antibiotic: resistant frequency 10⁻⁸. After 30 generations with antibiotic: 0.5 (50%). (a) fold enrichment? (b) s per generation estimate? (c) after antibiotic removed, resistance persists — why? (d) two clinical implications?
+
+**Formula(s):** `bio5-f-evolution-and-gene-transfer-selection-on-resistance` (invert: s from odds ratio)
+
+**Calculator:** HAND CALCULATION / inversion of selection formula (no dedicated inverse calculator)
+
+**Step-by-step solution:**
+1. Enrichment: final odds ≈ 0.5/0.5 = 1; initial odds ≈ 10⁻⁸. Ratio = 1/10⁻⁸ = 10⁸-fold enrichment in odds.
+2. odds_t = odds₀·e^(s·t) → 1 = 10⁻⁸·e^(30s) → e^(30s) = 10⁸ → 30s = ln(10⁸) = 18.42 → s = 0.614 per generation (~61% advantage — strong selection).
+3. Persists: resistance may have low/no cost; compensatory mutations; plasmid stable; no reversion pressure.
+4. Implications: finish full course (don't leave partially selected population); antibiotic cycling/selective pressure management; resistance can linger after drug gone → stewardship matters beyond treatment window.
+
+**Generalized variation:** different enrichment; estimate generations to fixation; cost of resistance (s<0 without drug).
+
+**Common mistakes:** frequency ratio vs odds ratio (0.5/10⁻⁸ = 5×10⁷ vs odds ratio 10⁸ — close here, differ at high frequency); s per generation not per hour; assuming resistance always costly.
+
+---
+
+### 4.9 Antibiotics and resistance — 4 questions
+
+#### `bio5-q-antibiotics-and-resistance-1` — Log reduction from MIC data (easy)
+
+**What it asks:** Antibiotic kills 10⁶ → 10² CFU/mL in 2 h. (a) log reduction? (b) % killed? (c) is this bactericidal (≥3-log)? (d) what does MIC measure vs this?
+
+**Formula(s):** `bio5-f-antibiotics-and-resistance-log-reduction`
+
+**Calculator:** `antibiotics-log-reduction-calculator` (inputs N₀=1e6, N=1e2 → R=4)
+
+**Step-by-step solution:**
+1. R = log₁₀(N₀/N_t) = log₁₀(10⁶/10²) = log₁₀(10⁴) = 4-log reduction.
+2. % killed = (1 − 10²/10⁶)×100 = 99.99%.
+3. Yes — ≥3-log (99.9%) is bactericidal; 4-log exceeds threshold.
+4. MIC = lowest concentration preventing visible growth (endpoint); log reduction = killing rate/dynamics at a given concentration over time — MIC is static, log reduction is kinetic.
+
+**Generalized variation:** different N₀/N_t; bactericidal vs bacteriostatic threshold.
+
+**Common mistakes:** 4-log = 4% killed (it's 99.99%); MIC ≠ MBC; log₁₀ vs ln.
+
+---
+
+#### `bio5-q-antibiotics-and-resistance-2` — Resistance selection interpretation (medium)
+
+**What it asks:** Sub-MIC antibiotic selects resistant mutant at frequency 10⁻⁷; after 10 generations frequency 10⁻⁴. (a) enrichment factor? (b) selection coefficient estimate? (c) why sub-MIC selects? (d) clinical meaning?
+
+**Formula(s):** `bio5-f-antibiotics-and-resistance-selection` (inverted) / HAND CALCULATION
+
+**Calculator:** HAND CALCULATION / conceptual (no calculator)
+
+**Step-by-step solution:**
+1. Enrichment: frequency ratio = 10⁻⁴/10⁻⁷ = 10³ = 1000× enrichment.
+2. Odds ratio ≈ frequency ratio (both small): odds_t/odds₀ ≈ 10³ → e^(s·10) = 10³ → s = ln(1000)/10 = 6.91/10 = 0.69 per generation.
+3. Sub-MIC: drug present but below growth-inhibitory level; resistant cells grow while susceptible are inhibited/slowed → relative advantage → selection without killing all.
+4. Clinical: low-level environmental antibiotic (wastewater, farms, incomplete courses) selects resistance; stewardship includes avoiding sub-therapeutic exposure.
+
+**Generalized variation:** different generations; s estimate; sub-MIC vs MIC definition.
+
+**Common mistakes:** sub-MIC = no effect (it selects); frequency vs odds at high enrichment; s per generation not total.
+
+---
+
+#### `bio5-q-antibiotics-and-resistance-3` — Resistance mechanisms (medium)
+
+**What it asks:** Name four resistance mechanisms with example each; which is plasmid-borne vs chromosomal; which can be transferred by HGT.
+
+**Formula(s):** none — conceptual recall
+
+**Calculator:** HAND CALCULATION / conceptual (no calculator)
+
+**Step-by-step solution:**
+1. Four mechanisms: (i) enzymatic inactivation (β-lactamase cleaves penicillins); (ii) target alteration (MRSA PBP2a); (iii) efflux pumps (tetracycline efflux); (iv) reduced permeability/porin loss (Gram-negative outer membrane).
+2. Plasmid-borne: β-lactamase genes (bla), many efflux regulators — conjugative plasmids. Chromosomal: target mutations (gyrA for quinolones), porin loss.
+3. HGT transferable: plasmid genes via conjugation; transposons/integrons carry resistance cassettes; chromosomal mutations not directly HGT (only via transduction of fragment).
+4. Example each: blaTEM (plasmid, conjugation), PBP2a (chromosomal mecA), Tet efflux (plasmid), OprD porin loss (chromosomal mutation).
+
+**Generalized variation:** which mechanism gives broad vs narrow resistance; intrinsic vs acquired.
+
+**Common mistakes:** efflux pumps pump only one drug (many are multidrug); β-lactamase resistance to all β-lactams (some are inhibitor-resistant); chromosomal mutations transferable by conjugation.
+
+---
+
+#### `bio5-q-antibiotics-and-resistance-4` — MIC interpretation (hard)
+
+**What it asks:** MIC of drug X vs strain S = 2 µg/mL; vs resistant strain R = 32 µg/mL. (a) fold resistance? (b) breakpoint for susceptibility = 4 µg/mL — classify each? (c) achievable plasma concentration 8 µg/mL — treat S, treat R? (d) why resistance can emerge during therapy despite starting susceptible?
+
+**Formula(s):** none — MIC interpretation
+
+**Calculator:** HAND CALCULATION / conceptual (no calculator)
+
+**Step-by-step solution:**
+1. Fold resistance = MIC_R/MIC_S = 32/2 = 16-fold.
+2. Breakpoint ≤4 = susceptible: S (2) susceptible, R (32) resistant.
+3. Plasma 8 µg/mL: above MIC_S (treat S works), below MIC_R (treat R fails → resistance selected).
+4. During therapy: pre-existing rare resistant mutants (mutation supply M = N·μ) survive drug, expand as susceptibles killed → resistance emerges from within population (selection, not new mutation during treatment usually).
+
+**Generalized variation:** different breakpoints; time above MIC (fT>MIC) vs Cmax; AUC/MIC.
+
+**Common mistakes:** fold resistance = MIC difference (30 µg/mL) not ratio; "treat R with higher dose" ignores toxicity; resistance = mutation during therapy vs selection of pre-existing.
+
+---
+
+### 4.10 Applications and hazards — 4 questions
+
+#### `bio5-q-applications-and-hazards-1` — S_AB association interpretation (easy)
+
+**What it asks:** S_B1B2 = 1208 vs chance baseline 464; S_AE = 203 vs baseline 149. (a) ratio each? (b) which pair groups together? (c) what does >1 mean? (d) three lines of descent?
+
+**Formula(s):** `bio5-f-microbial-taxonomy-sab-association`
+
+**Calculator:** `sab-association-calculator` (pairwise S_AB; ratio by hand — GAP: full matrix)
+
+**Step-by-step solution:**
+1. Ratio B1B2 = 1208/464 = 2.60× chance. Ratio AE = 203/149 = 1.36× chance.
+2. B1+B2 group strongly (ratio 2.60); A+E group weakly (1.36); B1 with A or E at/below chance → separate.
+3. >1 means observed shared fragments exceed chance expectation → more similar than random → same line of descent.
+4. Three lines: Bacteria (B1, B2), Archaea (A), Eukarya (E) — Woese-Fox conclusion from rRNA.
+
+**Generalized variation:** ratio < 1 (less than chance — different lines); S_AA self-association maximum.
+
+**Common mistakes:** ranking by raw S_AB not ratio; S_AB as time/date; treating 0.51 bottom-right block as certain (least certain reading).
+
+---
+
+#### `bio5-q-applications-and-hazards-2` — Ocean acidification + calcification (medium)
+
+**What it asks:** pH 8.179 → 7.8. (a) H⁺ factor? (b) Ca²⁺ free demand factor (0.717 → 4.52 µM)? (c) effect on coccolithophore calcification? (d) carbon pump consequence?
+
+**Formula(s):** `bio5-f-carbon-and-climate-ocean-acidification`, `bio5-f-carbon-and-climate-acrylic-acid-pka` (context)
+
+**Calculator:** `ocean-acidification-calculator` (inputs pH₁=8.179, pH₂=7.8 → ratio)
+
+**Step-by-step solution:**
+1. Ratio = 10^(8.179−7.8) = 10^0.379 = 2.40-fold H⁺ increase.
+2. Free Ca²⁺ demand: 4.52/0.717 = 6.3× more Ca²⁺ needed to maintain saturation as CO₃²⁻ falls.
+3. Calcification: Ca²⁺ + CO₃²⁻ → CaCO₃; lower CO₃²⁻ and higher energetic cost → reduced calcification, thinner shells/coccoliths.
+4. Carbon pump: less CaCO₃ ballast → weaker export of organic carbon to deep ocean → weaker biological pump → more CO₂ stays in surface/atmosphere (positive feedback on warming).
+
+**Generalized variation:** different pH end; aragonite vs calcite saturation; pteropod shells.
+
+**Common mistakes:** pH difference = H⁺ factor (0.379 units ≠ 0.379×); calcification stops completely (it slows, doesn't stop); Ca²⁺ concentration falls (free demand rises, total Ca²⁺ roughly constant).
+
+---
+
+#### `bio5-q-applications-and-hazards-3` — Methanisation reactor design (hard)
+
+**What it asks:** Design CO₂ + 4H₂ → CH₄ + 2H₂O reactor: CO₂ feed 500 mol/h, H₂ available 1500 mol/h. (a) balanced equation? (b) limiting reactant? (c) CH₄ output, H₂O output, H₂ leftover? (d) mol e⁻/h transferred? (e) mass balance check? (f) where to locate (CO₂ source)?
+
+**Formula(s):** `bio5-f-carbon-and-climate-methanisation-stoichiometry`
+
+**Calculator:** `methanisation-stoichiometry-calculator` (inputs n_CO₂=500 → need 2000 H₂; H₂ limiting at 1500)
+
+**Step-by-step solution:**
+1. CO₂ + 4H₂ → CH₄ + 2H₂O; C +4 → −4 accepts 8 e⁻; 4 H₂ donate 8 e⁻; H₂:CO₂ = 4:1.
+2. H₂ needed for 500 CO₂ = 2000 mol/h > 1500 available → H₂ limiting.
+3. With 1500 H₂: CO₂ consumed = 1500/4 = 375 mol/h; CH₄ = 375 mol/h = 6.02 kg/h; H₂O = 750 mol/h = 13.52 kg/h; H₂ leftover = 0; CO₂ leftover = 500−375 = 125 mol/h.
+4. mol e⁻/h = 8 × 375 = 3000 mol e⁻/h (or 2 × 1500 = 3000).
+5. Mass balance: in = 500×44.01 + 1500×2.016 = 22005+3024 = 25029 g/h (using all CO₂ feed)... actually reactants consumed: 375×44.01 + 1500×2.016 = 16504+3024 = 19528 g/h. Out: 375×16.04 + 750×18.02 = 6015+13515 = 19530 g/h. ✓ closes (2 g/h rounding).
+6. Locate at CO₂ point source (biogas upgrading, cement, steel, power plant flue after capture) near H₂ supply (electrolyser).
+
+**Generalized variation:** CO₂ limiting instead; different feed rates; energy efficiency (CH₄ HHV vs H₂ input).
+
+**Common mistakes:** H₂:CO₂ = 1:4 inverted; counting all CO₂ fed when H₂ limiting; forgetting leftover CO₂; O₂ from electrolyser not used in reactor.
+
+---
+
+#### `bio5-q-applications-and-hazards-4` — Hazard interpretation (medium)
+
+**What it asks:** Domoic acid from Pseudo-nitzschia in upwelling; GRF increases chlorophyll threefold. (a) toxin name and syndrome? (b) structural features (three key)? (c) why GRF → more toxin risk? (d) monitoring and mitigation?
+
+**Formula(s):** none — hazard recall
+
+**Calculator:** HAND CALCULATION / conceptual (no calculator)
+
+**Step-by-step solution:**
+1. Domoic acid → amnesic shellfish poisoning (ASP) in humans; neurotoxin.
+2. Structure: three carboxylic acid groups, branched conjugated dienoic side chain, five-membered pyrrolidine-like N-H ring (kainoid amino acid).
+3. GRF → diatom bloom → chlorophyll threefold → more Pseudo-nitzschia biomass → more toxin production and shellfish accumulation → human exposure risk rises.
+4. Monitoring: shellfish toxin testing (LC-MS, bioassay), phytoplankton surveillance, closure when above regulatory limit; mitigation: harvest bans, depuration (limited for domoic acid), public advisories.
+
+**Generalized variation:** different HAB toxin (saxitoxin → paralytic PSP); different trigger (iron fertilisation, warming).
+
+**Common mistakes:** domoic acid = paralytic shellfish poisoning (it's amnesic); structure features omitted; GRF causes bloom directly vs via nutrients.
+
