@@ -805,7 +805,28 @@ Each entry gives: question type, difficulty, formula cards, linked calculator (o
 **Trap:** AI, ML, DL strictly nested — "human wrote the rules" (AI) ≠ "human supplied data and objective" (ML). On the flowchart, data-sufficiency and feature-count come before class-vs-value, so CNN picked because data are images, not because target is a class.
 **Calculator/formula:** none (conceptual). No formulaIds.
 
-## 4.4 model-training-and-validation (4 questions)
+### bio6-q-ml-foundations-and-methods-2 — AI/ML/DL nesting, flowchart placement (easy, Explanation)
+**Question gist:** System (2) from q-1 uses 9 hand-made biomarkers; system (3) uses raw 512×512 cryo-EM pixel masks. Explain why the p-030 flowchart picks SVM/RF/GB for system 2 but a 2D CNN for system 3 — not the reverse — even though both are supervised classification.
+**Answer:** Both have labels and class targets (readmitted/not; mask pixel class). The flowchart branches first on data sufficiency and feature origin: system 2 has 9 hand-made features (tabular, few) → classical ML (SVM/RF/GB); system 3 has raw pixels (many, spatial, no hand-crafted features) → DL 2D CNN. Deep learning is chosen because features must be learned from raw spatial data, not because the target is a class.
+**Key steps:** labels present ⇒ supervised; target is class ⇒ classification; features hand-made vs raw pixels; flowchart: data type → model family → output type.
+**Trap:** Don't say "CNN because it's classification" — CNN is chosen because the data are images, not because the target is categorical.
+**Calculator/formula:** none (conceptual).
+
+### bio6-q-ml-foundations-and-methods-3 — OLS regression choice (medium, Explanation)
+**Question gist:** When would you choose least-squares regression over SVM? What does OLS minimise, and what output type does it suit?
+**Answer:** OLS minimises Σ(yᵢ−ŷᵢ)² (or min ||y−Xβ||²); it predicts a continuous value (e.g., titre, concentration), not a class. Use regression when the target is continuous; use SVM when the target is categorical with a maximum-margin boundary.
+**Key steps:** OLS objective min ||y−Xβ||²; output ŷ = Xβ is continuous; SVM finds max-margin hyperplane for classes.
+**Trap:** Regression is for continuous targets only; don't apply it to yes/no classification.
+**Calculator/formula:** `least-squares-fit-calculator`, formula `bio6-f-ml-foundations-and-methods-ols-least-squares`.
+
+### bio6-q-ml-foundations-and-methods-4 — Soft-margin SVM (medium, Explanation)
+**Question gist:** What is the soft-margin SVM objective, what role does C play, and when do slack variables ξᵢ exceed zero?
+**Answer:** Objective: min ½||w||² + CΣξᵢ, subject to yᵢ(w·xᵢ+b) ≥ 1−ξᵢ, ξᵢ ≥ 0. C trades off margin width vs training error: large C penalises misclassification heavily (narrower margin, fewer errors), small C allows more misclassification (wider margin, more errors). ξᵢ > 0 means point i is misclassified or inside the margin (soft margin permits some violations).
+**Key steps:** objective balances model simplicity (½||w||²) and classification cost (CΣξᵢ); ξᵢ measures violation per point; C is the regularisation inverse.
+**Trap:** Soft margin allows misclassification — ξᵢ > 0 is expected, not a failure. Hard margin (ξᵢ = 0) fails on non-separable data.
+**Calculator/formula:** formula `bio6-f-ml-foundations-and-methods-soft-margin-svm`. No dedicated calculator (hand calculation/conceptual).
+
+## 4.4 Model training and validation (4 questions)
 
 **`bio6-q-model-training-and-validation-1`** — Explanation · easy · training-loss · HAND CALCULATION  
 Procedure: Read loss curve; training ↓ + validation ↓ = learning.  
