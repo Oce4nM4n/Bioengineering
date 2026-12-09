@@ -2344,49 +2344,6 @@ Y = 0.10 × (70/0.005)^0.75 = 0.10 × (14000)^0.75
 
 ---
 
-# 10. Source Manifest
-
-The following source files were read (none were modified):
-
-1. `src/bio1/module.json` — module metadata, title, subtitle, priorities, sources
-2. `src/bio1/topics.json` — 10 topics with formula/calculator/example/sim/exam mappings and priorities
-3. `src/bio1/content.json` — 2 formulas (capacitor, diffusion-time) and 1 example (capacitor)
-4. `src/bio1/calculators.js` — calculator registrations (bio1-diffusion-time, bio1-membrane-capacitor, bio1-osmotic-pressure)
-5. `src/bio1/calculators/01-capillary-rise.js` — bio1-capillary-rise
-6. `src/bio1/calculators/02-poiseuille-flow.js` — bio1-poiseuille-flow
-7. `src/bio1/calculators/03-atp-budget.js` — bio1-atp-budget
-8. `src/bio1/calculators/04-free-energy-budget.js` — bio1-free-energy-budget
-9. `src/bio1/calculators/05-stokes-einstein.js` — bio1-stokes-einstein
-10. `src/bio1/calculators/06-swim-vs-wait.js` — bio1-swim-vs-wait
-11. `src/bio1/calculators/07-excess-membrane-charge.js` — bio1-excess-membrane-charge
-12. `src/bio1/calculators/08-capacitor-energy.js` — bio1-capacitor-energy
-13. `src/bio1/calculators/09-allometric-law.js` — bio1-allometric-law
-14. `src/bio1/calculators/10-carbon-isotope-ratio.js` — bio1-carbon-isotope-ratio
-15. `src/bio1/calculators/11-ficks-law.js` — bio1-ficks-law
-16. `src/bio1/calculators/12-turgor-pressure.js` — bio1-turgor-pressure
-17. `src/bio1/calculators/13-atp-storage.js` — bio1-atp-storage
-18. `src/bio1/calculators/14-atp-vs-electrical.js` — bio1-atp-vs-electrical
-19. `src/bio1/calculators/14-ecoli-ribosomes.js` — bio1-ecoli-ribosomes
-20. `src/bio1/calculators/15-fat-cell-energy-density.js` — bio1-fat-cell-energy-density
-21. `src/bio1/calculators/16-reynolds-number.js` — bio1-reynolds-number
-22. `src/bio1/calculators/17-trna-discrimination.js` — bio1-trna-discrimination
-23. `src/bio1/sims.js` — bio1-diffusion-vs-swimming, bio1-surface-to-volume
-24. `src/bio1/parts/exam.json` — exam structure, question types, traps, focus areas
-25. `src/bio1/parts/practice-diffusion.json` — bio1-q-diffusion-neurotransmitter, bio1-q-diffusion-1..6
-26. `src/bio1/parts/practice-osmosis.json` — bio1-q-osmosis-1..4
-27. `src/bio1/parts/practice-electrostatics.json` — bio1-q-electrostatics-1..4
-28. `src/bio1/parts/practice-water.json` — bio1-q-water-1..4
-29. `src/bio1/parts/practice-origin-of-life.json` — bio1-q-origin-of-life-1..4
-30. `src/bio1/parts/practice-energy-and-dissipation.json` — bio1-q-energy-and-dissipation-1..6
-31. `src/bio1/parts/practice-capillarity-and-flow.json` — bio1-q-capillarity-and-flow-1..4
-32. `src/bio1/parts/practice-physical-constraints-and-biomimicry.json` — bio1-q-physical-constraints-and-biomimicry-1..4
-33. `src/bio1/parts/practice-what-is-life.json` — bio1-q-what-is-life-1..4
-34. `src/bio1/parts/practice-bioengineering-course.json` — bio1-q-bioengineering-course-1..4
-35. `src/bio1/parts/practice-00-pre-existing.json` — bio1-q-diffusion-neurotransmitter
-36. `docs/exam-workflows/bio1-workflows.md` (existing baseline, read but not modified as a source)
-
----
-
 # 18. Calculator-by-Calculator Detailed Reference
 
 One subsection per calculator (21 total), listing inputs, outputs, governing equations, primary practice questions, and the trap to watch for.
@@ -2668,49 +2625,6 @@ Quick lookup: every practice question, its topic, type, difficulty, and whether 
 **Total:** 45 practice questions across 10 topics.  
 **Calculator-covered:** 13 questions (directly or via sub-steps).  
 **Hand calculation required:** 32 questions (derivations, interpretations, explanations, multi-step assemblies).
-
----
-
-# 10. Source Manifest
-
-The following source files were read (none were modified):
-
-1. `src/bio1/module.json` — module metadata, title, subtitle, priorities, sources
-2. `src/bio1/topics.json` — 10 topics with formula/calculator/example/sim/exam mappings and priorities
-3. `src/bio1/content.json` — 2 formulas (capacitor, diffusion-time) and 1 example (capacitor)
-4. `src/bio1/calculators.js` — calculator registrations (bio1-diffusion-time, bio1-membrane-capacitor, bio1-osmotic-pressure)
-5. `src/bio1/calculators/01-capillary-rise.js` — bio1-capillary-rise
-6. `src/bio1/calculators/02-poiseuille-flow.js` — bio1-poiseuille-flow
-7. `src/bio1/calculators/03-atp-budget.js` — bio1-atp-budget
-8. `src/bio1/calculators/04-free-energy-budget.js` — bio1-free-energy-budget
-9. `src/bio1/calculators/05-stokes-einstein.js` — bio1-stokes-einstein
-10. `src/bio1/calculators/06-swim-vs-wait.js` — bio1-swim-vs-wait
-11. `src/bio1/calculators/07-excess-membrane-charge.js` — bio1-excess-membrane-charge
-12. `src/bio1/calculators/08-capacitor-energy.js` — bio1-capacitor-energy
-13. `src/bio1/calculators/09-allometric-law.js` — bio1-allometric-law
-14. `src/bio1/calculators/10-carbon-isotope-ratio.js` — bio1-carbon-isotope-ratio
-15. `src/bio1/calculators/11-ficks-law.js` — bio1-ficks-law
-16. `src/bio1/calculators/12-turgor-pressure.js` — bio1-turgor-pressure
-17. `src/bio1/calculators/13-atp-storage.js` — bio1-atp-storage
-18. `src/bio1/calculators/14-atp-vs-electrical.js` — bio1-atp-vs-electrical
-19. `src/bio1/calculators/14-ecoli-ribosomes.js` — bio1-ecoli-ribosomes
-20. `src/bio1/calculators/15-fat-cell-energy-density.js` — bio1-fat-cell-energy-density
-21. `src/bio1/calculators/16-reynolds-number.js` — bio1-reynolds-number
-22. `src/bio1/calculators/17-trna-discrimination.js` — bio1-trna-discrimination
-23. `src/bio1/sims.js` — bio1-diffusion-vs-swimming, bio1-surface-to-volume
-24. `src/bio1/parts/exam.json` — exam structure, question types, traps, focus areas
-25. `src/bio1/parts/practice-diffusion.json` — bio1-q-diffusion-neurotransmitter, bio1-q-diffusion-1..6
-26. `src/bio1/parts/practice-osmosis.json` — bio1-q-osmosis-1..4
-27. `src/bio1/parts/practice-electrostatics.json` — bio1-q-electrostatics-1..4
-28. `src/bio1/parts/practice-water.json` — bio1-q-water-1..4
-29. `src/bio1/parts/practice-origin-of-life.json` — bio1-q-origin-of-life-1..4
-30. `src/bio1/parts/practice-energy-and-dissipation.json` — bio1-q-energy-and-dissipation-1..6
-31. `src/bio1/parts/practice-capillarity-and-flow.json` — bio1-q-capillarity-and-flow-1..4
-32. `src/bio1/parts/practice-physical-constraints-and-biomimicry.json` — bio1-q-physical-constraints-and-biomimicry-1..4
-33. `src/bio1/parts/practice-what-is-life.json` — bio1-q-what-is-life-1..4
-34. `src/bio1/parts/practice-bioengineering-course.json` — bio1-q-bioengineering-course-1..4
-35. `src/bio1/parts/practice-00-pre-existing.json` — bio1-q-diffusion-neurotransmitter
-36. `docs/exam-workflows/bio1-workflows.md` (existing baseline, read but not modified as a source)
 
 ---
 
